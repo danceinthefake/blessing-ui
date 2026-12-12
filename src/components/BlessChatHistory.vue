@@ -29,8 +29,8 @@
             v-model="draft"
             class="bless-chats__edit"
             :aria-label="text.rename"
-            @keydown.enter.prevent="save"
-            @keydown.esc.prevent="editing = undefined"
+            @keydown.enter="onEnter"
+            @keydown.esc="isComposing($event) || ($event.preventDefault(), (editing = undefined))"
             @blur="save"
           />
           <template v-else>
@@ -75,6 +75,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from "vue";
+import { isComposing } from "../composables/ime";
 import { useLabelPack } from "../composables/useLabels";
 import BlessInput from "./BlessInput.vue";
 import { toDate } from "./relativeTime";
@@ -163,6 +164,11 @@ function startRename(c: BlessChat) {
   editing.value = c.id;
   draft.value = c.title;
   nextTick(() => root.value?.querySelector<HTMLInputElement>(".bless-chats__edit")?.select());
+}
+function onEnter(e: KeyboardEvent) {
+  if (isComposing(e)) return;
+  e.preventDefault();
+  save();
 }
 function save() {
   const id = editing.value;

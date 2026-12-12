@@ -23,7 +23,7 @@
             ? "done"
             : it.status === "uploading"
               ? `${Math.round(it.progress)}%`
-              : kb(it.file.size))
+              : fileSize(it.file.size))
         }}</span>
         <BlessProgress
           v-if="it.status === 'uploading'"
@@ -62,6 +62,7 @@
 import { useLabelPack } from "../composables/useLabels";
 import "./sr.css";
 import { computed, nextTick, onBeforeUnmount, ref } from "vue";
+import { fileSize } from "../composables/fileSize";
 import BlessButton from "./BlessButton.vue";
 import BlessFileInput from "./BlessFileInput.vue";
 import BlessProgress from "./BlessProgress.vue";
@@ -158,14 +159,20 @@ function onPick(files: File[]) {
 }
 function send(item: BlessUpload) {
   item.status = "uploading";
-  const progress = (n: number) => (item.progress = Math.max(0, Math.min(100, n)));
+  // the upload of the consumer can end after a person cancelled it
+  const active = () => item.status === "uploading";
+  const progress = (n: number) => {
+    if (active()) item.progress = Math.max(0, Math.min(100, n));
+  };
   const done = () => {
+    if (!active()) return;
     item.status = "done";
     item.progress = 100;
     live.value = text.value.uploaded(item.file.name);
     emit("finish", item);
   };
   const fail = (msg?: string) => {
+    if (!active()) return;
     item.status = "error";
     item.error = msg ?? text.value.failed;
     live.value = text.value.failedFile(item.file.name, item.error);
@@ -200,8 +207,6 @@ async function remove(item: BlessUpload) {
   )?.focus();
 }
 const clear = () => (queue.value = queue.value.filter((i) => i.status === "uploading"));
-const kb = (n: number) =>
-  n < 1048576 ? `${(n / 1024).toFixed(0)} KB` : `${(n / 1048576).toFixed(1)} MB`;
 // a request outlives the component unless it is stopped
 onBeforeUnmount(() => queue.value.forEach((i) => i.status === "uploading" && i.xhr?.abort()));
 defineExpose({ start, clear, queue });

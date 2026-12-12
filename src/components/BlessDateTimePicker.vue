@@ -64,12 +64,15 @@ const text = computed(() => ({ time: "Time", ...pack(), ...props.labels }));
 
 const date = ref<string | undefined>(model.value?.slice(0, 10));
 const time = ref(model.value?.slice(11, 16) ?? "");
+const joined = () => (date.value && time.value ? `${date.value}T${time.value}` : undefined);
 watch(model, (v) => {
+  // the model also becomes undefined when a person clears one part: the other part stays
+  if (v === joined()) return;
   date.value = v?.slice(0, 10);
   time.value = v?.slice(11, 16) ?? "";
 });
-watch([date, time], ([d, t]) => {
-  const next = d && t ? `${d}T${t}` : undefined;
+watch([date, time], () => {
+  const next = joined();
   if (next !== model.value) model.value = next;
 });
 

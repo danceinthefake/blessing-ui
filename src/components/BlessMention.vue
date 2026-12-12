@@ -50,6 +50,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from "vue";
+import { isComposing } from "../composables/ime";
 import { useFloating } from "../composables/useFloating";
 import BlessTextarea from "./BlessTextarea.vue";
 
@@ -130,7 +131,7 @@ function pick(o: BlessMentionOption) {
   });
 }
 function onKey(e: KeyboardEvent) {
-  if (!open.value || e.isComposing) return;
+  if (!open.value || isComposing(e)) return;
   const n = matches.value.length;
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     e.preventDefault();

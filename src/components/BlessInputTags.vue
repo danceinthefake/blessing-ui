@@ -37,7 +37,9 @@
 <script setup lang="ts">
 import "./sr.css";
 import { computed, ref, watch } from "vue";
+import { isComposing } from "../composables/ime";
 import { joinIds, useFieldId, useFieldState } from "../composables/useFieldId";
+import { useLabelPack } from "../composables/useLabels";
 import BlessChip from "./BlessChip.vue";
 
 defineOptions({ name: "BlessInputTags", inheritAttrs: false });
@@ -56,9 +58,18 @@ const props = withDefaults(
     label?: string;
     /** allow the same tag twice */
     duplicates?: boolean;
+    /** what a screen reader hears after a change */
+    labels?: Partial<{ added: (tags: string) => string; removed: (tag: string) => string }>;
   }>(),
   { separators: () => ["Enter", ","] },
 );
+const pack = useLabelPack("BlessInputTags");
+const labelText = computed(() => ({
+  added: (t: string) => `Added ${t}`,
+  removed: (t: string) => `Removed ${t}`,
+  ...pack(),
+  ...props.labels,
+}));
 const model = defineModel<string[]>({ default: () => [] });
 const id = useFieldId(props);
 const fs = useFieldState();
@@ -81,7 +92,7 @@ function add(text = draft.value) {
   }
   draft.value = "";
   if (next.length === model.value.length) return;
-  said.value = `Added ${next.slice(model.value.length).join(", ")}`;
+  said.value = labelText.value.added(next.slice(model.value.length).join(", "));
   model.value = next;
 }
 // phone keyboards send key "Unidentified", and a paste arrives whole: split on the characters
@@ -94,11 +105,12 @@ watch(draft, (v) => {
   draft.value = rest.trimStart();
 });
 function remove(i: number, refocus = false) {
-  said.value = `Removed ${model.value[i]}`;
+  said.value = labelText.value.removed(model.value[i]!);
   model.value = model.value.filter((_, k) => k !== i);
   if (refocus) input.value?.focus();
 }
 function onKey(e: KeyboardEvent) {
+  if (isComposing(e)) return;
   if (props.separators.includes(e.key)) {
     e.preventDefault();
     add();

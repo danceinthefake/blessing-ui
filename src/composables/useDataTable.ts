@@ -1,4 +1,4 @@
-import { computed, reactive, type Ref, unref } from "vue";
+import { computed, reactive, type Ref, unref, watch } from "vue";
 
 export interface DataTableState {
   sortKey: string | null;
@@ -9,6 +9,9 @@ export interface DataTableState {
   selected: Set<string | number>;
   hidden: Set<string>;
 }
+
+/** A date sorts by its time. As text, it would sort by the name of its weekday. */
+const sortValue = (v: unknown) => (v instanceof Date ? v.getTime() : v);
 
 /**
  * Headless sort / filter / paginate / select.
@@ -56,9 +59,9 @@ export function useDataTable<T extends Record<string, unknown>>(
     const k = state.sortKey as keyof T;
     const dir = state.sortDir === "asc" ? 1 : -1;
     return [...filtered.value].sort((a, b) => {
-      const x = a[k],
-        y = b[k];
-      if (x == null) return 1;
+      const x = sortValue(a[k]),
+        y = sortValue(b[k]);
+      if (x == null) return y == null ? 0 : 1;
       if (y == null) return -1;
       return (
         (typeof x === "number" && typeof y === "number"
@@ -80,6 +83,11 @@ export function useDataTable<T extends Record<string, unknown>>(
     if (opts.server) return sorted.value;
     const p = Math.min(state.page, pageCount.value);
     return sorted.value.slice((p - 1) * state.pageSize, p * state.pageSize);
+  });
+  // fewer rows can mean fewer pages: the page in the state must be one that exists. In server mode
+  // the total is 0 while the first page loads, so the page there belongs to the consumer.
+  watch(pageCount, (n) => {
+    if (!opts.server && state.page > n) state.page = n;
   });
   const keyOf = (r: T) => r[opts.rowKey] as string | number;
 

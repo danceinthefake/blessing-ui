@@ -14,7 +14,7 @@
     <div class="bless-measure__row">
       <label class="bless-measure__field">
         <span>{{ text.amount }}</span>
-        <input v-model.number="amount" type="number" step="any" inputmode="decimal" />
+        <input v-model.number="typed" type="number" step="any" inputmode="decimal" />
       </label>
       <label class="bless-measure__field">
         <span>{{ text.from }}</span>
@@ -76,7 +76,7 @@ export function convertMeasure(value: number, from: string, to: string): number 
 </script>
 
 <script setup lang="ts">
-import { computed, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { useLabelPack } from "../composables/useLabels";
 
 defineOptions({ name: "BlessMeasureConverter" });
@@ -101,6 +101,10 @@ const props = withDefaults(
 );
 const kind = defineModel<BlessMeasureKind>("kind", { default: "length" });
 const amount = defineModel<number>("amount", { default: 1 });
+// an empty box gives "": the result goes away, and the model keeps its last number
+const typed = ref<number | "">(amount.value);
+watch(amount, (v) => (typed.value = v));
+watch(typed, (v) => v !== "" && (amount.value = v));
 const from = defineModel<string>("from", { default: "kilometer" });
 const to = defineModel<string>("to", { default: "mile" });
 
@@ -155,8 +159,8 @@ function show(v: number, u: string) {
   }).format(v);
 }
 const result = computed(() => {
-  const v = Number(amount.value);
-  return Number.isFinite(v) ? show(convertMeasure(v, from.value, to.value), to.value) : "";
+  const v = typed.value;
+  return v === "" ? "" : show(convertMeasure(v, from.value, to.value), to.value);
 });
 const swap = () => ([from.value, to.value] = [to.value, from.value]);
 </script>

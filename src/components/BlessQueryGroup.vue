@@ -68,7 +68,7 @@
             />
             <BlessInput
               v-else
-              :model-value="r.value"
+              :model-value="inputValue(r)"
               size="sm"
               :type="field(r.field)?.type ?? 'text'"
               :disabled
@@ -144,6 +144,10 @@ const group = defineModel<BlessQueryGroup>({ required: true });
 const emit = defineEmits<{ remove: [] }>();
 
 const field = (name: string) => props.fields.find((f) => f.name === name);
+// Vue compares a number field with its model as numbers: text such as "1" never matches, so Vue
+// writes it again and drops the point that the person typed last
+const inputValue = (r: BlessQueryRule) =>
+  field(r.field)?.type === "number" && r.value !== "" ? Number(r.value) : r.value;
 const opText = (f: BlessQueryField | undefined, op: BlessQueryOp) => props.text[opKey(f, op)]!;
 
 function setRules(rules: BlessQueryGroup["rules"]) {

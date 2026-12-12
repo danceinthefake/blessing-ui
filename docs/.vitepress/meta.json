@@ -4028,7 +4028,7 @@
    },
    {
     "name": "labels",
-    "type": "Partial<{ remove: (name: string) => string; }> | undefined",
+    "type": "Partial<{ remove: (name: string) => string; create: (name: string) => string; }> | undefined",
     "required": false,
     "description": ""
    },
@@ -5469,7 +5469,7 @@
    },
    {
     "name": "labels",
-    "type": "Partial<{ search: string; selectPage: string; rowsPerPage: string; selectRow: (name: string) => string; resize: (column: string) => string; }> | undefined",
+    "type": "Partial<{ search: string; selectPage: string; rowsPerPage: string; selectRow: (name: string) => string; resize: (column: string) => string; table: string; columns: string; rows: (n: number) => string; perPage: (n: number) => string; row: (n: number) => string; selected: (n: number) => string; }> | undefined",
     "required": false,
     "description": "names of the select-page checkbox and the page-size select"
    },
@@ -5509,6 +5509,20 @@
     "type": "boolean | undefined",
     "required": false,
     "description": "drag the edge of a header, or focus it and press ←/→, to change a column's width"
+   },
+   {
+    "name": "columnMenu",
+    "type": "boolean | undefined",
+    "required": false,
+    "default": "true",
+    "description": "the \"Columns\" menu that hides and shows columns (default true)"
+   },
+   {
+    "name": "footer",
+    "type": "boolean | undefined",
+    "required": false,
+    "default": "true",
+    "description": "the row count and the pager under the table (default true); a short fixed table can drop it"
    },
    {
     "name": "widths",
@@ -9562,6 +9576,12 @@
     "type": "boolean | undefined",
     "required": false,
     "description": "allow the same tag twice"
+   },
+   {
+    "name": "labels",
+    "type": "Partial<{ added: (tags: string) => string; removed: (tag: string) => string; }> | undefined",
+    "required": false,
+    "description": "what a screen reader hears after a change"
    },
    {
     "name": "modelValue",
@@ -15174,12 +15194,28 @@
   ],
   "events": [
    {
+    "name": "answer",
+    "type": "[index: number, right: boolean]",
+    "description": ""
+   },
+   {
+    "name": "question",
+    "type": "[index: number]",
+    "description": ""
+   },
+   {
     "name": "finish",
     "type": "[right: number, total: number]",
     "description": ""
    }
   ],
-  "slots": [],
+  "slots": [
+   {
+    "name": "before",
+    "type": "{ question: BlessQuizQuestion; index: number; }",
+    "description": ""
+   }
+  ],
   "exposed": []
  },
  "BlessQuotaUsage": {

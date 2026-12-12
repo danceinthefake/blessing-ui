@@ -19,7 +19,7 @@
         :aria-activedescendant="active >= 0 ? `${id}-o${active}` : undefined"
         @input="typed"
         @keydown="key"
-        @blur="open = false"
+        @blur="close"
       />
       <ul
         v-show="open && results.length"
@@ -53,6 +53,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, useId, watch } from "vue";
+import { isComposing } from "../composables/ime";
 import { useLabelPack } from "../composables/useLabels";
 
 defineOptions({ name: "BlessPlaceSearch" });
@@ -109,13 +110,20 @@ const active = ref(-1);
 const state = ref<"idle" | "busy" | "done" | "error">("idle");
 let timer: ReturnType<typeof setTimeout> | undefined;
 let ask = 0;
+let wanted = false; // false after a choice, Escape, or blur: a late result must not open the list
 onBeforeUnmount(() => clearTimeout(timer));
 
+function close() {
+  wanted = false;
+  open.value = false;
+}
 function typed() {
   clearTimeout(timer);
   active.value = -1;
+  wanted = true;
   const q = query.value.trim();
   if (q.length < props.minLength) {
+    ask++; // a search that still runs is for older text
     results.value = [];
     open.value = false;
     state.value = "idle";
@@ -130,7 +138,7 @@ function typed() {
       if (mine !== ask) return;
       results.value = found;
       state.value = "done";
-      open.value = true;
+      open.value = wanted;
     } catch {
       if (mine === ask) state.value = "error";
     }
@@ -139,10 +147,12 @@ function typed() {
 function choose(p: BlessPlace) {
   place.value = p;
   query.value = p.name;
-  open.value = false;
+  clearTimeout(timer);
+  close();
   active.value = -1;
 }
 function key(e: KeyboardEvent) {
+  if (isComposing(e)) return;
   const n = results.value.length;
   if (e.key === "ArrowDown" && n) {
     e.preventDefault();
@@ -151,11 +161,11 @@ function key(e: KeyboardEvent) {
   } else if (e.key === "ArrowUp" && n) {
     e.preventDefault();
     open.value = true;
-    active.value = (active.value - 1 + n) % n;
+    active.value = active.value <= 0 ? n - 1 : active.value - 1;
   } else if (e.key === "Enter" && open.value && active.value >= 0) {
     e.preventDefault();
     choose(results.value[active.value]!);
-  } else if (e.key === "Escape") open.value = false;
+  } else if (e.key === "Escape") close();
 }
 function dist(m?: number) {
   if (m == null) return "";

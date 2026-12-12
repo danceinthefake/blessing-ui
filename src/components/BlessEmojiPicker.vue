@@ -61,6 +61,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, useId } from "vue";
+import { isComposing } from "../composables/ime";
 import { useLabelPack } from "../composables/useLabels";
 import { useRovingFocus } from "../composables/useRovingFocus";
 import { logicalKey } from "../composables/rtl";
@@ -200,6 +201,7 @@ function onGridKey(e: KeyboardEvent) {
   focusAt(next);
 }
 function onSearchKey(e: KeyboardEvent) {
+  if (isComposing(e)) return;
   if (e.key === "ArrowDown" && flat.value.length) {
     e.preventDefault();
     focusAt(0);

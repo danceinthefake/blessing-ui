@@ -9,7 +9,7 @@
       <li v-for="(f, i) in files" :key="`${f.name}-${i}`">
         <BlessAttachment
           :name="f.name"
-          :description="size(f.size)"
+          :description="fileSize(f.size)"
           size="sm"
           removable
           :labels="{ remove: `${text.remove} ${f.name}` }"
@@ -90,6 +90,8 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { fileSize } from "../composables/fileSize";
+import { isComposing } from "../composables/ime";
 import { useLabelPack } from "../composables/useLabels";
 import BlessAttachment from "./BlessAttachment.vue";
 import BlessButton from "./BlessButton.vue";
@@ -151,7 +153,7 @@ function send() {
 }
 function onKey(e: KeyboardEvent) {
   // Enter sends; Shift+Enter adds a line, and Enter inside an input method (IME) picks a word
-  if (e.key !== "Enter" || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+  if (e.key !== "Enter" || e.shiftKey || isComposing(e)) return;
   e.preventDefault();
   send();
 }
@@ -164,12 +166,6 @@ function onPick(e: Event) {
   input.value = "";
 }
 const accept = computed(() => (typeof props.attach === "string" ? props.attach : undefined));
-const size = (n: number) =>
-  n < 1024
-    ? `${n} B`
-    : n < 1048576
-      ? `${Math.round(n / 1024)} KB`
-      : `${(n / 1048576).toFixed(1)} MB`;
 </script>
 
 <style>

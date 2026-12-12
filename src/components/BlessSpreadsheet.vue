@@ -46,7 +46,7 @@
               class="bless-spreadsheet__input"
               :aria-label="`${heads[c - 1]}${r + 1}`"
               @keydown.stop="onEditKey"
-              @blur="commit(0, 0)"
+              @blur="commit(0, 0, false)"
             />
             <template v-else>{{ value(r, c - 1) }}</template>
           </td>
@@ -73,6 +73,7 @@ export function parseTsv(text: string): string[][] {
 
 <script setup lang="ts">
 import { computed, nextTick, ref } from "vue";
+import { isComposing } from "../composables/ime";
 
 defineOptions({ name: "BlessSpreadsheet" });
 
@@ -155,7 +156,8 @@ function edit(start?: string) {
     table.value?.querySelector<HTMLInputElement>(".bless-spreadsheet__input")?.focus(),
   );
 }
-function commit(dr: number, dc: number) {
+// `refocus` is false on blur: the person already went to another field
+function commit(dr: number, dc: number, refocus = true) {
   if (!editing.value) return;
   // Enter on the last row adds a row, as in a spreadsheet app
   const count = write(
@@ -170,7 +172,7 @@ function commit(dr: number, dc: number) {
     c: Math.min(Math.max(0, at.value.c + dc), colCount.value - 1),
   };
   anchor.value = { ...at.value };
-  focusCell();
+  if (refocus) focusCell();
 }
 function cancel() {
   editing.value = false;
@@ -221,6 +223,7 @@ function onKey(e: KeyboardEvent) {
   }
 }
 function onEditKey(e: KeyboardEvent) {
+  if (isComposing(e)) return;
   if (e.key === "Enter") (e.preventDefault(), commit(e.shiftKey ? -1 : 1, 0));
   else if (e.key === "Tab") (e.preventDefault(), commit(0, e.shiftKey ? -1 : 1));
   else if (e.key === "Escape") (e.preventDefault(), cancel());

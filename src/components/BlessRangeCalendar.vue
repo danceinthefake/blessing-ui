@@ -76,6 +76,7 @@
 </template>
 
 <script setup lang="ts">
+import { logicalKey } from "../composables/rtl";
 import { useLabelPack } from "../composables/useLabels";
 import "./sr.css";
 import { computed, nextTick, onMounted, ref, useId } from "vue";
@@ -242,7 +243,9 @@ function goTo(iso: string) {
   focusDay(iso);
 }
 function onKey(iso: string, e: KeyboardEvent) {
-  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key as "ArrowLeft"];
+  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[
+    logicalKey(e) as "ArrowLeft"
+  ];
   if (step) {
     e.preventDefault();
     const to = toISO(addDays(fromISO(iso), step));

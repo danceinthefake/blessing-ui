@@ -2,6 +2,38 @@
 
 ## Unreleased
 
+### Added
+
+- `BlessInputTags`: `labels` (`added`, `removed`) gives the text that a screen reader hears, with Indonesian text. Before, it was English only.
+
+### Fixed
+
+- `BlessInputNumber`: the field keeps the typed text while it has focus, so a person can delete and type after a decimal point. Before, "1.5", Backspace, "6" gave 16, and a second point gave NaN.
+- `BlessQueryBuilder`: a number field keeps the typed text in the same way. Before, "1.5", Backspace, "6" gave 61.
+- `BlessMeasureConverter`: an empty field shows no result, and `amount` keeps its last number. Before, `amount` became an empty string.
+- `BlessDateTimePicker`: a cleared time keeps the date. Before, the date went away too.
+- `BlessCombobox`, `BlessCommand`, `BlessInputTags`, `BlessPlaceSearch`, `BlessEmojiPicker`, `BlessChatHistory`, `BlessSpreadsheet`, `BlessFilterBar`, and `BlessMention`: Enter that confirms a word of an input method (Japanese, Chinese, Korean) does not select, add, or save.
+- `BlessRangeCalendar`, `BlessScheduler`, `BlessStories`, and the tabs of `BlessCodeBlock`: the left and right arrow keys follow the reading direction in a right-to-left page.
+- `BlessPlaceSearch`: a late result does not open the list after a choice, Escape, or blur, and a late result for older text does not show. Arrow Up from the field goes to the last result.
+- `BlessCombobox`: Enter on a disabled option does nothing. Before, it created a new option. The "Create" text comes from `labels.create`, with Indonesian text.
+- `BlessDataTable`: the title of the column menu, the page size choices (`labels.perPage`), and the name of a row with no header cell (`labels.row`) come from `labels`, with Indonesian text. One row is "1 row".
+- `BlessDataTable` and `useDataTable`: Date values sort by time. Before, they sorted by the name of the weekday. When a filter leaves fewer pages, the table goes to the last page. Before, it showed an empty page.
+- `BlessSpreadsheet`: a click on another field while a cell is in edit mode keeps the focus on that field. Before, the sheet took the focus back.
+- `BlessSavedForm`: the last change is saved when the form goes away before the save delay ends.
+- `BlessTimer`: it runs when `running` is true from the start, and a new `phases` array with the same content does not reset it.
+- `BlessUploader`: a cancelled or failed upload ignores later `progress`, `done`, and `fail` calls. A file under 1 KB shows its size in bytes.
+- `BlessCsvImport`: column names in all scripts match correctly. Before, two names with no Latin letters always matched.
+- `BlessOpeningHours`: it says "today" only when the place opens later today. Before, it also said "today" for the same weekday one week later.
+- `BlessRecurrencePicker`: the first end date is today in the time zone of the person. Before, it was the UTC date.
+- `BlessCronInput` and `blessCronNext`: a day field that starts with `*`, for example `*/2`, must match together with the other day field, as in cron.
+- `BlessQuestionnaire`: an empty `questions` list shows nothing. Before, it caused an error.
+- Charts: a scale whose end is below its start does not freeze the page, for example a `BlessBulletChart` with a negative value.
+- `BlessTimePicker` and `BlessAvailabilityGrid`: a `step` of 0 or less does not freeze the page.
+- `BlessCountUp`: the first frame does not show a number below zero.
+- Copy buttons: when the browser refuses the older copy command, no hidden field stays on the page.
+- Docs: the prompt library page shows the field syntax `{{name}}`. Before, the name was missing from the text.
+- Docs: the API tables of `BlessDataTable` and `BlessQuiz` show all props, slots, events, and labels.
+
 ## 0.14.0 — 2026-11-28
 
 ### Added

@@ -80,7 +80,7 @@ const top = computed(
   () =>
     props.max ??
     props.bands.at(-1) ??
-    niceTicks(props.min, Math.max(props.value, props.target ?? -Infinity), 4).at(-1)!,
+    niceTicks(props.min, Math.max(props.min, props.value, props.target ?? -Infinity), 4).at(-1)!,
 );
 const pct = (v: number) =>
   `${Math.min(100, Math.max(0, ((v - props.min) / (top.value - props.min || 1)) * 100))}%`;

@@ -114,9 +114,7 @@
         >
           <span class="bless-combobox__check" aria-hidden="true"
             ><BlessIcon name="plus" size="xs" /></span
-          >Create “{{
-            query.trim()
-          }}”
+          >{{ text.create(query.trim()) }}
         </div>
         <p v-if="!filtered.length && !canCreate" class="bless-combobox__empty">{{ emptyText }}</p>
       </div>
@@ -126,6 +124,7 @@
 
 <script setup lang="ts" generic="T extends string | number">
 import { computed, nextTick, ref, watch } from "vue";
+import { isComposing } from "../composables/ime";
 import { useLabelPack } from "../composables/useLabels";
 import { useFieldId, useFieldState } from "../composables/useFieldId";
 import { useFloating } from "../composables/useFloating";
@@ -149,13 +148,14 @@ const props = withDefaults(
     size?: "sm" | "md" | "lg";
     /** accessible name when there is no <label for> */
     label?: string;
-    labels?: Partial<{ remove: (name: string) => string }>;
+    labels?: Partial<{ remove: (name: string) => string; create: (name: string) => string }>;
   }>(),
   { emptyText: "No results.", size: "md" },
 );
 const pack = useLabelPack("BlessCombobox");
 const text = computed(() => ({
   remove: (n: string) => `Remove ${n}`,
+  create: (n: string) => `Create “${n}”`,
   ...pack(),
   ...props.labels,
 }));
@@ -240,6 +240,7 @@ function remove(v: T) {
   model.value = selected.value.filter((x) => x !== v);
 }
 function onKey(e: KeyboardEvent) {
+  if (isComposing(e)) return;
   const n = filtered.value.length + (canCreate.value ? 1 : 0);
   if (e.key === "ArrowDown") {
     e.preventDefault();
@@ -252,8 +253,9 @@ function onKey(e: KeyboardEvent) {
     if (!open.value) return;
     e.preventDefault();
     const o = filtered.value[active.value];
+    // Enter on a disabled option does nothing: it must not create a new one
     if (o && !o.disabled) pick(o.value);
-    else if (canCreate.value) create();
+    else if (!o && canCreate.value) create();
   } else if (e.key === "Escape") {
     // claim the key while the list is open, so an enclosing dialog doesn't close with it
     if (open.value) e.preventDefault();

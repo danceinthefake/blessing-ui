@@ -136,13 +136,13 @@ const text = computed(() => ({
   skip: "Skip",
   required: "required",
   previewTitle: "Preview",
-  rows: (n: number) => `${n} rows in the file`,
+  rows: (n: number) => (n === 1 ? "1 row in the file" : `${n} rows in the file`),
   missing: (n: number) =>
     n === 1
       ? "1 row misses a required value and will be skipped."
       : `${n} rows miss a required value and will be skipped.`,
   unmatched: (f: string) => `Match these required fields: ${f}`,
-  import: (n: number) => `Import ${n} rows`,
+  import: (n: number) => (n === 1 ? "Import 1 row" : `Import ${n} rows`),
   empty: "The file has no rows.",
   ...pack(),
   ...props.labels,
@@ -163,11 +163,13 @@ function loadText(csv: string) {
   body.value = all.slice(1);
   loaded.value = true;
   // match by name: the same words, without case, spaces, or marks
-  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  // in any script; a name of marks only matches nothing
+  const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
+  const same = (h: string, name: string) => norm(h) !== "" && norm(h) === norm(name);
   map.value = Object.fromEntries(
     props.fields.map((f) => [
       f.key,
-      header.value.findIndex((h) => norm(h) === norm(f.label) || norm(h) === norm(f.key)),
+      header.value.findIndex((h) => same(h, f.label) || same(h, f.key)),
     ]),
   );
 }

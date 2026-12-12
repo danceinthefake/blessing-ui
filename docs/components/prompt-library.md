@@ -18,7 +18,7 @@ Keeps the prompts that a person or a team uses often, so they do not type them a
 </Demo>
 
 - `prompts` is the list. Each prompt has an `id`, a `title`, a `text`, and optional `tags`.
-- Write a field in the text as `{{name}}`. When a person picks the prompt, each field gets a text box, and the preview fills in as they type. An empty field keeps its `{{name}}`.
+- Write a field in the text as <code v-pre>{{name}}</code>. When a person picks the prompt, each field gets a text box, and the preview fills in as they type. An empty field keeps its <code v-pre>{{name}}</code>.
 - The search looks in the titles, the texts, and the tags. The tag buttons show one tag at a time.
 - "Use this prompt" emits `use` with the filled text and the prompt. Put the text in your [prompt input](./prompt-input).
 - On a narrow screen, the detail goes below the list.

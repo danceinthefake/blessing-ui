@@ -65,7 +65,7 @@ const options = computed(() => {
   const out: { value: string; label: string }[] = [];
   const [minH, minM] = (props.min ?? "00:00").split(":").map(Number);
   const [maxH, maxM] = (props.max ?? "23:59").split(":").map(Number);
-  for (let t = minH * 60 + minM; t <= maxH * 60 + maxM; t += props.step) {
+  for (let t = minH * 60 + minM; t <= maxH * 60 + maxM; t += Math.max(1, props.step)) {
     const h = Math.floor(t / 60),
       m = t % 60;
     out.push({

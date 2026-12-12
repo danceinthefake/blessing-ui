@@ -55,7 +55,9 @@ test("stopwatch counts up with hours past 59:59", async () => {
   await btn("Start").trigger("click");
   await run(61_000);
   expect(clock()).toBe("01:01");
-  await run(3600_000);
+  // one hour of ticks in one step: the async version waits between ticks and takes over 5 s
+  vi.advanceTimersByTime(3600_000);
+  await w.vm.$nextTick();
   expect(clock()).toBe("1:01:01");
   expect(w.emitted("finish")).toBeUndefined();
 });

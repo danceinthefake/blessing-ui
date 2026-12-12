@@ -150,7 +150,9 @@ const status = computed(() => {
   if (!s) return "";
   if (s.open) return `${text.value.open} · ${text.value.closesAt(clock(s.closes))}`;
   if (s.opensDay === undefined) return text.value.closed;
-  const day = s.opensDay === here.value!.day ? text.value.today : dayName(s.opensDay);
+  // the same weekday with an earlier time is one week away
+  const today = s.opensDay === here.value!.day && s.opens > here.value!.minute;
+  const day = today ? text.value.today : dayName(s.opensDay);
   return `${text.value.closed} · ${text.value.opensAt(day, clock(s.opens))}`;
 });
 </script>

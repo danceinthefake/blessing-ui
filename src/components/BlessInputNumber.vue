@@ -24,7 +24,7 @@
       type="text"
       inputmode="decimal"
       class="bless-number__control"
-      :value="shown"
+      :value="focused ? draft : shown"
       :disabled
       :aria-label="label"
       :aria-invalid="invalid || fs.invalid.value || undefined"
@@ -34,7 +34,7 @@
       :aria-valuetext="valuetext"
       :aria-valuemin="min"
       :aria-valuemax="max"
-      @focus="focused = true"
+      @focus="onFocus"
       @blur="onBlur"
       @input="onInput"
       @keydown="onKey"
@@ -57,7 +57,7 @@
 
 <script setup lang="ts">
 import { useLabelPack } from "../composables/useLabels";
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { joinIds, useFieldId, useFieldState } from "../composables/useFieldId";
 
 defineOptions({ name: "BlessInputNumber", inheritAttrs: false });
@@ -104,12 +104,12 @@ const dec = computed(
     new Intl.NumberFormat(props.locale).formatToParts(1.1).find((p) => p.type === "decimal")
       ?.value ?? ".",
 );
+const plain = (v: number | null) => (v == null ? "" : String(v).replace(".", dec.value));
+// While a person types, the box keeps their text: "1." and "-" are steps on the way to a number,
+// and the number alone would drop the point or the sign.
+const draft = ref("");
 const shown = computed(() =>
-  model.value == null
-    ? ""
-    : focused.value || !props.format
-      ? String(model.value).replace(".", dec.value)
-      : fmt.value.format(model.value),
+  model.value == null ? "" : props.format ? fmt.value.format(model.value) : plain(model.value),
 );
 const valuetext = computed(() =>
   model.value == null
@@ -127,11 +127,23 @@ function clamp(v: number) {
   );
   return Math.min(props.max ?? Infinity, Math.max(props.min ?? -Infinity, snapped));
 }
-function onInput(e: Event) {
-  let raw = (e.target as HTMLInputElement).value;
+function parse(text: string): number | null {
+  let raw = text;
   if (dec.value !== ".") raw = raw.replaceAll(".", "").replace(dec.value, ".");
-  raw = raw.replace(/[^\d.-]/g, "");
-  model.value = raw === "" || raw === "-" ? null : Number(raw);
+  raw = /^-?\d*\.?\d*/.exec(raw.replace(/[^\d.-]/g, ""))![0];
+  return /\d/.test(raw) ? Number(raw) : null;
+}
+function onInput(e: Event) {
+  draft.value = (e.target as HTMLInputElement).value;
+  model.value = parse(draft.value);
+}
+// a value that did not come from the typed text, such as an arrow key or the parent, replaces it
+watch(model, (v) => {
+  if (v !== parse(draft.value)) draft.value = plain(v);
+});
+function onFocus() {
+  draft.value = plain(model.value);
+  focused.value = true;
 }
 function onBlur() {
   focused.value = false;

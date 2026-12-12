@@ -119,6 +119,7 @@ export type { ScheduleEvent as BlessScheduleEvent } from "../composables/schedul
 </script>
 
 <script setup lang="ts">
+import { logicalKey } from "../composables/rtl";
 import { useLabelPack } from "../composables/useLabels";
 import "./sr.css";
 import { computed, nextTick, onMounted, ref, useId } from "vue";
@@ -369,7 +370,7 @@ function onKey(ev: ScheduleEvent, e: KeyboardEvent) {
     ArrowLeft: [0, -1],
     ArrowRight: [0, 1],
   };
-  const a = arrows[e.key];
+  const a = arrows[logicalKey(e)];
   if (a && props.editable) {
     e.preventDefault();
     let next: ScheduleEvent;

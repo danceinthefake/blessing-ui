@@ -8,7 +8,8 @@ test("splitSpan: days, hours, minutes, seconds, and zero in the past", () => {
   expect(splitSpan(-5000)).toEqual({ d: 0, h: 0, m: 0, s: 0 });
 });
 
-const to = Date.UTC(2026, 10, 28, 12, 30);
+// local time: the banner shows the date in the time zone of the reader
+const to = +new Date(2026, 10, 28, 12, 30);
 
 test("BlessCountdownBanner: the time left, the date for screen readers, and a banner around it", () => {
   const w = mount(BlessCountdownBanner, {

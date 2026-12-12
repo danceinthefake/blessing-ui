@@ -1,5 +1,5 @@
 <template>
-  <form class="bless-questionnaire" novalidate @submit.prevent="next" @keydown="onKey">
+  <form v-if="q" class="bless-questionnaire" novalidate @submit.prevent="next" @keydown="onKey">
     <BlessProgress
       :value="step + 1"
       :max="questions.length"
@@ -113,6 +113,7 @@ const L = computed(() => ({
   ...pack(),
   ...props.labels,
 }));
+// undefined while the list loads: then the form does not show
 const q = computed(() => props.questions[step.value]);
 const last = computed(() => step.value === props.questions.length - 1);
 const error = ref("");

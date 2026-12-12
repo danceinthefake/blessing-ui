@@ -64,6 +64,7 @@ export interface BlessCodeFile {
 </script>
 
 <script setup lang="ts">
+import { logicalKey } from "../composables/rtl";
 import { useLabelPack } from "../composables/useLabels";
 import "./sr.css";
 import { copyText } from "../composables/copyText";
@@ -130,10 +131,11 @@ const rows = computed(() =>
 const tabs = ref<HTMLElement>();
 function onTabKey(e: KeyboardEvent) {
   const n = props.files?.length ?? 0;
+  const k = logicalKey(e);
   const to =
-    e.key === "ArrowRight"
+    k === "ArrowRight"
       ? active.value + 1
-      : e.key === "ArrowLeft"
+      : k === "ArrowLeft"
         ? active.value - 1
         : e.key === "Home"
           ? 0

@@ -87,6 +87,7 @@
 import { useLabelPack } from "../composables/useLabels";
 import { readJson, writeJson } from "../composables/storage";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
+import { isComposing } from "../composables/ime";
 import BlessIcon from "./BlessIcon.vue";
 import BlessKbd from "./BlessKbd.vue";
 import BlessModal from "./BlessModal.vue";
@@ -292,6 +293,7 @@ function choose(it = flat.value[active.value]) {
   if (!props.inline) open.value = false;
 }
 function onKey(e: KeyboardEvent) {
+  if (isComposing(e)) return;
   if (e.key === "ArrowDown") {
     e.preventDefault();
     move(1);

@@ -45,7 +45,7 @@
                 :type="field(r.field)?.type ?? 'text'"
                 :aria-label="text.value"
                 @update:model-value="patch(i, { value: String($event) })"
-                @keydown.enter="editing = null"
+                @keydown.enter="isComposing($event) || (editing = null)"
               />
             </template>
             <div class="bless-filterbar__actions">
@@ -91,6 +91,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref } from "vue";
+import { isComposing } from "../composables/ime";
 import { useLabelPack } from "../composables/useLabels";
 import BlessButton from "./BlessButton.vue";
 import BlessInput from "./BlessInput.vue";

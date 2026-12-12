@@ -56,6 +56,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { logicalKey } from "../composables/rtl";
 import { useLabelPack } from "../composables/useLabels";
 import BlessAvatar from "./BlessAvatar.vue";
 import BlessModal from "./BlessModal.vue";
@@ -153,8 +154,9 @@ watch(story, (s) => s && open.value && emit("seen", person.value!.id, s.id));
 watch(open, (o) => o && story.value && emit("seen", person.value!.id, story.value.id));
 onBeforeUnmount(stop);
 function onKey(e: KeyboardEvent) {
-  if (e.key === "ArrowRight") step(1);
-  else if (e.key === "ArrowLeft") step(-1);
+  const k = logicalKey(e);
+  if (k === "ArrowRight") step(1);
+  else if (k === "ArrowLeft") step(-1);
   else return;
   e.preventDefault();
 }

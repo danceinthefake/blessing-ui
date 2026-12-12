@@ -4,19 +4,15 @@ import { onBeforeUnmount, onMounted, ref, type Ref } from "vue";
 /** Ticks at round steps (1, 2, 2.5, 5 × 10ⁿ) that cover lo..hi, after "nice numbers" (Heckbert, 1990). The first and last tick are the axis ends. */
 export function niceTicks(lo: number, hi: number, count = 5): number[] {
   if (!Number.isFinite(lo) || !Number.isFinite(hi)) return [0, 1];
+  if (lo > hi) [lo, hi] = [hi, lo];
   if (lo === hi) [lo, hi] = lo === 0 ? [0, 1] : lo > 0 ? [0, lo] : [lo, 0];
   const raw = (hi - lo) / Math.max(1, count);
   const mag = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].find((m) => m * mag >= raw)! * mag;
   const start = Math.floor(lo / step) * step;
-  const out: number[] = [];
+  const steps = Math.max(1, Math.ceil((hi - start) / step - 1e-9));
   // the rounding keeps 0.30000000000000004 out of the labels
-  for (let v = start; ; v += step) {
-    out.push(+v.toPrecision(12));
-    if (v >= hi - step * 1e-9) break;
-  }
-  if (out.length < 2) out.push(+(start + step).toPrecision(12));
-  return out;
+  return Array.from({ length: steps + 1 }, (_, i) => +(start + i * step).toPrecision(12));
 }
 
 /** Maps a value in the domain to a pixel in the range; a flat domain maps to the middle. */

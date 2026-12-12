@@ -84,7 +84,8 @@ const text = computed(() => ({
 }));
 const times = computed(() => {
   const out: number[] = [];
-  for (let m = props.dayStart * 60; m < props.dayEnd * 60; m += props.step) out.push(m);
+  const step = Math.max(1, props.step);
+  for (let m = props.dayStart * 60; m < props.dayEnd * 60; m += step) out.push(m);
   return out;
 });
 const hhmm = (m: number) =>

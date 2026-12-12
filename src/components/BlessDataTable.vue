@@ -224,6 +224,10 @@ const props = withDefaults(
       table: string;
       columns: string;
       rows: (n: number) => string;
+      /** one choice of the page size */
+      perPage: (n: number) => string;
+      /** the name of a row with no header cell, in "Select row 3" */
+      row: (n: number) => string;
       selected: (n: number) => string;
     }>;
     emptyText?: string;
@@ -257,7 +261,9 @@ const text = computed(() => ({
   resize: (c: string) => `Resize ${c}`,
   table: "Table",
   columns: "Columns",
-  rows: (n: number) => `${n} rows`,
+  rows: (n: number) => (n === 1 ? "1 row" : `${n} rows`),
+  perPage: (n: number) => `${n} / page`,
+  row: (n: number) => `row ${n}`,
   selected: (n: number) => `${n} selected`,
   ...pack(),
   ...props.labels,
@@ -280,7 +286,7 @@ const rowsRef = computed(() => props.rows);
 const sizeOptions = computed(() =>
   [...new Set([props.pageSize, ...props.pageSizes])]
     .sort((a, b) => a - b)
-    .map((n) => ({ value: n, label: `${n} / page` })),
+    .map((n) => ({ value: n, label: text.value.perPage(n) })),
 );
 const dt = useDataTable(rowsRef, {
   rowKey: props.rowKey,
@@ -429,7 +435,7 @@ function onResizeStart(c: BlessDataColumn<T>, e: PointerEvent) {
   handle.addEventListener("pointercancel", up);
 }
 const colMenu = computed<BlessMenuItem[]>(() => [
-  { type: "label", label: "Columns" },
+  { type: "label", label: text.value.columns },
   ...props.columns
     .filter((c) => c.hideable !== false)
     .map((c) => ({ type: "checkbox" as const, label: c.label, value: c.key })),
@@ -443,7 +449,7 @@ const headerKey = computed(() => props.columns.find((c) => c.header)?.key);
 const rowName = (row: T, i: number) =>
   headerKey.value
     ? String(row[headerKey.value])
-    : `row ${(state.page - 1) * state.pageSize + i + 1}`;
+    : text.value.row((state.page - 1) * state.pageSize + i + 1);
 
 function onToggle(r: T) {
   dt.toggle(r);

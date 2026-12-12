@@ -87,7 +87,7 @@
             type="radio"
             :name="`${uid}-end`"
             :checked="rule.end.type === 'until'"
-            @change="set({ end: { type: 'until', until: today } })"
+            @change="set({ end: { type: 'until', until: isoToday() } })"
           />
           {{ text.onDate }}
           <input
@@ -140,6 +140,7 @@ export function toRRule(r: BlessRecurrence): string {
 
 <script setup lang="ts">
 import { computed, useId } from "vue";
+import { isoToday } from "../composables/date";
 import { useLabelPack } from "../composables/useLabels";
 import "./sr.css";
 
@@ -232,7 +233,6 @@ const sentence = computed(() => {
   return text.value.summary({ every, days, end });
 });
 const FREQS: BlessRepeatFreq[] = ["daily", "weekly", "monthly", "yearly"];
-const today = new Date().toISOString().slice(0, 10);
 </script>
 
 <style>

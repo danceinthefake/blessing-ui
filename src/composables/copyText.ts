@@ -8,8 +8,11 @@ export async function copyText(text: string): Promise<void> {
     ta.style.position = "fixed";
     ta.style.opacity = "0";
     document.body.append(ta);
-    ta.select();
-    document.execCommand("copy");
-    ta.remove();
+    try {
+      ta.select();
+      document.execCommand("copy");
+    } finally {
+      ta.remove();
+    }
   }
 }

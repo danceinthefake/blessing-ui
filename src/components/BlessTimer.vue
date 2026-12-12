@@ -30,7 +30,7 @@ export interface BlessTimerPhase {
 <script setup lang="ts">
 import { useLabelPack } from "../composables/useLabels";
 import "./sr.css";
-import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import BlessButton from "./BlessButton.vue";
 
 defineOptions({ name: "BlessTimer" });
@@ -169,8 +169,11 @@ watch(
   { immediate: false },
 );
 if (props.autostart) running.value = true;
+// a parent can start with `running` already true, and then nothing changes for the watch above
+onMounted(() => running.value && begin());
 watch(
-  () => [props.mode, props.duration, props.phases, props.rounds],
+  // by content: a list in the template is a new list on each render of the parent
+  () => JSON.stringify([props.mode, props.duration, props.phases, props.rounds]),
   () => reset(),
 );
 // announce phase changes

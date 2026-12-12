@@ -69,7 +69,8 @@ function run(to: number) {
   }
   const t0 = performance.now();
   const tick = (now: number) => {
-    const k = Math.min(1, (now - t0) / props.duration);
+    // the time of the first frame can be before t0
+    const k = Math.min(1, Math.max(0, (now - t0) / props.duration));
     shown.value = round(from + (to - from) * (1 - (1 - k) ** 3)); // ease-out cubic
     if (k < 1) raf = requestAnimationFrame(tick);
     else shown.value = to;

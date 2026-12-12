@@ -34,7 +34,7 @@
     <ul role="list" v-if="list && model.length" ref="listEl" class="bless-file__list">
       <li v-for="(f, i) in model" :key="f.name + i" class="bless-file__item">
         <span class="bless-file__name">{{ f.name }}</span>
-        <span class="bless-file__size">{{ kb(f.size) }}</span>
+        <span class="bless-file__size">{{ fileSize(f.size) }}</span>
         <button
           type="button"
           class="bless-file__remove"
@@ -51,6 +51,7 @@
 <script setup lang="ts">
 import { useLabelPack } from "../composables/useLabels";
 import { nextTick, ref, computed } from "vue";
+import { fileSize } from "../composables/fileSize";
 import { joinIds, useFieldId, useFieldState } from "../composables/useFieldId";
 import BlessIcon from "./BlessIcon.vue";
 
@@ -114,12 +115,6 @@ async function remove(i: number) {
   const xs = listEl.value?.querySelectorAll<HTMLButtonElement>(".bless-file__remove") ?? [];
   (xs[Math.min(i, xs.length - 1)] ?? input.value)?.focus();
 }
-const kb = (n: number) =>
-  n < 1024
-    ? `${n} B`
-    : n < 1048576
-      ? `${(n / 1024).toFixed(0)} KB`
-      : `${(n / 1048576).toFixed(1)} MB`;
 </script>
 
 <style>

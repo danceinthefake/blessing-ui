@@ -6,6 +6,8 @@ import { resolve } from "node:path";
 
 const dir = resolve(__dirname, "components");
 const REASONS: Record<string, string> = {
+  "BlessMeasureConverter:typed":
+    "a watch on the model keeps it current; an empty box is not a number",
   "BlessApiEndpoint:tab": "BlessTabs falls back to the first tab",
   "BlessBanner:ready": "read from storage on mount",
   "BlessCalendar:focused": "watched through view",

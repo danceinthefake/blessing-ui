@@ -33,17 +33,14 @@ export function blessCronNext(expr: string, from = new Date(), count = 1): Date[
   const sets = parts.map((p, i) => cronField(p, i));
   if (sets.some((s) => !s)) return [];
   const [min, hour, dom, mon, dow] = sets as Set<number>[];
-  // with both day fields set, a day that matches either one runs, as in Vixie cron
-  const domAll = parts[2] === "*";
-  const dowAll = parts[4] === "*";
-  const dayOk = (d: Date) =>
-    domAll && dowAll
-      ? true
-      : domAll
-        ? dow!.has(d.getDay())
-        : dowAll
-          ? dom!.has(d.getDate())
-          : dom!.has(d.getDate()) || dow!.has(d.getDay());
+  // as in Vixie cron: when both day fields name days, a day that matches either one runs. When one
+  // field starts with `*` (also `*/2`), a day must match both.
+  const both = parts[2]!.startsWith("*") || parts[4]!.startsWith("*");
+  const dayOk = (d: Date) => {
+    const inMonth = dom!.has(d.getDate());
+    const inWeek = dow!.has(d.getDay());
+    return both ? inMonth && inWeek : inMonth || inWeek;
+  };
 
   const out: Date[] = [];
   const t = new Date(from);

@@ -82,8 +82,12 @@ const draft = ref<{ values: Values; at: number }>();
 const savedAt = ref<number>();
 let timer: ReturnType<typeof setTimeout> | undefined;
 let ready = false;
-function save() {
+function stop() {
   clearTimeout(timer);
+  timer = undefined;
+}
+function save() {
+  stop();
   if (write(values.value)) savedAt.value = Date.now();
 }
 onMounted(() => {
@@ -91,7 +95,8 @@ onMounted(() => {
   if (d && JSON.stringify(d.values) !== JSON.stringify(values.value)) draft.value = d;
   ready = true;
 });
-onBeforeUnmount(() => clearTimeout(timer));
+// the person can leave before the delay ends: keep the last change
+onBeforeUnmount(() => timer && save());
 watch(
   values,
   () => {
@@ -115,7 +120,7 @@ function later() {
   emit("later", values.value);
 }
 function submit() {
-  clearTimeout(timer);
+  stop();
   write();
   savedAt.value = undefined;
   emit("submit", values.value);

@@ -108,6 +108,7 @@ import type BlessIconPicker from "../components/BlessIconPicker.vue";
 import type BlessIncidentTimeline from "../components/BlessIncidentTimeline.vue";
 import type BlessInfiniteCanvas from "../components/BlessInfiniteCanvas.vue";
 import type BlessInputNumber from "../components/BlessInputNumber.vue";
+import type BlessInputTags from "../components/BlessInputTags.vue";
 import type BlessInvoice from "../components/BlessInvoice.vue";
 import type BlessJournalEntry from "../components/BlessJournalEntry.vue";
 import type BlessKanban from "../components/BlessKanban.vue";
@@ -408,6 +409,7 @@ export type BlessLabelsFull = {
   BlessIncidentTimeline: All<typeof BlessIncidentTimeline>;
   BlessInfiniteCanvas: All<typeof BlessInfiniteCanvas>;
   BlessInputNumber: All<typeof BlessInputNumber>;
+  BlessInputTags: All<typeof BlessInputTags>;
   BlessInvoice: All<typeof BlessInvoice>;
   BlessJournalEntry: All<typeof BlessJournalEntry>;
   BlessKanban: All<typeof BlessKanban>;
@@ -1109,6 +1111,8 @@ export const labelsId: BlessLabelsFull = {
     table: "Tabel",
     columns: "Kolom",
     rows: (n) => `${n} baris`,
+    perPage: (n) => `${n} / halaman`,
+    row: (n) => `baris ${n}`,
     selected: (n) => `${n} dipilih`,
   },
   BlessDataView: { layout: "Tata letak", list: "Daftar", grid: "Kisi", empty: "Tidak ada item" },
@@ -1422,6 +1426,7 @@ export const labelsId: BlessLabelsFull = {
     hint: "Tombol panah menggeser, plus dan minus mengubah zoom, 0 mengatur ulang.",
   },
   BlessInputNumber: { decrease: "Kurangi", increase: "Tambah" },
+  BlessInputTags: { added: (t) => `${t} ditambahkan`, removed: (t) => `${t} dihapus` },
   BlessInvoice: {
     invoice: "Faktur",
     from: "Dari",
@@ -2571,7 +2576,7 @@ export const labelsId: BlessLabelsFull = {
     dots: "Slide",
   },
   BlessChip: { remove: "Hapus" },
-  BlessCombobox: { remove: (n) => `Hapus ${n}` },
+  BlessCombobox: { remove: (n) => `Hapus ${n}`, create: (n) => `Buat “${n}”` },
   BlessConfirmPopup: { confirm: "Konfirmasi", cancel: "Batal" },
   BlessDatePicker: { clear: "Hapus tanggal" },
   BlessDrawer: { close: "Tutup" },
