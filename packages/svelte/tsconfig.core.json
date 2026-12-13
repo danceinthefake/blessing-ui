@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "declaration": true,
+    "emitDeclarationOnly": false,
+    "rootDir": "../core/src",
+    "outDir": "./dist/_core",
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["../core/src/**/*.ts"],
+  "exclude": ["../core/src/**/*.test.ts"]
+}

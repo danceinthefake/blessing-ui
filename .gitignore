@@ -6,4 +6,7 @@ docs/.vitepress/cache
 e2e/consumer/node_modules
 e2e/consumer/dist
 e2e/consumer/*.tgz
+e2e/consumer-svelte/node_modules
+e2e/consumer-svelte/dist
+e2e/consumer-svelte/*.tgz
 .codegraph/
