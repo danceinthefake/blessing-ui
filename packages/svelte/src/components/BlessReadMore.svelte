@@ -1,0 +1,84 @@
+<script module lang="ts">
+  import type { Snippet } from "svelte";
+
+  export interface BlessReadMoreLabels {
+    more: string;
+    less: string;
+  }
+
+  export interface BlessReadMoreProps {
+    lines?: number;
+    open?: boolean;
+    labels?: Partial<BlessReadMoreLabels>;
+    children?: Snippet;
+    class?: string;
+    [key: string]: unknown;
+  }
+</script>
+
+<script lang="ts">
+  import "@blessing-ui/core/styles/components/BlessReadMore.css";
+  import { useLabelPack } from "../runes/useLabels.svelte";
+
+  let {
+    lines = 3,
+    open = $bindable(false),
+    labels,
+    children,
+    class: className = "",
+    ...rest
+  }: BlessReadMoreProps = $props();
+
+  const pack = useLabelPack("BlessReadMore");
+  const text = $derived<BlessReadMoreLabels>({
+    more: "Read more",
+    less: "Show less",
+    ...(pack() as Partial<BlessReadMoreLabels>),
+    ...labels,
+  });
+
+  const uid = $props.id();
+  let content = $state<HTMLElement | undefined>();
+  let cut = $state(false);
+
+  function measure() {
+    const el = content;
+    if (el && !open) cut = el.scrollHeight > el.clientHeight + 1;
+  }
+
+  $effect(() => {
+    measure();
+    lines;
+    open;
+  });
+
+  $effect(() => {
+    const el = content;
+    if (typeof ResizeObserver === "undefined" || !el) return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  });
+</script>
+
+<div class={["bless-readmore", className].filter(Boolean).join(" ")} {...rest}>
+  <div
+    id={`${uid}-text`}
+    bind:this={content}
+    class={["bless-readmore__text", !open ? "bless-readmore__text--cut" : ""].filter(Boolean).join(" ")}
+    style={`--_lines: ${lines}`}
+  >
+    {@render children?.()}
+  </div>
+  {#if cut || open}
+    <button
+      type="button"
+      class="bless-readmore__toggle"
+      aria-expanded={open}
+      aria-controls={`${uid}-text`}
+      onclick={() => (open = !open)}
+    >
+      {open ? text.less : text.more}
+    </button>
+  {/if}
+</div>

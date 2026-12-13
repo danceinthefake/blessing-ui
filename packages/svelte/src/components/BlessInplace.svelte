@@ -1,0 +1,110 @@
+<script module lang="ts">
+  import type { Snippet } from "svelte";
+
+  export interface BlessInplaceLabels {
+    close: string;
+  }
+
+  export interface BlessInplaceProps {
+    dismissible?: boolean;
+    disabled?: boolean;
+    active?: boolean;
+    labels?: Partial<BlessInplaceLabels>;
+    onopen?: () => void;
+    onclose?: () => void;
+    class?: string;
+    display?: Snippet;
+    content?: Snippet<[{ close: () => void }]>;
+    [key: string]: unknown;
+  }
+</script>
+
+<script lang="ts">
+  import "@blessing-ui/core/styles/components/BlessInplace.css";
+  import { tick } from "svelte";
+  import { useLabelPack } from "../runes/useLabels.svelte";
+  import BlessIcon from "./BlessIcon.svelte";
+
+  let {
+    dismissible = false,
+    disabled = false,
+    active = $bindable(false),
+    labels,
+    onopen,
+    onclose,
+    class: className = "",
+    display,
+    content,
+    ...rest
+  }: BlessInplaceProps = $props();
+
+  const pack = useLabelPack("BlessInplace");
+  const text = $derived<BlessInplaceLabels>({
+    close: "Close",
+    ...(pack() as Partial<BlessInplaceLabels>),
+    ...labels,
+  });
+
+  let root = $state<HTMLElement | undefined>();
+
+  const focusIn = (sel: string) =>
+    tick().then(() => root?.querySelector<HTMLElement>(sel)?.focus());
+
+  function open() {
+    active = true;
+    onopen?.();
+    focusIn(
+      "input, textarea, select, [contenteditable], button, [href], [tabindex]:not([tabindex='-1'])",
+    );
+  }
+
+  function close() {
+    if (!active) return;
+    active = false;
+    onclose?.();
+    focusIn(".bless-inplace__display");
+  }
+</script>
+
+<div
+  bind:this={root}
+  class={[
+    "bless-inplace",
+    active ? "bless-inplace--active" : "",
+    disabled ? "bless-inplace--disabled" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ")}
+  {...rest}
+>
+  {#if !active}
+    <button type="button" class="bless-inplace__display" {disabled} onclick={open}>
+      {@render display?.()}
+    </button>
+  {:else}
+    <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+    <div
+      class="bless-inplace__content"
+      onkeydown={(e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          e.preventDefault();
+          close();
+        }
+      }}
+    >
+      {@render content?.({ close })}
+      {#if dismissible}
+        <button
+          type="button"
+          class="bless-inplace__close"
+          aria-label={text.close}
+          onclick={close}
+        >
+          <BlessIcon name="close" size="xs" />
+        </button>
+      {/if}
+    </div>
+  {/if}
+</div>

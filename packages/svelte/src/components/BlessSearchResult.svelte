@@ -1,0 +1,65 @@
+<script module lang="ts">
+  export interface BlessSearchResultProps {
+    title: string;
+    href: string;
+    snippet?: string;
+    /** the words to mark in the title and the snippet */
+    query?: string | string[];
+    /** for example "Help article" or "PDF" */
+    kind?: string;
+    /** the date as text */
+    date?: string;
+    class?: string;
+    [key: string]: unknown;
+  }
+</script>
+
+<script lang="ts">
+  import "@blessing-ui/core/styles/components/BlessSearchResult.css";
+  import BlessHighlight from "./BlessHighlight.svelte";
+
+  let {
+    title,
+    href,
+    snippet,
+    query,
+    kind,
+    date,
+    class: className = "",
+    ...rest
+  }: BlessSearchResultProps = $props();
+
+  const crumbs = $derived.by(() => {
+    try {
+      const u = new URL(href, "https://x.invalid");
+      const host = u.host === "x.invalid" ? "" : u.host.replace(/^www\./, "");
+      return [host, ...u.pathname.split("/").filter(Boolean).map(decodeURIComponent)]
+        .filter(Boolean)
+        .join(" › ");
+    } catch {
+      return href;
+    }
+  });
+</script>
+
+<article class={["bless-result", className].filter(Boolean).join(" ")} {...rest}>
+  <div class="bless-result__where">
+    {#if kind}
+      <span class="bless-result__kind">{kind}</span>
+    {/if}
+    <span class="bless-result__url">{crumbs}</span>
+  </div>
+  <h3 class="bless-result__title">
+    <a {href}><BlessHighlight text={title} {query} /></a>
+  </h3>
+  {#if snippet || date}
+    <div class="bless-result__snippet">
+      {#if date}
+        <span class="bless-result__date">{date} — </span>
+      {/if}
+      {#if snippet}
+        <BlessHighlight text={snippet} {query} />
+      {/if}
+    </div>
+  {/if}
+</article>

@@ -1,0 +1,73 @@
+<script module lang="ts">
+  import type { Snippet } from "svelte";
+
+  export interface BlessStreamingTextProps {
+    /** all the text that has come in so far; it grows as parts arrive */
+    text: string;
+    /** the last part came in: the caret goes away and screen readers read the text */
+    done?: boolean;
+    /** letters a second, to show the text at an even pace between parts; 0 shows each part at once */
+    pace?: number;
+    class?: string;
+    children?: Snippet<[{ text: string }]>;
+    [key: string]: unknown;
+  }
+</script>
+
+<script lang="ts">
+  import "@blessing-ui/core/styles/components/BlessStreamingText.css";
+  import { reducedMotion } from "../runes/useMedia.svelte";
+
+  let {
+    text,
+    done = false,
+    pace = 0,
+    class: className = "",
+    children,
+    ...rest
+  }: BlessStreamingTextProps = $props();
+
+  let shown = $state(text);
+  let timer: ReturnType<typeof setInterval> | undefined;
+
+  const stop = () => {
+    clearInterval(timer);
+    timer = undefined;
+  };
+
+  $effect(() => {
+    const t = text;
+    const d = done;
+    const p = pace;
+    if (!t.startsWith(shown)) shown = "";
+    if (!p || d || reducedMotion()) {
+      stop();
+      shown = t;
+      return;
+    }
+    if (timer) return;
+    const TICK = 30;
+    timer = setInterval(() => {
+      const want = text;
+      const step = Math.max(
+        1,
+        Math.round((pace * TICK) / 1000),
+        Math.ceil((want.length - shown.length) / 40),
+      );
+      shown = want.slice(0, shown.length + step);
+      if (shown.length >= want.length) stop();
+    }, TICK);
+    return stop;
+  });
+</script>
+
+<div class={["bless-streaming", className].filter(Boolean).join(" ")} aria-busy={!done} aria-live="polite" {...rest}>
+  {#if children}
+    {@render children({ text: shown })}
+  {:else}
+    {shown}
+  {/if}
+  {#if !done}
+    <span class="bless-streaming__caret" aria-hidden="true"></span>
+  {/if}
+</div>

@@ -1,0 +1,104 @@
+<script module lang="ts">
+  export interface BlessRatingProps {
+    max?: number;
+    name?: string;
+    label?: string;
+    readonly?: boolean;
+    disabled?: boolean;
+    size?: "sm" | "md" | "lg";
+    icon?: string;
+    value?: number;
+    onchange?: (value: number) => void;
+    class?: string;
+    [key: string]: unknown;
+  }
+</script>
+
+<script lang="ts">
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessRating.css";
+
+  let {
+    max = 5,
+    name: nameProp,
+    label = "Rating",
+    readonly = false,
+    disabled = false,
+    size = "md",
+    icon = "★",
+    value = $bindable(0),
+    onchange,
+    class: className = "",
+    ...rest
+  }: BlessRatingProps = $props();
+
+  const uid = $props.id();
+  const name = () => nameProp ?? uid;
+  let hover = $state(0);
+
+  function pick(n: number) {
+    const next = value === n ? 0 : n;
+    value = next;
+    onchange?.(next);
+  }
+</script>
+
+{#if readonly}
+  <span
+    class={["bless-rating", "bless-rating--readonly", `bless-rating--${size}`, className]
+      .filter(Boolean)
+      .join(" ")}
+    role="img"
+    aria-label={`${label}: ${value} of ${max}`}
+    {...rest}
+  >
+    {#each Array.from({ length: max }, (_, i) => i + 1) as n (n)}
+      <span
+        class={["bless-rating__star", n <= value ? "bless-rating__star--on" : ""]
+          .filter(Boolean)
+          .join(" ")}
+        aria-hidden="true">{icon}</span
+      >
+    {/each}
+  </span>
+{:else}
+  <fieldset
+    class={[
+      "bless-rating",
+      `bless-rating--${size}`,
+      disabled ? "bless-rating--disabled" : "",
+      className,
+    ]
+      .filter(Boolean)
+      .join(" ")}
+    {disabled}
+    onmouseleave={() => (hover = 0)}
+    {...rest}
+  >
+    <legend class="bless-rating__legend bless-sr">{label}</legend>
+    {#each Array.from({ length: max }, (_, i) => i + 1) as n (n)}
+      <label
+        class={[
+          "bless-rating__star",
+          !hover && n <= value ? "bless-rating__star--on" : "",
+          hover && n <= hover ? "bless-rating__star--preview" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+        onmouseenter={() => (hover = n)}
+      >
+        <input
+          class="bless-rating__input"
+          type="radio"
+          name={name()}
+          value={n}
+          checked={value === n}
+          aria-label={`${n} of ${max}`}
+          onchange={() => pick(n)}
+          onclick={() => value === n && pick(n)}
+        />
+        <span aria-hidden="true">{icon}</span>
+      </label>
+    {/each}
+  </fieldset>
+{/if}

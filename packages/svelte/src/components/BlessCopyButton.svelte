@@ -1,0 +1,80 @@
+<script module lang="ts">
+  import type { Snippet } from "svelte";
+
+  export interface BlessCopyButtonLabels {
+    copy: string;
+    copied: string;
+    copiedLive: string;
+  }
+
+  export interface BlessCopyButtonProps {
+    /** the text to copy */
+    value: string;
+    variant?: "solid" | "outline" | "ghost";
+    size?: "sm" | "md" | "lg";
+    /** ms the "Copied" state stays */
+    timeout?: number;
+    labels?: Partial<BlessCopyButtonLabels>;
+    oncopy?: (value: string) => void;
+    children?: Snippet<[{ copied: boolean }]>;
+    class?: string;
+    [key: string]: unknown;
+  }
+</script>
+
+<script lang="ts">
+  import "@blessing-ui/core/styles/components/BlessCopyButton.css";
+  import "@blessing-ui/core/styles/sr.css";
+  import { copyText } from "@blessing-ui/core/utils/copyText";
+  import { useLabelPack } from "../runes/useLabels.svelte";
+  import BlessButton from "./BlessButton.svelte";
+
+  let {
+    value,
+    variant = "outline",
+    size = "md",
+    timeout = 2000,
+    labels,
+    oncopy,
+    children,
+    class: className = "",
+    ...rest
+  }: BlessCopyButtonProps = $props();
+
+  const pack = useLabelPack("BlessCopyButton");
+  const text = $derived<BlessCopyButtonLabels>({
+    copy: "Copy",
+    copied: "Copied",
+    copiedLive: "Copied to clipboard",
+    ...(pack() as Partial<BlessCopyButtonLabels>),
+    ...labels,
+  });
+
+  let copied = $state(false);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  async function copy() {
+    await copyText(value);
+    oncopy?.(value);
+    copied = true;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      copied = false;
+    }, timeout);
+  }
+
+  $effect(() => () => clearTimeout(timer));
+</script>
+
+<span class={["bless-copy", className].filter(Boolean).join(" ")} {...rest}>
+  <BlessButton {variant} {size} onclick={copy}>
+    {#if children}
+      {@render children({ copied })}
+    {:else}
+      {copied ? text.copied : text.copy}
+    {/if}
+  </BlessButton>
+  <span class="bless-copy__live bless-sr" role="status" aria-live="polite">
+    {copied ? text.copiedLive : ""}
+  </span>
+</span>

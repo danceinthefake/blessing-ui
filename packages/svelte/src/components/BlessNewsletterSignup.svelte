@@ -1,0 +1,93 @@
+<script module lang="ts">
+  export interface BlessNewsletterSignupLabels {
+    label: string;
+    button: string;
+    done: string;
+    invalid: string;
+    privacy: string;
+    policy: string;
+  }
+
+  export interface BlessNewsletterSignupProps {
+    status?: "idle" | "loading" | "done";
+    error?: string;
+    privacyHref?: string;
+    email?: string;
+    labels?: Partial<BlessNewsletterSignupLabels>;
+    class?: string;
+    onsubscribe?: (email: string) => void;
+    [key: string]: unknown;
+  }
+</script>
+
+<script lang="ts">
+  import "@blessing-ui/core/styles/components/BlessNewsletterSignup.css";
+  import { useLabelPack } from "../runes/useLabels.svelte";
+  import BlessButton from "./BlessButton.svelte";
+  import BlessInput from "./BlessInput.svelte";
+
+  let {
+    status = "idle",
+    error,
+    privacyHref,
+    email = $bindable(""),
+    labels,
+    class: className = "",
+    onsubscribe,
+    ...rest
+  }: BlessNewsletterSignupProps = $props();
+
+  const pack = useLabelPack("BlessNewsletterSignup");
+  const text = $derived<BlessNewsletterSignupLabels>({
+    label: "Email address",
+    button: "Subscribe",
+    done: "Thanks! Check your inbox to confirm.",
+    invalid: "Enter an email address such as name@example.com.",
+    privacy: "One email a week. Leave at any time.",
+    policy: "Privacy policy",
+    ...(pack() as Partial<BlessNewsletterSignupLabels>),
+    ...labels,
+  });
+
+  let local = $state<string | undefined>();
+
+  function submit(e: Event) {
+    const input = (e.target as HTMLFormElement).querySelector("input");
+    if (!input) return;
+    if (!input.checkValidity()) {
+      local = text.invalid;
+      return;
+    }
+    local = undefined;
+    if (status !== "loading") onsubscribe?.(email.trim());
+  }
+</script>
+
+<div class={["bless-newsletter", className].filter(Boolean).join(" ")} {...rest}>
+  {#if status === "done"}
+    <p class="bless-newsletter__done" role="status">{text.done}</p>
+  {:else}
+    <form class="bless-newsletter__form" novalidate onsubmit={(e) => { e.preventDefault(); submit(e); }}>
+      <BlessInput
+        bind:value={email}
+        class="bless-newsletter__field"
+        type="email"
+        autocomplete="email"
+        required
+        aria-label={text.label}
+        placeholder={text.label}
+        error={local ?? error}
+        oninput={() => (local = undefined)}
+      />
+      <BlessButton type="submit" loading={status === "loading"}>{text.button}</BlessButton>
+    </form>
+  {/if}
+  {#if status !== "done"}
+    <p class="bless-newsletter__privacy">
+      {text.privacy}
+      {#if privacyHref}
+        <a href={privacyHref}>{text.policy}</a>
+      {/if}
+    </p>
+  {/if}
+</div>

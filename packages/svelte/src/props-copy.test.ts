@@ -9,7 +9,19 @@ const compDir = resolve(import.meta.dirname, "components");
  * State initialized directly from a prop in Svelte 5 does not update when the prop changes.
  * Any component that intentionally snapshots an initial prop into `$state(...)` must be listed here.
  */
-const ALLOWED_PROP_COPIES: Record<string, string> = {};
+const ALLOWED_PROP_COPIES: Record<string, string> = {
+  "BlessConsentBanner:ready": "The banner waits until storage is read, unless persistence is off.",
+  "BlessDateTimePicker:date": "The date field keeps its own text while an effect follows the model.",
+  "BlessDateTimePicker:time": "The time field keeps its own text while an effect follows the model.",
+  "BlessInputOTP:chars": "Cells stay editable while an effect copies a new model value in.",
+  "BlessMeasureConverter:typed": "The typed amount stays local until the user commits a conversion.",
+  "BlessRangeCalendar:shown": "The visible month starts from the selected range and then moves on its own.",
+  "BlessReasoning:shown": "The panel starts open from the streaming flag and then follows the user.",
+  "BlessRequestInspector:tab": "The inspector opens on the response tab.",
+  "BlessStreamingText:shown":
+    "The visible text catches up to the incoming text at the configured pace.",
+  "BlessTreeTable:local": "Expanded rows start from defaultExpanded and then follow the user.",
+};
 
 it("every Svelte $state initialized from a prop has a documented reason", () => {
   const found: string[] = [];

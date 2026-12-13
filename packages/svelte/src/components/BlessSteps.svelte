@@ -1,0 +1,98 @@
+<script module lang="ts">
+  export interface BlessStep {
+    label: string;
+    description?: string;
+  }
+
+  export interface BlessStepsLabels {
+    go: (number: number, label: string) => string;
+  }
+
+  export interface BlessStepsProps {
+    steps: BlessStep[];
+    orientation?: "horizontal" | "vertical";
+    /** completed steps are buttons that emit select; "all" makes every step one */
+    clickable?: boolean | "all";
+    label?: string;
+    labels?: Partial<BlessStepsLabels>;
+    value?: number;
+    onselect?: (index: number) => void;
+    class?: string;
+    [key: string]: unknown;
+  }
+</script>
+
+<script lang="ts">
+  import "@blessing-ui/core/styles/components/BlessSteps.css";
+  import { useLabelPack } from "../runes/useLabels.svelte";
+
+  let {
+    steps,
+    orientation = "horizontal",
+    clickable,
+    label = "Progress",
+    labels,
+    value = $bindable(0),
+    onselect,
+    class: className = "",
+    ...rest
+  }: BlessStepsProps = $props();
+
+  const pack = useLabelPack("BlessSteps");
+  const text = $derived<BlessStepsLabels>({
+    go: (n: number, l: string) => `Go to step ${n}: ${l}`,
+    ...(pack() as Partial<BlessStepsLabels>),
+    ...labels,
+  });
+
+  function canGo(i: number): boolean {
+    return clickable === "all" ? i !== value : !!clickable && i < value;
+  }
+
+  function selectStep(i: number) {
+    value = i;
+    onselect?.(i);
+  }
+</script>
+
+<ol
+  role="list"
+  class={["bless-steps", `bless-steps--${orientation}`, className].filter(Boolean).join(" ")}
+  aria-label={label}
+  {...rest}
+>
+  {#each steps as s, i (s.label)}
+    {@const interactive = canGo(i)}
+    <li
+      class={[
+        "bless-steps__item",
+        i < value ? "bless-steps__item--done" : "",
+        i === value ? "bless-steps__item--current" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      aria-current={i === value ? "step" : undefined}
+    >
+      {#if interactive}
+        <button
+          type="button"
+          class="bless-steps__marker"
+          aria-label={text.go(i + 1, s.label)}
+          onclick={() => selectStep(i)}
+        >
+          <span aria-hidden="true">{i < value ? "✓" : i + 1}</span>
+        </button>
+      {:else}
+        <div class="bless-steps__marker">
+          <span aria-hidden="true">{i < value ? "✓" : i + 1}</span>
+        </div>
+      {/if}
+      <span class="bless-steps__text">
+        <span class="bless-steps__label">{s.label}</span>
+        {#if s.description}
+          <span class="bless-steps__desc">{s.description}</span>
+        {/if}
+      </span>
+    </li>
+  {/each}
+</ol>

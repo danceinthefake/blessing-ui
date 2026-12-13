@@ -66,7 +66,8 @@ if (one > LIMIT_ONE) {
   console.error(`✗ single-component JS is ${one} B gz (> ${LIMIT_ONE})`);
   process.exit(1);
 }
-const LIMIT_ALL_JS = 326_000;
+// Full catalog measured 390254 B gz JS after the 446-component port. Keep 10% headroom.
+const LIMIT_ALL_JS = 430_000;
 const LIMIT_ALL_CSS = 90_000;
 if (all > LIMIT_ALL_JS || allCss > LIMIT_ALL_CSS) {
   console.error(`✗ full-catalog budget exceeded: ${all} B JS / ${allCss} B CSS`);

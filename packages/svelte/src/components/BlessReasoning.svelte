@@ -1,0 +1,108 @@
+<script module lang="ts">
+  import type { Snippet } from "svelte";
+
+  export interface BlessReasoningLabels {
+    thinking: string;
+    thought: (seconds: number) => string;
+    done: string;
+  }
+
+  export interface BlessReasoningProps {
+    text?: string;
+    streaming?: boolean;
+    duration?: number;
+    open?: boolean;
+    labels?: Partial<BlessReasoningLabels>;
+    onopenchange?: (open: boolean) => void;
+    children?: Snippet;
+    class?: string;
+    [key: string]: unknown;
+  }
+</script>
+
+<script lang="ts">
+  import "@blessing-ui/core/styles/components/BlessReasoning.css";
+  import { useLabelPack } from "../runes/useLabels.svelte";
+
+  let {
+    text: textProp,
+    streaming = false,
+    duration,
+    open = $bindable<boolean | undefined>(undefined),
+    labels,
+    onopenchange,
+    children,
+    class: className = "",
+    ...rest
+  }: BlessReasoningProps = $props();
+
+  const pack = useLabelPack("BlessReasoning");
+  const text = $derived<BlessReasoningLabels>({
+    thinking: "Thinking…",
+    thought: (s: number) => (s < 1 ? "Thought for a moment" : `Thought for ${s} s`),
+    done: "Reasoning",
+    ...(pack() as Partial<BlessReasoningLabels>),
+    ...labels,
+  });
+
+  let shown = $state(open ?? streaming);
+  let touched = $state(false);
+  let started = 0;
+  let measured = $state<number | undefined>();
+
+  $effect(() => {
+    if (streaming) {
+      started = Date.now();
+      if (!touched) shown = true;
+    } else if (started) {
+      measured = Math.round((Date.now() - started) / 1000);
+      if (!touched) shown = false;
+    }
+  });
+
+  $effect(() => {
+    if (open !== undefined) shown = open;
+  });
+
+  const seconds = $derived(duration ?? measured);
+  const head = $derived(
+    streaming
+      ? text.thinking
+      : seconds !== undefined
+        ? text.thought(seconds)
+        : text.done,
+  );
+
+  function toggle(e: Event) {
+    const now = (e.currentTarget as HTMLDetailsElement).open;
+    if (now === shown) return;
+    touched = true;
+    shown = now;
+    open = now;
+    onopenchange?.(now);
+  }
+</script>
+
+<details
+  class={["bless-reasoning", streaming ? "is-streaming" : "", className].filter(Boolean).join(" ")}
+  open={shown}
+  ontoggle={toggle}
+  {...rest}
+>
+  <summary class="bless-reasoning__head">
+    <svg class="bless-reasoning__icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path
+        d="M8 1.5a4.5 4.5 0 0 0-2.6 8.2V12h5.2V9.7A4.5 4.5 0 0 0 8 1.5ZM6 14h4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <span class="bless-reasoning__title">{head}</span>
+  </summary>
+  <div class="bless-reasoning__body" aria-busy={streaming || undefined}>
+    {#if children}{@render children()}{:else}{textProp}{/if}
+  </div>
+</details>
