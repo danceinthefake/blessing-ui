@@ -4,7 +4,7 @@ import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const root = resolve(__dirname, "..");
+const root = resolve(__dirname, "../../..");
 const ls = (glob: string) =>
   execSync(`git ls-files "${glob}"`, { cwd: root }).toString().trim().split("\n");
 const read = (f: string) => readFileSync(resolve(root, f), "utf8");

@@ -16,5 +16,12 @@
       "blessing-ui/style.css": ["./src/style.css"]
     }
   },
-  "include": ["src", "src/**/*.vue", "docs/demos", "docs/blocks", "docs/.vitepress/theme", "vite.config.ts"]
+  "include": [
+    "src",
+    "src/**/*.vue",
+    "../../docs/demos",
+    "../../docs/blocks",
+    "../../docs/.vitepress/theme",
+    "vite.config.ts"
+  ]
 }

@@ -1,0 +1,105 @@
+{
+  "name": "@blessing-ui/vue",
+  "version": "0.14.0",
+  "description": "Blessing UI (frozen Vue 3.5 package) — Warm paper, quiet ink, told like a story.",
+  "keywords": [
+    "components",
+    "design-system",
+    "design-tokens",
+    "ui",
+    "vue",
+    "vue3"
+  ],
+  "homepage": "https://ui.blessing.id",
+  "bugs": "https://github.com/danceinthefake/blessing-ui/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danceinthefake/blessing-ui.git",
+    "directory": "packages/vue"
+  },
+  "bin": {
+    "blessing-ui": "./bin/blessing-ui.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "tokens.css"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "./dist/index.js"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./resolver": {
+      "types": "./dist/resolver.d.ts",
+      "import": "./dist/resolver.js"
+    },
+    "./nuxt": {
+      "types": "./dist/nuxt.d.ts",
+      "import": "./dist/nuxt.js"
+    },
+    "./style.css": "./dist/blessing-ui.css",
+    "./tokens.css": "./tokens.css",
+    "./components/*": {
+      "types": "./dist/components/*.vue.d.ts",
+      "import": "./dist/components/*.js"
+    }
+  },
+  "scripts": {
+    "build": "vue-tsc --noEmit && vite build && node scripts/postbuild.mjs",
+    "build:fast": "vite build && node scripts/postbuild.mjs",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "devDependencies": {
+    "@nuxt/kit": "4.6.4",
+    "@nuxt/schema": "4.6.4",
+    "@tiptap/pm": "^3.33.1",
+    "@tiptap/starter-kit": "^3.33.1",
+    "@tiptap/vue-3": "^3.33.1",
+    "@types/node": "^26.6.6",
+    "@unovis/ts": "^1.8.1",
+    "@unovis/vue": "^1.8.1",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/test-utils": "^2.5.1",
+    "jsdom": "^31.0.1",
+    "marked": "^18.2.0",
+    "typescript": "^6.0.3",
+    "uqr": "^0.1.3",
+    "vite": "^8.3.8",
+    "vite-plugin-dts": "^5.1.2",
+    "vitepress": "^1.6.4",
+    "vitest": "^5.1.0",
+    "vue": "^3.5.45",
+    "vue-tsc": "^3.3.14"
+  },
+  "peerDependencies": {
+    "@nuxt/kit": "^3.15 || ^4",
+    "@tiptap/vue-3": "^3",
+    "marked": "^18",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@tiptap/vue-3": {
+      "optional": true
+    },
+    "@nuxt/kit": {
+      "optional": true
+    },
+    "marked": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

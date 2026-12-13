@@ -48,8 +48,8 @@ console.log(
   `postbuild: linked ${linked} component stylesheets, wrote dist/blessing-ui.css (${(all.join("\n").length / 1024).toFixed(0)} KB)`,
 );
 // 6. ship the blocks for `npx blessing-ui add` (meta.ts is docs-only; blocks.json is the list)
-cpSync("docs/blocks", join(dist, "blocks"), {
+cpSync("../../docs/blocks", join(dist, "blocks"), {
   recursive: true,
   filter: (p) => !p.endsWith(".md") && !p.endsWith("meta.ts"),
 });
-cpSync("docs/.vitepress/blocks.json", join(dist, "blocks/blocks.json"));
+cpSync("../../docs/.vitepress/blocks.json", join(dist, "blocks/blocks.json"));

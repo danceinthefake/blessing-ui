@@ -6,13 +6,13 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
-const checker = createChecker(resolve(root, "tsconfig.json"), {
+const checker = createChecker(resolve(root, "packages/vue/tsconfig.json"), {
   forceUseTs: true,
   printer: { newLine: 1 },
   schema: { ignore: ["HTMLElement", "Element", "Node"] },
 });
 
-const dir = resolve(root, "src/components");
+const dir = resolve(root, "packages/vue/src/components");
 const out: Record<string, unknown> = {};
 const clean = (s: string) => s.replace(/^\s*\*\s?/gm, "").trim();
 

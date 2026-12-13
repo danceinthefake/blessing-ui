@@ -13,7 +13,7 @@ const componentSidebar = groups.map((g) => ({
     .map((i) => ({ text: i.name.replace(/^Bless/, ""), link: `/components/${i.slug}` })),
 }));
 
-const src = (p: string) => fileURLToPath(new URL(`../../src/${p}`, import.meta.url));
+const src = (p: string) => fileURLToPath(new URL(`../../packages/vue/src/${p}`, import.meta.url));
 
 export default defineConfig({
   title: "Blessing UI",

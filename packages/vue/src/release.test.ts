@@ -8,7 +8,7 @@ import {
   parseVersion,
   promoteChangelog,
   updatePackageVersion,
-} from "../scripts/release-lib.mjs";
+} from "../../../scripts/release-lib.mjs";
 
 describe("release-lib", () => {
   it("parses, compares, and bumps semver versions", () => {

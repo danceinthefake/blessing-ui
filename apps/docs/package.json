@@ -1,0 +1,23 @@
+{
+  "name": "docs",
+  "version": "1.0.0-alpha.0",
+  "private": true,
+  "description": "Astro Starlight documentation site for Blessing UI.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@blessing-ui/core": "workspace:*",
+    "@types/node": "^26.6.6",
+    "blessing-ui": "workspace:*",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

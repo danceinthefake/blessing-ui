@@ -7,8 +7,7 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import { BlessHeatmapCalendar } from "blessing-ui";
-import { addDays, toISO } from "../../src/composables/date";
+import { addDays, BlessHeatmapCalendar, toISO } from "blessing-ui";
 
 // a made-up year: quiet weekends, a busy stretch, some empty weeks
 const end = "2026-10-02";

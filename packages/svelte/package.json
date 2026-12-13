@@ -1,0 +1,42 @@
+{
+  "name": "blessing-ui",
+  "version": "1.0.0-alpha.0",
+  "description": "Blessing UI — Warm paper, quiet ink, told like a story. Svelte 5 component library with three moods and six palettes.",
+  "keywords": [
+    "components",
+    "design-system",
+    "design-tokens",
+    "svelte",
+    "svelte5",
+    "ui"
+  ],
+  "homepage": "https://ui.blessing.id",
+  "bugs": "https://github.com/danceinthefake/blessing-ui/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danceinthefake/blessing-ui.git",
+    "directory": "packages/svelte"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@blessing-ui/core": "workspace:*",
+    "@types/node": "^26.6.6",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}
