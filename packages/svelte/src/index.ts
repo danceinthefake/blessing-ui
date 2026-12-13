@@ -621,6 +621,7 @@ export { default as BlessRecordHeader } from "./components/BlessRecordHeader.sve
 export type { BlessRecordHeaderProps } from "./components/BlessRecordHeader.svelte";
 export { default as BlessRecurrencePicker } from "./components/BlessRecurrencePicker.svelte";
 export type { BlessRecurrencePickerProps } from "./components/BlessRecurrencePicker.svelte";
+export { toRRule } from "./components/BlessRecurrencePicker.svelte";
 export { default as BlessRelatedArticles } from "./components/BlessRelatedArticles.svelte";
 export type { BlessRelatedArticlesProps } from "./components/BlessRelatedArticles.svelte";
 export { default as BlessRelativeTime } from "./components/BlessRelativeTime.svelte";
@@ -894,6 +895,11 @@ export { default as BlessWorkoutLog } from "./components/BlessWorkoutLog.svelte"
 export type { BlessWorkoutLogProps } from "./components/BlessWorkoutLog.svelte";
 export { default as BlessWorldClock } from "./components/BlessWorldClock.svelte";
 export type { BlessWorldClockProps } from "./components/BlessWorldClock.svelte";
+export { stockState } from "./components/BlessStockLevels.svelte";
+export type { BlessStockItem, BlessStockState } from "./components/BlessStockLevels.svelte";
+export { invoiceTotals } from "./components/BlessInvoice.svelte";
+export type { BlessInvoiceLine, BlessInvoiceParty, BlessInvoiceStatus } from "./components/BlessInvoice.svelte";
+export { luhn, cardBrand, formatCard } from "@blessing-ui/core/helpers/card";
 // Runes & Actions
 export { portal } from "./runes/portal";
 export { useTheme, blessPalettes, resetThemeState } from "./runes/useTheme.svelte";

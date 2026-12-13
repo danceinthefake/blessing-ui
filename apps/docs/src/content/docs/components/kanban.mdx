@@ -1,0 +1,25 @@
+---
+title: "Kanban"
+description: "Columns of cards, drag between columns, WIP limits"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import KanbanBasic from "../../../demos/KanbanBasic.svelte";
+import KanbanBasicSrc from "../../../demos/KanbanBasic.svelte?raw";
+
+<p class="bless-lead">Columns of cards, drag between columns, WIP limits</p>
+
+<Demo title="Basic" code={KanbanBasicSrc}>
+  <KanbanBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessKanban } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessKanban" />

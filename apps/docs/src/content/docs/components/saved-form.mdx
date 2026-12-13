@@ -1,0 +1,25 @@
+---
+title: "SavedForm"
+description: "A long form that keeps a draft"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SavedFormBasic from "../../../demos/SavedFormBasic.svelte";
+import SavedFormBasicSrc from "../../../demos/SavedFormBasic.svelte?raw";
+
+<p class="bless-lead">A long form that keeps a draft</p>
+
+<Demo title="Basic" code={SavedFormBasicSrc}>
+  <SavedFormBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSavedForm } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSavedForm" />

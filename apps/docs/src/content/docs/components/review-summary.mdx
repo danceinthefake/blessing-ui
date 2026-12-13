@@ -1,0 +1,25 @@
+---
+title: "ReviewSummary"
+description: "The average stars and a bar for each level"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ReviewSummaryBasic from "../../../demos/ReviewSummaryBasic.svelte";
+import ReviewSummaryBasicSrc from "../../../demos/ReviewSummaryBasic.svelte?raw";
+
+<p class="bless-lead">The average stars and a bar for each level</p>
+
+<Demo title="Basic" code={ReviewSummaryBasicSrc}>
+  <ReviewSummaryBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessReviewSummary } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessReviewSummary" />

@@ -1,0 +1,25 @@
+---
+title: "SceneButtons"
+description: "Buttons that set many devices at once"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SceneButtonsBasic from "../../../demos/SceneButtonsBasic.svelte";
+import SceneButtonsBasicSrc from "../../../demos/SceneButtonsBasic.svelte?raw";
+
+<p class="bless-lead">Buttons that set many devices at once</p>
+
+<Demo title="Basic" code={SceneButtonsBasicSrc}>
+  <SceneButtonsBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSceneButtons } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSceneButtons" />

@@ -1,0 +1,31 @@
+---
+title: "Accordion"
+description: "Collapsibles, one open at a time"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import AccordionBasic from "../../../demos/AccordionBasic.svelte";
+import AccordionBasicSrc from "../../../demos/AccordionBasic.svelte?raw";
+
+<p class="bless-lead">Collapsibles, one open at a time</p>
+
+<Demo title="Basic" code={AccordionBasicSrc}>
+  <AccordionBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessAccordion, BlessAccordionItem } from "blessing-ui";
+```
+
+## API
+
+### Accordion
+
+<PropsTable name="BlessAccordion" />
+
+### AccordionItem
+
+<PropsTable name="BlessAccordionItem" />

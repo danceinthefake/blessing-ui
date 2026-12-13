@@ -1,0 +1,25 @@
+---
+title: "Fieldset"
+description: "Legend group, toggleable"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import FieldsetBasic from "../../../demos/FieldsetBasic.svelte";
+import FieldsetBasicSrc from "../../../demos/FieldsetBasic.svelte?raw";
+
+<p class="bless-lead">Legend group, toggleable</p>
+
+<Demo title="Basic" code={FieldsetBasicSrc}>
+  <FieldsetBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessFieldset } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessFieldset" />

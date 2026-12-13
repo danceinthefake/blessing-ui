@@ -1,0 +1,25 @@
+---
+title: "Table"
+description: "Typed table, stacks on mobile"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TableBasic from "../../../demos/TableBasic.svelte";
+import TableBasicSrc from "../../../demos/TableBasic.svelte?raw";
+
+<p class="bless-lead">Typed table, stacks on mobile</p>
+
+<Demo title="Basic" code={TableBasicSrc}>
+  <TableBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTable } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTable" />

@@ -1,0 +1,25 @@
+---
+title: "Link"
+description: "Text link, always underlined; router-aware"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import LinkBasic from "../../../demos/LinkBasic.svelte";
+import LinkBasicSrc from "../../../demos/LinkBasic.svelte?raw";
+
+<p class="bless-lead">Text link, always underlined; router-aware</p>
+
+<Demo title="Basic" code={LinkBasicSrc}>
+  <LinkBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessLink } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessLink" />

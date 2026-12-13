@@ -1,0 +1,25 @@
+---
+title: "Waffle"
+description: "Parts of a whole as a grid of 100 squares"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import WaffleBasic from "../../../demos/WaffleBasic.svelte";
+import WaffleBasicSrc from "../../../demos/WaffleBasic.svelte?raw";
+
+<p class="bless-lead">Parts of a whole as a grid of 100 squares</p>
+
+<Demo title="Basic" code={WaffleBasicSrc}>
+  <WaffleBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessWaffle } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessWaffle" />

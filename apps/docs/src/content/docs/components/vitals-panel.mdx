@@ -1,0 +1,25 @@
+---
+title: "VitalsPanel"
+description: "Body readings with the normal range"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import VitalsPanelBasic from "../../../demos/VitalsPanelBasic.svelte";
+import VitalsPanelBasicSrc from "../../../demos/VitalsPanelBasic.svelte?raw";
+
+<p class="bless-lead">Body readings with the normal range</p>
+
+<Demo title="Basic" code={VitalsPanelBasicSrc}>
+  <VitalsPanelBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessVitalsPanel } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessVitalsPanel" />

@@ -1,0 +1,25 @@
+---
+title: "ProductCard"
+description: "A product with image, price, rating, add"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ProductCardBasic from "../../../demos/ProductCardBasic.svelte";
+import ProductCardBasicSrc from "../../../demos/ProductCardBasic.svelte?raw";
+
+<p class="bless-lead">A product with image, price, rating, add</p>
+
+<Demo title="Basic" code={ProductCardBasicSrc}>
+  <ProductCardBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessProductCard } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessProductCard" />

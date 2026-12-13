@@ -1,0 +1,25 @@
+---
+title: "Knob"
+description: "Rotary dial on a native range input"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import KnobBasic from "../../../demos/KnobBasic.svelte";
+import KnobBasicSrc from "../../../demos/KnobBasic.svelte?raw";
+
+<p class="bless-lead">Rotary dial on a native range input</p>
+
+<Demo title="Basic" code={KnobBasicSrc}>
+  <KnobBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessKnob } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessKnob" />

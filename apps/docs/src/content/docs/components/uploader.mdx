@@ -1,0 +1,25 @@
+---
+title: "Uploader"
+description: "Queue, progress, cancel — XHR or your own"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import UploaderBasic from "../../../demos/UploaderBasic.svelte";
+import UploaderBasicSrc from "../../../demos/UploaderBasic.svelte?raw";
+
+<p class="bless-lead">Queue, progress, cancel — XHR or your own</p>
+
+<Demo title="Basic" code={UploaderBasicSrc}>
+  <UploaderBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessUploader } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessUploader" />

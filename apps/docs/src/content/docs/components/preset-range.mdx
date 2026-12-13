@@ -1,0 +1,25 @@
+---
+title: "PresetRange"
+description: "A date range with presets next to a calendar"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PresetRangeBasic from "../../../demos/PresetRangeBasic.svelte";
+import PresetRangeBasicSrc from "../../../demos/PresetRangeBasic.svelte?raw";
+
+<p class="bless-lead">A date range with presets next to a calendar</p>
+
+<Demo title="Basic" code={PresetRangeBasicSrc}>
+  <PresetRangeBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPresetRange } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPresetRange" />

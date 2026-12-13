@@ -1,0 +1,25 @@
+---
+title: "IncidentTimeline"
+description: "The updates of an incident with states and times"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import IncidentTimelineBasic from "../../../demos/IncidentTimelineBasic.svelte";
+import IncidentTimelineBasicSrc from "../../../demos/IncidentTimelineBasic.svelte?raw";
+
+<p class="bless-lead">The updates of an incident with states and times</p>
+
+<Demo title="Basic" code={IncidentTimelineBasicSrc}>
+  <IncidentTimelineBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessIncidentTimeline } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessIncidentTimeline" />

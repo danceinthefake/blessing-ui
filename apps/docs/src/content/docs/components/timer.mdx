@@ -1,0 +1,25 @@
+---
+title: "Timer"
+description: "Countdown, stopwatch and interval timer"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TimerBasic from "../../../demos/TimerBasic.svelte";
+import TimerBasicSrc from "../../../demos/TimerBasic.svelte?raw";
+
+<p class="bless-lead">Countdown, stopwatch and interval timer</p>
+
+<Demo title="Basic" code={TimerBasicSrc}>
+  <TimerBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTimer } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTimer" />

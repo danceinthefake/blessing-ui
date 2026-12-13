@@ -1,0 +1,25 @@
+---
+title: "ColorSwatches"
+description: "A set of ready colors, to pick one"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ColorSwatchesBasic from "../../../demos/ColorSwatchesBasic.svelte";
+import ColorSwatchesBasicSrc from "../../../demos/ColorSwatchesBasic.svelte?raw";
+
+<p class="bless-lead">A set of ready colors, to pick one</p>
+
+<Demo title="Basic" code={ColorSwatchesBasicSrc}>
+  <ColorSwatchesBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessColorSwatches } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessColorSwatches" />

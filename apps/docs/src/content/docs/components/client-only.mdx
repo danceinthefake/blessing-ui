@@ -1,0 +1,25 @@
+---
+title: "ClientOnly"
+description: "Render only in the browser"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ClientOnlyBasic from "../../../demos/ClientOnlyBasic.svelte";
+import ClientOnlyBasicSrc from "../../../demos/ClientOnlyBasic.svelte?raw";
+
+<p class="bless-lead">Render only in the browser</p>
+
+<Demo title="Basic" code={ClientOnlyBasicSrc}>
+  <ClientOnlyBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessClientOnly } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessClientOnly" />

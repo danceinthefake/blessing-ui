@@ -1,0 +1,25 @@
+---
+title: "Thermostat"
+description: "A dial for the target temperature"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ThermostatBasic from "../../../demos/ThermostatBasic.svelte";
+import ThermostatBasicSrc from "../../../demos/ThermostatBasic.svelte?raw";
+
+<p class="bless-lead">A dial for the target temperature</p>
+
+<Demo title="Basic" code={ThermostatBasicSrc}>
+  <ThermostatBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessThermostat } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessThermostat" />

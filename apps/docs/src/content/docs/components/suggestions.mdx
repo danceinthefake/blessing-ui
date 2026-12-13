@@ -1,0 +1,25 @@
+---
+title: "Suggestions"
+description: "Ready prompts as a row of chips"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SuggestionsBasic from "../../../demos/SuggestionsBasic.svelte";
+import SuggestionsBasicSrc from "../../../demos/SuggestionsBasic.svelte?raw";
+
+<p class="bless-lead">Ready prompts as a row of chips</p>
+
+<Demo title="Basic" code={SuggestionsBasicSrc}>
+  <SuggestionsBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSuggestions } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSuggestions" />

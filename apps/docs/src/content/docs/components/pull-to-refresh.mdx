@@ -1,0 +1,25 @@
+---
+title: "PullToRefresh"
+description: "Drag down to reload"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PullToRefreshBasic from "../../../demos/PullToRefreshBasic.svelte";
+import PullToRefreshBasicSrc from "../../../demos/PullToRefreshBasic.svelte?raw";
+
+<p class="bless-lead">Drag down to reload</p>
+
+<Demo title="Basic" code={PullToRefreshBasicSrc}>
+  <PullToRefreshBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPullToRefresh } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPullToRefresh" />

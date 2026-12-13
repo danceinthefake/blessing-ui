@@ -1,0 +1,25 @@
+---
+title: "EligibilityCheck"
+description: "Questions that lead to a result"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import EligibilityCheckBasic from "../../../demos/EligibilityCheckBasic.svelte";
+import EligibilityCheckBasicSrc from "../../../demos/EligibilityCheckBasic.svelte?raw";
+
+<p class="bless-lead">Questions that lead to a result</p>
+
+<Demo title="Basic" code={EligibilityCheckBasicSrc}>
+  <EligibilityCheckBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessEligibilityCheck } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessEligibilityCheck" />

@@ -1,0 +1,25 @@
+---
+title: "Candlestick"
+description: "Open, high, low and close of each period"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import CandlestickBasic from "../../../demos/CandlestickBasic.svelte";
+import CandlestickBasicSrc from "../../../demos/CandlestickBasic.svelte?raw";
+
+<p class="bless-lead">Open, high, low and close of each period</p>
+
+<Demo title="Basic" code={CandlestickBasicSrc}>
+  <CandlestickBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessCandlestick } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessCandlestick" />

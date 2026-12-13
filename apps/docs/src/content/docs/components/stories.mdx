@@ -1,0 +1,25 @@
+---
+title: "Stories"
+description: "Story rings and a timed viewer"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import StoriesBasic from "../../../demos/StoriesBasic.svelte";
+import StoriesBasicSrc from "../../../demos/StoriesBasic.svelte?raw";
+
+<p class="bless-lead">Story rings and a timed viewer</p>
+
+<Demo title="Basic" code={StoriesBasicSrc}>
+  <StoriesBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessStories } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessStories" />

@@ -1,0 +1,25 @@
+---
+title: "InputOTP"
+description: "One-time code cells"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import InputOTPBasic from "../../../demos/InputOTPBasic.svelte";
+import InputOTPBasicSrc from "../../../demos/InputOTPBasic.svelte?raw";
+
+<p class="bless-lead">One-time code cells</p>
+
+<Demo title="Basic" code={InputOTPBasicSrc}>
+  <InputOTPBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessInputOTP } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessInputOTP" />

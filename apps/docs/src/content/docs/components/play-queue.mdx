@@ -1,0 +1,25 @@
+---
+title: "PlayQueue"
+description: "The next tracks in order"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PlayQueueBasic from "../../../demos/PlayQueueBasic.svelte";
+import PlayQueueBasicSrc from "../../../demos/PlayQueueBasic.svelte?raw";
+
+<p class="bless-lead">The next tracks in order</p>
+
+<Demo title="Basic" code={PlayQueueBasicSrc}>
+  <PlayQueueBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPlayQueue } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPlayQueue" />

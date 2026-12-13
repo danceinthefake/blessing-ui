@@ -1,0 +1,18 @@
+---
+title: Release
+description: Blu-ray and CD release cards with cover, price, date, and a purchase button, soonest first. The grid reflows on phones.
+sidebar:
+  order: 5
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">Blu-ray and CD release cards with cover, price, date, and a purchase button, soonest first. The grid reflows on phones.</p>
+
+<BlockDemo height="480px" frame="/blocks/release-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add release` to copy the folder to `src/features/release/`. A SvelteKit app uses `src/lib/features/release/`. Then render `index.svelte` from a page. The arrays at the top of index.svelte are where your data goes.
+
+The parts on this page are BlessSection, BlessCard, BlessAspectRatio, BlessBadge, BlessButton, BlessText, BlessDataView.

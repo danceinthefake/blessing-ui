@@ -1,0 +1,25 @@
+---
+title: "RecurrencePicker"
+description: "A rule that repeats, in one sentence"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import RecurrencePickerBasic from "../../../demos/RecurrencePickerBasic.svelte";
+import RecurrencePickerBasicSrc from "../../../demos/RecurrencePickerBasic.svelte?raw";
+
+<p class="bless-lead">A rule that repeats, in one sentence</p>
+
+<Demo title="Basic" code={RecurrencePickerBasicSrc}>
+  <RecurrencePickerBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessRecurrencePicker } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessRecurrencePicker" />

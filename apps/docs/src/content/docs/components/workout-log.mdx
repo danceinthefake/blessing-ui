@@ -1,0 +1,25 @@
+---
+title: "WorkoutLog"
+description: "Sets with weight and reps, and last time"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import WorkoutLogBasic from "../../../demos/WorkoutLogBasic.svelte";
+import WorkoutLogBasicSrc from "../../../demos/WorkoutLogBasic.svelte?raw";
+
+<p class="bless-lead">Sets with weight and reps, and last time</p>
+
+<Demo title="Basic" code={WorkoutLogBasicSrc}>
+  <WorkoutLogBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessWorkoutLog } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessWorkoutLog" />

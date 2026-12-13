@@ -1,0 +1,25 @@
+---
+title: "InfiniteScroll"
+description: "Load more at the end"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import InfiniteScrollBasic from "../../../demos/InfiniteScrollBasic.svelte";
+import InfiniteScrollBasicSrc from "../../../demos/InfiniteScrollBasic.svelte?raw";
+
+<p class="bless-lead">Load more at the end</p>
+
+<Demo title="Basic" code={InfiniteScrollBasicSrc}>
+  <InfiniteScrollBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessInfiniteScroll } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessInfiniteScroll" />

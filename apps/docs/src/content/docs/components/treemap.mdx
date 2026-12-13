@@ -1,0 +1,25 @@
+---
+title: "Treemap"
+description: "Part-to-whole rectangles with drill-down"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TreemapBasic from "../../../demos/TreemapBasic.svelte";
+import TreemapBasicSrc from "../../../demos/TreemapBasic.svelte?raw";
+
+<p class="bless-lead">Part-to-whole rectangles with drill-down</p>
+
+<Demo title="Basic" code={TreemapBasicSrc}>
+  <TreemapBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTreemap } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTreemap" />

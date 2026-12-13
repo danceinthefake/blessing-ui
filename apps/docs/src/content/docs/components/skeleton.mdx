@@ -1,0 +1,25 @@
+---
+title: "Skeleton"
+description: "Shimmer placeholder"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SkeletonBasic from "../../../demos/SkeletonBasic.svelte";
+import SkeletonBasicSrc from "../../../demos/SkeletonBasic.svelte?raw";
+
+<p class="bless-lead">Shimmer placeholder</p>
+
+<Demo title="Basic" code={SkeletonBasicSrc}>
+  <SkeletonBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSkeleton } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSkeleton" />

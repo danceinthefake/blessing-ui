@@ -1,0 +1,25 @@
+---
+title: "InputGroup"
+description: "Shared surface: addons + any control"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import InputGroupBasic from "../../../demos/InputGroupBasic.svelte";
+import InputGroupBasicSrc from "../../../demos/InputGroupBasic.svelte?raw";
+
+<p class="bless-lead">Shared surface: addons + any control</p>
+
+<Demo title="Basic" code={InputGroupBasicSrc}>
+  <InputGroupBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessInputGroup } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessInputGroup" />

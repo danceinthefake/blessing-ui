@@ -1,0 +1,25 @@
+---
+title: "CartDrawer"
+description: "The cart in a side panel with checkout"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import CartDrawerBasic from "../../../demos/CartDrawerBasic.svelte";
+import CartDrawerBasicSrc from "../../../demos/CartDrawerBasic.svelte?raw";
+
+<p class="bless-lead">The cart in a side panel with checkout</p>
+
+<Demo title="Basic" code={CartDrawerBasicSrc}>
+  <CartDrawerBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessCartDrawer } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessCartDrawer" />

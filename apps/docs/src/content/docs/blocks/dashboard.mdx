@@ -1,0 +1,18 @@
+---
+title: Dashboard
+description: Sidebar and toolbar shell with a stats row, a trend chart, and recent orders. On a phone, the sidebar becomes a strip that scrolls sideways.
+sidebar:
+  order: 10
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">Sidebar and toolbar shell with a stats row, a trend chart, and recent orders. On a phone, the sidebar becomes a strip that scrolls sideways.</p>
+
+<BlockDemo height="640px" frame="/blocks/dashboard-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add dashboard` to copy the folder to `src/features/dashboard/`. A SvelteKit app uses `src/lib/features/dashboard/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessGrid, BlessSidebarNav, BlessToolbar, BlessCard, BlessText, BlessChart, BlessTable, BlessBadge, BlessAvatar, BlessButton.

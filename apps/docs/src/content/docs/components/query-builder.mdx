@@ -1,0 +1,25 @@
+---
+title: "QueryBuilder"
+description: "Filter rules in nested all and any groups"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import QueryBuilderBasic from "../../../demos/QueryBuilderBasic.svelte";
+import QueryBuilderBasicSrc from "../../../demos/QueryBuilderBasic.svelte?raw";
+
+<p class="bless-lead">Filter rules in nested all and any groups</p>
+
+<Demo title="Basic" code={QueryBuilderBasicSrc}>
+  <QueryBuilderBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessQueryBuilder } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessQueryBuilder" />

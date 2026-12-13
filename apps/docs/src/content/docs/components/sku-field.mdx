@@ -1,0 +1,25 @@
+---
+title: "SkuField"
+description: "A barcode or SKU field for scanners"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SkuFieldBasic from "../../../demos/SkuFieldBasic.svelte";
+import SkuFieldBasicSrc from "../../../demos/SkuFieldBasic.svelte?raw";
+
+<p class="bless-lead">A barcode or SKU field for scanners</p>
+
+<Demo title="Basic" code={SkuFieldBasicSrc}>
+  <SkuFieldBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSkuField } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSkuField" />

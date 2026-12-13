@@ -1,0 +1,18 @@
+---
+title: Booking
+description: "Book a visit in two steps: a service, a day, and a free time, then your details. Closed days cannot be picked. If someone takes the time first, the block says so and goes back to the times."
+sidebar:
+  order: 31
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">Book a visit in two steps: a service, a day, and a free time, then your details. Closed days cannot be picked. If someone takes the time first, the block says so and goes back to the times.</p>
+
+<BlockDemo height="760px" frame="/blocks/booking-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add booking` to copy the folder to `src/features/booking/`. A SvelteKit app uses `src/lib/features/booking/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessSteps, BlessRadioGroup, BlessRadio, BlessCalendar, BlessSlotPicker, BlessForm, BlessField, BlessInput, BlessTextarea, BlessAppointmentCard, BlessAlert, BlessButton, BlessText.

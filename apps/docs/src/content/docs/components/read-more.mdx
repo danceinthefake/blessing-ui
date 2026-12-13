@@ -1,0 +1,25 @@
+---
+title: "ReadMore"
+description: "Long text cut to some lines, with a button to show all"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ReadMoreBasic from "../../../demos/ReadMoreBasic.svelte";
+import ReadMoreBasicSrc from "../../../demos/ReadMoreBasic.svelte?raw";
+
+<p class="bless-lead">Long text cut to some lines, with a button to show all</p>
+
+<Demo title="Basic" code={ReadMoreBasicSrc}>
+  <ReadMoreBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessReadMore } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessReadMore" />

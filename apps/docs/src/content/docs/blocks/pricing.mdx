@@ -1,0 +1,18 @@
+---
+title: Pricing
+description: Three tiers with a monthly and yearly switch, a highlighted recommended plan, and a feature checklist.
+sidebar:
+  order: 20
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">Three tiers with a monthly and yearly switch, a highlighted recommended plan, and a feature checklist.</p>
+
+<BlockDemo height="480px" frame="/blocks/pricing-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add pricing` to copy the folder to `src/features/pricing/`. A SvelteKit app uses `src/lib/features/pricing/`. Then render `index.svelte` from a page. The arrays at the top of index.svelte are where your data goes.
+
+The parts on this page are BlessGrid, BlessCard, BlessSwitch, BlessButton, BlessBadge, BlessText, BlessSeparator.

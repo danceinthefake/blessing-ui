@@ -1,0 +1,18 @@
+---
+title: Character
+description: A grid of character cards. Each card opens a hash-routed modal with the profile and cast. Deep links survive reload.
+sidebar:
+  order: 3
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">A grid of character cards. Each card opens a hash-routed modal with the profile and cast. Deep links survive reload.</p>
+
+<BlockDemo height="520px" frame="/blocks/character-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add character` to copy the folder to `src/features/character/`. A SvelteKit app uses `src/lib/features/character/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessSection, BlessCard, BlessModal, BlessText, BlessSkew, BlessDash.

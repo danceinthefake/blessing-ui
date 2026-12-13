@@ -1,0 +1,25 @@
+---
+title: "BlockUI"
+description: "Overlay that blocks its content"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import BlockUIBasic from "../../../demos/BlockUIBasic.svelte";
+import BlockUIBasicSrc from "../../../demos/BlockUIBasic.svelte?raw";
+
+<p class="bless-lead">Overlay that blocks its content</p>
+
+<Demo title="Basic" code={BlockUIBasicSrc}>
+  <BlockUIBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessBlockUI } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessBlockUI" />

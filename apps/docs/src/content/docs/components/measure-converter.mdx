@@ -1,0 +1,25 @@
+---
+title: "MeasureConverter"
+description: "Length, mass, volume, and temperature"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import MeasureConverterBasic from "../../../demos/MeasureConverterBasic.svelte";
+import MeasureConverterBasicSrc from "../../../demos/MeasureConverterBasic.svelte?raw";
+
+<p class="bless-lead">Length, mass, volume, and temperature</p>
+
+<Demo title="Basic" code={MeasureConverterBasicSrc}>
+  <MeasureConverterBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessMeasureConverter } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessMeasureConverter" />

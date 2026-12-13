@@ -1,0 +1,18 @@
+---
+title: Full site
+description: All six official-site sections inside BlessStage, with sidebar nav and scroll-spy, a key-visual background, and a drawer on phones. It opens full-page.
+sidebar:
+  order: 7
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">All six official-site sections inside BlessStage, with sidebar nav and scroll-spy, a key-visual background, and a drawer on phones. It opens full-page.</p>
+
+<BlockDemo height="480px" frame="/blocks/site-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add site` to copy the folder to `src/features/site/`. A SvelteKit app uses `src/lib/features/site/`. Then render `index.svelte` from a page. The arrays at the top of index.svelte are where your data goes.
+
+The parts on this page are BlessStage, BlessSidebarNav, BlessBackground, useScrollSpy.

@@ -1,0 +1,25 @@
+---
+title: "Coachmark"
+description: "Pulsing new-dot on one control, seen once"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import CoachmarkBasic from "../../../demos/CoachmarkBasic.svelte";
+import CoachmarkBasicSrc from "../../../demos/CoachmarkBasic.svelte?raw";
+
+<p class="bless-lead">Pulsing new-dot on one control, seen once</p>
+
+<Demo title="Basic" code={CoachmarkBasicSrc}>
+  <CoachmarkBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessCoachmark } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessCoachmark" />

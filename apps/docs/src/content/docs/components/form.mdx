@@ -1,0 +1,37 @@
+---
+title: "Form"
+description: "Constraint-API form + field wiring"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import FormBasic from "../../../demos/FormBasic.svelte";
+import FormBasicSrc from "../../../demos/FormBasic.svelte?raw";
+import FormSchema from "../../../demos/FormSchema.svelte";
+import FormSchemaSrc from "../../../demos/FormSchema.svelte?raw";
+
+<p class="bless-lead">Constraint-API form + field wiring</p>
+
+<Demo title="Basic" code={FormBasicSrc}>
+  <FormBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Schema" code={FormSchemaSrc}>
+  <FormSchema client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessForm, BlessField } from "blessing-ui";
+```
+
+## API
+
+### Form
+
+<PropsTable name="BlessForm" />
+
+### Field
+
+<PropsTable name="BlessField" />

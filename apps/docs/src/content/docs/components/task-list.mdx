@@ -1,0 +1,25 @@
+---
+title: "TaskList"
+description: "Tasks with an assignee, a due date and subtasks"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TaskListBasic from "../../../demos/TaskListBasic.svelte";
+import TaskListBasicSrc from "../../../demos/TaskListBasic.svelte?raw";
+
+<p class="bless-lead">Tasks with an assignee, a due date and subtasks</p>
+
+<Demo title="Basic" code={TaskListBasicSrc}>
+  <TaskListBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTaskList } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTaskList" />

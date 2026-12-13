@@ -1,0 +1,25 @@
+---
+title: "Ticket"
+description: "An event ticket with a tear line and a QR code"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TicketBasic from "../../../demos/TicketBasic.svelte";
+import TicketBasicSrc from "../../../demos/TicketBasic.svelte?raw";
+
+<p class="bless-lead">An event ticket with a tear line and a QR code</p>
+
+<Demo title="Basic" code={TicketBasicSrc}>
+  <TicketBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTicket } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTicket" />

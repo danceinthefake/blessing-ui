@@ -1,0 +1,18 @@
+---
+title: Calendar
+description: A month of events that repeat by a rule, seen in a time zone you pick. Each event keeps the zone it was made in, so a clock change does not move it. A new event says what it overlaps.
+sidebar:
+  order: 39
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">A month of events that repeat by a rule, seen in a time zone you pick. Each event keeps the zone it was made in, so a clock change does not move it. A new event says what it overlaps.</p>
+
+<BlockDemo height="820px" frame="/blocks/calendar-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add calendar` to copy the folder to `src/features/calendar/`. A SvelteKit app uses `src/lib/features/calendar/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessEventCalendar, BlessTimezonePicker, BlessSheet, BlessDescriptions, BlessRsvp, BlessModal, BlessField, BlessInput, BlessDateTimePicker, BlessSelect, BlessSwitch, BlessRecurrencePicker, BlessAlert, BlessButton, BlessText.

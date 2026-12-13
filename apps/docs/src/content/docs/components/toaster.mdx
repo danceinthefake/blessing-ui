@@ -1,0 +1,31 @@
+---
+title: "Toaster"
+description: "Notifications"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ToasterBasic from "../../../demos/ToasterBasic.svelte";
+import ToasterBasicSrc from "../../../demos/ToasterBasic.svelte?raw";
+import ToasterUndo from "../../../demos/ToasterUndo.svelte";
+import ToasterUndoSrc from "../../../demos/ToasterUndo.svelte?raw";
+
+<p class="bless-lead">Notifications</p>
+
+<Demo title="Basic" code={ToasterBasicSrc}>
+  <ToasterBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Undo" code={ToasterUndoSrc}>
+  <ToasterUndo client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessToaster } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessToaster" />

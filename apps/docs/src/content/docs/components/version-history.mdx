@@ -1,0 +1,25 @@
+---
+title: "VersionHistory"
+description: "Saved versions with a restore button"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import VersionHistoryBasic from "../../../demos/VersionHistoryBasic.svelte";
+import VersionHistoryBasicSrc from "../../../demos/VersionHistoryBasic.svelte?raw";
+
+<p class="bless-lead">Saved versions with a restore button</p>
+
+<Demo title="Basic" code={VersionHistoryBasicSrc}>
+  <VersionHistoryBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessVersionHistory } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessVersionHistory" />

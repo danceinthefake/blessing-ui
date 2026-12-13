@@ -1,0 +1,25 @@
+---
+title: "Icon"
+description: "Built-in drawn icons and SVG slot wrapper"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import IconBasic from "../../../demos/IconBasic.svelte";
+import IconBasicSrc from "../../../demos/IconBasic.svelte?raw";
+
+<p class="bless-lead">Built-in drawn icons and SVG slot wrapper</p>
+
+<Demo title="Basic" code={IconBasicSrc}>
+  <IconBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessIcon } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessIcon" />

@@ -1,0 +1,31 @@
+---
+title: "Toggle"
+description: "Pressed buttons"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ToggleBasic from "../../../demos/ToggleBasic.svelte";
+import ToggleBasicSrc from "../../../demos/ToggleBasic.svelte?raw";
+
+<p class="bless-lead">Pressed buttons</p>
+
+<Demo title="Basic" code={ToggleBasicSrc}>
+  <ToggleBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessToggle, BlessToggleGroup } from "blessing-ui";
+```
+
+## API
+
+### Toggle
+
+<PropsTable name="BlessToggle" />
+
+### ToggleGroup
+
+<PropsTable name="BlessToggleGroup" />

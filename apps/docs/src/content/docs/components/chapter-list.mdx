@@ -1,0 +1,25 @@
+---
+title: "ChapterList"
+description: "The chapters of an episode, with the current one"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ChapterListBasic from "../../../demos/ChapterListBasic.svelte";
+import ChapterListBasicSrc from "../../../demos/ChapterListBasic.svelte?raw";
+
+<p class="bless-lead">The chapters of an episode, with the current one</p>
+
+<Demo title="Basic" code={ChapterListBasicSrc}>
+  <ChapterListBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessChapterList } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessChapterList" />

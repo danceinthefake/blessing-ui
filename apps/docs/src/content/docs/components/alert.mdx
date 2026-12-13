@@ -1,0 +1,25 @@
+---
+title: "Alert"
+description: "Inline notice"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import AlertBasic from "../../../demos/AlertBasic.svelte";
+import AlertBasicSrc from "../../../demos/AlertBasic.svelte?raw";
+
+<p class="bless-lead">Inline notice</p>
+
+<Demo title="Basic" code={AlertBasicSrc}>
+  <AlertBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessAlert } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessAlert" />

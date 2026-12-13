@@ -1,0 +1,25 @@
+---
+title: "BottomTabs"
+description: "Mobile bottom nav bar or floating dock"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import BottomTabsBasic from "../../../demos/BottomTabsBasic.svelte";
+import BottomTabsBasicSrc from "../../../demos/BottomTabsBasic.svelte?raw";
+
+<p class="bless-lead">Mobile bottom nav bar or floating dock</p>
+
+<Demo title="Basic" code={BottomTabsBasicSrc}>
+  <BottomTabsBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessBottomTabs } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessBottomTabs" />

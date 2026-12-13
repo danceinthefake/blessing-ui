@@ -1,0 +1,25 @@
+---
+title: "NodeGraph"
+description: "Draggable nodes and links on a pan/zoom canvas"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import NodeGraphBasic from "../../../demos/NodeGraphBasic.svelte";
+import NodeGraphBasicSrc from "../../../demos/NodeGraphBasic.svelte?raw";
+
+<p class="bless-lead">Draggable nodes and links on a pan/zoom canvas</p>
+
+<Demo title="Basic" code={NodeGraphBasicSrc}>
+  <NodeGraphBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessNodeGraph } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessNodeGraph" />

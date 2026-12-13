@@ -1,0 +1,31 @@
+---
+title: "Modal"
+description: "Native `<dialog>`"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ModalBasic from "../../../demos/ModalBasic.svelte";
+import ModalBasicSrc from "../../../demos/ModalBasic.svelte?raw";
+import ModalHash from "../../../demos/ModalHash.svelte";
+import ModalHashSrc from "../../../demos/ModalHash.svelte?raw";
+
+<p class="bless-lead">Native `&lt;dialog&gt;`</p>
+
+<Demo title="Basic" code={ModalBasicSrc}>
+  <ModalBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Hash" code={ModalHashSrc}>
+  <ModalHash client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessModal } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessModal" />

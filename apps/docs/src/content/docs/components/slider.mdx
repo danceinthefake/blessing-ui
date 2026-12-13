@@ -1,0 +1,25 @@
+---
+title: "Slider"
+description: "Native range"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SliderBasic from "../../../demos/SliderBasic.svelte";
+import SliderBasicSrc from "../../../demos/SliderBasic.svelte?raw";
+
+<p class="bless-lead">Native range</p>
+
+<Demo title="Basic" code={SliderBasicSrc}>
+  <SliderBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSlider } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSlider" />

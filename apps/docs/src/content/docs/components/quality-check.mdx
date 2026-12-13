@@ -1,0 +1,25 @@
+---
+title: "QualityCheck"
+description: "Pass or fail checks and measures with limits"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import QualityCheckBasic from "../../../demos/QualityCheckBasic.svelte";
+import QualityCheckBasicSrc from "../../../demos/QualityCheckBasic.svelte?raw";
+
+<p class="bless-lead">Pass or fail checks and measures with limits</p>
+
+<Demo title="Basic" code={QualityCheckBasicSrc}>
+  <QualityCheckBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessQualityCheck } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessQualityCheck" />

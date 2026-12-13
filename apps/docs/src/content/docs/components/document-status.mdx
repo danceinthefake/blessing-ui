@@ -1,0 +1,25 @@
+---
+title: "DocumentStatus"
+description: "The states of a document with the next step"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import DocumentStatusBasic from "../../../demos/DocumentStatusBasic.svelte";
+import DocumentStatusBasicSrc from "../../../demos/DocumentStatusBasic.svelte?raw";
+
+<p class="bless-lead">The states of a document with the next step</p>
+
+<Demo title="Basic" code={DocumentStatusBasicSrc}>
+  <DocumentStatusBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessDocumentStatus } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessDocumentStatus" />

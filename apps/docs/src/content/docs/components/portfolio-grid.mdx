@@ -1,0 +1,25 @@
+---
+title: "PortfolioGrid"
+description: "Work in a grid with filters"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PortfolioGridBasic from "../../../demos/PortfolioGridBasic.svelte";
+import PortfolioGridBasicSrc from "../../../demos/PortfolioGridBasic.svelte?raw";
+
+<p class="bless-lead">Work in a grid with filters</p>
+
+<Demo title="Basic" code={PortfolioGridBasicSrc}>
+  <PortfolioGridBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPortfolioGrid } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPortfolioGrid" />

@@ -1,0 +1,25 @@
+---
+title: "FaqSearch"
+description: "Questions and answers with a search"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import FaqSearchBasic from "../../../demos/FaqSearchBasic.svelte";
+import FaqSearchBasicSrc from "../../../demos/FaqSearchBasic.svelte?raw";
+
+<p class="bless-lead">Questions and answers with a search</p>
+
+<Demo title="Basic" code={FaqSearchBasicSrc}>
+  <FaqSearchBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessFaqSearch } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessFaqSearch" />

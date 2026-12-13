@@ -1,0 +1,25 @@
+---
+title: "OrderBook"
+description: "Bids and asks with depth and spread"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import OrderBookBasic from "../../../demos/OrderBookBasic.svelte";
+import OrderBookBasicSrc from "../../../demos/OrderBookBasic.svelte?raw";
+
+<p class="bless-lead">Bids and asks with depth and spread</p>
+
+<Demo title="Basic" code={OrderBookBasicSrc}>
+  <OrderBookBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessOrderBook } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessOrderBook" />

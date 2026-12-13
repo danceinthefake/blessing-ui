@@ -1,0 +1,25 @@
+---
+title: "PermissionMatrix"
+description: "Roles by permissions as check boxes"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PermissionMatrixBasic from "../../../demos/PermissionMatrixBasic.svelte";
+import PermissionMatrixBasicSrc from "../../../demos/PermissionMatrixBasic.svelte?raw";
+
+<p class="bless-lead">Roles by permissions as check boxes</p>
+
+<Demo title="Basic" code={PermissionMatrixBasicSrc}>
+  <PermissionMatrixBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPermissionMatrix } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPermissionMatrix" />

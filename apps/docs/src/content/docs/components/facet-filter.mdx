@@ -1,0 +1,25 @@
+---
+title: "FacetFilter"
+description: "Catalog filters with counts and a price range"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import FacetFilterBasic from "../../../demos/FacetFilterBasic.svelte";
+import FacetFilterBasicSrc from "../../../demos/FacetFilterBasic.svelte?raw";
+
+<p class="bless-lead">Catalog filters with counts and a price range</p>
+
+<Demo title="Basic" code={FacetFilterBasicSrc}>
+  <FacetFilterBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessFacetFilter } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessFacetFilter" />

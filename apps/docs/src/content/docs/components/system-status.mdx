@@ -1,0 +1,25 @@
+---
+title: "SystemStatus"
+description: "The parts of a service with their state"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SystemStatusBasic from "../../../demos/SystemStatusBasic.svelte";
+import SystemStatusBasicSrc from "../../../demos/SystemStatusBasic.svelte?raw";
+
+<p class="bless-lead">The parts of a service with their state</p>
+
+<Demo title="Basic" code={SystemStatusBasicSrc}>
+  <SystemStatusBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSystemStatus } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSystemStatus" />

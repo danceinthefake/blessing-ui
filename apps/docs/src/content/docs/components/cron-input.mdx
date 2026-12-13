@@ -1,0 +1,25 @@
+---
+title: "CronInput"
+description: "A cron schedule, with the next run times"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import CronInputBasic from "../../../demos/CronInputBasic.svelte";
+import CronInputBasicSrc from "../../../demos/CronInputBasic.svelte?raw";
+
+<p class="bless-lead">A cron schedule, with the next run times</p>
+
+<Demo title="Basic" code={CronInputBasicSrc}>
+  <CronInputBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessCronInput } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessCronInput" />

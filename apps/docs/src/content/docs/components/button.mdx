@@ -1,0 +1,37 @@
+---
+title: "Button"
+description: "Button or anchor"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ButtonBasic from "../../../demos/ButtonBasic.svelte";
+import ButtonBasicSrc from "../../../demos/ButtonBasic.svelte?raw";
+import ButtonSizes from "../../../demos/ButtonSizes.svelte";
+import ButtonSizesSrc from "../../../demos/ButtonSizes.svelte?raw";
+import ButtonStates from "../../../demos/ButtonStates.svelte";
+import ButtonStatesSrc from "../../../demos/ButtonStates.svelte?raw";
+
+<p class="bless-lead">Button or anchor</p>
+
+<Demo title="Basic" code={ButtonBasicSrc}>
+  <ButtonBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Sizes" code={ButtonSizesSrc}>
+  <ButtonSizes client:only="svelte" />
+</Demo>
+
+<Demo title="States" code={ButtonStatesSrc}>
+  <ButtonStates client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessButton } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessButton" />

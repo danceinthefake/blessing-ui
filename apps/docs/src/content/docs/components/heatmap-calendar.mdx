@@ -1,0 +1,25 @@
+---
+title: "HeatmapCalendar"
+description: "Contribution-style grid, one square per day"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import HeatmapCalendarBasic from "../../../demos/HeatmapCalendarBasic.svelte";
+import HeatmapCalendarBasicSrc from "../../../demos/HeatmapCalendarBasic.svelte?raw";
+
+<p class="bless-lead">Contribution-style grid, one square per day</p>
+
+<Demo title="Basic" code={HeatmapCalendarBasicSrc}>
+  <HeatmapCalendarBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessHeatmapCalendar } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessHeatmapCalendar" />

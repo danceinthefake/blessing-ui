@@ -1,0 +1,18 @@
+---
+title: Help center
+description: "A help center: a search box, results with a filter by kind, and an article page with sections and related links. With no search, the common questions show. Each article has its own link."
+sidebar:
+  order: 18
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">A help center: a search box, results with a filter by kind, and an article page with sections and related links. With no search, the common questions show. Each article has its own link.</p>
+
+<BlockDemo height="820px" frame="/blocks/help-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add help` to copy the folder to `src/features/help/`. A SvelteKit app uses `src/lib/features/help/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessForm, BlessInput, BlessButton, BlessSearchResults, BlessKnowledgeArticle, BlessFaqSearch, BlessText.

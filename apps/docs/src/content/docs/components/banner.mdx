@@ -1,0 +1,25 @@
+---
+title: "Banner"
+description: "Page-wide announcement bar"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import BannerBasic from "../../../demos/BannerBasic.svelte";
+import BannerBasicSrc from "../../../demos/BannerBasic.svelte?raw";
+
+<p class="bless-lead">Page-wide announcement bar</p>
+
+<Demo title="Basic" code={BannerBasicSrc}>
+  <BannerBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessBanner } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessBanner" />

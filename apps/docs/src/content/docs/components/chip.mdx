@@ -1,0 +1,25 @@
+---
+title: "Chip"
+description: "Removable pill"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ChipBasic from "../../../demos/ChipBasic.svelte";
+import ChipBasicSrc from "../../../demos/ChipBasic.svelte?raw";
+
+<p class="bless-lead">Removable pill</p>
+
+<Demo title="Basic" code={ChipBasicSrc}>
+  <ChipBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessChip } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessChip" />

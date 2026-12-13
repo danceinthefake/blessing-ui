@@ -1,0 +1,25 @@
+---
+title: "Lyrics"
+description: "Song lines that follow the playback"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import LyricsBasic from "../../../demos/LyricsBasic.svelte";
+import LyricsBasicSrc from "../../../demos/LyricsBasic.svelte?raw";
+
+<p class="bless-lead">Song lines that follow the playback</p>
+
+<Demo title="Basic" code={LyricsBasicSrc}>
+  <LyricsBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessLyrics } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessLyrics" />

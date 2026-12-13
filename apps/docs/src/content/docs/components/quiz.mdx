@@ -1,0 +1,25 @@
+---
+title: "Quiz"
+description: "Questions with choices, a check and a score"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import QuizBasic from "../../../demos/QuizBasic.svelte";
+import QuizBasicSrc from "../../../demos/QuizBasic.svelte?raw";
+
+<p class="bless-lead">Questions with choices, a check and a score</p>
+
+<Demo title="Basic" code={QuizBasicSrc}>
+  <QuizBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessQuiz } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessQuiz" />

@@ -1,0 +1,25 @@
+---
+title: "WaterfallChart"
+description: "How a value goes up and down, step by step"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import WaterfallChartBasic from "../../../demos/WaterfallChartBasic.svelte";
+import WaterfallChartBasicSrc from "../../../demos/WaterfallChartBasic.svelte?raw";
+
+<p class="bless-lead">How a value goes up and down, step by step</p>
+
+<Demo title="Basic" code={WaterfallChartBasicSrc}>
+  <WaterfallChartBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessWaterfallChart } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessWaterfallChart" />

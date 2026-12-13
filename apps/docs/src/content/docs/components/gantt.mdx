@@ -1,0 +1,25 @@
+---
+title: "Gantt"
+description: "Bars on a time axis, draggable, with dependencies"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import GanttBasic from "../../../demos/GanttBasic.svelte";
+import GanttBasicSrc from "../../../demos/GanttBasic.svelte?raw";
+
+<p class="bless-lead">Bars on a time axis, draggable, with dependencies</p>
+
+<Demo title="Basic" code={GanttBasicSrc}>
+  <GanttBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessGantt } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessGantt" />

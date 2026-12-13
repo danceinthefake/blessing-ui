@@ -1,0 +1,23 @@
+---
+import "blessing-ui/style.css";
+import Block from "../../blocks/bank/index.svelte";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bank</title>
+  </head>
+  <body>
+    <Block client:only="svelte" />
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    background: var(--bless-color-bg);
+    color: var(--bless-color-text);
+  }
+</style>

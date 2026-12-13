@@ -1,0 +1,25 @@
+---
+title: "Range"
+description: "Two-thumb range on native inputs"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import RangeBasic from "../../../demos/RangeBasic.svelte";
+import RangeBasicSrc from "../../../demos/RangeBasic.svelte?raw";
+
+<p class="bless-lead">Two-thumb range on native inputs</p>
+
+<Demo title="Basic" code={RangeBasicSrc}>
+  <RangeBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessRange } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessRange" />

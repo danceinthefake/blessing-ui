@@ -1,0 +1,25 @@
+---
+title: "WorldClock"
+description: "The time now in several time zones"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import WorldClockBasic from "../../../demos/WorldClockBasic.svelte";
+import WorldClockBasicSrc from "../../../demos/WorldClockBasic.svelte?raw";
+
+<p class="bless-lead">The time now in several time zones</p>
+
+<Demo title="Basic" code={WorldClockBasicSrc}>
+  <WorldClockBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessWorldClock } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessWorldClock" />

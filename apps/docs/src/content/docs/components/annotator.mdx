@@ -1,0 +1,25 @@
+---
+title: "Annotator"
+description: "Draw boxes and pins on an image"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import AnnotatorBasic from "../../../demos/AnnotatorBasic.svelte";
+import AnnotatorBasicSrc from "../../../demos/AnnotatorBasic.svelte?raw";
+
+<p class="bless-lead">Draw boxes and pins on an image</p>
+
+<Demo title="Basic" code={AnnotatorBasicSrc}>
+  <AnnotatorBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessAnnotator } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessAnnotator" />

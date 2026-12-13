@@ -1,0 +1,31 @@
+---
+title: "List"
+description: "Divided rows"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ListBasic from "../../../demos/ListBasic.svelte";
+import ListBasicSrc from "../../../demos/ListBasic.svelte?raw";
+
+<p class="bless-lead">Divided rows</p>
+
+<Demo title="Basic" code={ListBasicSrc}>
+  <ListBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessList, BlessListItem } from "blessing-ui";
+```
+
+## API
+
+### List
+
+<PropsTable name="BlessList" />
+
+### ListItem
+
+<PropsTable name="BlessListItem" />

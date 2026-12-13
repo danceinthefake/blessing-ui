@@ -1,0 +1,18 @@
+---
+title: Find a time
+description: "A poll for a meeting time. You mark when you are free, the heatmap shows how many people are free at each time, and the best times come first: the most people for the whole meeting, then the earliest."
+sidebar:
+  order: 45
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">A poll for a meeting time. You mark when you are free, the heatmap shows how many people are free at each time, and the best times come first: the most people for the whole meeting, then the earliest.</p>
+
+<BlockDemo height="1100px" frame="/blocks/meet-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add meet` to copy the folder to `src/features/meet/`. A SvelteKit app uses `src/lib/features/meet/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessAvailabilityGrid, BlessHeatmap, BlessSelect, BlessField, BlessAlert, BlessButton, BlessText.

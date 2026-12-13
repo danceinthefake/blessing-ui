@@ -1,0 +1,25 @@
+---
+title: "NotificationPrefs"
+description: "A grid of events by channel"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import NotificationPrefsBasic from "../../../demos/NotificationPrefsBasic.svelte";
+import NotificationPrefsBasicSrc from "../../../demos/NotificationPrefsBasic.svelte?raw";
+
+<p class="bless-lead">A grid of events by channel</p>
+
+<Demo title="Basic" code={NotificationPrefsBasicSrc}>
+  <NotificationPrefsBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessNotificationPrefs } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessNotificationPrefs" />

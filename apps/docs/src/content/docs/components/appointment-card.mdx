@@ -1,0 +1,25 @@
+---
+title: "AppointmentCard"
+description: "A visit with the doctor, place, and time"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import AppointmentCardBasic from "../../../demos/AppointmentCardBasic.svelte";
+import AppointmentCardBasicSrc from "../../../demos/AppointmentCardBasic.svelte?raw";
+
+<p class="bless-lead">A visit with the doctor, place, and time</p>
+
+<Demo title="Basic" code={AppointmentCardBasicSrc}>
+  <AppointmentCardBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessAppointmentCard } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessAppointmentCard" />

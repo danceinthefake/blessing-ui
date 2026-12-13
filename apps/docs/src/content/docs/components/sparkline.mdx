@@ -1,0 +1,25 @@
+---
+title: "Sparkline"
+description: "Tiny inline line, bar and win/loss chart"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SparklineBasic from "../../../demos/SparklineBasic.svelte";
+import SparklineBasicSrc from "../../../demos/SparklineBasic.svelte?raw";
+
+<p class="bless-lead">Tiny inline line, bar and win/loss chart</p>
+
+<Demo title="Basic" code={SparklineBasicSrc}>
+  <SparklineBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSparkline } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSparkline" />

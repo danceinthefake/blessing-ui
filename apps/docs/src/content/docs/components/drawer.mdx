@@ -1,0 +1,25 @@
+---
+title: "Drawer"
+description: "Bottom sheet with swipe-to-close"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import DrawerBasic from "../../../demos/DrawerBasic.svelte";
+import DrawerBasicSrc from "../../../demos/DrawerBasic.svelte?raw";
+
+<p class="bless-lead">Bottom sheet with swipe-to-close</p>
+
+<Demo title="Basic" code={DrawerBasicSrc}>
+  <DrawerBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessDrawer } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessDrawer" />

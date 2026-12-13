@@ -1,0 +1,25 @@
+---
+title: "Invoice"
+description: "An invoice with lines, tax, and totals"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import InvoiceBasic from "../../../demos/InvoiceBasic.svelte";
+import InvoiceBasicSrc from "../../../demos/InvoiceBasic.svelte?raw";
+
+<p class="bless-lead">An invoice with lines, tax, and totals</p>
+
+<Demo title="Basic" code={InvoiceBasicSrc}>
+  <InvoiceBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessInvoice } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessInvoice" />

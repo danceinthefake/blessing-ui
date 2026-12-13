@@ -1,0 +1,25 @@
+---
+title: "Sheet"
+description: "Side panel"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SheetBasic from "../../../demos/SheetBasic.svelte";
+import SheetBasicSrc from "../../../demos/SheetBasic.svelte?raw";
+
+<p class="bless-lead">Side panel</p>
+
+<Demo title="Basic" code={SheetBasicSrc}>
+  <SheetBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSheet } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSheet" />

@@ -1,0 +1,25 @@
+---
+title: "LessonVideo"
+description: "A video with notes in time"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import LessonVideoBasic from "../../../demos/LessonVideoBasic.svelte";
+import LessonVideoBasicSrc from "../../../demos/LessonVideoBasic.svelte?raw";
+
+<p class="bless-lead">A video with notes in time</p>
+
+<Demo title="Basic" code={LessonVideoBasicSrc}>
+  <LessonVideoBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessLessonVideo } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessLessonVideo" />

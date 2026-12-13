@@ -1,0 +1,31 @@
+---
+title: "Tabs"
+description: "ARIA tablist"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TabsBasic from "../../../demos/TabsBasic.svelte";
+import TabsBasicSrc from "../../../demos/TabsBasic.svelte?raw";
+import TabsManual from "../../../demos/TabsManual.svelte";
+import TabsManualSrc from "../../../demos/TabsManual.svelte?raw";
+
+<p class="bless-lead">ARIA tablist</p>
+
+<Demo title="Basic" code={TabsBasicSrc}>
+  <TabsBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Manual" code={TabsManualSrc}>
+  <TabsManual client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTabs } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTabs" />

@@ -1,0 +1,25 @@
+---
+title: "EventCalendar"
+description: "A month of events in a grid"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import EventCalendarBasic from "../../../demos/EventCalendarBasic.svelte";
+import EventCalendarBasicSrc from "../../../demos/EventCalendarBasic.svelte?raw";
+
+<p class="bless-lead">A month of events in a grid</p>
+
+<Demo title="Basic" code={EventCalendarBasicSrc}>
+  <EventCalendarBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessEventCalendar } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessEventCalendar" />

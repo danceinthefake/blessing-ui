@@ -1,0 +1,25 @@
+---
+title: "NotificationInbox"
+description: "Bell with a badge and a list of notices"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import NotificationInboxBasic from "../../../demos/NotificationInboxBasic.svelte";
+import NotificationInboxBasicSrc from "../../../demos/NotificationInboxBasic.svelte?raw";
+
+<p class="bless-lead">Bell with a badge and a list of notices</p>
+
+<Demo title="Basic" code={NotificationInboxBasicSrc}>
+  <NotificationInboxBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessNotificationInbox } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessNotificationInbox" />

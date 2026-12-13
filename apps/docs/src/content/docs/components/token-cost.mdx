@@ -1,0 +1,25 @@
+---
+title: "TokenCost"
+description: "The tokens of a request and their cost"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TokenCostBasic from "../../../demos/TokenCostBasic.svelte";
+import TokenCostBasicSrc from "../../../demos/TokenCostBasic.svelte?raw";
+
+<p class="bless-lead">The tokens of a request and their cost</p>
+
+<Demo title="Basic" code={TokenCostBasicSrc}>
+  <TokenCostBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTokenCost } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTokenCost" />

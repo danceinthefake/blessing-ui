@@ -1,0 +1,25 @@
+---
+title: "SlaTimer"
+description: "Time left to answer, with a breach state"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SlaTimerBasic from "../../../demos/SlaTimerBasic.svelte";
+import SlaTimerBasicSrc from "../../../demos/SlaTimerBasic.svelte?raw";
+
+<p class="bless-lead">Time left to answer, with a breach state</p>
+
+<Demo title="Basic" code={SlaTimerBasicSrc}>
+  <SlaTimerBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSlaTimer } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSlaTimer" />

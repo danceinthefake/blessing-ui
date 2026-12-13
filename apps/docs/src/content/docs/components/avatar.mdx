@@ -1,0 +1,25 @@
+---
+title: "Avatar"
+description: "Image with initials fallback"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import AvatarBasic from "../../../demos/AvatarBasic.svelte";
+import AvatarBasicSrc from "../../../demos/AvatarBasic.svelte?raw";
+
+<p class="bless-lead">Image with initials fallback</p>
+
+<Demo title="Basic" code={AvatarBasicSrc}>
+  <AvatarBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessAvatar } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessAvatar" />

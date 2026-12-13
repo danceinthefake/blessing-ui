@@ -1,0 +1,25 @@
+---
+title: "ContactForm"
+description: "A contact form with a clear result"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ContactFormBasic from "../../../demos/ContactFormBasic.svelte";
+import ContactFormBasicSrc from "../../../demos/ContactFormBasic.svelte?raw";
+
+<p class="bless-lead">A contact form with a clear result</p>
+
+<Demo title="Basic" code={ContactFormBasicSrc}>
+  <ContactFormBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessContactForm } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessContactForm" />

@@ -1,0 +1,25 @@
+---
+title: "ProfileCard"
+description: "A person with a cover, a bio, counts and follow"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ProfileCardBasic from "../../../demos/ProfileCardBasic.svelte";
+import ProfileCardBasicSrc from "../../../demos/ProfileCardBasic.svelte?raw";
+
+<p class="bless-lead">A person with a cover, a bio, counts and follow</p>
+
+<Demo title="Basic" code={ProfileCardBasicSrc}>
+  <ProfileCardBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessProfileCard } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessProfileCard" />

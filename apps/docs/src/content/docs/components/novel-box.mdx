@@ -1,0 +1,25 @@
+---
+title: "NovelBox"
+description: "Visual-novel text box with speaker plate and typed line"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import NovelBoxBasic from "../../../demos/NovelBoxBasic.svelte";
+import NovelBoxBasicSrc from "../../../demos/NovelBoxBasic.svelte?raw";
+
+<p class="bless-lead">Visual-novel text box with speaker plate and typed line</p>
+
+<Demo title="Basic" code={NovelBoxBasicSrc}>
+  <NovelBoxBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessNovelBox } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessNovelBox" />

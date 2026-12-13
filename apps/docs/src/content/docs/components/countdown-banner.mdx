@@ -1,0 +1,25 @@
+---
+title: "CountdownBanner"
+description: "A strip with the time left to an event"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import CountdownBannerBasic from "../../../demos/CountdownBannerBasic.svelte";
+import CountdownBannerBasicSrc from "../../../demos/CountdownBannerBasic.svelte?raw";
+
+<p class="bless-lead">A strip with the time left to an event</p>
+
+<Demo title="Basic" code={CountdownBannerBasicSrc}>
+  <CountdownBannerBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessCountdownBanner } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessCountdownBanner" />

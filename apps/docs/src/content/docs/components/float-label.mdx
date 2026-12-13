@@ -1,0 +1,25 @@
+---
+title: "FloatLabel"
+description: "Floating / in-field label wrapper"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import FloatLabelBasic from "../../../demos/FloatLabelBasic.svelte";
+import FloatLabelBasicSrc from "../../../demos/FloatLabelBasic.svelte?raw";
+
+<p class="bless-lead">Floating / in-field label wrapper</p>
+
+<Demo title="Basic" code={FloatLabelBasicSrc}>
+  <FloatLabelBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessFloatLabel } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessFloatLabel" />

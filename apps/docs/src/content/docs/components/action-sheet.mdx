@@ -1,0 +1,25 @@
+---
+title: "ActionSheet"
+description: "Action list in a bottom drawer"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ActionSheetBasic from "../../../demos/ActionSheetBasic.svelte";
+import ActionSheetBasicSrc from "../../../demos/ActionSheetBasic.svelte?raw";
+
+<p class="bless-lead">Action list in a bottom drawer</p>
+
+<Demo title="Basic" code={ActionSheetBasicSrc}>
+  <ActionSheetBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessActionSheet } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessActionSheet" />

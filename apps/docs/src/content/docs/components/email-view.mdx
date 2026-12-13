@@ -1,0 +1,25 @@
+---
+title: "EmailView"
+description: "An email with sender, recipients, attachments"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import EmailViewBasic from "../../../demos/EmailViewBasic.svelte";
+import EmailViewBasicSrc from "../../../demos/EmailViewBasic.svelte?raw";
+
+<p class="bless-lead">An email with sender, recipients, attachments</p>
+
+<Demo title="Basic" code={EmailViewBasicSrc}>
+  <EmailViewBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessEmailView } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessEmailView" />

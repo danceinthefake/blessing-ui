@@ -1,0 +1,25 @@
+---
+title: "LoadingBar"
+description: "Top-of-page progress via useLoadingBar()"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import LoadingBarBasic from "../../../demos/LoadingBarBasic.svelte";
+import LoadingBarBasicSrc from "../../../demos/LoadingBarBasic.svelte?raw";
+
+<p class="bless-lead">Top-of-page progress via useLoadingBar()</p>
+
+<Demo title="Basic" code={LoadingBarBasicSrc}>
+  <LoadingBarBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessLoadingBar } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessLoadingBar" />

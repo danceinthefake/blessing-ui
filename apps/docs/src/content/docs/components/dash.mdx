@@ -1,0 +1,25 @@
+---
+title: "Dash"
+description: "Inline 10×1px separator"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import DashBasic from "../../../demos/DashBasic.svelte";
+import DashBasicSrc from "../../../demos/DashBasic.svelte?raw";
+
+<p class="bless-lead">Inline 10×1px separator</p>
+
+<Demo title="Basic" code={DashBasicSrc}>
+  <DashBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessDash } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessDash" />

@@ -1,0 +1,25 @@
+---
+title: "DocumentChecklist"
+description: "Documents to send with their state"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import DocumentChecklistBasic from "../../../demos/DocumentChecklistBasic.svelte";
+import DocumentChecklistBasicSrc from "../../../demos/DocumentChecklistBasic.svelte?raw";
+
+<p class="bless-lead">Documents to send with their state</p>
+
+<Demo title="Basic" code={DocumentChecklistBasicSrc}>
+  <DocumentChecklistBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessDocumentChecklist } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessDocumentChecklist" />

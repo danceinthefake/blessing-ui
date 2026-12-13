@@ -1,0 +1,25 @@
+---
+title: "PresenceCursors"
+description: "Live pointers of other people over an area"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PresenceCursorsBasic from "../../../demos/PresenceCursorsBasic.svelte";
+import PresenceCursorsBasicSrc from "../../../demos/PresenceCursorsBasic.svelte?raw";
+
+<p class="bless-lead">Live pointers of other people over an area</p>
+
+<Demo title="Basic" code={PresenceCursorsBasicSrc}>
+  <PresenceCursorsBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPresenceCursors } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPresenceCursors" />

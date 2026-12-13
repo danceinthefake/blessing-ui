@@ -1,0 +1,25 @@
+---
+title: "EpisodeList"
+description: "Episodes with length, summary, and progress"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import EpisodeListBasic from "../../../demos/EpisodeListBasic.svelte";
+import EpisodeListBasicSrc from "../../../demos/EpisodeListBasic.svelte?raw";
+
+<p class="bless-lead">Episodes with length, summary, and progress</p>
+
+<Demo title="Basic" code={EpisodeListBasicSrc}>
+  <EpisodeListBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessEpisodeList } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessEpisodeList" />

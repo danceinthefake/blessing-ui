@@ -1,0 +1,25 @@
+---
+title: "ProductionCounter"
+description: "Good and scrap counts with big buttons"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ProductionCounterBasic from "../../../demos/ProductionCounterBasic.svelte";
+import ProductionCounterBasicSrc from "../../../demos/ProductionCounterBasic.svelte?raw";
+
+<p class="bless-lead">Good and scrap counts with big buttons</p>
+
+<Demo title="Basic" code={ProductionCounterBasicSrc}>
+  <ProductionCounterBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessProductionCounter } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessProductionCounter" />

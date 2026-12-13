@@ -1,0 +1,18 @@
+---
+title: Chat
+description: A conversation thread that sticks to the bottom, with a composer that sends on Enter (never mid-IME conversion) and a typing indicator.
+sidebar:
+  order: 15
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">A conversation thread that sticks to the bottom, with a composer that sends on Enter (never mid-IME conversion) and a typing indicator.</p>
+
+<BlockDemo height="520px" frame="/blocks/chat-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add chat` to copy the folder to `src/features/chat/`. A SvelteKit app uses `src/lib/features/chat/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessMessageScroller, BlessMessage, BlessBubble, BlessTextarea, BlessButton, BlessAvatar.

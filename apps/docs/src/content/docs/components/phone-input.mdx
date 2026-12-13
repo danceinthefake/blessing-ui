@@ -1,0 +1,25 @@
+---
+title: "PhoneInput"
+description: "Country code select and phone number (E.164)"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PhoneInputBasic from "../../../demos/PhoneInputBasic.svelte";
+import PhoneInputBasicSrc from "../../../demos/PhoneInputBasic.svelte?raw";
+
+<p class="bless-lead">Country code select and phone number (E.164)</p>
+
+<Demo title="Basic" code={PhoneInputBasicSrc}>
+  <PhoneInputBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPhoneInput } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPhoneInput" />

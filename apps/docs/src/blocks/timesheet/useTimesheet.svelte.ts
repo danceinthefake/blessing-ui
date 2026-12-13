@@ -1,0 +1,43 @@
+import { onMount } from "svelte";
+import type { BlessApprovalStep, BlessTimeEntry } from "blessing-ui";
+import type { TimesheetApi } from "./api";
+import { overtimePay, week } from "./domain";
+
+/** the entries of a week, the hours of each day, the overtime pay, and the approval */
+export function useTimesheet(api: TimesheetApi, monday: string, offset: number) {
+  let list = $state<BlessTimeEntry[]>([]);
+  let monthly = $state(0);
+  let earlier = $state(0);
+  onMount(async () => {
+    ({ entries: list, monthly: monthly, earlier: earlier } = await api.load());
+  });
+
+  let steps = $state<BlessApprovalStep[]>([]);
+  const sent = $derived(steps.length > 0);
+  /** the entries; a change saves them, and a sent week does not change */
+  const entries = $derived.by({
+    get: () => list,
+    set: (v) => {
+      if (sent) return;
+      list = v;
+      api.save(v);
+    },
+  });
+
+  const days = $derived(week(list, monday, offset));
+  const pay = $derived(overtimePay(days, monthly));
+  async function submit() {
+    steps = await api.submit(monday);
+  }
+
+  return {
+    get entries() { return entries; },
+    get monthly() { return monthly; }, set monthly(v) { monthly = v; },
+    get earlier() { return earlier; }, set earlier(v) { earlier = v; },
+    get days() { return days; },
+    get pay() { return pay; },
+    get steps() { return steps; }, set steps(v) { steps = v; },
+    get sent() { return sent; },
+    submit,
+  };
+}

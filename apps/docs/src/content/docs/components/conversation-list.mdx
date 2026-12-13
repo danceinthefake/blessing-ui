@@ -1,0 +1,25 @@
+---
+title: "ConversationList"
+description: "Chats with the last message and unread count"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ConversationListBasic from "../../../demos/ConversationListBasic.svelte";
+import ConversationListBasicSrc from "../../../demos/ConversationListBasic.svelte?raw";
+
+<p class="bless-lead">Chats with the last message and unread count</p>
+
+<Demo title="Basic" code={ConversationListBasicSrc}>
+  <ConversationListBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessConversationList } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessConversationList" />

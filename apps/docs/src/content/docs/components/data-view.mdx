@@ -1,0 +1,25 @@
+---
+title: "DataView"
+description: "List / grid with pagination"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import DataViewBasic from "../../../demos/DataViewBasic.svelte";
+import DataViewBasicSrc from "../../../demos/DataViewBasic.svelte?raw";
+
+<p class="bless-lead">List / grid with pagination</p>
+
+<Demo title="Basic" code={DataViewBasicSrc}>
+  <DataViewBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessDataView } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessDataView" />

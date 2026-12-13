@@ -1,0 +1,25 @@
+---
+title: "Spinner"
+description: "Loading indicator (`role=status`)"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SpinnerBasic from "../../../demos/SpinnerBasic.svelte";
+import SpinnerBasicSrc from "../../../demos/SpinnerBasic.svelte?raw";
+
+<p class="bless-lead">Loading indicator (`role=status`)</p>
+
+<Demo title="Basic" code={SpinnerBasicSrc}>
+  <SpinnerBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSpinner } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSpinner" />

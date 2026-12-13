@@ -1,0 +1,25 @@
+---
+title: "AnswerCompare"
+description: "Two answers and a vote"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import AnswerCompareBasic from "../../../demos/AnswerCompareBasic.svelte";
+import AnswerCompareBasicSrc from "../../../demos/AnswerCompareBasic.svelte?raw";
+
+<p class="bless-lead">Two answers and a vote</p>
+
+<Demo title="Basic" code={AnswerCompareBasicSrc}>
+  <AnswerCompareBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessAnswerCompare } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessAnswerCompare" />

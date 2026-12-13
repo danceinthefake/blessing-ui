@@ -1,0 +1,25 @@
+---
+title: "MessageScroller"
+description: "Chat viewport"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import MessageScrollerBasic from "../../../demos/MessageScrollerBasic.svelte";
+import MessageScrollerBasicSrc from "../../../demos/MessageScrollerBasic.svelte?raw";
+
+<p class="bless-lead">Chat viewport</p>
+
+<Demo title="Basic" code={MessageScrollerBasicSrc}>
+  <MessageScrollerBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessMessageScroller } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessMessageScroller" />

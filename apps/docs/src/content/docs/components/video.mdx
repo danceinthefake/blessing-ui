@@ -1,0 +1,25 @@
+---
+title: "Video"
+description: "Responsive embed or native video"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import VideoBasic from "../../../demos/VideoBasic.svelte";
+import VideoBasicSrc from "../../../demos/VideoBasic.svelte?raw";
+
+<p class="bless-lead">Responsive embed or native video</p>
+
+<Demo title="Basic" code={VideoBasicSrc}>
+  <VideoBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessVideo } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessVideo" />

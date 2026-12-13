@@ -1,0 +1,25 @@
+---
+title: "RuleBuilder"
+description: "When, if, then automation rules"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import RuleBuilderBasic from "../../../demos/RuleBuilderBasic.svelte";
+import RuleBuilderBasicSrc from "../../../demos/RuleBuilderBasic.svelte?raw";
+
+<p class="bless-lead">When, if, then automation rules</p>
+
+<Demo title="Basic" code={RuleBuilderBasicSrc}>
+  <RuleBuilderBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessRuleBuilder } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessRuleBuilder" />

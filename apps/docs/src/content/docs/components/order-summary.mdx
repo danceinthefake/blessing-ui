@@ -1,0 +1,25 @@
+---
+title: "OrderSummary"
+description: "The lines of an order, then the sums and the total"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import OrderSummaryBasic from "../../../demos/OrderSummaryBasic.svelte";
+import OrderSummaryBasicSrc from "../../../demos/OrderSummaryBasic.svelte?raw";
+
+<p class="bless-lead">The lines of an order, then the sums and the total</p>
+
+<Demo title="Basic" code={OrderSummaryBasicSrc}>
+  <OrderSummaryBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessOrderSummary } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessOrderSummary" />

@@ -1,0 +1,25 @@
+---
+title: "ShiftHandover"
+description: "Notes from one shift to the next"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ShiftHandoverBasic from "../../../demos/ShiftHandoverBasic.svelte";
+import ShiftHandoverBasicSrc from "../../../demos/ShiftHandoverBasic.svelte?raw";
+
+<p class="bless-lead">Notes from one shift to the next</p>
+
+<Demo title="Basic" code={ShiftHandoverBasicSrc}>
+  <ShiftHandoverBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessShiftHandover } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessShiftHandover" />

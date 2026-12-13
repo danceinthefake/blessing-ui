@@ -1,0 +1,25 @@
+---
+title: "Formula"
+description: "Typed calculation checked as you type"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import FormulaBasic from "../../../demos/FormulaBasic.svelte";
+import FormulaBasicSrc from "../../../demos/FormulaBasic.svelte?raw";
+
+<p class="bless-lead">Typed calculation checked as you type</p>
+
+<Demo title="Basic" code={FormulaBasicSrc}>
+  <FormulaBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessFormula } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessFormula" />

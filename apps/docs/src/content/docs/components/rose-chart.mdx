@@ -1,0 +1,25 @@
+---
+title: "RoseChart"
+description: "Wedges of equal angle whose size is the value"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import RoseChartBasic from "../../../demos/RoseChartBasic.svelte";
+import RoseChartBasicSrc from "../../../demos/RoseChartBasic.svelte?raw";
+
+<p class="bless-lead">Wedges of equal angle whose size is the value</p>
+
+<Demo title="Basic" code={RoseChartBasicSrc}>
+  <RoseChartBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessRoseChart } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessRoseChart" />

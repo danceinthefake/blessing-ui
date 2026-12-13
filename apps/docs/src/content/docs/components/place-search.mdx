@@ -1,0 +1,25 @@
+---
+title: "PlaceSearch"
+description: "Search for places with distance"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PlaceSearchBasic from "../../../demos/PlaceSearchBasic.svelte";
+import PlaceSearchBasicSrc from "../../../demos/PlaceSearchBasic.svelte?raw";
+
+<p class="bless-lead">Search for places with distance</p>
+
+<Demo title="Basic" code={PlaceSearchBasicSrc}>
+  <PlaceSearchBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPlaceSearch } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPlaceSearch" />

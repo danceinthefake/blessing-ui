@@ -1,0 +1,37 @@
+---
+title: "Badge"
+description: "Small pill"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import BadgeBasic from "../../../demos/BadgeBasic.svelte";
+import BadgeBasicSrc from "../../../demos/BadgeBasic.svelte?raw";
+import BadgeColors from "../../../demos/BadgeColors.svelte";
+import BadgeColorsSrc from "../../../demos/BadgeColors.svelte?raw";
+import BadgeOutline from "../../../demos/BadgeOutline.svelte";
+import BadgeOutlineSrc from "../../../demos/BadgeOutline.svelte?raw";
+
+<p class="bless-lead">Small pill</p>
+
+<Demo title="Basic" code={BadgeBasicSrc}>
+  <BadgeBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Colors" code={BadgeColorsSrc}>
+  <BadgeColors client:only="svelte" />
+</Demo>
+
+<Demo title="Outline" code={BadgeOutlineSrc}>
+  <BadgeOutline client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessBadge } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessBadge" />

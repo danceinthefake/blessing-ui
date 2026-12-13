@@ -1,0 +1,18 @@
+---
+title: Study
+description: Decks of cards that come back by Leitner boxes. A card that you know at the first try moves up a box and waits longer, and a card that you miss goes back to box 1. The meter shows how far each deck is.
+sidebar:
+  order: 44
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">Decks of cards that come back by Leitner boxes. A card that you know at the first try moves up a box and waits longer, and a card that you miss goes back to box 1. The meter shows how far each deck is.</p>
+
+<BlockDemo height="760px" frame="/blocks/study-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add study` to copy the folder to `src/features/study/`. A SvelteKit app uses `src/lib/features/study/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessFlashcards, BlessStat, BlessMeterGroup, BlessSelect, BlessField, BlessAlert, BlessModal, BlessInput, BlessTextarea, BlessButton, BlessText.

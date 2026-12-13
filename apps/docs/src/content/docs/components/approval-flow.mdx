@@ -1,0 +1,25 @@
+---
+title: "ApprovalFlow"
+description: "The steps of a request with approvers"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ApprovalFlowBasic from "../../../demos/ApprovalFlowBasic.svelte";
+import ApprovalFlowBasicSrc from "../../../demos/ApprovalFlowBasic.svelte?raw";
+
+<p class="bless-lead">The steps of a request with approvers</p>
+
+<Demo title="Basic" code={ApprovalFlowBasicSrc}>
+  <ApprovalFlowBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessApprovalFlow } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessApprovalFlow" />

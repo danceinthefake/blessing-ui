@@ -1,0 +1,25 @@
+---
+title: "MachineBoard"
+description: "Machines with their state and time"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import MachineBoardBasic from "../../../demos/MachineBoardBasic.svelte";
+import MachineBoardBasicSrc from "../../../demos/MachineBoardBasic.svelte?raw";
+
+<p class="bless-lead">Machines with their state and time</p>
+
+<Demo title="Basic" code={MachineBoardBasicSrc}>
+  <MachineBoardBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessMachineBoard } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessMachineBoard" />

@@ -1,0 +1,25 @@
+---
+title: "BatteryLevel"
+description: "Battery charge with charging and low"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import BatteryLevelBasic from "../../../demos/BatteryLevelBasic.svelte";
+import BatteryLevelBasicSrc from "../../../demos/BatteryLevelBasic.svelte?raw";
+
+<p class="bless-lead">Battery charge with charging and low</p>
+
+<Demo title="Basic" code={BatteryLevelBasicSrc}>
+  <BatteryLevelBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessBatteryLevel } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessBatteryLevel" />

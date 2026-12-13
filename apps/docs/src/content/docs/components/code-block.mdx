@@ -1,0 +1,25 @@
+---
+title: "CodeBlock"
+description: "Copy button, line highlight, tabs per file"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import CodeBlockBasic from "../../../demos/CodeBlockBasic.svelte";
+import CodeBlockBasicSrc from "../../../demos/CodeBlockBasic.svelte?raw";
+
+<p class="bless-lead">Copy button, line highlight, tabs per file</p>
+
+<Demo title="Basic" code={CodeBlockBasicSrc}>
+  <CodeBlockBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessCodeBlock } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessCodeBlock" />

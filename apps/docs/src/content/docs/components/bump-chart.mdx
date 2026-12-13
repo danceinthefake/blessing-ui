@@ -1,0 +1,25 @@
+---
+title: "BumpChart"
+description: "The rank of each item over time"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import BumpChartBasic from "../../../demos/BumpChartBasic.svelte";
+import BumpChartBasicSrc from "../../../demos/BumpChartBasic.svelte?raw";
+
+<p class="bless-lead">The rank of each item over time</p>
+
+<Demo title="Basic" code={BumpChartBasicSrc}>
+  <BumpChartBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessBumpChart } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessBumpChart" />

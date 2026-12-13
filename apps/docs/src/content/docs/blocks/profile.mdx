@@ -1,0 +1,18 @@
+---
+title: Profile
+description: "A public profile: cover, avatar, bio, and counts with Follow, a year of activity as a heatmap, and tabs for works, recent activity, and badges. Follow updates the count at once and undoes it if the server says no."
+sidebar:
+  order: 32
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">A public profile: cover, avatar, bio, and counts with Follow, a year of activity as a heatmap, and tabs for works, recent activity, and badges. Follow updates the count at once and undoes it if the server says no.</p>
+
+<BlockDemo height="900px" frame="/blocks/profile-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add profile` to copy the folder to `src/features/profile/`. A SvelteKit app uses `src/lib/features/profile/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessProfileCard, BlessHeatmapCalendar, BlessTabs, BlessPortfolioGrid, BlessActivityFeed, BlessAchievements, BlessText.

@@ -1,0 +1,25 @@
+---
+title: "AvatarGroup"
+description: "Fused row of avatars with a +N plate"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import AvatarGroupBasic from "../../../demos/AvatarGroupBasic.svelte";
+import AvatarGroupBasicSrc from "../../../demos/AvatarGroupBasic.svelte?raw";
+
+<p class="bless-lead">Fused row of avatars with a +N plate</p>
+
+<Demo title="Basic" code={AvatarGroupBasicSrc}>
+  <AvatarGroupBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessAvatarGroup } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessAvatarGroup" />

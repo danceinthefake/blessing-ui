@@ -1,0 +1,25 @@
+---
+title: "KnowledgeArticle"
+description: "A help article with contents and feedback"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import KnowledgeArticleBasic from "../../../demos/KnowledgeArticleBasic.svelte";
+import KnowledgeArticleBasicSrc from "../../../demos/KnowledgeArticleBasic.svelte?raw";
+
+<p class="bless-lead">A help article with contents and feedback</p>
+
+<Demo title="Basic" code={KnowledgeArticleBasicSrc}>
+  <KnowledgeArticleBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessKnowledgeArticle } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessKnowledgeArticle" />

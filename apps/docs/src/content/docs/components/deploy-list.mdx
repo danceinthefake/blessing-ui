@@ -1,0 +1,25 @@
+---
+title: "DeployList"
+description: "Deploys with state and rollback"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import DeployListBasic from "../../../demos/DeployListBasic.svelte";
+import DeployListBasicSrc from "../../../demos/DeployListBasic.svelte?raw";
+
+<p class="bless-lead">Deploys with state and rollback</p>
+
+<Demo title="Basic" code={DeployListBasicSrc}>
+  <DeployListBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessDeployList } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessDeployList" />

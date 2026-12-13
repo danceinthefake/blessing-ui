@@ -1,0 +1,37 @@
+---
+title: "Chart"
+description: "Themed frame for any [Unovis](https://unovis.dev) chart"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ChartBars from "../../../demos/ChartBars.svelte";
+import ChartBarsSrc from "../../../demos/ChartBars.svelte?raw";
+import ChartBasic from "../../../demos/ChartBasic.svelte";
+import ChartBasicSrc from "../../../demos/ChartBasic.svelte?raw";
+import ChartSankey from "../../../demos/ChartSankey.svelte";
+import ChartSankeySrc from "../../../demos/ChartSankey.svelte?raw";
+
+<p class="bless-lead">Themed frame for any [Unovis](https://unovis.dev) chart</p>
+
+<Demo title="Bars" code={ChartBarsSrc}>
+  <ChartBars client:only="svelte" />
+</Demo>
+
+<Demo title="Basic" code={ChartBasicSrc}>
+  <ChartBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Sankey" code={ChartSankeySrc}>
+  <ChartSankey client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessChart } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessChart" />

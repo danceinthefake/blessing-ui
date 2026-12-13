@@ -1,0 +1,25 @@
+---
+title: "Gradebook"
+description: "Scores by student and assignment"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import GradebookBasic from "../../../demos/GradebookBasic.svelte";
+import GradebookBasicSrc from "../../../demos/GradebookBasic.svelte?raw";
+
+<p class="bless-lead">Scores by student and assignment</p>
+
+<Demo title="Basic" code={GradebookBasicSrc}>
+  <GradebookBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessGradebook } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessGradebook" />

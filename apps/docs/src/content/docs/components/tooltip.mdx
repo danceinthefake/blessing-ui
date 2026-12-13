@@ -1,0 +1,25 @@
+---
+title: "Tooltip"
+description: "Hover/focus tip"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TooltipBasic from "../../../demos/TooltipBasic.svelte";
+import TooltipBasicSrc from "../../../demos/TooltipBasic.svelte?raw";
+
+<p class="bless-lead">Hover/focus tip</p>
+
+<Demo title="Basic" code={TooltipBasicSrc}>
+  <TooltipBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTooltip } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTooltip" />

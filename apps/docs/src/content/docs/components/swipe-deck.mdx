@@ -1,0 +1,25 @@
+---
+title: "SwipeDeck"
+description: "Stack of cards to accept, reject or skip, with undo"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SwipeDeckBasic from "../../../demos/SwipeDeckBasic.svelte";
+import SwipeDeckBasicSrc from "../../../demos/SwipeDeckBasic.svelte?raw";
+
+<p class="bless-lead">Stack of cards to accept, reject or skip, with undo</p>
+
+<Demo title="Basic" code={SwipeDeckBasicSrc}>
+  <SwipeDeckBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSwipeDeck } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSwipeDeck" />

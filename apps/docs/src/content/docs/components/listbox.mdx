@@ -1,0 +1,25 @@
+---
+title: "Listbox"
+description: "Single / multi select list, role=listbox"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ListboxBasic from "../../../demos/ListboxBasic.svelte";
+import ListboxBasicSrc from "../../../demos/ListboxBasic.svelte?raw";
+
+<p class="bless-lead">Single / multi select list, role=listbox</p>
+
+<Demo title="Basic" code={ListboxBasicSrc}>
+  <ListboxBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessListbox } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessListbox" />

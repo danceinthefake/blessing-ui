@@ -1,0 +1,25 @@
+---
+title: "Timeline"
+description: "Vertical rail of dated events"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TimelineBasic from "../../../demos/TimelineBasic.svelte";
+import TimelineBasicSrc from "../../../demos/TimelineBasic.svelte?raw";
+
+<p class="bless-lead">Vertical rail of dated events</p>
+
+<Demo title="Basic" code={TimelineBasicSrc}>
+  <TimelineBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTimeline } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTimeline" />

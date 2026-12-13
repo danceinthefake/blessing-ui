@@ -1,0 +1,51 @@
+---
+interface Props {
+  title: string;
+  code?: string;
+}
+
+const { title, code = "" } = Astro.props;
+---
+
+<figure class="demo">
+  <figcaption>{title}</figcaption>
+  <div class="demo__live">
+    <slot />
+  </div>
+  {
+    code && (
+      <pre>
+        <code>{code}</code>
+      </pre>
+    )
+  }
+</figure>
+
+<style>
+  .demo {
+    margin: 1.5rem 0;
+    border: 1px solid var(--bless-color-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  figcaption {
+    padding: 0.5rem 1rem;
+    background: var(--bless-color-surface-2);
+    font-size: 0.875rem;
+  }
+
+  .demo__live {
+    padding: 1rem;
+    background: var(--bless-color-bg);
+  }
+
+  pre {
+    margin: 0;
+    max-height: 24rem;
+    overflow: auto;
+    padding: 1rem;
+    background: var(--bless-color-surface);
+    font-size: 0.8125rem;
+  }
+</style>

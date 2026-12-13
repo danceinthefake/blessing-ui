@@ -1,0 +1,25 @@
+---
+title: "Paywall"
+description: "The end of a free preview with plans"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PaywallBasic from "../../../demos/PaywallBasic.svelte";
+import PaywallBasicSrc from "../../../demos/PaywallBasic.svelte?raw";
+
+<p class="bless-lead">The end of a free preview with plans</p>
+
+<Demo title="Basic" code={PaywallBasicSrc}>
+  <PaywallBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPaywall } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPaywall" />

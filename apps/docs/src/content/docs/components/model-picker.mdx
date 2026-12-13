@@ -1,0 +1,25 @@
+---
+title: "ModelPicker"
+description: "A select for a model, with notes and marks"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ModelPickerBasic from "../../../demos/ModelPickerBasic.svelte";
+import ModelPickerBasicSrc from "../../../demos/ModelPickerBasic.svelte?raw";
+
+<p class="bless-lead">A select for a model, with notes and marks</p>
+
+<Demo title="Basic" code={ModelPickerBasicSrc}>
+  <ModelPickerBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessModelPicker } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessModelPicker" />

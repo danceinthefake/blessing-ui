@@ -1,0 +1,18 @@
+---
+title: Settings
+description: Profile, notifications, and a danger zone as stacked panels in one form. Enter saves and Discard restores. A sticky save bar stays in view.
+sidebar:
+  order: 12
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">Profile, notifications, and a danger zone as stacked panels in one form. Enter saves and Discard restores. A sticky save bar stays in view.</p>
+
+<BlockDemo height="480px" frame="/blocks/settings-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add settings` to copy the folder to `src/features/settings/`. A SvelteKit app uses `src/lib/features/settings/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessGrid, BlessForm, BlessPanel, BlessField, BlessInput, BlessTextarea, BlessSelect, BlessCheckbox, BlessAvatar, BlessButton, BlessAlertDialog.

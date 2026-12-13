@@ -1,0 +1,25 @@
+---
+title: "Terminal"
+description: "Shell output with a prompt and history"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TerminalBasic from "../../../demos/TerminalBasic.svelte";
+import TerminalBasicSrc from "../../../demos/TerminalBasic.svelte?raw";
+
+<p class="bless-lead">Shell output with a prompt and history</p>
+
+<Demo title="Basic" code={TerminalBasicSrc}>
+  <TerminalBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTerminal } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTerminal" />

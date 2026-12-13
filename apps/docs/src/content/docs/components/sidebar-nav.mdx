@@ -1,0 +1,25 @@
+---
+title: "SidebarNav"
+description: "Vertical nav list"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SidebarNavBasic from "../../../demos/SidebarNavBasic.svelte";
+import SidebarNavBasicSrc from "../../../demos/SidebarNavBasic.svelte?raw";
+
+<p class="bless-lead">Vertical nav list</p>
+
+<Demo title="Basic" code={SidebarNavBasicSrc}>
+  <SidebarNavBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSidebarNav } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSidebarNav" />

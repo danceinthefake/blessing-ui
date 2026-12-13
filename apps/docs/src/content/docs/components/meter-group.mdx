@@ -1,0 +1,25 @@
+---
+title: "MeterGroup"
+description: "Multi-segment meter with legend"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import MeterGroupBasic from "../../../demos/MeterGroupBasic.svelte";
+import MeterGroupBasicSrc from "../../../demos/MeterGroupBasic.svelte?raw";
+
+<p class="bless-lead">Multi-segment meter with legend</p>
+
+<Demo title="Basic" code={MeterGroupBasicSrc}>
+  <MeterGroupBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessMeterGroup } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessMeterGroup" />

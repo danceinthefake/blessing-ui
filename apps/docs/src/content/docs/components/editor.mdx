@@ -1,0 +1,25 @@
+---
+title: "Editor"
+description: "Rich text: skewed toolbar around a Tiptap editor"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import EditorBasic from "../../../demos/EditorBasic.svelte";
+import EditorBasicSrc from "../../../demos/EditorBasic.svelte?raw";
+
+<p class="bless-lead">Rich text: skewed toolbar around a Tiptap editor</p>
+
+<Demo title="Basic" code={EditorBasicSrc}>
+  <EditorBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessEditor } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessEditor" />

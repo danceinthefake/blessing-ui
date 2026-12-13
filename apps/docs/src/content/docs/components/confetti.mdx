@@ -1,0 +1,25 @@
+---
+title: "Confetti"
+description: "Canvas burst of paper, fired from code"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ConfettiBasic from "../../../demos/ConfettiBasic.svelte";
+import ConfettiBasicSrc from "../../../demos/ConfettiBasic.svelte?raw";
+
+<p class="bless-lead">Canvas burst of paper, fired from code</p>
+
+<Demo title="Basic" code={ConfettiBasicSrc}>
+  <ConfettiBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessConfetti } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessConfetti" />

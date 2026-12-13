@@ -1,0 +1,25 @@
+---
+title: "BalanceCard"
+description: "An account balance with the change"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import BalanceCardBasic from "../../../demos/BalanceCardBasic.svelte";
+import BalanceCardBasicSrc from "../../../demos/BalanceCardBasic.svelte?raw";
+
+<p class="bless-lead">An account balance with the change</p>
+
+<Demo title="Basic" code={BalanceCardBasicSrc}>
+  <BalanceCardBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessBalanceCard } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessBalanceCard" />

@@ -1,0 +1,25 @@
+---
+title: "Pictogram"
+description: "A count as rows of icons"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PictogramBasic from "../../../demos/PictogramBasic.svelte";
+import PictogramBasicSrc from "../../../demos/PictogramBasic.svelte?raw";
+
+<p class="bless-lead">A count as rows of icons</p>
+
+<Demo title="Basic" code={PictogramBasicSrc}>
+  <PictogramBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPictogram } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPictogram" />

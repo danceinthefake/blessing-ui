@@ -1,0 +1,18 @@
+---
+title: Assistant
+description: An AI assistant for a help center. The reply streams in with its plan, the tool it calls, and its sources, and you can stop it. A model that thinks first shows its reasoning. Earlier chats are on the side.
+sidebar:
+  order: 37
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">An AI assistant for a help center. The reply streams in with its plan, the tool it calls, and its sources, and you can stop it. A model that thinks first shows its reasoning. Earlier chats are on the side.</p>
+
+<BlockDemo height="640px" frame="/blocks/assistant-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add assistant` to copy the folder to `src/features/assistant/`. A SvelteKit app uses `src/lib/features/assistant/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessChatHistory, BlessModelPicker, BlessMessageScroller, BlessMessage, BlessBubble, BlessReasoning, BlessAgentPlan, BlessToolCall, BlessStreamingText, BlessSources, BlessMessageFeedback, BlessPromptInput, BlessSuggestions, BlessSheet, BlessAlert, BlessButton, BlessText.

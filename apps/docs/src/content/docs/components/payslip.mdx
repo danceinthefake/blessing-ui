@@ -1,0 +1,25 @@
+---
+title: "Payslip"
+description: "Pay of a period with the net pay"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PayslipBasic from "../../../demos/PayslipBasic.svelte";
+import PayslipBasicSrc from "../../../demos/PayslipBasic.svelte?raw";
+
+<p class="bless-lead">Pay of a period with the net pay</p>
+
+<Demo title="Basic" code={PayslipBasicSrc}>
+  <PayslipBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPayslip } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPayslip" />

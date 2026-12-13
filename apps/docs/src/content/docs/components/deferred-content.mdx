@@ -1,0 +1,25 @@
+---
+title: "DeferredContent"
+description: "Render when scrolled into view"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import DeferredContentBasic from "../../../demos/DeferredContentBasic.svelte";
+import DeferredContentBasicSrc from "../../../demos/DeferredContentBasic.svelte?raw";
+
+<p class="bless-lead">Render when scrolled into view</p>
+
+<Demo title="Basic" code={DeferredContentBasicSrc}>
+  <DeferredContentBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessDeferredContent } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessDeferredContent" />

@@ -1,0 +1,37 @@
+---
+title: "Popover"
+description: "Popover API panel"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PopoverArrow from "../../../demos/PopoverArrow.svelte";
+import PopoverArrowSrc from "../../../demos/PopoverArrow.svelte?raw";
+import PopoverBasic from "../../../demos/PopoverBasic.svelte";
+import PopoverBasicSrc from "../../../demos/PopoverBasic.svelte?raw";
+import PopoverManual from "../../../demos/PopoverManual.svelte";
+import PopoverManualSrc from "../../../demos/PopoverManual.svelte?raw";
+
+<p class="bless-lead">Popover API panel</p>
+
+<Demo title="Arrow" code={PopoverArrowSrc}>
+  <PopoverArrow client:only="svelte" />
+</Demo>
+
+<Demo title="Basic" code={PopoverBasicSrc}>
+  <PopoverBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Manual" code={PopoverManualSrc}>
+  <PopoverManual client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPopover } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPopover" />

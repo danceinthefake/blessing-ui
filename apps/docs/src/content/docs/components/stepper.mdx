@@ -1,0 +1,25 @@
+---
+title: "Stepper"
+description: "Steps header + panels + next / back"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import StepperBasic from "../../../demos/StepperBasic.svelte";
+import StepperBasicSrc from "../../../demos/StepperBasic.svelte?raw";
+
+<p class="bless-lead">Steps header + panels + next / back</p>
+
+<Demo title="Basic" code={StepperBasicSrc}>
+  <StepperBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessStepper } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessStepper" />

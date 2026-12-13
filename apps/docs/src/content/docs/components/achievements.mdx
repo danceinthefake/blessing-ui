@@ -1,0 +1,25 @@
+---
+title: "Achievements"
+description: "Badges that a user earns, with progress"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import AchievementsBasic from "../../../demos/AchievementsBasic.svelte";
+import AchievementsBasicSrc from "../../../demos/AchievementsBasic.svelte?raw";
+
+<p class="bless-lead">Badges that a user earns, with progress</p>
+
+<Demo title="Basic" code={AchievementsBasicSrc}>
+  <AchievementsBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessAchievements } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessAchievements" />

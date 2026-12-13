@@ -1,0 +1,25 @@
+---
+title: "Kbd"
+description: "Key combo"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import KbdBasic from "../../../demos/KbdBasic.svelte";
+import KbdBasicSrc from "../../../demos/KbdBasic.svelte?raw";
+
+<p class="bless-lead">Key combo</p>
+
+<Demo title="Basic" code={KbdBasicSrc}>
+  <KbdBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessKbd } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessKbd" />

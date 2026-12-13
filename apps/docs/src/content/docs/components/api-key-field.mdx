@@ -1,0 +1,25 @@
+---
+title: "ApiKeyField"
+description: "A secret key with show, copy and make a new key"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ApiKeyFieldBasic from "../../../demos/ApiKeyFieldBasic.svelte";
+import ApiKeyFieldBasicSrc from "../../../demos/ApiKeyFieldBasic.svelte?raw";
+
+<p class="bless-lead">A secret key with show, copy and make a new key</p>
+
+<Demo title="Basic" code={ApiKeyFieldBasicSrc}>
+  <ApiKeyFieldBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessApiKeyField } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessApiKeyField" />

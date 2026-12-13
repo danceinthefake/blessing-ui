@@ -1,0 +1,18 @@
+---
+title: Course
+description: "An online course: the lesson path with locked lessons, the lesson video with notes at a time, and a short quiz. A full score marks the lesson done and opens the next one."
+sidebar:
+  order: 22
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">An online course: the lesson path with locked lessons, the lesson video with notes at a time, and a short quiz. A full score marks the lesson done and opens the next one.</p>
+
+<BlockDemo height="760px" frame="/blocks/course-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add course` to copy the folder to `src/features/course/`. A SvelteKit app uses `src/lib/features/course/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessLessonPath, BlessLessonVideo, BlessQuiz, BlessText, BlessButton, BlessAlert.

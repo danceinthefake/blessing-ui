@@ -1,0 +1,25 @@
+---
+title: "Textarea"
+description: "Auto-growing textarea"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TextareaBasic from "../../../demos/TextareaBasic.svelte";
+import TextareaBasicSrc from "../../../demos/TextareaBasic.svelte?raw";
+
+<p class="bless-lead">Auto-growing textarea</p>
+
+<Demo title="Basic" code={TextareaBasicSrc}>
+  <TextareaBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTextarea } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTextarea" />

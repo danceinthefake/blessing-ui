@@ -1,0 +1,25 @@
+---
+title: "Funnel"
+description: "Stages with the share that is left at each step"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import FunnelBasic from "../../../demos/FunnelBasic.svelte";
+import FunnelBasicSrc from "../../../demos/FunnelBasic.svelte?raw";
+
+<p class="bless-lead">Stages with the share that is left at each step</p>
+
+<Demo title="Basic" code={FunnelBasicSrc}>
+  <FunnelBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessFunnel } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessFunnel" />

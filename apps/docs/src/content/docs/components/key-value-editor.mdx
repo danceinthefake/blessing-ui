@@ -1,0 +1,25 @@
+---
+title: "KeyValueEditor"
+description: "Rows of key and value pairs to edit"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import KeyValueEditorBasic from "../../../demos/KeyValueEditorBasic.svelte";
+import KeyValueEditorBasicSrc from "../../../demos/KeyValueEditorBasic.svelte?raw";
+
+<p class="bless-lead">Rows of key and value pairs to edit</p>
+
+<Demo title="Basic" code={KeyValueEditorBasicSrc}>
+  <KeyValueEditorBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessKeyValueEditor } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessKeyValueEditor" />

@@ -1,0 +1,25 @@
+---
+title: "SearchResult"
+description: "One search hit with marked words"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SearchResultBasic from "../../../demos/SearchResultBasic.svelte";
+import SearchResultBasicSrc from "../../../demos/SearchResultBasic.svelte?raw";
+
+<p class="bless-lead">One search hit with marked words</p>
+
+<Demo title="Basic" code={SearchResultBasicSrc}>
+  <SearchResultBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSearchResult } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSearchResult" />

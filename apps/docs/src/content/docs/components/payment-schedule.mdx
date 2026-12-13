@@ -1,0 +1,25 @@
+---
+title: "PaymentSchedule"
+description: "The payments of a loan, month by month"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PaymentScheduleBasic from "../../../demos/PaymentScheduleBasic.svelte";
+import PaymentScheduleBasicSrc from "../../../demos/PaymentScheduleBasic.svelte?raw";
+
+<p class="bless-lead">The payments of a loan, month by month</p>
+
+<Demo title="Basic" code={PaymentScheduleBasicSrc}>
+  <PaymentScheduleBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPaymentSchedule } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPaymentSchedule" />

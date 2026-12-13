@@ -1,0 +1,25 @@
+---
+title: "ReportDialog"
+description: "Report a post or a person"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ReportDialogBasic from "../../../demos/ReportDialogBasic.svelte";
+import ReportDialogBasicSrc from "../../../demos/ReportDialogBasic.svelte?raw";
+
+<p class="bless-lead">Report a post or a person</p>
+
+<Demo title="Basic" code={ReportDialogBasicSrc}>
+  <ReportDialogBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessReportDialog } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessReportDialog" />

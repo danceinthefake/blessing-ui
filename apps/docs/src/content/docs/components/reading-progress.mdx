@@ -1,0 +1,25 @@
+---
+title: "ReadingProgress"
+description: "A thin bar that fills as the reader scrolls"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ReadingProgressBasic from "../../../demos/ReadingProgressBasic.svelte";
+import ReadingProgressBasicSrc from "../../../demos/ReadingProgressBasic.svelte?raw";
+
+<p class="bless-lead">A thin bar that fills as the reader scrolls</p>
+
+<Demo title="Basic" code={ReadingProgressBasicSrc}>
+  <ReadingProgressBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessReadingProgress } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessReadingProgress" />

@@ -1,0 +1,25 @@
+---
+title: "ScatterChart"
+description: "Points on two number axes, or bubbles with a size"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ScatterChartBasic from "../../../demos/ScatterChartBasic.svelte";
+import ScatterChartBasicSrc from "../../../demos/ScatterChartBasic.svelte?raw";
+
+<p class="bless-lead">Points on two number axes, or bubbles with a size</p>
+
+<Demo title="Basic" code={ScatterChartBasicSrc}>
+  <ScatterChartBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessScatterChart } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessScatterChart" />

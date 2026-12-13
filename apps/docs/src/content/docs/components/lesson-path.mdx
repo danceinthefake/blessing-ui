@@ -1,0 +1,25 @@
+---
+title: "LessonPath"
+description: "The lessons of a course as a path"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import LessonPathBasic from "../../../demos/LessonPathBasic.svelte";
+import LessonPathBasicSrc from "../../../demos/LessonPathBasic.svelte?raw";
+
+<p class="bless-lead">The lessons of a course as a path</p>
+
+<Demo title="Basic" code={LessonPathBasicSrc}>
+  <LessonPathBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessLessonPath } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessLessonPath" />

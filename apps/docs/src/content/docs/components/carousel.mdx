@@ -1,0 +1,31 @@
+---
+title: "Carousel"
+description: "Scroll-snap slider"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import CarouselBasic from "../../../demos/CarouselBasic.svelte";
+import CarouselBasicSrc from "../../../demos/CarouselBasic.svelte?raw";
+import CarouselPeek from "../../../demos/CarouselPeek.svelte";
+import CarouselPeekSrc from "../../../demos/CarouselPeek.svelte?raw";
+
+<p class="bless-lead">Scroll-snap slider</p>
+
+<Demo title="Basic" code={CarouselBasicSrc}>
+  <CarouselBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Peek" code={CarouselPeekSrc}>
+  <CarouselPeek client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessCarousel } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessCarousel" />

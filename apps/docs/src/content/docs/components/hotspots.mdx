@@ -1,0 +1,25 @@
+---
+title: "Hotspots"
+description: "Numbered pins on an image or diagram, with popovers"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import HotspotsBasic from "../../../demos/HotspotsBasic.svelte";
+import HotspotsBasicSrc from "../../../demos/HotspotsBasic.svelte?raw";
+
+<p class="bless-lead">Numbered pins on an image or diagram, with popovers</p>
+
+<Demo title="Basic" code={HotspotsBasicSrc}>
+  <HotspotsBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessHotspots } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessHotspots" />

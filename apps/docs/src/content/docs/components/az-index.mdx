@@ -1,0 +1,25 @@
+---
+title: "AzIndex"
+description: "A list by first letter with a jump bar"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import AzIndexBasic from "../../../demos/AzIndexBasic.svelte";
+import AzIndexBasicSrc from "../../../demos/AzIndexBasic.svelte?raw";
+
+<p class="bless-lead">A list by first letter with a jump bar</p>
+
+<Demo title="Basic" code={AzIndexBasicSrc}>
+  <AzIndexBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessAzIndex } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessAzIndex" />

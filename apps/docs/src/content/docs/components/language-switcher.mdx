@@ -1,0 +1,31 @@
+---
+title: "LanguageSwitcher"
+description: "Pick the language: a select or a list of links"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import LanguageSwitcherBasic from "../../../demos/LanguageSwitcherBasic.svelte";
+import LanguageSwitcherBasicSrc from "../../../demos/LanguageSwitcherBasic.svelte?raw";
+import LanguageSwitcherLinks from "../../../demos/LanguageSwitcherLinks.svelte";
+import LanguageSwitcherLinksSrc from "../../../demos/LanguageSwitcherLinks.svelte?raw";
+
+<p class="bless-lead">Pick the language: a select or a list of links</p>
+
+<Demo title="Basic" code={LanguageSwitcherBasicSrc}>
+  <LanguageSwitcherBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Links" code={LanguageSwitcherLinksSrc}>
+  <LanguageSwitcherLinks client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessLanguageSwitcher } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessLanguageSwitcher" />

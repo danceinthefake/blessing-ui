@@ -1,0 +1,25 @@
+---
+title: "SpeedDial"
+description: "FAB with fan-out actions"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SpeedDialBasic from "../../../demos/SpeedDialBasic.svelte";
+import SpeedDialBasicSrc from "../../../demos/SpeedDialBasic.svelte?raw";
+
+<p class="bless-lead">FAB with fan-out actions</p>
+
+<Demo title="Basic" code={SpeedDialBasicSrc}>
+  <SpeedDialBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSpeedDial } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSpeedDial" />

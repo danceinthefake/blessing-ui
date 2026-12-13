@@ -1,0 +1,25 @@
+---
+title: "VoiceInput"
+description: "A microphone button that turns speech into text"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import VoiceInputBasic from "../../../demos/VoiceInputBasic.svelte";
+import VoiceInputBasicSrc from "../../../demos/VoiceInputBasic.svelte?raw";
+
+<p class="bless-lead">A microphone button that turns speech into text</p>
+
+<Demo title="Basic" code={VoiceInputBasicSrc}>
+  <VoiceInputBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessVoiceInput } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessVoiceInput" />

@@ -1,0 +1,25 @@
+---
+title: "ActivityFeed"
+description: "What people did, in groups by day"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ActivityFeedBasic from "../../../demos/ActivityFeedBasic.svelte";
+import ActivityFeedBasicSrc from "../../../demos/ActivityFeedBasic.svelte?raw";
+
+<p class="bless-lead">What people did, in groups by day</p>
+
+<Demo title="Basic" code={ActivityFeedBasicSrc}>
+  <ActivityFeedBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessActivityFeed } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessActivityFeed" />

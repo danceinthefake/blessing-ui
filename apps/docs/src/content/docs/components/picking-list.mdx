@@ -1,0 +1,25 @@
+---
+title: "PickingList"
+description: "Items to pick with a scan to confirm"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PickingListBasic from "../../../demos/PickingListBasic.svelte";
+import PickingListBasicSrc from "../../../demos/PickingListBasic.svelte?raw";
+
+<p class="bless-lead">Items to pick with a scan to confirm</p>
+
+<Demo title="Basic" code={PickingListBasicSrc}>
+  <PickingListBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPickingList } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPickingList" />

@@ -1,0 +1,25 @@
+---
+title: "CheckAnswers"
+description: "Answers to review before you send"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import CheckAnswersBasic from "../../../demos/CheckAnswersBasic.svelte";
+import CheckAnswersBasicSrc from "../../../demos/CheckAnswersBasic.svelte?raw";
+
+<p class="bless-lead">Answers to review before you send</p>
+
+<Demo title="Basic" code={CheckAnswersBasicSrc}>
+  <CheckAnswersBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessCheckAnswers } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessCheckAnswers" />

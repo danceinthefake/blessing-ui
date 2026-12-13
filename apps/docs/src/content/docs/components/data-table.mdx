@@ -1,0 +1,37 @@
+---
+title: "DataTable"
+description: "Table + sort/search/select/paginate"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import DataTableBasic from "../../../demos/DataTableBasic.svelte";
+import DataTableBasicSrc from "../../../demos/DataTableBasic.svelte?raw";
+import DataTableColumns from "../../../demos/DataTableColumns.svelte";
+import DataTableColumnsSrc from "../../../demos/DataTableColumns.svelte?raw";
+import DataTableServer from "../../../demos/DataTableServer.svelte";
+import DataTableServerSrc from "../../../demos/DataTableServer.svelte?raw";
+
+<p class="bless-lead">Table + sort/search/select/paginate</p>
+
+<Demo title="Basic" code={DataTableBasicSrc}>
+  <DataTableBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Columns" code={DataTableColumnsSrc}>
+  <DataTableColumns client:only="svelte" />
+</Demo>
+
+<Demo title="Server" code={DataTableServerSrc}>
+  <DataTableServer client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessDataTable } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessDataTable" />

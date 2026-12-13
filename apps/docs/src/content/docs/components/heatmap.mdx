@@ -1,0 +1,25 @@
+---
+title: "Heatmap"
+description: "A grid of rows and columns, colored by value"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import HeatmapBasic from "../../../demos/HeatmapBasic.svelte";
+import HeatmapBasicSrc from "../../../demos/HeatmapBasic.svelte?raw";
+
+<p class="bless-lead">A grid of rows and columns, colored by value</p>
+
+<Demo title="Basic" code={HeatmapBasicSrc}>
+  <HeatmapBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessHeatmap } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessHeatmap" />

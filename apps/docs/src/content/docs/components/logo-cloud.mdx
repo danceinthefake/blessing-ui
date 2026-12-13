@@ -1,0 +1,25 @@
+---
+title: "LogoCloud"
+description: "Customer logos in a calm grid"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import LogoCloudBasic from "../../../demos/LogoCloudBasic.svelte";
+import LogoCloudBasicSrc from "../../../demos/LogoCloudBasic.svelte?raw";
+
+<p class="bless-lead">Customer logos in a calm grid</p>
+
+<Demo title="Basic" code={LogoCloudBasicSrc}>
+  <LogoCloudBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessLogoCloud } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessLogoCloud" />

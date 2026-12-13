@@ -1,0 +1,25 @@
+---
+title: "AudioRecorder"
+description: "Record from the microphone, with a preview"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import AudioRecorderBasic from "../../../demos/AudioRecorderBasic.svelte";
+import AudioRecorderBasicSrc from "../../../demos/AudioRecorderBasic.svelte?raw";
+
+<p class="bless-lead">Record from the microphone, with a preview</p>
+
+<Demo title="Basic" code={AudioRecorderBasicSrc}>
+  <AudioRecorderBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessAudioRecorder } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessAudioRecorder" />

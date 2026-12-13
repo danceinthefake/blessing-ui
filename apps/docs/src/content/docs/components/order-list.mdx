@@ -1,0 +1,25 @@
+---
+title: "OrderList"
+description: "Drag / button / Alt+arrow reorder"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import OrderListBasic from "../../../demos/OrderListBasic.svelte";
+import OrderListBasicSrc from "../../../demos/OrderListBasic.svelte?raw";
+
+<p class="bless-lead">Drag / button / Alt+arrow reorder</p>
+
+<Demo title="Basic" code={OrderListBasicSrc}>
+  <OrderListBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessOrderList } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessOrderList" />

@@ -1,0 +1,25 @@
+---
+title: "ApiEndpoint"
+description: "One endpoint of an API reference"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ApiEndpointBasic from "../../../demos/ApiEndpointBasic.svelte";
+import ApiEndpointBasicSrc from "../../../demos/ApiEndpointBasic.svelte?raw";
+
+<p class="bless-lead">One endpoint of an API reference</p>
+
+<Demo title="Basic" code={ApiEndpointBasicSrc}>
+  <ApiEndpointBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessApiEndpoint } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessApiEndpoint" />

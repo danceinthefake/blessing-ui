@@ -1,0 +1,18 @@
+---
+title: On Air
+description: Broadcast schedule as a station table, with streaming services below. On a phone, it stacks into label and value rows.
+sidebar:
+  order: 2
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">Broadcast schedule as a station table, with streaming services below. On a phone, it stacks into label and value rows.</p>
+
+<BlockDemo height="480px" frame="/blocks/onair-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add onair` to copy the folder to `src/features/onair/`. A SvelteKit app uses `src/lib/features/onair/`. Then render `index.svelte` from a page. The arrays at the top of index.svelte are where your data goes.
+
+The parts on this page are BlessSection, BlessTable, BlessBadge, BlessText, BlessSeparator.

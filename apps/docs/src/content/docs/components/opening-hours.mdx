@@ -1,0 +1,25 @@
+---
+title: "OpeningHours"
+description: "The hours of each day, and Open now"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import OpeningHoursBasic from "../../../demos/OpeningHoursBasic.svelte";
+import OpeningHoursBasicSrc from "../../../demos/OpeningHoursBasic.svelte?raw";
+
+<p class="bless-lead">The hours of each day, and Open now</p>
+
+<Demo title="Basic" code={OpeningHoursBasicSrc}>
+  <OpeningHoursBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessOpeningHours } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessOpeningHours" />

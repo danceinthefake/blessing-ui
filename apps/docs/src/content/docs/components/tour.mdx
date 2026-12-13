@@ -1,0 +1,25 @@
+---
+title: "Tour"
+description: "Step-by-step spotlight walkthrough"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import TourBasic from "../../../demos/TourBasic.svelte";
+import TourBasicSrc from "../../../demos/TourBasic.svelte?raw";
+
+<p class="bless-lead">Step-by-step spotlight walkthrough</p>
+
+<Demo title="Basic" code={TourBasicSrc}>
+  <TourBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessTour } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessTour" />

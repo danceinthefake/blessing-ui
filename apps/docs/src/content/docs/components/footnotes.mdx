@@ -1,0 +1,31 @@
+---
+title: "Footnotes"
+description: "Numbered notes with marks that link both ways"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import FootnotesBasic from "../../../demos/FootnotesBasic.svelte";
+import FootnotesBasicSrc from "../../../demos/FootnotesBasic.svelte?raw";
+
+<p class="bless-lead">Numbered notes with marks that link both ways</p>
+
+<Demo title="Basic" code={FootnotesBasicSrc}>
+  <FootnotesBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessFootnotes, BlessFootnoteRef } from "blessing-ui";
+```
+
+## API
+
+### Footnotes
+
+<PropsTable name="BlessFootnotes" />
+
+### FootnoteRef
+
+<PropsTable name="BlessFootnoteRef" />

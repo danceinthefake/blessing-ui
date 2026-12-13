@@ -1,0 +1,25 @@
+---
+title: "Beeswarm"
+description: "Each value as a dot on one axis, with no overlap"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import BeeswarmBasic from "../../../demos/BeeswarmBasic.svelte";
+import BeeswarmBasicSrc from "../../../demos/BeeswarmBasic.svelte?raw";
+
+<p class="bless-lead">Each value as a dot on one axis, with no overlap</p>
+
+<Demo title="Basic" code={BeeswarmBasicSrc}>
+  <BeeswarmBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessBeeswarm } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessBeeswarm" />

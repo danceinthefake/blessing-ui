@@ -1,0 +1,25 @@
+---
+title: "Skew"
+description: "Skewed container, counter-skews its slot"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SkewBasic from "../../../demos/SkewBasic.svelte";
+import SkewBasicSrc from "../../../demos/SkewBasic.svelte?raw";
+
+<p class="bless-lead">Skewed container, counter-skews its slot</p>
+
+<Demo title="Basic" code={SkewBasicSrc}>
+  <SkewBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSkew } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSkew" />

@@ -1,0 +1,25 @@
+---
+title: "PriceTicker"
+description: "Prices that scroll, with the change"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import PriceTickerBasic from "../../../demos/PriceTickerBasic.svelte";
+import PriceTickerBasicSrc from "../../../demos/PriceTickerBasic.svelte?raw";
+
+<p class="bless-lead">Prices that scroll, with the change</p>
+
+<Demo title="Basic" code={PriceTickerBasicSrc}>
+  <PriceTickerBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessPriceTicker } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessPriceTicker" />

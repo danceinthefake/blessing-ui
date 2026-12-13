@@ -1,0 +1,25 @@
+---
+title: "Spreadsheet"
+description: "A grid of cells to edit and paste into"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SpreadsheetBasic from "../../../demos/SpreadsheetBasic.svelte";
+import SpreadsheetBasicSrc from "../../../demos/SpreadsheetBasic.svelte?raw";
+
+<p class="bless-lead">A grid of cells to edit and paste into</p>
+
+<Demo title="Basic" code={SpreadsheetBasicSrc}>
+  <SpreadsheetBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSpreadsheet } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSpreadsheet" />

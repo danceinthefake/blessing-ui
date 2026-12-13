@@ -1,0 +1,18 @@
+---
+title: Data page
+description: Breadcrumb, a title row with a primary action, a status filter, and a sortable, searchable, selectable data table. A person can undo the bulk Remove.
+sidebar:
+  order: 11
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">Breadcrumb, a title row with a primary action, a status filter, and a sortable, searchable, selectable data table. A person can undo the bulk Remove.</p>
+
+<BlockDemo height="560px" frame="/blocks/data-page-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add data-page` to copy the folder to `src/features/data-page/`. A SvelteKit app uses `src/lib/features/data-page/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessBreadcrumb, BlessDataTable, BlessButton, BlessBadge, BlessText, BlessToggleGroup, BlessToaster, BlessToggle.

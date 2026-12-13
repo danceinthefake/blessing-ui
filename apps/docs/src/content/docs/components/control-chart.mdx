@@ -1,0 +1,25 @@
+---
+title: "ControlChart"
+description: "Measures over time with control limits"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ControlChartBasic from "../../../demos/ControlChartBasic.svelte";
+import ControlChartBasicSrc from "../../../demos/ControlChartBasic.svelte?raw";
+
+<p class="bless-lead">Measures over time with control limits</p>
+
+<Demo title="Basic" code={ControlChartBasicSrc}>
+  <ControlChartBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessControlChart } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessControlChart" />

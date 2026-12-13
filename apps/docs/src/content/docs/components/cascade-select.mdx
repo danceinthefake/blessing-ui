@@ -1,0 +1,25 @@
+---
+title: "CascadeSelect"
+description: "Nested options, one column per level"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import CascadeSelectBasic from "../../../demos/CascadeSelectBasic.svelte";
+import CascadeSelectBasicSrc from "../../../demos/CascadeSelectBasic.svelte?raw";
+
+<p class="bless-lead">Nested options, one column per level</p>
+
+<Demo title="Basic" code={CascadeSelectBasicSrc}>
+  <CascadeSelectBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessCascadeSelect } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessCascadeSelect" />

@@ -1,0 +1,25 @@
+---
+title: "ScrollTop"
+description: "Back-to-top button past a threshold"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ScrollTopBasic from "../../../demos/ScrollTopBasic.svelte";
+import ScrollTopBasicSrc from "../../../demos/ScrollTopBasic.svelte?raw";
+
+<p class="bless-lead">Back-to-top button past a threshold</p>
+
+<Demo title="Basic" code={ScrollTopBasicSrc}>
+  <ScrollTopBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessScrollTop } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessScrollTop" />

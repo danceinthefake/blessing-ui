@@ -1,0 +1,25 @@
+---
+title: "InfiniteCanvas"
+description: "Pan and zoom surface for your own content"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import InfiniteCanvasBasic from "../../../demos/InfiniteCanvasBasic.svelte";
+import InfiniteCanvasBasicSrc from "../../../demos/InfiniteCanvasBasic.svelte?raw";
+
+<p class="bless-lead">Pan and zoom surface for your own content</p>
+
+<Demo title="Basic" code={InfiniteCanvasBasicSrc}>
+  <InfiniteCanvasBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessInfiniteCanvas } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessInfiniteCanvas" />

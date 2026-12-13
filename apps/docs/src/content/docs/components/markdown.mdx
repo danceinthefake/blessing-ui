@@ -1,0 +1,25 @@
+---
+title: "Markdown"
+description: "Markdown text, safely rendered"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import MarkdownBasic from "../../../demos/MarkdownBasic.svelte";
+import MarkdownBasicSrc from "../../../demos/MarkdownBasic.svelte?raw";
+
+<p class="bless-lead">Markdown text, safely rendered</p>
+
+<Demo title="Basic" code={MarkdownBasicSrc}>
+  <MarkdownBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessMarkdown } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessMarkdown" />

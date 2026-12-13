@@ -1,0 +1,25 @@
+---
+title: "Diff"
+description: "Side-by-side and inline text diff"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import DiffBasic from "../../../demos/DiffBasic.svelte";
+import DiffBasicSrc from "../../../demos/DiffBasic.svelte?raw";
+
+<p class="bless-lead">Side-by-side and inline text diff</p>
+
+<Demo title="Basic" code={DiffBasicSrc}>
+  <DiffBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessDiff } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessDiff" />

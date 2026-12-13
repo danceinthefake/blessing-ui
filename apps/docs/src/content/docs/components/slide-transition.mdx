@@ -1,0 +1,25 @@
+---
+title: "SlideTransition"
+description: "Height transition for v-if / v-show"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SlideTransitionBasic from "../../../demos/SlideTransitionBasic.svelte";
+import SlideTransitionBasicSrc from "../../../demos/SlideTransitionBasic.svelte?raw";
+
+<p class="bless-lead">Height transition for v-if / v-show</p>
+
+<Demo title="Basic" code={SlideTransitionBasicSrc}>
+  <SlideTransitionBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSlideTransition } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSlideTransition" />

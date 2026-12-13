@@ -1,0 +1,25 @@
+---
+title: "Lollipop"
+description: "A thin stick with a dot for each category"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import LollipopBasic from "../../../demos/LollipopBasic.svelte";
+import LollipopBasicSrc from "../../../demos/LollipopBasic.svelte?raw";
+
+<p class="bless-lead">A thin stick with a dot for each category</p>
+
+<Demo title="Basic" code={LollipopBasicSrc}>
+  <LollipopBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessLollipop } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessLollipop" />

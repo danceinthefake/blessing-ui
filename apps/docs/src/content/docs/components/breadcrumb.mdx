@@ -1,0 +1,25 @@
+---
+title: "Breadcrumb"
+description: "Trail"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import BreadcrumbBasic from "../../../demos/BreadcrumbBasic.svelte";
+import BreadcrumbBasicSrc from "../../../demos/BreadcrumbBasic.svelte?raw";
+
+<p class="bless-lead">Trail</p>
+
+<Demo title="Basic" code={BreadcrumbBasicSrc}>
+  <BreadcrumbBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessBreadcrumb } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessBreadcrumb" />

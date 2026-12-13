@@ -1,0 +1,18 @@
+---
+title: Timesheet
+description: "A week of time entries, the normal hours and overtime of each day, and the pay so far. Overtime follows the Indonesian rules: 1.5 times for the first hour on a work day, then 2 times, and more on a rest day. A sent week goes to approval and does not change."
+sidebar:
+  order: 49
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">A week of time entries, the normal hours and overtime of each day, and the pay so far. Overtime follows the Indonesian rules: 1.5 times for the first hour on a work day, then 2 times, and more on a rest day. A sent week goes to approval and does not change.</p>
+
+<BlockDemo height="1200px" frame="/blocks/timesheet-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add timesheet` to copy the folder to `src/features/timesheet/`. A SvelteKit app uses `src/lib/features/timesheet/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessTimeTracker, BlessBarChart, BlessApprovalFlow, BlessPayslip, BlessButton, BlessText.

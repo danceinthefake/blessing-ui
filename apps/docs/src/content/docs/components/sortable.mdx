@@ -1,0 +1,37 @@
+---
+title: "Sortable"
+description: "Drag-to-reorder list or grid, keyboard grab and move"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import SortableBasic from "../../../demos/SortableBasic.svelte";
+import SortableBasicSrc from "../../../demos/SortableBasic.svelte?raw";
+import SortableGrid from "../../../demos/SortableGrid.svelte";
+import SortableGridSrc from "../../../demos/SortableGrid.svelte?raw";
+import SortableGroup from "../../../demos/SortableGroup.svelte";
+import SortableGroupSrc from "../../../demos/SortableGroup.svelte?raw";
+
+<p class="bless-lead">Drag-to-reorder list or grid, keyboard grab and move</p>
+
+<Demo title="Basic" code={SortableBasicSrc}>
+  <SortableBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Grid" code={SortableGridSrc}>
+  <SortableGrid client:only="svelte" />
+</Demo>
+
+<Demo title="Group" code={SortableGroupSrc}>
+  <SortableGroup client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessSortable } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessSortable" />

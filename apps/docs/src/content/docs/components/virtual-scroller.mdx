@@ -1,0 +1,31 @@
+---
+title: "VirtualScroller"
+description: "Windowed list for long data"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import VirtualScrollerBasic from "../../../demos/VirtualScrollerBasic.svelte";
+import VirtualScrollerBasicSrc from "../../../demos/VirtualScrollerBasic.svelte?raw";
+import VirtualScrollerDynamic from "../../../demos/VirtualScrollerDynamic.svelte";
+import VirtualScrollerDynamicSrc from "../../../demos/VirtualScrollerDynamic.svelte?raw";
+
+<p class="bless-lead">Windowed list for long data</p>
+
+<Demo title="Basic" code={VirtualScrollerBasicSrc}>
+  <VirtualScrollerBasic client:only="svelte" />
+</Demo>
+
+<Demo title="Dynamic" code={VirtualScrollerDynamicSrc}>
+  <VirtualScrollerDynamic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessVirtualScroller } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessVirtualScroller" />

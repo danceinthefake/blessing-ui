@@ -1,0 +1,25 @@
+---
+title: "Stat"
+description: "KPI tile: value, change, and trend"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import StatBasic from "../../../demos/StatBasic.svelte";
+import StatBasicSrc from "../../../demos/StatBasic.svelte?raw";
+
+<p class="bless-lead">KPI tile: value, change, and trend</p>
+
+<Demo title="Basic" code={StatBasicSrc}>
+  <StatBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessStat } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessStat" />

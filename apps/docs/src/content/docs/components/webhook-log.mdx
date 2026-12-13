@@ -1,0 +1,25 @@
+---
+title: "WebhookLog"
+description: "Sent events with the status and a retry button"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import WebhookLogBasic from "../../../demos/WebhookLogBasic.svelte";
+import WebhookLogBasicSrc from "../../../demos/WebhookLogBasic.svelte?raw";
+
+<p class="bless-lead">Sent events with the status and a retry button</p>
+
+<Demo title="Basic" code={WebhookLogBasicSrc}>
+  <WebhookLogBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessWebhookLog } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessWebhookLog" />

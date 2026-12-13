@@ -1,0 +1,18 @@
+---
+title: Orders
+description: The past orders of a buyer. Open an order to see where it is, cancel it before it ships, or return items within 30 days of delivery. Buy again puts the same items in the cart.
+sidebar:
+  order: 36
+---
+
+import BlockDemo from "../../../components/BlockDemo.astro";
+
+<p class="bless-lead">The past orders of a buyer. Open an order to see where it is, cancel it before it ships, or return items within 30 days of delivery. Buy again puts the same items in the cart.</p>
+
+<BlockDemo height="820px" frame="/blocks/orders-frame/" />
+
+## Into your app
+
+Run `npx blessing-ui add orders` to copy the folder to `src/features/orders/`. A SvelteKit app uses `src/lib/features/orders/`. Then render `index.svelte` from a page. Replace api.ts with your adapter. The view and the use-case stay the same.
+
+The parts on this page are BlessOrderHistory, BlessSheet, BlessShipmentTracker, BlessReturnRequest, BlessAlertDialog, BlessAlert, BlessButton, BlessText.

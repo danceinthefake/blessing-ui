@@ -1,0 +1,25 @@
+---
+title: "UptimeBar"
+description: "Status history, one segment per period"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import UptimeBarBasic from "../../../demos/UptimeBarBasic.svelte";
+import UptimeBarBasicSrc from "../../../demos/UptimeBarBasic.svelte?raw";
+
+<p class="bless-lead">Status history, one segment per period</p>
+
+<Demo title="Basic" code={UptimeBarBasicSrc}>
+  <UptimeBarBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessUptimeBar } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessUptimeBar" />

@@ -1,0 +1,25 @@
+---
+title: "Img"
+description: "Lazy image with ratio, placeholder, error"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ImgBasic from "../../../demos/ImgBasic.svelte";
+import ImgBasicSrc from "../../../demos/ImgBasic.svelte?raw";
+
+<p class="bless-lead">Lazy image with ratio, placeholder, error</p>
+
+<Demo title="Basic" code={ImgBasicSrc}>
+  <ImgBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessImg } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessImg" />

@@ -1,0 +1,25 @@
+---
+title: "Changelog"
+description: "Release notes, with the changes in groups"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import ChangelogBasic from "../../../demos/ChangelogBasic.svelte";
+import ChangelogBasicSrc from "../../../demos/ChangelogBasic.svelte?raw";
+
+<p class="bless-lead">Release notes, with the changes in groups</p>
+
+<Demo title="Basic" code={ChangelogBasicSrc}>
+  <ChangelogBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessChangelog } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessChangelog" />

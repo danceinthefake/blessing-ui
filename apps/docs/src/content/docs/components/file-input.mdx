@@ -1,0 +1,25 @@
+---
+title: "FileInput"
+description: "Native file input with drop zone"
+---
+
+import Demo from "../../../components/Demo.astro";
+import PropsTable from "../../../components/PropsTable.astro";
+import FileInputBasic from "../../../demos/FileInputBasic.svelte";
+import FileInputBasicSrc from "../../../demos/FileInputBasic.svelte?raw";
+
+<p class="bless-lead">Native file input with drop zone</p>
+
+<Demo title="Basic" code={FileInputBasicSrc}>
+  <FileInputBasic client:only="svelte" />
+</Demo>
+
+## Usage
+
+```ts
+import { BlessFileInput } from "blessing-ui";
+```
+
+## API
+
+<PropsTable name="BlessFileInput" />
