@@ -15,4 +15,4 @@ const clock = (p: number) => {
 };
 </script>
 
-<div class="col" style="max-width: 560px"><BlessWaveform bind:value={position} peaks={peaks} bars={96} value-text={clock} label="Seek the track" /><small>{clock(position)} of {clock(1)}</small></div>
+<div class="col" style="max-width: 560px"><BlessWaveform bind:value={position} peaks={peaks} bars={96} valueText={clock} label="Seek the track" /><small>{clock(position)} of {clock(1)}</small></div>

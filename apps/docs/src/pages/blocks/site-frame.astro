@@ -1,6 +1,7 @@
 ---
 import "blessing-ui/style.css";
 import Block from "../../blocks/site/index.svelte";
+import Hosts from "../../components/Hosts.svelte";
 ---
 
 <html lang="en">
@@ -11,6 +12,7 @@ import Block from "../../blocks/site/index.svelte";
   </head>
   <body>
     <Block client:only="svelte" />
+    <Hosts client:load />
   </body>
 </html>
 

@@ -104,13 +104,13 @@ async function onSave() {
 }
 </script>
 
-<div class="cal"><header class="cal__head"><BlessText as="h1" size="lg" weight="light">Calendar</BlessText><div class="cal__tools"><BlessField label="Show times in" class="cal__zone"><BlessTimezonePicker bind:value={calendar.viewZone} zones={zones} /></BlessField><BlessButton onclick={startNew}>New event</BlessButton></div></header><BlessEventCalendar bind:date={calendar.anchor} events={cells} locale="en-GB" label="Events" onselect={(e) => (calendar.openId = e.id)} /><BlessSheet value={!!calendar.open} title={calendar.open?.event.title ?? ''} size="26rem">{#if calendar.open}
+<div class="cal"><header class="cal__head"><BlessText as="h1" size="lg" weight="light">Calendar</BlessText><div class="cal__tools"><BlessField label="Show times in" class="cal__zone"><BlessTimezonePicker bind:value={calendar.viewZone} zones={zones} /></BlessField><BlessButton onclick={startNew}>New event</BlessButton></div></header><BlessEventCalendar bind:date={calendar.anchor} events={cells} locale="en-GB" label="Events" onselect={(e) => (calendar.openId = e.id)} /><BlessSheet open={!!calendar.open} onclose={() => (calendar.openId = "")} title={calendar.open?.event.title ?? ''} size="26rem">{#if calendar.open}
 <div class="cal__sheet"><BlessDescriptions items={details} />{#if calendar.open.event.going}
 <BlessRsvp value={calendar.open.event.answer} going={calendar.open.event.going} counts={{ yes: calendar.open.event.going.length }} />
 {/if}
 </div>
 {/if}
-</BlessSheet><BlessModal bind:open={making} title="New event" size="sm"><form class="cal__form" onsubmit={(e) => { onSave(e); }}><BlessField label="Title" error={problem}><BlessInput bind:value={draft.title} placeholder="For example: Lunch with Sari" /></BlessField><BlessField label="Starts"><BlessDateTimePicker bind:value={draft.at} locale="en-GB" /></BlessField><BlessField label="Length"><BlessSelect bind:value={draft.minutes} options={lengths} /></BlessField><BlessSwitch bind:checked={draft.repeats}>Repeats</BlessSwitch>{#if draft.repeats}
+</BlessSheet><BlessModal bind:open={making} title="New event" size="sm"><form class="cal__form" onsubmit={(e) => { e.preventDefault(); onSave(); }}><BlessField label="Title" error={problem}><BlessInput bind:value={draft.title} placeholder="For example: Lunch with Sari" /></BlessField><BlessField label="Starts"><BlessDateTimePicker bind:value={draft.at} locale="en-GB" /></BlessField><BlessField label="Length"><BlessSelect bind:value={draft.minutes} options={lengths} /></BlessField><BlessSwitch bind:checked={draft.repeats}>Repeats</BlessSwitch>{#if draft.repeats}
 <BlessRecurrencePicker bind:value={draft.rule} locale="en-GB" />
 {/if}
 {#if overlap.length}

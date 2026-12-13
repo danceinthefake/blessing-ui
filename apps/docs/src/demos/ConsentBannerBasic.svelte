@@ -23,7 +23,7 @@ const categories = [
 let consent = $state<Record<string, boolean>>();
 </script>
 
-<div style="max-width: 560px"><BlessConsentBanner bind:consent={consent} categories={categories} position="static" policy-href="#" />{#if consent}
+<div style="max-width: 560px"><BlessConsentBanner bind:consent={consent} categories={categories} position="static" policyHref="#" />{#if consent}
 <BlessText as="p" size="sm" style="margin-bottom: 8px">Saved: {JSON.stringify(consent)}</BlessText><BlessButton size="sm" variant="outline" onclick={(e) => { (() => { consent = undefined })() }}>Ask again</BlessButton>
 {/if}
 </div>

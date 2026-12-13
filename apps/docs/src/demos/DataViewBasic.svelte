@@ -9,4 +9,8 @@ const eps = shots.map((s, i) => ({
 }));
 </script>
 
-
+<BlessDataView items={eps} pageSize={4} rowKey={(e) => e.id} columns="140px">{#snippet header({ layout })}
+<BlessText size="xs" muted>{eps.length} episodes · {layout}</BlessText>{/snippet}
+{#snippet children({ item, layout })}
+<div style={layout === 'list' ? 'display:flex;gap:12px;align-items:center;padding:8px 0' : ''}><img src={item.src} alt="" style={layout === 'list' ? 'width:72px' : 'width:100%'} /><div><BlessText as="p" weight="bold" size="sm">{item.title}</BlessText><BlessText as="p" size="xs" muted>{item.air}</BlessText></div></div>{/snippet}
+</BlessDataView>

@@ -47,9 +47,9 @@ const invite = (email: string, role: BlessAccessRole) =>
 <BlessText as="h2" size="lg" weight="bold" class="project__title">Cherry Blessing</BlessText>{/snippet}
 {#snippet end()}
 <BlessAvatarGroup items={people.map((p) => ({ name: p.name }))} max={3} size="sm" /><BlessButton size="sm" variant="outline" onclick={(e) => { (() => { sharing = true })() }}>Share</BlessButton>{/snippet}
-</BlessToolbar><BlessProgress value={count.done} max={count.total || 1} label="Tasks done" show-value format={(v, m) => `${v} of ${m}`} class="project__progress" /><BlessTabs bind:value={tab} tabs={tabs} label="Views">{#snippet children({ tab: t })}
+</BlessToolbar><BlessProgress value={count.done} max={count.total || 1} label="Tasks done" showValue format={(v, m) => `${v} of ${m}`} class="project__progress" /><BlessTabs bind:value={tab} tabs={tabs} label="Views">{#snippet children({ tab: t })}
 {#if t.value === 'board'}
-<BlessKanban bind:columns={board} row-key={(x: Task) => x.id} label="Tasks" class="project__board">{#snippet card({ item })}
+<BlessKanban bind:columns={board} rowKey={(x: Task) => x.id} label="Tasks" class="project__board">{#snippet card({ item })}
 <div class="project__card"><span>{(item as Task).title}</span><span class="project__meta">{#if (item as Task).tag}
 <BlessBadge color="text" variant="outline">{(item as Task).tag}</BlessBadge>
 {/if}
@@ -59,7 +59,7 @@ const invite = (email: string, role: BlessAccessRole) =>
 <BlessGantt bind:tasks={plan} from="2026-11-02" to="2026-12-13" label="Plan" />
 {/if}
 {/snippet}
-</BlessTabs><BlessModal bind:open={sharing} title="Share Cherry Blessing"><BlessShareAccess bind:people={people} bind:link-access={linkAccess} link="https://example.com/projects/cherry-blessing" oninvite={invite} /></BlessModal></div>
+</BlessTabs><BlessModal bind:open={sharing} title="Share Cherry Blessing"><BlessShareAccess bind:people={people} bind:linkAccess={linkAccess} link="https://example.com/projects/cherry-blessing" oninvite={invite} /></BlessModal></div>
 
 <style>
 .project {
@@ -68,7 +68,7 @@ const invite = (email: string, role: BlessAccessRole) =>
   padding: var(--bless-space-6);
 }
 /* a grid item is as wide as its content by default; the board scrolls inside instead */
-.project > * {
+.project > :global(*) {
   min-width: 0;
 }
 .project__bar {

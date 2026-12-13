@@ -8,4 +8,4 @@ let eps = $state([
 ]);
 </script>
 
-<div class="col" style="max-width: 420px"><BlessSortable bind:value={eps} label="Episodes" row-key={(s: string) => s} /><small>drag the grip, or focus it and press Space, then ↑ ↓</small></div>
+<div class="col" style="max-width: 420px"><BlessSortable bind:value={eps} label="Episodes" rowKey={(s: string) => s} /><small>drag the grip, or focus it and press Space, then ↑ ↓</small></div>

@@ -49,7 +49,6 @@
   const id = $props.id();
   let anchor = $state<HTMLElement | undefined>();
   let panel = $state<HTMLElement | undefined>();
-  let list = $state<{ focusFirst: () => void; focusLast: () => void } | undefined>();
   let virtual = $state<{ x: number; y: number } | null>(null);
 
   let bar: MenubarContext | undefined;
@@ -78,6 +77,14 @@
     userStyle ? `${floating.styleText};${userStyle}` : floating.styleText,
   );
 
+  function focusMenu(which: "first" | "last") {
+    const root = panel?.querySelector<HTMLElement>(":scope > .bless-menu");
+    const items = [...(root?.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])') ?? [])].filter(
+      (el) => el.closest(".bless-menu") === root,
+    );
+    (which === "last" ? items.at(-1) : items[0])?.focus();
+  }
+
   function sync(o: boolean) {
     const el = panel;
     if (!el || typeof el.showPopover !== "function") return;
@@ -90,7 +97,7 @@
     tick().then(() => {
       sync(o);
       if (o) {
-        list?.focusFirst();
+        focusMenu("first");
         if (bar) bar.active.value = id;
       } else {
         virtual = null;
@@ -124,9 +131,7 @@
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       open = true;
-      tick().then(() =>
-        e.key === "ArrowUp" ? list?.focusLast() : list?.focusFirst(),
-      );
+      tick().then(() => focusMenu(e.key === "ArrowUp" ? "last" : "first"));
     }
     if (bar && (logicalKey(e) === "ArrowLeft" || logicalKey(e) === "ArrowRight"))
       bar.focusNext(id, logicalKey(e) === "ArrowRight" ? 1 : -1);
@@ -213,5 +218,5 @@
   onkeydown={onListKey}
   onfocusout={onFocusOut}
 >
-  <BlessMenuList bind:this={list} {items} {checked} {radios} onselect={onSelect} onclose={close} />
+  <BlessMenuList {items} {checked} {radios} onselect={onSelect} onclose={close} />
 </div>

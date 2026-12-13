@@ -10,4 +10,4 @@ const days: BlessWeatherDay[] = [
 ];
 </script>
 
-<BlessWeatherForecast place="Jakarta" temp={31} weather="partly-cloudy" feels-like={36} humidity={74} wind={12} days={days} />
+<BlessWeatherForecast place="Jakarta" temp={31} weather="partly-cloudy" feelsLike={36} humidity={74} wind={12} days={days} />

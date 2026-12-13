@@ -11,4 +11,4 @@ let date = $state<string | null>("2026-10-14");
 let selected = $state<string | null>(null);
 </script>
 
-<div class="col" style="max-width: none"><BlessScheduler bind:value={events} bind:date={date} bind:selected={selected} day-start={8} day-end={18} label="Team calendar" /></div>
+<div class="col" style="max-width: none"><BlessScheduler bind:value={events} bind:date={date} bind:selected={selected} dayStart={8} dayEnd={18} label="Team calendar" /></div>

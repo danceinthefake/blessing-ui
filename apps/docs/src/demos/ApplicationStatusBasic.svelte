@@ -13,4 +13,4 @@ const steps: BlessApplicationStep[] = [
 ];
 </script>
 
-<BlessApplicationStatus title="Business permit for a recording studio" reference="BP-2026-0417" steps={steps} current={1} state="action" action="Send page 2 of your lease by 20 November 2026. We cannot go on without it." action-href="#upload" action-label="Upload page 2 of the lease" next="When we have the page, an officer calls you to agree a date for the visit. Most visits happen within 5 working days." />
+<BlessApplicationStatus title="Business permit for a recording studio" reference="BP-2026-0417" steps={steps} current={1} state="action" action="Send page 2 of your lease by 20 November 2026. We cannot go on without it." actionHref="#upload" actionLabel="Upload page 2 of the lease" next="When we have the page, an officer calls you to agree a date for the visit. Most visits happen within 5 working days." />

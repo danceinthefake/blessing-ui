@@ -12,4 +12,4 @@ let entries = $state<BlessTimeEntry[]>([
 let running = $state<{ task: string; start: number } | null>(null);
 </script>
 
-<BlessTimeTracker bind:value={entries} bind:running={running} time-zone="Asia/Jakarta" />
+<BlessTimeTracker bind:value={entries} bind:running={running} timeZone="Asia/Jakarta" />

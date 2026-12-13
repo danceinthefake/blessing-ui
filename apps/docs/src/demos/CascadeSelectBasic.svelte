@@ -32,4 +32,4 @@ let place = $state<string>();
 let area = $state<string>("akiba");
 </script>
 
-<div class="row" style="align-items: flex-start"><div class="col"><BlessLabel>Where</BlessLabel><BlessCascadeSelect bind:value={place} options={options} placeholder="Country › City › Area" /><small>{place ?? "—"} · ↑↓ move, → drill, ← back, Enter pick</small></div><div class="col"><BlessLabel>Leaf only</BlessLabel><BlessCascadeSelect bind:value={area} options={options} show-path={false} size="sm" /></div></div>
+<div class="row" style="align-items: flex-start"><div class="col"><BlessLabel>Where</BlessLabel><BlessCascadeSelect bind:value={place} options={options} placeholder="Country › City › Area" /><small>{place ?? "—"} · ↑↓ move, → drill, ← back, Enter pick</small></div><div class="col"><BlessLabel>Leaf only</BlessLabel><BlessCascadeSelect bind:value={area} options={options} showPath={false} size="sm" /></div></div>

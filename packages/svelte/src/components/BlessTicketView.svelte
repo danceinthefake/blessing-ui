@@ -32,6 +32,7 @@
     >;
     class?: string;
     onreply?: (body: string, internal: boolean) => void;
+    onstatus?: (status: BlessTicketStatus) => void;
     [key: string]: unknown;
   }
 </script>
@@ -52,6 +53,7 @@
     labels,
     class: className = "",
     onreply,
+    onstatus,
     ...rest
   }: BlessTicketViewProps = $props();
 
@@ -104,7 +106,10 @@
       </span>
       <label class="bless-tkview__status">
         <span>{text.status}</span>
-        <select bind:value={status}>
+        <select
+          bind:value={status}
+          onchange={(e) => onstatus?.((e.currentTarget as HTMLSelectElement).value as BlessTicketStatus)}
+        >
           <option value="open">{text.open}</option>
           <option value="pending">{text.pending}</option>
           <option value="solved">{text.solved}</option>

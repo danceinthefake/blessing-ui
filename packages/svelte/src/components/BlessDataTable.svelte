@@ -50,7 +50,9 @@
     }) => void;
     onrowclick?: (row: T) => void;
     toolbar?: Snippet<[{ state: DataTableState; selected: T[] }]>;
-    cell?: Snippet<[{ row: T; value: unknown; index: number; key: string }]>;
+    cell?: Snippet<
+      [{ row: T; value: unknown; index: number; key: string; column: BlessDataColumn<T> }]
+    >;
     [key: string]: unknown;
   }
 </script>
@@ -485,7 +487,7 @@
                   data-label={c.label}
                 >
                   {#if cell}
-                    {@render cell({ row, value: row[c.key], index: i, key: c.key })}
+                    {@render cell({ row, value: row[c.key], index: i, key: c.key, column: c })}
                   {:else}
                     {row[c.key]}
                   {/if}

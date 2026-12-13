@@ -36,4 +36,4 @@ const responses: BlessApiResponse[] = [
 ];
 </script>
 
-<BlessApiEndpoint method="GET" path="/v1/orders/{id}" summary="Get one order" description="Returns the order with its state and total. Add expand to get the items or the customer in the same call." params={params} example="curl https://api.example.com/v1/orders/SO-2026-0417?expand=items \\\n  -H 'Authorization: Bearer sk_demo_42'" responses={responses} />
+<BlessApiEndpoint method="GET" path={"/v1/orders/{id}"} summary="Get one order" description="Returns the order with its state and total. Add expand to get the items or the customer in the same call." params={params} example="curl https://api.example.com/v1/orders/SO-2026-0417?expand=items \\\n  -H 'Authorization: Bearer sk_demo_42'" responses={responses} />

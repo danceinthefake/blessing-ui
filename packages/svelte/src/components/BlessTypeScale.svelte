@@ -70,9 +70,9 @@
     return () => window.removeEventListener("resize", measure);
   });
 
+  // Measure again when the steps change. Do not read `measured` here, or the write loops.
   $effect(() => {
     list;
-    measured;
     if (typeof window !== "undefined") measure();
   });
 </script>

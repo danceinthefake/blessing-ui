@@ -11,7 +11,7 @@ function load(done: (finished?: boolean) => void) {
 }
 </script>
 
-<BlessMockup type="phone" style="width: 260px"><!-- a scroll box takes focus, so the keyboard can scroll it --><div bind:this={box} tabindex="0" role="region" aria-label="Episodes" style="height: 100%; overflow-y: auto"><BlessInfiniteScroll root={box} done-text="that's all 52" onload={load}><BlessList>{#each items as i (i)}
+<BlessMockup type="phone" style="width: 260px"><!-- a scroll box takes focus, so the keyboard can scroll it --><div bind:this={box} tabindex="0" role="region" aria-label="Episodes" style="height: 100%; overflow-y: auto"><BlessInfiniteScroll root={box} doneText="that's all 52" onload={load}><BlessList>{#each items as i (i)}
 <BlessListItem>第{i}話</BlessListItem>
 {/each}
 </BlessList></BlessInfiniteScroll></div></BlessMockup>

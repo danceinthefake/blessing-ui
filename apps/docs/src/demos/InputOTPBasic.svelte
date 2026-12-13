@@ -11,4 +11,4 @@ function check(code: string) {
 }
 </script>
 
-<div class="col" style="max-width: none"><BlessInputOTP bind:value={otp} separators={[3]} invalid={bad} onfinish={check} /><small>code: {otp || "—"} · try 123456 · paste works</small><BlessInputOTP length={4} numeric={false} masked label="Recovery code" /><BlessInputOTP length={4} model-value="42" disabled /></div>
+<div class="col" style="max-width: none"><BlessInputOTP bind:value={otp} separators={[3]} invalid={bad} onfinish={check} /><small>code: {otp || "—"} · try 123456 · paste works</small><BlessInputOTP length={4} numeric={false} masked label="Recovery code" /><BlessInputOTP length={4} modelValue="42" disabled /></div>

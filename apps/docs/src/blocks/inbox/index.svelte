@@ -32,11 +32,7 @@ let list = $state<HTMLElement>();
 function read(m: Mail) {
   m.unread = false;
   openId = m.id;
-  tick().then(() => {
-    const h = mail?.querySelector<HTMLElement>("h2");
-    h?.setAttribute("tabindex", "-1");
-    h?.focus();
-  });
+  tick().then(() => mail?.focus());
 }
 const toastApi = useToast();
 // archive and delete act at once and offer Undo; focus goes to the row that took its place
@@ -73,7 +69,38 @@ function back() {
 }
 </script>
 
-
+<div class="inbox" class:inbox--open={!!open}>{#if loaded && !mails.length}
+<BlessEmpty class="inbox__list" title="Inbox zero" description="Every message is archived or deleted." variant="plain" />
+{:else}
+<ul bind:this={list} role="list" class="inbox__list" aria-label="Inbox">{#each mails as m (m.id)}
+<li><BlessItem title={m.subject} description={m.preview} size="sm" variant={m.id === openId ? 'surface' : 'plain'} button aria-current={m.id === openId ? 'true' : undefined} onclick={(e) => { (() => { read(m) })() }}>{#snippet media()}
+<BlessIndicator value={m.unread} label={m.unread ? 'Unread' : undefined}><BlessAvatar name={m.from.name} size="sm" /></BlessIndicator>{/snippet}
+{#snippet titleSlot()}
+<span class="inbox__from" class:inbox__from--unread={m.unread}>{m.from.name}</span><span class="inbox__time">{m.time}</span>{/snippet}
+{#snippet actions()}
+{#if m.tag}
+<BlessBadge color="text">{m.tag}</BlessBadge>
+{/if}
+{/snippet}
+</BlessItem></li>
+{/each}
+</ul>
+{/if}
+<div class="inbox__pane">{#if open}
+<BlessToolbar>{#snippet start()}
+<BlessButton size="sm" variant="ghost" class="inbox__back" onclick={back}><span aria-hidden="true">← </span>Back</BlessButton>{/snippet}
+{#snippet end()}
+<BlessButton size="sm" variant="ghost" onclick={(e) => { (() => { drop('Archived') })() }}>Archive</BlessButton><BlessButton size="sm" variant="ghost" color="danger" onclick={(e) => { (() => { drop('Deleted') })() }}>Delete</BlessButton>{/snippet}
+</BlessToolbar><BlessEmailView bind:this={mail} subject={open.subject} from={open.from} to={open.to} cc={open.cc} date={open.date} body={open.body}>{#snippet actions()}
+<BlessButton size="sm" onclick={(e) => { (() => { reply(false) })() }}>Reply</BlessButton>{#if open.to.length + (open.cc?.length ?? 0) > 1}
+<BlessButton size="sm" variant="outline" onclick={(e) => { (() => { reply(true) })() }}>Reply to all</BlessButton>
+{/if}
+{/snippet}
+</BlessEmailView>
+{:else}
+<BlessEmpty title="Nothing selected" description="Pick a message from the list." variant="plain" />
+{/if}
+</div><BlessModal bind:open={writing} title="Reply" size="md"><BlessEmailComposer bind:value={draft} onsend={onSend} ondiscard={(e) => { (() => { writing = false })() }} /></BlessModal></div>
 
 <style>
 /* focus lands on the subject so the message is read; it is not a control */

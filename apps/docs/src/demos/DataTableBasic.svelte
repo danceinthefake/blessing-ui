@@ -35,7 +35,7 @@ let selected = $state<Ep[]>([]);
 const toastApi = useToast();
 </script>
 
-<BlessDataTable rows={rows} columns={columns} row-key="id" selectable searchable search-keys={['title', 'air']} page-size={5} caption="Episodes" onupdate:selected={(e) => { (() => { selected = e })() }}>{#snippet toolbar({ selected: s })}
+<BlessDataTable rows={rows} columns={columns} rowKey="id" selectable searchable searchKeys={['title', 'air']} pageSize={5} caption="Episodes" onselected={(e) => { (() => { selected = e })() }}>{#snippet toolbar({ selected: s })}
 {#if s.length}
 <BlessButton size="sm" color="danger" variant="outline" onclick={(e) => { (() => { toastApi.toast(`${s.length} removed`) })() }}>Delete {s.length}</BlessButton>
 {/if}

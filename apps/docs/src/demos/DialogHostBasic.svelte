@@ -1,35 +1,9 @@
 <script lang="ts">
-import { BlessButton, BlessInput, useDialog } from "blessing-ui";
+import { BlessButton, useDialog } from "blessing-ui";
+import RenameForm from "./parts/DialogRenameForm.svelte";
 // <BlessDialogHost /> is mounted once at the app root (this site does it in the theme layout)
 const dialog = useDialog();
-let result = $state<string>();
-
-const RenameForm = defineComponent({
-  props: { close: { type: Function, required: true }, current: String },
-  setup(p) {
-    let name = $state(p.current ?? "");
-    return () => [
-      h(BlessInput, {
-        modelValue: name,
-        "onUpdate:modelValue": (v: string | number) => (name = String(v)),
-        placeholder: "new name",
-        autofocus: true,
-      }),
-      h("div", { class: "row", style: "margin-top:12px;justify-content:flex-end" }, [
-        h(
-          BlessButton,
-          { variant: "outline", size: "sm", onClick: () => p.close() },
-          () => "Cancel",
-        ),
-        h(
-          BlessButton,
-          { color: "accent", size: "sm", onClick: () => p.close(name) },
-          () => "Rename",
-        ),
-      ]),
-    ];
-  },
-});
+let result = $state<string | undefined>();
 
 async function rename() {
   result = await dialog.open<string>({

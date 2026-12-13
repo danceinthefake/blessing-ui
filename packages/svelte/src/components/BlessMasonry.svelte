@@ -41,6 +41,7 @@
 
   let ro: ResizeObserver | undefined;
   let seen = new Set<Element>();
+  let laidWidth = -1;
 
   function cellAt(node: HTMLElement, i: number) {
     cells[i] = node;
@@ -71,13 +72,25 @@
     });
     height = Math.max(0, Math.max(...tops) - gap);
     ready = true;
-    requestAnimationFrame(() => (animate = true));
+    const host = el;
+    requestAnimationFrame(() => {
+      animate = true;
+      if (!host.isConnected) return;
+      const top = host.getBoundingClientRect().top;
+      let maxBottom = 0;
+      for (const c of cells) {
+        if (!c) continue;
+        maxBottom = Math.max(maxBottom, c.getBoundingClientRect().bottom - top);
+      }
+      if (maxBottom > height + 1) height = Math.ceil(maxBottom);
+    });
   }
 
   function size() {
     const el = root;
     if (!el) return;
     const W = el.clientWidth;
+    laidWidth = W;
     const n = columns ?? Math.max(1, Math.floor((W + gap) / (minWidth + gap)));
     colWidth = (W - gap * (n - 1)) / n;
     tick().then(place);
@@ -91,8 +104,11 @@
   $effect(() => {
     if (typeof ResizeObserver === "undefined" || !root) return;
     const observer = new ResizeObserver((entries) => {
-      if (entries.some((e) => e.target === root)) size();
-      else place();
+      if (entries.some((e) => e.target === root)) {
+        const w = root?.clientWidth ?? 0;
+        if (w === laidWidth) return;
+        size();
+      } else place();
     });
     ro = observer;
     observer.observe(root);

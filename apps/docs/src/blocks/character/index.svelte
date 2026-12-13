@@ -6,7 +6,13 @@ import type { Character } from "./domain";
 import { mockCharacterApi } from "./api";
 
 let chars = $state<Character[]>([]);
-onMount(async () => (chars = await mockCharacterApi.list()));
+onMount(async () => {
+  const list = await mockCharacterApi.list();
+  const next: Record<string, boolean> = {};
+  for (const c of list) next[c.id] = false;
+  open = next;
+  chars = list;
+});
 // one modal per character, each addressable as #chara-<id>
 let open = $state<Record<string, boolean>>({});
 // the art shows the given name's first character (英 for 英梨々, not the iteration mark 々)
@@ -19,11 +25,11 @@ const glyph = (name: string) =>
 
 <BlessSection title="Character" class="chara"><div class="chara__grid">{#each chars as c (c.id)}
 <BlessCard href={`#chara-${c.id}`} label={c.role} class="chara__card"><BlessText as="p" weight="bold">{c.name}</BlessText><BlessText as="p" size="xs" muted>CV: {c.cv}</BlessText>{#snippet media()}
-<div class="chara__art" style={{ '--_c': c.color }} aria-hidden="true"><span>{glyph(c.name)}</span></div>{/snippet}
+<div class="chara__art" style:--_c={c.color} aria-hidden="true"><span>{glyph(c.name)}</span></div>{/snippet}
 </BlessCard>
 {/each}
 </div>{#each chars as c (c.id)}
-<BlessModal bind:open={open[c.id]} hash={`chara-${c.id}`} size="lg" title={c.name}><div class="chara__profile"><div class="chara__art chara__art--lg" style={{ '--_c': c.color }} aria-hidden="true"><span>{glyph(c.name)}</span></div><div><BlessText as="p" size="xs" muted>{c.reading}</BlessText><BlessText as="p"><BlessSkew color="text" label>{c.role}</BlessSkew></BlessText><BlessText as="p" size="sm" style="margin-top: 8px">{c.bio}</BlessText><BlessText as="p" size="sm" muted style="margin-top: 12px">CV<BlessDash />{c.cv}</BlessText></div></div></BlessModal>
+<BlessModal bind:open={open[c.id]} hash={`chara-${c.id}`} size="lg" title={c.name}><div class="chara__profile"><div class="chara__art chara__art--lg" style:--_c={c.color} aria-hidden="true"><span>{glyph(c.name)}</span></div><div><BlessText as="p" size="xs" muted>{c.reading}</BlessText><BlessText as="p"><BlessSkew color="text" label>{c.role}</BlessSkew></BlessText><BlessText as="p" size="sm" style="margin-top: 8px">{c.bio}</BlessText><BlessText as="p" size="sm" muted style="margin-top: 12px">CV<BlessDash />{c.cv}</BlessText></div></div></BlessModal>
 {/each}
 </BlessSection>
 

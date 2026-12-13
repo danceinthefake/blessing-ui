@@ -8,7 +8,8 @@
 // unstable and not compared. The result is a report, not a gate, because changing how things look is
 // often the point; pass --fail-on-change to make it one.
 import { chromium } from "playwright";
-import { appendFileSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { componentPages, ready } from "./site.mjs";
 import { join } from "node:path";
 import pixelmatch from "pixelmatch";
 import pngjs from "pngjs";
@@ -24,9 +25,7 @@ if (!baseUrl || !headUrl) {
 
 const WORKERS = Number(process.env.VISUAL_WORKERS ?? 4);
 const TOLERANCE = 4; // pixels that may differ before a demo counts as changed
-const slugs = readdirSync("docs/components")
-  .filter((f) => f.endsWith(".md") && f !== "index.md")
-  .map((f) => f.replace(".md", ""));
+const slugs = componentPages().map((path) => path.replace("/components/", "").replace(/\/$/, ""));
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -39,9 +38,10 @@ async function shoot(page, url) {
       page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 }).catch(() => null),
     );
   if (!res || res.status() >= 400) return null;
+  await ready(page);
   await page.evaluate(() => document.fonts.ready).catch(() => {});
   await page.waitForTimeout(250);
-  const demos = page.locator(".demo__preview");
+  const demos = page.locator(".demo__live");
   const shots = [];
   for (let i = 0, n = await demos.count(); i < n; i++) {
     shots.push(
@@ -71,7 +71,7 @@ const keep = (scheme, slug, i, tag, buf) => {
 };
 
 async function check(browser, scheme, slug, page) {
-  const path = `/components/${slug}`;
+  const path = `/components/${slug}/`;
   const head = await shoot(page, headUrl + path);
   const base = await shoot(page, baseUrl + path);
   if (!head && !base) return found.errors.push(`${scheme} ${slug}: not found on either build`);
@@ -133,7 +133,7 @@ for (const scheme of ["light", "dark"]) {
         reducedMotion: "reduce",
       });
       // the docs open light on a first visit; "auto" makes them follow the emulated color scheme
-      await ctx.addInitScript(() => localStorage.setItem("vitepress-theme-appearance", "auto"));
+      await ctx.addInitScript(() => localStorage.setItem("starlight-theme", "auto"));
       const page = await ctx.newPage();
       for (let slug; (slug = queue.shift());) {
         await check(browser, scheme, slug, page).catch((e) =>

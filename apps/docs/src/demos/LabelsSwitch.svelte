@@ -23,7 +23,7 @@ const packs: Record<string, BlessLabelPack> = {
 };
 let lang = $state<"en" | "es" | "id">("es");
 // a getter, so the words change the moment `lang` does
-provideLabels(computed(() => packs[lang]));
+provideLabels(() => packs[lang]);
 </script>
 
 <div class="col"><div class="row"><BlessButton size="sm" variant={lang === 'en' ? 'solid' : 'outline'} onclick={(e) => { (() => { lang = 'en' })() }}>English</BlessButton><BlessButton size="sm" variant={lang === 'es' ? 'solid' : 'outline'} onclick={(e) => { (() => { lang = 'es' })() }}>Español</BlessButton><BlessButton size="sm" variant={lang === 'id' ? 'solid' : 'outline'} onclick={(e) => { (() => { lang = 'id' })() }}>Indonesia</BlessButton></div><BlessCopyButton value="npm install blessing-ui" /><BlessPoll question="Tabs or spaces?" closed options={[

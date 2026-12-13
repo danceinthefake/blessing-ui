@@ -54,9 +54,9 @@ $effect(() => {
 <BlessAlert color="danger" class="checkout__problem">{checkout.problem}</BlessAlert>
 {/if}
 </section><div class="checkout__actions">{#if checkout.step > 0}
-<BlessButton variant="outline" onclick={(e) => { (() => { checkout.back })() }}>Back</BlessButton>
+<BlessButton variant="outline" onclick={checkout.back}>Back</BlessButton>
 {/if}
-<BlessButton loading={checkout.placing} onclick={(e) => { (() => { checkout.next })() }}>{checkout.step === steps.length - 1 ? `Pay ${money.format(checkout.total)}` : "Continue"}</BlessButton></div></div><aside class="checkout__aside" aria-label="Your order"><BlessOrderSummary lines={checkout.lines} currency="IDR" locale="en-ID" discount={checkout.discount} discount-label={checkout.coupon?.code} shipping={checkout.shipping} tax={checkout.tax} /><BlessCouponInput applied={checkout.coupon && { code: checkout.coupon.code, saving: `${checkout.coupon.percent}% off` }} error={checkout.couponError} loading={checkout.couponLoading} uppercase onapply={(e) => { (() => { checkout.applyCoupon })() }} onremove={(e) => { (() => { checkout.coupon = undefined })() }} /><BlessText as="p" size="xs" muted>Try the code BLESS10.</BlessText></aside>
+<BlessButton loading={checkout.placing} onclick={checkout.next}>{checkout.step === steps.length - 1 ? `Pay ${money.format(checkout.total)}` : "Continue"}</BlessButton></div></div><aside class="checkout__aside" aria-label="Your order"><BlessOrderSummary lines={checkout.lines} currency="IDR" locale="en-ID" discount={checkout.discount} discountLabel={checkout.coupon?.code} shipping={checkout.shipping} tax={checkout.tax} /><BlessCouponInput applied={checkout.coupon && { code: checkout.coupon.code, saving: `${checkout.coupon.percent}% off` }} error={checkout.couponError} loading={checkout.couponLoading} uppercase onapply={checkout.applyCoupon} onremove={(e) => { (() => { checkout.coupon = undefined })() }} /><BlessText as="p" size="xs" muted>Try the code BLESS10.</BlessText></aside>
 {/if}
 </div>
 

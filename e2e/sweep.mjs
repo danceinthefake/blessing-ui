@@ -1,8 +1,8 @@
 // Cross-browser sweep: open every docs page in each browser, fail on page errors / console errors.
 // Usage: node e2e/sweep.mjs [chromium,firefox,webkit] [baseUrl]
 import { chromium, firefox, webkit } from "playwright";
-import { readdirSync } from "node:fs";
 import { note, wanted } from "./only.mjs";
+import { blockDocPages, componentPages, contentPages, ready, untranslated } from "./site.mjs";
 
 const want = (process.argv[2] ?? "chromium,firefox,webkit").split(",");
 const base = process.argv[3] ?? "http://localhost:4173";
@@ -10,30 +10,18 @@ const all = [
   "/",
   // every guide and design page, read from disk so a moved or added page can't be missed
   "/id/",
-  ...["guide", "design", "id/guide", "id/design"].flatMap((dir) =>
-    readdirSync(`docs/${dir}`)
-      .filter((f) => f.endsWith(".md"))
-      .map((f) => `/${dir}/${f === "index.md" ? "" : f.replace(".md", "")}`),
-  ),
-  ...readdirSync("docs/components")
-    .filter((f) => f.endsWith(".md"))
-    .map((f) => `/components/${f === "index.md" ? "" : f.replace(".md", "")}`),
-  ...readdirSync("docs/blocks")
-    .filter((f) => f.endsWith(".md") && f !== "README.md")
-    .map((f) => `/blocks/${f.replace(".md", "")}`),
-  "/stage-example",
-  "/layout-example",
+  ...["guide", "design", "id/guide", "id/design"].flatMap((dir) => contentPages(dir)),
+  ...componentPages({ index: true }),
+  ...blockDocPages(),
+  "/stage-example/",
+  "/layout-example/",
 ];
 const pages = all.filter(wanted);
 process.stdout.write(note(all.length, pages.length));
 // every guide and design page has its Indonesian page: a new English page cannot skip it
-const untranslated = ["guide", "design"].flatMap((dir) =>
-  readdirSync(`docs/${dir}`)
-    .filter((f) => f.endsWith(".md") && !readdirSync(`docs/id/${dir}`).includes(f))
-    .map((f) => `${dir}/${f}`),
-);
-if (untranslated.length) {
-  console.error(`✗ no Indonesian page under docs/id/ for: ${untranslated.join(", ")}`);
+const missing = untranslated();
+if (missing.length) {
+  console.error(`✗ no Indonesian page under apps/docs for: ${missing.join(", ")}`);
   process.exit(1);
 }
 const ignore = [
@@ -46,8 +34,8 @@ const ignore = [
 // known third-party noise, scoped to a page: ProseMirror throws this in headless WebKit only
 // (tiptap issues #4498 / #5118); Chromium and Firefox are clean, real WebKit users are not affected.
 const allow = {
-  "/components/editor": [/Applying a mismatched transaction/],
-  // VitePress sets --vp-offset on its navbar client-side (style="" on the server); not ours
+  "/components/editor/": [/Applying a mismatched transaction/],
+  // Starlight can paint the header after the server HTML. The mismatch is not a Blessing component.
   "/": [/Hydration completed but contains mismatches/],
   "/id/": [/Hydration completed but contains mismatches/],
 };
@@ -65,30 +53,41 @@ for (const name of want) {
   const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 } });
   // a demo button can call print(); the print dialog of Firefox blocks every later page
   await ctx.addInitScript(() => (window.print = () => {}));
-  const page = await ctx.newPage();
+  let page = await ctx.newPage();
   const errors = [];
-  page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
-  page.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text()}`));
+  const watch = (p) => {
+    p.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+    p.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text()}`));
+  };
+  watch(page);
   let bad = 0;
   for (const path of pages) {
-    errors.length = 0;
-    try {
-      // media/iframe demos (podcast, video) can keep WebKit from reaching networkidle;
-      // fall back to load if the page itself arrived, still failing on real load errors
-      await page
-        .goto(base + path, { waitUntil: "networkidle", timeout: 20000 })
-        .catch(async (e) => {
-          if (!/Timeout/.test(e.message)) throw e;
-          await page.waitForLoadState("load", { timeout: 5000 });
-        });
-      await page.waitForTimeout(150);
-      // exercise: click the first demo button if any, press Escape
-      const btn = page.locator(".demo__preview button").first();
-      if (await btn.count()) await btn.click({ timeout: 1000 }).catch(() => {});
-      await page.keyboard.press("Escape").catch(() => {});
-      await page.waitForTimeout(100);
-    } catch (e) {
-      errors.push(`navigation: ${e.message.split("\n")[0]}`);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      errors.length = 0;
+      try {
+        // media/iframe demos (podcast, video) can keep WebKit from reaching networkidle;
+        // fall back to load if the page itself arrived, still failing on real load errors
+        await page
+          .goto(base + path, { waitUntil: "networkidle", timeout: 20000 })
+          .catch(async (e) => {
+            if (!/Timeout/.test(e.message)) throw e;
+            await page.waitForLoadState("load", { timeout: 5000 });
+          });
+        await ready(page);
+        await page.waitForTimeout(150);
+        // exercise: click the first demo button if any, press Escape
+        const btn = page.locator(".demo__live button").first();
+        if (await btn.count()) await btn.click({ timeout: 1000 }).catch(() => {});
+        await page.keyboard.press("Escape").catch(() => {});
+        await page.waitForTimeout(100);
+      } catch (e) {
+        errors.push(`navigation: ${e.message.split("\n")[0]}`);
+      }
+      // WebKit can fail a module import after many visits. Open a new tab and load the page again.
+      if (!errors.some((e) => /Importing a module script failed/.test(e)) || attempt === 1) break;
+      await page.close().catch(() => {});
+      page = await ctx.newPage();
+      watch(page);
     }
     const real = errors.filter(
       (e) => !ignore.some((r) => r.test(e)) && !(allow[path] ?? []).some((r) => r.test(e)),

@@ -36,4 +36,4 @@ const columns: BlessDataColumn<Order>[] = [
 let widths = $state<Record<string, number>>({});
 </script>
 
-<BlessDataTable bind:widths={widths} columns={columns} rows={rows} row-key="id" selectable resizable />
+<BlessDataTable bind:widths={widths} columns={columns} rows={rows} rowKey="id" selectable resizable />

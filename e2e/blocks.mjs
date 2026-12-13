@@ -5,11 +5,12 @@ import { chromium, firefox, webkit } from "playwright";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { note, wanted } from "./only.mjs";
+import { ready } from "./site.mjs";
 
 const name = process.argv[2] ?? "chromium";
 const engine = { chromium, firefox, webkit }[name];
 const base = (process.argv[3] ?? "http://localhost:4173") + "/blocks/";
-const every = JSON.parse(readFileSync("docs/.vitepress/blocks.json", "utf8"));
+const every = JSON.parse(readFileSync("apps/docs/src/generated/blocks.json", "utf8"));
 const blocks = every.filter(({ slug }) => wanted(`/blocks/${slug}`));
 process.stdout.write(note(every.length, blocks.length));
 const axeSrc = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
@@ -64,11 +65,12 @@ for (const { slug } of blocks)
       // one load for each width; the theme follows the emulated color scheme without a reload
       const p = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: "light" });
       // the docs open light on a first visit; "auto" makes them follow the emulated color scheme
-      await p.addInitScript(() => localStorage.setItem("vitepress-theme-appearance", "auto"));
+      await p.addInitScript(() => localStorage.setItem("starlight-theme", "auto"));
       const errs = [];
       p.on("pageerror", (e) => errs.push(e.message));
       p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
-      await p.goto(`${base}${slug}-frame`, { waitUntil: "networkidle" });
+      await p.goto(`${base}${slug}-frame/`, { waitUntil: "networkidle" });
+      await ready(p);
       // the pointer rests at 0,0 and would hover, and so fade, whatever sits there
       await p.mouse.move(w - 1, h - 1);
       try {
@@ -104,10 +106,12 @@ page.on("pageerror", (e) => {
   console.log("  pageerror:", e.message);
   failed++;
 });
-const go = (slug) => {
+const go = async (slug) => {
   skipping = !wanted(`/blocks/${slug}`);
   if (skipping) throw new Skip();
-  return page.goto(`${base}${slug}-frame`, { waitUntil: "networkidle" });
+  const res = await page.goto(`${base}${slug}-frame/`, { waitUntil: "networkidle" });
+  await ready(page);
+  return res;
 };
 const text = (sel) => page.locator(sel).first().textContent();
 
@@ -362,15 +366,20 @@ await step("reply to all leaves the reader out and names each person once", asyn
 
 console.log("Site header");
 await step("on a phone, the menu button opens the links in a sheet", async () => {
-  await page.setViewportSize({ width: 390, height: 800 });
   await go("header");
-  expect(!(await page.locator(".site-header__nav").isVisible()), "nav still in the bar");
-  await page.getByRole("button", { name: "Menu" }).click();
-  const sheet = page.locator("dialog[open]");
-  expect(await sheet.getByRole("link", { name: "Pricing" }).isVisible(), "no links in the sheet");
-  await sheet.getByRole("link", { name: "Pricing" }).click();
-  expect(!(await sheet.count()), "a link did not close the sheet");
-  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.setViewportSize({ width: 390, height: 800 });
+  try {
+    await page.reload({ waitUntil: "networkidle" });
+    await ready(page);
+    expect(!(await page.locator(".site-header__nav").isVisible()), "nav still in the bar");
+    await page.getByRole("button", { name: "Menu" }).click();
+    const sheet = page.locator("dialog[open]");
+    expect(await sheet.getByRole("link", { name: "Pricing" }).isVisible(), "no links in the sheet");
+    await sheet.getByRole("link", { name: "Pricing" }).click();
+    expect(!(await sheet.count()), "a link did not close the sheet");
+  } finally {
+    await page.setViewportSize({ width: 1280, height: 900 });
+  }
 });
 
 console.log("Site footer");
@@ -600,7 +609,7 @@ await step(
   async () => {
     await go("assistant");
     await page.getByRole("button", { name: "My parcel is late. What now?" }).click();
-    await page.waitForTimeout(2500);
+    await page.waitForFunction(() => /3 of 3 steps done/.test(document.body.innerText));
     const reply = page.locator(".assistant__reply").last();
     expect(/3 of 3 steps done/.test(await reply.textContent()), "the plan did not finish");
     expect(/Late shipments/.test(await reply.textContent()), "no sources");
@@ -615,7 +624,12 @@ await step(
     expect(/You stopped this reply/.test(await last.textContent()), "no stopped note");
     expect(/Thought for 2 s/.test(await last.textContent()), "no reasoning");
     await last.getByRole("button", { name: "Try again" }).click();
-    await page.waitForTimeout(3500);
+    // The first reply already shows this phrase in its sources.
+    await page.waitForFunction(() => {
+      const nodes = document.querySelectorAll(".assistant__reply");
+      const node = nodes[nodes.length - 1];
+      return /30 days of delivery/.test(node?.textContent ?? "");
+    });
     expect(
       !/You stopped this reply/.test(await last.textContent()),
       "the retry did not replace the reply",
@@ -692,7 +706,7 @@ await step(
     const dlg = page.locator("dialog[open]");
     await dlg.getByLabel("Title").fill("Lunch with Sari");
     await dlg.locator(".bless-datepicker__trigger").click();
-    await dlg.getByRole("gridcell", { name: "Tuesday, 24 November 2026" }).click();
+    await dlg.getByRole("gridcell", { name: /Tuesday,? 24 November 2026/ }).click();
     await dlg.locator("input[type=time]").fill("11:00");
     expect(/Standup at 11:00/.test(await dlg.textContent()), "no overlap warning");
     await dlg.getByRole("button", { name: "Save" }).click();

@@ -24,4 +24,4 @@ let readBy = $state<string>();
       { label: 'Output', value: '1 840 / 2 000' },
       { label: 'Scrap', value: '23' },
       { label: 'Downtime', value: '42 min' },
-    ]} read-by={read-by} onacknowledge={(e) => { (() => { readBy = 'Budi Santoso, 06:02' })() }} />
+    ]} readBy={readBy} onacknowledge={(e) => { (() => { readBy = 'Budi Santoso, 06:02' })() }} />

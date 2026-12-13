@@ -41,7 +41,7 @@ const past = $derived(ordersApi.orders.map((o) => ({
     items: o.items,
     href: `#order-${o.id}`,
   })),);
-const fromHash = () => (ordersApi.openId = location.hash.match(/^#ordersApi.order-(.+)$/)?.[1] ?? "");
+const fromHash = () => (ordersApi.openId = location.hash.match(/^#order-(.+)$/)?.[1] ?? "");
 onMount(() => {
   fromHash();
   addEventListener("hashchange", fromHash);
@@ -87,7 +87,7 @@ async function onReturn(p: BlessReturnPayload) {
 {:else}
 <BlessOrderHistory orders={past} currency="IDR" locale="en-ID" onagain={onAgain} />
 {/if}
-<BlessSheet value={!!ordersApi.order} title={ordersApi.order ? `Order ${ordersApi.order.number}` : ''} size="34rem">{#if ordersApi.order}
+<BlessSheet open={!!ordersApi.order} onclose={close} title={ordersApi.order ? `Order ${ordersApi.order.number}` : ''} size="34rem">{#if ordersApi.order}
 <div class="orders__sheet"><BlessText as="p" size="sm" muted>Placed on {day(ordersApi.order.placed)} · {money.format(total(ordersApi.order))}</BlessText>{#if ordersApi.order.status === 'cancelled'}
 <BlessAlert title="This order is cancelled">
           You were not charged for it.

@@ -25,5 +25,30 @@ export function useOrders(api: OrdersApi, today: string) {
     order!.returned = await api.requestReturn(order!.id, items, reason);
   }
 
-  return { orders, openId, order, returnable, cancellable, cancel, buyAgain, requestReturn };
+  return {
+    get orders() {
+      return orders;
+    },
+    set orders(v) {
+      orders = v;
+    },
+    get openId() {
+      return openId;
+    },
+    set openId(v) {
+      openId = v;
+    },
+    get order() {
+      return order;
+    },
+    get returnable() {
+      return returnable;
+    },
+    get cancellable() {
+      return cancellable;
+    },
+    cancel,
+    buyAgain,
+    requestReturn,
+  };
 }

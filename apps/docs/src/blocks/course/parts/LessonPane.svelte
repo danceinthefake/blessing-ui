@@ -1,6 +1,6 @@
 <script lang="ts">
 import { onMount } from "svelte";
-let { lesson, next, focus, notes = $bindable([]), onpass, onopen }: { lesson: Lesson; next?: Lesson; focus?: boolean; notes?: BlessVideoNote[]; onpass?: () => void; onopen?: (id: string) => void } = $props();
+let { lesson, next, focus, notes = $bindable<BlessVideoNote[] | undefined>(), onpass, onopen }: { lesson: Lesson; next?: Lesson; focus?: boolean; notes?: BlessVideoNote[]; onpass?: () => void; onopen?: (id: string) => void } = $props();
 
 import {
   BlessAlert,

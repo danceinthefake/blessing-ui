@@ -34,7 +34,7 @@ function onSeek(s: number) {
 
 <div class="pod"><header class="pod__head"><BlessText as="h1" size="lg" weight="light">Senja Shorts</BlessText><BlessText as="p" muted>Three minutes on running a small shop, with Sari and Bayu. A new episode each
         Monday.</BlessText></header><div class="pod__body"><section class="pod__now" aria-labelledby="pod-now"><BlessText id="pod-now" as="h2" size="md" weight="bold">{podcast.current ? `${podcast.current.number}. ${podcast.current.title}` : "Loading…"}</BlessText>{#if podcast.current && podcast.src}
-<BlessAudioPlayer bind:time={podcast.time} bind:playing={podcast.playing} tracks={[{ src, title: podcast.current.title, artist: 'Senja Shorts' }]} onpause={(e) => { (() => { podcast.save })() }} />
+<BlessAudioPlayer bind:time={podcast.time} bind:playing={podcast.playing} tracks={[{ src: podcast.src, title: podcast.current.title, artist: 'Senja Shorts' }]} onpause={podcast.save} />
 {/if}
 {#if podcast.current}
 <BlessTabs bind:value={tab} tabs={tabs} label="Episode">{#snippet children({ tab: t })}

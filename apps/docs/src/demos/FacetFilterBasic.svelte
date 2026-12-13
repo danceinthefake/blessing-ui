@@ -27,4 +27,4 @@ let selected = $state<Record<string, string[]>>({ type: ["usb"] });
 let price = $state<[number | undefined, number | undefined]>([undefined, 1500000]);
 </script>
 
-<div style="max-width: 280px"><BlessFacetFilter bind:value={selected} bind:price={price} facets={facets} price-range currency="IDR" locale="id-ID" /></div>
+<div style="max-width: 280px"><BlessFacetFilter bind:value={selected} bind:price={price} facets={facets} priceRange currency="IDR" locale="id-ID" /></div>

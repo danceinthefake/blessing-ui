@@ -10,4 +10,4 @@ function check(value: string) {
 }
 </script>
 
-<div style="display: grid; justify-items: center; gap: 12px"><BlessPinPad bind:value={pin} invalid={wrong} onfinish={check} onchange={wrong && pin && (wrong = false)} /><p aria-live="polite" style="min-height: 1.6em">{wrong ? "Wrong PIN. Try again." : pin.length === 4 ? "Unlocked." : "Enter 1984."}</p></div>
+<div style="display: grid; justify-items: center; gap: 12px"><BlessPinPad bind:value={pin} invalid={wrong} onfinish={check} onchange={() => { if (wrong && pin) wrong = false; }} /><p aria-live="polite" style="min-height: 1.6em">{wrong ? "Wrong PIN. Try again." : pin.length === 4 ? "Unlocked." : "Enter 1984."}</p></div>

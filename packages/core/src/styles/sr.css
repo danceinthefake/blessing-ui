@@ -8,3 +8,10 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* A markdown style can set table to display block and overflow auto.
+   Keep this table as a table so the 1px box is not a scroll region. */
+div.bless-sr > table {
+  display: table;
+  overflow: visible;
+}

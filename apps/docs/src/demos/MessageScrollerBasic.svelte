@@ -46,7 +46,7 @@ function loadHistory() {
 }
 </script>
 
-<div class="col" style="max-width: 560px"><BlessMessageScroller bind:this={scroller} height="320px" style="border: 1px solid var(--bless-color-border)" onreach-top={loadHistory}><BlessMarker variant="separator">Today</BlessMarker>{#each messages as m, i (m.id)}
+<div class="col" style="max-width: 560px"><BlessMessageScroller bind:this={scroller} height="320px" style="border: 1px solid var(--bless-color-border)" onreachTop={loadHistory}><BlessMarker variant="separator">Today</BlessMarker>{#each messages as m, i (m.id)}
 <BlessMessage name={m.who === 'me' ? 'Tomoya' : 'Megumi'} align={m.who === 'me' ? 'end' : 'start'} compact={messages[i - 1]?.who === m.who}><BlessBubble align={m.who === 'me' ? 'end' : 'start'} variant={m.who === 'me' ? 'outline' : 'surface'}>{m.text}</BlessBubble></BlessMessage>
 {/each}
 {#if streaming}

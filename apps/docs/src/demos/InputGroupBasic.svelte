@@ -8,6 +8,6 @@ https://{/snippet}
 .com{/snippet}
 </BlessInputGroup><BlessInputGroup><BlessInput placeholder="search episodes" aria-label="Search episodes" />{#snippet suffix()}
 <BlessButton size="sm">Go</BlessButton>{/snippet}
-</BlessInputGroup><BlessInputGroup size="sm" disabled><BlessInput size="sm" model-value="1980" aria-label="Price" />{#snippet prefix()}
+</BlessInputGroup><BlessInputGroup size="sm" disabled><BlessInput size="sm" modelValue="1980" aria-label="Price" />{#snippet prefix()}
 ¥{/snippet}
 </BlessInputGroup></div>

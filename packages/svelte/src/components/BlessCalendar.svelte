@@ -55,7 +55,7 @@
   });
 
   const id = $props.id();
-  const first = $derived(Array.isArray(value) ? value[0] : value);
+  const first = $derived((Array.isArray(value) ? value[0] : value) || undefined);
   const anchor = $derived(month ? `${month}-01` : first);
 
   // Anything read from the clock waits for mount: a static page built on one day and served on

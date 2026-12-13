@@ -49,13 +49,13 @@ $effect(() => {
 </script>
 
 <div class="booking">{#if booking.bookingId}
-<section bind:this={panel} tabindex="-1" class="booking__done" aria-labelledby="booking-done"><BlessText id="booking-done" as="h1" size="lg" weight="light">You are booked</BlessText><BlessText as="p">Booking {booking.bookingId}. We sent the details to {email}.</BlessText><BlessAppointmentCard title={booking.chosen!.name} date={booking.date!} time={`${booking.time}–${booking.end}`} person={{ name: booking.chosen!.person, role: 'Stylist' }} place="Studio Rambut, Jl. Braga 12, Bandung" status="confirmed" locale="en-ID" onreschedule={(e) => { (() => { booking.restart })() }} oncancel={(e) => { (() => { booking.restart })() }} /></section>
+<section bind:this={panel} tabindex="-1" class="booking__done" aria-labelledby="booking-done"><BlessText id="booking-done" as="h1" size="lg" weight="light">You are booked</BlessText><BlessText as="p">Booking {booking.bookingId}. We sent the details to {email}.</BlessText><BlessAppointmentCard title={booking.chosen!.name} date={booking.date!} time={`${booking.time}–${booking.end}`} person={{ name: booking.chosen!.person, role: 'Stylist' }} place="Studio Rambut, Jl. Braga 12, Bandung" status="confirmed" locale="en-ID" onreschedule={booking.restart} oncancel={booking.restart} /></section>
 {:else}
 <BlessText as="h1" size="lg" weight="light">Book a visit</BlessText><BlessSteps bind:value={booking.step} steps={steps} clickable label="Booking steps" />{#if booking.step === 0}
 <section bind:this={panel} tabindex="-1" class="booking__time" aria-label="Time"><BlessRadioGroup bind:value={booking.service} label="Service">{#each booking.services as s (s.id)}
 <BlessRadio value={s.id} description={`${s.minutes} min · ${money.format(s.price)} · with ${s.person}`}>{s.name}</BlessRadio>
 {/each}
-</BlessRadioGroup><div class="booking__when"><div><BlessText as="h2" size="sm" weight="bold">Day</BlessText><BlessCalendar bind:value={booking.date} min={today} disabled-dates={booking.isClosed} week-start={1} locale="en-ID" /><BlessText as="p" size="xs" muted>Closed on Sundays.</BlessText></div><div aria-live="polite"><BlessText as="h2" size="sm" weight="bold">Time</BlessText>{#if !booking.date}
+</BlessRadioGroup><div class="booking__when"><div><BlessText as="h2" size="sm" weight="bold">Day</BlessText><BlessCalendar bind:value={booking.date} month={today.slice(0, 7)} min={today} disabledDates={booking.isClosed} weekStart={1} locale="en-ID" /><BlessText as="p" size="xs" muted>Closed on Sundays.</BlessText></div><div aria-live="polite"><BlessText as="h2" size="sm" weight="bold">Time</BlessText>{#if !booking.date}
 <BlessText as="p" size="sm" muted>Pick a day to see the free times.</BlessText>
 {:else if booking.loading}
 <BlessText as="p" size="sm" muted>Loading the free times…</BlessText>
@@ -65,7 +65,7 @@ $effect(() => {
 </div></div>{#if booking.problem}
 <BlessAlert color="danger" class="booking__problem">{booking.problem}</BlessAlert>
 {/if}
-<div class="booking__actions"><BlessButton onclick={(e) => { (() => { booking.next })() }}>Continue</BlessButton></div></section>
+<div class="booking__actions"><BlessButton onclick={booking.next}>Continue</BlessButton></div></section>
 {:else}
 <section bind:this={panel} tabindex="-1" aria-label="Details"><BlessText as="p" class="booking__summary">{booking.chosen?.name} with {booking.chosen?.person}, {day}, {booking.time}–{booking.end}</BlessText><BlessForm class="booking__form" onsubmit={onSubmit}><BlessField label="Name" required><BlessInput bind:value={name} name="name" required autocomplete="name" /></BlessField><BlessField label="Email" required description="We send the booking here."><BlessInput bind:value={email} name="email" type="email" required autocomplete="email" /></BlessField><BlessField label="Note for the stylist"><BlessTextarea bind:value={note} name="note" rows={3} maxlength={300} counter /></BlessField><div class="booking__actions"><BlessButton variant="outline" onclick={(e) => { (() => { booking.step = 0 })() }}>Back</BlessButton><BlessButton type="submit" loading={booking.sending}>Book</BlessButton></div></BlessForm></section>
 {/if}

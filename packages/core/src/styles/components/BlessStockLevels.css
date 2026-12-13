@@ -39,6 +39,11 @@
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
+/* The scroll lives on the wrapper. A markdown style must not make the table scroll too. */
+.bless-stock table.bless-stock__table {
+  display: table;
+  overflow: visible;
+}
 .bless-stock__table th,
 .bless-stock__table td {
   padding: var(--bless-space-2);

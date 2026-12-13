@@ -10,4 +10,4 @@ let color = $state("#e85078");
         { value: '#b878b0', label: 'Michiru' },
         { value: '#c8e018', label: 'Eriri' },
         { value: '#3d3e3f', label: 'Ink' },
-      ]} label="Accent" /><BlessColorPicker model-value="#82909a" show-value={false} disabled label="Disabled" /></div>
+      ]} label="Accent" /><BlessColorPicker modelValue="#82909a" showValue={false} disabled label="Disabled" /></div>

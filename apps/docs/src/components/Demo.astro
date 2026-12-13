@@ -9,14 +9,17 @@ const { title, code = "" } = Astro.props;
 
 <figure class="demo">
   <figcaption>{title}</figcaption>
-  <div class="demo__live">
+  <div class="demo__live not-content">
     <slot />
   </div>
   {
     code && (
-      <pre>
-        <code>{code}</code>
-      </pre>
+      <details class="demo__code">
+        <summary>Code</summary>
+        <pre>
+          <code>{code}</code>
+        </pre>
+      </details>
     )
   }
 </figure>
@@ -38,6 +41,10 @@ const { title, code = "" } = Astro.props;
   .demo__live {
     padding: 1rem;
     background: var(--bless-color-bg);
+  }
+
+  .demo__code:not([open]) pre {
+    display: none;
   }
 
   pre {

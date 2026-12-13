@@ -5,4 +5,4 @@ import { BlessButton, BlessCertificate } from "blessing-ui";
 const print = () => window.print();
 </script>
 
-<div style="display: grid; gap: 12px; justify-items: start"><BlessCertificate name="Ana Putri" course="Home recording from zero" date="17 November 2026" issuer="Bunyi Studio School" signer="Rina Hartono" signer-role="Course teacher" code="BSS-2026-0417" verify-url="example.com/verify" style="inline-size: 100%" /><BlessButton onclick={print}>Print</BlessButton></div>
+<div style="display: grid; gap: 12px; justify-items: start"><BlessCertificate name="Ana Putri" course="Home recording from zero" date="17 November 2026" issuer="Bunyi Studio School" signer="Rina Hartono" signerRole="Course teacher" code="BSS-2026-0417" verifyUrl="example.com/verify" style="inline-size: 100%" /><BlessButton onclick={print}>Print</BlessButton></div>

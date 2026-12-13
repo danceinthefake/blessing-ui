@@ -73,7 +73,7 @@ const related = (a: Article) =>
 <div class="help"><header class="help__head"><BlessText as="h2" size="xl" weight="light">How can we help?</BlessText><BlessForm class="help__search" role="search" onsubmit={submit}><BlessInput bind:value={draft} type="search" aria-label="Search the help center" placeholder="For example: saves, refund, black screen" /><BlessButton type="submit">Search</BlessButton></BlessForm></header>{#if article}
 <div bind:this={view}><a href="#" class="help__back" onclick={(e) => { back(e); }}>← Back</a><BlessKnowledgeArticle title={article.title} updated={article.updated} sections={article.sections} related={related(article)} /></div>
 {:else if query}
-<BlessSearchResults bind:selected={selected} bind:page={page} query={query} results={shown} total={hits.length} page-size={page-size} facets={facets(found)} />
+<BlessSearchResults bind:selected={selected} bind:page={page} query={query} results={shown} total={hits.length} pageSize={pageSize} facets={facets(found)} />
 {:else}
 <section aria-labelledby="help-faq"><BlessText id="help-faq" as="h3" size="md" weight="bold">Common questions</BlessText><BlessFaqSearch items={faq} labels={{ search: 'Filter these questions' }} /></section>
 {/if}

@@ -66,7 +66,7 @@ async function onSubscribe() {
 }
 </script>
 
-<div class="st"><header class="st__head"><BlessText as="h1" size="lg" weight="light">Toko Senja status</BlessText><div class="st__actions"><BlessButton variant="outline" loading={status.busy} onclick={(e) => { (() => { status.refresh })() }}>Refresh</BlessButton><BlessButton onclick={startSubscribe}>Get updates</BlessButton></div></header>{#if !status.data}
+<div class="st"><header class="st__head"><BlessText as="h1" size="lg" weight="light">Toko Senja status</BlessText><div class="st__actions"><BlessButton variant="outline" loading={status.busy} onclick={status.refresh}>Refresh</BlessButton><BlessButton onclick={startSubscribe}>Get updates</BlessButton></div></header>{#if !status.data}
 <BlessText as="p" muted>Loading…</BlessText>
 {:else}
 <BlessSystemStatus parts={status.parts} updated={`at ${clock(status.now)} ${ZONE}`} />{#each status.coming as m (m.id)}
@@ -92,7 +92,7 @@ async function onSubscribe() {
 {/each}
 </section>
 {/if}
-<BlessModal bind:open={subscribing} title="Get updates by email" size="sm"><form class="st__form" novalidate onsubmit={(e) => { onSubscribe(e); }}><BlessField label="Email" error={problem}><BlessInput bind:value={email} type="email" autocomplete="email" /></BlessField><BlessFieldset legend="Send an email when these change"><div class="st__checks">{#each status.data?.parts ?? [] as p (p.id)}
+<BlessModal bind:open={subscribing} title="Get updates by email" size="sm"><form class="st__form" novalidate onsubmit={(e) => { e.preventDefault(); onSubscribe(); }}><BlessField label="Email" error={problem}><BlessInput bind:value={email} type="email" autocomplete="email" /></BlessField><BlessFieldset legend="Send an email when these change"><div class="st__checks">{#each status.data?.parts ?? [] as p (p.id)}
 <BlessCheckbox bind:checked={picked} value={p.id}>{p.name}</BlessCheckbox>
 {/each}
 </div></BlessFieldset><div><BlessButton type="submit" loading={saving}>Subscribe</BlessButton></div></form></BlessModal></div>

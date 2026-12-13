@@ -29,7 +29,7 @@ const stats = [
           { name: 'Megumi Kato' },
           { name: 'Eriri Spencer Sawamura' },
           { name: 'Utaha Kasumigaoka' },
-        ]} private /></aside><main class="community__feed"><BlessPostComposer bind:value={community.draft} author={me} onpost={(e) => { (() => { community.publish })() }} /><ul role="list" class="community__posts bless-stagger" aria-label="Feed">{#each community.posts as p (p.id)}
+        ]} private /></aside><main class="community__feed"><BlessPostComposer bind:value={community.draft} author={me} onpost={community.publish} /><ul role="list" class="community__posts bless-stagger" aria-label="Feed">{#each community.posts as p (p.id)}
 <li><BlessCard as="article" bordered><header class="community__head"><BlessAvatar name={p.author.name} size="sm" /><div><BlessText as="h3" size="sm" weight="bold">{p.author.name}</BlessText><BlessText as="p" size="xs" muted>{p.author.handle} · {p.time}</BlessText></div></header>{#if !p.poll}
 <BlessText as="p" size="sm" class="community__text">{p.text}</BlessText>
 {:else}

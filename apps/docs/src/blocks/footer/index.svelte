@@ -64,7 +64,7 @@ async function subscribe(address: string) {
 }
 </script>
 
-<footer class="site-footer"><div class="site-footer__top"><div class="site-footer__about"><a href="#" class="site-footer__brand">Blessing</a><BlessText as="p" size="sm" muted>Quiet parts for loud stories. One letter a month.</BlessText><BlessNewsletterSignup bind:email={email} status={status} error={error} privacy-href="#privacy" onsubscribe={subscribe} /></div><BlessGrid as="nav" aria-label="Footer" columns={3} min="8rem" gap={6}>{#each columns as c (c.title)}
+<footer class="site-footer"><div class="site-footer__top"><div class="site-footer__about"><a href="#" class="site-footer__brand">Blessing</a><BlessText as="p" size="sm" muted>Quiet parts for loud stories. One letter a month.</BlessText><BlessNewsletterSignup bind:email={email} status={status} error={error} privacyHref="#privacy" onsubscribe={subscribe} /></div><BlessGrid as="nav" aria-label="Footer" columns={3} min="8rem" gap={6}>{#each columns as c (c.title)}
 <div><BlessText as="h2" size="sm" weight="bold">{c.title}</BlessText><ul role="list" class="site-footer__list">{#each c.links as l (l.label)}
 <li><BlessLink href={l.href} muted>{l.label}</BlessLink></li>
 {/each}

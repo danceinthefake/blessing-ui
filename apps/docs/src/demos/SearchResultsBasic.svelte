@@ -90,7 +90,7 @@ $effect(() => {
 const shown = $derived(hits.slice((page - 1) * pageSize, page * pageSize));
 </script>
 
-<BlessSearchResults bind:selected={selected} bind:sort={sort} bind:page={page} query={query} results={shown} total={hits.length} page-size={page-size} facets={facets} sorts={[
+<BlessSearchResults bind:selected={selected} bind:sort={sort} bind:page={page} query={query} results={shown} total={hits.length} pageSize={pageSize} facets={facets} sorts={[
       { value: 'best', label: 'Best match' },
       { value: 'new', label: 'Newest' },
     ]} />

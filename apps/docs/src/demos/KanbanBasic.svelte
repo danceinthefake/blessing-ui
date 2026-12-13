@@ -20,6 +20,6 @@ let board = $state<BlessKanbanColumn<Task>[]>([
 ]);
 </script>
 
-<div class="col"><BlessKanban bind:columns={board} row-key={(t: Task) => t.id} label="Release board">{#snippet card({ item })}
+<div class="col"><BlessKanban bind:columns={board} rowKey={(t: Task) => t.id} label="Release board">{#snippet card({ item })}
 {(item as Task).title}{/snippet}
 </BlessKanban><small>drag a grip, or focus it, press Space, then the arrow keys; "Doing" holds two cards</small></div>

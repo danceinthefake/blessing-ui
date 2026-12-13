@@ -22,4 +22,4 @@ createApp(BlessButton).mount("#app");
 ];
 </script>
 
-<div class="col"><BlessCodeBlock files={files} lines="4-5" line-numbers /><BlessCodeBlock filename="install" lang="sh" code="pnpm add blessing-ui vue" /></div>
+<div class="col"><BlessCodeBlock files={files} lines="4-5" lineNumbers /><BlessCodeBlock filename="install" lang="sh" code="pnpm add blessing-ui vue" /></div>

@@ -126,7 +126,7 @@ async function onSaveHook() {
           </BlessAlert>
 {/if}
 <ul role="list" class="dev__keys">{#each developers.keys as k (k.id)}
-<li class="dev__key"><BlessApiKeyField value={k.value} name={k.name} created={day(k.created)} last-used={k.lastUsed ? day(k.lastUsed) : undefined} onregenerate={(e) => { (() => { onRoll(k.id) })() }} /><div class="dev__key-foot"><BlessText as="p" size="sm" muted>{scopeNames(k.scopes)}</BlessText><BlessButton size="sm" variant="ghost" color="danger" onclick={(e) => { (() => { revoking = k.id })() }}>Revoke</BlessButton></div></li>
+<li class="dev__key"><BlessApiKeyField value={k.value} name={k.name} created={day(k.created)} lastUsed={k.lastUsed ? day(k.lastUsed) : undefined} onregenerate={(e) => { (() => { onRoll(k.id) })() }} /><div class="dev__key-foot"><BlessText as="p" size="sm" muted>{scopeNames(k.scopes)}</BlessText><BlessButton size="sm" variant="ghost" color="danger" onclick={(e) => { (() => { revoking = k.id })() }}>Revoke</BlessButton></div></li>
 {/each}
 </ul>{#if !developers.keys.length}
 <BlessEmpty title="No API keys">
@@ -135,17 +135,17 @@ async function onSaveHook() {
 {/if}
 <div><BlessButton onclick={startKey}>New key</BlessButton></div><section class="dev__panel" aria-labelledby="dev-try"><BlessText id="dev-try" as="h2" size="md" weight="bold">Try it</BlessText><BlessCodeTabs tabs={samples} label="Language" /></section></div>
 {:else if t.value === 'hooks'}
-<div class="dev__panel"><form class="dev__form" onsubmit={(e) => { onSaveHook(e); }}><BlessField label="Address" error={hookProblem}><BlessInput bind:value={hook.url} type="url" placeholder="https://" /></BlessField><BlessFieldset legend="Events"><div class="dev__checks">{#each EVENTS as e (e.value)}
+<div class="dev__panel"><form class="dev__form" onsubmit={(e) => { e.preventDefault(); onSaveHook(); }}><BlessField label="Address" error={hookProblem}><BlessInput bind:value={hook.url} type="url" placeholder="https://" /></BlessField><BlessFieldset legend="Events"><div class="dev__checks">{#each EVENTS as e (e.value)}
 <BlessCheckbox bind:checked={hook.events} value={e.value} description={e.value}>{e.label}</BlessCheckbox>
 {/each}
-</div></BlessFieldset><div class="dev__actions"><BlessButton type="submit" loading={busy}>Save</BlessButton><BlessButton variant="outline" disabled={!developers.webhook.events.length} onclick={(e) => { (() => { developers.sendTest })() }}>Send a test event</BlessButton></div></form><BlessWebhookLog deliveries={developers.deliveries} retrying={developers.retrying} onretry={(e) => { (() => { developers.redeliver })() }} /></div>
+</div></BlessFieldset><div class="dev__actions"><BlessButton type="submit" loading={busy}>Save</BlessButton><BlessButton variant="outline" disabled={!developers.webhook.events.length} onclick={developers.sendTest}>Send a test event</BlessButton></div></form><BlessWebhookLog deliveries={developers.deliveries} retrying={developers.retrying} onretry={developers.redeliver} /></div>
 {:else}
 <BlessAuditLog entries={logShown} />
 {/if}
 {/snippet}
 </BlessTabs>
 {/if}
-<BlessModal bind:open={making} title="New API key" size="sm"><form class="dev__form" onsubmit={(e) => { onCreate(e); }}><BlessField label="Name" error={keyProblem}><BlessInput bind:value={keyName} placeholder="For example: Accounting app" /></BlessField><BlessFieldset legend="Scopes"><div class="dev__checks">{#each SCOPES as s (s.value)}
+<BlessModal bind:open={making} title="New API key" size="sm"><form class="dev__form" onsubmit={(e) => { e.preventDefault(); onCreate(); }}><BlessField label="Name" error={keyProblem}><BlessInput bind:value={keyName} placeholder="For example: Accounting app" /></BlessField><BlessFieldset legend="Scopes"><div class="dev__checks">{#each SCOPES as s (s.value)}
 <BlessCheckbox bind:checked={keyScopes} value={s.value} description={s.value}>{s.label}</BlessCheckbox>
 {/each}
 </div></BlessFieldset><div><BlessButton type="submit" loading={busy}>Make the key</BlessButton></div></form></BlessModal><BlessAlertDialog value={!!revoking} title={`Revoke ${developers.keys.find((k) => k.id === revoking)?.name}?`} description="Apps that use this key stop working at once. You cannot undo this." labels={{ confirm: 'Revoke', cancel: 'Keep it' }} loading={busy} onconfirm={onRevoke} /></div>

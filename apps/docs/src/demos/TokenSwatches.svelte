@@ -39,7 +39,7 @@ onDestroy(() => {
 
 <div class="swatches">{#each groups as [title, names] (title)}
 <section><h4 class="swatches__title">{title}</h4><ul class="swatches__grid">{#each names as n (n)}
-<li class="swatches__item"><span class="swatches__chip" style={{ background: `var(--bless-color-${n})` }} /><code>{n}</code><small>{values[n]}</small></li>
+<li class="swatches__item"><span class="swatches__chip" style:background={`var(--bless-color-${n})`} /><code>{n}</code><small>{values[n]}</small></li>
 {/each}
 </ul></section>
 {/each}

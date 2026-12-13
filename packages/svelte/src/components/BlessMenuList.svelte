@@ -36,6 +36,8 @@
   let subOpen = $state<number | null>(null);
   let typeahead = "";
   let typeTimer: ReturnType<typeof setTimeout> | undefined;
+  // Keyboard focus can scroll. Ignore the mouseenter that scroll fires under a still pointer.
+  let keys = false;
 
   const focusables = () =>
     Array.from(
@@ -43,11 +45,25 @@
     );
 
   export function focusFirst() {
-    tick().then(() => focusables()[0]?.focus());
+    tick().then(() => focusables()[0]?.focus({ preventScroll: true }));
   }
 
   export function focusLast() {
-    tick().then(() => focusables().at(-1)?.focus());
+    tick().then(() => focusables().at(-1)?.focus({ preventScroll: true }));
+  }
+
+  function onItemEnter(e: MouseEvent) {
+    if (keys) return;
+    subOpen = null;
+    (e.currentTarget as HTMLElement).focus({ preventScroll: true });
+  }
+
+  function onPointerMove(e: MouseEvent) {
+    keys = false;
+    const item = (e.target as HTMLElement | null)?.closest<HTMLElement>('[role^="menuitem"]');
+    if (!item || item.closest('[role="menu"]') !== root || document.activeElement === item) return;
+    if (item.dataset.sub == null) subOpen = null;
+    item.focus({ preventScroll: true });
   }
 
   function activate(item: BlessMenuItem) {
@@ -59,11 +75,12 @@
 
   function onKey(e: KeyboardEvent) {
     if ((e.target as HTMLElement).closest('[role="menu"]') !== root) return;
+    keys = true;
     const list = focusables();
     const i = list.indexOf(document.activeElement as HTMLElement);
     const go = (n: number) => {
       e.preventDefault();
-      list[(n + list.length) % list.length]?.focus();
+      list[(n + list.length) % list.length]?.focus({ preventScroll: true });
     };
     switch (logicalKey(e)) {
       case "ArrowDown":
@@ -78,8 +95,9 @@
         e.preventDefault();
         return onclose?.();
       case "ArrowRight": {
-        const idx = Number((document.activeElement as HTMLElement)?.dataset.sub);
-        if (!Number.isNaN(idx)) {
+        const sub = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>("[data-sub]");
+        const idx = Number(sub?.dataset.sub);
+        if (sub && !Number.isNaN(idx)) {
           e.preventDefault();
           subOpen = idx;
         }
@@ -97,7 +115,7 @@
           clearTimeout(typeTimer);
           typeTimer = setTimeout(() => (typeahead = ""), 500);
           const hit = list.find((el) => el.textContent?.trim().toLowerCase().startsWith(typeahead));
-          hit?.focus();
+          hit?.focus({ preventScroll: true });
         }
     }
   }
@@ -113,7 +131,7 @@
   }
 </script>
 
-<div bind:this={root} class={["bless-menu", className].filter(Boolean).join(" ")} role="menu" tabindex="-1" onkeydown={onKey} {...rest}>
+<div bind:this={root} class={["bless-menu", className].filter(Boolean).join(" ")} role="menu" tabindex="-1" onkeydown={onKey} onmousemove={onPointerMove} {...rest}>
   {#each items as item, i (i)}
     {#if item.type === "separator"}
       <div class="bless-menu__sep" role="separator"></div>
@@ -128,7 +146,7 @@
         aria-haspopup="menu"
         aria-expanded={subOpen === i}
         aria-disabled={item.disabled || undefined}
-        onmouseenter={() => !item.disabled && (subOpen = i)}
+        onmouseenter={() => !keys && !item.disabled && (subOpen = i)}
         onclick={() => !item.disabled && (subOpen = subOpen === i ? null : i)}
       >
         <span class="bless-menu__text">{item.label}</span>
@@ -180,10 +198,7 @@
               activate(item);
             }
           }}
-          onmouseenter={(e) => {
-            subOpen = null;
-            (e.currentTarget as HTMLElement).focus();
-          }}
+          onmouseenter={onItemEnter}
         >
           <span class="bless-menu__mark" aria-hidden="true">
             {#if item.type === "checkbox"}
@@ -226,10 +241,7 @@
               activate(item);
             }
           }}
-          onmouseenter={(e: MouseEvent) => {
-            subOpen = null;
-            (e.currentTarget as HTMLElement).focus();
-          }}
+          onmouseenter={onItemEnter}
         >
           <span class="bless-menu__mark" aria-hidden="true">
             {#if item.type === "checkbox"}

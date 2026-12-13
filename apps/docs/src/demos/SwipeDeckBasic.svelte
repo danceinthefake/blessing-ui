@@ -16,7 +16,7 @@ let log = $state<string[]>([]);
 const note = (p: Pitch, d: BlessSwipeDecision) => log.unshift(`${d}: ${p.title}`);
 </script>
 
-<div class="col" style="max-width: 360px"><BlessSwipeDeck bind:value={deck} row-key={(p: Pitch) => p.id} label="Pitches" ondecide={note}>{#snippet card({ item })}
+<div class="col" style="max-width: 360px"><BlessSwipeDeck bind:value={deck} rowKey={(p: Pitch) => p.id} label="Pitches" ondecide={note}>{#snippet card({ item })}
 <strong>{(item as Pitch).title}</strong><p>{(item as Pitch).note}</p>{/snippet}
 {#snippet empty()}
 That was the last pitch.{/snippet}

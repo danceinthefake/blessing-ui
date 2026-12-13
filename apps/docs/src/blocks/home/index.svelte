@@ -16,13 +16,16 @@ import { apply, matching, type BlessRoom, type Device, type Scene } from "./doma
 let rooms = $state<BlessRoom[]>([]);
 let devices = $state<Device[]>([]);
 let scenes = $state<Scene[]>([]);
-let room = $state("club");
+let roomId = $state("club");
 onMount(async () => {
-  [rooms, devices, scenes] = await Promise.all([
+  const [nextRooms, nextDevices, nextScenes] = await Promise.all([
     mockHomeApi.rooms(),
     mockHomeApi.devices(),
     mockHomeApi.scenes(),
   ]);
+  rooms = nextRooms;
+  devices = nextDevices.map((item) => ({ ...item, on: !!item.on }));
+  scenes = nextScenes;
 });
 // the chosen scene follows the devices: a switch by hand can leave every scene
 let scene = $state("");
@@ -52,9 +55,9 @@ let mode = $state<BlessThermostatMode>("cool");
 const batteries = $derived(devices.filter((d) => d.battery !== undefined).sort((a, b) => a.battery! - b.battery!),);
 </script>
 
-<div class="home"><section class="home__scenes" aria-labelledby="home-scenes"><BlessText id="home-scenes" as="h2" size="sm" weight="bold">Scenes</BlessText><BlessSceneButtons bind:value={scene} scenes={scenes} /></section><BlessFloorPlan bind:value={room} rooms={rooms} devices={devices} class="home__plan">{#snippet room({ room: r, devices: list })}
+<div class="home"><section class="home__scenes" aria-labelledby="home-scenes"><BlessText id="home-scenes" as="h2" size="sm" weight="bold">Scenes</BlessText><BlessSceneButtons bind:value={scene} scenes={scenes} /></section><BlessFloorPlan bind:value={roomId} rooms={rooms} devices={devices} class="home__plan">{#snippet room({ room: r, devices: list })}
 <BlessText as="h3" size="sm" weight="bold">{r.name}</BlessText><div class="home__tiles">{#each list as d (d.id)}
-<BlessDeviceTile value={!!d.on} name={d.name} icon={d.icon} reading={
+<BlessDeviceTile bind:on={d.on} name={d.name} icon={d.icon} reading={
               (d as Device).battery !== undefined ? `Battery ${(d as Device).battery}%` : undefined
             } />
 {/each}

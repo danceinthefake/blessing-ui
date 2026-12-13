@@ -33,7 +33,9 @@ async function pass() {
 </script>
 
 <div class="course"><aside class="course__path"><BlessText as="p" size="xs" muted class="course__kicker">Blessing Software Academy</BlessText><BlessText as="h2" size="md" weight="bold" class="course__name">Make your first visual novel</BlessText><BlessLessonPath lessons={lessons} onselect={open} /></aside>{#if lesson}
+{#key lesson.id}
 <LessonPane bind:notes={notes[lesson.id]} lesson={lesson} next={next} focus={!first} onpass={pass} onopen={open} />
+{/key}
 {/if}
 </div>
 

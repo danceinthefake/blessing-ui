@@ -13,10 +13,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "dev": "astro dev",
-    "build": "node scripts/pages.ts && astro build",
+    "build": "node scripts/pages.ts && NODE_OPTIONS=--max-old-space-size=8192 astro build",
     "preview": "astro preview"
   },
   "devDependencies": {
+    "@tiptap/core": "^3.33.1",
+    "@tiptap/starter-kit": "^3.33.1",
     "@astrojs/starlight": "^0.43.3",
     "@astrojs/svelte": "^9.1.7",
     "@blessing-ui/core": "workspace:*",

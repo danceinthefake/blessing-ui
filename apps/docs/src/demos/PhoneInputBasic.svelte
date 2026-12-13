@@ -4,4 +4,4 @@ let phone = $state("");
 let country = $state<string>();
 </script>
 
-<div class="col"><BlessLabel for="d-phone2">Phone</BlessLabel><BlessPhoneInput id="d-phone2" bind:value={phone} bind:country={country} default-country="ID" /><small>value: {phone || "—"} · country: {country ?? "—"}</small></div>
+<div class="col"><BlessLabel for="d-phone2">Phone</BlessLabel><BlessPhoneInput id="d-phone2" bind:value={phone} bind:country={country} defaultCountry="ID" /><small>value: {phone || "—"} · country: {country ?? "—"}</small></div>

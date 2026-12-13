@@ -13,7 +13,7 @@ const columns: BlessDataColumn<Row>[] = [
 const kb = (b: unknown) => `${(Number(b) / 1000).toFixed(1)} KB`;
 </script>
 
-<BlessDataTable rows={rows} columns={columns} row-key="name" searchable search-keys={['name']} page-size={20} caption="Size of each component, gzipped">{#snippet cell({ column, value, row })}
+<BlessDataTable rows={rows} columns={columns} rowKey="name" searchable searchKeys={['name']} pageSize={20} caption="Size of each component, gzipped">{#snippet cell({ column, value, row })}
 {#if column.key === "js"}
 {kb(value)}{:else if column.key === "css"}
 {kb(value)}{:else if column.key === "total"}

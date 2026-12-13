@@ -10,4 +10,4 @@ const states = [
 let state = $state("approved");
 </script>
 
-<div style="display: grid; gap: 20px"><BlessDocumentStatus bind:value={state} states={states} /><BlessDocumentStatus model-value="approved" states={states} stopped="Cancelled" /></div>
+<div style="display: grid; gap: 20px"><BlessDocumentStatus bind:value={state} states={states} /><BlessDocumentStatus modelValue="approved" states={states} stopped="Cancelled" /></div>

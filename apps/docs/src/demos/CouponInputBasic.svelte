@@ -22,4 +22,4 @@ function apply(code: string) {
 }
 </script>
 
-<div style="max-width: 380px; display: flex; flex-direction: column; gap: 12px"><BlessCouponInput applied={applied} error={error} loading={loading} onapply={apply} onremove={(e) => { (() => { applied = undefined })() }} /><BlessOrderSummary lines={lines} discount={discount} discount-label={applied?.code} shipping={0} /></div>
+<div style="max-width: 380px; display: flex; flex-direction: column; gap: 12px"><BlessCouponInput applied={applied} error={error} loading={loading} onapply={apply} onremove={(e) => { (() => { applied = undefined })() }} /><BlessOrderSummary lines={lines} discount={discount} discountLabel={applied?.code} shipping={0} /></div>

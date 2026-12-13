@@ -70,7 +70,7 @@ function extractTag(source, tag) {
   const open = re.exec(source);
   if (!open) return null;
   const start = open.index + open[0].length;
-  const closer = new RegExp(`</${tag}>`, "ig");
+    const closer = new RegExp(`</${tag}\\s*>`, "ig");
   const nested = new RegExp(`<${tag}(\\s[^>]*)?>`, "ig");
   if (tag === "script") {
     const end = source.indexOf(`</${tag}>`, start);
@@ -549,8 +549,9 @@ function emitAttrs(node, rename, blocked) {
         continue;
       }
       if (prop.name === "key") continue;
-      if (prop.value == null) parts.push(` ${prop.name}`);
-      else parts.push(` ${prop.name}=${JSON.stringify(prop.value.content)}`);
+      const attrName = componentProp(node, prop.name);
+      if (prop.value == null) parts.push(` ${attrName}`);
+      else parts.push(` ${attrName}=${JSON.stringify(prop.value.content)}`);
       continue;
     }
     if (prop.type !== DIRECTIVE) continue;
@@ -563,8 +564,9 @@ function emitAttrs(node, rename, blocked) {
       continue;
     }
     if (prop.name === "bind") {
-      const key = prop.arg.content === "model-value" ? "value" : prop.arg.content;
-      const raw = expr(prop) || prop.arg.content;
+      const arg = prop.arg.content === "model-value" ? "value" : prop.arg.content;
+      const key = componentProp(node, arg);
+      const raw = expr(prop) || camelIdent(arg);
       const value = renameExpr(raw, rename, blocked);
       parts.push(` ${key}={${value}}`);
       continue;
@@ -615,8 +617,20 @@ function chooseBind(node) {
   return preferred.find((n) => names.includes(n) && !explicit.includes(n)) || names[0] || "value";
 }
 
+function camelIdent(name) {
+  return name.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+}
+
+function componentProp(node, name) {
+  if (!/^[A-Z]/.test(node.tag ?? "")) return name;
+  if (name.startsWith("aria-") || name.startsWith("data-")) return name;
+  return camelIdent(name);
+}
+
 function eventAttr(prop, rename, blocked) {
-  const event = prop.arg?.content ?? "click";
+  let event = prop.arg?.content ?? "click";
+  if (event.startsWith("update:")) event = camelIdent(event.slice("update:".length));
+  else event = camelIdent(event);
   const mods = prop.modifiers ?? [];
   let handler = expr(prop);
   handler = renameExpr(handler || "", rename, blocked).replaceAll("$event", "e");
@@ -625,16 +639,16 @@ function eventAttr(prop, rename, blocked) {
   if (mods.includes("esc") || mods.includes("escape")) guards.push(`e.key !== "Escape"`);
   if (mods.includes("exact")) guards.push(`e.altKey || e.ctrlKey || e.metaKey || e.shiftKey`);
   if (mods.includes("prevent")) guards.push(null);
-  const svelteEvent = event.includes(":") ? event : event;
-  const attr = `on${svelteEvent}`;
+  const attr = `on${event}`;
+  const bare = /^[A-Za-z_$][\w$.]*$/.test(handler);
   const call = !handler
     ? ""
-    : /=>/.test(handler) || /^[A-Za-z_$][\w$]*$/.test(handler)
+    : /=>/.test(handler) || bare
       ? handler.includes("=>")
         ? handler
         : `${handler}(e)`
       : `(() => { ${handler} })()`;
-  if (!mods.length && handler && (/=>/.test(handler) || /^[A-Za-z_$][\w$]*$/.test(handler))) {
+  if (!mods.length && handler && (/=>/.test(handler) || bare)) {
     return `${attr}={${handler}}`;
   }
   const lines = [];

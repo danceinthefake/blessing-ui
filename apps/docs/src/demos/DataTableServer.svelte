@@ -37,4 +37,4 @@ async function fetchPage(s: {
 }
 </script>
 
-<div class="col" style="max-width: 560px"><BlessDataTable rows={rows} columns={columns} row-key="id" server total={total} page-size={5} searchable caption="Episodes (server-paged)" onstate={fetchPage} /><small>{loading ? "loading…" : `${total} rows on the “server”, ${rows.length} in the DOM`}</small></div>
+<div class="col" style="max-width: 560px"><BlessDataTable rows={rows} columns={columns} rowKey="id" server total={total} pageSize={5} searchable caption="Episodes (server-paged)" onstate={fetchPage} /><small>{loading ? "loading…" : `${total} rows on the “server”, ${rows.length} in the DOM`}</small></div>

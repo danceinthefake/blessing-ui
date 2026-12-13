@@ -59,7 +59,7 @@ const links: BlessNavMenuItem[] = [
   gap: var(--bless-space-2);
   margin-inline-start: auto;
 }
-.site-header__menu {
+:global(.site-header__menu) {
   display: none;
 }
 .site-header__list {
@@ -88,11 +88,11 @@ const links: BlessNavMenuItem[] = [
   .site-header {
     padding-inline: var(--bless-space-4);
   }
-  .site-header__nav,
-  .site-header__wide {
+  :global(.site-header__nav),
+  :global(.site-header__wide) {
     display: none;
   }
-  .site-header__menu {
+  :global(.site-header__menu) {
     display: inline-flex;
   }
 }

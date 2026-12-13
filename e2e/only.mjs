@@ -3,7 +3,15 @@
 // "*", every page runs; "-" runs none. `node e2e/affected.mjs` prints the list for the changes.
 const raw = process.env.E2E_ONLY ?? "*";
 const only = raw === "*" || raw === "" ? undefined : raw.split(",").filter(Boolean);
+const bare = (path) => path.replace(/\/$/, "");
 
-export const wanted = (path) => !only || only.some((o) => path === o || path === `${o}-frame`);
+export const wanted = (path) => {
+  if (!only) return true;
+  const page = bare(path);
+  return only.some((item) => {
+    const target = bare(item);
+    return page === target || page === `${target}-frame`;
+  });
+};
 
 export const note = (total, kept) => (only ? `E2E_ONLY: ${kept} of ${total} pages\n` : "");

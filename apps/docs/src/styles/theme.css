@@ -7,7 +7,7 @@
   --sl-color-bg: var(--bless-color-bg);
   --sl-color-bg-nav: var(--bless-color-surface);
   --sl-color-bg-sidebar: var(--bless-color-bg);
-  --sl-color-bg-inline-code: var(--bless-color-surface-2);
+  --sl-color-bg-inline-code: var(--bless-color-surface);
   --sl-color-bg-accent: var(--bless-color-accent);
   --sl-color-text: var(--bless-color-text);
   --sl-color-text-accent: var(--bless-color-accent-text);
@@ -18,7 +18,7 @@
   --sl-color-hairline: var(--bless-color-border);
   --sl-color-hairline-light: var(--bless-color-border);
   --sl-color-hairline-shade: var(--bless-color-border);
-  --sl-color-white: var(--bless-color-surface);
+  --sl-color-white: var(--bless-color-text);
   --sl-color-gray-1: var(--bless-color-text);
   --sl-color-gray-2: var(--bless-color-text);
   --sl-color-gray-3: var(--bless-color-text-muted);
@@ -26,7 +26,7 @@
   --sl-color-gray-5: var(--bless-color-border);
   --sl-color-gray-6: var(--bless-color-surface-2);
   --sl-color-gray-7: var(--bless-color-surface);
-  --sl-color-black: var(--bless-color-text);
+  --sl-color-black: var(--bless-color-bg);
   --sl-font: var(--bless-font-sans);
 }
 

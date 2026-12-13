@@ -14,15 +14,11 @@ export function useTimesheet(api: TimesheetApi, monday: string, offset: number) 
 
   let steps = $state<BlessApprovalStep[]>([]);
   const sent = $derived(steps.length > 0);
-  /** the entries; a change saves them, and a sent week does not change */
-  const entries = $derived.by({
-    get: () => list,
-    set: (v) => {
-      if (sent) return;
-      list = v;
-      api.save(v);
-    },
-  });
+  function setEntries(v: BlessTimeEntry[]) {
+    if (steps.length > 0) return;
+    list = v;
+    void api.save(v);
+  }
 
   const days = $derived(week(list, monday, offset));
   const pay = $derived(overtimePay(days, monthly));
@@ -31,7 +27,12 @@ export function useTimesheet(api: TimesheetApi, monday: string, offset: number) 
   }
 
   return {
-    get entries() { return entries; },
+    get entries() {
+      return list;
+    },
+    set entries(v: BlessTimeEntry[]) {
+      setEntries(v);
+    },
     get monthly() { return monthly; }, set monthly(v) { monthly = v; },
     get earlier() { return earlier; }, set earlier(v) { earlier = v; },
     get days() { return days; },

@@ -33,7 +33,7 @@ let zone = $state("middle");
 let problem = $state("");
 let busy = $state(false);
 function onBest() {
-  problem = ticketsApi.pickBest(zone, count);
+  problem = ticketsApi.pickBest(zone, Number(count));
 }
 async function onBuy() {
   busy = true;
@@ -53,7 +53,7 @@ async function onBuy() {
 {/each}
 </div><div><BlessButton variant="outline" onclick={(e) => { (() => { ticketsApi.tickets = [] })() }}>Buy more seats</BlessButton></div>
 {:else if ticketsApi.show}
-<div class="tix__body"><section class="tix__map" aria-labelledby="tix-seats"><BlessText id="tix-seats" as="h2" size="md" weight="bold">Pick your seats</BlessText><form class="tix__best" onsubmit={(e) => { onBest(e); }}><BlessField label="Seats"><BlessSelect bind:value={count} options={[1, 2, 3, 4].map((n) => ({ value: n, label: String(n) }))} /></BlessField><BlessField label="Zone"><BlessSelect bind:value={zone} options={
+<div class="tix__body"><section class="tix__map" aria-labelledby="tix-seats"><BlessText id="tix-seats" as="h2" size="md" weight="bold">Pick your seats</BlessText><form class="tix__best" onsubmit={(e) => { e.preventDefault(); onBest(); }}><BlessField label="Seats"><BlessSelect bind:value={count} options={[1, 2, 3, 4].map((n) => ({ value: n, label: String(n) }))} /></BlessField><BlessField label="Zone"><BlessSelect bind:value={zone} options={
                 ticketsApi.zones.map((z) => ({ value: z.key, label: `${z.label}, ${money(z.price)}` }))
               } /></BlessField><BlessButton type="submit" variant="outline">Find the best seats</BlessButton></form><BlessSeatPicker bind:value={ticketsApi.chosen} rows={ticketsApi.rows} zones={ticketsApi.zones} max={4} currency="IDR" locale="en-GB" /></section><aside class="tix__sum" aria-labelledby="tix-sum"><BlessText id="tix-sum" as="h2" size="md" weight="bold">Your order</BlessText>{#if problem}
 <BlessAlert color="danger" title="Not done">{problem}</BlessAlert>

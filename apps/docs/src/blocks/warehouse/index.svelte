@@ -75,7 +75,7 @@ async function onPurchase() {
 {:else}
 <div class="wh__panel"><BlessText as="p" size="sm" muted>
             Scan each pack of a delivery. Each scan adds the count below to the stock.
-          </BlessText><BlessField label="Count for each scan" class="wh__count"><BlessInput bind:value={count} type="number" min="1" /></BlessField><BlessSkuField kind="barcode" label="Barcode" clear-on-scan onscan={onScan} />{#if problem}
+          </BlessText><BlessField label="Count for each scan" class="wh__count"><BlessInput bind:value={count} type="number" min="1" /></BlessField><BlessSkuField kind="barcode" label="Barcode" clearOnScan onscan={onScan} />{#if problem}
 <BlessAlert color="danger" title="Not added">{problem}</BlessAlert>
 {/if}
 {#if warehouse.received.length}

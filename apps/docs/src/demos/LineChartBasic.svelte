@@ -13,4 +13,4 @@ const series = [
 let area = $state(false);
 </script>
 
-<BlessStack gap={3}><BlessSwitch bind:checked={area}>Area</BlessSwitch><BlessChart title="Listeners" description="Each day in November" legend={['Web', 'App']} height="auto"><BlessLineChart data={data} x="day" series={series} area={area} x-label="Day" label="Listeners each day" /></BlessChart></BlessStack>
+<BlessStack gap={3}><BlessSwitch bind:checked={area}>Area</BlessSwitch><BlessChart title="Listeners" description="Each day in November" legend={['Web', 'App']} height="auto"><BlessLineChart data={data} x="day" series={series} area={area} xLabel="Day" label="Listeners each day" /></BlessChart></BlessStack>

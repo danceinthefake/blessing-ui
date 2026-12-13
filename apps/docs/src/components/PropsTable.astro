@@ -1,6 +1,5 @@
 ---
-import { readFileSync, existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import all from "../generated/meta.json";
 
 interface Props {
   name: string;
@@ -22,11 +21,7 @@ interface Meta {
 }
 
 const { name } = Astro.props;
-const metaPath = fileURLToPath(new URL("../generated/meta.json", import.meta.url));
-const all: Record<string, Meta> = existsSync(metaPath)
-  ? JSON.parse(readFileSync(metaPath, "utf8"))
-  : {};
-const m = all[name];
+const m = (all as Record<string, Meta>)[name];
 const tidy = (t: string) => t.replace(/ \| undefined$/, "").replace(/\bundefined \| /g, "");
 ---
 
@@ -55,7 +50,7 @@ const tidy = (t: string) => t.replace(/ \| undefined$/, "").replace(/\bundefined
                   <td>
                     <code>{tidy(p.type)}</code>
                   </td>
-                  <td>{p.default ? <code>{p.default}</code> : "—"}</td>
+                  <td>{p.default ? <code>{p.default}</code> : "-"}</td>
                   <td>{p.description}</td>
                 </tr>
               ))}

@@ -4,11 +4,11 @@ import { tick } from "svelte";
 import { BlessAlert, BlessButton } from "blessing-ui";
 let open = $state(true);
 let failed = $state(false);
-let again = $state<InstanceType<typeof BlessButton>>();
-// the alert is gone, and focus with it: hand it to what comes next
+let again = $state<HTMLElement>();
+// the alert is gone, and focus with it: hand it to the next button
 async function dismissed() {
   await tick();
-  again?.focus();
+  again?.querySelector("button")?.focus();
 }
 </script>
 
@@ -21,6 +21,6 @@ async function dismissed() {
 <BlessAlert color="success">Saved.</BlessAlert><BlessAlert color="info" title="New episode" dismissible>
       Episode 0 streams from Friday.
     </BlessAlert><div class="row">{#if !open}
-<BlessButton bind:this={again} size="sm" onclick={(e) => { (() => { open = true })() }}>show again</BlessButton>
+<span bind:this={again}><BlessButton size="sm" onclick={() => (open = true)}>show again</BlessButton></span>
 {/if}
 <BlessButton size="sm" variant="outline" color="danger" onclick={(e) => { (() => { failed = !failed })() }}>{failed ? "clear" : "fail a payment"}</BlessButton></div></div>

@@ -15,7 +15,7 @@ const rows: Row[] = [
 ];
 </script>
 
-<BlessTable columns={columns} rows={rows} row-key="station" caption="On Air" striped style="max-width: 640px">{#snippet cell({ column, value, row })}
+<BlessTable columns={columns} rows={rows} rowKey="station" caption="On Air" striped style="max-width: 640px">{#snippet cell({ column, value, row })}
 {#if column.key === "note"}
 {#if value}
 <BlessBadge color="text">{value}</BlessBadge>

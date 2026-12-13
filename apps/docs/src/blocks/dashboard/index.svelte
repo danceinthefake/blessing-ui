@@ -49,7 +49,7 @@ const columns: BlessColumn<Order>[] = [
 <div class="dash"><aside class="dash__side"><BlessText weight="bold" class="dash__brand">Blessing</BlessText><BlessSidebarNav items={nav} active="#overview" onselect={(_, e) => e.preventDefault()} /></aside><div class="dash__main"><BlessToolbar label="Page actions" class="dash__bar">{#snippet start()}
 <BlessText weight="bold">Overview</BlessText>{/snippet}
 {#snippet end()}
-<BlessToggleGroup value={days} label="Period"><BlessToggle value={7} size="sm">7 days</BlessToggle><BlessToggle value={30} size="sm">30 days</BlessToggle></BlessToggleGroup><BlessButton size="sm" variant="outline">Export</BlessButton><BlessAvatar name="Tomoya Aki" size="sm" />{/snippet}
+<BlessToggleGroup bind:value={days} label="Period"><BlessToggle value={7} size="sm">7 days</BlessToggle><BlessToggle value={30} size="sm">30 days</BlessToggle></BlessToggleGroup><BlessButton size="sm" variant="outline">Export</BlessButton><BlessAvatar name="Tomoya Aki" size="sm" />{/snippet}
 </BlessToolbar><BlessGrid min="150px" class="dash__stats" aria-busy={loading}>{#if data && !loading}
 {#each data.stats as s (s.label)}
 <StatCard stat={s} />
@@ -69,7 +69,7 @@ const columns: BlessColumn<Order>[] = [
 </BlessChart>{#if loading || !data}
 <BlessSkeleton lines={5} class="dash__table" />
 {:else}
-<BlessTable columns={columns} rows={data.orders} row-key="id" caption="Recent orders" class="dash__table">{#snippet cell({ column, value, row })}
+<BlessTable columns={columns} rows={data.orders} rowKey="id" caption="Recent orders" class="dash__table">{#snippet cell({ column, value, row })}
 {#if column.key === "status"}
 <BlessBadge color={statusColor[value as Order['status']]}>{value}</BlessBadge>{:else}{value}
 {/if}

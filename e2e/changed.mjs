@@ -1,7 +1,7 @@
 // The fast check for one change: sweep, axe, interact, and blocks in Chromium, only on the pages
 // that the changes in the working tree reach (e2e/affected.mjs). A change that reaches every page,
 // for example to tokens or the config, is left to CI.
-// Auto-starts `vitepress preview docs` on :4173 when nothing is listening yet.
+// Auto-starts `astro preview` on :4173 when nothing is listening yet.
 // Usage: pnpm e2e:changed [git ref] [--build]
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -52,20 +52,20 @@ process.on("SIGTERM", () => {
 
 try {
   if (!(await isUp(baseUrl))) {
-    if (!existsSync("docs/.vitepress/dist")) {
+    if (!existsSync("apps/docs/dist")) {
       console.error(
-        "No docs preview running and docs/.vitepress/dist does not exist. Run `pnpm docs:build` or pass `--build`.",
+        "No docs preview running and apps/docs/dist does not exist. Run `pnpm docs:build` or pass `--build`.",
       );
       process.exit(1);
     }
     console.log(`Starting docs preview on ${baseUrl}...`);
-    server = spawn("pnpm", ["exec", "vitepress", "preview", "docs", "--port", port], {
+    server = spawn("pnpm", ["--filter", "docs", "exec", "astro", "preview", "--port", port], {
       stdio: "ignore",
     });
     const deadline = Date.now() + 15_000;
     while (!(await isUp(baseUrl))) {
       if (server.exitCode !== null) {
-        console.error(`vitepress preview exited early with code ${server.exitCode}`);
+        console.error(`astro preview exited early with code ${server.exitCode}`);
         process.exit(1);
       }
       if (Date.now() > deadline) {

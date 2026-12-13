@@ -38,12 +38,12 @@ async function onBook(s: Slot) {
 }
 </script>
 
-<div class="meet"><header class="meet__head"><div><BlessText as="h1" size="lg" weight="light">Find a time</BlessText><BlessText as="p" muted>{meet.title}, with {meet.people.map((p) => p.name).join(", ")}</BlessText></div><BlessField label="Length" class="meet__length"><BlessSelect value={String(meet.length)} options={lengths} disabled={!!meet.booked} /></BlessField></header>{#if meet.booked}
+<div class="meet"><header class="meet__head"><div><BlessText as="h1" size="lg" weight="light">Find a time</BlessText><BlessText as="p" muted>{meet.title}, with {meet.people.map((p) => p.name).join(", ")}</BlessText></div><BlessField label="Length" class="meet__length"><BlessSelect value={String(meet.length)} options={lengths} disabled={!!meet.booked} onchange={(v) => v && (meet.length = Number(v))} /></BlessField></header>{#if meet.booked}
 <BlessAlert color="success" title="Booked">{when(meet.booked)}. Each person gets an invitation.
     </BlessAlert>
 {/if}
 <div class="meet__grids"><section class="meet__part" aria-labelledby="meet-mine"><BlessText id="meet-mine" as="h2" size="md" weight="bold">When you are free</BlessText><BlessText as="p" size="sm" muted>Drag over the times, or use the arrows and Space.</BlessText>{#if meet.days.length}
-<BlessAvailabilityGrid bind:value={meet.mine} days={meet.days} day-start={HOURS.from} day-end={HOURS.to} step={HOURS.step} locale="en-GB" disabled={!!meet.booked} labels={{ label: 'Your free times' }} />
+<BlessAvailabilityGrid bind:value={meet.mine} days={meet.days} dayStart={HOURS.from} dayEnd={HOURS.to} step={HOURS.step} locale="en-GB" disabled={!!meet.booked} labels={{ label: 'Your free times' }} />
 {/if}
 </section><section class="meet__part" aria-labelledby="meet-all"><BlessText id="meet-all" as="h2" size="md" weight="bold">When everyone is free</BlessText>{#if meet.days.length}
 <BlessHeatmap rows={meet.times.map(hhmm)} columns={meet.days} values={meet.heat} format={(v) => `${v} of ${meet.people.length} free`} label="Free people at each time" color="success" />

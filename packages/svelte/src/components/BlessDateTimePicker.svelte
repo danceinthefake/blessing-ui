@@ -24,6 +24,7 @@
 
 <script lang="ts">
   import "@blessing-ui/core/styles/components/BlessDateTimePicker.css";
+  import { untrack } from "svelte";
   import { useFieldId } from "../runes/useFieldId.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessDatePicker from "./BlessDatePicker.svelte";
@@ -53,21 +54,24 @@
   const getId = useFieldId(() => idProp, generatedId);
   const fieldId = $derived(getId());
 
-  let date = $state<string | undefined>(value?.slice(0, 10));
+  let date = $state<string | undefined>(value?.slice(0, 10) || undefined);
   let time = $state(value?.slice(11, 16) ?? "");
 
   function joined() {
     return date && time ? `${date}T${time}` : undefined;
   }
 
+  // Read the parts only. An inbound value must not be replaced by the parts from the last run.
   $effect(() => {
     const next = joined();
-    if (next !== value) value = next;
+    untrack(() => {
+      if (next !== value) value = next;
+    });
   });
 
   $effect(() => {
     if (value === joined()) return;
-    date = value?.slice(0, 10);
+    date = value?.slice(0, 10) || undefined;
     time = value?.slice(11, 16) ?? "";
   });
 

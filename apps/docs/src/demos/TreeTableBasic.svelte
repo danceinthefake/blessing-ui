@@ -33,4 +33,13 @@ const rows: Row[] = [
 let expanded = $state<string[]>(["src"]);
 </script>
 
-
+<div class="col" style="max-width: 560px"><BlessTreeTable rows={rows} columns={[
+        { key: 'name', label: 'Name', header: true },
+        { key: 'kind', label: 'Kind' },
+        { key: 'size', label: 'Size', align: 'right' },
+      ]} rowKey="id" bind:expanded={expanded} striped>{#snippet cell({ column, value, row })}
+{#if column.key === "kind"}
+<BlessBadge color={value === 'dir' ? 'text' : 'info'}>{value}</BlessBadge>{:else}{value}
+{/if}
+{/snippet}
+</BlessTreeTable><small>expanded: {expanded}</small></div>

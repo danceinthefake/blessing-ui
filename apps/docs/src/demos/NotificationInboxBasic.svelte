@@ -13,4 +13,4 @@ const readAll = () => items.forEach((i) => (i.read = true));
 const dismiss = (id: string) => (items = items.filter((i) => i.id !== id));
 </script>
 
-<div style="display: flex; justify-content: flex-end; min-height: 3rem"><BlessNotificationInbox items={items} onread={read} onread-all={readAll} ondismiss={dismiss} /></div>
+<div style="display: flex; justify-content: flex-end; min-height: 3rem"><BlessNotificationInbox items={items} onread={read} onreadAll={readAll} ondismiss={dismiss} /></div>

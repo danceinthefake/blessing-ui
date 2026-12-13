@@ -18,7 +18,7 @@ const articleApi = useArticle(mockArticleApi, "a-year-with-a-tea-garden");
 </script>
 
 <div class="art"><BlessReadingProgress position="fixed" minutes />{#if articleApi.article && articleApi.ready}
-<BlessArticleHeader title={articleApi.article.title} topic={articleApi.article.topic} topic-href="#" summary={articleApi.article.summary} author={{ name: articleApi.article.author }} date={articleApi.article.date} minutes={articleApi.readMinutes} locale="en-GB" /><BlessShareBar url={URL} title={articleApi.article.title} /><div class="art__body"><article class="art__text">{#each articleApi.ready.parts as p, i (i)}
+<BlessArticleHeader title={articleApi.article.title} topic={articleApi.article.topic} topicHref="#" summary={articleApi.article.summary} author={{ name: articleApi.article.author }} date={articleApi.article.date} minutes={articleApi.readMinutes} locale="en-GB" /><BlessShareBar url={URL} title={articleApi.article.title} /><div class="art__body"><article class="art__text">{#each articleApi.ready.parts as p, i (i)}
 {#if p.type === 'h2'}
 <h2 id={p.id}>{p.text}</h2>
 {:else if p.type === 'h3'}

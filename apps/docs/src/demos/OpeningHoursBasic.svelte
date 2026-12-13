@@ -17,4 +17,4 @@ const hours: BlessWeekHours = [
 ];
 </script>
 
-<BlessOpeningHours hours={hours} time-zone="Asia/Jakarta" style="max-width: 340px" />
+<BlessOpeningHours hours={hours} timeZone="Asia/Jakarta" style="max-width: 340px" />

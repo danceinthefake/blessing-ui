@@ -8,6 +8,6 @@ const rows = Array.from({ length: 50000 }, (_, i) => ({
 let vs = $state();
 </script>
 
-<div class="col" style="max-width: 480px"><BlessVirtualScroller bind:this={vs} items={rows} item-height={36} height="240px" row-key={(r) => r.id} label="Episodes" style="border: 1px solid var(--bless-color-border)">{#snippet children({ item, index })}
+<div class="col" style="max-width: 480px"><BlessVirtualScroller bind:this={vs} items={rows} itemHeight={36} height="240px" rowKey={(r) => r.id} label="Episodes" style="border: 1px solid var(--bless-color-border)">{#snippet children({ item, index })}
 <span style="width: 3em; color: var(--bless-color-text-muted)">{index + 1}</span><span style="flex: 1">{item.title}</span><span>{item.views.toLocaleString("en-US")}</span>{/snippet}
 </BlessVirtualScroller><div class="row"><small>50,000 rows, ~12 in the DOM</small><BlessButton size="sm" variant="outline" onclick={(e) => { (() => { vs?.scrollTo(25000) })() }}>jump to 25,001</BlessButton></div></div>

@@ -22,10 +22,10 @@ const onSubmit = (_: FormData, __: SubmitEvent, value: unknown) =>
   (result = JSON.stringify(value));
 </script>
 
-<BlessForm schema={schema} style="max-width: 420px" onsubmit={onSubmit}><BlessField label="Handle" required><BlessInput name="handle" placeholder="megumi" /></BlessField><BlessField label="Age" required><BlessInput name="age" placeholder="17" /></BlessField>{#if errors['']}
+<BlessForm schema={schema} style="max-width: 420px" onsubmit={onSubmit}>{#snippet children({ errors })}<BlessField label="Handle" required><BlessInput name="handle" placeholder="megumi" /></BlessField><BlessField label="Age" required><BlessInput name="age" placeholder="17" /></BlessField>{#if errors[""]}
 <p role="alert">{errors[""]}</p>
 {/if}
 <div class="row"><BlessButton type="submit">Submit</BlessButton></div>{#if result}
 <small>submitted: {result}</small>
 {/if}
-</BlessForm>
+{/snippet}</BlessForm>

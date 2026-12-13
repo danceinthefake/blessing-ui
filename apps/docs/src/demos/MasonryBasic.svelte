@@ -10,6 +10,6 @@ const items = Array.from({ length: 14 }, (_, i) => ({
 }));
 </script>
 
-<BlessMasonry items={items} row-key={(c: (typeof items)[number]) => c.id} min-width={160} gap={12} label="Cards">{#snippet children({ item })}
-<div style="\n          padding: 0.75rem;\n          border: 1px solid var(--bless-color-border);\n          background: var(--bless-color-bg);\n        "><strong>{(item as (typeof items)[number]).title}</strong><p style="margin: 0.25rem 0 0">{(item as (typeof items)[number]).body}</p></div>{/snippet}
+<BlessMasonry items={items} rowKey={(c: (typeof items)[number]) => c.id} minWidth={160} gap={12} label="Cards">{#snippet children({ item })}
+<div style="padding: 0.75rem; border: 1px solid var(--bless-color-border); background: var(--bless-color-bg);"><strong>{(item as (typeof items)[number]).title}</strong><p style="margin: 0.25rem 0 0">{(item as (typeof items)[number]).body}</p></div>{/snippet}
 </BlessMasonry>

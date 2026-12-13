@@ -7,4 +7,4 @@ let free = $state(["Tue 10:00", "Tue 10:30", "Tue 11:00", "Thu 14:00", "Thu 14:3
 const hours = $derived(free.length / 2);
 </script>
 
-<div style="max-width: 560px"><BlessAvailabilityGrid bind:value={free} days={days} day-start={9} day-end={17} locale="en" /><BlessText as="p" size="sm" style="margin-top: 12px">Free: {hours} hours</BlessText></div>
+<div style="max-width: 560px"><BlessAvailabilityGrid bind:value={free} days={days} dayStart={9} dayEnd={17} locale="en" /><BlessText as="p" size="sm" style="margin-top: 12px">Free: {hours} hours</BlessText></div>

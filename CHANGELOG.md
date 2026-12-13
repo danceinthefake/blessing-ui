@@ -4,6 +4,10 @@
 
 ### Added
 
+- Svelte 5 is the primary library in `packages/svelte`. The npm name stays `blessing-ui`.
+- Vue 0.14 stays frozen in `packages/vue` as `@blessing-ui/vue`. It does not gain features.
+- The docs site is Astro Starlight in `apps/docs`. It covers 442 components and 48 blocks.
+- The `blessing-ui` command copies a Svelte block into a Vite app or a SvelteKit app.
 - `BlessInputTags`: `labels` (`added`, `removed`) gives the text that a screen reader hears, with Indonesian text. Before, it was English only.
 
 ### Fixed

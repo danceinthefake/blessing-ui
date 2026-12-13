@@ -37,7 +37,7 @@
     poster,
     captions,
     captionsLang,
-    notes = $bindable<BlessVideoNote[]>([]),
+    notes = $bindable<BlessVideoNote[] | undefined>(),
     labels,
     class: className = "",
     ...rest
@@ -67,13 +67,14 @@
       : `${Math.floor(s / 60)}:${p(s % 60)}`;
   }
 
-  const sorted = $derived([...notes].sort((a, b) => a.at - b.at));
+  const list = $derived(notes ?? []);
+  const sorted = $derived([...list].sort((a, b) => a.at - b.at));
 
   function add() {
     const t = draft.trim();
     if (!t) return;
     const at = Math.floor(now);
-    notes = [...notes, { id: `${at}-${notes.length}`, at, text: t }];
+    notes = [...list, { id: `${at}-${list.length}`, at, text: t }];
     draft = "";
   }
 
@@ -84,7 +85,7 @@
   }
 
   function remove(id: string) {
-    notes = notes.filter((n) => n.id !== id);
+    notes = list.filter((n) => n.id !== id);
   }
 </script>
 
@@ -109,7 +110,7 @@
       <textarea bind:value={draft} rows={2} aria-label={text.write} placeholder={text.write}></textarea>
       <button type="submit">{text.add(clock(now))}</button>
     </form>
-    {#if !notes.length}
+    {#if !list.length}
       <p class="bless-lesson__empty">{text.empty}</p>
     {:else}
       <ol class="bless-lesson__list" role="list">

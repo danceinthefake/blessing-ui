@@ -24,4 +24,4 @@ let one = $state<string>();
 let many = $state<string[]>(["index"]);
 </script>
 
-<div class="row" style="align-items: flex-start"><div class="col"><BlessLabel>Single</BlessLabel><BlessTreeSelect bind:value={one} nodes={nodes} placeholder="Pick a file" /><small>{one ?? "—"}</small></div><div class="col"><BlessLabel>Multiple, leaves only</BlessLabel><BlessTreeSelect bind:value={many} nodes={nodes} multiple leaf-only /><small>{many}</small></div></div>
+<div class="row" style="align-items: flex-start"><div class="col"><BlessLabel>Single</BlessLabel><BlessTreeSelect bind:value={one} nodes={nodes} placeholder="Pick a file" /><small>{one ?? "—"}</small></div><div class="col"><BlessLabel>Multiple, leaves only</BlessLabel><BlessTreeSelect bind:value={many} nodes={nodes} multiple leafOnly /><small>{many}</small></div></div>

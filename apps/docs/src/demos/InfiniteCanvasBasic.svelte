@@ -13,6 +13,6 @@ const notes = [
 
 <div class="col" style="max-width: none"><div class="row"><BlessButton size="sm" onclick={(e) => { (() => { canvas?.fit({ x: 0, y: 0, width: 760, height: 380 }) })() }}>Fit all</BlessButton><BlessButton size="sm" variant="outline" onclick={(e) => { (() => { canvas?.centerOn(660, 340) })() }}>Go to Ending</BlessButton><span>{Math.round(view.zoom * 100)}% at {Math.round(view.x)},
         {Math.round(view.y)}</span></div><BlessInfiniteCanvas bind:this={canvas} bind:view={view} label="Story board" style="height: 360px">{#each notes as n (n.text)}
-<BlessCard style={{ position: 'absolute', left: `${n.x}px`, top: `${n.y}px`, width: '180px' }}>{n.text}</BlessCard>
+<BlessCard style={`position: absolute; left: ${n.x}px; top: ${n.y}px; width: 180px`}>{n.text}</BlessCard>
 {/each}
 </BlessInfiniteCanvas></div>

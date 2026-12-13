@@ -6,20 +6,24 @@
 
 [![npm](https://img.shields.io/npm/v/blessing-ui)](https://www.npmjs.com/package/blessing-ui) [![ci](https://github.com/danceinthefake/blessing-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/danceinthefake/blessing-ui/actions/workflows/ci.yml)
 
-Vue 3 component library and design tokens. Sunlit porcelain **Daylight**, backlit **Golden hour**, and starry cobalt **Night** carry the time of day, while six character palettes supply the accent—used only on what someone chose. Cards float borderless on soft light, pill controls lift cleanly with AA-safe hover contrast, manuscript inputs stay upright, and the house −10° lean stays strictly on rectangular tags, eyecatches, and visual-novel nameplates. The rules come from a [design language](docs/design/index.md); the [story](docs/design/story.md) tells where the look came from.
+Blessing UI is a Svelte 5 component library and a set of design tokens. Daylight, golden hour, and night are the three moods. Six palettes supply the accent, and the accent marks only a choice. The rules are in the [design language](docs/design/index.md). The [story](docs/design/story.md) tells where the look came from.
+
+Vue 0.14 stays in `packages/vue` as `@blessing-ui/vue`. It does not gain features. The published package is `blessing-ui` from `packages/svelte`.
 
 Docs, with every component live: **[ui.blessing.id](https://ui.blessing.id)**
 
 - 442 components, from button to data table to chat. Only `--bless-*` custom properties style them. There is no Tailwind dependency.
 - Native platform first: `<dialog>`, Popover API, `<details>`, native form controls, `Intl` dates, and scroll-snap. There is no positioning, date, or table library.
 - Accessible defaults: focus rings, ARIA tablist, dialog, and tables, and `prefers-reduced-motion`
-- ESM, tree-shakable, with `vue` as the only required peer (`@tiptap/vue-3` is optional, for `BlessEditor`). One component (`BlessButton`) costs about 1 KB gzip of JS and about 3 KB of CSS (tokens and its own styles). Everything costs about 294 KB and 85 KB. CSS is split per component and the import pulls it in, so you never pay for styles that you do not use
+- ESM and tree-shakable. `svelte` is the required peer. `@tiptap/core`, `@unovis/svelte`, and `marked` are optional. BlessButton is about 1.5 KB of JS and about 4.2 KB of CSS after gzip. The full catalog is about 390 KB of JS and about 86 KB of CSS after gzip.
 
 ## Install
 
 ```sh
-pnpm add blessing-ui vue
+pnpm add blessing-ui
 ```
+
+Svelte 5.25 or later is a peer dependency.
 
 ```ts
 import { BlessButton } from "blessing-ui";
@@ -51,40 +55,26 @@ Tokens only (no components):
 
 ## Usage
 
-```vue
-<template>
-  <BlessStage>
-    <template #sidebar>
-      <BlessSidebarNav
-        :items="[{ label: 'News', href: '/news', meta: '04.04', badge: true }]"
-        active="/news"
-      />
-    </template>
-
-    <BlessSection title="News">
-      <BlessList>
-        <BlessListItem meta="2019.04.04" badge href="/news/1"
-          >Blu-ray Disc BOX 発売決定</BlessListItem
-        >
-      </BlessList>
-      <BlessButton href="/news">More</BlessButton>
-    </BlessSection>
-  </BlessStage>
-</template>
-
-<script setup lang="ts">
-import {
-  BlessStage,
-  BlessSidebarNav,
-  BlessSection,
-  BlessList,
-  BlessListItem,
-  BlessButton,
-} from "blessing-ui";
+```svelte
+<script lang="ts">
+  import { BlessButton, BlessList, BlessListItem, BlessSection, BlessSidebarNav, BlessStage } from "blessing-ui";
 </script>
+
+<BlessStage>
+  {#snippet sidebar()}
+    <BlessSidebarNav items={[{ label: "News", href: "/news", meta: "04.04", badge: true }]} active="/news" />
+  {/snippet}
+
+  <BlessSection title="News">
+    <BlessList>
+      <BlessListItem meta="2019.04.04" badge href="/news/1">Blu-ray Disc BOX 発売決定</BlessListItem>
+    </BlessList>
+    <BlessButton href="/news">More</BlessButton>
+  </BlessSection>
+</BlessStage>
 ```
 
-To skip the imports, use the Nuxt module (`modules: ["blessing-ui/nuxt"]`) or the resolver for unplugin-vue-components (`BlessingUiResolver` from `blessing-ui/resolver`). See [Install](https://ui.blessing.id/guide/install#auto-import).
+SvelteKit handles links. The install page shows a custom link. Bind a value with `bind:value` or `bind:open`. A slot in the tables below is a snippet prop.
 
 The docs are also in [Bahasa Indonesia](https://ui.blessing.id/id/), apart from the component pages.
 
@@ -635,21 +625,21 @@ Durations collapse to `0s` under `prefers-reduced-motion`. Tailwind v4 users can
 
 - Components `Bless*`, CSS classes `bless-<component>__<part>` / `--<modifier>`, no scoped styles or shadow DOM so overrides are plain CSS.
 - Color/size props take token keys, never raw values.
-- `v-model` for open and selected state. There is no router dependency. Call `app.provide(blessLinkKey, RouterLink)` once, and every component that renders a link uses it for in-app paths. Without it, they render a plain `<a>`.
+- Bind open and selected state with `bind:open` or `bind:value`. There is no router dependency. A link renders an `a` element. Call `provideLink` when you want a custom link component.
 
 ## Development
 
 ```sh
-mise install        # node 24, pnpm 12
+mise install        # Node 26 and pnpm 12
 pnpm install
-pnpm dev            # docs site (VitePress) with live demos against src/ — http://localhost:5173
-pnpm docs:meta      # regenerate docs/.vitepress/meta.json from the components (vue-component-meta)
-pnpm docs:pages     # scaffold a docs page for any component that lacks one
-pnpm e2e            # cross-browser page-error sweep + axe (needs a running docs preview on :4173)
-pnpm e2e:consumer   # pack, install into e2e/consumer, strict type-check (no skipLibCheck), tree-shake size gate
-pnpm test           # vitest + jsdom
-pnpm typecheck      # vue-tsc
-pnpm build          # dist/blessing-ui.{js,css} + index.d.ts
+pnpm dev            # Astro Starlight docs at http://localhost:4321
+pnpm docs:build     # metadata, block pages, and the static site
+pnpm docs:preview   # serve apps/docs/dist on port 4173
+pnpm e2e            # Playwright on Chromium, Firefox, and WebKit
+pnpm e2e:consumer   # pack blessing-ui and check the Svelte size budgets
+pnpm test           # workspace tests
+pnpm typecheck      # workspace type check
+pnpm --filter blessing-ui build
 pnpm format         # oxfmt
 ```
 

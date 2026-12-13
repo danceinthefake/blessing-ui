@@ -8,4 +8,4 @@ const languages = [
 ];
 </script>
 
-<BlessLanguageSwitcher model-value="en" languages={languages} href={(code) => (code === 'en' ? '#' : `#${code}`)} />
+<BlessLanguageSwitcher modelValue="en" languages={languages} href={(code) => (code === 'en' ? '#' : `#${code}`)} />

@@ -1,6 +1,8 @@
 # Blessing UI — design document
 
-Generic Vue 3 UI library. We derived the visual language again from saenai.tv. The reverse-engineered notes are kept outside this repository, and the story is in docs/design/story. The language is gray-scale UI with one accent family (Megumi's pink by default, five more by `data-palette`). It has upright square plates that lean on attention, thin oversized watermark type, and opacity-fade hovers.
+Blessing UI is a Svelte 5 component library. The docs site is Astro Starlight in `apps/docs`. Vue 0.14 stays frozen in `packages/vue`.
+
+The visual language comes from saenai.tv. The notes stay outside this repository. The story is in docs/design/story. The UI is gray. One accent family supplies color. Megumi pink is the default. Five more accents use `data-palette`. Plates stay upright and lean when they need attention.
 
 Writing standard: all prose follows ASD-STE100. See the "Writing standard" section in [README.md](./README.md).
 
@@ -11,7 +13,7 @@ Writing standard: all prose follows ASD-STE100. See the "Writing standard" secti
 3. **Color means chosen.** Idle things are ink and outline. The accent appears only on what is selected, active, open, pressed or done, plus the focus ring and links. Hover never adds color.
 4. **Fluid, one breakpoint.** `clamp()` for type. Single `800px` breakpoint for layout changes.
 5. **Quiet motion.** Hover = opacity `.6` over `.3s`, plus the lean. No bounces. Respect `prefers-reduced-motion`.
-6. **Light DOM, plain CSS.** Vue SFC with an unscoped `<style>` and BEM-ish classes `bless-<component>__<part>`, so overrides are ordinary CSS. No shadow DOM, no CSS-in-JS.
+6. **Light DOM, plain CSS.** Each component imports a plain BEM stylesheet from `packages/core`. Classes use `bless-<component>__<part>`. Overrides are ordinary CSS. There is no shadow DOM and no CSS-in-JS.
 7. **Accessible by default.** Fix what saenai.tv lacked: visible focus ring, `aria-*` on modal/drawer/tabs, AA contrast on text (accent-soft is decorative only).
 8. **No Tailwind dependency.** Consumers can map tokens into Tailwind v4 `@theme`. The library itself stays plain CSS.
 

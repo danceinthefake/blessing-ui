@@ -14,13 +14,13 @@ const date = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "
 const hits = $derived(search.result.results.map((d) => ({ ...d, date: date.format(new Date(`${d.date}T00:00:00Z`)) })),);
 </script>
 
-<div class="search"><form class="search__form" role="search" onsubmit={(e) => { (() => { search.run() })() }}><BlessText as="h1" size="lg" weight="light">Search help</BlessText><div class="search__box"><BlessInput bind:value={search.draft} type="search" aria-label="Search the help center" placeholder="For example: invite" class="search__input" /><BlessButton type="submit">Search</BlessButton></div></form>{#if !search.query}
+<div class="search"><form class="search__form" role="search" onsubmit={(e) => { e.preventDefault(); search.run(); }}><BlessText as="h1" size="lg" weight="light">Search help</BlessText><div class="search__box"><BlessInput bind:value={search.draft} type="search" aria-label="Search the help center" placeholder="For example: invite" class="search__input" /><BlessButton type="submit">Search</BlessButton></div></form>{#if !search.query}
 <section class="search__popular" aria-labelledby="search-popular"><BlessText id="search-popular" as="h2" size="sm" weight="bold">Popular searches</BlessText><BlessSuggestions items={search.popular} onselect={(q: string) => search.run(q)} /></section>
 {:else}
-<BlessSearchResults bind:selected={search.selected} bind:sort={search.sort} bind:page={search.page} query={search.query} results={hits} total={search.result.total} page-size={search.pageSize} facets={search.result.facets} sorts={[
+<BlessSearchResults bind:selected={search.selected} bind:sort={search.sort} bind:page={search.page} query={search.query} results={hits} total={search.result.total} pageSize={search.pageSize} facets={search.result.facets} sorts={[
         { value: 'relevance', label: 'Best match' },
         { value: 'newest', label: 'Newest' },
-      ]} suggestion={search.result.suggestion} class={{ 'is-loading': search.loading }} aria-busy={search.loading} locale="en-US" onsuggest={(e) => { (() => { search.run })() }} />
+      ]} suggestion={search.result.suggestion} class={search.loading ? "is-loading" : undefined} aria-busy={search.loading} locale="en-US" onsuggest={search.run} />
 {/if}
 </div>
 

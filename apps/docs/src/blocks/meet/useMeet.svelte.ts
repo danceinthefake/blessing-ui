@@ -17,13 +17,12 @@ export function useMeet(
 
   const times = cells(hours.from, hours.to, hours.step);
   let length = $state(60);
-  const mine = $derived.by({
-    get: () => people.find((p) => p.id === me)?.free ?? [],
-    set: (free) => {
-      people.find((p) => p.id === me)!.free = free;
-      api.saveFree(me, free);
-    },
-  });
+  function setMine(free: string[]) {
+    const person = people.find((p) => p.id === me);
+    if (!person) return;
+    person.free = free;
+    void api.saveFree(me, free);
+  }
   const heat = $derived(counts(people, days, times));
   const top = $derived(best(people, days, times, hours.step, length));
 
@@ -39,7 +38,12 @@ export function useMeet(
     get people() { return people; }, set people(v) { people = v; },
     times,
     get length() { return length; }, set length(v) { length = v; },
-    get mine() { return mine; },
+    get mine() {
+      return people.find((p) => p.id === me)?.free ?? [];
+    },
+    set mine(free: string[]) {
+      setMine(free);
+    },
     get heat() { return heat; },
     get top() { return top; },
     get booked() { return booked; }, set booked(v) { booked = v; },

@@ -67,6 +67,7 @@ The parts on this page are ${meta.components.join(", ")}.
     `---
 import "blessing-ui/style.css";
 import Block from "../../blocks/${slug}/index.svelte";
+import Hosts from "../../components/Hosts.svelte";
 ---
 
 <html lang="en">
@@ -77,6 +78,7 @@ import Block from "../../blocks/${slug}/index.svelte";
   </head>
   <body>
     <Block client:only="svelte" />
+    <Hosts client:load />
   </body>
 </html>
 

@@ -6283,7 +6283,7 @@
    },
    {
     "name": "cell",
-    "type": "Snippet<[{ row: T; value: unknown; index: number; key: string }]>",
+    "type": "Snippet< [{ row: T; value: unknown; index: number; key: string; column: BlessDataColumn<T> }] >",
     "required": false,
     "description": ""
    }
@@ -11719,7 +11719,7 @@
     "type": "BlessVideoNote[]",
     "required": false,
     "description": "",
-    "default": "$bindable<BlessVideoNote[]>([])"
+    "default": "$bindable<BlessVideoNote[] | undefined>()"
    },
    {
     "name": "labels",
@@ -23330,6 +23330,12 @@
    {
     "name": "onreply",
     "type": "(body: string, internal: boolean) => void",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "onstatus",
+    "type": "(status: BlessTicketStatus) => void",
     "required": false,
     "description": ""
    }

@@ -2,12 +2,10 @@
 // animation or transition still running inside a component demo (JS-driven motion is covered by
 // unit tests via reducedMotion()). Usage: node e2e/motion.mjs [baseUrl]
 import { chromium } from "playwright";
-import { readdirSync } from "node:fs";
+import { componentPages, ready } from "./site.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4173";
-const pages = readdirSync("docs/components")
-  .filter((f) => f.endsWith(".md") && f !== "index.md")
-  .map((f) => `/components/${f.replace(".md", "")}`);
+const pages = componentPages();
 
 // a busy indicator that stopped dead would read as frozen; the spinners slow to 2s instead (WCAG
 // "essential" motion), so these two keyframes are allowed to run
@@ -18,7 +16,8 @@ const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPa
 let failed = 0;
 for (const path of pages) {
   await page.goto(base + path, { waitUntil: "networkidle", timeout: 20000 });
-  // VitePress's own theme flattens every animation under reduce, which would hide the library's gaps
+  await ready(page);
+  // The docs theme flattens every animation under reduce, which would hide the library's gaps
   await page.evaluate(() => {
     for (const sheet of document.styleSheets) {
       let rules;
@@ -40,7 +39,7 @@ for (const path of pages) {
     (essential) =>
       document
         .getAnimations()
-        .filter((a) => a.playState === "running" && a.effect?.target?.closest(".demo__preview"))
+        .filter((a) => a.playState === "running" && a.effect?.target?.closest(".demo__live"))
         .filter((a) => !essential.includes(a.animationName))
         .filter((a) => {
           const t = a.effect.getComputedTiming();

@@ -17,19 +17,21 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - name: tag matches package.json
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+        run: test "v$(node -p "require('./packages/svelte/package.json').version")" = "$GITHUB_REF_NAME"
+      - name: build the package
+        run: pnpm --filter blessing-ui build
       - name: notes from CHANGELOG
         run: |
           v="${GITHUB_REF_NAME#v}"
           awk -v v="$v" '/^## /{p = index($0, "## " v " ") == 1; next} p' CHANGELOG.md > notes.md
           test -s notes.md
-      # prepublishOnly runs pnpm test && pnpm build
       - run: npm stage publish --provenance --access public
+        working-directory: packages/svelte
       - name: say what is left to do
         run: |
           {

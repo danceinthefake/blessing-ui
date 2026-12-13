@@ -53,7 +53,7 @@ const filters: { value: Status | "all"; label: string }[] = [
 ];
 </script>
 
-<div class="members"><BlessBreadcrumb items={[{ label: 'Workspace', href: '#' }, { label: 'Members' }]} /><div class="members__head"><div><BlessText as="h1" size="lg" weight="light">Members</BlessText><BlessText as="p" size="sm" muted>{rows.length} people in this workspace</BlessText></div><BlessButton>Invite</BlessButton></div><BlessDataTable bind:this={table} onupdate:selected={(e) => { (() => { selected = e })() }} columns={columns} rows={filtered} row-key="id" page-size={6} selectable searchable search-keys={['name', 'email']} search-placeholder="Search name or email" loading={loading} caption="Members">{#snippet toolbar()}
+<div class="members"><BlessBreadcrumb items={[{ label: 'Workspace', href: '#' }, { label: 'Members' }]} /><div class="members__head"><div><BlessText as="h1" size="lg" weight="light">Members</BlessText><BlessText as="p" size="sm" muted>{rows.length} people in this workspace</BlessText></div><BlessButton>Invite</BlessButton></div><BlessDataTable bind:this={table} onselected={(e) => { (() => { selected = e })() }} columns={columns} rows={filtered} rowKey="id" pageSize={6} selectable searchable searchKeys={['name', 'email']} searchPlaceholder="Search name or email" loading={loading} caption="Members">{#snippet toolbar()}
 <!-- pressing the active filter again clears a single group; cleared means All --><BlessToggleGroup value={status} label="Filter by status">{#each filters as f (f.value)}
 <BlessToggle value={f.value} size="sm">{f.label}</BlessToggle>
 {/each}

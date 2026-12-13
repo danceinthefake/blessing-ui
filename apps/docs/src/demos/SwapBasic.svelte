@@ -1,9 +1,9 @@
 <script lang="ts">
 import { BlessSwap } from "blessing-ui";
-let on = $state(false);
+let playing = $state(false);
 </script>
 
-<div class="row" style="gap: 24px; font-size: 28px"><BlessSwap bind:checked={on} label="Playing">{#snippet on()}
+<div class="row" style="gap: 24px; font-size: 28px"><BlessSwap bind:checked={playing} label="Playing">{#snippet on()}
 ❚❚{/snippet}
 {#snippet off()}
 ▶{/snippet}

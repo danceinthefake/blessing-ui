@@ -26,7 +26,7 @@ let tab = $state("works");
 <div class="profile"><BlessProfileCard bind:following={profileApi.following} name={profileApi.profile.name} handle={`@${profileApi.profile.handle}`} avatar={profileApi.profile.avatar} cover={profileApi.profile.cover} bio={profileApi.profile.bio} stats={profileApi.stats} followable locale="en-US" class="profile__card" /><div class="profile__main">{#if profileApi.error}
 <BlessAlert color="danger">{profileApi.error}</BlessAlert>
 {/if}
-<section aria-labelledby="profile-year" class="profile__year"><BlessText id="profile-year" as="h2" size="sm" weight="bold">The last year</BlessText><BlessHeatmapCalendar data={profileApi.contributions} end="2026-11-22" weeks={52} week-start={1} unit="post" legend label="Posts per day" locale="en-US" /></section><BlessTabs bind:value={tab} tabs={tabs} label="Profile sections">{#snippet children({ tab: t })}
+<section aria-labelledby="profile-year" class="profile__year"><BlessText id="profile-year" as="h2" size="sm" weight="bold">The last year</BlessText><BlessHeatmapCalendar data={profileApi.contributions} end="2026-11-22" weeks={52} weekStart={1} unit="post" legend label="Posts per day" locale="en-US" /></section><BlessTabs bind:value={tab} tabs={tabs} label="Profile sections">{#snippet children({ tab: t })}
 {#if t.value === 'works'}
 <BlessPortfolioGrid works={profileApi.works} />
 {:else if t.value === 'activity'}

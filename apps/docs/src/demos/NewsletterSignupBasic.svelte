@@ -17,7 +17,7 @@ function subscribe(address: string) {
 }
 </script>
 
-<div style="display: grid; gap: 12px"><BlessNewsletterSignup bind:email={email} status={status} error={error} privacy-href="#" onsubscribe={subscribe} />{#if status === 'done'}
+<div style="display: grid; gap: 12px"><BlessNewsletterSignup bind:email={email} status={status} error={error} privacyHref="#" onsubscribe={subscribe} />{#if status === 'done'}
 <BlessButton size="sm" variant="outline" style="justify-self: start" onclick={(e) => { (() => { status = 'idle' })() }}>
       Start again
     </BlessButton>

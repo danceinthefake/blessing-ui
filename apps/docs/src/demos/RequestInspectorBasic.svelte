@@ -19,4 +19,4 @@ const response = {
 };
 </script>
 
-<BlessRequestInspector method="POST" url="https://api.example.com/v1/carts/C-2291/checkout" status={422} status-text="Unprocessable Content" duration={183} size={96} request={request} response={response} />
+<BlessRequestInspector method="POST" url="https://api.example.com/v1/carts/C-2291/checkout" status={422} statusText="Unprocessable Content" duration={183} size={96} request={request} response={response} />

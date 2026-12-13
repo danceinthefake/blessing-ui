@@ -41,15 +41,12 @@ const tabs = [
   { value: "open", label: "To do" },
   { value: "solved", label: "Solved" },
 ];
-let view = $state("open");
-$effect(() => {
-  const next = support.solved ? "solved" : "open";
-  if (view !== next) view = next;
-});
-$effect(() => {
-  const solved = view === "solved";
-  if (support.solved !== solved) support.solved = solved;
-});
+function getView() {
+  return support.solved ? "solved" : "open";
+}
+function setView(v: string) {
+  support.solved = v === "solved";
+}
 
 const fmt = (o: Intl.DateTimeFormatOptions) => (iso: string) =>
   new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", ...o }).format(Date.parse(iso));
@@ -78,14 +75,14 @@ async function onStatus(s: BlessTicketStatus) {
 }
 </script>
 
-<div class="desk"><BlessText as="h1" size="lg" weight="light">Support</BlessText><div class="desk__body" class:is-open={!!support.open}><section class="desk__queue" aria-label="Tickets"><BlessTabs bind:value={view} tabs={tabs} label="Queue"><ul role="list" class="desk__list">{#each support.shown as t (t.id)}
+<div class="desk"><BlessText as="h1" size="lg" weight="light">Support</BlessText><div class="desk__body" class:is-open={!!support.open}><section class="desk__queue" aria-label="Tickets"><BlessTabs bind:value={getView, setView} tabs={tabs} label="Queue"><ul role="list" class="desk__list">{#each support.shown as t (t.id)}
 <li><button type="button" class="desk__row" aria-current={t.id === support.openId ? 'true' : undefined} onclick={(e) => { (() => { support.openId = t.id })() }}><span class="desk__line"><strong>{t.subject}</strong><BlessBadge color={COLOR[t.priority]} variant="outline">{PRIORITY[t.priority]}</BlessBadge></span><span class="desk__line desk__muted"><span>#{t.number} · {t.customer.name}</span><span>{dueText(t)}</span></span></button></li>
 {/each}
 </ul>{#if !support.shown.length}
 <BlessEmpty title="No tickets here" />
 {/if}
 </BlessTabs></section>{#if support.open && support.limits}
-<section class="desk__ticket" aria-label="Ticket"><div class="desk__back"><BlessButton size="sm" variant="ghost" onclick={(e) => { (() => { support.openId = '' })() }}>Back to the queue</BlessButton></div><div class="desk__limits"><BlessSlaTimer label="First reply" due={support.limits.reply} window={windowOf(support.open.created, support.limits.reply)} warn={30} now={NOW} met={support.limits.replied} /><BlessSlaTimer label="Resolve" due={support.limits.resolve} window={windowOf(support.open.created, support.limits.resolve)} warn={120} now={NOW} met={support.limits.resolved} /></div><BlessField label="Priority" class="desk__priority"><BlessSelect value={support.open.priority} options={priorities} /></BlessField><BlessTicketView subject={support.open.subject} number={`#${support.open.number}`} customer={support.open.customer} priority={support.open.priority} messages={support.open.messages.map((m) => ({ ...m, time: stamp(m.at) }))} status={support.open.status} onupdate:status={onStatus} onreply={onReply} /></section>
+<section class="desk__ticket" aria-label="Ticket"><div class="desk__back"><BlessButton size="sm" variant="ghost" onclick={(e) => { (() => { support.openId = '' })() }}>Back to the queue</BlessButton></div><div class="desk__limits"><BlessSlaTimer label="First reply" due={support.limits.reply} window={windowOf(support.open.created, support.limits.reply)} warn={30} now={NOW} met={support.limits.replied} /><BlessSlaTimer label="Resolve" due={support.limits.resolve} window={windowOf(support.open.created, support.limits.resolve)} warn={120} now={NOW} met={support.limits.resolved} /></div><BlessField label="Priority" class="desk__priority"><BlessSelect value={support.open.priority} options={priorities} /></BlessField><BlessTicketView subject={support.open.subject} number={`#${support.open.number}`} customer={support.open.customer} priority={support.open.priority} messages={support.open.messages.map((m) => ({ ...m, time: stamp(m.at) }))} status={support.open.status} onstatus={onStatus} onreply={onReply} /></section>
 {:else}
 <BlessEmpty class="desk__ticket desk__none" title="No ticket open">
         Pick a ticket in the queue.

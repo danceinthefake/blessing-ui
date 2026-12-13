@@ -40,6 +40,12 @@
     ...rest
   }: BlessAlertProps = $props();
 
+  let root = $state<HTMLElement>();
+
+  export function focus() {
+    root?.focus();
+  }
+
   const pack = useLabelPack("BlessAlert");
   const text = $derived<BlessAlertLabels>({
     close: "Dismiss",
@@ -55,6 +61,7 @@
 
 {#if open}
   <div
+    bind:this={root}
     class={["bless-alert", `bless-alert--${color}`, className].filter(Boolean).join(" ")}
     role={live === "none" ? undefined : live}
     {...rest}

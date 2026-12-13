@@ -11,4 +11,4 @@ const invite = (email: string, role: BlessAccessRole) =>
   people.push({ id: email, name: email.split("@")[0]!, email, role });
 </script>
 
-<BlessShareAccess bind:people={people} bind:link-access={linkAccess} link="https://example.com/docs/q4-plan" oninvite={invite} />
+<BlessShareAccess bind:people={people} bind:linkAccess={linkAccess} link="https://example.com/docs/q4-plan" oninvite={invite} />

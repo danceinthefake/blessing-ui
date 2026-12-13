@@ -35,6 +35,12 @@
     ...rest
   }: BlessTextProps = $props();
 
+  let root = $state<HTMLElement>();
+
+  export function focus() {
+    root?.focus();
+  }
+
   const classes = $derived(
     [
       "bless-text",
@@ -52,6 +58,6 @@
   );
 </script>
 
-<svelte:element this={as} class={classes} {...rest}>
+<svelte:element this={as} bind:this={root} class={classes} {...rest}>
   {@render children?.()}
 </svelte:element>

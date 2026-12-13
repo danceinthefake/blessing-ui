@@ -11,4 +11,4 @@ const response = {
 };
 </script>
 
-<BlessJsonViewer value={response} labels={{ root: 'response' }} open-depth={2} limit={4} label="API response" />
+<BlessJsonViewer value={response} labels={{ root: 'response' }} openDepth={2} limit={4} label="API response" />

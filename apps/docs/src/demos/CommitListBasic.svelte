@@ -42,4 +42,4 @@ const commits: BlessCommit[] = [
 ];
 </script>
 
-<BlessCommitList commits={commits} time-zone="Asia/Jakarta" />
+<BlessCommitList commits={commits} timeZone="Asia/Jakarta" />

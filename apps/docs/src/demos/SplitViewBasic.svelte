@@ -27,7 +27,7 @@ const mail = $derived(mails.find((m) => m.id === picked)!);
 let size = $state(35);
 </script>
 
-<div style="height: 260px; border: 1px solid var(--bless-color-border)"><BlessSplitView bind:size={size} bind:detail={detail} storage-key="docs-split-demo" breakpoint={480}>{#snippet master({ open })}
+<div style="height: 260px; border: 1px solid var(--bless-color-border)"><BlessSplitView bind:size={size} bind:detail={detail} storageKey="docs-split-demo" breakpoint={504}>{#snippet master({ open })}
 <ul style="list-style: none; margin: 0; padding: 0">{#each mails as m (m.id)}
 <li><button type="button" aria-current={picked === m.id || undefined} style="\n                display: block;\n                width: 100%;\n                padding: 0.6rem 0.75rem;\n                text-align: start;\n                border: 0;\n                border-bottom: 1px solid var(--bless-color-border);\n                background: none;\n                color: inherit;\n                font: inherit;\n                cursor: pointer;\n              " style:font-weight={picked === m.id ? 600 : undefined} onclick={(e) => { (() => { ((picked = m.id), open()) })() }}>{m.from}<br /><small>{m.subject}</small></button></li>
 {/each}

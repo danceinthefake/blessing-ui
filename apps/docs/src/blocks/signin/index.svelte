@@ -31,7 +31,7 @@ $effect(() => {
 <div class="signin"><BlessText as="h1" size="lg" weight="light">Sign in</BlessText><BlessText as="p" size="sm" muted class="signin__lead">Use your Blessing Software account.</BlessText>{#if signIn.done}
 <BlessAlert bind:this={doneAlert} color="success" title="Signed in" dismissible={false} tabindex="-1">Redirecting…</BlessAlert>
 {:else}
-<BlessForm onsubmit={(e) => { (() => { signIn.submit })() }}>{#if signIn.error}
+<BlessForm onsubmit={signIn.submit}>{#if signIn.error}
 <BlessAlert color="danger" live="alert" dismissible={false} class="signin__error">{signIn.error}</BlessAlert>
 {/if}
 <BlessField label="Email" required><BlessInput bind:value={signIn.email} type="email" required autocomplete="username" placeholder="megumi@example.com" /></BlessField><BlessField label="Password" required><BlessPasswordInput bind:value={signIn.password} required autocomplete="current-password" /></BlessField><div class="signin__row"><BlessCheckbox bind:checked={signIn.remember}>Remember me</BlessCheckbox><BlessLink href="#">Forgot password?</BlessLink></div><BlessButton type="submit" loading={signIn.busy} block>Sign in</BlessButton><BlessSeparator label="or" class="signin__sep" /><BlessButton variant="outline" block>Continue with GitHub</BlessButton><BlessText as="p" size="xs" muted class="signin__foot">No account? <BlessLink href="#">Create one</BlessLink></BlessText></BlessForm>

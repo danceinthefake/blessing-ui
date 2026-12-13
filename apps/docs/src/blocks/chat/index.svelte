@@ -38,7 +38,7 @@ function submit() {
 <BlessAvatar name="加藤 恵" size="xs" />{/snippet}
 </BlessMessage>
 {/if}
-</BlessMessageScroller><form bind:this={composer} class="chat__composer" onsubmit={(e) => { submit(e); }}><BlessTextarea bind:value={chat.draft} rows={1} autogrow placeholder="Message" aria-label="Message" onkeydown={(e) => { onEnter(e); }} /><BlessButton type="submit" disabled={!chat.draft.trim()}>Send</BlessButton></form></div>
+</BlessMessageScroller><form bind:this={composer} class="chat__composer" onsubmit={(e) => { e.preventDefault(); submit(); }}><BlessTextarea bind:value={chat.draft} rows={1} autogrow placeholder="Message" aria-label="Message" onkeydown={(e) => { onEnter(e); }} /><BlessButton type="submit" disabled={!chat.draft.trim()}>Send</BlessButton></form></div>
 
 <style>
 .chat__sr {

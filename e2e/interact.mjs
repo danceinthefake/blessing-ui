@@ -2,6 +2,7 @@
 // Usage: node e2e/interact.mjs [chromium|firefox] [baseUrl]
 import { chromium, firefox, webkit } from "playwright";
 import { wanted } from "./only.mjs";
+import { ready } from "./site.mjs";
 
 const engine = { chromium, firefox, webkit }[process.argv[2] ?? "chromium"];
 const base = process.argv[3] ?? "http://localhost:4173";
@@ -46,7 +47,10 @@ const go = async (p) => {
     console.log(heading);
     heading = "";
   }
-  return page.goto(base + p, { waitUntil: "networkidle" });
+  const path = p.endsWith("/") ? p : `${p}/`;
+  const res = await page.goto(base + path, { waitUntil: "networkidle" });
+  await ready(page);
+  return res;
 };
 
 section("SlideTransition");
@@ -55,7 +59,7 @@ await step("closes and opens, and still finishes under reduced motion", async ()
   for (const reducedMotion of ["no-preference", "reduce"]) {
     await page.emulateMedia({ reducedMotion });
     await go("/components/slide-transition");
-    const demo = page.locator(".demo__preview").first();
+    const demo = page.locator(".demo__live").first();
     const body = demo.locator("div[style*='padding']");
     await demo.getByRole("button").click();
     await page.waitForTimeout(500);
@@ -108,8 +112,9 @@ section("Command palette");
 await go("/components/command");
 await step("⌘K opens, typing filters, arrows + Enter select", async () => {
   await page.keyboard.press("Control+k");
-  await page.waitForTimeout(200);
   const dlg = page.locator(".bless-command");
+  // WebKit under load can open the palette after 200 ms; wait for it, up to 3 s
+  await dlg.first().waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
   expect(await dlg.first().isVisible(), "palette visible");
   await page.keyboard.type("zoom");
   await page.waitForTimeout(150);
@@ -337,6 +342,16 @@ await step("keyboard: Space grabs, arrows move, Esc restores; the grip drags", a
   await page.keyboard.press("ArrowUp");
   await page.keyboard.press("Escape");
   expect((await body())[1] === first, "Esc put it back");
+  // The list animates back into place. Read the grip after it stops.
+  await page.waitForTimeout(50);
+  let prev = -1;
+  let stable = 0;
+  for (let i = 0; i < 20 && stable < 2; i++) {
+    const y = Math.round((await grip(0).boundingBox()).y);
+    stable = y === prev ? stable + 1 : 0;
+    prev = y;
+    await page.waitForTimeout(50);
+  }
   const a = await centre(grip(0));
   const z = await centre(grip(2));
   const was = await body();
@@ -493,17 +508,26 @@ await go("/components/swipe-deck");
 await step("keys decide, Backspace undoes, a drag past the threshold decides", async () => {
   const top = () => L(".bless-deck__card--top strong").first().textContent();
   const t0 = await top();
+  const settled = (same) =>
+    page.waitForFunction(
+      ({ prev, same }) => {
+        const text = document.querySelector(".bless-deck__card--top strong")?.textContent;
+        return same ? text === prev : text !== prev;
+      },
+      { prev: t0, same },
+    );
   await L(".bless-deck__stage").first().focus();
   await page.keyboard.press("ArrowRight");
-  await page.waitForTimeout(400);
+  // The leaving card keeps its class until the exit animation ends.
+  await settled(false);
   const t1 = await top();
   expect(t1 !== t0, "accepted card left the deck");
   await page.keyboard.press("Backspace");
-  await page.waitForTimeout(400);
+  await settled(true);
   expect((await top()) === t0, "undo brought it back");
   const c = await centre(L(".bless-deck__card--top").first());
   await drag(c, { x: c.x - 220, y: c.y + 4 });
-  await page.waitForTimeout(400);
+  await settled(false);
   expect((await top()) !== t0, "a drag left decided the card");
 });
 
@@ -631,6 +655,8 @@ await step("tabs switch the listing; Copy confirms", async () => {
 await go("/components/marquee");
 await step("it moves, stops on hover and on the Pause button", async () => {
   const m = L(".bless-marquee").first();
+  // A pointer left on the page pauses the marquee. Park it before reading motion.
+  await page.mouse.move(2, 2);
   const x = () =>
     m
       .locator(".bless-marquee__track")
@@ -706,6 +732,9 @@ await step("wide: draggable divider; narrow: one pane, Back returns to the list"
   await s.getByRole("button", { name: /Back/ }).click();
   expect(await s.locator(".bless-split__pane").first().isVisible(), "list back");
   await page.setViewportSize({ width: 1200, height: 900 });
+  // the wide layout puts a sidebar link under the pointer; its prefetch, cut by the next page,
+  // is a page error in WebKit, so park the pointer on empty space
+  await page.mouse.move(1150, 850);
 });
 
 section("RadialMenu, Loupe");

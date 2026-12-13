@@ -12,4 +12,4 @@ function regenerate() {
 }
 </script>
 
-<BlessApiKeyField value={key} name="Upload script" created={made} last-used="2 hours ago" style="max-width: 560px" onregenerate={regenerate} />
+<BlessApiKeyField value={key} name="Upload script" created={made} lastUsed="2 hours ago" style="max-width: 560px" onregenerate={regenerate} />

@@ -58,7 +58,16 @@ const all: Release[] = [
 const releases = [...all].sort((a, b) => a.date.localeCompare(b.date));
 </script>
 
-
+<BlessSection title="Release" watermark="BD & CD" class="release"><BlessDataView items={releases} layout="grid" columns="150px" switchable={false} rowKey={(r) => r.id} label="Releases">{#snippet children({ item: r })}
+<BlessCard label={r.kind}><BlessText as="p" weight="bold" size="sm">{r.title}</BlessText><BlessText as="p" size="xs" muted>{r.date} 発売</BlessText><div class="release__row"><BlessText weight="bold">{r.price}</BlessText>{#if r.soon}
+<BlessBadge color="warning">予約受付中</BlessBadge>
+{/if}
+</div>{#snippet media()}
+<BlessAspectRatio ratio={r.kind === 'CD' ? 1 : 3 / 4}><div class="release__cover" style={{ '--_c': r.color }} aria-hidden="true">{r.kind === "CD" ? "♪" : "BD"}</div></BlessAspectRatio>{/snippet}
+{#snippet footer()}
+<BlessButton size="sm" variant={r.soon ? 'solid' : 'outline'} aria-label={`${r.title} を${r.soon ? '予約' : '購入'}`} href="#">{r.soon ? "予約" : "購入"}</BlessButton>{/snippet}
+</BlessCard>{/snippet}
+</BlessDataView></BlessSection>
 
 <style>
 .release {

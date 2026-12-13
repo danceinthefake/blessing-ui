@@ -20,10 +20,6 @@ export function useProfile(api: ProfileApi, handle: string) {
       ]);
   });
 
-  const following = $derived.by({
-    get: () => !!profile?.followedByMe,
-    set: (on) => void follow(on),
-  });
   let error = $state("");
   async function follow(on: boolean) {
     const p = profile!;
@@ -54,7 +50,12 @@ export function useProfile(api: ProfileApi, handle: string) {
     get activity() { return activity; }, set activity(v) { activity = v; },
     get achievements() { return achievements; }, set achievements(v) { achievements = v; },
     get contributions() { return contributions; }, set contributions(v) { contributions = v; },
-    get following() { return following; },
+    get following() {
+      return !!profile?.followedByMe;
+    },
+    set following(on: boolean) {
+      if (profile) void follow(on);
+    },
     get error() { return error; }, set error(v) { error = v; },
     get stats() { return stats; },
   };

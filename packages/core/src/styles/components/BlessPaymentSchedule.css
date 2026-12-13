@@ -23,6 +23,11 @@
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
+/* The scroll lives on the wrapper. A markdown style must not make the table scroll too. */
+.bless-payments table.bless-payments__table {
+  display: table;
+  overflow: visible;
+}
 .bless-payments__table th,
 .bless-payments__table td {
   padding: var(--bless-space-1) var(--bless-space-3);

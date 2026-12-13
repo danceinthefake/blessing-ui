@@ -19,4 +19,4 @@ function upload(
 }
 </script>
 
-<div style="max-width: 480px"><BlessUploader max-size={5 * 1024 * 1024} accept="image/*,.pdf,.exe" hint="≤ 5 MB · .exe fails on purpose" onupload={upload} /></div>
+<div style="max-width: 480px"><BlessUploader maxSize={5 * 1024 * 1024} accept="image/*,.pdf,.exe" hint="≤ 5 MB · .exe fails on purpose" onupload={upload} /></div>

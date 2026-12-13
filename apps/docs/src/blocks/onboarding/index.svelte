@@ -57,7 +57,7 @@ function restart() {
 <BlessField label="Invite by email" description="Press Enter or type a comma after each address."><BlessInputTags bind:value={form.invites} placeholder="eriri@example.com" /></BlessField>
 {:else}
 <BlessRadioGroup bind:value={form.palette} label="Palette" onchange={(p) => theme.setPalette(p as BlessPalette)}>{#each blessPalettes as p (p.name)}
-<BlessRadio value={p.name}><span class="onboard__chip" style={{ background: p.color }} aria-hidden="true" />{cap(p.name)}</BlessRadio>
+<BlessRadio value={p.name}><span class="onboard__chip" style:background={p.color} aria-hidden="true" />{cap(p.name)}</BlessRadio>
 {/each}
 </BlessRadioGroup>
 {/if}

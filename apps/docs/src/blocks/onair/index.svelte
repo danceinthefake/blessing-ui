@@ -25,7 +25,7 @@ const stations: Station[] = [
 const streaming = ["ABEMA", "dアニメストア", "Netflix", "Amazon Prime Video", "U-NEXT"];
 </script>
 
-<BlessSection title="On Air" watermark="On Air" class="onair"><BlessText as="p" size="sm" muted class="onair__lead">2026年10月より順次放送開始</BlessText><BlessTable columns={columns} rows={stations} row-key="station" caption="放送情報" striped>{#snippet cell({ column, value, row })}
+<BlessSection title="On Air" watermark="On Air" class="onair"><BlessText as="p" size="sm" muted class="onair__lead">2026年10月より順次放送開始</BlessText><BlessTable columns={columns} rows={stations} rowKey="station" caption="放送情報" striped>{#snippet cell({ column, value, row })}
 {#if column.key === "note"}
 {#if value}
 <BlessBadge color="text">{value}</BlessBadge>

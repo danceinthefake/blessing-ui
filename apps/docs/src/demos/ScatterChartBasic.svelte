@@ -18,4 +18,4 @@ const groups = [
 ];
 </script>
 
-<BlessChart title="Shows" description="Bubble size: episodes in the archive" legend={groups.map((g) => g.label)} height="auto"><BlessScatterChart points={points} groups={groups} x-label="Episodes a month" y-label="Listeners (k)" label="Shows by output and listeners" /></BlessChart>
+<BlessChart title="Shows" description="Bubble size: episodes in the archive" legend={groups.map((g) => g.label)} height="auto"><BlessScatterChart points={points} groups={groups} xLabel="Episodes a month" yLabel="Listeners (k)" label="Shows by output and listeners" /></BlessChart>

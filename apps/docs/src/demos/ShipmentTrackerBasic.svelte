@@ -12,4 +12,4 @@ const events = [
 
 <div style="max-width: 560px; display: flex; flex-direction: column; gap: 16px"><BlessButton size="sm" variant="outline" style="align-self: flex-start" onclick={(e) => { (() => { late = !late })() }}>{late ? "Hide the problem" : "Show a problem"}</BlessButton><BlessShipmentTracker stage={3} dates={['10 Nov', '11 Nov', '12 Nov', '14 Nov']} events={events} problem={
         late ? 'The courier could not find the house. They will try again tomorrow.' : undefined
-      } carrier="JNE" tracking="JN0041 2026 1115" tracking-url="#" /></div>
+      } carrier="JNE" tracking="JN0041 2026 1115" trackingUrl="#" /></div>

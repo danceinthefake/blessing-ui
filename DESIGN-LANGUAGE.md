@@ -1,6 +1,6 @@
 # Blessing UI — design language
 
-Status: **implemented.** All seven build steps below are in the library (September 2026). Decisions still open are listed at the end.
+Status: **implemented.** The component library is Svelte 5. The docs site is Astro Starlight. Vue 0.14 stays in `packages/vue` and does not gain features. All seven build steps below are in the library (September 2026). Decisions still open are listed at the end.
 
 A revamp is decided but not built yet (2026-11-25). See [Revamp 2026-11](#revamp-2026-11) at the end. Until it is built, the rest of this file describes the library as it is.
 

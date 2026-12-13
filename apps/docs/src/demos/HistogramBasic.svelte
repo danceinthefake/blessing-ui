@@ -10,5 +10,5 @@ let bins = $state(12);
 </script>
 
 <BlessChart title="Time listened" description="Minutes, 400 listeners of episode 41" height="auto"><BlessHistogram values={values} bins={bins} format={(v) => `${v}`} label="Minutes listened" />{#snippet footer()}
-<BlessSlider bind:value={bins} min={4} max={30} show-value label="About how many bins" style="max-width: 280px" />{/snippet}
+<BlessSlider bind:value={bins} min={4} max={30} showValue label="About how many bins" style="max-width: 280px" />{/snippet}
 </BlessChart>

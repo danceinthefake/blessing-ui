@@ -76,6 +76,13 @@
     if (cc?.length) parts.push(`${text.cc} ${list(cc)}`);
     return parts.join(", ");
   });
+  let subjectEl = $state<HTMLElement>();
+
+  export function focus() {
+    subjectEl?.setAttribute("tabindex", "-1");
+    subjectEl?.focus();
+  }
+
   const paragraphs = $derived(
     (body ?? "")
       .split(/\n\s*\n/)
@@ -85,7 +92,7 @@
 </script>
 
 <article class={["bless-email", className].filter(Boolean).join(" ")} {...rest}>
-  <h2 class="bless-email__subject">{subject}</h2>
+  <h2 bind:this={subjectEl} class="bless-email__subject">{subject}</h2>
   <header class="bless-email__head">
     <BlessAvatar name={from.name} src={from.avatar} alt="" size="md" />
     <div class="bless-email__people">

@@ -72,8 +72,8 @@ async function onAdd() {
 }
 </script>
 
-<div class="study"><header class="study__head"><BlessText as="h1" size="lg" weight="light">Study</BlessText><div class="study__tools"><BlessField label="Deck" class="study__deck"><BlessSelect value={study.deck} options={decks} /></BlessField><BlessButton variant="outline" onclick={startAdd}>Add a card</BlessButton></div></header><div class="study__stats"><BlessStat label="Due today" value={study.due} /><BlessStat label="Learned" value={`${study.boxes[4]} of ${total}`} /></div><BlessMeterGroup segments={segments} max={total || 1} label="Cards in each box" legend />{#if study.round.length && !finished}
-<BlessFlashcards cards={study.round} onanswer={(e) => { (() => { study.answer })() }} onfinish={(k, t) => (finished = { known: k, total: t })} />
+<div class="study"><header class="study__head"><BlessText as="h1" size="lg" weight="light">Study</BlessText><div class="study__tools"><BlessField label="Deck" class="study__deck"><BlessSelect value={study.deck} options={decks} onchange={(v) => v && study.pick(String(v))} /></BlessField><BlessButton variant="outline" onclick={startAdd}>Add a card</BlessButton></div></header><div class="study__stats"><BlessStat label="Due today" value={study.due} /><BlessStat label="Learned" value={`${study.boxes[4]} of ${total}`} /></div><BlessMeterGroup segments={segments} max={total || 1} label="Cards in each box" legend />{#if study.round.length && !finished}
+<BlessFlashcards cards={study.round} onanswer={study.answer} onfinish={(k, t) => (finished = { known: k, total: t })} />
 {:else}
 <BlessAlert color="success" title="Done for today">{#if finished}
 
@@ -85,7 +85,7 @@ async function onAdd() {
 {#if finished && study.due}
 <div><BlessButton variant="outline" onclick={again}>Study the {study.due} new {study.due === 1 ? "card" : "cards"}</BlessButton></div>
 {/if}
-<BlessModal bind:open={adding} title="Add a card" size="sm"><form class="study__form" onsubmit={(e) => { onAdd(e); }}><BlessField label="Front" error={problem}><BlessInput bind:value={front} placeholder="For example: Enak sekali" /></BlessField><BlessField label="Back"><BlessTextarea bind:value={back} rows={2} placeholder="For example: Very tasty" /></BlessField><BlessText as="p" size="sm" muted>A new card starts in box 1 and is due today.</BlessText><div><BlessButton type="submit" loading={busy}>Add</BlessButton></div></form></BlessModal></div>
+<BlessModal bind:open={adding} title="Add a card" size="sm"><form class="study__form" onsubmit={(e) => { e.preventDefault(); onAdd(); }}><BlessField label="Front" error={problem}><BlessInput bind:value={front} placeholder="For example: Enak sekali" /></BlessField><BlessField label="Back"><BlessTextarea bind:value={back} rows={2} placeholder="For example: Very tasty" /></BlessField><BlessText as="p" size="sm" muted>A new card starts in box 1 and is due today.</BlessText><div><BlessButton type="submit" loading={busy}>Add</BlessButton></div></form></BlessModal></div>
 
 <style>
 .study {

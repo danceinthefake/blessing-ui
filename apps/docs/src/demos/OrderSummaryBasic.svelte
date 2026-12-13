@@ -8,6 +8,6 @@ const lines = [
 ];
 </script>
 
-<BlessOrderSummary lines={lines} discount={7.8} discount-label="LISTENER10" shipping={0} tax={5.83} style="max-width: 380px">{#snippet footer({ total })}
+<BlessOrderSummary lines={lines} discount={7.8} discountLabel="LISTENER10" shipping={0} tax={5.83} style="max-width: 380px">{#snippet footer({ total })}
 <BlessButton block>Pay {`$${total.toFixed(2)}`}</BlessButton>{/snippet}
 </BlessOrderSummary>

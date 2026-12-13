@@ -111,7 +111,7 @@ const onResume = () => run(billing.resume);
                 limit: billing.plan?.storage ?? 0,
                 unit: 'GB',
               },
-            ]} locale="en-ID" /></BlessCard><BlessCard label="Card"><div class="billing__card"><BlessText as="p" weight="bold">{billing.account.card.brand} ending in {billing.account.card.last4}</BlessText><BlessText as="p" size="sm" muted>Expires {billing.account.card.expires}</BlessText></div></BlessCard></BlessGrid><section class="billing__bills" aria-labelledby="billing-bills"><BlessText id="billing-bills" as="h2" size="md" weight="bold">Invoices</BlessText><BlessTable columns={columns} rows={rows} row-key="number">{#snippet cell({ column, value, row })}
+            ]} locale="en-ID" /></BlessCard><BlessCard label="Card"><div class="billing__card"><BlessText as="p" weight="bold">{billing.account.card.brand} ending in {billing.account.card.last4}</BlessText><BlessText as="p" size="sm" muted>Expires {billing.account.card.expires}</BlessText></div></BlessCard></BlessGrid><section class="billing__bills" aria-labelledby="billing-bills"><BlessText id="billing-bills" as="h2" size="md" weight="bold">Invoices</BlessText><BlessTable columns={columns} rows={rows} rowKey="number">{#snippet cell({ column, value, row })}
 {#if column.key === "number"}
 <BlessButton size="sm" variant="ghost" onclick={(e) => { (() => { view(String(value)) })() }}>{value}</BlessButton>{:else}{value}
 {/if}
