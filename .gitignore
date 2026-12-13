@@ -1,5 +1,6 @@
 node_modules
 dist
+.svelte-kit
 .vitest
 docs/.vitepress/dist
 docs/.vitepress/cache
@@ -9,4 +10,5 @@ e2e/consumer/*.tgz
 e2e/consumer-svelte/node_modules
 e2e/consumer-svelte/dist
 e2e/consumer-svelte/*.tgz
+e2e/consumer-svelte/pnpm-lock.yaml
 .codegraph/
