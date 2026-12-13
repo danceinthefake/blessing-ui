@@ -1,0 +1,129 @@
+.bless-command .bless-modal__body {
+  padding: 0;
+}
+.bless-command .bless-modal__close {
+  display: none;
+}
+.bless-command .bless-modal__panel {
+  --_w: 560px;
+}
+.bless-command--inline {
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+}
+.bless-command__box {
+  border-radius: var(--bless-radius);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-command__search {
+  border-radius: var(--bless-radius-plate);
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-3) var(--bless-space-4);
+  border-bottom: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-command__icon {
+  display: inline-flex;
+  color: var(--bless-color-text-muted);
+  transform: skewX(var(--bless-skew-counter));
+}
+.bless-command__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--bless-text-md);
+  color: inherit;
+  outline: 0;
+}
+.bless-command__input::placeholder {
+  color: var(--bless-color-text-muted);
+}
+.bless-command__list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: var(--bless-space-2) 0;
+  scrollbar-width: thin;
+}
+.bless-command__empty:empty {
+  display: none;
+}
+.bless-command__empty {
+  margin: 0;
+  padding: var(--bless-space-6);
+  text-align: center;
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-command__scope {
+  flex: none;
+  padding: 0 var(--bless-space-2);
+  background: var(--bless-color-accent);
+  border: 0;
+  color: var(--bless-color-on-accent);
+  font: inherit;
+  font-size: var(--bless-text-xs);
+  cursor: pointer;
+}
+.bless-command__scope:focus-visible {
+  outline: 2px solid var(--bless-color-text);
+  outline-offset: 2px;
+}
+.bless-command__hint {
+  margin: 0;
+  padding: var(--bless-space-1) var(--bless-space-3);
+  color: var(--bless-color-text-muted);
+  font-size: var(--bless-text-xs);
+}
+.bless-command__group {
+  padding: var(--bless-space-2) var(--bless-space-4) var(--bless-space-1);
+  font-size: var(--bless-text-2xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wider);
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+}
+.bless-command__item {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-2) var(--bless-space-4);
+  font-size: var(--bless-text-sm);
+  cursor: pointer;
+}
+/* attention, not a choice: ink on a surface */
+.bless-command__item--active {
+  background: var(--bless-color-surface);
+}
+.bless-command__item[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bless-command__mark {
+  width: 1.2em;
+  flex: none;
+  text-align: center;
+}
+.bless-command__label {
+  flex: 1;
+}
+.bless-command__footer {
+  display: flex;
+  gap: var(--bless-space-4);
+  padding: var(--bless-space-2) var(--bless-space-4);
+  border-top: var(--bless-border-width) solid var(--bless-color-border);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+/* parallelogram field; content counter-skews so text stays upright */
+.bless-command__search {
+  transform: skewX(var(--bless-skew));
+}
+.bless-command__search > :not(.bless-skew, .bless-chip, .bless-badge) {
+  transform: skewX(var(--bless-skew-counter));
+}

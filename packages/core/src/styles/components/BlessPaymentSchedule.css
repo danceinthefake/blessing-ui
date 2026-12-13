@@ -1,0 +1,53 @@
+.bless-payments {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-payments__totals {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-payments__scroll {
+  max-block-size: 22rem;
+  overflow: auto;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-payments__scroll:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-payments__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.bless-payments__table th,
+.bless-payments__table td {
+  padding: var(--bless-space-1) var(--bless-space-3);
+  border: 0;
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: end;
+  white-space: nowrap;
+}
+.bless-payments__table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--bless-color-bg);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+  font-weight: var(--bless-font-weight-normal);
+}
+.bless-payments__table tbody th {
+  text-align: start;
+  font-weight: var(--bless-font-weight-normal);
+}
+/* a paid row says so in words; the gray only repeats it */
+.bless-payments__table .is-paid td {
+  color: var(--bless-color-text-muted);
+}
+.bless-payments__paid {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}

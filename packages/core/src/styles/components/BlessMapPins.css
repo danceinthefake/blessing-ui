@@ -1,0 +1,114 @@
+.bless-map {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-map__view {
+  position: relative;
+  overflow: hidden;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-surface-2);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.bless-map__view:active {
+  cursor: grabbing;
+}
+.bless-map__view:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-map__tile {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 256px;
+  block-size: 256px;
+  max-inline-size: none;
+  pointer-events: none;
+}
+/* the tip of the pin sits on the place */
+.bless-map__pin {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: -31px 0 0 -12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bless-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.bless-map__pin svg {
+  inline-size: 24px;
+  block-size: 32px;
+  flex: none;
+}
+.bless-map__pin path {
+  fill: var(--bless-color-accent);
+  stroke: var(--bless-color-bg);
+  stroke-width: 1.5;
+}
+.bless-map__pin circle {
+  fill: var(--bless-color-bg);
+}
+.bless-map__pin.is-on path {
+  fill: var(--bless-color-text);
+}
+.bless-map__label {
+  align-self: flex-start;
+  padding: 1px var(--bless-space-1);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  white-space: nowrap;
+}
+.bless-map__pin:not(.is-on) .bless-map__label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.bless-map__pin:focus-visible {
+  outline: 2px solid var(--bless-color-text);
+  outline-offset: 2px;
+}
+.bless-map__zoom {
+  position: absolute;
+  inset-block-start: var(--bless-space-2);
+  inset-inline-end: var(--bless-space-2);
+  display: grid;
+}
+.bless-map__zoom button {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  font-size: var(--bless-text-lg);
+  cursor: pointer;
+}
+.bless-map__zoom button + button {
+  border-block-start: 0;
+}
+.bless-map__zoom button:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-map__credit {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  padding: 1px var(--bless-space-1);
+  background: var(--bless-color-bg);
+  color: var(--bless-color-text);
+  font-size: 11px;
+}

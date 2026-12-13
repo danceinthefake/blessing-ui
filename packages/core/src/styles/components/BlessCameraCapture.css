@@ -1,0 +1,31 @@
+.bless-camera {
+  display: grid;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-camera__frame {
+  display: grid;
+  max-inline-size: 100%;
+  background: var(--bless-color-media-bg);
+}
+.bless-camera__video,
+.bless-camera__photo {
+  display: block;
+  inline-size: 100%;
+  max-block-size: 70vh;
+  object-fit: contain;
+}
+.bless-camera__video--mirror {
+  transform: scaleX(-1);
+}
+.bless-camera__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-2);
+}
+.bless-camera__status {
+  margin: 0;
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-danger-text);
+}

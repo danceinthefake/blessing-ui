@@ -1,0 +1,69 @@
+.bless-heat {
+  max-width: 100%;
+  min-width: 0;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-heat__scroll {
+  overflow-x: auto;
+  padding-bottom: var(--bless-space-1);
+}
+.bless-heat__grid {
+  --bless-heat-size: 12px;
+  display: grid;
+  grid-template-columns: auto repeat(var(--bless-heat-weeks), var(--bless-heat-size));
+  grid-template-rows: auto repeat(7, var(--bless-heat-size));
+  gap: 3px;
+  width: max-content;
+  align-items: center;
+}
+.bless-heat__month,
+.bless-heat__weekday {
+  white-space: nowrap;
+  line-height: 1;
+}
+.bless-heat__weekday {
+  padding-inline-end: var(--bless-space-2);
+}
+.bless-heat__cell {
+  display: block;
+  width: var(--bless-heat-size, 12px);
+  height: var(--bless-heat-size, 12px);
+  padding: 0;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: color-mix(
+    in srgb,
+    var(--bless-color-text) calc(var(--bless-heat-l) * 85%),
+    var(--bless-color-surface)
+  );
+  cursor: pointer;
+}
+.bless-heat__cell:focus-visible,
+.bless-heat__cell--on {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-heat__swatch {
+  display: inline-block;
+  cursor: default;
+}
+.bless-heat__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+  margin-top: var(--bless-space-2);
+}
+.bless-heat__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.bless-heat__legend .bless-heat__cell {
+  --bless-heat-size: 12px;
+}
+.bless-heat__grid {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

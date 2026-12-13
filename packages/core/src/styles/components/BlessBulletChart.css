@@ -1,0 +1,54 @@
+.bless-bullet {
+  display: grid;
+  grid-template-columns: var(--bless-bullet-label, 8rem) 1fr auto;
+  align-items: center;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-bullet__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bless-bullet__track {
+  position: relative;
+  block-size: 20px;
+  background: var(--bless-color-surface-2);
+}
+/* the first band (poor) has the strongest shade of the text color, in both themes */
+.bless-bullet__band {
+  position: absolute;
+  inset-block: 0;
+  background: color-mix(in srgb, var(--bless-color-text) var(--_k), var(--bless-color-bg));
+}
+.bless-bullet__bar {
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-start: 0;
+  background: var(--_c);
+}
+.bless-bullet__target {
+  position: absolute;
+  inset-block: 2px;
+  inline-size: 3px;
+  margin-inline-start: -1px;
+  background: var(--bless-color-text);
+}
+.bless-bullet__value {
+  min-inline-size: 3.5em;
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.bless-bullet__bar {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  --_gx: var(--bless-grow);
+  --_gy: 1;
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}
+.bless-bullet__bar:dir(rtl) {
+  transform-origin: 100% 50%;
+}

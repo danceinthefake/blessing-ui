@@ -1,0 +1,45 @@
+.bless-mind {
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-mind svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  margin-inline: auto;
+}
+.bless-mind__edge {
+  fill: none;
+  stroke: var(--_c);
+  stroke-linecap: round;
+}
+.bless-mind__edge.is-d1 {
+  stroke-width: 4;
+}
+.bless-mind__edge.is-d2 {
+  stroke-width: 2.5;
+}
+.bless-mind__edge.is-d3 {
+  stroke-width: 1.5;
+}
+.bless-mind__label {
+  fill: var(--bless-color-text);
+  font-size: 12px;
+}
+.bless-mind__label.is-top {
+  font-size: 13px;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-mind__root {
+  fill: var(--bless-color-text);
+}
+.bless-mind__rootlabel {
+  fill: var(--bless-color-bg);
+  font-size: 14px;
+  font-weight: var(--bless-font-weight-bold);
+  dominant-baseline: middle;
+}
+.bless-mind {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

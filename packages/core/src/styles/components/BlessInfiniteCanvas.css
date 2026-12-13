@@ -1,0 +1,45 @@
+.bless-canvas {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  min-height: 240px;
+  background: var(--bless-color-surface);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-canvas--grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--bless-color-text-muted) 45%, transparent) 1px,
+    transparent 1.5px
+  );
+}
+.bless-canvas--pan {
+  cursor: grabbing;
+}
+.bless-canvas:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-canvas__layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+.bless-canvas__controls {
+  position: absolute;
+  inset-block-end: var(--bless-space-2);
+  inset-inline-end: var(--bless-space-2);
+  display: flex;
+  gap: var(--bless-space-1);
+  cursor: default;
+}

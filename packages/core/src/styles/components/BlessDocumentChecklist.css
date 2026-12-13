@@ -1,0 +1,100 @@
+.bless-docs {
+  display: grid;
+  gap: var(--bless-space-3);
+  max-inline-size: 40rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-docs__progress {
+  display: grid;
+  gap: var(--bless-space-1);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-docs__bar {
+  block-size: 0.5rem;
+  background: var(--bless-color-surface-2);
+}
+.bless-docs__bar span {
+  display: block;
+  block-size: 100%;
+  background: var(--bless-color-accent);
+}
+.bless-docs__list {
+  display: grid;
+  gap: var(--bless-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-docs__item {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-3);
+  border: 2px solid var(--bless-color-border);
+}
+.bless-docs__item.is-rejected {
+  border-color: var(--bless-color-danger);
+}
+.bless-docs__item.is-accepted {
+  border-color: var(--bless-color-text);
+}
+.bless-docs__mark {
+  font-size: var(--bless-text-lg);
+  line-height: 1.2;
+  text-align: center;
+}
+.is-rejected > .bless-docs__mark {
+  color: var(--bless-color-danger-text);
+}
+.bless-docs__main {
+  display: grid;
+  gap: 2px;
+}
+.bless-docs__name {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-docs__need {
+  margin-inline-start: var(--bless-space-2);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-normal);
+}
+.bless-docs__hint,
+.bless-docs__state {
+  font-size: var(--bless-text-xs);
+}
+.bless-docs__state {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-docs__reason {
+  color: var(--bless-color-danger-text);
+}
+.bless-docs__actions {
+  display: flex;
+  gap: var(--bless-space-1);
+}
+.bless-docs__upload,
+.bless-docs__actions button {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 2.25rem;
+  padding: 0 var(--bless-space-3);
+  border: 2px solid var(--bless-color-text);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  font-weight: var(--bless-font-weight-bold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bless-docs__actions button {
+  padding: 0;
+  inline-size: 2.25rem;
+}
+.bless-docs__actions input:focus-visible + .bless-docs__upload,
+.bless-docs__actions button:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}

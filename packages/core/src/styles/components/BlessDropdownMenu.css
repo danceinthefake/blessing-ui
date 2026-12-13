@@ -1,0 +1,18 @@
+.bless-dropdown__anchor {
+  display: inline-flex;
+}
+.bless-dropdown__anchor--block {
+  display: block;
+}
+.bless-dropdown {
+  position: fixed;
+  inset: unset;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.bless-dropdown:popover-open {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

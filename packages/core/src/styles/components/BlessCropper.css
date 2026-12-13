@@ -1,0 +1,100 @@
+.bless-cropper {
+  position: relative;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-cropper__stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  background: var(--bless-color-surface);
+}
+.bless-cropper__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bless-cropper__frame {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--bless-color-bg);
+  outline: 1px solid var(--bless-color-text);
+  box-shadow: 0 0 0 9999px color-mix(in srgb, var(--bless-color-bg) 55%, transparent);
+  cursor: move;
+  touch-action: none;
+}
+.bless-cropper__frame:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+}
+.bless-cropper__handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--bless-color-bg);
+  border: 1px solid var(--bless-color-text);
+  touch-action: none;
+}
+.bless-cropper__handle--nw {
+  inset-block-start: -7px;
+  inset-inline-start: -7px;
+  cursor: nwse-resize;
+}
+.bless-cropper__handle--ne {
+  inset-block-start: -7px;
+  inset-inline-end: -7px;
+  cursor: nesw-resize;
+}
+.bless-cropper__handle--se {
+  inset-block-end: -7px;
+  inset-inline-end: -7px;
+  cursor: nwse-resize;
+}
+.bless-cropper__handle--sw {
+  inset-block-end: -7px;
+  inset-inline-start: -7px;
+  cursor: nesw-resize;
+}
+.bless-cropper__handle--n,
+.bless-cropper__handle--s {
+  inset-inline-start: calc(50% - 6px);
+  cursor: ns-resize;
+}
+.bless-cropper__handle--n {
+  inset-block-start: -7px;
+}
+.bless-cropper__handle--s {
+  inset-block-end: -7px;
+}
+.bless-cropper__handle--e,
+.bless-cropper__handle--w {
+  inset-block-start: calc(50% - 6px);
+  cursor: ew-resize;
+}
+.bless-cropper__handle--e {
+  inset-inline-end: -7px;
+}
+.bless-cropper__handle--w {
+  inset-inline-start: -7px;
+}
+.bless-cropper__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+  margin-top: var(--bless-space-2);
+  color: var(--bless-color-text-muted);
+  font-size: var(--bless-text-xs);
+}
+.bless-cropper__controls {
+  display: inline-flex;
+  gap: var(--bless-space-1);
+}
+.bless-cropper__error {
+  margin: 0;
+  color: var(--bless-color-danger-text);
+}
+.bless-cropper__error {
+  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
+}

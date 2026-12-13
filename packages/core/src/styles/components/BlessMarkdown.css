@@ -1,0 +1,97 @@
+.bless-markdown {
+  font-family: var(--bless-font-sans);
+  line-height: var(--bless-leading-normal);
+  color: var(--bless-color-text);
+  overflow-wrap: anywhere;
+}
+.bless-markdown > :first-child {
+  margin-block-start: 0;
+}
+.bless-markdown > :last-child {
+  margin-block-end: 0;
+}
+.bless-markdown :is(p, ul, ol, blockquote, pre, hr, .bless-markdown__table) {
+  margin-block: 0 var(--bless-space-4);
+}
+.bless-markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: var(--bless-space-6) var(--bless-space-3);
+  line-height: var(--bless-leading-tight);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-markdown h1 {
+  font-size: var(--bless-text-xl);
+}
+.bless-markdown h2 {
+  font-size: var(--bless-text-lg);
+}
+.bless-markdown :is(h3, h4, h5, h6) {
+  font-size: var(--bless-text-md);
+}
+.bless-markdown :is(ul, ol) {
+  padding-inline-start: var(--bless-space-6);
+}
+/* set, not assumed: CSS resets (Tailwind's preflight, VitePress) remove list markers */
+.bless-markdown ul {
+  list-style: disc;
+}
+.bless-markdown ol {
+  list-style: decimal;
+}
+.bless-markdown li + li {
+  margin-block-start: var(--bless-space-1);
+}
+.bless-markdown .bless-markdown__task {
+  list-style: none;
+}
+/* the box takes the place of the bullet, inside the list's own indent */
+.bless-markdown__task > input {
+  margin: 0 var(--bless-space-2) 0 calc(-1 * var(--bless-space-6) + var(--bless-space-1));
+  vertical-align: -0.1em;
+}
+.bless-markdown a {
+  color: var(--bless-color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bless-markdown blockquote {
+  padding-inline-start: var(--bless-space-4);
+  border-inline-start: 3px solid var(--bless-color-rule);
+  color: var(--bless-color-text-muted);
+}
+.bless-markdown :is(code, pre) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+.bless-markdown :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--bless-color-surface);
+}
+.bless-markdown pre {
+  overflow-x: auto;
+  padding: var(--bless-space-3) var(--bless-space-4);
+  background: var(--bless-color-surface);
+}
+.bless-markdown hr {
+  border: 0;
+  border-block-start: var(--bless-border-width) solid var(--bless-color-rule);
+}
+.bless-markdown img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+.bless-markdown__table {
+  overflow-x: auto;
+}
+.bless-markdown table {
+  border-collapse: collapse;
+}
+.bless-markdown :is(th, td) {
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-rule);
+  text-align: start;
+}
+.bless-markdown th {
+  border-block-end-color: var(--bless-color-text);
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+}

@@ -23,8 +23,7 @@
   },
   "files": [
     "dist",
-    "bin",
-    "tokens.css"
+    "bin"
   ],
   "type": "module",
   "sideEffects": [
@@ -48,7 +47,7 @@
       "import": "./dist/nuxt.js"
     },
     "./style.css": "./dist/blessing-ui.css",
-    "./tokens.css": "./tokens.css",
+    "./tokens.css": "./dist/tokens.css",
     "./components/*": {
       "types": "./dist/components/*.vue.d.ts",
       "import": "./dist/components/*.js"
@@ -61,6 +60,7 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "devDependencies": {
+    "@blessing-ui/core": "workspace:*",
     "@nuxt/kit": "4.6.4",
     "@nuxt/schema": "4.6.4",
     "@tiptap/pm": "^3.33.1",

@@ -1,0 +1,80 @@
+.bless-ordersum {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  border-radius: var(--bless-radius-plate);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-ordersum__title {
+  margin: 0;
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-ordersum__lines {
+  display: grid;
+  gap: var(--bless-space-3);
+  margin: 0;
+  padding: 0 0 var(--bless-space-3);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  list-style: none;
+}
+.bless-ordersum__line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bless-space-3);
+}
+.bless-ordersum__img {
+  flex: none;
+  object-fit: cover;
+  background: var(--bless-color-surface-2);
+}
+.bless-ordersum__what {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.bless-ordersum__note,
+.bless-ordersum__qty {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-ordersum__price,
+.bless-ordersum__sums dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bless-ordersum__sums {
+  display: grid;
+  gap: var(--bless-space-2);
+  margin: 0;
+}
+.bless-ordersum__sums div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bless-space-4);
+}
+.bless-ordersum__sums dt {
+  color: var(--bless-color-text-muted);
+}
+.bless-ordersum__sums .is-discount dd {
+  color: var(--bless-color-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-ordersum__total {
+  padding-block-start: var(--bless-space-2);
+  border-block-start: var(--bless-border-width) solid var(--bless-color-border);
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-ordersum__total dt {
+  color: var(--bless-color-text);
+}
+.bless-ordersum {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

@@ -1,0 +1,80 @@
+.bless-quiz {
+  max-inline-size: 34rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-quiz__card,
+.bless-quiz__end {
+  display: grid;
+  justify-items: start;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-quiz__progress {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-quiz__set {
+  display: grid;
+  gap: var(--bless-space-2);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.bless-quiz__question {
+  margin-block-end: var(--bless-space-2);
+  padding: 0;
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-quiz__focus:focus {
+  outline: none;
+}
+.bless-quiz__choice {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  cursor: pointer;
+}
+.bless-quiz__choice:has(:checked) {
+  border-color: var(--bless-color-text);
+}
+.bless-quiz__choice:has(:focus-visible) {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-quiz__choice input {
+  accent-color: var(--bless-color-accent);
+}
+/* right and wrong have a mark and a thick edge, not only a color */
+.bless-quiz__choice.is-right {
+  border: 2px solid var(--bless-color-success);
+}
+.bless-quiz__choice.is-wrong {
+  border: 2px dashed var(--bless-color-danger);
+}
+.bless-quiz__mark {
+  margin-inline-start: auto;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-quiz__feedback:empty {
+  display: none;
+}
+.bless-quiz__explain {
+  margin: var(--bless-space-1) 0 0;
+  line-height: 1.5;
+}
+.bless-quiz__score {
+  margin: 0;
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-quiz {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

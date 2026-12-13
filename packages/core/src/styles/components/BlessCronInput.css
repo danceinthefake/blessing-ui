@@ -1,0 +1,66 @@
+.bless-cron {
+  display: grid;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-cron__fields {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(3.5rem, 1fr));
+  /* fuse when grouped: five parts of one value, no gap between them */
+  gap: 0;
+}
+.bless-cron__part {
+  display: grid;
+  gap: var(--bless-space-1);
+  min-inline-size: 0;
+}
+.bless-cron__part + .bless-cron__part {
+  margin-inline-start: calc(-1 * var(--bless-border-width));
+}
+.bless-cron__name {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+}
+.bless-cron__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--bless-text-sm);
+  text-align: center;
+}
+.bless-cron__input:focus-visible {
+  position: relative;
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -1px;
+}
+.bless-cron__input--bad {
+  position: relative;
+  border-color: var(--bless-color-danger);
+}
+.bless-cron__input:disabled {
+  opacity: 0.5;
+}
+.bless-cron__out {
+  font-size: var(--bless-text-sm);
+}
+.bless-cron__invalid {
+  margin: 0;
+  color: var(--bless-color-danger-text);
+}
+.bless-cron__next {
+  color: var(--bless-color-text-muted);
+}
+.bless-cron__runs {
+  margin: var(--bless-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}

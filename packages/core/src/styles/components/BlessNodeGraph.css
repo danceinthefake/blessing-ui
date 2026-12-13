@@ -1,0 +1,95 @@
+.bless-graph {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.bless-graph > .bless-canvas {
+  flex: 1;
+}
+.bless-graph__edges {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.bless-graph__edge {
+  fill: none;
+  stroke: var(--bless-color-text-muted);
+  stroke-width: 2;
+}
+.bless-graph__edge--sel {
+  stroke: var(--bless-color-accent);
+  stroke-width: 3;
+}
+.bless-graph__edge--preview {
+  stroke: var(--bless-color-accent);
+  stroke-dasharray: 6 4;
+}
+.bless-graph__arrow {
+  fill: var(--bless-color-text-muted);
+}
+.bless-graph__edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.bless-graph__node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 var(--bless-space-3);
+  background: var(--bless-color-bg);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  cursor: grab;
+  touch-action: none;
+}
+.bless-graph__node:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-graph__node--sel {
+  border-color: var(--bless-color-accent);
+}
+.bless-graph__node--target {
+  outline: 2px dashed var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-graph__node--drag {
+  cursor: grabbing;
+}
+.bless-graph__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bless-graph__port {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--bless-color-surface);
+  border: var(--bless-border-width) solid var(--bless-color-text-muted);
+}
+.bless-graph__port--in {
+  left: -7px;
+}
+.bless-graph__port--out {
+  right: -7px;
+  cursor: crosshair;
+  touch-action: none;
+}
+.bless-graph__port--out:hover {
+  border-color: var(--bless-color-accent);
+}
+.bless-graph {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

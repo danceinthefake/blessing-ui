@@ -1,0 +1,62 @@
+.bless-rsvp {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-rsvp__question {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-rsvp__answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-2);
+}
+.bless-rsvp__answer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  min-block-size: 2.25rem;
+  padding: 0 var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-rsvp__answer:hover {
+  border-color: var(--bless-color-text);
+}
+.bless-rsvp__answer:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+/* the answer of the reader is filled, not only tinted */
+.bless-rsvp__answer[aria-pressed="true"] {
+  border-color: var(--bless-color-text);
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-rsvp__count {
+  min-inline-size: 1.5em;
+  padding: 0 var(--bless-space-1);
+  background: var(--bless-color-surface-2);
+  color: var(--bless-color-text);
+  font-size: var(--bless-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.bless-rsvp__going {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-rsvp__total {
+  color: var(--bless-color-text-muted);
+}
+.bless-rsvp {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

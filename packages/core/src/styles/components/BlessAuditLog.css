@@ -1,0 +1,71 @@
+.bless-audit {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-audit__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-audit__entry {
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+/* the space sits on a div, so a list reset of the host page keeps it */
+.bless-audit__box {
+  display: grid;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-3) 0;
+}
+.bless-audit__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-audit__line {
+  flex: 1;
+  min-inline-size: 0;
+}
+.bless-audit__action {
+  font-weight: var(--bless-font-weight-bold);
+}
+.is-deleted .bless-audit__action {
+  color: var(--bless-color-danger-text);
+}
+.bless-audit__target {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-size: var(--bless-text-xs);
+}
+.bless-audit__when {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bless-audit__changes {
+  display: grid;
+  gap: var(--bless-space-1);
+  margin: 0;
+  padding: var(--bless-space-2) var(--bless-space-3);
+  background: var(--bless-color-surface-2);
+}
+.bless-audit__change {
+  display: grid;
+  grid-template-columns: minmax(6rem, auto) 1fr;
+  gap: var(--bless-space-3);
+}
+.bless-audit__change dt {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-audit__change dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.bless-audit__change del {
+  color: var(--bless-color-text);
+}
+.bless-audit__change ins {
+  font-weight: var(--bless-font-weight-bold);
+  text-decoration: none;
+}

@@ -1,0 +1,16 @@
+.bless-infinite__more {
+  display: flex;
+  margin: var(--bless-space-3) auto;
+}
+.bless-infinite__sentinel {
+  height: 1px;
+}
+.bless-infinite__status {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  color: var(--bless-color-text-muted);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-xs);
+  letter-spacing: var(--bless-tracking-wide);
+}

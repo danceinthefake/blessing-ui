@@ -1,0 +1,92 @@
+.bless-donut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-4) var(--bless-space-6);
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-donut__plot {
+  position: relative;
+  flex: none;
+  max-inline-size: 100%;
+}
+.bless-donut__svg {
+  display: block;
+  inline-size: 100%;
+  rotate: -90deg;
+  /* the ring opens out from its middle */
+  --_gx: calc(0.6 + 0.4 * var(--bless-grow));
+  --_gy: var(--_gx);
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft);
+}
+.bless-donut__track {
+  fill: none;
+  stroke: var(--bless-color-surface-2);
+}
+.bless-donut__slice {
+  fill: none;
+  stroke: var(--_c);
+  transition: opacity var(--bless-duration-fast) var(--bless-ease-out);
+}
+svg:has(.bless-donut__slice:hover) .bless-donut__slice:not(:hover) {
+  opacity: 0.45;
+}
+.bless-donut__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+}
+.bless-donut__center strong {
+  font-size: var(--bless-text-lg);
+  font-variant-numeric: tabular-nums;
+}
+.bless-donut__center span {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-donut__legend {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: var(--bless-space-1) var(--bless-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--bless-text-sm);
+}
+.bless-donut__legend li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.bless-donut__name {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-donut__name::before {
+  content: "";
+  flex: none;
+  inline-size: 10px;
+  block-size: 10px;
+  background: var(--_c);
+}
+.bless-donut__value,
+.bless-donut__share {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.bless-donut__share {
+  color: var(--bless-color-text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-donut__slice {
+    transition: none;
+  }
+}

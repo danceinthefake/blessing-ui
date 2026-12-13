@@ -1,0 +1,32 @@
+/* focus lands here on a step change so it is read; it isn't a control, so no ring */
+.bless-stepper__panel:focus {
+  outline: none;
+}
+.bless-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-4);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-stepper--vertical {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--bless-space-4) var(--bless-space-8);
+}
+.bless-stepper--vertical .bless-stepper__head {
+  grid-row: 1 / span 2;
+}
+.bless-stepper__panel {
+  min-height: 80px;
+  font-size: var(--bless-text-sm);
+  line-height: var(--bless-leading-normal);
+}
+.bless-stepper__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--bless-space-2);
+}
+.bless-stepper__panel {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

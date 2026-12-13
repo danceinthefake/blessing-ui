@@ -1,0 +1,12 @@
+.bless-wm-overlay {
+  position: relative;
+  color: var(--bless-color-text);
+}
+.bless-wm-overlay__layer {
+  position: absolute;
+  inset: 0;
+  mask-image: var(--_tile);
+  mask-repeat: repeat;
+  pointer-events: none;
+  user-select: none;
+}

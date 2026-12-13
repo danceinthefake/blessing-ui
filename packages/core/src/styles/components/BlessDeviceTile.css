@@ -1,0 +1,58 @@
+.bless-device {
+  display: grid;
+  align-content: start;
+  gap: var(--bless-space-1);
+  padding: var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+/* on: a thick top edge in the accent color and the word; offline: dashed and the word */
+.bless-device.is-on {
+  border-block-start: 4px solid var(--bless-color-accent);
+}
+.bless-device.is-offline {
+  border-style: dashed;
+}
+.bless-device__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+  min-block-size: 2rem;
+}
+.bless-device__icon {
+  font-size: var(--bless-text-lg);
+}
+.is-offline .bless-device__icon {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+.bless-device__name {
+  margin: 0;
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-device__room {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-device__status {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+}
+.bless-device__state {
+  font-weight: var(--bless-font-weight-bold);
+}
+.is-offline .bless-device__state {
+  color: var(--bless-color-danger-text);
+}
+.bless-device__reading {
+  font-variant-numeric: tabular-nums;
+}
+.bless-device {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

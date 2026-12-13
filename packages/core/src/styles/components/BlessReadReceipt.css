@@ -1,0 +1,44 @@
+.bless-receipt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-2xs);
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bless-receipt__mark {
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: -0.3em;
+  padding-inline-end: 0.3em;
+}
+.bless-receipt.is-read .bless-receipt__mark {
+  color: var(--bless-color-accent);
+}
+.bless-receipt.is-failed {
+  color: var(--bless-color-danger-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+/* sending, sent, and delivered differ in the mark, so their words are for screen readers only;
+   read and failed show their words, so they do not rest on color */
+.bless-receipt:is(.is-sending, .is-sent, .is-delivered) .bless-receipt__words {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bless-receipt__retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bless-receipt__retry:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}

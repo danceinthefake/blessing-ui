@@ -1,0 +1,87 @@
+.bless-status {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-status .is-operational {
+  --_c: var(--bless-color-success);
+}
+.bless-status .is-maintenance {
+  --_c: var(--bless-color-info);
+}
+.bless-status .is-degraded,
+.bless-status .is-partial {
+  --_c: var(--bless-color-warning);
+}
+.bless-status .is-major {
+  --_c: var(--bless-color-danger);
+}
+.bless-status__overall {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  margin: 0 0 var(--bless-space-3);
+  padding: var(--bless-space-3) var(--bless-space-4);
+  border-inline-start: 4px solid var(--_c);
+  background: var(--bless-color-surface-2);
+  font-weight: var(--bless-font-weight-bold);
+}
+/* each state has its own mark in a colored disc, and a word */
+.bless-status__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  border-radius: 50%;
+  background: var(--_c);
+  color: var(--bless-color-on-light);
+}
+.bless-status__icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bless-status__parts {
+  margin: 0;
+  padding: 0;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  list-style: none;
+}
+.bless-status__part {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-3) var(--bless-space-4);
+}
+.bless-status__part + .bless-status__part {
+  border-block-start: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-status__name {
+  display: flex;
+  flex-direction: column;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-status__desc {
+  font-size: var(--bless-text-xs);
+  font-weight: normal;
+  color: var(--bless-color-text-muted);
+}
+.bless-status__state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  white-space: nowrap;
+}
+.bless-status__state .bless-status__icon {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+}
+.bless-status__updated {
+  margin: var(--bless-space-2) 0 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}

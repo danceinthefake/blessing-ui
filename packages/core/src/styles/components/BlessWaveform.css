@@ -1,0 +1,44 @@
+.bless-wave {
+  position: relative;
+  inline-size: 100%;
+  font-family: var(--bless-font-sans);
+}
+.bless-wave__bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  block-size: 100%;
+}
+.bless-wave__bar {
+  flex: 1;
+  min-inline-size: 1px;
+  background: var(--bless-color-border);
+}
+/* color means chosen: the played part takes the accent, the rest stays gray */
+.bless-wave__bar--played {
+  background: var(--bless-color-accent);
+}
+.bless-wave__range {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.bless-wave:has(.bless-wave__range:focus-visible) {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-wave--disabled {
+  opacity: 0.4;
+}
+.bless-wave--disabled .bless-wave__range {
+  cursor: not-allowed;
+}
+.bless-wave__bar {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}

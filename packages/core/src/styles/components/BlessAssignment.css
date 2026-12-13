@@ -1,0 +1,93 @@
+.bless-assign {
+  display: grid;
+  gap: var(--bless-space-4);
+  max-inline-size: 40rem;
+  padding: var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-assign__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--bless-space-1) var(--bless-space-3);
+  align-items: start;
+}
+/* two classes, so the heading styles of a host page do not win */
+.bless-assign .bless-assign__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-assign__state {
+  padding: 2px var(--bless-space-2);
+  border: 2px solid var(--bless-color-text);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  white-space: nowrap;
+}
+.bless-assign__state.is-todo {
+  border-style: dashed;
+}
+.bless-assign__state.is-late {
+  border-color: var(--bless-color-danger);
+  color: var(--bless-color-danger-text);
+}
+.bless-assign__state.is-graded {
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.bless-assign__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-3);
+  grid-column: 1 / -1;
+  font-size: var(--bless-text-xs);
+}
+.bless-assign__text {
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.bless-assign__grade {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--bless-space-4);
+  padding: var(--bless-space-3);
+  background: var(--bless-color-surface-2);
+}
+.bless-assign__score,
+.bless-assign__feedback {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+.bless-assign__score span,
+.bless-assign__feedback span,
+.bless-assign__label {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-assign__score strong {
+  font-size: var(--bless-text-xl);
+  font-variant-numeric: tabular-nums;
+}
+.bless-assign__work {
+  display: grid;
+  justify-items: start;
+  gap: var(--bless-space-2);
+  padding-block-start: var(--bless-space-3);
+  border-block-start: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-assign__work > .bless-file {
+  justify-self: stretch;
+}
+.bless-assign__files {
+  margin: 0;
+  padding-inline-start: var(--bless-space-4);
+}
+.bless-assign {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

@@ -1,0 +1,89 @@
+.bless-kv {
+  --_cols: minmax(0, 1fr) minmax(0, 2fr) 32px;
+  display: grid;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-kv--toggle {
+  --_cols: 28px minmax(0, 1fr) minmax(0, 2fr) 32px;
+}
+.bless-kv__head,
+.bless-kv__row {
+  display: grid;
+  grid-template-columns: var(--_cols);
+  align-items: center;
+}
+.bless-kv__head {
+  padding-block-end: var(--bless-space-1);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+}
+/* fuse when grouped: one table of cells, each line drawn once */
+.bless-kv__row + .bless-kv__row {
+  margin-block-start: calc(-1 * var(--bless-border-width));
+}
+.bless-kv__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--bless-text-sm);
+}
+.bless-kv__input + .bless-kv__input {
+  margin-inline-start: calc(-1 * var(--bless-border-width));
+  inline-size: calc(100% + var(--bless-border-width));
+}
+.bless-kv__input:focus-visible {
+  position: relative;
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -1px;
+}
+.bless-kv__input[aria-invalid="true"] {
+  position: relative;
+  border-color: var(--bless-color-danger);
+}
+.bless-kv__row--off .bless-kv__input {
+  color: var(--bless-color-text-muted);
+  text-decoration: line-through;
+}
+.bless-kv__on {
+  justify-self: center;
+  margin: 0;
+  accent-color: var(--bless-color-accent);
+}
+.bless-kv__remove {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bless-color-text-muted);
+  cursor: pointer;
+}
+.bless-kv__remove:hover {
+  color: var(--bless-color-danger-text);
+}
+.bless-kv__remove:focus-visible,
+.bless-kv__on:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-kv input:disabled,
+.bless-kv__remove:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.bless-kv__error {
+  margin: var(--bless-space-2) 0 0;
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-danger-text);
+}

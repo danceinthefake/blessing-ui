@@ -1,0 +1,25 @@
+.bless-qr {
+  display: inline-block;
+  color: var(--bless-color-text);
+  line-height: 0;
+}
+.bless-qr__svg {
+  display: block;
+}
+/* modules stay square (scanners); the frame is an ink plate behind the tile */
+.bless-qr--frame {
+  border-radius: var(--bless-radius);
+  position: relative;
+  isolation: isolate;
+}
+.bless-qr--frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bless-color-text);
+  transform: translate(8px, 8px) skewX(var(--bless-skew));
+  z-index: -1;
+}
+.bless-qr--frame .bless-qr__svg {
+  position: relative;
+}

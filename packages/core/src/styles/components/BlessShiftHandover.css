@@ -1,0 +1,106 @@
+.bless-handover {
+  display: grid;
+  gap: var(--bless-space-3);
+  max-inline-size: 40rem;
+  padding: var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-handover__head {
+  display: grid;
+  gap: 2px;
+}
+/* two classes, so the heading styles of a host page do not win */
+.bless-handover .bless-handover__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--bless-text-lg);
+}
+.bless-handover__by {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-handover__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--bless-space-2);
+  margin: 0;
+}
+.bless-handover__facts div {
+  padding: var(--bless-space-2);
+  background: var(--bless-color-surface-2);
+}
+.bless-handover__facts dt {
+  font-size: var(--bless-text-xs);
+}
+.bless-handover__facts dd {
+  margin: 0;
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.bless-handover__notes {
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.bless-handover__issues {
+  display: grid;
+  gap: var(--bless-space-2);
+}
+.bless-handover__count {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-handover__list {
+  display: grid;
+  gap: var(--bless-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-handover__issue {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  cursor: pointer;
+}
+.is-stop > .bless-handover__issue {
+  border: 2px solid var(--bless-color-danger);
+}
+.is-watch > .bless-handover__issue {
+  border: 2px dashed var(--bless-color-text);
+}
+.bless-handover__issue input {
+  flex: none;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin-block-start: 2px;
+  accent-color: var(--bless-color-accent);
+}
+.bless-handover__issue input:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-handover__level {
+  flex: none;
+  min-inline-size: 4.5rem;
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  text-transform: var(--bless-label-case);
+}
+.is-stop .bless-handover__level {
+  color: var(--bless-color-danger-text);
+}
+.is-closed .bless-handover__text {
+  text-decoration: line-through;
+  color: var(--bless-color-text-muted);
+}
+.bless-handover__read {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}

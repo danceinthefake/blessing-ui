@@ -1,0 +1,7 @@
+.bless-lollipop__row line {
+  stroke: var(--_c);
+  stroke-width: 2;
+}
+.bless-lollipop__row circle {
+  fill: var(--_c);
+}

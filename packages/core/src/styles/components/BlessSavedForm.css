@@ -1,0 +1,49 @@
+.bless-saved {
+  display: grid;
+  gap: var(--bless-space-4);
+  max-inline-size: 40rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-saved__draft {
+  display: grid;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-3);
+  border-inline-start: 4px solid var(--bless-color-accent);
+  background: var(--bless-color-surface-2);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-saved__choose,
+.bless-saved__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-saved button {
+  min-block-size: 2.5rem;
+  padding: 0 var(--bless-space-4);
+  border: 2px solid var(--bless-color-text);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  font-weight: var(--bless-font-weight-bold);
+  cursor: pointer;
+}
+.bless-saved button.is-main {
+  border-color: var(--bless-color-accent);
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+}
+.bless-saved button:focus-visible {
+  outline: 2px solid var(--bless-color-text);
+  outline-offset: 2px;
+}
+.bless-saved__foot {
+  padding-block-start: var(--bless-space-3);
+  border-block-start: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-saved__status {
+  font-size: var(--bless-text-xs);
+}

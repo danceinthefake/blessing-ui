@@ -1,0 +1,56 @@
+.bless-trends {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-trends__title {
+  margin: 0 0 var(--bless-space-2);
+  font-size: var(--bless-text-md);
+}
+.bless-trends__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-trends__item {
+  display: flex;
+  gap: var(--bless-space-3);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+/* the space sits on the children, so a list reset of the host page keeps it */
+.bless-trends__item > * {
+  padding-block: var(--bless-space-2);
+}
+.bless-trends__rank {
+  flex: none;
+  inline-size: 1.5rem;
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-bold);
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bless-trends__body {
+  display: grid;
+  min-inline-size: 0;
+}
+.bless-trends__category,
+.bless-trends__posts {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-trends__topic {
+  overflow: hidden;
+  color: inherit;
+  font-weight: var(--bless-font-weight-bold);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+a.bless-trends__topic:hover {
+  text-decoration: underline;
+}
+a.bless-trends__topic:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}

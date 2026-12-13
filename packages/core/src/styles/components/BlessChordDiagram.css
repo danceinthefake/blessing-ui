@@ -1,0 +1,39 @@
+.bless-chord {
+  max-inline-size: 100%;
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-chord__svg {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+}
+.bless-chord__arc {
+  fill: var(--_c);
+}
+.bless-chord__ribbon {
+  fill: color-mix(in srgb, var(--_c) 55%, transparent);
+  stroke: var(--bless-color-bg);
+  stroke-width: 0.5;
+  transition: opacity var(--bless-duration-fast) var(--bless-ease-out);
+}
+/* a hover on a ribbon makes the others faint */
+.bless-chord__svg:has(.bless-chord__ribbon:hover) .bless-chord__ribbon:not(:hover) {
+  opacity: 0.2;
+}
+.bless-chord__label {
+  fill: var(--bless-color-text);
+  font-size: 11px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-chord__ribbon {
+    transition: none;
+  }
+}
+/* the chart opens out from its middle */
+.bless-chord__svg {
+  --_gx: calc(0.6 + 0.4 * var(--bless-grow));
+  --_gy: var(--_gx);
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}

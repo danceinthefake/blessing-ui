@@ -44,6 +44,7 @@ for (const dir of [dist, comps, join(dist, "composables")])
     if (s.includes("/* empty css")) writeFileSync(p, s.replace(/\/\* empty css\s*\*\/\n?/g, ""));
   }
 writeFileSync(join(dist, "blessing-ui.css"), all.join("\n"));
+cpSync("../core/tokens.css", join(dist, "tokens.css"));
 console.log(
   `postbuild: linked ${linked} component stylesheets, wrote dist/blessing-ui.css (${(all.join("\n").length / 1024).toFixed(0)} KB)`,
 );

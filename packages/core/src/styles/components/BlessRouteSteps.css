@@ -1,0 +1,46 @@
+.bless-route {
+  display: grid;
+  gap: var(--bless-space-2);
+  max-inline-size: 32rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-route__total {
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-route__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-route__step {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-2);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+.is-now > .bless-route__step {
+  border: 2px solid var(--bless-color-accent);
+  font-weight: var(--bless-font-weight-bold);
+}
+.is-past > .bless-route__step {
+  color: var(--bless-color-text-muted);
+}
+.bless-route__icon {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bless-route__dist {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

@@ -1,0 +1,89 @@
+.bless-filterbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-filterbar__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-filterbar__chip {
+  display: inline-flex;
+  align-items: stretch;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  border-radius: var(--bless-radius-petal);
+  background: var(--bless-color-surface-2);
+  font-size: var(--bless-text-sm);
+}
+.bless-filterbar__edit,
+.bless-filterbar__x {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-filterbar__edit {
+  padding-block: var(--bless-space-1);
+  padding-inline: var(--bless-space-3) var(--bless-space-2);
+}
+.bless-filterbar__x {
+  display: inline-grid;
+  place-items: center;
+  padding: 0 var(--bless-space-2);
+  border-inline-start: var(--bless-border-width) solid var(--bless-color-border);
+  color: var(--bless-color-text-muted);
+}
+.bless-filterbar__edit:hover,
+.bless-filterbar__x:hover {
+  color: var(--bless-color-text);
+}
+.bless-filterbar__edit:focus-visible,
+.bless-filterbar__x:focus-visible,
+.bless-filterbar__pick:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-filterbar__edit:disabled,
+.bless-filterbar__x:disabled {
+  cursor: not-allowed;
+}
+.bless-filterbar__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-2);
+  min-inline-size: 14rem;
+}
+.bless-filterbar__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+}
+.bless-filterbar__fields {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-filterbar__pick {
+  inline-size: 100%;
+  padding: var(--bless-space-1) var(--bless-space-2);
+  border: 0;
+  background: none;
+  color: var(--bless-color-text);
+  font: inherit;
+  font-size: var(--bless-text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+.bless-filterbar__pick:hover {
+  background: var(--bless-color-surface-2);
+}

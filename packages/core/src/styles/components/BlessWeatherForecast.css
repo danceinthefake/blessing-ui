@@ -1,0 +1,104 @@
+.bless-weather {
+  display: grid;
+  gap: var(--bless-space-4);
+  max-inline-size: 30rem;
+  padding: var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-weather__now {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--bless-space-2) var(--bless-space-4);
+}
+.bless-weather__icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.bless-weather__icon.is-big {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+.bless-weather .is-sun {
+  fill: var(--bless-color-chart-3, var(--bless-color-accent));
+}
+.bless-weather .is-cloud {
+  fill: var(--bless-color-surface-2);
+  stroke: var(--bless-color-text);
+  stroke-width: 2.5;
+}
+.bless-weather .is-line,
+.bless-weather .is-drop,
+.bless-weather .is-bolt {
+  fill: none;
+  stroke: var(--bless-color-text);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bless-weather .is-drop {
+  stroke: var(--bless-color-chart-2, var(--bless-color-text));
+}
+.bless-weather__place {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-weather__temp {
+  font-size: 2.75rem;
+  font-weight: var(--bless-font-weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.bless-weather__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-4);
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.bless-weather__facts dt {
+  font-size: var(--bless-text-xs);
+}
+.bless-weather__facts dd {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-weather__days {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-weather__day {
+  display: grid;
+  grid-template-columns: 3rem 2rem 4.5rem 2.75rem minmax(3rem, 1fr) 2.75rem;
+  align-items: center;
+  gap: var(--bless-space-2);
+  padding-block: var(--bless-space-1);
+  border-block-start: var(--bless-border-width) solid var(--bless-color-border);
+  font-variant-numeric: tabular-nums;
+}
+.bless-weather__name {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-weather__rain {
+  font-size: var(--bless-text-xs);
+}
+.bless-weather__low {
+  text-align: end;
+}
+.bless-weather__high {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-weather__bar {
+  position: relative;
+  block-size: 6px;
+  background: var(--bless-color-surface-2);
+}
+.bless-weather__bar span {
+  position: absolute;
+  inset-block: 0;
+  background: var(--bless-color-text);
+}

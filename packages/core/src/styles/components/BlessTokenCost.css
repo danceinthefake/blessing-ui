@@ -1,0 +1,36 @@
+.bless-tokens {
+  inline-size: 100%;
+  max-inline-size: 36rem;
+  border-collapse: collapse;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+  font-variant-numeric: tabular-nums;
+}
+.bless-tokens caption {
+  padding-block-end: var(--bless-space-2);
+  font-weight: var(--bless-font-weight-bold);
+  text-align: start;
+}
+.bless-tokens :is(th, td) {
+  padding: var(--bless-space-2);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: start;
+}
+.bless-tokens thead th {
+  font-size: var(--bless-text-xs);
+}
+.bless-tokens tbody th {
+  font-weight: var(--bless-font-weight-normal);
+}
+.bless-tokens .is-num {
+  text-align: end;
+}
+.bless-tokens tfoot :is(th, td) {
+  border-block-start: 2px solid var(--bless-color-text);
+  border-block-end: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-tokens {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

@@ -1,0 +1,26 @@
+.bless-timer {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-timer__clock {
+  font-size: calc(var(--bless-text-xl) * 1.6);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.bless-timer__phase {
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-timer--done .bless-timer__clock {
+  color: var(--bless-color-danger-text);
+}
+.bless-timer__controls {
+  display: inline-flex;
+  gap: var(--bless-space-2);
+}

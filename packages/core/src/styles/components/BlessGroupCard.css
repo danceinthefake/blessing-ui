@@ -1,0 +1,60 @@
+.bless-group {
+  display: grid;
+  overflow: hidden;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-group__cover {
+  aspect-ratio: 3 / 1;
+  background: color-mix(in srgb, var(--bless-color-accent) 16%, var(--bless-color-bg));
+}
+.bless-group__cover img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.bless-group__body {
+  display: grid;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-3) var(--bless-space-4) var(--bless-space-4);
+}
+.bless-group__name {
+  margin: 0;
+  font-size: var(--bless-text-md);
+}
+.bless-group__name a {
+  color: inherit;
+  text-decoration: none;
+}
+.bless-group__name a:hover {
+  text-decoration: underline;
+}
+.bless-group__name a:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-group__meta {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-group__desc {
+  margin: 0;
+  line-height: 1.5;
+}
+.bless-group__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+  margin-block-start: var(--bless-space-1);
+}
+.bless-group__join {
+  margin-inline-start: auto;
+}
+.bless-group {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

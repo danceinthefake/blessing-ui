@@ -1,0 +1,93 @@
+.bless-plan {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-plan__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: var(--bless-space-1) var(--bless-space-3);
+  margin-block-end: var(--bless-space-3);
+}
+.bless-plan__summary {
+  grid-column: -2;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bless-plan__bar {
+  grid-column: 1 / -1;
+  block-size: 3px;
+  background: var(--bless-color-surface-2);
+}
+.bless-plan__bar span {
+  display: block;
+  block-size: 100%;
+  background: var(--bless-color-accent);
+  transition: inline-size var(--bless-duration-base) var(--bless-ease-out);
+}
+.bless-plan__list {
+  position: relative;
+  display: grid;
+  gap: var(--bless-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-plan__step {
+  display: flex;
+  gap: var(--bless-space-3);
+}
+.bless-plan__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.bless-plan__icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bless-plan__dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border: 1.5px solid var(--bless-color-text-muted);
+  border-radius: 50%;
+}
+.bless-plan__main {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.bless-plan__detail {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+/* each state has its own icon and text weight, so the color is never the only sign */
+.is-pending .bless-plan__step-title,
+.is-skipped .bless-plan__step-title {
+  color: var(--bless-color-text-muted);
+}
+.is-skipped .bless-plan__step-title {
+  text-decoration: line-through;
+}
+.is-running .bless-plan__step-title {
+  font-weight: var(--bless-font-weight-bold);
+}
+.is-done .bless-plan__icon {
+  color: var(--bless-color-success);
+}
+.is-failed .bless-plan__icon,
+.is-failed .bless-plan__detail {
+  color: var(--bless-color-danger-text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-plan__bar span {
+    transition: none;
+  }
+}

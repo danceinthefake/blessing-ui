@@ -1,0 +1,18 @@
+/* the bars after the cut are a lighter shade, so "the few" stand out without a second color */
+.bless-pareto .bless-plot__mark.is-rest {
+  fill: color-mix(in srgb, var(--_c) 35%, var(--bless-color-bg));
+}
+.bless-pareto__line {
+  fill: none;
+  stroke: var(--bless-color-text);
+  stroke-width: 2;
+}
+.bless-pareto__dot {
+  fill: var(--bless-color-bg);
+  stroke: var(--bless-color-text);
+  stroke-width: 2;
+}
+.bless-pareto__cut {
+  stroke: var(--bless-color-text-muted);
+  stroke-dasharray: 4 3;
+}

@@ -1,0 +1,59 @@
+.bless-iconpick {
+  display: grid;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-iconpick__count {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-iconpick__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+  gap: var(--bless-space-1);
+  max-block-size: 16rem;
+  overflow-y: auto;
+}
+.bless-iconpick__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: var(--bless-border-width) solid transparent;
+  cursor: pointer;
+}
+.bless-iconpick__icon:hover {
+  background: var(--bless-color-surface-2);
+}
+.bless-iconpick__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.bless-iconpick__svg {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  fill: currentColor;
+}
+.bless-iconpick__svg.is-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* the chosen icon is a filled box, not only a tint */
+.bless-iconpick__icon:has(:checked) {
+  border-color: var(--bless-color-text);
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.bless-iconpick__icon:has(:focus-visible) {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}

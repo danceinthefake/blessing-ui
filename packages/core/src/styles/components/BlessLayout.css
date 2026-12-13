@@ -1,0 +1,88 @@
+.bless-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+  background: var(--bless-color-bg);
+}
+.bless-layout__header {
+  position: sticky;
+  top: 0;
+  z-index: var(--bless-z-nav);
+  padding-top: var(--bless-safe-top);
+  background: var(--bless-color-bg);
+  border-bottom: var(--bless-border-width) solid var(--bless-color-border);
+  transition: transform var(--bless-duration-slow) var(--bless-ease-in-out);
+}
+.bless-layout--hidden .bless-layout__header {
+  transform: translateY(-100%);
+}
+.bless-layout__body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.bless-layout__page {
+  flex: 1;
+  min-width: 0;
+  padding-left: var(--bless-safe-left);
+  padding-right: var(--bless-safe-right);
+}
+.bless-layout__drawer {
+  flex: none;
+  background: var(--bless-color-bg);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.bless-layout__drawer--left {
+  width: var(--_lw);
+  border-right: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-layout__drawer--right {
+  width: var(--_rw);
+  border-left: var(--bless-border-width) solid var(--bless-color-border);
+}
+/* narrow: drawers go off-canvas over the page */
+.bless-layout--narrow .bless-layout__drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: var(--bless-z-modal);
+  padding-top: var(--bless-safe-top);
+  padding-bottom: var(--bless-safe-bottom);
+  transition: transform var(--bless-duration-slow) var(--bless-ease-out);
+}
+.bless-layout--narrow .bless-layout__drawer--left {
+  left: 0;
+  transform: translateX(-100%);
+}
+.bless-layout--narrow .bless-layout__drawer--right {
+  right: 0;
+  transform: translateX(100%);
+}
+.bless-layout--narrow.bless-layout--left .bless-layout__drawer--left,
+.bless-layout--narrow.bless-layout--right .bless-layout__drawer--right {
+  transform: none;
+}
+.bless-layout__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--bless-z-modal) - 1);
+  background: var(--bless-color-backdrop);
+}
+.bless-layout__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--bless-z-nav);
+  padding-bottom: var(--bless-safe-bottom);
+  border-top: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-layout__header,
+  .bless-layout--narrow .bless-layout__drawer {
+    transition: none;
+  }
+}

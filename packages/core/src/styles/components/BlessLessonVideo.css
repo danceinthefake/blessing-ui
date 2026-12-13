@@ -1,0 +1,94 @@
+.bless-lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
+  gap: var(--bless-space-4);
+  align-items: start;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+@media (max-width: 48rem) {
+  .bless-lesson {
+    grid-template-columns: 1fr;
+  }
+}
+.bless-lesson__video {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bless-color-media-bg);
+}
+.bless-lesson__video:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-lesson__notes {
+  display: grid;
+  gap: var(--bless-space-3);
+}
+.bless-lesson__form {
+  display: grid;
+  gap: var(--bless-space-2);
+}
+.bless-lesson__form textarea {
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.bless-lesson button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-lesson__form button {
+  justify-self: start;
+  min-block-size: 2.25rem;
+  padding: 0 var(--bless-space-3);
+  border: 0;
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+  font-variant-numeric: tabular-nums;
+}
+.bless-lesson :is(button, textarea):focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-lesson__empty {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+}
+.bless-lesson__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-lesson__note {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-2) 0;
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-lesson__time {
+  padding: 2px var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-text);
+  background: var(--bless-color-bg);
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.bless-lesson__text {
+  white-space: pre-line;
+}
+.bless-lesson__remove {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+}

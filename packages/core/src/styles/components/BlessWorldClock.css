@@ -1,0 +1,37 @@
+.bless-clock {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--bless-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-clock__zone {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  border-radius: var(--bless-radius-plate);
+}
+/* night hours get the dark plate, so the time of day shows at a glance */
+.bless-clock__zone.is-night {
+  border-color: var(--bless-color-text);
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.bless-clock__name {
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-clock__time {
+  font-size: var(--bless-text-xl);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.bless-clock__meta {
+  font-size: var(--bless-text-xs);
+  opacity: 0.8;
+}

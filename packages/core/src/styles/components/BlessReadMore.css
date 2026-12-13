@@ -1,0 +1,35 @@
+.bless-readmore {
+  display: grid;
+  justify-items: start;
+  gap: var(--bless-space-1);
+}
+.bless-readmore__text {
+  justify-self: stretch;
+}
+.bless-readmore__text--cut {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--_lines);
+  line-clamp: var(--_lines);
+  overflow: hidden;
+}
+.bless-readmore__toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  /* no accent at rest, as the more button of a bubble */
+  color: var(--bless-color-text);
+  font: inherit;
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+  cursor: pointer;
+}
+.bless-readmore__toggle:hover {
+  color: var(--bless-color-accent-text);
+}
+.bless-readmore__toggle:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}

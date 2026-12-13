@@ -1,0 +1,35 @@
+.bless-dumbbell__legend {
+  display: flex;
+  gap: var(--bless-space-4);
+  margin-block-end: var(--bless-space-2);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-dumbbell__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-dumbbell__dot {
+  display: inline-block;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--_c);
+}
+.bless-dumbbell__dot.is-start {
+  border: 2px solid var(--bless-color-text-muted);
+  background: none;
+}
+.bless-dumbbell__bar {
+  stroke: var(--bless-color-border);
+  stroke-width: 3;
+}
+.bless-dumbbell__start {
+  fill: var(--bless-color-bg);
+  stroke: var(--bless-color-text-muted);
+  stroke-width: 2;
+}
+.bless-dumbbell__end {
+  fill: var(--_c);
+}

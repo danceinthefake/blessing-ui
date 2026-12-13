@@ -1,0 +1,125 @@
+.bless-elig {
+  max-inline-size: 36rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-elig__form,
+.bless-elig__result {
+  display: grid;
+  gap: var(--bless-space-4);
+}
+.bless-elig__set {
+  display: grid;
+  gap: var(--bless-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.bless-elig__legend {
+  display: grid;
+  gap: var(--bless-space-1);
+  margin-block-end: var(--bless-space-2);
+  padding: 0;
+}
+.bless-elig__count {
+  font-size: var(--bless-text-xs);
+}
+.bless-elig__q {
+  font-size: var(--bless-text-xl);
+  font-weight: var(--bless-font-weight-bold);
+  line-height: 1.25;
+}
+.bless-elig :is(.bless-elig__q, .bless-elig__title):focus {
+  outline: none;
+}
+.bless-elig__hint {
+  margin-block-end: var(--bless-space-1);
+}
+.bless-elig__error {
+  padding-inline-start: var(--bless-space-2);
+  border-inline-start: 4px solid var(--bless-color-danger);
+  color: var(--bless-color-danger-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-elig__option {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-3);
+  border: 2px solid var(--bless-color-border);
+  cursor: pointer;
+}
+.bless-elig__option:has(input:checked) {
+  border-color: var(--bless-color-text);
+  background: var(--bless-color-surface-2);
+}
+.bless-elig__option input {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  margin: 0;
+  accent-color: var(--bless-color-accent);
+}
+.bless-elig__option:has(input:focus-visible) {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-elig__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-2);
+}
+.bless-elig__actions :is(a, button) {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 2.75rem;
+  padding: 0 var(--bless-space-4);
+  border: 2px solid var(--bless-color-text);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  font-weight: var(--bless-font-weight-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+.bless-elig__actions .is-main {
+  border-color: var(--bless-color-accent);
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+}
+.bless-elig__actions :is(a, button):focus-visible {
+  outline: 2px solid var(--bless-color-text);
+  outline-offset: 2px;
+}
+.bless-elig__verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border: 2px solid var(--bless-color-text);
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+}
+.is-yes > .bless-elig__verdict {
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.is-no > .bless-elig__verdict {
+  border-color: var(--bless-color-danger);
+  color: var(--bless-color-danger-text);
+}
+/* two classes, so the heading styles of a host page do not win */
+.bless-elig .bless-elig__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--bless-text-xl);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-elig__body {
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.bless-elig {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

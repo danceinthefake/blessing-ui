@@ -1,0 +1,44 @@
+.bless-book {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--bless-color-text);
+}
+.bless-book th,
+.bless-book td {
+  padding: 3px var(--bless-space-2);
+  border: 0;
+  text-align: end;
+}
+.bless-book thead th {
+  color: var(--bless-color-text-muted);
+  font-weight: var(--bless-font-weight-normal);
+}
+/* the side is a word in the first column; the color of the price only repeats it */
+.bless-book__side {
+  inline-size: 1%;
+  text-align: start !important;
+  font-weight: var(--bless-font-weight-bold);
+  white-space: nowrap;
+}
+/* the depth bar grows from the end of the row, behind the numbers */
+.bless-book__row {
+  background: linear-gradient(to left, var(--_tint) var(--_depth), transparent var(--_depth));
+}
+.bless-book__row.is-ask {
+  --_tint: color-mix(in srgb, var(--bless-color-danger) 14%, transparent);
+}
+.bless-book__row.is-bid {
+  --_tint: color-mix(in srgb, var(--bless-color-success) 18%, transparent);
+}
+.is-ask .bless-book__price {
+  color: var(--bless-color-danger-text);
+}
+.bless-book__spread td {
+  padding-block: var(--bless-space-2);
+  border-block: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: center;
+  font-weight: var(--bless-font-weight-bold);
+}

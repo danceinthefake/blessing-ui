@@ -1,0 +1,37 @@
+.bless-newsletter {
+  display: grid;
+  gap: var(--bless-space-2);
+  max-inline-size: 30rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-newsletter__form {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bless-space-2);
+}
+.bless-newsletter__field {
+  flex: 1;
+  min-inline-size: 0;
+}
+.bless-newsletter__privacy {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-newsletter__privacy a {
+  color: var(--bless-color-text);
+  text-decoration: underline; /* the color alone is too close to the muted line around it */
+}
+/* the thanks has a check-like bar, so it does not rest on the color */
+.bless-newsletter__done {
+  margin: 0;
+  padding: var(--bless-space-3);
+  border-inline-start: 4px solid var(--bless-color-success);
+  background: var(--bless-color-surface-2);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-newsletter {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

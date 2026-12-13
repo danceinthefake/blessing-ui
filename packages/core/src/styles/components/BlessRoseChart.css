@@ -1,0 +1,40 @@
+.bless-rose {
+  max-inline-size: 100%;
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-rose__svg {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+}
+.bless-rose__ring {
+  fill: none;
+  stroke: var(--bless-color-border);
+  stroke-dasharray: 2 3;
+}
+.bless-rose__wedge {
+  fill: var(--_c);
+  stroke: var(--bless-color-bg);
+  stroke-width: 1;
+  transition: opacity var(--bless-duration-fast) var(--bless-ease-out);
+}
+svg:has(.bless-rose__wedge:hover) .bless-rose__wedge:not(:hover) {
+  opacity: 0.45;
+}
+.bless-rose__label {
+  fill: var(--bless-color-text-muted);
+  font-size: 11px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-rose__wedge {
+    transition: none;
+  }
+}
+/* the chart opens out from its middle */
+.bless-rose__svg {
+  --_gx: calc(0.6 + 0.4 * var(--bless-grow));
+  --_gy: var(--_gx);
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}

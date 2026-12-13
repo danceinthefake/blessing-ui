@@ -1,0 +1,41 @@
+.bless-parallel__axis {
+  stroke: var(--bless-color-text-muted);
+  stroke-width: 1;
+}
+.bless-parallel__name {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-parallel__line {
+  fill: none;
+  stroke: var(--_c);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: opacity var(--bless-duration-fast) var(--bless-ease-out);
+}
+.bless-parallel svg:has(.bless-parallel__line:hover) .bless-parallel__line:not(:hover) {
+  opacity: 0.2;
+}
+.bless-parallel__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-2) var(--bless-space-4);
+  margin: var(--bless-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-parallel__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-parallel__legend i {
+  inline-size: 12px;
+  block-size: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-parallel__line {
+    transition: none;
+  }
+}

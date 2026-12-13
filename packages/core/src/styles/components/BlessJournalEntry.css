@@ -1,0 +1,96 @@
+.bless-journal {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-journal__scroll {
+  overflow-x: auto;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-journal__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.bless-journal__table th,
+.bless-journal__table td {
+  padding: var(--bless-space-1);
+  border: 0;
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: end;
+  white-space: nowrap;
+}
+.bless-journal__table :is(th, td):first-child,
+.bless-journal__table :is(th, td):nth-child(4) {
+  text-align: start;
+}
+.bless-journal__table thead th {
+  background: var(--bless-color-surface-2);
+  font-size: var(--bless-text-xs);
+}
+.bless-journal__table tfoot :is(th, td) {
+  border-block: 2px solid var(--bless-color-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-journal__table select,
+.bless-journal__table input {
+  min-block-size: 2.25rem;
+  padding: 0 var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+}
+.bless-journal__table input {
+  inline-size: 8rem;
+  text-align: end;
+}
+.bless-journal__table input.is-text {
+  inline-size: 100%;
+  min-inline-size: 10rem;
+  text-align: start;
+}
+.bless-journal__table select:focus-visible,
+.bless-journal__table input:focus-visible,
+.bless-journal__x:focus-visible,
+.bless-journal__add:focus-visible,
+.bless-journal__scroll:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-journal__x {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 0;
+  background: none;
+  color: var(--bless-color-text-muted);
+  cursor: pointer;
+}
+.bless-journal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-3);
+}
+.bless-journal__add {
+  padding: var(--bless-space-1) var(--bless-space-3);
+  border: var(--bless-border-width) dashed var(--bless-color-border);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-journal__status {
+  flex: 1;
+  margin: 0;
+  color: var(--bless-color-danger-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-journal__status.is-ok {
+  color: var(--bless-color-text);
+}
+.bless-journal {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

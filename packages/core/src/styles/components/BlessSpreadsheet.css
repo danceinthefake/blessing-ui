@@ -1,0 +1,68 @@
+.bless-spreadsheet {
+  max-inline-size: 100%;
+  overflow: auto;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-spreadsheet__table {
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.bless-spreadsheet__table th,
+.bless-spreadsheet__table td {
+  block-size: 2rem;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-spreadsheet__col,
+.bless-spreadsheet__row,
+.bless-spreadsheet__corner {
+  background: var(--bless-color-surface-2);
+  color: var(--bless-color-text);
+  font-size: var(--bless-text-xs);
+  font-weight: normal;
+}
+.bless-spreadsheet__col {
+  min-inline-size: var(--bless-spreadsheet-column, 7.5rem);
+}
+.bless-spreadsheet__row {
+  inline-size: 2.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.bless-spreadsheet__cell {
+  position: relative;
+  max-inline-size: var(--bless-spreadsheet-column, 7.5rem);
+  padding: 0 var(--bless-space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: cell;
+  outline: none;
+  user-select: none;
+}
+.bless-spreadsheet__cell.is-number {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.bless-spreadsheet__cell[aria-selected="true"] {
+  background: color-mix(in srgb, var(--bless-color-accent) 16%, var(--bless-color-bg));
+}
+/* the active cell has a thick frame, and a focus ring when the grid has the focus */
+.bless-spreadsheet__cell.is-active {
+  box-shadow: inset 0 0 0 2px var(--bless-color-accent);
+}
+.bless-spreadsheet__cell.is-active:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--bless-color-accent);
+}
+.bless-spreadsheet__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  padding: 0 var(--bless-space-2);
+  border: 0;
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+}

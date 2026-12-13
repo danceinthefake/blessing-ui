@@ -1,0 +1,59 @@
+.bless-quota {
+  display: grid;
+  gap: var(--bless-space-4);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-quota__row {
+  display: grid;
+  gap: var(--bless-space-1);
+}
+.bless-quota__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bless-space-3);
+}
+.bless-quota__label {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-quota__of {
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bless-quota__track {
+  block-size: 8px;
+  background: var(--bless-color-surface-2);
+}
+.bless-quota__bar {
+  display: block;
+  block-size: 100%;
+  background: var(--bless-color-accent);
+}
+.is-almost .bless-quota__bar {
+  background: var(--bless-color-warning);
+}
+.is-full .bless-quota__bar {
+  background: var(--bless-color-danger);
+}
+/* near the end, a word says so, so the color is not the only sign */
+.bless-quota__note {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.is-full .bless-quota__note {
+  color: var(--bless-color-danger-text);
+}
+.bless-quota__footer {
+  padding-block-start: var(--bless-space-1);
+}
+.bless-quota__bar {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  --_gx: var(--bless-grow);
+  --_gy: 1;
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}
+.bless-quota__bar:dir(rtl) {
+  transform-origin: 100% 50%;
+}

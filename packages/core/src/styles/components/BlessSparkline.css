@@ -1,0 +1,32 @@
+.bless-sparkline {
+  display: inline-block;
+  vertical-align: middle;
+  overflow: visible;
+  color: var(--_c);
+}
+.bless-sparkline__line {
+  fill: none;
+  stroke: var(--_c);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: bless-draw var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}
+.bless-sparkline__area {
+  fill: color-mix(in srgb, var(--_c) 18%, transparent);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}
+.bless-sparkline__dot,
+.bless-sparkline__bar {
+  fill: var(--_c);
+}
+.bless-sparkline__bar--neg {
+  fill: var(--_n);
+}
+.bless-sparkline__mid {
+  stroke: var(--bless-color-border);
+  stroke-width: 1;
+}

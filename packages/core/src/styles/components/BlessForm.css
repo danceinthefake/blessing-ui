@@ -1,0 +1,4 @@
+.bless-form {
+  display: grid;
+  gap: var(--bless-space-6);
+}

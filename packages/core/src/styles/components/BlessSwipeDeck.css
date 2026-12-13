@@ -1,0 +1,91 @@
+.bless-deck {
+  position: relative;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-deck__stage {
+  position: relative;
+  display: grid;
+  min-height: 240px;
+}
+.bless-deck__stage:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 4px;
+}
+.bless-deck__card {
+  grid-area: 1 / 1;
+  position: relative;
+  padding: var(--bless-space-8) var(--bless-space-4) var(--bless-space-4); /* room for the stamps */
+  background: var(--bless-color-bg);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  box-shadow: var(--bless-shadow-plate);
+  translate: 0 calc(var(--bless-deck-depth, 0) * 8px);
+  scale: calc(1 - var(--bless-deck-depth, 0) * 0.04);
+  transition:
+    transform var(--bless-duration-slow) var(--bless-ease-out),
+    translate var(--bless-duration-slow) var(--bless-ease-out),
+    scale var(--bless-duration-slow) var(--bless-ease-out),
+    opacity var(--bless-duration-slow) var(--bless-ease-out);
+  user-select: none;
+}
+.bless-deck__card--top {
+  z-index: 3;
+  cursor: grab;
+  touch-action: none;
+}
+.bless-deck__card:nth-child(2) {
+  z-index: 2;
+}
+.bless-deck__card:nth-child(3) {
+  z-index: 1;
+}
+.bless-deck-leave-active {
+  z-index: 4;
+  pointer-events: none;
+}
+.bless-deck-leave-to {
+  opacity: 0;
+  translate: calc(var(--bless-deck-x) * 140%) calc(var(--bless-deck-y) * 140%);
+}
+.bless-deck-enter-from {
+  opacity: 0;
+}
+.bless-deck__stamp {
+  position: absolute;
+  top: var(--bless-space-3);
+  padding: 0 var(--bless-space-2);
+  border: 2px solid currentColor;
+  font-weight: 700;
+  text-transform: var(--bless-label-case);
+  pointer-events: none;
+  opacity: 0;
+}
+.bless-deck__stamp--accept {
+  inset-inline-start: var(--bless-space-3);
+}
+.bless-deck__stamp--reject {
+  inset-inline-end: var(--bless-space-3);
+}
+.bless-deck__stamp--skip {
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+.bless-deck__empty {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  color: var(--bless-color-text-muted);
+}
+.bless-deck__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--bless-space-2);
+  margin-top: var(--bless-space-4);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-deck__card {
+    transition: none;
+  }
+}

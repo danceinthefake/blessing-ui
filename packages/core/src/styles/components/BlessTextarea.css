@@ -1,0 +1,91 @@
+.bless-textarea {
+  display: block;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-textarea__field {
+  border-radius: 0;
+  position: relative;
+  background: transparent; /* a line you write on, not a box */
+  border-bottom: calc(1.5 * var(--bless-border-width)) solid
+    color-mix(in srgb, var(--bless-color-text-muted) 55%, transparent);
+  transition: border-color var(--bless-duration-base) var(--bless-ease-out);
+}
+.bless-textarea__field::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc(-2 * var(--bless-border-width));
+  width: 100%;
+  height: calc(2 * var(--bless-border-width));
+  background: var(--bless-color-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--bless-duration-slow) var(--bless-ease-out);
+}
+[dir="rtl"] .bless-textarea__field::after {
+  transform-origin: 100% 50%;
+}
+.bless-textarea__field:focus-within::after {
+  transform: scaleX(1);
+}
+.bless-textarea__control {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--bless-space-2) 2px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--bless-text-md);
+  line-height: var(--bless-leading-normal);
+  color: inherit;
+  resize: vertical;
+  outline: 0;
+}
+.bless-textarea--autogrow .bless-textarea__control {
+  field-sizing: content;
+  resize: none;
+}
+.bless-textarea__control::placeholder {
+  color: var(--bless-color-text-muted);
+}
+.bless-textarea--invalid .bless-textarea__field {
+  border-bottom-color: var(--bless-color-danger);
+}
+.bless-textarea--invalid .bless-textarea__field::after {
+  background: var(--bless-color-danger);
+}
+.bless-textarea--disabled {
+  opacity: 0.4;
+}
+.bless-textarea--disabled .bless-textarea__control {
+  cursor: not-allowed;
+}
+.bless-textarea__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bless-space-3);
+}
+.bless-textarea__description,
+.bless-textarea__error {
+  margin: var(--bless-space-1) 0 0;
+  font-size: var(--bless-text-xs);
+  line-height: var(--bless-leading-tight);
+  color: var(--bless-color-text-muted);
+}
+.bless-textarea__error {
+  color: var(--bless-color-danger-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-textarea__counter {
+  margin-inline-start: auto;
+  margin-top: var(--bless-space-1);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+/* manuscript underline stays upright and crisp (no skew distortion on text fields) */
+.bless-textarea__error {
+  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
+}

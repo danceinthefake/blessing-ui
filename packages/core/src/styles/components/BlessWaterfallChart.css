@@ -1,0 +1,13 @@
+.bless-waterfall__bar--up {
+  --_c: var(--bless-color-success);
+}
+.bless-waterfall__bar--down {
+  --_c: var(--bless-color-danger);
+}
+.bless-waterfall__bar--total {
+  --_c: var(--bless-color-chart-1);
+}
+.bless-waterfall__link {
+  stroke: var(--bless-color-text-muted);
+  stroke-dasharray: 2 2;
+}

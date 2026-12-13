@@ -1,0 +1,44 @@
+.bless-sla {
+  display: grid;
+  gap: var(--bless-space-1);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-sla__line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+}
+.bless-sla__label {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-sla__time {
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.bless-sla__track {
+  block-size: 6px;
+  background: var(--bless-color-surface-2);
+}
+.bless-sla__track span {
+  display: block;
+  block-size: 100%;
+  background: var(--bless-color-text);
+}
+/* at risk: a striped bar and the words; breached: red with the words */
+.bless-sla.is-warning .bless-sla__track span {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--bless-color-text) 0 5px,
+    color-mix(in srgb, var(--bless-color-text) 45%, var(--bless-color-bg)) 5px 10px
+  );
+}
+.bless-sla.is-breached .bless-sla__time {
+  color: var(--bless-color-danger-text);
+}
+.bless-sla.is-breached .bless-sla__track {
+  background: var(--bless-color-danger);
+}

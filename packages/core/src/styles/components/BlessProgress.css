@@ -1,0 +1,92 @@
+.bless-progress {
+  --_c: var(--bless-color-accent);
+  --_h: 6px;
+  display: block;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-progress--text {
+  --_c: var(--bless-color-text);
+}
+.bless-progress--danger {
+  --_c: var(--bless-color-danger);
+}
+.bless-progress--success {
+  --_c: var(--bless-color-success);
+}
+.bless-progress--warning {
+  --_c: var(--bless-color-warning);
+}
+.bless-progress--sm {
+  --_h: 3px;
+}
+.bless-progress--lg {
+  --_h: 12px;
+}
+.bless-progress__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--bless-space-2);
+}
+.bless-progress__label {
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+}
+.bless-progress__value {
+  margin-inline-start: auto; /* stays at the end when there is no label */
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(
+    --bless-color-text
+  ); /* not --_c: warning/success are fills, and accent is 3.6:1 as text */
+}
+.bless-progress__track {
+  border-radius: var(--bless-radius);
+  position: relative;
+  height: var(--_h);
+  overflow: hidden;
+  /* a tint of the ink, so the track shows on the page and on a card */
+  background: color-mix(in srgb, var(--bless-color-text) 12%, transparent);
+  transform: skewX(var(--bless-skew));
+}
+.bless-progress__fill {
+  min-width: 0; /* a length, so the done state's overflow animates */
+  height: 100%;
+  background: var(--_c);
+  transition: width var(--bless-duration-draw) var(--bless-ease-soft);
+}
+.bless-progress--indeterminate .bless-progress__fill {
+  width: 40%;
+  animation: bless-progress-slide 1.2s var(--bless-ease-in-out) infinite;
+}
+/* overflow: a finished bar outgrows its track and leans past the end */
+.bless-progress--done .bless-progress__track {
+  overflow: visible;
+}
+.bless-progress--done .bless-progress__fill {
+  min-width: calc(100% + var(--bless-space-6));
+  transform: skewX(var(--bless-lean));
+  transform-origin: 0 100%;
+  transition:
+    width var(--bless-duration-slow) var(--bless-ease-out),
+    min-width var(--bless-duration-slow) var(--bless-ease-out),
+    transform var(--bless-duration-slow) var(--bless-ease-out);
+}
+@keyframes bless-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-progress--indeterminate .bless-progress__fill {
+    animation: none;
+    width: 100%;
+    opacity: 0.4;
+  }
+}

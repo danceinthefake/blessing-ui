@@ -1,0 +1,106 @@
+.bless-lines {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-lines__scroll {
+  overflow-x: auto;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-lines__scroll:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-lines__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.bless-lines__table th,
+.bless-lines__table td {
+  padding: var(--bless-space-1);
+  border: 0;
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: end;
+  white-space: nowrap;
+}
+.bless-lines__table th:first-child,
+.bless-lines__table td:first-child {
+  text-align: start;
+}
+.bless-lines__table thead th {
+  background: var(--bless-color-surface-2);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-lines__table input,
+.bless-lines__table select {
+  inline-size: 5.5rem;
+  min-block-size: 2.25rem;
+  padding: 0 var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  text-align: end;
+}
+.bless-lines__table input.is-text {
+  inline-size: 100%;
+  min-inline-size: 12rem;
+  text-align: start;
+}
+.bless-lines__table select {
+  inline-size: auto;
+  text-align: start;
+}
+.bless-lines__table input:focus-visible,
+.bless-lines__table select:focus-visible,
+.bless-lines__x:focus-visible,
+.bless-lines__add:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-lines__amount {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-lines__x {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 0;
+  background: none;
+  color: var(--bless-color-text-muted);
+  cursor: pointer;
+}
+.bless-lines__add {
+  justify-self: start;
+  padding: var(--bless-space-1) var(--bless-space-3);
+  border: var(--bless-border-width) dashed var(--bless-color-border);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-lines__totals {
+  display: grid;
+  justify-self: end;
+  gap: var(--bless-space-1);
+  min-inline-size: 16rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.bless-lines__totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bless-space-4);
+}
+.bless-lines__totals dd {
+  margin: 0;
+}
+.bless-lines__totals .is-total {
+  padding-block-start: var(--bless-space-1);
+  border-block-start: 2px solid var(--bless-color-text);
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+}

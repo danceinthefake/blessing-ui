@@ -1,0 +1,74 @@
+.bless-mekko {
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-mekko__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-2) var(--bless-space-4);
+  margin: 0 0 var(--bless-space-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-mekko__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-mekko__legend i {
+  inline-size: 10px;
+  block-size: 10px;
+}
+/* the width of a column is its share of all, and the height of a part is its share of the column */
+.bless-mekko__plot,
+.bless-mekko__axis {
+  display: flex;
+  gap: 2px;
+}
+.bless-mekko__col {
+  display: flex;
+  flex-basis: 0;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.bless-mekko__part {
+  display: grid;
+  flex-basis: 0;
+  place-items: center;
+  min-block-size: 0;
+  overflow: hidden;
+  background: var(--_c);
+}
+.bless-mekko__pct {
+  padding: 0 4px;
+  background: var(--bless-color-bg);
+  color: var(--bless-color-text);
+  font-size: var(--bless-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.bless-mekko__axis {
+  margin-block-start: var(--bless-space-1);
+  font-size: var(--bless-text-xs);
+}
+.bless-mekko__axis span {
+  flex-basis: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bless-mekko__axis b {
+  color: var(--bless-color-text-muted);
+  font-weight: normal;
+}
+.bless-mekko__col {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}

@@ -1,0 +1,126 @@
+.bless-lightbox__root {
+  display: contents;
+}
+.bless-lightbox .bless-modal__panel {
+  background: var(--bless-color-media-bg);
+  color: #fff;
+}
+.bless-lightbox .bless-modal__body {
+  padding: 0;
+}
+.bless-lightbox__viewer {
+  position: relative;
+  outline: 0;
+}
+.bless-lightbox__figure {
+  margin: 0;
+}
+.bless-lightbox__stage {
+  overflow: hidden;
+  touch-action: pinch-zoom;
+  cursor: zoom-in;
+}
+.bless-lightbox__stage--zoomed {
+  touch-action: none;
+  cursor: grab;
+}
+.bless-lightbox__stage--zoomed:active {
+  cursor: grabbing;
+}
+.bless-lightbox__image {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 2 * var(--bless-space-4) - 3rem);
+  object-fit: contain;
+  user-select: none;
+  transition: transform var(--bless-duration-fast) var(--bless-ease-out);
+}
+.bless-lightbox__stage--zoomed:active .bless-lightbox__image {
+  transition: none;
+}
+.bless-lightbox__caption {
+  padding: var(--bless-space-3) var(--bless-space-4);
+  padding-inline-end: calc(var(--bless-space-16) + 2rem);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  letter-spacing: var(--bless-tracking-normal);
+}
+.bless-lightbox__nav {
+  position: absolute;
+  top: 50%;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bless-radius);
+  background: rgb(0 0 0 / 0.5);
+  color: var(--bless-color-on-accent);
+  font-size: var(--bless-text-xl);
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%) skewX(var(--bless-skew));
+  transition:
+    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
+    var(--bless-lean-transition);
+}
+.bless-lightbox__nav > span {
+  display: inline-block;
+  transform: skewX(var(--bless-skew-counter));
+}
+/* prev sits at the inline start, so in RTL its arrow points right */
+[dir="rtl"] .bless-lightbox__nav > span {
+  transform: skewX(var(--bless-skew-counter)) scaleX(-1);
+}
+.bless-lightbox__nav--prev {
+  inset-inline-start: var(--bless-space-2);
+}
+.bless-lightbox__nav--next {
+  inset-inline-end: var(--bless-space-2);
+}
+.bless-lightbox__nav:hover:not([aria-disabled]) {
+  background: var(--bless-color-surface-2);
+  color: var(--bless-color-text);
+}
+/* aria-disabled, not disabled: the focused arrow keeps focus at the last image */
+.bless-lightbox__nav[aria-disabled] {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+.bless-lightbox__bar {
+  position: absolute;
+  inset-inline-end: var(--bless-space-4);
+  bottom: var(--bless-space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-3);
+}
+.bless-lightbox__zoom {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0;
+  border: 0;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  cursor: pointer;
+}
+.bless-lightbox__nav:focus-visible,
+.bless-lightbox__zoom:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-lightbox__count {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-lightbox__image,
+  .bless-lightbox__nav {
+    transition: none;
+  }
+}

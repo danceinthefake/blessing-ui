@@ -1,0 +1,45 @@
+.bless-address {
+  display: grid;
+  gap: var(--bless-space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-address__legend {
+  margin-block-end: var(--bless-space-2);
+  padding: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-address__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-3);
+}
+.bless-address__field {
+  display: grid;
+  flex: 1 1 10rem;
+  gap: var(--bless-space-1);
+}
+/* a postal code is short, so its field is too */
+.bless-address__field.is-postal {
+  flex: 0 1 9rem;
+}
+.bless-address__label {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-address__input {
+  min-block-size: 2.4rem;
+  padding: 0 var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+}
+.bless-address__input:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}

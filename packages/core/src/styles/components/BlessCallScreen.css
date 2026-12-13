@@ -1,0 +1,85 @@
+.bless-call {
+  display: grid;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-3);
+  background: #16171a;
+  color: #f2f2f2;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+}
+.bless-call__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+  gap: var(--bless-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-call__tile {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #2a2c31;
+}
+/* the person who speaks gets a thick ring and the word; the ring alone is not enough */
+.bless-call__tile.is-speaking {
+  box-shadow: inset 0 0 0 3px var(--bless-color-accent);
+}
+.bless-call__video {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+}
+.bless-call__video > video,
+.bless-call__video > img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.bless-call__name {
+  position: absolute;
+  inset-block-end: var(--bless-space-2);
+  inset-inline-start: var(--bless-space-2);
+  padding: 2px var(--bless-space-2);
+  background: rgb(0 0 0 / 0.65);
+  font-size: var(--bless-text-xs);
+}
+.bless-call__state {
+  opacity: 0.85;
+}
+.bless-call__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bless-space-2);
+}
+.bless-call__time {
+  margin-inline-end: auto;
+  font-variant-numeric: tabular-nums;
+}
+.bless-call__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+  min-block-size: 2.5rem;
+  padding: 0 var(--bless-space-3);
+  border: 1px solid #55585f;
+  background: #2a2c31;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-call__btn[aria-pressed="true"] {
+  background: #f2f2f2;
+  color: #16171a;
+}
+.bless-call__btn.is-leave {
+  border-color: #c62828;
+  background: #c62828;
+  color: #fff;
+}
+.bless-call__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}

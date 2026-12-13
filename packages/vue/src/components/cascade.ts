@@ -1,6 +1,1 @@
-export interface BlessCascadeOption<T = string | number> {
-  value: T;
-  label: string;
-  disabled?: boolean;
-  children?: BlessCascadeOption<T>[];
-}
+export * from "@blessing-ui/core/helpers/cascade";

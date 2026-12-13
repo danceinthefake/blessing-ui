@@ -1,21 +1,5 @@
 import type { InjectionKey } from "vue";
-
-export type BlessMenuItem =
-  | {
-      type?: "item";
-      label: string;
-      value?: string;
-      icon?: string;
-      shortcut?: string;
-      disabled?: boolean;
-      href?: string;
-      danger?: boolean;
-    }
-  | { type: "checkbox"; label: string; value: string; checked?: boolean; disabled?: boolean }
-  | { type: "radio"; label: string; value: string; group: string; disabled?: boolean }
-  | { type: "separator" }
-  | { type: "label"; label: string }
-  | { type: "sub"; label: string; items: BlessMenuItem[]; disabled?: boolean };
+export type { BlessMenuItem } from "@blessing-ui/core/helpers/menu";
 
 export const menubarKey: InjectionKey<{
   register: (id: string, open: () => void, close: () => void) => void;

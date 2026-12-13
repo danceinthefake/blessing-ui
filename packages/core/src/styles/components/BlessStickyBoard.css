@@ -1,0 +1,84 @@
+.bless-sticky {
+  display: grid;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-sticky__add {
+  justify-self: start;
+  padding: var(--bless-space-1) var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-sticky__board {
+  position: relative;
+  overflow: hidden;
+  border: var(--bless-border-width) dashed var(--bless-color-border);
+  background:
+    radial-gradient(circle, var(--bless-color-border) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--bless-color-surface-2);
+}
+/* the notes keep a light paper color in both themes, with dark text on it */
+.bless-sticky__note {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  inline-size: 160px;
+  block-size: 140px;
+  box-shadow: 3px 3px 0 color-mix(in srgb, #000 25%, transparent);
+  background: var(--_paper);
+  color: var(--bless-color-on-light);
+  --_paper: #fbe98a;
+}
+.bless-sticky__note.is-pink {
+  --_paper: #f9c7d6;
+}
+.bless-sticky__note.is-blue {
+  --_paper: #c5def5;
+}
+.bless-sticky__note.is-green {
+  --_paper: #cbeac0;
+}
+.bless-sticky__bar {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+}
+.bless-sticky__handle {
+  flex: 1;
+  cursor: grab;
+  text-align: start;
+  touch-action: none;
+}
+.bless-sticky__handle,
+.bless-sticky__tool {
+  min-block-size: 1.5rem;
+  padding: 0 var(--bless-space-1);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.bless-sticky__tool {
+  cursor: pointer;
+}
+.bless-sticky__handle:focus-visible,
+.bless-sticky__tool:focus-visible,
+.bless-sticky__add:focus-visible,
+.bless-sticky__text:focus-visible {
+  outline: 2px solid var(--bless-color-text);
+  outline-offset: -2px;
+}
+.bless-sticky__text {
+  flex: 1;
+  padding: var(--bless-space-1) var(--bless-space-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  resize: none;
+}

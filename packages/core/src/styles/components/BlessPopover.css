@@ -1,0 +1,72 @@
+.bless-popover__anchor {
+  display: inline-flex;
+}
+.bless-popover {
+  border-radius: var(--bless-radius);
+  position: fixed;
+  inset: unset;
+  margin: 0;
+  overflow: visible; /* UA [popover] sets overflow:auto, which would clip the accent edge */
+  container-type: anchored; /* the accent edge asks it which way CSS flipped the panel */
+  padding: var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: var(--bless-color-text);
+  box-shadow: var(--bless-shadow-plate);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  line-height: var(--bless-leading-normal);
+  max-width: min(320px, calc(100vw - 16px));
+}
+.bless-popover:popover-open {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}
+.bless-popover__title {
+  display: block;
+  margin-bottom: var(--bless-space-2);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wider);
+  text-transform: var(--bless-label-case);
+}
+/* skewed accent edge on the side facing the anchor; with `arrow` it slides to point at the trigger */
+.bless-popover::before {
+  content: "";
+  position: absolute;
+  background: var(--bless-color-accent);
+  transform: skewX(var(--bless-skew));
+}
+.bless-popover--bottom::before {
+  top: -1px;
+  left: 12px;
+  width: 32px;
+  height: 3px;
+}
+.bless-popover--top::before {
+  bottom: -1px;
+  left: 12px;
+  width: 32px;
+  height: 3px;
+}
+.bless-popover--right::before {
+  left: -1px;
+  top: 12px;
+  width: 3px;
+  height: 32px;
+  transform: none;
+}
+.bless-popover--left::before {
+  right: -1px;
+  top: 12px;
+  width: 3px;
+  height: 32px;
+  transform: none;
+}
+.bless-popover--arrow.bless-popover--bottom::before,
+.bless-popover--arrow.bless-popover--top::before {
+  left: calc(var(--_ax) - 16px);
+}
+.bless-popover--arrow.bless-popover--left::before,
+.bless-popover--arrow.bless-popover--right::before {
+  top: calc(var(--_ay) - 16px);
+}

@@ -1,0 +1,45 @@
+.bless-scenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-scenes__scene {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 2px;
+  min-block-size: 5.5rem;
+  padding: var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.bless-scenes__scene:hover {
+  border-color: var(--bless-color-text);
+}
+/* the running scene is filled with the text color: a strong change, not a tint */
+.bless-scenes__scene[aria-pressed="true"] {
+  border-color: var(--bless-color-text);
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.bless-scenes__scene:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-scenes__icon {
+  font-size: var(--bless-text-lg);
+}
+.bless-scenes__name {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-scenes__desc {
+  font-size: var(--bless-text-xs);
+  opacity: 0.85;
+}

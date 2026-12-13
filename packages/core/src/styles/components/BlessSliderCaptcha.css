@@ -1,0 +1,92 @@
+.bless-captcha {
+  position: relative;
+  max-width: 360px;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-captcha__stage {
+  position: relative;
+  overflow: hidden;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background-color: var(--bless-color-surface);
+  background-image: conic-gradient(
+    var(--bless-color-border) 25%,
+    transparent 0 50%,
+    var(--bless-color-border) 0 75%,
+    transparent 0
+  );
+  background-size: 24px 24px;
+  user-select: none;
+}
+.bless-captcha__gap {
+  position: absolute;
+  background: color-mix(in srgb, var(--bless-color-text) 55%, transparent);
+  box-shadow: inset 0 0 0 2px var(--bless-color-bg);
+}
+.bless-captcha__piece {
+  position: absolute;
+  background-color: var(--bless-color-surface);
+  background-image: conic-gradient(
+    var(--bless-color-border) 25%,
+    transparent 0 50%,
+    var(--bless-color-border) 0 75%,
+    transparent 0
+  );
+  background-size: 24px 24px;
+  border: 2px solid var(--bless-color-bg);
+  outline: 1px solid var(--bless-color-text);
+  box-shadow: var(--bless-shadow-plate);
+  transition: left var(--bless-duration-slow) var(--bless-ease-out);
+}
+.bless-captcha__piece--drag {
+  transition: none;
+}
+.bless-captcha__track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  margin-top: var(--bless-space-2);
+  background: var(--bless-color-surface);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  color: var(--bless-color-text-muted);
+}
+.bless-captcha__handle {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 44px;
+  border: 0;
+  background: var(--bless-color-text);
+  color: var(--bless-color-on-text);
+  font: inherit;
+  cursor: grab;
+  touch-action: none;
+  transition:
+    left var(--bless-duration-slow) var(--bless-ease-out),
+    translate var(--bless-duration-slow) var(--bless-ease-out);
+}
+.bless-captcha__handle--drag {
+  cursor: grabbing;
+  transition: none;
+}
+.bless-captcha__handle:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-captcha--ok .bless-captcha__handle {
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+  cursor: default;
+}
+.bless-captcha--fail .bless-captcha__track {
+  border-color: var(--bless-color-danger-text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-captcha__piece,
+  .bless-captcha__handle {
+    transition: none;
+  }
+}

@@ -1,0 +1,126 @@
+.bless-queue {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-queue__now {
+  display: grid;
+  gap: var(--bless-space-1);
+}
+.bless-queue__label {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+}
+.bless-queue__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--bless-space-2);
+}
+.bless-queue__total {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bless-queue__clear {
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--bless-text-xs);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bless-queue__empty {
+  margin: 0;
+  color: var(--bless-color-text-muted);
+}
+.bless-queue__track {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--bless-space-3);
+  min-inline-size: 0;
+}
+.bless-queue__track.is-now {
+  padding: var(--bless-space-2);
+  background: color-mix(in srgb, var(--bless-color-accent) 10%, var(--bless-color-bg));
+}
+/* gray text is too faint on the tint */
+.is-now .bless-queue__artist {
+  color: var(--bless-color-text);
+}
+.bless-queue__art {
+  position: relative;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--bless-color-surface-2);
+  color: inherit;
+}
+button.bless-queue__art {
+  cursor: pointer;
+}
+.bless-queue__art img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.bless-queue__playmark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  opacity: 0;
+}
+.bless-queue__art:hover .bless-queue__playmark,
+.bless-queue__art:focus-visible .bless-queue__playmark {
+  opacity: 1;
+}
+.bless-queue__text {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+}
+.bless-queue__title,
+.bless-queue__artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bless-queue__title {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-queue__artist {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-queue__time {
+  font-size: var(--bless-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.bless-queue__x {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 0;
+  background: none;
+  color: var(--bless-color-text-muted);
+  cursor: pointer;
+}
+.bless-queue__art:focus-visible,
+.bless-queue__x:focus-visible,
+.bless-queue__clear:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}

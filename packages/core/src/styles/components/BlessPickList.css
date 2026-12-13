@@ -1,0 +1,50 @@
+.bless-picklist {
+  display: flex;
+  gap: var(--bless-space-3);
+  align-items: stretch;
+  font-family: var(--bless-font-sans);
+}
+.bless-picklist__col {
+  border-radius: var(--bless-radius);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-1);
+  flex: 1;
+  min-width: 0;
+}
+.bless-picklist__col .bless-listbox {
+  flex: 1;
+}
+.bless-picklist__title {
+  font-size: var(--bless-text-2xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wider);
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+}
+.bless-picklist__btns {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--bless-space-1);
+}
+/* the arrows point at the list they move to: mirrored in RTL, down/up when the lists stack */
+.bless-picklist__arrow {
+  display: inline-block;
+}
+[dir="rtl"] .bless-picklist__arrow {
+  transform: scaleX(-1);
+}
+@media (max-width: 800px) {
+  .bless-picklist {
+    flex-direction: column;
+  }
+  .bless-picklist__arrow,
+  [dir="rtl"] .bless-picklist__arrow {
+    transform: rotate(90deg);
+  }
+  .bless-picklist__btns {
+    flex-direction: row;
+    justify-content: center;
+  }
+}

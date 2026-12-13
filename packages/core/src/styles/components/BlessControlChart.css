@@ -1,0 +1,70 @@
+.bless-spc {
+  display: grid;
+  gap: var(--bless-space-2);
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-spc__box svg {
+  display: block;
+}
+.bless-spc__grid {
+  stroke: var(--bless-color-border);
+  stroke-opacity: 0.5;
+}
+.bless-spc__tick,
+.bless-spc__name {
+  fill: var(--bless-color-text);
+  font-size: 11px;
+  dominant-baseline: middle;
+  font-variant-numeric: tabular-nums;
+}
+.bless-spc__tick {
+  text-anchor: end;
+}
+/* the limits are dashed and the mean is solid, so the lines differ by more than color */
+.bless-spc__limit {
+  stroke: var(--bless-color-danger);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.bless-spc__limit.is-center {
+  stroke: var(--bless-color-text);
+  stroke-dasharray: none;
+}
+.bless-spc__path {
+  fill: none;
+  stroke: var(--bless-color-chart-1);
+  stroke-width: 2;
+}
+.bless-spc__point {
+  fill: var(--bless-color-bg);
+  stroke: var(--bless-color-chart-1);
+  stroke-width: 2;
+}
+.bless-spc__point.is-out {
+  fill: var(--bless-color-danger);
+  stroke: var(--bless-color-danger);
+}
+.bless-spc__caption {
+  display: grid;
+  gap: 2px;
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-spc__caption.is-bad {
+  color: var(--bless-color-danger-text);
+}
+.bless-spc__limits {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-normal);
+  color: var(--bless-color-text);
+  font-variant-numeric: tabular-nums;
+}
+.bless-spc__path {
+  stroke-dasharray: 1;
+  animation: bless-draw var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}
+.bless-spc__box {
+  min-inline-size: 0; /* in a grid, do not keep the width of the first measure */
+}

@@ -1,0 +1,126 @@
+.bless-annot {
+  position: relative;
+  display: grid;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-annot__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-1);
+}
+.bless-annot__stage {
+  position: relative;
+  line-height: 0;
+  user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+  outline: none;
+}
+.bless-annot__stage--select,
+.bless-annot__stage--ro {
+  cursor: default;
+}
+.bless-annot__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.bless-annot__mark {
+  position: absolute;
+  box-sizing: border-box;
+  line-height: 1;
+  cursor: move;
+}
+.bless-annot__mark--box {
+  border: 2px solid var(--bless-color-accent);
+  background: color-mix(in srgb, var(--bless-color-accent) 14%, transparent);
+}
+.bless-annot__mark--pin {
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  background: var(--bless-color-accent);
+  border: 2px solid var(--bless-color-bg);
+}
+.bless-annot__mark--sel {
+  outline: 2px solid var(--bless-color-text);
+  outline-offset: 2px;
+}
+.bless-annot__mark:focus-visible {
+  outline: 3px solid var(--bless-color-text);
+  outline-offset: 2px;
+}
+.bless-annot__mark--draft {
+  border-style: dashed;
+  pointer-events: none;
+}
+.bless-annot__num {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  min-width: 18px;
+  padding: 2px 4px;
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+  font-size: var(--bless-text-xs);
+  text-align: center;
+}
+.bless-annot__mark--pin .bless-annot__num {
+  position: static;
+  display: block;
+  padding: 0;
+  background: none;
+  line-height: 16px;
+}
+.bless-annot__handle {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  background: var(--bless-color-bg);
+  border: 2px solid var(--bless-color-accent);
+  cursor: nwse-resize;
+}
+.bless-annot__field {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-annot__input {
+  flex: 1;
+  min-height: 32px;
+  padding: var(--bless-space-1) var(--bless-space-2);
+  background: var(--bless-color-bg);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  color: inherit;
+  font: inherit;
+}
+.bless-annot__input:focus-visible,
+.bless-annot__item:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-annot__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-annot__item {
+  padding: 2px var(--bless-space-2);
+  background: var(--bless-color-surface);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-annot__item[aria-pressed="true"] {
+  border-color: var(--bless-color-accent);
+}

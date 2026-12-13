@@ -1,1 +1,2 @@
-export { CORE_PHASE } from "@blessing-ui/core";
+export { labelsId } from "@blessing-ui/core/locales/id";
+export type { BlessLabelsFull, BlessLabelPack } from "@blessing-ui/core/locales/types";

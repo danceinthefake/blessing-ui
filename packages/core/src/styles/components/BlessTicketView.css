@@ -1,0 +1,137 @@
+.bless-tkview {
+  display: grid;
+  gap: var(--bless-space-4);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-tkview__head {
+  display: grid;
+  gap: var(--bless-space-1);
+}
+.bless-tkview__number {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+/* two classes, so the heading styles of a host page do not win */
+.bless-tkview .bless-tkview__subject {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--bless-text-lg);
+  line-height: var(--bless-leading-tight);
+}
+.bless-tkview__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-2) var(--bless-space-4);
+  font-size: var(--bless-text-xs);
+}
+.bless-tkview__prio {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-tkview__prio.is-urgent {
+  color: var(--bless-color-danger-text);
+}
+.bless-tkview__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-tkview__status select,
+.bless-tkview__reply textarea {
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+}
+.bless-tkview__status select {
+  min-block-size: 2rem;
+  padding: 0 var(--bless-space-2);
+}
+.bless-tkview__thread {
+  display: grid;
+  gap: var(--bless-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the space sits on a div, so a list reset of the host page keeps it */
+.bless-tkview__box {
+  display: grid;
+  gap: var(--bless-space-1);
+  padding: var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.is-agent > .bless-tkview__box {
+  border-inline-start: 4px solid var(--bless-color-text);
+}
+/* an internal note is dashed, tinted, and named; it must never look like a reply */
+.is-note > .bless-tkview__box {
+  border: 2px dashed var(--bless-color-text);
+  background: var(--bless-color-surface-2);
+}
+.bless-tkview__from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-tkview__tag {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-tkview__time {
+  margin-inline-start: auto;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text);
+}
+.bless-tkview__body {
+  margin: 0;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.bless-tkview__reply {
+  display: grid;
+  justify-items: start;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-tkview__reply.is-note {
+  border: 2px dashed var(--bless-color-text);
+}
+.bless-tkview__modes {
+  display: flex;
+  gap: var(--bless-space-4);
+}
+.bless-tkview__modes input {
+  accent-color: var(--bless-color-accent);
+}
+.bless-tkview__modes label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+  cursor: pointer;
+}
+.bless-tkview__reply textarea {
+  inline-size: 100%;
+  padding: var(--bless-space-2);
+  resize: vertical;
+}
+.bless-tkview__hint {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-tkview__status select:focus-visible,
+.bless-tkview__reply textarea:focus-visible,
+.bless-tkview__modes input:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-tkview {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

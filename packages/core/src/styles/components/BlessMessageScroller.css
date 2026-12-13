@@ -1,0 +1,35 @@
+.bless-message-scroller {
+  position: relative;
+  height: var(--_h);
+}
+.bless-message-scroller__viewport {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bless-color-text-muted) transparent;
+}
+.bless-message-scroller__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-3);
+  overflow-anchor: none;
+}
+.bless-message-scroller__jump {
+  border-radius: var(--bless-radius-petal);
+  position: absolute;
+  bottom: var(--bless-space-3);
+  inset-inline: 0;
+  width: max-content;
+  margin-inline: auto; /* centred without a physical translate, so it stays centred in RTL */
+  box-shadow: var(--bless-shadow-plate);
+}
+.bless-message-scroller__fade-enter-active,
+.bless-message-scroller__fade-leave-active {
+  transition: opacity var(--bless-duration-base);
+}
+.bless-message-scroller__fade-enter-from,
+.bless-message-scroller__fade-leave-to {
+  opacity: 0;
+}

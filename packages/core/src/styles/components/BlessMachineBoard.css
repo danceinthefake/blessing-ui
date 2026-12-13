@@ -1,0 +1,74 @@
+.bless-machines {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-machines__summary {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-machines__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--bless-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-machines__tile {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: var(--bless-space-3);
+  border: 2px solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.bless-machines__tile:focus-visible {
+  outline: 3px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-machines__name {
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-machines__state {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-machines__job,
+.bless-machines__reading {
+  font-size: var(--bless-text-xs);
+}
+.bless-machines__reading {
+  font-variant-numeric: tabular-nums;
+}
+/* each state has a mark, a word, and an edge; down is the loudest */
+.bless-machines__tile.is-running {
+  border-inline-start: 6px solid var(--bless-color-success);
+}
+.bless-machines__tile.is-idle {
+  border-style: dashed;
+}
+.bless-machines__tile.is-setup {
+  border-inline-start: 6px solid var(--bless-color-warning);
+}
+.bless-machines__tile.is-down {
+  border: 3px solid var(--bless-color-danger);
+  background: color-mix(in srgb, var(--bless-color-danger) 10%, var(--bless-color-bg));
+}
+/* red text is too faint on the red tint; the frame and the mark carry the alarm */
+.bless-machines__tile.is-down .bless-machines__state {
+  color: var(--bless-color-text);
+  text-transform: var(--bless-label-case);
+}
+.bless-machines__tile.is-offline {
+  border-style: dotted;
+  color: var(--bless-color-text-muted);
+}

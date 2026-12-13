@@ -1,0 +1,146 @@
+.bless-files {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-files button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-files button:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-files__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-files__path ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-files__path li + li::before {
+  content: "/";
+  padding-inline: var(--bless-space-2);
+  color: var(--bless-color-text-muted);
+}
+.bless-files__path button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+}
+.bless-files__path [aria-current] {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-files__views {
+  display: flex;
+}
+.bless-files__views button {
+  min-block-size: 2.25rem;
+  padding: 0 var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+}
+.bless-files__views button:first-child {
+  border-start-start-radius: var(--bless-radius-plate);
+  border-end-start-radius: var(--bless-radius-plate);
+}
+.bless-files__views button:last-child {
+  border-start-end-radius: var(--bless-radius-plate);
+  border-end-end-radius: var(--bless-radius-plate);
+}
+.bless-files__views button + button {
+  border-inline-start: 0;
+}
+.bless-files__views button[aria-pressed="true"] {
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.bless-files__count {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+}
+.bless-files__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: var(--bless-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-files__tile {
+  display: grid;
+  justify-items: center;
+  gap: var(--bless-space-1);
+  inline-size: 100%;
+  block-size: 100%;
+  padding: var(--bless-space-3) var(--bless-space-2);
+  border-radius: var(--bless-radius-plate);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  text-align: center;
+}
+.bless-files__tile:hover {
+  background: var(--bless-color-surface-2);
+}
+.bless-files__icon {
+  inline-size: 3rem;
+}
+.bless-files__icon .is-folder {
+  fill: var(--bless-color-accent);
+}
+.bless-files__icon .is-file {
+  fill: var(--bless-color-bg);
+  stroke: var(--bless-color-text);
+  stroke-width: 2;
+}
+.bless-files__icon text {
+  fill: var(--bless-color-text);
+  font-size: 9px;
+  font-weight: 700;
+}
+.bless-files__name {
+  overflow-wrap: anywhere;
+}
+.bless-files__meta {
+  font-size: var(--bless-text-xs);
+}
+.bless-files__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.bless-files__table :is(th, td) {
+  padding: var(--bless-space-2);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+.bless-files__table thead th {
+  font-size: var(--bless-text-xs);
+}
+.bless-files__table tbody th {
+  font-weight: var(--bless-font-weight-normal);
+}
+.bless-files__table tbody th button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+.bless-files__table .is-num {
+  text-align: end;
+}
+.bless-files__mark {
+  display: inline-block;
+  inline-size: 1em;
+}

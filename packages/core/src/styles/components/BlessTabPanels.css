@@ -1,0 +1,42 @@
+.bless-tabpanels {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.bless-tabpanels__panel {
+  transform: translateX(var(--_x));
+  transition: transform var(--bless-duration-fast);
+}
+.bless-tabpanels-next-enter-active,
+.bless-tabpanels-next-leave-active,
+.bless-tabpanels-prev-enter-active,
+.bless-tabpanels-prev-leave-active {
+  transition:
+    transform var(--bless-duration-base) var(--bless-ease-out),
+    opacity var(--bless-duration-base);
+}
+.bless-tabpanels-next-enter-from {
+  transform: translateX(24px);
+  opacity: 0;
+}
+.bless-tabpanels-next-leave-to {
+  transform: translateX(-24px);
+  opacity: 0;
+}
+.bless-tabpanels-prev-enter-from {
+  transform: translateX(-24px);
+  opacity: 0;
+}
+.bless-tabpanels-prev-leave-to {
+  transform: translateX(24px);
+  opacity: 0;
+}
+/* the next panel comes from the inline end, which is the left in RTL */
+[dir="rtl"] .bless-tabpanels-next-enter-from,
+[dir="rtl"] .bless-tabpanels-prev-leave-to {
+  transform: translateX(-24px);
+}
+[dir="rtl"] .bless-tabpanels-next-leave-to,
+[dir="rtl"] .bless-tabpanels-prev-enter-from {
+  transform: translateX(24px);
+}

@@ -1,0 +1,86 @@
+.bless-gauge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bless-space-1);
+  width: 100%;
+  max-width: 240px;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-gauge--linear {
+  align-items: stretch;
+  max-width: 320px;
+}
+.bless-gauge__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.bless-gauge__track,
+.bless-gauge__band {
+  fill: none;
+  stroke-width: 14;
+}
+.bless-gauge__track {
+  stroke: var(--bless-color-border);
+}
+.bless-gauge__band {
+  opacity: 0.85;
+}
+.bless-gauge__needle {
+  stroke: var(--bless-color-text);
+  stroke-width: 5;
+  stroke-linecap: butt;
+}
+.bless-gauge__bar {
+  position: relative;
+  height: 14px;
+  background: var(--bless-color-border);
+}
+.bless-gauge__seg {
+  position: absolute;
+  inset-block: 0;
+  opacity: 0.85;
+}
+.bless-gauge__mark {
+  position: absolute;
+  inset-block: -4px;
+  width: 4px;
+  translate: -50% 0;
+  background: var(--bless-color-text);
+  outline: 1px solid var(--bless-color-bg);
+}
+.bless-gauge__read {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+.bless-gauge--arc .bless-gauge__read {
+  margin-top: calc(var(--bless-space-8) * -1);
+}
+.bless-gauge__value {
+  font-size: var(--bless-text-xl);
+  font-variant-numeric: tabular-nums;
+}
+.bless-gauge__label {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-gauge__bar {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  --_gx: var(--bless-grow);
+  --_gy: 1;
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}
+.bless-gauge__bar:dir(rtl) {
+  transform-origin: 100% 50%;
+}
+/* the chart opens out from its middle */
+.bless-gauge__svg {
+  --_gx: calc(0.6 + 0.4 * var(--bless-grow));
+  --_gy: var(--_gx);
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}

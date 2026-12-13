@@ -1,0 +1,73 @@
+.bless-thermo {
+  display: grid;
+  justify-items: center;
+  gap: var(--bless-space-3);
+  max-inline-size: 20rem;
+  padding: var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-thermo__dial {
+  display: grid;
+  justify-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-thermo__now {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bless-thermo__nudge {
+  display: flex;
+  gap: var(--bless-space-2);
+}
+.bless-thermo__nudge button {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  font-size: var(--bless-text-lg);
+  cursor: pointer;
+}
+.bless-thermo__nudge button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.bless-thermo__status {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-thermo__modes {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-thermo__mode {
+  position: relative;
+  cursor: pointer;
+}
+.bless-thermo__mode input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.bless-thermo__mode span {
+  display: block;
+  padding: var(--bless-space-1) var(--bless-space-3);
+}
+.bless-thermo__mode:has(:checked) span {
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-thermo__mode:has(:focus-visible),
+.bless-thermo__nudge button:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,73 @@
+.bless-treemap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-treemap__path {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-treemap__crumb {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bless-color-accent-text);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bless-treemap__here {
+  font-weight: var(--bless-font-weight-bold, 700);
+}
+.bless-treemap__box {
+  position: relative;
+  overflow: hidden;
+}
+.bless-treemap__tile {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2px;
+  margin: 0;
+  padding: var(--bless-space-2);
+  border: 1px solid var(--bless-color-bg);
+  background: color-mix(in srgb, var(--_c) 24%, var(--bless-color-surface));
+  color: var(--bless-color-text);
+  font: inherit;
+  text-align: start;
+  overflow: hidden;
+  cursor: default;
+}
+.bless-treemap__tile--group {
+  cursor: pointer;
+  box-shadow: inset 3px 0 0 var(--_c);
+}
+.bless-treemap__tile:hover {
+  background: color-mix(in srgb, var(--_c) 38%, var(--bless-color-surface));
+}
+.bless-treemap__tile:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+  z-index: 1;
+}
+.bless-treemap__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--bless-font-weight-bold, 700);
+}
+.bless-treemap__value {
+  font-size: var(--bless-text-xs);
+}
+.bless-treemap__box {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

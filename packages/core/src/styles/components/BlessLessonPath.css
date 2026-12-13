@@ -1,0 +1,83 @@
+.bless-path {
+  display: grid;
+  gap: var(--bless-space-3);
+  max-inline-size: 26rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-path__progress {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-path__list {
+  display: grid;
+  gap: var(--bless-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the nodes swing left and right, so the list reads as a path */
+.bless-path__item {
+  position: relative;
+  display: flex;
+}
+/* the swing is a margin on the button, so a list reset of the host page does not remove it */
+.is-right > .bless-path__node {
+  margin-inline-start: 22%;
+}
+.is-left > .bless-path__node {
+  margin-inline-start: 11%;
+}
+.bless-path__node {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.bless-path__node:disabled {
+  cursor: not-allowed;
+}
+.bless-path__node:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 4px;
+}
+.bless-path__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border: 3px solid var(--bless-color-border);
+  border-radius: 50%;
+  background: var(--bless-color-surface-2);
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+}
+.is-done .bless-path__mark {
+  border-color: var(--bless-color-text);
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.is-current .bless-path__mark {
+  border-color: var(--bless-color-accent);
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bless-color-accent) 30%, transparent);
+}
+.bless-path__text {
+  display: grid;
+}
+.bless-path__meta {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.is-locked .bless-path__text strong {
+  color: var(--bless-color-text-muted);
+}

@@ -1,0 +1,47 @@
+.bless-apikey {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-1);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-apikey__name {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-apikey__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-apikey__value {
+  flex: 1;
+  min-inline-size: 12rem;
+  padding: var(--bless-space-2) var(--bless-space-3);
+  overflow: hidden;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-surface-2);
+  font-family: var(--bless-font-mono);
+  font-size: var(--bless-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* a shown key can be read in full, so it wraps */
+.bless-apikey__value.is-shown {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.bless-apikey__row svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bless-apikey__meta {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}

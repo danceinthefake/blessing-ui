@@ -1,0 +1,88 @@
+.bless-actionsheet__list {
+  display: flex;
+  flex-direction: column;
+}
+.bless-actionsheet__list--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--bless-space-2);
+}
+.bless-actionsheet__item {
+  border-radius: var(--bless-radius);
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border: 0;
+  background: none;
+  color: var(--bless-color-text);
+  font: inherit;
+  font-family: var(--bless-font-sans);
+  text-align: start;
+  cursor: pointer;
+}
+.bless-actionsheet__list--grid .bless-actionsheet__item {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--bless-space-1);
+  text-align: center;
+  background: var(--bless-color-surface);
+}
+.bless-actionsheet__item + .bless-actionsheet__item {
+  border-top: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-actionsheet__list--grid .bless-actionsheet__item + .bless-actionsheet__item {
+  border-top: 0;
+}
+.bless-actionsheet__item:hover:not(:disabled) {
+  background: var(--bless-color-surface);
+}
+.bless-actionsheet__item:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+}
+.bless-actionsheet__item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bless-actionsheet__item--danger {
+  color: var(--bless-color-danger-text);
+}
+.bless-actionsheet__icon {
+  width: 1.5em;
+  font-size: var(--bless-text-md);
+  text-align: center;
+}
+.bless-actionsheet__text {
+  display: flex;
+  flex-direction: column;
+}
+.bless-actionsheet__label {
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+}
+.bless-actionsheet__desc {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-actionsheet__cancel {
+  width: 100%;
+  padding: var(--bless-space-3);
+  border: 0;
+  background: var(--bless-color-surface);
+  color: var(--bless-color-text);
+  font: inherit;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+  cursor: pointer;
+  transform: skewX(var(--bless-skew));
+}
+.bless-actionsheet__cancel:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+}

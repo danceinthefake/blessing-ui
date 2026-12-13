@@ -1,0 +1,28 @@
+.bless-slope__col {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-slope__line line {
+  stroke: var(--_c);
+  stroke-width: 2.5;
+}
+/* a fall is dashed, so the direction does not rest on the color */
+.bless-slope__line.is-down line {
+  stroke-dasharray: 5 4;
+}
+.bless-slope__line circle {
+  fill: var(--_c);
+}
+.bless-slope__name {
+  fill: var(--bless-color-text);
+}
+.bless-slope svg:has(.bless-slope__line:hover) .bless-slope__line:not(:hover) {
+  opacity: 0.25;
+}
+.bless-slope__line {
+  transition: opacity var(--bless-duration-fast) var(--bless-ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-slope__line {
+    transition: none;
+  }
+}

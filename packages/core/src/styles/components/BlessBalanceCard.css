@@ -1,0 +1,59 @@
+.bless-balance {
+  display: grid;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-4);
+  border-radius: var(--bless-radius);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-balance__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+}
+.bless-balance__label {
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-balance__eye {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.bless-balance__eye:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-balance__amount {
+  margin: 0;
+  font-size: var(--bless-text-xl);
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--bless-leading-tight);
+}
+.bless-balance__change {
+  margin: 0;
+  font-size: var(--bless-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+/* the sign and the word carry the direction; the color only repeats it */
+.bless-balance__change.is-down {
+  color: var(--bless-color-danger-text);
+}
+.bless-balance__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-2);
+  margin-block-start: var(--bless-space-2);
+}
+.bless-balance {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

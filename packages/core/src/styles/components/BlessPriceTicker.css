@@ -1,0 +1,26 @@
+.bless-ticker {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.bless-ticker__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--bless-space-2);
+  padding-inline: var(--bless-space-4);
+  border-inline-end: var(--bless-border-width) solid var(--bless-color-border);
+  white-space: nowrap;
+}
+.bless-ticker__change {
+  font-size: var(--bless-text-xs);
+}
+/* the arrow and the sign carry the direction; the color only repeats it */
+.bless-ticker__change.is-down {
+  color: var(--bless-color-danger-text);
+}
+.bless-ticker__change.is-up {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-ticker {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

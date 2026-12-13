@@ -1,0 +1,83 @@
+.bless-vitals {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-vitals__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--bless-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-vitals__card {
+  display: grid;
+  align-content: start;
+  gap: var(--bless-space-1);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+/* the space sits on the children, so a list reset of the host page keeps it */
+.bless-vitals__card > * {
+  margin-inline: var(--bless-space-3);
+}
+.bless-vitals__card > :first-child {
+  margin-block-start: var(--bless-space-3);
+}
+.bless-vitals__card > :last-child {
+  margin-block-end: var(--bless-space-3);
+}
+/* out of range: a thick edge, a mark, and a word; the color only repeats them */
+.bless-vitals__card.is-low,
+.bless-vitals__card.is-high {
+  border: 2px solid var(--bless-color-danger);
+}
+.bless-vitals__label {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-vitals__value {
+  font-size: var(--bless-text-xl);
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--bless-leading-tight);
+}
+.bless-vitals__unit {
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-normal);
+  color: var(--bless-color-text-muted);
+}
+.bless-vitals__state {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.is-low .bless-vitals__state,
+.is-high .bless-vitals__state {
+  color: var(--bless-color-danger-text);
+}
+.bless-vitals__bar {
+  position: relative;
+  block-size: 6px;
+  margin-block: var(--bless-space-1);
+  background: var(--bless-color-surface-2);
+}
+.bless-vitals__band {
+  position: absolute;
+  inset-block: 0;
+  background: color-mix(in srgb, var(--bless-color-success) 45%, var(--bless-color-surface-2));
+}
+.bless-vitals__dot {
+  position: absolute;
+  inset-block-start: -4px;
+  inline-size: 4px;
+  block-size: 14px;
+  margin-inline-start: -2px;
+  background: var(--bless-color-text);
+}
+.bless-vitals__meta {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-vitals {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

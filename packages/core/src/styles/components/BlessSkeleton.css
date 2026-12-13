@@ -1,0 +1,26 @@
+/* a flat plate that breathes — no shimmer sweep, nothing glossy */
+.bless-skeleton {
+  border-radius: var(--bless-radius-plate);
+  display: block;
+  background: var(--bless-color-border); /* surface on bg all but vanished mid-pulse */
+  animation: bless-skeleton-pulse 1.6s var(--bless-ease-in-out) infinite;
+  transform: skewX(var(--bless-skew));
+}
+.bless-skeleton--avatar {
+  border-radius: var(--bless-radius-petal);
+  transform: none;
+}
+.bless-skeleton-lines {
+  display: grid;
+  gap: var(--bless-space-2);
+}
+@keyframes bless-skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-skeleton {
+    animation: none;
+  }
+}

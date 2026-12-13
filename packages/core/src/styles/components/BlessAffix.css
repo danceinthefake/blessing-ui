@@ -1,0 +1,9 @@
+.bless-affix {
+  position: sticky;
+  z-index: var(--bless-z-nav);
+}
+.bless-affix__probe {
+  height: 1px;
+  margin-block-end: -1px;
+  pointer-events: none;
+}

@@ -1,0 +1,60 @@
+.bless-tooltip__anchor {
+  display: inline-flex;
+}
+/* a span, so a tooltip can sit in a paragraph; while open it is a box */
+.bless-tooltip:popover-open {
+  display: block;
+}
+.bless-tooltip {
+  border-radius: var(--bless-radius-plate);
+  position: fixed;
+  inset: unset;
+  margin: 0;
+  box-shadow: var(--bless-shadow-plate);
+  overflow: visible; /* UA [popover] sets overflow:auto, which would clip the arrow */
+  container-type: anchored; /* the arrow asks it which way CSS flipped the tip */
+  padding: var(--bless-space-1) var(--bless-space-3);
+  border: 0;
+  background: var(--bless-color-text);
+  color: var(--bless-color-on-text);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  line-height: var(--bless-leading-tight);
+  max-width: 240px;
+  white-space: normal; /* wrap inside max-width, also under a nowrap parent (a nav, a table cell) */
+  pointer-events: none;
+  transform: skewX(var(--bless-skew));
+}
+.bless-tooltip > :not(.bless-tooltip__arrow) {
+  display: inline-block;
+  transform: skewX(var(--bless-skew-counter));
+}
+.bless-tooltip:popover-open {
+  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
+}
+/* arrow: a small square rotated 45°, sitting on the edge that faces the anchor */
+.bless-tooltip__arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.bless-tooltip--top .bless-tooltip__arrow {
+  left: calc(var(--_ax) - 4px);
+  bottom: -6px;
+}
+.bless-tooltip--bottom .bless-tooltip__arrow {
+  left: calc(var(--_ax) - 4px);
+  top: -6px;
+}
+.bless-tooltip--left .bless-tooltip__arrow {
+  top: calc(var(--_ay) - 4px);
+  right: -6px;
+}
+.bless-tooltip--right .bless-tooltip__arrow {
+  top: calc(var(--_ay) - 4px);
+  left: -6px;
+}

@@ -1,0 +1,34 @@
+.bless-skew {
+  border-radius: var(--bless-radius-plate);
+  display: inline-block;
+  transform: skewX(var(--bless-skew));
+}
+.bless-skew__inner {
+  display: inline-block;
+  transform: skewX(var(--bless-skew-counter));
+}
+/* a standalone label: padding and type */
+.bless-skew--label {
+  padding: 2px var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  line-height: var(--bless-leading-normal);
+}
+.bless-skew--text {
+  background: var(--bless-color-text);
+  color: var(--bless-color-on-text);
+}
+.bless-skew--accent {
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+}
+.bless-skew--danger {
+  background: var(--bless-color-danger);
+  color: var(--bless-color-on-accent);
+}
+.bless-skew--surface {
+  background: var(--bless-color-surface);
+  color: var(--bless-color-text);
+}

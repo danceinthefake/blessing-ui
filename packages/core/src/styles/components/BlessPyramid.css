@@ -1,0 +1,70 @@
+.bless-pyramid {
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-pyramid__legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--bless-space-4);
+  margin-block-end: var(--bless-space-3);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-pyramid__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-pyramid__legend i {
+  inline-size: 10px;
+  block-size: 10px;
+}
+.bless-pyramid__legend .is-left,
+.is-left > .bless-pyramid__bar {
+  background: var(--_l);
+}
+.bless-pyramid__legend .is-right,
+.is-right > .bless-pyramid__bar {
+  background: var(--_r);
+}
+.bless-pyramid__rows {
+  display: grid;
+  gap: 3px;
+}
+.bless-pyramid__row {
+  display: grid;
+  grid-template-columns: 1fr var(--bless-pyramid-label, 4.5rem) 1fr;
+  align-items: center;
+  block-size: 1.5rem;
+}
+.bless-pyramid__side {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  block-size: 100%;
+}
+.bless-pyramid__side.is-left {
+  justify-content: flex-end;
+}
+/* the room left after the value text is the full scale */
+.bless-pyramid__bar {
+  flex: none;
+  inline-size: calc((100% - 3.5rem) * var(--_w));
+  block-size: 100%;
+}
+.bless-pyramid__value {
+  flex: none;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bless-pyramid__label {
+  font-size: var(--bless-text-xs);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.bless-pyramid__rows {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

@@ -1,0 +1,43 @@
+.bless-sankey {
+  position: relative;
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-sankey__svg {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+}
+.bless-sankey__link {
+  fill: var(--_c);
+  opacity: 0.3;
+  transition: opacity var(--bless-duration-fast) var(--bless-ease-out);
+}
+.bless-sankey__link:hover {
+  opacity: 0.6;
+}
+.bless-sankey__node {
+  fill: var(--_c);
+}
+.bless-sankey__label {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  fill: var(--bless-color-text);
+  paint-order: stroke;
+  stroke: var(--bless-color-bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.bless-sankey__value {
+  font-weight: var(--bless-font-weight-normal);
+  fill: var(--bless-color-text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-sankey__link {
+    transition: none;
+  }
+}
+.bless-sankey__svg {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

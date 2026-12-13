@@ -1,0 +1,133 @@
+.bless-attachment {
+  border-radius: var(--bless-radius);
+  --_m: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  max-width: 100%;
+  padding: var(--bless-space-2);
+  background: var(--bless-color-surface);
+  color: var(--bless-color-text);
+  font-family: var(--bless-font-sans);
+  text-decoration: none;
+  transition: opacity var(--bless-duration-slow) var(--bless-ease-in-out);
+}
+.bless-attachment--sm {
+  --_m: 32px;
+  padding: var(--bless-space-1);
+}
+.bless-attachment--link {
+  position: relative;
+}
+.bless-attachment__link {
+  color: inherit;
+  text-decoration: none;
+}
+.bless-attachment__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.bless-attachment--link:hover {
+  background: var(--bless-color-hover);
+}
+.bless-attachment--link:has(.bless-attachment__link:focus-visible) {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-attachment__link:focus-visible {
+  outline: 0;
+}
+.bless-attachment__actions {
+  position: relative;
+  z-index: 1;
+}
+.bless-attachment--error {
+  box-shadow: inset 0 0 0 var(--bless-border-width) var(--bless-color-danger);
+}
+.bless-attachment__media {
+  border-radius: var(--bless-radius-plate);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--_m);
+  height: var(--_m);
+  overflow: hidden;
+  background: var(--bless-color-bg);
+  transform: skewX(var(--bless-skew));
+}
+.bless-attachment__media > * {
+  transform: skewX(var(--bless-skew-counter));
+}
+.bless-attachment__img {
+  width: 120%;
+  height: 100%;
+  object-fit: cover;
+}
+.bless-attachment__ext {
+  font-size: var(--bless-text-2xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wider);
+  color: var(--bless-color-text-muted);
+}
+.bless-attachment__spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.bless-attachment--uploading .bless-attachment__img,
+.bless-attachment--uploading .bless-attachment__ext {
+  visibility: hidden; /* the spinner sits on top; faded text would just be illegible text */
+}
+.bless-attachment__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.bless-attachment__name {
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bless-attachment__desc {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-attachment--error .bless-attachment__desc {
+  color: var(--bless-color-danger-text);
+}
+.bless-attachment__progress {
+  margin-top: 2px;
+}
+.bless-attachment__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+  flex: none;
+}
+.bless-attachment__remove {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  color: var(--bless-color-text-muted);
+  font: inherit;
+  font-size: var(--bless-text-md);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
+    var(--bless-lean-transition);
+}
+.bless-attachment__remove:hover {
+  background: var(--bless-color-hover);
+  color: var(--bless-color-text);
+}
+.bless-attachment__remove:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}

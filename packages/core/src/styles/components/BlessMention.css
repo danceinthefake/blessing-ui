@@ -1,0 +1,38 @@
+.bless-mention {
+  position: relative;
+}
+.bless-mention__panel {
+  position: fixed;
+  inset: unset;
+  margin: 0;
+  padding: 0;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: var(--bless-color-text);
+  box-shadow: var(--bless-shadow-plate);
+}
+.bless-mention__list {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: var(--bless-space-1) 0;
+  scrollbar-width: thin;
+}
+.bless-mention__option {
+  display: flex;
+  align-items: baseline;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-2) var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  cursor: pointer;
+}
+.bless-mention__option small {
+  color: var(--bless-color-text-muted);
+  font-size: var(--bless-text-xs);
+}
+.bless-mention__option--active {
+  background: var(--bless-color-surface);
+}
+.bless-mention__panel:popover-open {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

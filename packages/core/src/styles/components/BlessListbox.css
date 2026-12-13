@@ -1,0 +1,57 @@
+.bless-listbox {
+  border-radius: var(--bless-radius);
+  --_row: 36px;
+  display: block;
+  max-height: calc(var(--_rows, 1000) * var(--_row));
+  overflow-y: auto;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+  scrollbar-width: thin;
+}
+.bless-listbox:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-listbox__option {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  min-height: var(--_row);
+  padding: 0 var(--bless-space-3);
+  cursor: pointer;
+}
+/* the active row is where the keys or the pointer are — only shown while they are there,
+   so a list at rest doesn't show a grey row that reads as a choice */
+.bless-listbox:is(:focus-visible, :hover) .bless-listbox__option--active {
+  background: var(--bless-color-surface);
+}
+.bless-listbox__option--selected {
+  color: var(--bless-color-accent-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-listbox__option--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bless-listbox__check {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  font-size: var(--bless-text-2xs);
+  line-height: 1;
+  transform: skewX(var(--bless-skew));
+}
+.bless-listbox__option--selected .bless-listbox__check {
+  border-color: var(--bless-color-accent-text);
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+}
+.bless-listbox--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}

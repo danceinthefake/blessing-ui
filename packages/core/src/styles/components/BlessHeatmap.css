@@ -1,0 +1,59 @@
+.bless-heatmap {
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-heatmap__scroll {
+  overflow-x: auto;
+  position: relative; /* hidden screen-reader text inside stays in the scroll box */
+}
+.bless-heatmap__table {
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: var(--bless-text-xs);
+}
+.bless-heatmap__table th {
+  padding: 0 var(--bless-space-1);
+  font-weight: var(--bless-font-weight-normal);
+  color: var(--bless-color-text-muted);
+  white-space: nowrap;
+}
+.bless-heatmap__table thead th {
+  text-align: center;
+}
+.bless-heatmap__table tbody th {
+  text-align: end;
+}
+.bless-heatmap__cell {
+  min-inline-size: 22px;
+  block-size: 22px;
+  padding: 0;
+  background: color-mix(in srgb, var(--_c) var(--_m), var(--bless-color-bg));
+}
+.bless-heatmap__cell--empty {
+  background: var(--bless-color-surface-2);
+}
+.bless-heatmap__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  margin-block-start: var(--bless-space-2);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bless-heatmap__ramp {
+  inline-size: 120px;
+  block-size: 8px;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--_c) 12%, var(--bless-color-bg)),
+    var(--_c)
+  );
+}
+[dir="rtl"] .bless-heatmap__ramp {
+  scale: -1 1;
+}
+.bless-heatmap__table {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

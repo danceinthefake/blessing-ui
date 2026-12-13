@@ -1,0 +1,67 @@
+.bless-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-1);
+  padding-bottom: var(--bless-space-2);
+  border-bottom: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-tabs__tab {
+  --_c: var(--bless-color-text);
+  margin: 0;
+  padding: var(--bless-space-2) var(--bless-space-4);
+  border: var(--bless-border-width) solid transparent;
+  border-radius: var(--bless-radius-pill);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  line-height: var(--bless-leading-none);
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+  cursor: pointer;
+  transform: none;
+  transition:
+    background var(--bless-duration-base) var(--bless-ease-out),
+    color var(--bless-duration-base) var(--bless-ease-out);
+}
+.bless-tabs__tab .bless-skew__inner {
+  transform: none;
+}
+.bless-tabs__tab.bless-skew--none {
+  background: transparent;
+}
+.bless-tabs__tab--accent {
+  --_c: var(--bless-color-accent);
+}
+.bless-tabs__tab--danger {
+  --_c: var(--bless-color-danger);
+}
+/* hover is attention, not a choice: calm surface wash + ink, zero opacity washout */
+.bless-tabs__tab:hover:not(:disabled, .bless-tabs__tab--active) {
+  background: var(--bless-color-hover);
+  color: var(--bless-color-text);
+}
+.bless-tabs__tab:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-tabs__tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bless-tabs__tab--active {
+  color: var(--bless-color-on-accent);
+}
+.bless-tabs__tab--text.bless-tabs__tab--active {
+  color: var(--bless-color-on-text);
+}
+.bless-tabs__panel {
+  padding: var(--bless-space-4) 0;
+}
+.bless-tabs__panel:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-tabs__panel {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

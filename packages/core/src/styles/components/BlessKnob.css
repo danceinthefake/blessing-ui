@@ -1,0 +1,81 @@
+.bless-knob {
+  --_s: 72px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bless-space-1);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-knob--sm {
+  --_s: 48px;
+}
+.bless-knob--lg {
+  --_s: 104px;
+}
+.bless-knob__dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--_s);
+  height: var(--_s);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--bless-color-bg) 62%, transparent 63%),
+    conic-gradient(
+      from var(--_start),
+      var(--bless-color-accent) 0 var(--_fill),
+      var(--bless-color-border) var(--_fill) var(--_sweep),
+      transparent var(--_sweep)
+    );
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.bless-knob__dial:active {
+  cursor: grabbing;
+}
+.bless-knob__hand {
+  position: absolute;
+  inset-inline-start: 50%;
+  top: 50%;
+  width: 2px;
+  height: 38%;
+  background: var(--bless-color-text);
+  transform-origin: 50% 0;
+  transform: translate(-50%, 0) rotate(calc(var(--_deg) - 180deg));
+  pointer-events: none;
+}
+.bless-knob__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.bless-knob__dial:has(.bless-knob__input:focus-visible) {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 3px;
+}
+.bless-knob__value {
+  position: absolute;
+  bottom: -2px;
+  font-size: var(--bless-text-2xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  color: var(--bless-color-text-muted);
+}
+.bless-knob__label {
+  font-size: var(--bless-text-xs);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+}
+.bless-knob--disabled {
+  opacity: 0.4;
+}
+.bless-knob--disabled .bless-knob__dial {
+  pointer-events: none;
+}

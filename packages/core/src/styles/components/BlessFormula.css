@@ -1,0 +1,72 @@
+.bless-formula {
+  display: grid;
+  gap: var(--bless-space-2);
+  max-width: 480px;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-formula__label {
+  font-weight: var(--bless-font-weight-bold, 700);
+}
+.bless-formula__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: var(--bless-space-1) var(--bless-space-3);
+  background: var(--bless-color-bg);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  color: var(--bless-color-text);
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.bless-formula__input:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-formula--bad .bless-formula__input {
+  border-color: var(--bless-color-danger);
+}
+.bless-formula__vars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-1);
+}
+.bless-formula__chip {
+  padding: 2px var(--bless-space-2);
+  background: var(--bless-color-surface);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  color: inherit;
+  font: inherit;
+  font-size: var(--bless-text-xs);
+  cursor: pointer;
+}
+.bless-formula__chip[aria-pressed="true"] {
+  border-color: var(--bless-color-accent);
+  color: var(--bless-color-accent-text);
+}
+.bless-formula__chip:focus-visible,
+.bless-formula__fix:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-formula__out {
+  min-height: 1.6em;
+  margin: 0;
+}
+.bless-formula__value {
+  font-weight: var(--bless-font-weight-bold, 700);
+}
+.bless-formula__error {
+  color: var(--bless-color-danger-text);
+}
+.bless-formula__fix {
+  margin-inline-start: var(--bless-space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bless-color-accent-text);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

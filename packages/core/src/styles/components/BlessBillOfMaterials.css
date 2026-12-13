@@ -1,0 +1,96 @@
+.bless-bom {
+  display: grid;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-bom__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+}
+.bless-bom__product {
+  font-size: var(--bless-text-md);
+}
+.bless-bom__count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  font-size: var(--bless-text-xs);
+}
+.bless-bom__count input {
+  inline-size: 5rem;
+  min-block-size: 2.25rem;
+  padding: 0 var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  font-size: var(--bless-text-sm);
+}
+.bless-bom__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  list-style: none;
+}
+.bless-bom__row {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto auto;
+  align-items: center;
+  gap: var(--bless-space-3);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  font-variant-numeric: tabular-nums;
+}
+/* the indent sits on the first cell, so a list reset of the host page keeps it */
+.bless-bom__row > :first-child {
+  margin-inline-start: calc(var(--bless-space-2) + var(--_depth) * 1.25rem);
+}
+.bless-bom__row > * {
+  margin-block: var(--bless-space-1);
+}
+.bless-bom__row > :last-child {
+  margin-inline-end: var(--bless-space-3);
+}
+.bless-bom__toggle {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.bless-bom__toggle:focus-visible,
+.bless-bom__count input:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-bom__leaf {
+  text-align: center;
+  color: var(--bless-color-text-muted);
+}
+.bless-bom__name {
+  min-inline-size: 0;
+}
+.bless-bom__sku {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-bom__per {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-bom__total {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-bom__cost {
+  margin: 0;
+  justify-self: end;
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+}

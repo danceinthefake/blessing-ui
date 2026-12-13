@@ -1,0 +1,92 @@
+.bless-instructions {
+  display: grid;
+  gap: var(--bless-space-3);
+  max-inline-size: 40rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-md);
+  color: var(--bless-color-text);
+}
+.bless-instructions__top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+  font-size: var(--bless-text-sm);
+}
+.bless-instructions__job {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-instructions__track {
+  display: flex;
+  gap: 3px;
+}
+.bless-instructions__track span {
+  flex: 1;
+  block-size: 6px;
+  background: var(--bless-color-surface-2);
+}
+.bless-instructions__track span.is-done {
+  background: var(--bless-color-text);
+}
+.bless-instructions__track span.is-now {
+  background: var(--bless-color-accent);
+}
+.bless-instructions__step {
+  display: grid;
+  gap: var(--bless-space-3);
+}
+/* two classes, so the heading styles of a host page do not win */
+.bless-instructions .bless-instructions__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--bless-text-xl);
+  line-height: var(--bless-leading-tight);
+}
+.bless-instructions__title:focus {
+  outline: none;
+}
+.bless-instructions__img {
+  inline-size: 100%;
+  max-block-size: 22rem;
+  object-fit: contain;
+  background: var(--bless-color-surface-2);
+}
+.bless-instructions__caution {
+  margin: 0;
+  padding: var(--bless-space-3);
+  border: 3px solid var(--bless-color-warning);
+  background: color-mix(in srgb, var(--bless-color-warning) 14%, var(--bless-color-bg));
+}
+.bless-instructions__body {
+  margin: 0;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.bless-instructions__nav {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--bless-space-3);
+}
+/* big targets for gloves */
+.bless-instructions__btn {
+  min-block-size: 3.5rem;
+  font-size: var(--bless-text-md);
+}
+button.bless-instructions__btn:not(.is-next) {
+  border: 2px solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+button.bless-instructions__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button.bless-instructions__btn:focus-visible {
+  outline: 3px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-instructions {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

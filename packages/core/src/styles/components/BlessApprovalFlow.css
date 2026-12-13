@@ -1,0 +1,112 @@
+/* spacing sits on divs, not on p and li, so a list reset of the host page does not remove it */
+.bless-approval {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-approval__summary {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-approval__steps {
+  display: grid;
+  gap: var(--bless-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-approval__box {
+  display: grid;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  border-inline-start: 4px solid var(--bless-color-border);
+}
+.is-approved > .bless-approval__box {
+  border-inline-start-color: var(--bless-color-success);
+}
+.is-rejected > .bless-approval__box {
+  border-inline-start-color: var(--bless-color-danger);
+}
+.is-current.is-pending > .bless-approval__box {
+  border-inline-start-color: var(--bless-color-accent);
+}
+.bless-approval__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+/* each state has a mark and a word, so it does not rest on the color of the edge */
+.bless-approval__mark {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-approval__state {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  text-transform: var(--bless-label-case);
+  letter-spacing: var(--bless-tracking-wide);
+}
+.bless-approval__step.is-rejected .bless-approval__head .bless-approval__state {
+  color: var(--bless-color-danger-text);
+}
+.bless-approval__rule {
+  margin-inline-start: auto;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-approval__people {
+  display: grid;
+  gap: var(--bless-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-approval__people > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-approval__decision,
+.bless-approval__time {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-approval__people .is-rejected .bless-approval__decision {
+  color: var(--bless-color-danger-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-approval__note {
+  flex-basis: 100%;
+  padding-inline-start: 2rem;
+  font-style: italic;
+}
+.bless-approval__act {
+  display: grid;
+  gap: var(--bless-space-2);
+}
+.bless-approval__field {
+  padding: var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.bless-approval__field:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-approval__buttons {
+  display: flex;
+  gap: var(--bless-space-2);
+}

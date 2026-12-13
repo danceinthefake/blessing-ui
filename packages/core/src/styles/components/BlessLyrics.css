@@ -1,0 +1,50 @@
+.bless-lyrics {
+  position: relative;
+  max-block-size: 20rem;
+  overflow-y: auto;
+  padding: var(--bless-space-6) var(--bless-space-3);
+  background: var(--bless-color-surface-2);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-lyrics:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-lyrics__list {
+  display: grid;
+  gap: var(--bless-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-lyrics__line {
+  inline-size: 100%;
+  padding: var(--bless-space-1) var(--bless-space-2);
+  border: 0;
+  background: none;
+  color: var(--bless-color-text);
+  font: inherit;
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-bold);
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  opacity: 0.7;
+}
+/* the line that plays is bigger, full strength, and has a bar; a past line stays readable */
+.bless-lyrics__line.is-current {
+  opacity: 1;
+  font-size: var(--bless-text-xl);
+  box-shadow: inset 4px 0 0 var(--bless-color-accent);
+}
+.bless-lyrics__line:hover {
+  opacity: 1;
+}
+.bless-lyrics__line:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+}
+.bless-lyrics {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

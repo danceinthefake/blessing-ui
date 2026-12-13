@@ -1,0 +1,52 @@
+.bless-venn {
+  max-inline-size: 26rem;
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-venn__svg {
+  display: block;
+  inline-size: 100%;
+}
+.bless-venn__set {
+  fill: color-mix(in srgb, var(--_c) 30%, transparent);
+  stroke: var(--_c);
+  stroke-width: 2;
+}
+.bless-venn__count {
+  fill: var(--bless-color-text);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.bless-venn__count.is-shared {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-venn__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--bless-space-2) var(--bless-space-4);
+  margin: var(--bless-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--bless-text-sm);
+}
+.bless-venn__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-venn__legend i {
+  inline-size: 10px;
+  block-size: 10px;
+}
+.bless-venn__legend span {
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+/* the chart opens out from its middle */
+.bless-venn__svg {
+  --_gx: calc(0.6 + 0.4 * var(--bless-grow));
+  --_gy: var(--_gx);
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}

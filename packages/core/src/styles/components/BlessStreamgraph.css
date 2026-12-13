@@ -1,0 +1,33 @@
+.bless-stream__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-2) var(--bless-space-4);
+  margin: 0 0 var(--bless-space-3);
+  padding: 0;
+  list-style: none;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-stream__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-stream__legend i {
+  inline-size: 10px;
+  block-size: 10px;
+}
+.bless-stream__area {
+  fill: var(--_c);
+  stroke: var(--bless-color-bg);
+  stroke-width: 1;
+  transition: opacity var(--bless-duration-fast) var(--bless-ease-out);
+}
+svg:has(.bless-stream__area:hover) .bless-stream__area:not(:hover) {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-stream__area {
+    transition: none;
+  }
+}

@@ -1,0 +1,61 @@
+.bless-banner {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+  --_bg: var(--bless-color-text);
+  --_fg: var(--bless-color-on-text);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-3) var(--bless-space-4);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-md);
+  line-height: var(--bless-leading-tight);
+}
+.bless-banner--danger {
+  --_bg: var(--bless-color-danger);
+  --_fg: var(--bless-color-on-accent);
+}
+.bless-banner--info {
+  --_bg: var(--bless-color-info);
+  --_fg: var(--bless-color-on-accent);
+}
+.bless-banner--warning {
+  --_bg: var(--bless-color-warning);
+  --_fg: var(--bless-color-on-light);
+}
+.bless-banner__body {
+  flex: 1;
+  min-width: 0;
+}
+.bless-banner__action {
+  flex: none;
+}
+/* a plain link takes the banner's text color; a BlessButton link keeps its own */
+.bless-banner a:not(.bless-button) {
+  color: inherit;
+}
+.bless-banner__close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--bless-text-lg);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
+    var(--bless-lean-transition);
+}
+.bless-banner__close:hover {
+  background: var(--bless-color-hover);
+}
+.bless-banner__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

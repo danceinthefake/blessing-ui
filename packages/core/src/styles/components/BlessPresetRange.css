@@ -1,0 +1,45 @@
+.bless-presetrange {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-4);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-presetrange__presets {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 9rem;
+}
+.bless-presetrange__preset {
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border: 0;
+  border-inline-start: 3px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.bless-presetrange__preset:hover {
+  background: var(--bless-color-surface-2);
+}
+.bless-presetrange__preset:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+}
+/* the preset that matches the range has a bar and bold words */
+.bless-presetrange__preset[aria-pressed="true"] {
+  border-inline-start-color: var(--bless-color-accent);
+  background: var(--bless-color-surface-2);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-presetrange__main {
+  display: grid;
+  gap: var(--bless-space-2);
+}
+.bless-presetrange__summary {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}

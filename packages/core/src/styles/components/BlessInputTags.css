@@ -1,0 +1,50 @@
+.bless-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-1);
+  min-height: 40px;
+  padding: var(--bless-space-1) 2px;
+  background: transparent; /* a line you write on, not a box */
+  border-radius: 0;
+  border-bottom: calc(1.5 * var(--bless-border-width)) solid
+    color-mix(in srgb, var(--bless-color-text-muted) 55%, transparent);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+  cursor: text;
+  transition: border-color var(--bless-duration-base) var(--bless-ease-out);
+}
+.bless-tags:focus-within {
+  border-bottom-color: var(--bless-color-accent-text);
+}
+.bless-tags--invalid {
+  border-bottom-color: var(--bless-color-danger);
+}
+/* the list and its items don't box: chips wrap in the field's own flex row */
+.bless-tags__list,
+.bless-tags__item {
+  display: contents;
+}
+/* the field already leans: a chip inside adds no lean of its own (its content still
+   counter-skews, so the text stands upright). It keeps its surface fill — the field is a line,
+   not a box, so a page-coloured chip would vanish */
+.bless-tags .bless-chip {
+  transform: none;
+}
+.bless-tags__input {
+  flex: 1;
+  min-width: 80px;
+  padding: var(--bless-space-1);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  outline: 0;
+}
+.bless-tags__input::placeholder {
+  color: var(--bless-color-text-muted);
+}
+.bless-tags--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}

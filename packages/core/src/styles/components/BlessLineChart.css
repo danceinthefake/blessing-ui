@@ -1,0 +1,63 @@
+.bless-linechart__line {
+  fill: none;
+  stroke: var(--_c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: bless-draw var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}
+.bless-linechart__area {
+  fill: color-mix(in srgb, var(--_c) 18%, transparent);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}
+/* the dots land after the line passes */
+.bless-linechart__dot {
+  fill: var(--_c);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  --_gx: var(--bless-grow);
+  animation: bless-grow var(--bless-duration-enter) var(--bless-ease-pop) var(--bless-duration-draw)
+    backwards;
+  stroke: var(--bless-color-bg);
+  stroke-width: 2;
+}
+.bless-linechart__cross {
+  stroke: var(--bless-color-text-muted);
+  stroke-dasharray: 3 3;
+}
+.bless-linechart__tip {
+  position: absolute;
+  top: var(--bless-space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* the chart is drawn left to right in each direction, so the box moves in pixels, not by the edge */
+  translate: var(--bless-space-3) 0;
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border: 1px solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-size: var(--bless-text-xs);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.bless-linechart__tip--end {
+  translate: calc(-100% - var(--bless-space-3)) 0;
+}
+.bless-linechart__row {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-linechart__row::before {
+  content: "";
+  inline-size: 8px;
+  block-size: 8px;
+  background: var(--_c);
+}
+.bless-linechart__row b {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}

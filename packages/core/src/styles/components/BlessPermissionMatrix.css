@@ -1,0 +1,62 @@
+.bless-perms {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-perms__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.bless-perms__table th,
+.bless-perms__table td {
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-perms__name {
+  text-align: start;
+  font-weight: normal;
+}
+thead .bless-perms__name {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-perms__role {
+  min-inline-size: 5.5rem;
+  text-align: center;
+}
+.bless-perms__role > span {
+  display: block;
+  margin-block-end: var(--bless-space-1);
+  font-weight: var(--bless-font-weight-bold);
+}
+/* a locked role is a gray column, so its fixed state shows at a glance */
+.bless-perms__table .is-locked {
+  background: var(--bless-color-surface-2);
+}
+.bless-perms__cell {
+  text-align: center;
+}
+.bless-perms__check {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  accent-color: var(--bless-color-accent);
+  cursor: pointer;
+}
+.bless-perms__check:disabled {
+  cursor: not-allowed;
+}
+.bless-perms__check:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-perms__group th {
+  padding-block-start: var(--bless-space-4);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-align: start;
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+}

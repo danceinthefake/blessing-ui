@@ -1,0 +1,103 @@
+.bless-rooms {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-rooms__scroll {
+  overflow-x: auto;
+  position: relative; /* hidden screen-reader text inside stays in the scroll box */
+}
+.bless-rooms__scroll:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-rooms__table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-inline-size: 100%;
+}
+.bless-rooms__table th,
+.bless-rooms__table td {
+  padding: 0;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-rooms__table thead th {
+  min-inline-size: 3.5rem;
+  padding: var(--bless-space-1);
+  font-size: var(--bless-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+.bless-rooms__table thead th:first-child {
+  inline-size: 8rem;
+}
+.bless-rooms__table tbody th {
+  padding: var(--bless-space-2);
+  text-align: start;
+  white-space: nowrap;
+}
+.bless-rooms__name {
+  display: block;
+}
+.bless-rooms__seats {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-normal);
+}
+.bless-rooms__free button {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 1.75rem;
+  block-size: 2.75rem;
+  border: 0;
+  background: var(--bless-color-bg);
+  cursor: pointer;
+}
+.bless-rooms__free button:hover {
+  background: var(--bless-color-surface-2);
+}
+.bless-rooms__free button[aria-pressed="true"] {
+  background: var(--bless-color-accent);
+}
+.bless-rooms__free button:focus-visible {
+  outline: 3px solid var(--bless-color-text);
+  outline-offset: -3px;
+}
+/* stripes mark a booked time by more than color */
+.bless-rooms__table .bless-rooms__busy {
+  padding: 0 var(--bless-space-2);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bless-color-surface-2) 0 6px,
+    var(--bless-color-bg) 6px 12px
+  );
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bless-rooms__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-3);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-rooms__book {
+  min-block-size: 2.5rem;
+  padding: 0 var(--bless-space-4);
+  border: 0;
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+  font: inherit;
+  cursor: pointer;
+}
+.bless-rooms__book:focus-visible {
+  outline: 2px solid var(--bless-color-text);
+  outline-offset: 2px;
+}
+.bless-rooms {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

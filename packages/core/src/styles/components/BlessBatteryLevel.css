@@ -1,0 +1,46 @@
+.bless-battery {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+  font-variant-numeric: tabular-nums;
+}
+.bless-battery__body {
+  position: relative;
+  display: inline-block;
+  inline-size: 2.25rem;
+  block-size: 1rem;
+  padding: 2px;
+  border: 2px solid currentColor;
+}
+/* the tip of the battery */
+.bless-battery__body::after {
+  content: "";
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-end: -5px;
+  inline-size: 3px;
+  background: currentColor;
+}
+.bless-battery__fill {
+  display: block;
+  block-size: 100%;
+  background: currentColor;
+}
+/* low: red with the word; charging: the word */
+.bless-battery.is-low {
+  color: var(--bless-color-danger-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-battery__fill {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  --_gx: var(--bless-grow);
+  --_gy: 1;
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}
+.bless-battery__fill:dir(rtl) {
+  transform-origin: 100% 50%;
+}

@@ -1,0 +1,19 @@
+.bless-background {
+  inset: 0;
+  z-index: var(--bless-z-bg);
+  background-repeat: repeat;
+  pointer-events: none;
+}
+.bless-background--fixed {
+  position: fixed;
+}
+.bless-background--absolute {
+  position: absolute;
+}
+.bless-background--pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 11px,
+    var(--bless-color-surface) 11px 12px
+  );
+}

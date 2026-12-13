@@ -1,0 +1,74 @@
+.bless-meds {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-meds__summary {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-meds__track {
+  block-size: 6px;
+  background: var(--bless-color-surface-2);
+}
+.bless-meds__track span {
+  display: block;
+  block-size: 100%;
+  background: var(--bless-color-accent);
+}
+.bless-meds__slot {
+  display: grid;
+  gap: var(--bless-space-1);
+}
+.bless-meds__time {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--bless-tracking-wide);
+}
+.bless-meds__dose {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  cursor: pointer;
+}
+.bless-meds__dose input {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--bless-color-accent);
+}
+.bless-meds__dose input:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-meds__main {
+  display: grid;
+  flex: 1;
+}
+.bless-meds__name {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-meds__amount {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+/* a taken dose is struck through; a late one has a dashed red edge and the word */
+.bless-meds__dose.is-taken .bless-meds__name {
+  text-decoration: line-through;
+}
+.bless-meds__dose.is-late {
+  border: 2px dashed var(--bless-color-danger);
+}
+.bless-meds__late {
+  color: var(--bless-color-danger-text);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-meds {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

@@ -1,0 +1,108 @@
+.bless-chats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-chats__none {
+  margin: 0;
+  color: var(--bless-color-text-muted);
+}
+.bless-chats__date {
+  margin: 0 0 var(--bless-space-1);
+  padding-inline: var(--bless-space-2);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  color: var(--bless-color-text-muted);
+}
+.bless-chats__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-chats__item {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.1rem;
+}
+.bless-chats__item:hover,
+.bless-chats__item:focus-within {
+  background: var(--bless-color-surface-2);
+}
+/* the open chat has a bar at its start and bold words, not only a fill */
+.bless-chats__item.is-selected {
+  box-shadow: inset 3px 0 0 var(--bless-color-accent);
+  background: var(--bless-color-surface-2);
+}
+[dir="rtl"] .bless-chats__item.is-selected {
+  box-shadow: inset -3px 0 0 var(--bless-color-accent);
+}
+.is-selected .bless-chats__open {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-chats__open {
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--bless-space-2);
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bless-chats__actions {
+  display: flex;
+  opacity: 0;
+}
+/* the actions show on hover and on focus, and always on a touch screen */
+.bless-chats__item:hover .bless-chats__actions,
+.bless-chats__item:focus-within .bless-chats__actions {
+  opacity: 1;
+}
+@media (hover: none) {
+  .bless-chats__actions {
+    opacity: 1;
+  }
+}
+.bless-chats__act {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+  border: 0;
+  background: none;
+  color: var(--bless-color-text-muted);
+  cursor: pointer;
+}
+.bless-chats__act:hover {
+  color: var(--bless-color-text);
+}
+.bless-chats__act svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bless-chats__open:focus-visible,
+.bless-chats__act:focus-visible,
+.bless-chats__edit:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+}
+.bless-chats__edit {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 2px;
+  padding: var(--bless-space-1) var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-accent);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+}

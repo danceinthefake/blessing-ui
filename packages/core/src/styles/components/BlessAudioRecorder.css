@@ -1,0 +1,50 @@
+.bless-rec {
+  display: grid;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-rec__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-rec__dot {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline-end: var(--bless-space-2);
+  background: var(--bless-color-danger);
+}
+.bless-rec__clock {
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-thin);
+  font-variant-numeric: tabular-nums;
+}
+.bless-rec__levels {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  block-size: 40px;
+}
+.bless-rec__bar {
+  flex: 0 0 3px;
+  background: var(--bless-color-accent);
+}
+.bless-rec--paused .bless-rec__bar {
+  background: var(--bless-color-text-muted);
+}
+.bless-rec__audio {
+  inline-size: 100%;
+  max-inline-size: 28rem;
+}
+.bless-rec__status {
+  margin: 0;
+  min-block-size: 1.25em;
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-rec--unavailable .bless-rec__status {
+  color: var(--bless-color-danger-text);
+}

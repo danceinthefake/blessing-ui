@@ -1,0 +1,138 @@
+.bless-invoice {
+  display: grid;
+  gap: var(--bless-space-4);
+  max-inline-size: 48rem;
+  padding: var(--bless-space-6);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-invoice p {
+  margin: 0;
+}
+.bless-invoice__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--bless-space-3);
+}
+/* two classes, so the heading styles of a host page do not win */
+.bless-invoice .bless-invoice__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--bless-text-xl);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+}
+.bless-invoice__number {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+}
+.bless-invoice__status {
+  padding: var(--bless-space-1) var(--bless-space-3);
+  border: 2px solid currentColor;
+  font-weight: var(--bless-font-weight-bold);
+  text-transform: var(--bless-label-case);
+}
+.is-overdue .bless-invoice__status {
+  color: var(--bless-color-danger-text);
+}
+.is-paid .bless-invoice__status {
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+  border-color: var(--bless-color-text);
+}
+.bless-invoice__parties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--bless-space-4);
+}
+.bless-invoice .bless-invoice__label {
+  margin: 0 0 var(--bless-space-1);
+  padding: 0;
+  border: 0;
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+}
+.bless-invoice__parties p {
+  line-height: 1.5;
+}
+.bless-invoice__dates {
+  display: grid;
+  gap: var(--bless-space-1);
+  margin: 0;
+}
+.bless-invoice__dates div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+}
+.bless-invoice__dates dt {
+  color: var(--bless-color-text-muted);
+}
+.bless-invoice__dates dd {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-invoice__scroll {
+  overflow-x: auto;
+}
+.bless-invoice__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.bless-invoice__table th,
+.bless-invoice__table td {
+  padding: var(--bless-space-2);
+  border: 0;
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: end;
+}
+.bless-invoice__table thead th {
+  border-block-end: 2px solid var(--bless-color-text);
+  font-size: var(--bless-text-xs);
+  text-transform: var(--bless-label-case);
+}
+.bless-invoice__table :is(th, td):first-child {
+  text-align: start;
+}
+.bless-invoice__table tfoot th {
+  font-weight: var(--bless-font-weight-normal);
+  text-align: end !important;
+}
+.bless-invoice__table tfoot tr.is-total :is(th, td) {
+  border-block-start: 2px solid var(--bless-color-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-invoice__table tfoot tr.is-due :is(th, td) {
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-invoice__rate {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-invoice__notes {
+  padding: var(--bless-space-3);
+  background: var(--bless-color-surface-2);
+  line-height: 1.5;
+}
+@media print {
+  .bless-invoice {
+    max-inline-size: none;
+    border: 0;
+    padding: 0;
+    color: #000;
+    background: #fff;
+  }
+}
+.bless-invoice {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

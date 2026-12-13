@@ -1,0 +1,86 @@
+.bless-course {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  max-inline-size: 20rem;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-course:has(a:hover) {
+  border-color: var(--bless-color-text);
+}
+.bless-course__image {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.bless-course__body {
+  display: grid;
+  align-content: start;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-3);
+}
+/* two classes, so the heading styles of a host page do not win */
+.bless-course .bless-course__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+  line-height: 1.3;
+}
+.bless-course__title a {
+  color: inherit;
+  text-decoration: none;
+}
+/* the whole card takes the click of the title link */
+.bless-course__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.bless-course__title a:focus-visible {
+  outline: none;
+}
+.bless-course:has(a:focus-visible) {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-course__teacher {
+  font-size: var(--bless-text-xs);
+}
+.bless-course__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-1) var(--bless-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--bless-text-xs);
+}
+.bless-course__facts li + li::before {
+  content: "·";
+  margin-inline-end: var(--bless-space-3);
+}
+.bless-course__progress {
+  display: grid;
+  gap: var(--bless-space-1);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-course__bar {
+  block-size: 6px;
+  background: var(--bless-color-surface-2);
+}
+.bless-course__bar span {
+  display: block;
+  block-size: 100%;
+  background: var(--bless-color-accent);
+}
+.bless-course {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

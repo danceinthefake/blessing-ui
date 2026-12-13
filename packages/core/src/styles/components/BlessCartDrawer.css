@@ -1,0 +1,106 @@
+.bless-cart__empty {
+  margin: 0;
+  padding: var(--bless-space-6) 0;
+  text-align: center;
+  color: var(--bless-color-text-muted);
+}
+.bless-cart__lines {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-cart__line {
+  display: flex;
+  gap: var(--bless-space-3);
+  padding-block: var(--bless-space-3);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-cart__img {
+  flex: none;
+  inline-size: 4rem;
+  block-size: 4rem;
+  object-fit: cover;
+  background: var(--bless-color-surface-2);
+}
+.bless-cart__info {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--bless-space-1);
+  min-inline-size: 0;
+  font-size: var(--bless-text-sm);
+}
+.bless-cart__name {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-cart__variant {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-cart__qty {
+  display: inline-flex;
+  justify-self: start;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-cart__qty button,
+.bless-cart__qty input {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+.bless-cart__qty input {
+  inline-size: 2.5rem;
+  border-inline: var(--bless-border-width) solid var(--bless-color-border);
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.bless-cart__qty input::-webkit-inner-spin-button {
+  display: none;
+}
+.bless-cart__qty button {
+  cursor: pointer;
+}
+.bless-cart__qty button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.bless-cart__qty :focus-visible,
+.bless-cart__remove:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+}
+.bless-cart__end {
+  display: grid;
+  justify-items: end;
+  align-content: space-between;
+  font-size: var(--bless-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.bless-cart__remove {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 0;
+  background: none;
+  color: var(--bless-color-text-muted);
+  cursor: pointer;
+}
+.bless-cart__foot {
+  display: grid;
+  gap: var(--bless-space-2);
+}
+.bless-cart__total {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--bless-text-md);
+  font-variant-numeric: tabular-nums;
+}
+.bless-cart__note {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}

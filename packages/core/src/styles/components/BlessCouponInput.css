@@ -1,0 +1,64 @@
+.bless-coupon {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-coupon__form {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bless-space-2);
+}
+.bless-coupon__field {
+  flex: 1;
+  min-inline-size: 0;
+}
+.bless-coupon__field.is-upper input {
+  text-transform: uppercase;
+}
+.bless-coupon__field.is-upper input::placeholder {
+  text-transform: none;
+}
+.bless-coupon__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-1) var(--bless-space-1) var(--bless-space-1) var(--bless-space-3);
+  border: var(--bless-border-width) dashed var(--bless-color-text);
+  background: color-mix(in srgb, var(--bless-color-success) 14%, var(--bless-color-bg));
+}
+.bless-coupon__chip > svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.bless-coupon__code {
+  font-family: var(--bless-font-mono);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+}
+.bless-coupon__saving {
+  font-size: var(--bless-text-xs);
+}
+.bless-coupon__remove {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.bless-coupon__remove svg {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.bless-coupon__remove:hover {
+  background: var(--bless-color-surface-2);
+}
+.bless-coupon__remove:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}

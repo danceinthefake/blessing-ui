@@ -1,0 +1,23 @@
+.bless-streaming {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bless-streaming__caret {
+  display: inline-block;
+  inline-size: 0.55em;
+  block-size: 1em;
+  margin-inline-start: 1px;
+  vertical-align: text-bottom;
+  background: var(--bless-color-accent);
+  animation: bless-streaming-blink 1s steps(1) infinite;
+}
+@keyframes bless-streaming-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-streaming__caret {
+    animation: none;
+  }
+}

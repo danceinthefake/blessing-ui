@@ -1,0 +1,48 @@
+.bless-scroll-top {
+  border-radius: var(--bless-radius-petal);
+  position: fixed;
+  bottom: var(--bless-space-6);
+  z-index: var(--bless-z-nav);
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: var(--bless-color-text);
+  color: var(--bless-color-on-text);
+  font: inherit;
+  font-size: var(--bless-text-md);
+  cursor: pointer;
+  box-shadow: var(--bless-shadow-plate);
+  transform: skewX(var(--bless-skew));
+  transition:
+    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
+    var(--bless-lean-transition);
+}
+.bless-scroll-top > span {
+  display: inline-block;
+  transform: skewX(var(--bless-skew-counter));
+}
+.bless-scroll-top--bottom-end {
+  inset-inline-end: var(--bless-space-6);
+}
+.bless-scroll-top--bottom-start {
+  inset-inline-start: var(--bless-space-6);
+}
+.bless-scroll-top:hover {
+  transform: skewX(var(--bless-skew)) translateY(var(--bless-hover-lift));
+  box-shadow: var(--bless-shadow-plate);
+}
+.bless-scroll-top:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-scroll-top-enter-active,
+.bless-scroll-top-leave-active {
+  transition: opacity var(--bless-duration-base);
+}
+.bless-scroll-top-enter-from,
+.bless-scroll-top-leave-to {
+  opacity: 0;
+}

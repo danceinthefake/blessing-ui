@@ -1,0 +1,73 @@
+.bless-artifact {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-block-size: 20rem;
+  max-block-size: 40rem;
+  border: 2px solid var(--bless-color-text);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-artifact__head,
+.bless-artifact__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-artifact__title {
+  flex: 1;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-artifact__versions,
+.bless-artifact__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+  font-variant-numeric: tabular-nums;
+}
+.bless-artifact__actions {
+  margin-inline-start: auto;
+}
+.bless-artifact button {
+  min-block-size: 2rem;
+  padding: 0 var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-artifact .bless-artifact__icon {
+  inline-size: 2rem;
+  padding: 0;
+}
+.bless-artifact button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.bless-artifact button:focus-visible,
+.bless-artifact__text:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-artifact__writing {
+  font-style: italic;
+}
+.bless-artifact__body {
+  overflow: auto;
+}
+.bless-artifact__body > .bless-code {
+  border: 0;
+}
+.bless-artifact__text {
+  padding: var(--bless-space-4);
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.bless-artifact {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

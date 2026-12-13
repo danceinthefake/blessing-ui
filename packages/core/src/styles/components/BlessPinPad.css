@@ -1,0 +1,35 @@
+.bless-pinpad {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bless-space-6);
+  font-family: var(--bless-font-sans);
+}
+.bless-pinpad__dots {
+  display: flex;
+  gap: var(--bless-space-3);
+}
+.bless-pinpad__dot {
+  width: 14px;
+  height: 14px;
+  border: var(--bless-border-width) solid var(--bless-color-text);
+}
+/* a digit entered is a choice made: it fills */
+.bless-pinpad__dot--on {
+  background: var(--bless-color-text);
+}
+.bless-pinpad--invalid .bless-pinpad__dot {
+  border-color: var(--bless-color-danger);
+}
+.bless-pinpad--invalid .bless-pinpad__dot--on {
+  background: var(--bless-color-danger);
+}
+.bless-pinpad__keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(64px, 1fr));
+  gap: var(--bless-space-2);
+}
+.bless-pinpad__keys > .bless-button {
+  font-size: var(--bless-text-lg);
+  font-variant-numeric: tabular-nums;
+}

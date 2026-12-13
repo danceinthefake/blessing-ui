@@ -1,0 +1,92 @@
+.bless-prodcount {
+  display: grid;
+  gap: var(--bless-space-3);
+  max-inline-size: 30rem;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-prodcount__numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bless-space-3);
+}
+.bless-prodcount__num {
+  display: grid;
+  padding: var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-prodcount__num strong {
+  font-size: var(--bless-text-headline);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.bless-prodcount__label {
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  text-transform: var(--bless-label-case);
+}
+.bless-prodcount__target {
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-prodcount__num.is-scrap strong {
+  color: var(--bless-color-danger-text);
+}
+.bless-prodcount__track {
+  block-size: 0.75rem;
+  background: var(--bless-color-surface-2);
+}
+.bless-prodcount__track span {
+  display: block;
+  block-size: 100%;
+  background: var(--bless-color-accent);
+}
+/* big targets, for gloves and a quick tap at a station */
+.bless-prodcount__buttons {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--bless-space-3);
+}
+.bless-prodcount__btn {
+  min-block-size: 5rem;
+  border: 0;
+  font: inherit;
+  font-size: var(--bless-text-xl);
+  font-weight: var(--bless-font-weight-bold);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.bless-prodcount__btn.is-good {
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.bless-prodcount__btn.is-scrap {
+  border: 3px dashed var(--bless-color-danger);
+  background: var(--bless-color-bg);
+  color: var(--bless-color-danger-text);
+}
+.bless-prodcount__btn:active {
+  transform: translateY(2px);
+}
+.bless-prodcount__btn:focus-visible,
+.bless-prodcount__undo:focus-visible {
+  outline: 3px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-prodcount__undo {
+  justify-self: start;
+  min-block-size: 2.75rem;
+  padding: 0 var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-prodcount__undo:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.bless-prodcount {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

@@ -1,0 +1,111 @@
+.bless-cascade__trigger {
+  border-radius: var(--bless-radius-plate);
+  --_h: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  min-width: 200px;
+  height: var(--_h);
+  padding: 0 var(--bless-space-3);
+  border: 0;
+  border-radius: 0;
+  border-bottom: calc(1.5 * var(--bless-border-width)) solid
+    color-mix(in srgb, var(--bless-color-text-muted) 55%, transparent);
+  background: transparent; /* a line you write on, not a box */
+  color: var(--bless-color-text);
+  font: inherit;
+  font-family: var(--bless-font-sans);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--bless-duration-base) var(--bless-ease-out);
+}
+.bless-cascade__trigger--sm {
+  --_h: 32px;
+  font-size: var(--bless-text-sm);
+}
+.bless-cascade__trigger--lg {
+  --_h: 48px;
+  font-size: var(--bless-text-lg);
+}
+.bless-cascade__trigger:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--bless-color-accent-text);
+}
+.bless-cascade__trigger--empty .bless-cascade__text {
+  color: var(--bless-color-text-muted);
+}
+.bless-cascade__trigger--invalid {
+  border-bottom-color: var(--bless-color-danger);
+}
+.bless-cascade__trigger:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bless-cascade__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bless-cascade__chevron {
+  width: 8px;
+  height: 8px;
+  border-inline-end: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.bless-cascade.bless-popover {
+  padding: 0;
+}
+.bless-cascade__panel {
+  display: flex;
+  outline: 0;
+}
+.bless-cascade__panel:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+}
+.bless-cascade__col {
+  min-width: 160px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: var(--bless-space-1) 0;
+  scrollbar-width: thin;
+}
+.bless-cascade__col + .bless-cascade__col {
+  border-inline-start: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-cascade__option {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-2) var(--bless-space-3);
+  font-size: var(--bless-text-sm);
+  cursor: pointer;
+}
+.bless-cascade__option--active,
+.bless-cascade__option--open {
+  background: var(--bless-color-surface);
+}
+.bless-cascade__option--selected {
+  color: var(--bless-color-accent-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-cascade__option--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bless-cascade__label {
+  flex: 1;
+}
+.bless-cascade__more {
+  color: var(--bless-color-text-muted);
+}
+/* children open towards the inline end, so the arrow points there in RTL too */
+[dir="rtl"] .bless-cascade__more {
+  transform: scaleX(-1);
+}
+/* manuscript underline stays upright and crisp (no skew distortion on form fields) */
+.bless-cascade__trigger {
+  padding-inline: 2px var(--bless-space-2);
+}

@@ -9,15 +9,30 @@
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts"
+    },
+    "./tokens.css": "./tokens.css",
+    "./styles/*": "./src/styles/*",
+    "./helpers/*": {
+      "types": "./src/helpers/*.ts",
+      "import": "./src/helpers/*.ts"
+    },
+    "./utils/*": {
+      "types": "./src/utils/*.ts",
+      "import": "./src/utils/*.ts"
+    },
+    "./locales/*": {
+      "types": "./src/locales/*.ts",
+      "import": "./src/locales/*.ts"
     }
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "build": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "jsdom": "^31.0.1",
     "typescript": "^6.0.3",
     "vitest": "^5.1.0"
   },

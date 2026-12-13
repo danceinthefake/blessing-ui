@@ -1,0 +1,73 @@
+.bless-commits {
+  display: grid;
+  gap: var(--bless-space-4);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-commits__day {
+  margin-block-end: var(--bless-space-2);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-commits__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-commits__list li + li {
+  border-block-start: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-commits__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-2) var(--bless-space-3);
+}
+@media (max-width: 36rem) {
+  .bless-commits__diff {
+    display: none;
+  }
+  .bless-commits__row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+.bless-commits__main {
+  display: grid;
+  min-inline-size: 0;
+}
+.bless-commits__title {
+  overflow: hidden;
+  color: inherit;
+  font-weight: var(--bless-font-weight-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+a.bless-commits__title:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-commits__meta {
+  font-size: var(--bless-text-xs);
+}
+.bless-commits__diff {
+  display: flex;
+  gap: var(--bless-space-2);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.bless-commits__diff .is-del {
+  color: var(--bless-color-danger-text);
+}
+.bless-commits__sha {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-commits__sha code {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+}

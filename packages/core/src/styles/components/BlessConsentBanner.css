@@ -1,0 +1,52 @@
+.bless-consent {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+  display: grid;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-consent--fixed {
+  position: fixed;
+  inset-inline: var(--bless-space-4);
+  inset-block-end: var(--bless-space-4);
+  z-index: var(--bless-z-modal);
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  box-shadow: 6px 6px 0 var(--bless-color-text);
+}
+.bless-consent__title {
+  margin: 0 0 var(--bless-space-1);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-consent__message {
+  margin: 0;
+  line-height: 1.5;
+}
+.bless-consent__message a {
+  color: inherit;
+}
+.bless-consent__panel {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+  display: grid;
+  gap: var(--bless-space-3);
+  margin: 0;
+  padding: var(--bless-space-3) 0;
+  border: 0;
+  border-block: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-consent__desc {
+  margin: var(--bless-space-1) 0 0;
+  padding-inline-start: 2.75rem;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--bless-space-2);
+}

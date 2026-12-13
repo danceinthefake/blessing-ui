@@ -1,0 +1,49 @@
+.bless-spoiler {
+  position: relative;
+  display: inline;
+  border-radius: 0;
+}
+.bless-spoiler.is-block {
+  display: block;
+}
+.bless-spoiler:focus {
+  outline: none;
+}
+.bless-spoiler__text {
+  transition: filter var(--bless-duration-slow) var(--bless-ease-out);
+}
+/* hidden: the words are a blur on a gray band, and cannot be selected */
+.bless-spoiler:not(.is-shown) .bless-spoiler__text {
+  background: var(--bless-color-surface-2);
+  filter: blur(5px);
+  user-select: none;
+}
+.bless-spoiler__cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bless-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.bless-spoiler__cover:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-spoiler__badge {
+  padding: var(--bless-space-1) var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-spoiler__text {
+    transition: none;
+  }
+}

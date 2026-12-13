@@ -1,0 +1,27 @@
+.bless-countup {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+.bless-countup--odometer .bless-countup__visual {
+  display: inline-flex;
+}
+.bless-countup__digit {
+  display: inline-block;
+  height: 1lh;
+  overflow: hidden;
+}
+.bless-countup__reel {
+  display: flex;
+  flex-direction: column;
+  translate: 0 calc(var(--bless-digit) * -1lh);
+  transition: translate var(--bless-duration-slow) var(--bless-ease-out);
+}
+.bless-countup__reel i {
+  font-style: normal;
+  height: 1lh;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-countup__reel {
+    transition: none;
+  }
+}

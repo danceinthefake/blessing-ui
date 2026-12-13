@@ -1,0 +1,111 @@
+.bless-contrast {
+  display: grid;
+  gap: var(--bless-space-3);
+  max-inline-size: 30rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-contrast__inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--bless-space-3);
+}
+.bless-contrast__field {
+  display: grid;
+  gap: var(--bless-space-1);
+}
+.bless-contrast__label {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-contrast__pair {
+  display: flex;
+  gap: var(--bless-space-1);
+}
+.bless-contrast__swatch {
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  padding: 2px;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  cursor: pointer;
+}
+.bless-contrast__hex {
+  inline-size: 7rem;
+  padding: 0 var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font-family: var(--bless-font-mono);
+  font-size: var(--bless-text-sm);
+}
+.bless-contrast__swap {
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font-size: var(--bless-text-lg);
+  cursor: pointer;
+}
+.bless-contrast__swatch:focus-visible,
+.bless-contrast__hex:focus-visible,
+.bless-contrast__swap:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-contrast__sample {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-contrast__big {
+  font-size: var(--bless-text-xl);
+}
+.bless-contrast__ratio {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+}
+.bless-contrast__ratio strong {
+  font-size: var(--bless-text-xl);
+  font-variant-numeric: tabular-nums;
+}
+.bless-contrast__invalid {
+  margin: 0;
+  color: var(--bless-color-danger-text);
+}
+.bless-contrast__checks {
+  display: grid;
+  gap: var(--bless-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-contrast__checks li {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+/* pass and fail have a mark and a word, not only a color */
+.bless-contrast__mark {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.is-pass .bless-contrast__mark {
+  background: var(--bless-color-success);
+  color: var(--bless-color-on-light);
+}
+.is-fail .bless-contrast__mark {
+  background: var(--bless-color-danger);
+  color: var(--bless-color-on-accent);
+}

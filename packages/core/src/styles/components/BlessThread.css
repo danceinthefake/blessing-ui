@@ -1,0 +1,38 @@
+.bless-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-thread__replies {
+  /* the rule lines up under the avatar (sm 32px), so the reply hangs from its parent */
+  margin-block-start: var(--bless-space-2);
+  margin-inline-start: 15px;
+  padding-inline-start: calc(17px + var(--bless-space-2) - var(--bless-border-width));
+  border-inline-start: var(--bless-border-width) solid transparent;
+}
+.bless-thread__replies[open] {
+  border-inline-start-color: var(--bless-color-rule);
+}
+.bless-thread__replies > .bless-thread {
+  margin-block-start: var(--bless-space-2);
+}
+/* past maxDepth: no more indent, the replies sit under the same rule */
+.bless-thread--flat > .bless-thread__item > .bless-thread__replies {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+.bless-thread__toggle {
+  width: fit-content;
+  cursor: pointer;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-xs);
+  letter-spacing: var(--bless-tracking-wide);
+  color: var(--bless-color-text-muted);
+}
+.bless-thread__toggle:hover {
+  color: var(--bless-color-text);
+}

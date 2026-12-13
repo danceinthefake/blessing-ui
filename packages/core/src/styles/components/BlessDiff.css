@@ -1,0 +1,113 @@
+.bless-diff {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-diff__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-2) var(--bless-space-3);
+  background: var(--bless-color-surface);
+  border-bottom: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-diff__count {
+  display: inline-flex;
+  gap: var(--bless-space-2);
+  font-variant-numeric: tabular-nums;
+}
+.bless-diff__plus {
+  color: var(--bless-color-text);
+  font-weight: 600;
+}
+.bless-diff__minus {
+  color: var(--bless-color-danger-text);
+  font-weight: 600;
+}
+.bless-diff__scroll {
+  overflow: auto;
+}
+.bless-diff__scroll:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+}
+.bless-diff__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-size: var(--bless-text-sm);
+}
+.bless-diff .bless-diff__cols th {
+  padding: var(--bless-space-1) var(--bless-space-3);
+  text-align: start;
+  font-family: var(--bless-font-sans);
+  font-weight: 600;
+  color: var(--bless-color-text-muted);
+}
+/* cells carry the colours and spacing, so a host stylesheet that stripes <tr> or pads <td> cannot undo them */
+.bless-diff .bless-diff__table :is(td, th) {
+  padding: 0 var(--bless-space-2);
+  border: 0;
+  background: transparent;
+  vertical-align: top;
+}
+.bless-diff .bless-diff__table tr {
+  background: transparent;
+}
+.bless-diff__no {
+  width: 1%;
+  min-width: 3ch;
+  text-align: end;
+  color: var(--bless-color-text-muted);
+  user-select: none;
+}
+.bless-diff__sign {
+  width: 1%;
+  user-select: none;
+  font-weight: 700;
+}
+.bless-diff__text {
+  white-space: pre;
+}
+.bless-diff .bless-diff__row--add > td,
+.bless-diff .bless-diff__table td.bless-diff__cell--add {
+  background: color-mix(in srgb, var(--bless-color-success) 24%, var(--bless-color-bg));
+}
+.bless-diff .bless-diff__row--del > td,
+.bless-diff .bless-diff__table td.bless-diff__cell--del {
+  background: color-mix(in srgb, var(--bless-color-danger) 18%, var(--bless-color-bg));
+}
+/* muted numbers fall under 4.5:1 on a tint: full-strength text there */
+.bless-diff .bless-diff__row--add > .bless-diff__no,
+.bless-diff .bless-diff__row--del > .bless-diff__no,
+.bless-diff .bless-diff__table td.bless-diff__cell--add + .bless-diff__no {
+  color: var(--bless-color-text);
+}
+.bless-diff .bless-diff__table td.bless-diff__cell--empty {
+  background: var(--bless-color-surface);
+}
+.bless-diff--split .bless-diff__text {
+  width: 50%;
+  border-inline-start: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-diff .bless-diff__table .bless-diff__fold td {
+  padding: var(--bless-space-1) var(--bless-space-3);
+  background: var(--bless-color-surface);
+  border-block: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-diff__fold button {
+  border: 0;
+  background: none;
+  color: var(--bless-color-text-muted);
+  font: inherit;
+  font-family: var(--bless-font-sans);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.bless-diff__fold button:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+}

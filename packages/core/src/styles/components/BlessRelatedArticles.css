@@ -1,0 +1,72 @@
+.bless-related {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-related__title {
+  margin: 0;
+  font-size: var(--bless-text-md);
+}
+.bless-related__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--bless-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the whole card takes the click of the title link; the focus ring shows on the card */
+.bless-related__card {
+  position: relative;
+  display: grid;
+  block-size: 100%;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-related__card:has(:focus-visible) {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-related__media {
+  aspect-ratio: 16 / 9;
+  background: var(--bless-color-surface-2);
+}
+.bless-related__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.bless-related__body {
+  display: grid;
+  align-content: start;
+  gap: var(--bless-space-1);
+  padding: var(--bless-space-3);
+}
+.bless-related__topic,
+.bless-related__time {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-related__topic {
+  font-weight: var(--bless-font-weight-bold);
+  text-transform: var(--bless-label-case);
+  letter-spacing: var(--bless-tracking-wide);
+}
+.bless-related__link {
+  color: inherit;
+  font-weight: var(--bless-font-weight-bold);
+  line-height: var(--bless-leading-tight);
+  text-decoration: none;
+}
+.bless-related__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.bless-related__link:focus-visible {
+  outline: none;
+}
+.bless-related__card:hover .bless-related__link {
+  text-decoration: underline;
+}

@@ -1,0 +1,71 @@
+.bless-treeselect__trigger {
+  --_h: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  min-width: 220px;
+  min-height: var(--_h);
+  padding: var(--bless-space-1) var(--bless-space-2) var(--bless-space-1) 2px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: calc(1.5 * var(--bless-border-width)) solid
+    color-mix(in srgb, var(--bless-color-text-muted) 55%, transparent);
+  background: transparent; /* a line you write on, not a box */
+  color: var(--bless-color-text);
+  font: inherit;
+  font-family: var(--bless-font-sans);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--bless-duration-base) var(--bless-ease-out);
+}
+.bless-treeselect__trigger--sm {
+  --_h: 32px;
+  font-size: var(--bless-text-sm);
+}
+.bless-treeselect__trigger--lg {
+  --_h: 48px;
+  font-size: var(--bless-text-lg);
+}
+.bless-treeselect__trigger {
+  cursor: pointer;
+}
+.bless-treeselect__trigger:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--bless-color-accent-text);
+}
+.bless-treeselect__trigger--invalid {
+  border-bottom-color: var(--bless-color-danger);
+}
+.bless-treeselect__trigger[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bless-treeselect__text {
+  flex: 1;
+}
+.bless-treeselect__text--empty {
+  color: var(--bless-color-text-muted);
+}
+.bless-treeselect__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-1);
+  flex: 1;
+}
+.bless-treeselect__chevron {
+  width: 8px;
+  height: 8px;
+  border-inline-end: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.bless-treeselect__panel {
+  min-width: 240px;
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+/* multiple: mark chosen rows */
+.bless-treeselect .bless-tree__row[aria-pressed="true"] {
+  color: var(--bless-color-accent-text);
+}

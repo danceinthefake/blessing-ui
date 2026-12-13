@@ -1,0 +1,45 @@
+.bless-multiples {
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-multiples__scale {
+  margin: 0 0 var(--bless-space-2);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-multiples__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--bless-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-multiples__cell {
+  display: grid;
+  gap: var(--bless-space-1);
+  padding: var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-multiples__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+}
+.bless-multiples__name {
+  overflow: hidden;
+  font-size: var(--bless-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bless-multiples__last {
+  font-variant-numeric: tabular-nums;
+}
+/* the sparkline is the svg itself: it stretches to the cell */
+.bless-multiples__spark {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}

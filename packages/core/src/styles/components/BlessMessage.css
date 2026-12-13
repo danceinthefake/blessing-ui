@@ -1,0 +1,75 @@
+.bless-message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-message--end {
+  flex-direction: row-reverse;
+}
+.bless-message--compact {
+  /* keep content aligned with the avatar'd message above (sm avatar 32px + gap) */
+  padding-inline-start: calc(32px + var(--bless-space-2));
+}
+.bless-message--end.bless-message--compact {
+  padding-inline-start: 0;
+  padding-inline-end: calc(32px + var(--bless-space-2));
+}
+.bless-message__avatar {
+  flex: none;
+}
+.bless-message__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-1);
+  min-width: 0;
+  max-width: min(100%, 65ch);
+}
+.bless-message--end .bless-message__body {
+  align-items: flex-end;
+}
+.bless-message__header {
+  display: flex;
+  gap: var(--bless-space-2);
+  align-items: baseline;
+  font-size: var(--bless-text-xs);
+  letter-spacing: var(--bless-tracking-wide);
+}
+.bless-message__header time {
+  color: var(--bless-color-text-muted);
+}
+.bless-message__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-1);
+}
+.bless-message--end .bless-message__content {
+  align-items: flex-end;
+}
+.bless-message__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-1);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-message__footer > .bless-button--ghost:first-child {
+  margin-inline-start: calc(-1 * var(--bless-space-3));
+}
+.bless-message__actions {
+  display: inline-flex;
+  gap: var(--bless-space-1);
+  align-self: center;
+  opacity: 0;
+  transition: opacity var(--bless-duration-base);
+}
+.bless-message:hover .bless-message__actions,
+.bless-message:focus-within .bless-message__actions {
+  opacity: 1;
+}
+/* a message talks: it wipes up like a game text box */
+.bless-message__content {
+  animation: bless-voice var(--bless-duration-voice) var(--bless-ease-snap);
+}

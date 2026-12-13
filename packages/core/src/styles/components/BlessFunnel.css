@@ -1,0 +1,61 @@
+.bless-funnel {
+  display: grid;
+  gap: var(--bless-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-funnel__row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) 3fr auto;
+  align-items: center;
+  gap: var(--bless-space-1) var(--bless-space-3);
+}
+.bless-funnel__label {
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+}
+.bless-funnel__track {
+  display: flex;
+  justify-content: center;
+  block-size: 24px;
+}
+.bless-funnel__bar {
+  display: block;
+  block-size: 100%;
+  background: var(--_c);
+  transition: inline-size var(--bless-duration-slow) var(--bless-ease-out);
+}
+.bless-funnel__value {
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-thin);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.bless-funnel__rate {
+  grid-column: 2 / -1;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+  .bless-funnel__row {
+    grid-template-columns: 1fr auto;
+  }
+  .bless-funnel__track,
+  .bless-funnel__rate {
+    grid-column: 1 / -1;
+  }
+}
+.bless-funnel__bar {
+  /* the funnel is centered, so each bar grows out from its middle */
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  --_gx: var(--bless-grow);
+  --_gy: 1;
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}

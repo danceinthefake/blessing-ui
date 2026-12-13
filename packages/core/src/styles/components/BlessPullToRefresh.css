@@ -1,0 +1,31 @@
+.bless-ptr {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-x pan-down; /* let vertical pull through when at top; browser handles the rest */
+}
+.bless-ptr__indicator {
+  border-radius: var(--bless-radius-petal);
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  height: var(--_p);
+  color: var(--bless-color-text-muted);
+  overflow: hidden;
+}
+.bless-ptr__arrow {
+  display: inline-block;
+  transition: transform var(--bless-duration-base) var(--bless-ease-out);
+}
+.bless-ptr__indicator--ready {
+  color: var(--bless-color-accent-text);
+}
+.bless-ptr__indicator--ready .bless-ptr__arrow {
+  transform: rotate(180deg);
+}
+.bless-ptr__content {
+  transform: translateY(var(--_p));
+  transition: transform var(--bless-duration-base) var(--bless-ease-out);
+}

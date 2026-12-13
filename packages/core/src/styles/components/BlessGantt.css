@@ -1,0 +1,149 @@
+.bless-gantt {
+  position: relative;
+  min-width: 0; /* a flex/grid parent must not stretch to the chart; the scroll box scrolls */
+  max-width: 100%;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-gantt__scroll {
+  overflow: auto;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-gantt__body {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+}
+.bless-gantt__labels {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  flex: none;
+  width: var(--bless-gantt-label);
+  background: var(--bless-color-bg);
+  border-inline-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-gantt__label {
+  box-sizing: border-box;
+  padding: 0 var(--bless-space-3);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-top: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-gantt__plot {
+  position: relative;
+  flex: none;
+}
+.bless-gantt__head {
+  height: 56px;
+  color: var(--bless-color-text-muted);
+  font-size: var(--bless-text-xs);
+}
+.bless-gantt__months {
+  position: relative;
+  height: 28px;
+}
+.bless-gantt__month {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  padding: var(--bless-space-2) var(--bless-space-2) 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-inline-start: var(--bless-border-width) solid var(--bless-color-border);
+  height: 100%;
+}
+.bless-gantt__days {
+  display: flex;
+  height: 28px;
+}
+.bless-gantt__day {
+  flex: none;
+  box-sizing: border-box;
+  padding-top: var(--bless-space-2);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.bless-gantt__day--weekend {
+  background: var(--bless-color-surface);
+}
+.bless-gantt__rows {
+  position: relative;
+  border-top: var(--bless-border-width) solid var(--bless-color-border);
+  background-image: linear-gradient(to right, var(--bless-color-border) 1px, transparent 1px);
+}
+.bless-gantt__today {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  background: var(--bless-color-accent);
+  pointer-events: none;
+}
+.bless-gantt__bar {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  border: var(--bless-border-width) solid var(--bless-color-text);
+  background: var(--bless-color-bg);
+  cursor: pointer;
+}
+.bless-gantt__done {
+  display: block;
+  height: 100%;
+  background: var(--bless-color-text);
+}
+.bless-gantt__arrows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--bless-color-text);
+}
+.bless-gantt__arrows > path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.bless-gantt__bar--edit {
+  cursor: grab;
+  touch-action: none;
+}
+.bless-gantt__bar--drag {
+  cursor: grabbing;
+  opacity: 0.85;
+}
+.bless-gantt__grip {
+  position: absolute;
+  inset-block: 0;
+  width: 8px;
+  cursor: ew-resize;
+  background: color-mix(in srgb, var(--bless-color-text) 25%, transparent);
+}
+.bless-gantt__grip--start {
+  inset-inline-start: 0;
+}
+.bless-gantt__grip--end {
+  inset-inline-end: 0;
+}
+.bless-gantt__bar:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-gantt__bar--on {
+  border-color: var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent);
+}
+.bless-gantt__bar {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  --_gx: var(--bless-grow);
+  --_gy: 1;
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}
+.bless-gantt__bar:dir(rtl) {
+  transform-origin: 100% 50%;
+}

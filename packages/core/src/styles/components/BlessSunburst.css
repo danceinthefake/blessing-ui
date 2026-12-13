@@ -1,0 +1,48 @@
+.bless-sunburst {
+  position: relative;
+  max-inline-size: 100%;
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-sunburst__svg {
+  display: block;
+  inline-size: 100%;
+}
+/* the deeper the ring, the lighter the shade of its parent's color */
+.bless-sunburst__seg {
+  fill: color-mix(in srgb, var(--_c) var(--_k), var(--bless-color-bg));
+  stroke: var(--bless-color-bg);
+  stroke-width: 0.75;
+  transition: opacity var(--bless-duration-fast) var(--bless-ease-out);
+}
+svg:has(.bless-sunburst__seg:hover) .bless-sunburst__seg:not(:hover) {
+  opacity: 0.45;
+}
+.bless-sunburst__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-sunburst__center strong {
+  font-size: var(--bless-text-lg);
+  color: var(--bless-color-text);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-sunburst__seg {
+    transition: none;
+  }
+}
+/* the chart opens out from its middle */
+.bless-sunburst__svg {
+  --_gx: calc(0.6 + 0.4 * var(--bless-grow));
+  --_gy: var(--_gx);
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}

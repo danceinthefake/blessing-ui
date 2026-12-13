@@ -1,0 +1,42 @@
+.bless-treetable__cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+  padding-inline-start: calc(var(--_d, 0) * var(--bless-space-6));
+}
+.bless-treetable__toggle,
+.bless-treetable__spacer {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.bless-treetable__toggle {
+  border: 0;
+  background: none;
+  color: var(--bless-color-text-muted);
+  font: inherit;
+  font-size: var(--bless-text-md);
+  cursor: pointer;
+  transition:
+    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
+    var(--bless-lean-transition);
+}
+.bless-treetable__toggle:hover {
+  background: var(--bless-color-hover);
+  color: var(--bless-color-text);
+}
+.bless-treetable__toggle > span {
+  display: inline-block;
+  transition: transform var(--bless-duration-base);
+}
+[dir="rtl"] .bless-treetable__toggle > span {
+  transform: rotate(180deg);
+}
+.bless-treetable__toggle[aria-expanded="true"] > span {
+  transform: rotate(90deg);
+}
+.bless-treetable__toggle:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+}

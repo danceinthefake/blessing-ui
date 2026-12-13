@@ -1,0 +1,81 @@
+.bless-workout {
+  display: grid;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-workout__name {
+  margin: 0;
+  font-size: var(--bless-text-md);
+}
+.bless-workout__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.bless-workout__table th,
+.bless-workout__table td {
+  padding: var(--bless-space-1);
+  border: 0;
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: center;
+}
+.bless-workout__table thead th {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-normal);
+  color: var(--bless-color-text-muted);
+}
+.bless-workout__table tr.is-done {
+  background: color-mix(in srgb, var(--bless-color-success) 14%, var(--bless-color-bg));
+}
+.bless-workout__last {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-workout__table input[type="number"] {
+  inline-size: 3.75rem;
+  min-block-size: 2.25rem;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+.bless-workout__check {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--bless-color-accent);
+}
+.bless-workout__table input:focus-visible,
+.bless-workout__remove:focus-visible,
+.bless-workout__add:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-workout__remove {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 0;
+  background: none;
+  color: var(--bless-color-text-muted);
+  cursor: pointer;
+}
+.bless-workout__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+}
+.bless-workout__add {
+  padding: var(--bless-space-1) var(--bless-space-3);
+  border: var(--bless-border-width) dashed var(--bless-color-border);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-workout__volume {
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}

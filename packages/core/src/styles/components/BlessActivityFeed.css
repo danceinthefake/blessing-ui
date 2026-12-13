@@ -1,0 +1,55 @@
+.bless-activity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-4);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-activity__date {
+  margin: 0 0 var(--bless-space-2);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+}
+.bless-activity__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* a thin line joins the avatars of one day */
+.bless-activity__list::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--bless-space-3);
+  inset-inline-start: 15px;
+  border-inline-start: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-activity__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bless-space-3);
+  padding-block: var(--bless-space-2);
+}
+.bless-activity__text {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  padding-block-start: 4px;
+  line-height: 1.5;
+}
+.bless-activity__target {
+  font-weight: var(--bless-font-weight-bold);
+  color: var(--bless-color-text);
+}
+.bless-activity__time {
+  flex: none;
+  padding-block-start: 4px;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+  white-space: nowrap;
+}

@@ -1,0 +1,40 @@
+.bless-body {
+  display: grid;
+  justify-items: center;
+  gap: var(--bless-space-2);
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-body__svg {
+  inline-size: 100%;
+  max-inline-size: 14rem;
+  block-size: auto;
+}
+.bless-body__part {
+  fill: var(--bless-color-surface-2);
+  stroke: var(--bless-color-text);
+  stroke-width: 1.5;
+  cursor: pointer;
+}
+.bless-body__part:hover {
+  fill: color-mix(in srgb, var(--bless-color-accent) 20%, var(--bless-color-surface-2));
+}
+/* a chosen part is filled and gets a thick dashed edge, so it does not rest on the fill alone */
+.bless-body__part.is-on {
+  fill: var(--bless-color-accent);
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+}
+.bless-body__part:focus-visible {
+  outline: none;
+  stroke: var(--bless-color-accent);
+  stroke-width: 4;
+}
+.bless-body__part.is-on:focus-visible {
+  stroke: var(--bless-color-text);
+}
+.bless-body__chosen {
+  text-align: center;
+}

@@ -1,0 +1,34 @@
+.bless-signature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-signature__canvas {
+  border-radius: var(--bless-radius);
+  display: block;
+  width: 100%;
+  background: var(--bless-color-surface);
+  border-bottom: calc(2 * var(--bless-border-width)) solid var(--bless-color-text-muted);
+  touch-action: none;
+  cursor: crosshair;
+}
+.bless-signature__canvas:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-signature__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+}
+.bless-signature__hint {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-signature--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}

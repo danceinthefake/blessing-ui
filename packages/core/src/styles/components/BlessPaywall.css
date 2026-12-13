@@ -1,0 +1,89 @@
+.bless-paywall {
+  display: grid;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+/* the end of the free text fades into the box */
+.bless-paywall__preview {
+  position: relative;
+  max-block-size: 12rem;
+  overflow: hidden;
+}
+.bless-paywall__preview::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(to bottom, transparent, var(--bless-color-bg));
+}
+.bless-paywall__box {
+  display: grid;
+  justify-items: center;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-6) var(--bless-space-4);
+  border-block-start: 3px solid var(--bless-color-text);
+  text-align: center;
+}
+.bless-paywall__title {
+  margin: 0;
+  font-size: var(--bless-text-lg);
+}
+.bless-paywall__body {
+  margin: 0;
+  color: var(--bless-color-text-muted);
+}
+.bless-paywall__form {
+  display: grid;
+  gap: var(--bless-space-3);
+  inline-size: 100%;
+  max-inline-size: 24rem;
+}
+.bless-paywall__plans {
+  display: grid;
+  gap: var(--bless-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.bless-paywall__plan {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2px var(--bless-space-3);
+  padding: var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: start;
+  cursor: pointer;
+}
+.bless-paywall__plan:has(:checked) {
+  border: 2px solid var(--bless-color-text);
+}
+.bless-paywall__plan:has(:focus-visible) {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-paywall__plan input {
+  accent-color: var(--bless-color-accent);
+}
+.bless-paywall__name {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-paywall__price {
+  font-variant-numeric: tabular-nums;
+}
+.bless-paywall__note {
+  grid-column: 2 / -1;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-paywall__signin {
+  color: inherit;
+  font-size: var(--bless-text-xs);
+}
+.bless-paywall__signin:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-paywall {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

@@ -1,0 +1,36 @@
+.bless-split {
+  min-width: 0;
+  height: 100%;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-split--stacked .bless-split__pane {
+  height: 100%;
+  overflow: auto;
+}
+.bless-split__pane:focus {
+  outline: none;
+}
+.bless-split__pane:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+}
+.bless-split__back {
+  display: inline-flex;
+  gap: var(--bless-space-1);
+  margin: var(--bless-space-2);
+  padding: var(--bless-space-1) var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-split__back:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+[dir="rtl"] .bless-split__back span {
+  display: inline-block;
+  transform: scaleX(-1);
+}

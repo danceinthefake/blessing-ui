@@ -1,0 +1,76 @@
+.bless-grades {
+  overflow-x: auto;
+  position: relative; /* hidden screen-reader text inside stays in the scroll box */
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-grades:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-grades table {
+  min-inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.bless-grades :is(th, td) {
+  padding: var(--bless-space-2);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: start;
+  white-space: nowrap;
+}
+.bless-grades thead th {
+  vertical-align: bottom;
+  font-size: var(--bless-text-xs);
+}
+.bless-grades .is-num {
+  text-align: end;
+}
+.bless-grades__max {
+  display: block;
+  font-weight: var(--bless-font-weight-normal);
+}
+/* the name stays in view when the table scrolls */
+.bless-grades tbody th,
+.bless-grades tfoot th,
+.bless-grades thead th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--bless-color-bg);
+}
+.bless-grades td.is-missing {
+  font-style: italic;
+  font-size: var(--bless-text-xs);
+}
+.bless-grades input {
+  inline-size: 4.5rem;
+  min-block-size: 2rem;
+  padding: 0 var(--bless-space-1);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  text-align: end;
+}
+.bless-grades td.is-missing input {
+  border-style: dashed;
+}
+.bless-grades input:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-grades__avg {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-grades__avg.is-low {
+  color: var(--bless-color-danger-text);
+}
+.bless-grades tfoot :is(th, td) {
+  border-block-start: 2px solid var(--bless-color-text);
+  border-block-end: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-grades {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

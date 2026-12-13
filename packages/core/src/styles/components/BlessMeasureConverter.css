@@ -1,0 +1,70 @@
+.bless-measure {
+  display: grid;
+  gap: var(--bless-space-3);
+  max-inline-size: 40rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-measure__kinds {
+  display: flex;
+  flex-wrap: wrap;
+}
+.bless-measure button,
+.bless-measure input,
+.bless-measure select {
+  min-block-size: 2.5rem;
+  padding: 0 var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+}
+.bless-measure button {
+  cursor: pointer;
+}
+.bless-measure__kinds button + button {
+  border-inline-start: 0;
+}
+.bless-measure__kinds button[aria-pressed="true"] {
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.bless-measure :is(button, input, select):focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-measure__row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) minmax(8rem, 1.4fr) auto minmax(8rem, 1.4fr);
+  align-items: end;
+  gap: var(--bless-space-2);
+}
+@media (max-width: 36rem) {
+  .bless-measure__row {
+    grid-template-columns: 1fr auto;
+  }
+  .bless-measure__row > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+.bless-measure__field {
+  display: grid;
+  gap: var(--bless-space-1);
+  min-inline-size: 0;
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-measure__field :is(input, select) {
+  min-inline-size: 0;
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-normal);
+}
+.bless-measure__swap {
+  font-size: var(--bless-text-lg);
+}
+.bless-measure__result {
+  font-size: var(--bless-text-xl);
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}

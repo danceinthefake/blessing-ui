@@ -1,0 +1,34 @@
+.bless-menubar {
+  border-radius: var(--bless-radius);
+  display: inline-flex;
+  gap: var(--bless-space-1);
+  padding: var(--bless-space-1);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+}
+.bless-menubar .bless-dropdown__anchor > * {
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border: 0;
+  background: transparent;
+  color: var(--bless-color-text);
+  font: inherit;
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+  cursor: pointer;
+}
+/* hover is attention, not a choice: ink */
+.bless-menubar .bless-dropdown__anchor > *:hover {
+  background: var(--bless-color-surface);
+  color: var(--bless-color-text);
+}
+.bless-menubar .bless-dropdown__anchor[aria-expanded="true"] > * {
+  background: var(--bless-color-surface);
+  color: var(--bless-color-accent-text);
+}
+.bless-menubar .bless-dropdown__anchor > *:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+}

@@ -1,0 +1,9 @@
+/* fuse when grouped: one field in two parts, with no gap between them */
+.bless-datetime {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.bless-datetime > * + * {
+  margin-inline-start: calc(-1 * var(--bless-border-width));
+}

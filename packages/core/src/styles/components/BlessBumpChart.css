@@ -1,0 +1,27 @@
+.bless-bump__line path {
+  fill: none;
+  stroke: var(--_c);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.bless-bump__line circle {
+  fill: var(--_c);
+  stroke: var(--bless-color-bg);
+  stroke-width: 2;
+}
+.bless-bump__name {
+  fill: var(--bless-color-text);
+  font-size: var(--bless-text-xs);
+}
+/* a hover on one line fades the others, so a path can be followed through the crossings */
+.bless-bump svg:has(.bless-bump__line:hover) .bless-bump__line:not(:hover) {
+  opacity: 0.25;
+}
+.bless-bump__line {
+  transition: opacity var(--bless-duration-fast) var(--bless-ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-bump__line {
+    transition: none;
+  }
+}

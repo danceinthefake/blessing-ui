@@ -1,0 +1,26 @@
+/* always underlined: in running text, the color alone does not show a link (WCAG 1.4.1) */
+.bless-link {
+  color: var(--bless-color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.bless-link--muted {
+  color: var(--bless-color-text-muted);
+}
+.bless-link:hover {
+  text-decoration-thickness: 2px;
+}
+.bless-link:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-link__out {
+  margin-inline-start: 0.15em;
+  font-size: 0.85em;
+}
+/* the arrow points away in the reading direction */
+[dir="rtl"] .bless-link__out {
+  display: inline-block;
+  transform: scaleX(-1);
+}

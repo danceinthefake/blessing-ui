@@ -1,0 +1,137 @@
+.bless-calendar {
+  display: inline-block;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+  user-select: none;
+}
+/* holds the grid's size until the month is known on the client: day-name row + six weeks */
+.bless-calendar__grid--pending {
+  min-block-size: calc(6 * 36px + 32px);
+  min-inline-size: calc(7 * 36px);
+}
+.bless-calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--bless-space-2);
+}
+.bless-calendar__month {
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+}
+.bless-calendar__nav {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bless-radius-pill);
+  background: transparent;
+  color: var(--bless-color-text);
+  font-size: var(--bless-text-lg);
+  cursor: pointer;
+  transition:
+    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
+    var(--bless-lean-transition);
+}
+.bless-calendar__nav:hover {
+  background: var(--bless-color-hover);
+  color: var(--bless-color-text);
+}
+.bless-calendar__nav:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-calendar__row {
+  display: grid;
+  grid-template-columns: repeat(7, 36px);
+}
+.bless-calendar__dow {
+  padding: var(--bless-space-1) 0;
+  text-align: center;
+  font-size: var(--bless-text-2xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+}
+.bless-calendar__day {
+  border-radius: var(--bless-radius);
+  position: relative;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--bless-text-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background var(--bless-duration-fast),
+    color var(--bless-duration-fast),
+    var(--bless-lean-transition);
+}
+.bless-calendar__day:hover:not([aria-disabled]) {
+  background: var(--bless-color-surface);
+}
+.bless-calendar__day:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+  z-index: 1;
+}
+.bless-calendar__day--outside {
+  color: var(--bless-color-text-muted);
+  font-weight: var(--bless-font-weight-light);
+}
+.bless-calendar__day--today {
+  font-weight: var(--bless-font-weight-bold); /* a marker, not a choice: ink, with the dot */
+}
+.bless-calendar__day--today::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  margin-inline-start: -2px;
+  background: currentColor;
+}
+/* a chosen range is one plate: the days between the ends take a tint of the accent, no gaps */
+.bless-calendar__day--in-range {
+  background: color-mix(in srgb, var(--bless-color-accent) 16%, transparent);
+}
+.bless-calendar__day--selected {
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+  opacity: 1;
+}
+.bless-calendar__day--selected::after {
+  background: var(--bless-color-on-accent);
+}
+.bless-calendar__day--start {
+  clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%);
+}
+.bless-calendar__day--end {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+/* the ends mirror with the reading direction, like the lean */
+[dir="rtl"] .bless-calendar__day--start {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+[dir="rtl"] .bless-calendar__day--end {
+  clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%);
+}
+/* can't pick: struck, at reading weight — distinct from the light "outside this month" days.
+   aria-disabled, not disabled: a disabled button can't take focus, and the roving tab stop or an
+   arrow key landing on one would drop the grid out of the keyboard's reach */
+.bless-calendar__day[aria-disabled] {
+  color: var(--bless-color-text-muted);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.bless-calendar__day--outside[aria-disabled] {
+  text-decoration: none;
+  opacity: 0.5;
+}

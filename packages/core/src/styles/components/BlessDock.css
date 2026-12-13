@@ -1,0 +1,112 @@
+.bless-dock {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-2);
+  background: var(--bless-color-surface);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-dock--left,
+.bless-dock--right {
+  flex-direction: column;
+}
+.bless-dock--left {
+  align-items: flex-start;
+}
+.bless-dock--right {
+  align-items: flex-end;
+}
+.bless-dock__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--_size);
+  height: var(--_size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.bless-dock__item:disabled,
+.bless-dock__item[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.bless-dock__item:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-dock__icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--bless-color-bg);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  font-size: calc(var(--_size) * 0.5);
+  transform: scale(var(--_s, 1));
+  transform-origin: 50% 100%;
+  transition: transform var(--bless-duration-fast) var(--bless-ease-out);
+}
+.bless-dock--left .bless-dock__icon {
+  transform-origin: 0 50%;
+}
+.bless-dock--right .bless-dock__icon {
+  transform-origin: 100% 50%;
+}
+.bless-dock__item:hover .bless-dock__icon {
+  border-color: var(--bless-color-accent);
+}
+.bless-dock__badge {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  min-width: 16px;
+  padding: 0 4px;
+  background: var(--bless-color-badge);
+  color: var(--bless-color-on-accent);
+  font-size: var(--bless-text-2xs);
+  line-height: 16px;
+  text-align: center;
+}
+.bless-dock__tip {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: calc(100% + 6px + (var(--_s, 1) - 1) * var(--_size));
+  translate: -50% 0;
+  padding: 2px var(--bless-space-2);
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+  font-size: var(--bless-text-xs);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.bless-dock--left .bless-dock__tip,
+.bless-dock--right .bless-dock__tip {
+  bottom: auto;
+  top: 50%;
+  translate: 0 -50%;
+}
+.bless-dock--left .bless-dock__tip {
+  inset-inline-start: calc(100% + 6px + (var(--_s, 1) - 1) * var(--_size));
+}
+.bless-dock--right .bless-dock__tip {
+  inset-inline-start: auto;
+  inset-inline-end: calc(100% + 6px + (var(--_s, 1) - 1) * var(--_size));
+}
+.bless-dock__item:hover .bless-dock__tip,
+.bless-dock__item:focus-visible .bless-dock__tip {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-dock__icon {
+    transition: none;
+  }
+}

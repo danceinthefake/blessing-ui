@@ -1,0 +1,13 @@
+.bless-candles__candle line {
+  stroke: var(--_c);
+  stroke-width: 1.5;
+}
+/* a fall is filled; a rise is hollow, so the shape says it and not only the color */
+.bless-candles__candle rect {
+  fill: var(--_c);
+  stroke: var(--_c);
+  stroke-width: 1.5;
+}
+.bless-candles__candle.is-up rect {
+  fill: var(--bless-color-bg);
+}

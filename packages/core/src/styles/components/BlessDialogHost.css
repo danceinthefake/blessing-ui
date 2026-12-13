@@ -1,0 +1,5 @@
+.bless-dialog-host__text {
+  margin: 0;
+  font-size: var(--bless-text-sm);
+  line-height: var(--bless-leading-normal);
+}

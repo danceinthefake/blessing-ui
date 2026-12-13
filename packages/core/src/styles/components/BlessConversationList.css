@@ -1,0 +1,97 @@
+.bless-convos {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-convos__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-convos__item {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-3);
+  inline-size: 100%;
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border: 0;
+  border-inline-start: 3px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.bless-convos__item:hover {
+  background: var(--bless-color-surface-2);
+}
+.bless-convos__item[aria-current] {
+  border-inline-start-color: var(--bless-color-accent);
+  background: var(--bless-color-surface-2);
+}
+.bless-convos__item:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+}
+.bless-convos__avatar {
+  position: relative;
+  flex: none;
+}
+/* online is a dot with a ring; the screen reader text says it */
+.bless-convos__dot {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: 0.7rem;
+  block-size: 0.7rem;
+  border: 2px solid var(--bless-color-bg);
+  border-radius: 50%;
+  background: var(--bless-color-success);
+}
+.bless-convos__main {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.bless-convos__top,
+.bless-convos__bottom {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-convos__name,
+.bless-convos__last {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.is-unread .bless-convos__name,
+.is-unread .bless-convos__last {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-convos__time {
+  flex: none;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text);
+}
+.bless-convos__last {
+  font-size: var(--bless-text-xs);
+}
+.bless-convos__last.is-typing {
+  font-style: italic;
+}
+.bless-convos__badge {
+  flex: none;
+  min-inline-size: 1.25rem;
+  padding: 0 var(--bless-space-1);
+  border-radius: 1rem;
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+  font-size: var(--bless-text-2xs);
+  font-weight: var(--bless-font-weight-bold);
+  line-height: 1.25rem;
+  text-align: center;
+}

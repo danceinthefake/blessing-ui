@@ -1,0 +1,57 @@
+.bless-notify {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-notify__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.bless-notify__table th,
+.bless-notify__table td {
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-notify__event {
+  text-align: start;
+}
+thead .bless-notify__event {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-notify__channel {
+  inline-size: 6rem;
+  text-align: center;
+}
+.bless-notify__channel > span {
+  display: block;
+  margin-block-end: var(--bless-space-1);
+  font-size: var(--bless-text-xs);
+}
+tbody .bless-notify__event {
+  font-weight: normal;
+}
+.bless-notify__label {
+  display: block;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-notify__desc {
+  display: block;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-notify__cell {
+  text-align: center;
+}
+.bless-notify__check {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  accent-color: var(--bless-color-accent);
+  cursor: pointer;
+}
+.bless-notify__check:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}

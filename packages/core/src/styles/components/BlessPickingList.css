@@ -1,0 +1,103 @@
+.bless-picking {
+  display: grid;
+  gap: var(--bless-space-3);
+  max-inline-size: 40rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-picking__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+}
+.bless-picking__progress {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-picking__bar {
+  block-size: 0.6rem;
+  background: var(--bless-color-surface-2);
+}
+.bless-picking__bar span {
+  display: block;
+  block-size: 100%;
+  background: var(--bless-color-accent);
+}
+.bless-picking__error {
+  margin: 0;
+  color: var(--bless-color-danger-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-picking__error:empty {
+  display: none;
+}
+.bless-picking__list {
+  display: grid;
+  gap: var(--bless-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the space sits on a div, so a list reset of the host page keeps it */
+.bless-picking__box {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  align-items: center;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border: 2px solid var(--bless-color-border);
+}
+.is-done > .bless-picking__box {
+  border-color: var(--bless-color-text);
+  background: var(--bless-color-surface-2);
+}
+.is-done .bless-picking__item strong {
+  text-decoration: line-through;
+}
+.bless-picking__loc {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-picking__item {
+  display: grid;
+  min-inline-size: 0;
+}
+.bless-picking__sku {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-size: var(--bless-text-xs);
+}
+.bless-picking__count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-picking__count button {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 2px solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  font-size: var(--bless-text-lg);
+  cursor: pointer;
+}
+.bless-picking__count button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.bless-picking__count button:focus-visible {
+  outline: 3px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-picking__num {
+  min-inline-size: 3.5rem;
+  font-size: var(--bless-text-md);
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.bless-picking__error {
+  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
+}

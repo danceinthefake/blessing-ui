@@ -1,0 +1,50 @@
+.bless-swatches {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-1);
+}
+.bless-swatches__swatch {
+  position: relative;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 2px solid transparent;
+  background: var(--_c);
+  cursor: pointer;
+  transform: skewX(var(--bless-skew));
+  transition:
+    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
+    var(--bless-lean-transition);
+}
+.bless-swatches--sm .bless-swatches__swatch {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.bless-swatches__swatch:hover {
+  transform: skewX(var(--bless-skew)) translateY(var(--bless-hover-lift));
+  border-color: var(--bless-color-text);
+}
+/* the picked color: a ring in the text color, with a gap in the background color */
+.bless-swatches__swatch--on {
+  border-color: var(--bless-color-text);
+  box-shadow: inset 0 0 0 2px var(--bless-color-bg);
+}
+.bless-swatches__swatch:has(:focus-visible) {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-swatches__swatch:has(:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bless-swatches__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-swatches__swatch {
+    transition: none;
+  }
+}

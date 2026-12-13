@@ -1,0 +1,78 @@
+.bless-leaders {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-leaders__row td,
+.bless-leaders__row th {
+  padding: var(--bless-space-2) var(--bless-space-2);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  font-weight: normal;
+  text-align: start;
+}
+.bless-leaders__rank {
+  inline-size: 2.5rem;
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: center !important;
+}
+/* the first three places get a filled box; the shade, not only the color, tells them apart */
+.is-top1 .bless-leaders__rank,
+.is-top2 .bless-leaders__rank,
+.is-top3 .bless-leaders__rank {
+  background-clip: content-box;
+}
+.is-top1 .bless-leaders__rank {
+  background-color: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.is-top2 .bless-leaders__rank {
+  background-color: color-mix(in srgb, var(--bless-color-text) 70%, var(--bless-color-bg));
+  color: var(--bless-color-bg);
+}
+.is-top3 .bless-leaders__rank {
+  background-color: var(--bless-color-surface-2);
+}
+.bless-leaders__who {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-leaders__you {
+  padding: 0 var(--bless-space-1);
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-leaders__row.is-me {
+  background: color-mix(in srgb, var(--bless-color-accent) 16%, var(--bless-color-bg));
+}
+.bless-leaders__row.is-me .bless-leaders__who > span:not(.bless-leaders__you) {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-leaders__move {
+  inline-size: 4rem;
+  font-size: var(--bless-text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--bless-color-text-muted);
+}
+.bless-leaders__move.is-up {
+  color: var(--bless-color-text);
+}
+.bless-leaders__move.is-down {
+  color: var(--bless-color-danger-text);
+}
+.bless-leaders__score {
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: end !important;
+}
+.bless-leaders__gap td {
+  padding: var(--bless-space-1);
+  color: var(--bless-color-text-muted);
+  text-align: center;
+}

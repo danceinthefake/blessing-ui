@@ -1,0 +1,70 @@
+.bless-rule {
+  display: grid;
+  justify-items: start;
+  gap: var(--bless-space-3);
+  max-inline-size: 36rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-rule__part {
+  display: grid;
+  gap: var(--bless-space-2);
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  border-inline-start: 4px solid var(--bless-color-text);
+}
+.bless-rule__legend {
+  padding: 0 var(--bless-space-1);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+}
+.bless-rule__row {
+  display: flex;
+  gap: var(--bless-space-2);
+}
+.bless-rule__select {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 2.5rem;
+  padding: 0 var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+}
+.bless-rule__x {
+  inline-size: 2.5rem;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  cursor: pointer;
+}
+.bless-rule__add {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--bless-text-xs);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bless-rule__select:focus-visible,
+.bless-rule__x:focus-visible,
+.bless-rule__add:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-rule__preview {
+  margin: 0;
+  padding: var(--bless-space-3);
+  inline-size: 100%;
+  background: var(--bless-color-surface-2);
+  line-height: 1.5;
+}

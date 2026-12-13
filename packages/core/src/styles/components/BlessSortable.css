@@ -1,0 +1,76 @@
+.bless-sortable {
+  position: relative;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-sortable--group {
+  min-height: 3rem;
+}
+.bless-sortable--receiving {
+  outline: 2px dashed var(--bless-color-accent);
+  outline-offset: -2px;
+}
+.bless-sortable__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--bless-space-2);
+}
+.bless-sortable__list--grid {
+  grid-template-columns: repeat(var(--bless-sortable-cols), minmax(0, 1fr));
+}
+.bless-sortable__item {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+}
+.bless-sortable__item--drag {
+  opacity: 0.4;
+}
+.bless-sortable__item--held {
+  border-color: var(--bless-color-accent);
+}
+.bless-sortable__item--before {
+  box-shadow: inset 0 2px 0 var(--bless-color-accent);
+}
+.bless-sortable__item--after {
+  box-shadow: inset 0 -2px 0 var(--bless-color-accent);
+}
+.bless-sortable__list--grid .bless-sortable__item--before {
+  box-shadow: inset 2px 0 0 var(--bless-color-accent);
+}
+.bless-sortable__list--grid .bless-sortable__item--after {
+  box-shadow: inset -2px 0 0 var(--bless-color-accent);
+}
+[dir="rtl"] .bless-sortable__list--grid .bless-sortable__item--before {
+  box-shadow: inset -2px 0 0 var(--bless-color-accent);
+}
+[dir="rtl"] .bless-sortable__list--grid .bless-sortable__item--after {
+  box-shadow: inset 2px 0 0 var(--bless-color-accent);
+}
+.bless-sortable__grip {
+  flex: none;
+  padding: var(--bless-space-1) var(--bless-space-2);
+  border: 0;
+  background: transparent;
+  color: var(--bless-color-text-muted);
+  font: inherit;
+  letter-spacing: -3px;
+  cursor: grab;
+  touch-action: none;
+}
+.bless-sortable__grip:active {
+  cursor: grabbing;
+}
+.bless-sortable__grip:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+}
+.bless-sortable__body {
+  flex: 1;
+  min-width: 0;
+}

@@ -1,0 +1,26 @@
+.bless-masonry {
+  position: relative;
+  display: grid;
+  gap: var(--bless-masonry-gap, 16px);
+  min-width: 0;
+}
+.bless-masonry--ready {
+  display: block;
+}
+.bless-masonry--ready > .bless-masonry__cell {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+.bless-masonry--animate > .bless-masonry__cell {
+  transition: transform var(--bless-duration-slow) var(--bless-ease-out);
+}
+[dir="rtl"] .bless-masonry--ready > .bless-masonry__cell {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-masonry--animate > .bless-masonry__cell {
+    transition: none;
+  }
+}

@@ -1,0 +1,60 @@
+.bless-picto {
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-picto__key {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  margin: 0 0 var(--bless-space-3);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-picto__rows {
+  display: grid;
+  gap: var(--bless-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-picto__row {
+  display: grid;
+  grid-template-columns: var(--bless-picto-label, 7rem) 1fr auto;
+  align-items: center;
+  gap: var(--bless-space-3);
+}
+.bless-picto__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.bless-picto__icon {
+  display: inline-block;
+  inline-size: var(--bless-picto-size, 18px);
+  block-size: var(--bless-picto-size, 18px);
+  color: var(--bless-color-text-muted);
+}
+.bless-picto__icon svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentColor;
+}
+.bless-picto__icon.is-filled {
+  color: var(--_c);
+}
+/* the last icon shows the rest: a part in color, the other part faint */
+.bless-picto__icon.is-part {
+  -webkit-mask: linear-gradient(to right, #000 var(--_f), #0004 var(--_f));
+  mask: linear-gradient(to right, #000 var(--_f), #0004 var(--_f));
+}
+[dir="rtl"] .bless-picto__icon.is-part {
+  -webkit-mask: linear-gradient(to left, #000 var(--_f), #0004 var(--_f));
+  mask: linear-gradient(to left, #000 var(--_f), #0004 var(--_f));
+}
+.bless-picto__value {
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}

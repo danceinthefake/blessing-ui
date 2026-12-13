@@ -1,0 +1,65 @@
+/* focus lands here on a step change so it is read; it isn't a control, so no ring */
+.bless-questionnaire__item:focus {
+  outline: none;
+}
+.bless-questionnaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-4);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-questionnaire__item {
+  border-radius: var(--bless-radius);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.bless-questionnaire__title {
+  padding: 0;
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-light);
+  line-height: var(--bless-leading-tight);
+}
+.bless-questionnaire__desc {
+  margin: 0;
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-questionnaire__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-2);
+}
+.bless-questionnaire__key {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-inline-end: var(--bless-space-2);
+  font-family: inherit;
+  font-size: var(--bless-text-2xs);
+  text-align: center;
+  color: var(--bless-color-text-muted);
+  background: var(--bless-color-surface);
+  transform: skewX(var(--bless-skew));
+}
+.bless-questionnaire__error {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  color: var(--bless-color-danger-text);
+}
+.bless-questionnaire__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-questionnaire__spacer {
+  flex: 1;
+}
+.bless-questionnaire__error {
+  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
+}

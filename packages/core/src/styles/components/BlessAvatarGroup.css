@@ -1,0 +1,10 @@
+/* fuse when grouped: one plate, no overlap. A shared seam keeps each person countable. */
+.bless-avatar-group {
+  display: inline-flex;
+  gap: var(--bless-border-width);
+  background: var(--bless-color-border);
+  vertical-align: middle;
+}
+.bless-avatar-group__more {
+  font-size: calc(var(--_s) * 0.32);
+}

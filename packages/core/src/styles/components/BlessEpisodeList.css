@@ -1,0 +1,102 @@
+.bless-episodes {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-episodes__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-episodes__item {
+  display: flex;
+  gap: var(--bless-space-3);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+/* the space sits on the children, so a list reset of the host page keeps it */
+.bless-episodes__item > * {
+  margin-block: var(--bless-space-3);
+}
+.bless-episodes__item.is-current {
+  box-shadow: inset 4px 0 0 var(--bless-color-accent);
+}
+.bless-episodes__item.is-current > :first-child {
+  margin-inline-start: var(--bless-space-3);
+}
+.bless-episodes__thumb {
+  position: relative;
+  flex: none;
+  inline-size: 9rem;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--bless-color-surface-2);
+  cursor: pointer;
+}
+.bless-episodes__thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.bless-episodes__thumb:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-episodes__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: var(--bless-text-lg);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
+}
+.bless-episodes__bar {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 4px;
+  background: rgb(0 0 0 / 0.4);
+}
+.bless-episodes__bar span {
+  display: block;
+  block-size: 100%;
+  background: var(--bless-color-accent);
+}
+.bless-episodes__body {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.bless-episodes__title {
+  margin: 0;
+  font-size: var(--bless-text-sm);
+}
+.bless-episodes__num {
+  font-variant-numeric: tabular-nums;
+}
+.bless-episodes__meta {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-episodes__meta strong {
+  color: var(--bless-color-text);
+}
+.bless-episodes__summary {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: var(--bless-text-xs);
+  line-height: 1.45;
+}
+@media (max-width: 480px) {
+  .bless-episodes__thumb {
+    inline-size: 6.5rem;
+  }
+}

@@ -1,0 +1,44 @@
+.bless-typing {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  min-block-size: 1.5em;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-typing__dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.bless-typing__dots > span {
+  inline-size: 5px;
+  block-size: 5px;
+  background: currentColor;
+  animation: bless-typing 1.2s var(--bless-ease-in-out) infinite;
+}
+.bless-typing__dots > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.bless-typing__dots > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes bless-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-typing__dots > span {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+.bless-typing {
+  animation: bless-voice var(--bless-duration-voice) var(--bless-ease-snap);
+}

@@ -1,0 +1,73 @@
+.bless-feedback {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-feedback__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+  color: var(--bless-color-text-muted);
+}
+.bless-feedback__bar svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bless-feedback__bar svg.is-down {
+  rotate: 180deg;
+}
+/* a pressed mark is filled, so the state is more than a color */
+.bless-feedback__mark[aria-pressed="true"] {
+  color: var(--bless-color-text);
+}
+.bless-feedback__mark[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.bless-feedback__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-2);
+  max-inline-size: 28rem;
+  margin-block-start: var(--bless-space-2);
+  padding: var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  border-radius: var(--bless-radius-plate);
+}
+.bless-feedback__ask {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-feedback__reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-2);
+}
+.bless-feedback__reason {
+  padding: var(--bless-space-1) var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  border-radius: var(--bless-radius-petal);
+  background: none;
+  color: var(--bless-color-text);
+  font: inherit;
+  font-size: var(--bless-text-xs);
+  cursor: pointer;
+}
+.bless-feedback__reason[aria-pressed="true"] {
+  border-color: var(--bless-color-text);
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.bless-feedback__reason:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-feedback__actions {
+  display: flex;
+  gap: var(--bless-space-2);
+}
+.bless-feedback__form {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

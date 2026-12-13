@@ -1,0 +1,43 @@
+.bless-otp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+}
+.bless-otp__cell {
+  border-radius: 0;
+  width: 40px;
+  height: 48px;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: calc(1.5 * var(--bless-border-width)) solid
+    color-mix(in srgb, var(--bless-color-text-muted) 55%, transparent);
+  background: transparent; /* a line you write on, not a box */
+  color: var(--bless-color-text);
+  font: inherit;
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-bold);
+  text-align: center;
+  caret-color: var(--bless-color-accent-text);
+  transition: border-color var(--bless-duration-base) var(--bless-ease-out);
+}
+.bless-otp__cell:focus {
+  outline: 0;
+  border-bottom-color: var(--bless-color-accent-text);
+  background: var(--bless-color-bg);
+}
+.bless-otp__cell:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-otp__sep {
+  width: 10px;
+  height: 2px;
+  background: var(--bless-color-text-muted);
+}
+.bless-otp--invalid .bless-otp__cell {
+  border-bottom-color: var(--bless-color-danger);
+}
+.bless-otp--disabled {
+  opacity: 0.4;
+}

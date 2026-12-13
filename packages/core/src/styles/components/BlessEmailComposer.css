@@ -1,0 +1,77 @@
+.bless-compose {
+  display: grid;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-compose__row {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-compose__label {
+  flex: none;
+  inline-size: 4.5rem;
+  color: var(--bless-color-text-muted);
+}
+.bless-compose__tags {
+  flex: 1;
+  min-inline-size: 0;
+}
+.bless-compose__cc {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--bless-text-xs);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bless-compose__input {
+  flex: 1;
+  min-block-size: 2.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.bless-compose__hint {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-compose__body {
+  min-block-size: 10rem;
+  padding: var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+.bless-compose__input:focus-visible,
+.bless-compose__body:focus-visible,
+.bless-compose__cc:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-compose__error {
+  margin: 0;
+  color: var(--bless-color-danger-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-compose__error:empty {
+  display: none;
+}
+.bless-compose__actions {
+  display: flex;
+  gap: var(--bless-space-2);
+}
+.bless-compose__error {
+  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
+}

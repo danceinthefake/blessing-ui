@@ -1,0 +1,82 @@
+.bless-versions {
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-versions__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-versions__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bless-space-2);
+  border-inline-start: 2px solid var(--bless-color-border);
+}
+/* the version that shows has a bar in the accent color and a frame; no fill, so the gray and red text keep their contrast */
+.bless-versions__item.is-selected {
+  border-inline-start-color: var(--bless-color-accent);
+  box-shadow: inset 0 0 0 1px var(--bless-color-border);
+}
+.bless-versions__pick {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-inline-size: 0;
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.bless-versions__pick:focus-visible,
+.bless-versions__restore:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: -2px;
+}
+.bless-versions__line {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-versions__current {
+  padding: 0 var(--bless-space-1);
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-versions__who {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-versions__summary {
+  font-size: var(--bless-text-xs);
+}
+.bless-versions__diff {
+  font-size: var(--bless-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.bless-versions__diff .is-add {
+  color: var(--bless-color-text);
+}
+.bless-versions__diff .is-del {
+  color: var(--bless-color-danger-text);
+}
+.bless-versions__restore {
+  margin: var(--bless-space-2);
+  padding: var(--bless-space-1) var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  font-size: var(--bless-text-xs);
+  cursor: pointer;
+}

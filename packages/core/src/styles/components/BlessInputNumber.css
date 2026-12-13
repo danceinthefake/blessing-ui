@@ -1,0 +1,65 @@
+.bless-number {
+  --_h: 40px;
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--_h);
+  background: transparent; /* a line you write on, not a box */
+  border-radius: 0;
+  border-bottom: calc(1.5 * var(--bless-border-width)) solid
+    color-mix(in srgb, var(--bless-color-text-muted) 55%, transparent);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+  transition: border-color var(--bless-duration-base) var(--bless-ease-out);
+}
+.bless-number--sm {
+  --_h: 32px;
+}
+.bless-number--lg {
+  --_h: 48px;
+}
+.bless-number:focus-within {
+  border-bottom-color: var(--bless-color-accent-text);
+}
+.bless-number--invalid {
+  border-bottom-color: var(--bless-color-danger);
+}
+.bless-number__control {
+  width: 6em;
+  min-width: 0;
+  padding: 0 var(--bless-space-2);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  color: inherit;
+  outline: 0;
+}
+.bless-number__affix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--bless-space-2);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-number__btn {
+  width: var(--_h);
+  border: 0;
+  background: transparent;
+  color: var(--bless-color-text-muted);
+  font: inherit;
+  font-size: var(--bless-text-md);
+  cursor: pointer;
+}
+/* hover is attention, not a choice: ink */
+.bless-number__btn:hover:not(:disabled) {
+  color: var(--bless-color-text);
+}
+.bless-number__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.bless-number--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}

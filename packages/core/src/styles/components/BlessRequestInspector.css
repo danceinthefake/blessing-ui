@@ -1,0 +1,74 @@
+.bless-inspect {
+  display: grid;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-inspect__line {
+  display: flex;
+  gap: var(--bless-space-2);
+  align-items: baseline;
+  min-inline-size: 0;
+}
+.bless-inspect__method {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-inspect__url {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  overflow-wrap: anywhere;
+}
+.bless-inspect__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-1) var(--bless-space-4);
+  font-variant-numeric: tabular-nums;
+}
+.bless-inspect__status {
+  padding-inline: var(--bless-space-2);
+  border: 2px solid var(--bless-color-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-inspect__status:is(.is-clientError, .is-serverError) {
+  border-color: var(--bless-color-danger);
+  color: var(--bless-color-danger-text);
+}
+.bless-inspect__kind {
+  font-weight: var(--bless-font-weight-normal);
+}
+.bless-inspect__headers {
+  display: grid;
+  gap: var(--bless-space-2);
+  padding-block: var(--bless-space-2);
+}
+.bless-inspect__label {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-inspect__headers dl {
+  display: grid;
+  margin: 0;
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-size: var(--bless-text-xs);
+}
+.bless-inspect__headers dl div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) 1fr;
+  gap: var(--bless-space-3);
+  padding: 2px 0;
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-inspect__headers dt {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-inspect__headers dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.bless-inspect__empty {
+  padding-block: var(--bless-space-3);
+}
+.bless-inspect {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

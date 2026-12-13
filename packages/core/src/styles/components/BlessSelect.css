@@ -1,0 +1,163 @@
+.bless-select {
+  --_h: 40px;
+  --_fs: var(--bless-text-md);
+  display: block;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-select--sm {
+  --_h: 32px;
+  --_fs: var(--bless-text-sm);
+}
+.bless-select--lg {
+  --_h: 48px;
+  --_fs: var(--bless-text-lg);
+}
+.bless-select__field {
+  border-radius: 0;
+  position: relative;
+  height: var(--_h);
+  background: transparent; /* a line you write on, not a box */
+  border-bottom: calc(1.5 * var(--bless-border-width)) solid
+    color-mix(in srgb, var(--bless-color-text-muted) 55%, transparent);
+  transition: border-color var(--bless-duration-base) var(--bless-ease-out);
+}
+.bless-select__field::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc(-2 * var(--bless-border-width));
+  width: 100%;
+  height: calc(2 * var(--bless-border-width));
+  background: var(--bless-color-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--bless-duration-slow) var(--bless-ease-out);
+}
+[dir="rtl"] .bless-select__field::after {
+  transform-origin: 100% 50%;
+}
+.bless-select__field:focus-within::after {
+  transform: scaleX(1);
+}
+.bless-select__control {
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--bless-space-8) 0 2px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--_fs);
+  color: inherit;
+  appearance: none;
+  cursor: pointer;
+  outline: 0;
+}
+.bless-select__control:invalid {
+  color: var(--bless-color-text-muted);
+}
+.bless-select__chevron {
+  position: absolute;
+  inset-inline-end: var(--bless-space-2);
+  top: 50%;
+  width: 11px;
+  height: 7px;
+  background: currentColor;
+  clip-path: polygon(0 0, 18% 0, 50% 55%, 82% 0, 100% 0, 50% 100%);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.bless-select--invalid .bless-select__field {
+  border-bottom-color: var(--bless-color-danger);
+}
+.bless-select--invalid .bless-select__field::after {
+  background: var(--bless-color-danger);
+}
+.bless-select--disabled {
+  opacity: 0.4;
+}
+.bless-select--disabled .bless-select__control {
+  cursor: not-allowed;
+}
+
+/* Customizable <select> (Chrome 135+): the picker becomes a styleable in-page element.
+ * Other browsers keep their native popup — still functional, just system-styled. */
+@supports (appearance: base-select) {
+  .bless-select__control,
+  .bless-select__control::picker(select) {
+    appearance: base-select;
+  }
+  .bless-select__control {
+    display: flex;
+    align-items: center;
+  }
+  .bless-select__control::picker-icon {
+    display: none;
+  }
+  .bless-select__control::picker(select) {
+    min-width: anchor-size(self-inline);
+    margin-top: var(--bless-space-1);
+    padding: var(--bless-space-1) 0;
+    border: var(--bless-border-width) solid var(--bless-color-border);
+    border-radius: var(--bless-radius);
+    background: var(--bless-color-surface);
+    color: var(--bless-color-text);
+    font-family: var(--bless-font-sans);
+    font-size: var(--_fs);
+    box-shadow: var(--bless-shadow-plate);
+  }
+  .bless-select__control option {
+    padding: var(--bless-space-1) var(--bless-space-3);
+    line-height: var(--bless-leading-normal);
+    font: inherit;
+    font-size: var(--_fs);
+    font-weight: var(--bless-font-weight-normal);
+    letter-spacing: var(--bless-tracking-normal);
+    text-transform: none;
+    color: var(--bless-color-text);
+    cursor: pointer;
+  }
+  .bless-select__control option::checkmark {
+    display: none;
+  }
+  .bless-select__control option:hover,
+  .bless-select__control option:focus-visible {
+    background: var(--bless-color-hover);
+    outline: 0;
+  }
+  .bless-select__control option:checked {
+    color: var(--bless-color-accent-text);
+    font-weight: var(--bless-font-weight-bold);
+  }
+  .bless-select__control option:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  /* the UA-rendered group label inherits from optgroup; options reset above */
+  .bless-select__control optgroup {
+    padding: var(--bless-space-2) var(--bless-space-3) 0;
+    font-size: var(--bless-text-2xs);
+    font-weight: var(--bless-font-weight-bold);
+    letter-spacing: var(--bless-tracking-wider);
+    text-transform: var(--bless-label-case);
+    color: var(--bless-color-text-muted);
+  }
+  .bless-select__control optgroup option {
+    margin: 0 calc(-1 * var(--bless-space-3));
+  }
+}
+.bless-select__description,
+.bless-select__error {
+  margin: var(--bless-space-1) 0 0;
+  font-size: var(--bless-text-xs);
+  line-height: var(--bless-leading-tight);
+  color: var(--bless-color-text-muted);
+}
+.bless-select__error {
+  color: var(--bless-color-danger-text);
+  font-weight: var(--bless-font-weight-bold);
+}
+/* manuscript underline stays upright and crisp (no skew distortion on form fields) */
+.bless-select__error {
+  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
+}

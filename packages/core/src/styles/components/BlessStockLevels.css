@@ -1,0 +1,80 @@
+.bless-stock {
+  display: grid;
+  gap: var(--bless-space-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-stock__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+}
+.bless-stock__count {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-stock__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  cursor: pointer;
+}
+.bless-stock__filter input {
+  accent-color: var(--bless-color-accent);
+}
+.bless-stock__filter input:focus-visible,
+.bless-stock__scroll:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}
+.bless-stock__scroll {
+  overflow-x: auto;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-stock__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.bless-stock__table th,
+.bless-stock__table td {
+  padding: var(--bless-space-2);
+  border: 0;
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: end;
+  white-space: nowrap;
+}
+.bless-stock__table :is(th, td):nth-child(-n + 3),
+.bless-stock__table :is(th, td):last-child {
+  text-align: start;
+}
+.bless-stock__table thead th {
+  background: var(--bless-color-surface-2);
+  font-size: var(--bless-text-xs);
+}
+.bless-stock__table tbody th {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-stock__sku {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-size: var(--bless-text-xs);
+}
+.bless-stock__free {
+  font-weight: var(--bless-font-weight-bold);
+}
+/* low and out have a mark, a word, and an edge; the color only repeats them */
+.bless-stock__table tr.is-low {
+  box-shadow: inset 4px 0 0 var(--bless-color-text);
+}
+.bless-stock__table tr.is-out {
+  box-shadow: inset 4px 0 0 var(--bless-color-danger);
+}
+.bless-stock__state {
+  font-weight: var(--bless-font-weight-bold);
+}
+.is-out .bless-stock__state {
+  color: var(--bless-color-danger-text);
+}

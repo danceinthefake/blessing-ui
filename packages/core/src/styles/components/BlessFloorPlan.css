@@ -1,0 +1,62 @@
+.bless-floorplan {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-floorplan__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+  grid-auto-rows: 3rem;
+  gap: 0;
+  padding: 3px;
+  border: 3px solid var(--bless-color-text);
+  background: var(--bless-color-surface-2);
+}
+/* walls are borders that touch, as on a drawn plan */
+.bless-floorplan__room {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-inline-size: 0;
+  margin: -1px;
+  padding: var(--bless-space-2);
+  overflow: hidden;
+  border: 2px solid var(--bless-color-text);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.bless-floorplan__room:hover {
+  background: color-mix(in srgb, var(--bless-color-accent) 10%, var(--bless-color-bg));
+}
+.bless-floorplan__room[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--bless-color-accent) 16%, var(--bless-color-bg));
+  box-shadow: inset 0 0 0 3px var(--bless-color-accent);
+}
+.bless-floorplan__room:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--bless-color-accent);
+  outline-offset: -3px;
+}
+.bless-floorplan__name {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-floorplan__count {
+  font-size: var(--bless-text-xs);
+}
+.bless-floorplan__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-block-start: auto;
+}
+.bless-floorplan__icons > span:not(.is-on) {
+  filter: grayscale(1);
+  opacity: 0.45;
+}

@@ -1,0 +1,18 @@
+.bless-aspect {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.bless-aspect > img,
+.bless-aspect > video,
+.bless-aspect > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+.bless-aspect--contain > img,
+.bless-aspect--contain > video {
+  object-fit: contain;
+}

@@ -1,0 +1,29 @@
+.bless-swarm__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-2) var(--bless-space-4);
+  margin: 0 0 var(--bless-space-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-swarm__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+}
+.bless-swarm__legend i {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+}
+.bless-swarm__dot {
+  fill: var(--_c);
+  stroke: var(--bless-color-bg);
+  stroke-width: 1;
+}
+.bless-swarm__dot:hover {
+  stroke: var(--bless-color-text);
+  stroke-width: 2;
+}

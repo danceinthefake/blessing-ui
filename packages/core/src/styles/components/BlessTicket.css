@@ -1,0 +1,109 @@
+/* two parts joined by a tear line, with a notch at each end of it */
+.bless-ticket {
+  --_notch: 10px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  max-inline-size: 36rem;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+  -webkit-mask:
+    radial-gradient(circle var(--_notch) at var(--_cut, calc(100% - 9.5rem)) 0, #0000 98%, #000)
+      top / 100% 51% no-repeat,
+    radial-gradient(circle var(--_notch) at var(--_cut, calc(100% - 9.5rem)) 100%, #0000 98%, #000)
+      bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--_notch) at var(--_cut, calc(100% - 9.5rem)) 0, #0000 98%, #000)
+      top / 100% 51% no-repeat,
+    radial-gradient(circle var(--_notch) at var(--_cut, calc(100% - 9.5rem)) 100%, #0000 98%, #000)
+      bottom / 100% 51% no-repeat;
+}
+.bless-ticket__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-4);
+  border-inline-start: 6px solid var(--bless-color-accent);
+}
+.bless-ticket__event {
+  margin: 0;
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-bold);
+  line-height: 1.25;
+}
+.bless-ticket__subtitle {
+  margin: 0;
+  color: var(--bless-color-text-muted);
+}
+.bless-ticket__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: var(--bless-space-3);
+  margin: var(--bless-space-2) 0 0;
+}
+.bless-ticket__fields .is-venue,
+.bless-ticket__fields .is-holder {
+  grid-column: span 2;
+}
+.bless-ticket__fields dt {
+  font-size: var(--bless-text-xs);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+}
+.bless-ticket__fields dd {
+  margin: 0;
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-ticket__fields .is-seat dd {
+  font-size: var(--bless-text-lg);
+}
+.bless-ticket__stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bless-space-2);
+  inline-size: 9.5rem;
+  padding: var(--bless-space-3);
+  border-inline-start: 2px dashed var(--bless-color-border);
+  background: var(--bless-color-surface-2);
+}
+.bless-ticket__code {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+.bless-ticket__code-label {
+  font-size: var(--bless-text-xs);
+}
+.bless-ticket__code code {
+  font-family: var(--bless-font-mono);
+  font-size: var(--bless-text-xs);
+  letter-spacing: var(--bless-tracking-wide);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+/* the stub is on the left in a right-to-left page */
+[dir="rtl"] .bless-ticket {
+  --_cut: 9.5rem;
+}
+/* on a narrow screen the stub goes under the main part, with no notches */
+@media (max-width: 30rem) {
+  .bless-ticket {
+    grid-template-columns: 1fr;
+    -webkit-mask: none;
+    mask: none;
+  }
+  .bless-ticket__stub {
+    inline-size: auto;
+    border-inline-start: 0;
+    border-block-start: 2px dashed var(--bless-color-border);
+  }
+}
+.bless-ticket {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

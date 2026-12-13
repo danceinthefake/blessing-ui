@@ -1,0 +1,104 @@
+.bless-deploys {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-deploys li + li {
+  border-block-start: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-deploys__row {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-3);
+  border-inline-start: 4px solid transparent;
+}
+@media (max-width: 36rem) {
+  .bless-deploys__row {
+    grid-template-columns: 1fr;
+    gap: var(--bless-space-1);
+  }
+}
+.bless-deploys__row.is-live {
+  border-inline-start-color: var(--bless-color-accent);
+}
+.bless-deploys__state {
+  font-weight: var(--bless-font-weight-bold);
+  white-space: nowrap;
+}
+.is-failed > .bless-deploys__state {
+  color: var(--bless-color-danger-text);
+}
+.is-building > .bless-deploys__state span {
+  display: inline-block;
+  animation: bless-deploys-spin 1.2s linear infinite;
+}
+@keyframes bless-deploys-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-building > .bless-deploys__state span {
+    animation: none;
+  }
+}
+.bless-deploys__main {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.bless-deploys__env {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-deploys__live {
+  margin-inline-start: var(--bless-space-2);
+  padding: 0 var(--bless-space-1);
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+  font-size: var(--bless-text-xs);
+}
+.bless-deploys__commit {
+  display: flex;
+  gap: var(--bless-space-2);
+  min-inline-size: 0;
+}
+.bless-deploys__commit code {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+}
+.bless-deploys__msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bless-deploys__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-1) var(--bless-space-3);
+  font-size: var(--bless-text-xs);
+}
+.bless-deploys__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bless-space-2);
+}
+.bless-deploys__actions :is(a, button) {
+  padding: var(--bless-space-1) var(--bless-space-3);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bless-deploys__actions :is(a, button):focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}

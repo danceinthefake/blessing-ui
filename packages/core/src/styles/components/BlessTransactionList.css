@@ -1,0 +1,70 @@
+.bless-txns {
+  display: grid;
+  gap: var(--bless-space-4);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-txns__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bless-space-2);
+  margin: 0 0 var(--bless-space-1);
+  padding-block-end: var(--bless-space-1);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+}
+.bless-txns__total {
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.bless-txns__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-txns__row {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-3);
+  min-block-size: 3rem;
+}
+.bless-txns__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: 50%;
+  background: var(--bless-color-surface-2);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-txns__main {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+}
+.bless-txns__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bless-txns__meta {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+.bless-txns__pending {
+  font-style: italic;
+}
+.bless-txns__amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bless-txns__amount.is-in {
+  font-weight: var(--bless-font-weight-bold);
+}

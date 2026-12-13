@@ -1,0 +1,100 @@
+.bless-api {
+  display: grid;
+  gap: var(--bless-space-3);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-api code {
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+}
+.bless-api__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-2);
+}
+.bless-api__method {
+  min-inline-size: 4.5rem;
+  padding: 2px var(--bless-space-2);
+  border: 2px solid var(--bless-color-text);
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-weight: var(--bless-font-weight-bold);
+  text-align: center;
+}
+.bless-api__method.is-get {
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.bless-api__method.is-delete {
+  border-color: var(--bless-color-danger);
+  color: var(--bless-color-danger-text);
+}
+/* two classes, so the heading styles of a host page do not win */
+.bless-api .bless-api__path {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--bless-text-md);
+  overflow-wrap: anywhere;
+}
+.bless-api__param {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  font-style: italic;
+}
+.bless-api__summary {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-api__text {
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.bless-api__part {
+  display: grid;
+  gap: var(--bless-space-2);
+}
+.bless-api__label {
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  text-transform: var(--bless-label-case);
+  letter-spacing: 0.05em;
+}
+.bless-api__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.bless-api__table :is(th, td) {
+  padding: var(--bless-space-2);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  text-align: start;
+  vertical-align: top;
+}
+.bless-api__table thead th {
+  font-size: var(--bless-text-xs);
+}
+.bless-api__table tbody th {
+  font-weight: var(--bless-font-weight-normal);
+}
+.bless-api__table tbody th code {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-api__need {
+  margin-inline-start: var(--bless-space-2);
+  font-size: var(--bless-text-xs);
+}
+.bless-api__need.is-required {
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-api__desc {
+  display: block;
+  margin-block-start: 2px;
+}
+.bless-api__response {
+  display: grid;
+  gap: var(--bless-space-2);
+  padding-block-start: var(--bless-space-2);
+}
+.bless-api {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

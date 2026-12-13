@@ -1,0 +1,41 @@
+.bless-stat {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--bless-space-1);
+  padding: var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-stat__label {
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+  color: var(--bless-color-text-muted);
+}
+.bless-stat__value {
+  font-size: var(--bless-text-xl);
+  font-weight: var(--bless-font-weight-thin);
+  line-height: var(--bless-leading-none);
+}
+.bless-stat__delta {
+  position: relative;
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+}
+.bless-stat__delta--bad {
+  color: var(--bless-color-danger-text);
+}
+.bless-stat__trend {
+  margin-block-start: var(--bless-space-2);
+}
+.bless-stat__hint {
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-stat {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

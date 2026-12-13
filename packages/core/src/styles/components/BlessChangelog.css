@@ -1,0 +1,80 @@
+.bless-changelog {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-changelog__release {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-3);
+  padding-block: var(--bless-space-6);
+  border-block-start: var(--bless-border-width) solid var(--bless-color-border);
+}
+.bless-changelog__release:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+.bless-changelog__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--bless-space-1) var(--bless-space-3);
+}
+.bless-changelog__version {
+  margin: 0;
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-changelog__date {
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-changelog__group {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--bless-space-3);
+  align-items: start;
+}
+.bless-changelog__type {
+  justify-self: start;
+  padding: 1px var(--bless-space-2);
+  border-inline-start: 3px solid var(--_c, var(--bless-color-text-muted));
+  background: var(--bless-color-surface-2);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+}
+.bless-changelog__type--added {
+  --_c: var(--bless-color-success);
+}
+.bless-changelog__type--changed {
+  --_c: var(--bless-color-info);
+}
+.bless-changelog__type--deprecated,
+.bless-changelog__type--removed {
+  --_c: var(--bless-color-warning);
+}
+.bless-changelog__type--fixed {
+  --_c: var(--bless-color-chart-1);
+}
+.bless-changelog__type--security {
+  --_c: var(--bless-color-danger);
+}
+.bless-changelog__list {
+  margin: 0;
+  list-style: disc;
+  padding-inline-start: 1.1em;
+  font-size: var(--bless-text-sm);
+  line-height: var(--bless-leading-normal);
+}
+.bless-changelog__list > li + li {
+  margin-block-start: var(--bless-space-1);
+}
+@media (max-width: 480px) {
+  .bless-changelog__group {
+    grid-template-columns: 1fr;
+    gap: var(--bless-space-1);
+  }
+}

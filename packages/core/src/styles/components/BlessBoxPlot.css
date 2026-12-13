@@ -1,0 +1,21 @@
+.bless-boxplot__box {
+  fill: color-mix(in srgb, var(--_c) 25%, var(--bless-color-bg));
+  stroke: var(--_c);
+  stroke-width: 1.5;
+}
+.bless-boxplot__whisker {
+  stroke: var(--_c);
+  stroke-width: 1.5;
+}
+.bless-boxplot__median {
+  stroke: var(--bless-color-text);
+  stroke-width: 2.5;
+}
+.bless-boxplot__out {
+  fill: var(--bless-color-bg);
+  stroke: var(--_c);
+  stroke-width: 1.5;
+}
+.bless-boxplot__group:hover .bless-boxplot__box {
+  fill: color-mix(in srgb, var(--_c) 40%, var(--bless-color-bg));
+}

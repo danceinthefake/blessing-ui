@@ -1,0 +1,109 @@
+.bless-log {
+  position: relative;
+  display: grid;
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-surface);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-log__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--bless-space-2);
+  padding: var(--bless-space-1) var(--bless-space-2);
+  border-block-end: var(--bless-border-width) solid var(--bless-color-border);
+  font-size: var(--bless-text-sm);
+}
+.bless-log__filter {
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--bless-space-1);
+  border: 0;
+  border-block-end: var(--bless-border-width) solid var(--bless-color-text-muted);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.bless-log__count {
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bless-log__follow {
+  padding: var(--bless-space-1) var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-log__follow[aria-pressed="true"] {
+  border-color: var(--bless-color-text);
+  background: var(--bless-color-text);
+  color: var(--bless-color-on-text);
+}
+.bless-log__filter:focus-visible,
+.bless-log__follow:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-log__lines {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+.bless-log__lines .bless-virtual__row {
+  align-items: baseline;
+  gap: var(--bless-space-3);
+  padding-block: 2px 0;
+  border: 0;
+  white-space: pre;
+}
+.bless-log__n {
+  flex: none;
+  min-inline-size: 4ch;
+  text-align: end;
+  color: var(--bless-color-text-muted);
+  user-select: none;
+}
+.bless-log__empty {
+  position: absolute;
+  inset: 50% 0 auto;
+  margin: 0;
+  text-align: center;
+  color: var(--bless-color-text-muted);
+}
+.bless-ansi--bold {
+  font-weight: var(--bless-font-weight-bold);
+}
+/* the muted text color, not opacity: it keeps 4.5:1 */
+.bless-ansi--dim {
+  color: var(--bless-color-text-muted);
+}
+.bless-ansi--underline {
+  text-decoration: underline;
+}
+.bless-ansi--red {
+  color: var(--bless-color-danger-text);
+}
+/* mixed with the text color, so a hue stays readable as text in both themes */
+.bless-ansi--green {
+  color: color-mix(in srgb, var(--bless-color-chart-4) 60%, var(--bless-color-text));
+}
+.bless-ansi--yellow {
+  color: color-mix(in srgb, var(--bless-color-chart-3) 60%, var(--bless-color-text));
+}
+.bless-ansi--blue {
+  color: var(--bless-color-info-text);
+}
+.bless-ansi--magenta {
+  color: var(--bless-color-accent-text);
+}
+.bless-ansi--cyan {
+  color: color-mix(in srgb, var(--bless-color-info) 60%, var(--bless-color-text));
+}
+.bless-ansi--black {
+  color: var(--bless-color-text-muted);
+}
+.bless-ansi--white {
+  color: var(--bless-color-text);
+}

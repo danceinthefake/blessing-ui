@@ -1,0 +1,45 @@
+.bless-presence {
+  position: relative;
+}
+.bless-presence__layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bless-presence__cursor {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  /* the tip of the arrow is the point */
+  margin: -1px 0 0 -1px;
+  transition:
+    inset-inline-start var(--bless-duration-fast) var(--bless-ease-linear),
+    inset-block-start var(--bless-duration-fast) var(--bless-ease-linear);
+}
+.bless-presence__arrow {
+  flex: none;
+  fill: var(--_c);
+  stroke: var(--bless-color-bg);
+  stroke-width: 1.5;
+  paint-order: stroke;
+}
+[dir="rtl"] .bless-presence__arrow {
+  transform: scaleX(-1);
+}
+.bless-presence__name {
+  margin-block-start: 12px;
+  padding: 1px var(--bless-space-1);
+  border-inline-start: 3px solid var(--_c);
+  background: var(--bless-color-surface-2);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bless-presence__cursor {
+    transition: none;
+  }
+}

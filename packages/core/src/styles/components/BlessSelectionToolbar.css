@@ -1,0 +1,34 @@
+.bless-seltool__bar {
+  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
+  position: fixed;
+  z-index: var(--bless-z-nav);
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--bless-radius-plate);
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+  translate: -50% -100%;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+}
+.bless-seltool__bar--below {
+  translate: -50% 0;
+}
+.bless-seltool__btn {
+  min-inline-size: 2rem;
+  padding: var(--bless-space-1) var(--bless-space-2);
+  border: 0;
+  border-radius: var(--bless-radius-plate);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bless-seltool__btn:hover {
+  background: color-mix(in srgb, var(--bless-color-bg) 20%, transparent);
+}
+.bless-seltool__btn:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}

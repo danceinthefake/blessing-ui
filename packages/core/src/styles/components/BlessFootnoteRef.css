@@ -1,0 +1,20 @@
+.bless-fnref {
+  line-height: 0;
+}
+.bless-fnref a {
+  padding-inline: 0.15em;
+  color: var(--bless-color-text);
+  font-weight: var(--bless-font-weight-bold);
+  text-decoration: none;
+  scroll-margin-block: var(--bless-space-8);
+}
+.bless-fnref a:hover {
+  text-decoration: underline;
+}
+.bless-fnref a:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+.bless-fnref a:target {
+  background: color-mix(in srgb, var(--bless-color-accent) 16%, var(--bless-color-bg));
+}

@@ -1,0 +1,55 @@
+.bless-uptime {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: var(--bless-uptime-height, 32px);
+}
+.bless-uptime__seg {
+  flex: 1 1 0;
+  min-width: 2px;
+  background: var(--bless-color-surface);
+}
+.bless-uptime__seg--up {
+  background: var(--bless-color-success);
+}
+/* stripes: lime and amber are close for color-blind readers, so degraded needs more than hue */
+.bless-uptime__seg--degraded {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--bless-color-warning) 0 4px,
+    var(--bless-color-bg) 4px 6px
+  );
+}
+.bless-uptime__seg--down {
+  background: var(--bless-color-danger);
+}
+.bless-uptime__seg:hover {
+  outline: var(--bless-border-width) solid var(--bless-color-text);
+}
+.bless-uptime__seg:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 1px;
+}
+/* sits under its segment, and slides along so the first and last stay inside the bar */
+.bless-uptime__tip {
+  position: absolute;
+  inset-block-start: calc(100% + var(--bless-space-1));
+  inset-inline-start: calc(var(--p) * 100%);
+  translate: calc(var(--p) * -100%);
+  z-index: 1;
+  padding: var(--bless-space-1) var(--bless-space-2);
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-xs);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.bless-uptime__tip:dir(rtl) {
+  translate: calc(var(--p) * 100%);
+}
+.bless-uptime__seg {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
+}

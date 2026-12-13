@@ -1,0 +1,50 @@
+.bless-sleep {
+  display: grid;
+  gap: var(--bless-space-2);
+  margin: 0;
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-sleep__box {
+  inline-size: 100%;
+  min-inline-size: 0; /* in a grid, do not keep the width of the first measure */
+}
+.bless-sleep__box svg {
+  display: block;
+}
+.bless-sleep__grid {
+  stroke: var(--bless-color-border);
+}
+.bless-sleep__row,
+.bless-sleep__tick {
+  fill: var(--bless-color-text);
+  font-size: 11px;
+  dominant-baseline: middle;
+}
+.bless-sleep__row {
+  text-anchor: end;
+}
+.bless-sleep__tick {
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+.bless-sleep__totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-1) var(--bless-space-4);
+  font-size: var(--bless-text-sm);
+}
+.bless-sleep__total {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bless-space-1);
+  font-variant-numeric: tabular-nums;
+}
+.bless-sleep__key {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+}
+.bless-sleep__box {
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}

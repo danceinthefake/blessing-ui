@@ -1,0 +1,12 @@
+.bless-alert-dialog .bless-modal__close {
+  display: none;
+}
+.bless-alert-dialog .bless-modal__header {
+  padding-inline-end: var(--bless-space-6);
+}
+.bless-alert-dialog__desc {
+  margin: 0;
+  font-size: var(--bless-text-sm);
+  line-height: var(--bless-leading-normal);
+  color: var(--bless-color-text-muted);
+}

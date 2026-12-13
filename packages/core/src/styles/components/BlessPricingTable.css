@@ -1,0 +1,98 @@
+.bless-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-6);
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-pricing__switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--bless-space-3);
+}
+.bless-pricing__save {
+  font-size: var(--bless-text-sm);
+  font-weight: var(--bless-font-weight-bold);
+  color: var(--bless-color-text);
+}
+.bless-pricing__plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--bless-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bless-pricing__plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bless-space-3);
+  padding: var(--bless-space-6) var(--bless-space-4) var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  border-radius: var(--bless-radius);
+  background: var(--bless-color-bg);
+}
+.bless-pricing__plan--featured {
+  border: 2px solid var(--bless-color-accent);
+}
+.bless-pricing__badge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--bless-space-4);
+  translate: 0 -50%;
+  padding: 2px var(--bless-space-2);
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+  font-size: var(--bless-text-xs);
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: var(--bless-tracking-wide);
+  text-transform: var(--bless-label-case);
+}
+.bless-pricing__name {
+  margin: 0;
+  font-size: var(--bless-text-lg);
+  font-weight: var(--bless-font-weight-bold);
+}
+.bless-pricing__desc {
+  margin: 0;
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-pricing__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--bless-space-1);
+  margin: 0;
+}
+.bless-pricing__price strong {
+  font-size: var(--bless-text-headline);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.bless-pricing__price span {
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text-muted);
+}
+.bless-pricing__features {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--bless-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--bless-text-sm);
+}
+.bless-pricing__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bless-space-2);
+}
+.bless-pricing__features svg {
+  flex: none;
+  margin-block-start: 3px;
+  color: var(--bless-color-success);
+}
