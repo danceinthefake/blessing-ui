@@ -132,6 +132,7 @@
   });
 </script>
 
+<!-- svelte-ignore a11y_no_static_element_interactions (it receives the input and key events of the text field inside it) -->
 <div
   bind:this={root}
   class={["bless-mention", className].filter(Boolean).join(" ")}
@@ -154,6 +155,7 @@
   <div bind:this={panel} popover="manual" class="bless-mention__panel" style={panelStyle}>
     <div id={`${id}-list`} role="listbox" aria-label={label} class="bless-mention__list">
       {#each open ? matches : [] as o, i (o.value)}
+        <!-- svelte-ignore a11y_interactive_supports_focus, a11y_click_events_have_key_events (the text field owns focus through aria-activedescendant and handles the keys; the click is for the pointer) -->
         <div
           id={`${id}-opt-${i}`}
           role="option"

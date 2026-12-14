@@ -129,6 +129,7 @@
       aria-invalid={invalid || fs.invalid || undefined}
       aria-describedby={fs.describedby}
       aria-haspopup="tree"
+      aria-controls={`${fieldId()}-tree`}
       aria-expanded={open}
       onkeydown={onKey}
     >
@@ -154,6 +155,7 @@
   {#snippet children()}
     <div bind:this={panel} class="bless-treeselect__panel">
       <BlessTree
+        id={`${fieldId()}-tree`}
         {nodes}
         selected={multiple ? undefined : (value as string | undefined)}
         label={label ?? "Tree select"}

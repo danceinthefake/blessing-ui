@@ -128,7 +128,8 @@
     {#if lang}
       <BlessCodeBlock code={body} {lang} label={title} />
     {:else}
-      <div class="bless-artifact__text" tabindex="0">{body}</div>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll box takes focus, so that a keyboard can scroll it) -->
+      <div class="bless-artifact__text" role="region" aria-label={title} tabindex="0">{body}</div>
     {/if}
   </div>
 </aside>

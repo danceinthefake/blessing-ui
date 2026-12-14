@@ -34,12 +34,7 @@
     ...rest
   }: BlessRadioProps = $props();
 
-  let group: RadioGroupContext | undefined;
-  try {
-    group = getContext<RadioGroupContext | undefined>(radioKey);
-  } catch {
-    group = undefined;
-  }
+  const group = getContext<RadioGroupContext | undefined>(radioKey);
 
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);

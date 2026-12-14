@@ -153,7 +153,6 @@
       {disabled}
       aria-haspopup="dialog"
       aria-expanded={open}
-      aria-invalid={invalid || fs.invalid || undefined}
       aria-describedby={fs.describedby}
       onclick={() => (open = !open)}
       onkeydown={(e) => {
@@ -185,6 +184,7 @@
         <BlessIcon name="close" size="xs" />
       </button>
     {/if}
+    <!-- svelte-ignore a11y_interactive_supports_focus (focus moves to a day inside the dialog, not to the dialog) -->
     <div
       bind:this={panel}
       popover="auto"

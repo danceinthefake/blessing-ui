@@ -16,6 +16,7 @@
 </script>
 
 <script lang="ts">
+  import { untrack } from "svelte";
   import "@blessing-ui/core/styles/components/BlessToc.css";
   import { useScrollSpy } from "../runes/useScrollSpy.svelte";
 
@@ -33,7 +34,8 @@
 
   const spy = useScrollSpy(
     () => (items ? items.map((i) => i.id) : selector),
-    rootMargin ? { rootMargin } : {},
+    // the observer reads rootMargin once, when it starts
+    untrack(() => (rootMargin ? { rootMargin } : {})),
   );
 
   $effect(() => {

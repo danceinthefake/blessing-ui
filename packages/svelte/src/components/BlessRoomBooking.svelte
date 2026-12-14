@@ -139,6 +139,7 @@
 </script>
 
 <div class={["bless-rooms", className].filter(Boolean).join(" ")} {...rest}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll box takes focus, so that a keyboard can scroll it) -->
   <div class="bless-rooms__scroll" tabindex="0" role="group" aria-label={text.caption}>
     <table class="bless-rooms__table">
       <caption class="bless-sr">{text.caption}</caption>

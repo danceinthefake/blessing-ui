@@ -41,7 +41,7 @@
     rangeBetween,
   } from "@blessing-ui/core/utils/dayBlocks";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
-  import { tick } from "svelte";
+  import { tick, untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessIcon from "./BlessIcon.svelte";
@@ -79,12 +79,15 @@
   const id = $props.id();
   const hintId = `${id}-hint`;
 
+  // month and value only choose the first month shown; the arrows change it after that
   let shown = $state<Date | null>(
-    monthProp
-      ? fromISO(`${monthProp}-01`)
-      : value[0]
-        ? fromISO(`${value[0].slice(0, 7)}-01`)
-        : null,
+    untrack(() =>
+      monthProp
+        ? fromISO(`${monthProp}-01`)
+        : value[0]
+          ? fromISO(`${value[0].slice(0, 7)}-01`)
+          : null,
+    ),
   );
   let today = $state("");
   let cursor = $state("");
@@ -236,6 +239,7 @@
     </BlessButton>
   </div>
   {#if shown}
+    <!-- svelte-ignore a11y_interactive_supports_focus (focus moves between the days of the grid, not to the grid) -->
     <div
       class="bless-rangecal__grid"
       role="grid"

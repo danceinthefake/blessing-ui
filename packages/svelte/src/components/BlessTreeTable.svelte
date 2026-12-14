@@ -23,6 +23,7 @@
 </script>
 
 <script lang="ts" generics="T extends Record<string, unknown>">
+  import { untrack } from "svelte";
   import "@blessing-ui/core/styles/components/BlessTreeTable.css";
   import BlessTable from "./BlessTable.svelte";
 
@@ -48,7 +49,7 @@
     ...rest
   }: BlessTreeTableProps<T> = $props();
 
-  let local = $state<Id[]>([...defaultExpanded]);
+  let local = $state<Id[]>(untrack(() => [...defaultExpanded]));
   const list = $derived((expanded as Id[] | undefined) ?? local);
   const treeCol = $derived(treeColumn ?? columns[0]?.key);
 

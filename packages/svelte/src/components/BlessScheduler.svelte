@@ -372,6 +372,7 @@
             <span class="bless-sched__hour" style={`top:${px(h * 60)}px`}>{t(h * 60)}</span>
           {/each}
         </div>
+        <!-- svelte-ignore a11y_no_static_element_interactions (pointer drag of an event; arrow keys on the focused event do the same) -->
         <div
           bind:this={cols}
           class="bless-sched__cols"

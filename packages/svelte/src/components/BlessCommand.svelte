@@ -321,6 +321,7 @@
             </div>
           {/if}
           {#each s.items as it, k (it.value)}
+            <!-- svelte-ignore a11y_interactive_supports_focus, a11y_click_events_have_key_events (the input owns focus through aria-activedescendant and handles the keys; the click is for the pointer) -->
             <div
               id={rowId(it, s.recent)}
               class={[

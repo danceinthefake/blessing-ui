@@ -241,6 +241,7 @@
     {@render children?.({ view, zoom: view.zoom })}
   </div>
   {#if controls}
+    <!-- svelte-ignore a11y_no_static_element_interactions (it only stops a pan from starting under the zoom buttons) -->
     <div
       class="bless-canvas__controls"
       onpointerdown={(e) => e.stopPropagation()}

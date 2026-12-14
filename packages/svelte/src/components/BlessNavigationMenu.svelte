@@ -172,6 +172,7 @@
       </li>
     {/each}
   </ul>
+  <!-- svelte-ignore a11y_no_static_element_interactions (hover keeps the panel open; Escape comes from the focused link inside it) -->
   <div
     bind:this={panel}
     id={`${id}-panel`}

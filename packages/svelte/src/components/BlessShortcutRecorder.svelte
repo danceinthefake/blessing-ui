@@ -175,7 +175,6 @@
     {disabled}
     aria-label={text.button(label, value)}
     aria-describedby={error ? `${id}-err` : undefined}
-    aria-invalid={!!error || undefined}
     onclick={() => (recording ? stop() : start())}
     onkeydown={onKey}
     onkeyup={onKeyup}

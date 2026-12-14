@@ -101,6 +101,7 @@
   {...rest}
 >
   <div class="bless-resizable__pane bless-resizable__pane--a">{@render a?.()}</div>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (a focusable separator is a widget in ARIA; arrow keys resize the panes) -->
   <div
     class="bless-resizable__handle"
     role="separator"

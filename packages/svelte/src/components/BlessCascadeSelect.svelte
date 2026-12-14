@@ -186,7 +186,6 @@
       id={fieldId}
       {disabled}
       aria-label={label ? `${label}: ${displayText || placeholder}` : undefined}
-      aria-invalid={invalid || fs.invalid || undefined}
       aria-describedby={fs.describedby}
       aria-haspopup="listbox"
       aria-expanded={open}
@@ -195,6 +194,7 @@
       <span class="bless-cascade__chevron" aria-hidden="true"></span>
     </button>
   {/snippet}
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (the panel holds focus and moves the active option with aria-activedescendant) -->
   <div
     bind:this={panelEl}
     class="bless-cascade__panel"
@@ -206,6 +206,7 @@
     {#each columns as list, col (col)}
       <div class="bless-cascade__col" role="listbox" aria-label={`Level ${col + 1}`}>
         {#each list as o, i (String(o.value))}
+          <!-- svelte-ignore a11y_interactive_supports_focus, a11y_click_events_have_key_events (the panel owns focus through aria-activedescendant and handles the keys; the click is for the pointer) -->
           <div
             id={`${uid}-${col}-${i}`}
             class={[

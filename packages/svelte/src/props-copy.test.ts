@@ -11,12 +11,19 @@ const compDir = resolve(import.meta.dirname, "components");
  */
 const ALLOWED_PROP_COPIES: Record<string, string> = {
   "BlessConsentBanner:ready": "The banner waits until storage is read, unless persistence is off.",
-  "BlessDateTimePicker:date": "The date field keeps its own text while an effect follows the model.",
-  "BlessDateTimePicker:time": "The time field keeps its own text while an effect follows the model.",
+  "BlessDateTimePicker:date":
+    "The date field keeps its own text while an effect follows the model.",
+  "BlessDateTimePicker:time":
+    "The time field keeps its own text while an effect follows the model.",
   "BlessInputOTP:chars": "Cells stay editable while an effect copies a new model value in.",
-  "BlessMeasureConverter:typed": "The typed amount stays local until the user commits a conversion.",
-  "BlessRangeCalendar:shown": "The visible month starts from the selected range and then moves on its own.",
-  "BlessReasoning:shown": "The panel starts open from the streaming flag and then follows the user.",
+  "BlessMeasureConverter:typed":
+    "The typed amount stays local until the user commits a conversion.",
+  "BlessPlaceSearch:query":
+    "The field keeps the typed text while an effect follows the chosen place.",
+  "BlessRangeCalendar:shown":
+    "The visible month starts from the selected range and then moves on its own.",
+  "BlessReasoning:shown":
+    "The panel starts open from the streaming flag and then follows the user.",
   "BlessRequestInspector:tab": "The inspector opens on the response tab.",
   "BlessStreamingText:shown":
     "The visible text catches up to the incoming text at the configured pace.",
@@ -34,7 +41,10 @@ it("every Svelte $state initialized from a prop has a documented reason", () => 
       .filter((n) => n !== "rest");
     if (!propNames.length) continue;
     const propRe = new RegExp(`\\b(${propNames.join("|")})\\b`);
-    for (const m of src.matchAll(/\blet\s+(\w+)\s*=\s*\$state(?:<[^>]*>)?\(([^)]+)\)/g)) {
+    // an untrack(() => …) wrapper marks the copy as intended; it still needs a reason here
+    const states =
+      /\blet\s+(\w+)\s*=\s*\$state(?:<[^>]*>)?\(\s*(?:untrack\(\(\)\s*=>\s*)?([^)]+)\)/g;
+    for (const m of src.matchAll(states)) {
       if (propRe.test(m[2]!)) found.push(`${f.replace(".svelte", "")}:${m[1]}`);
     }
   }

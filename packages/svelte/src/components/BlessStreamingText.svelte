@@ -15,6 +15,7 @@
 </script>
 
 <script lang="ts">
+  import { untrack } from "svelte";
   import "@blessing-ui/core/styles/components/BlessStreamingText.css";
   import { reducedMotion } from "../runes/useMedia.svelte";
 
@@ -27,7 +28,8 @@
     ...rest
   }: BlessStreamingTextProps = $props();
 
-  let shown = $state(text);
+  // the first text only; the effect below follows text after that
+  let shown = $state(untrack(() => text));
   let timer: ReturnType<typeof setInterval> | undefined;
 
   const stop = () => {

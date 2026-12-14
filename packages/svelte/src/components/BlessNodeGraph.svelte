@@ -325,6 +325,7 @@
             d={d.d}
             marker-end={`url(#${markerId})`}
           />
+          <!-- svelte-ignore a11y_no_static_element_interactions (a wide pointer target for the thin edge line; Delete removes the selected edge) -->
           <path
             class="bless-graph__edge-hit"
             d={d.d}
@@ -341,6 +342,7 @@
       {/if}
     </svg>
     {#each nodes as n (n.id)}
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (each node takes focus; arrow keys move it, L links it, and Delete removes it) -->
       <div
         class={[
           "bless-graph__node",

@@ -84,6 +84,7 @@
     </button>
   {:else}
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+    <!-- svelte-ignore a11y_no_static_element_interactions (Escape from the focused field inside it closes the editor) -->
     <div
       class="bless-inplace__content"
       onkeydown={(e) => {

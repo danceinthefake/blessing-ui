@@ -70,6 +70,7 @@
 </script>
 
 <div class={["bless-tabs", className].filter(Boolean).join(" ")} {...rest}>
+  <!-- svelte-ignore a11y_interactive_supports_focus (focus moves between the tabs, not to the tab list) -->
   <div class="bless-tabs__list" role="tablist" aria-label={label} bind:this={listEl} onkeydown={onKey}>
     {#each tabs as t (t.value)}
       <BlessSkew

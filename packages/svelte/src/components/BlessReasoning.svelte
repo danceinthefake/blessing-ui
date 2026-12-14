@@ -21,6 +21,7 @@
 </script>
 
 <script lang="ts">
+  import { untrack } from "svelte";
   import "@blessing-ui/core/styles/components/BlessReasoning.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
 
@@ -45,7 +46,8 @@
     ...labels,
   });
 
-  let shown = $state(open ?? streaming);
+  // the first state only; the effect below follows streaming after that
+  let shown = $state(untrack(() => open ?? streaming));
   let touched = $state(false);
   let started = 0;
   let measured = $state<number | undefined>();

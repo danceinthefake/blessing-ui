@@ -147,6 +147,7 @@
   </ul>
   <BlessModal bind:open size="sm" title={person?.name} class="bless-stories__modal">
     {#if story && person}
+      <!-- svelte-ignore a11y_no_static_element_interactions (it handles the arrow keys of the focused button inside it) -->
       <div class="bless-stories__viewer" onkeydown={onKey}>
         <div class="bless-stories__bars" aria-hidden="true">
           {#each person.stories as s, i (s.id)}

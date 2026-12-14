@@ -136,6 +136,7 @@
     .join(" ")}
   {...rest}
 >
+  <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role (the canvas is the picture of the signature; Delete clears it) -->
   <canvas
     bind:this={canvas}
     class="bless-signature__canvas"

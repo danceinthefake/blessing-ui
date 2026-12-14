@@ -99,6 +99,7 @@
 <div bind:this={root} class={["bless-order", className].filter(Boolean).join(" ")} {...rest}>
   <ul class="bless-order__list" role="list" aria-label={label}>
     {#each value as item, i (rowKey ? rowKey(item, i) : i)}
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (each item takes focus, so that the keyboard can move it) -->
       <li
         class={[
           "bless-order__item",

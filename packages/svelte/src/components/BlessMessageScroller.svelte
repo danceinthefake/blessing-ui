@@ -114,6 +114,7 @@
 </script>
 
 <div class={["bless-message-scroller", className].filter(Boolean).join(" ")} style={`--_h: ${height}`} {...rest}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll box takes focus, so that a keyboard can scroll it) -->
   <div
     bind:this={viewport}
     class="bless-message-scroller__viewport"

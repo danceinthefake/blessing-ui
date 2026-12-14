@@ -26,7 +26,7 @@
 
 <script lang="ts">
   import "@blessing-ui/core/styles/components/BlessField.css";
-  import { getContext, onMount } from "svelte";
+  import { getContext, onMount, untrack } from "svelte";
   import { provideField } from "../runes/useFieldId.svelte";
   import { blessFormKey, type BlessFormContext } from "./form";
   import BlessLabel from "./BlessLabel.svelte";
@@ -45,7 +45,8 @@
   }: BlessFieldProps = $props();
 
   const generatedId = $props.id();
-  const uid = idProp ?? generatedId;
+  // the id goes into the field context once, so it is fixed when the field mounts
+  const uid = untrack(() => idProp ?? generatedId);
   let nativeError = $state("");
   let found = $state("");
   let root = $state<HTMLElement | undefined>();

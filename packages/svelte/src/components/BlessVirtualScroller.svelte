@@ -140,6 +140,7 @@
 
 <!-- Only a window of rows exists in the DOM; aria-setsize / aria-posinset on each row tell screen
 readers the real length and position ("12 of 10,000"), not the 20 rendered. -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll box takes focus, so that a keyboard can scroll it) -->
 <div
   bind:this={viewport}
   class={["bless-virtual", className].filter(Boolean).join(" ")}

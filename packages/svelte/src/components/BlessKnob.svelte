@@ -98,6 +98,7 @@
     .filter(Boolean)
     .join(" ")}
 >
+  <!-- svelte-ignore a11y_no_static_element_interactions (pointer drag on the dial; the range input inside takes the keys) -->
   <div
     bind:this={dial}
     class="bless-knob__dial"

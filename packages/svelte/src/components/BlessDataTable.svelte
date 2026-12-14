@@ -58,6 +58,7 @@
 </script>
 
 <script lang="ts" generics="T extends Record<string, unknown>">
+  import { untrack } from "svelte";
   import "@blessing-ui/core/styles/components/BlessDataTable.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useDataTable } from "../runes/useDataTable.svelte";
@@ -116,11 +117,18 @@
     ...labels,
   });
 
+  // getters keep the options live; pageSize only sets the first page size
   const dt = useDataTable(() => rows, {
-    rowKey,
-    pageSize,
-    searchKeys,
-    server,
+    get rowKey() {
+      return rowKey;
+    },
+    pageSize: untrack(() => pageSize),
+    get searchKeys() {
+      return searchKeys;
+    },
+    get server() {
+      return server;
+    },
     total: () => total,
   });
   const { state: tableState } = dt;
@@ -352,6 +360,7 @@
     {/if}
   </div>
 
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll box takes focus, so that a keyboard can scroll it; it takes focus only when it overflows) -->
   <div
     bind:this={scrollEl}
     class="bless-datatable__scroll"
@@ -420,6 +429,7 @@
                 {c.label}
               {/if}
               {#if canResize(c)}
+                <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (a focusable separator is a widget in ARIA; arrow keys resize the column) -->
                 <span
                   role="separator"
                   aria-orientation="vertical"

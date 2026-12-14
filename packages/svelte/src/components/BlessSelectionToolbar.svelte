@@ -114,6 +114,7 @@
 <div bind:this={area} class={["bless-seltool", className].filter(Boolean).join(" ")} onkeydown={hide} {...rest}>
   {@render children?.()}
   {#if current}
+    <!-- svelte-ignore a11y_interactive_supports_focus (focus moves to the buttons inside the toolbar, not to the toolbar) -->
     <div
       bind:this={bar}
       class={["bless-seltool__bar", at.below ? "bless-seltool__bar--below" : ""].filter(Boolean).join(" ")}

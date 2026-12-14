@@ -120,6 +120,7 @@
     style={dragY ? `transform: translateY(${dragY}px); transition: none` : undefined}
   >
     {#if handle}
+      <!-- svelte-ignore a11y_no_static_element_interactions (drag the handle to close; Escape and the close button do the same) -->
       <div
         class="bless-sheet__handle"
         onpointerdown={onDown}

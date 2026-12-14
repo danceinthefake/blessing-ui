@@ -122,7 +122,7 @@
         ]
           .filter(Boolean)
           .join(" ")}
-        tabindex={-1}
+        tabindex="-1"
       >
         <div class="bless-live__card">
           <div class="bless-live__meta">

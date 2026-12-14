@@ -88,6 +88,7 @@
   {...rest}
 >
   {#each items as item, i (i)}
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex (one segment at a time takes focus, so that a keyboard can read each one) -->
     <span
       class={["bless-uptime__seg", `bless-uptime__seg--${item.status}`].join(" ")}
       role="img"

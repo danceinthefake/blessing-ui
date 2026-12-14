@@ -112,6 +112,7 @@
   <p class="bless-payments__totals">
     {text.totals(money.format(total), money.format(interest))}
   </p>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll box takes focus, so that a keyboard can scroll it) -->
   <div class="bless-payments__scroll" tabindex="0" role="region" aria-label={text.title}>
     <table class="bless-payments__table">
       <thead>

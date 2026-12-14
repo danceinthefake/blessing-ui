@@ -138,6 +138,7 @@
     {:else if item.type === "label"}
       <div class="bless-menu__label">{item.label}</div>
     {:else if item.type === "sub"}
+      <!-- svelte-ignore a11y_click_events_have_key_events (the menu handles the keys of the focused item; the click is for the pointer) -->
       <div
         class="bless-menu__item bless-menu__item--sub"
         role="menuitem"

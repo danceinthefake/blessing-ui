@@ -33,6 +33,7 @@
 </script>
 
 <script lang="ts">
+  import { untrack } from "svelte";
   import "@blessing-ui/core/styles/components/BlessConsentBanner.css";
   import "@blessing-ui/core/styles/sr.css";
   import { readJson, writeJson } from "@blessing-ui/core/utils/storage";
@@ -67,7 +68,8 @@
   });
 
   const uid = $props.id();
-  let ready = $state(!persist);
+  // the saved choice is read once, when the banner mounts
+  let ready = $state(untrack(() => !persist));
   let panelOpen = $state(false);
   let draft = $state<Record<string, boolean>>({});
 

@@ -208,6 +208,7 @@
 >
   {@render trigger?.({ open })}
 </span>
+<!-- svelte-ignore a11y_no_static_element_interactions (the menu container handles the keys of the focused item inside it) -->
 <div
   bind:this={panel}
   {id}

@@ -37,6 +37,10 @@
 - Copy buttons: when the browser refuses the older copy command, no hidden field stays on the page.
 - Docs: the prompt library page shows the field syntax `{{name}}`. Before, the name was missing from the text.
 - Docs: the API tables of `BlessDataTable` and `BlessQuiz` show all props, slots, events, and labels.
+- `BlessDataTable`: a change of `rowKey`, `searchKeys`, or `server` after the first render reaches the table. Before, the table kept the first values.
+- `BlessTreeSelect`: the field names its tree with `aria-controls`.
+- `BlessDatePicker`, `BlessCascadeSelect`, and `BlessShortcutRecorder`: the trigger button has no `aria-invalid`, because ARIA does not support it on a button. The error text stays linked through `aria-describedby`.
+- `BlessArtifactPanel`: the scroll box of plain text is a region with the name of the artifact.
 - `blessing-ui`: the package exports `contrastRatio`, `hexToRgb`, `luminance`, and `wcagLevels` again. The Svelte port had lost them.
 - `blessing-ui`: the package contains its README and LICENSE files.
 - Docs: the guide pages, the design language page, and their Indonesian copies show their live demos and Svelte code again. The code uses runes, snippets, and callback props, not the Vue API.

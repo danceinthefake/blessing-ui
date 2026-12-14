@@ -127,6 +127,7 @@
   const dur = $derived(reducedMotion() ? 0 : undefined);
 </script>
 
+<!-- svelte-ignore a11y_no_static_element_interactions (it receives the hover and focus events of the trigger inside it) -->
 <span
   bind:this={anchorEl}
   class="bless-tooltip__anchor"

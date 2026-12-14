@@ -115,6 +115,7 @@
 </script>
 
 <div class={["bless-journal", className].filter(Boolean).join(" ")} {...rest}>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll box takes focus, so that a keyboard can scroll it) -->
   <div class="bless-journal__scroll" role="region" aria-label={text.title} tabindex="0">
     <table class="bless-journal__table">
       <thead>
