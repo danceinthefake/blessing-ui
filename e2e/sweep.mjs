@@ -83,8 +83,11 @@ for (const name of want) {
       } catch (e) {
         errors.push(`navigation: ${e.message.split("\n")[0]}`);
       }
-      // WebKit can fail a module import after many visits. Open a new tab and load the page again.
-      if (!errors.some((e) => /Importing a module script failed/.test(e)) || attempt === 1) break;
+      // WebKit and Firefox can fail a module import after many visits. Open a new tab and load the
+      // page again. A second failure counts.
+      const importFailed =
+        /Importing a module script failed|error loading dynamically imported module/;
+      if (!errors.some((e) => importFailed.test(e)) || attempt === 1) break;
       await page.close().catch(() => {});
       page = await ctx.newPage();
       watch(page);

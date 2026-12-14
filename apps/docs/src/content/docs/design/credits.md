@@ -45,6 +45,7 @@ The [site types](/design/site-types/) page compares three lists of site and app 
 
 Some components use known methods. We wrote each one again from its description.
 
+- Wide tables on this site scroll inside a focusable region, from [Under-Engineered Responsive Tables](https://adrianroselli.com/2020/11/under-engineered-responsive-tables.html) by Adrian Roselli (2020).
 - The flair [motion](/guide/motion/) uses squash and stretch, from _The Illusion of Life_ by Frank Thomas and Ollie Johnston (1981).
 - Lists that reorder slide with FLIP (First, Last, Invert, Play) by Paul Lewis (2015), through `animate:flip` of Svelte.
 - The [treemap](/components/treemap/) uses the squarified layout of Bruls, Huijsmans, and van Wijk (2000).

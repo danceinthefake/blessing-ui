@@ -45,6 +45,7 @@ Halaman [jenis situs](/id/design/site-types/) membandingkan tiga daftar kategori
 
 Beberapa komponen memakai metode yang sudah dikenal. Kami menulis ulang masing-masing dari uraiannya.
 
+- Tabel lebar di situs ini menggulir di dalam region yang bisa difokus, dari [Under-Engineered Responsive Tables](https://adrianroselli.com/2020/11/under-engineered-responsive-tables.html) karya Adrian Roselli (2020).
 - [Gerak](/id/guide/motion/) flair memakai squash and stretch, dari _The Illusion of Life_ karya Frank Thomas dan Ollie Johnston (1981).
 - Daftar yang disusun ulang meluncur dengan FLIP (First, Last, Invert, Play) oleh Paul Lewis (2015), melalui `animate:flip` milik Svelte.
 - [Treemap](/components/treemap/) memakai tata letak squarified dari Bruls, Huijsmans, dan van Wijk (2000).

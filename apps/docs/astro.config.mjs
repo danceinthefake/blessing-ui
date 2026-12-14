@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import svelte from "@astrojs/svelte";
+import { readFileSync } from "node:fs";
 
 export default defineConfig({
   site: "https://ui.blessing.id",
@@ -13,6 +14,10 @@ export default defineConfig({
       head: [
         { tag: "meta", attrs: { property: "og:image", content: "https://ui.blessing.id/og.png" } },
         { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
+        {
+          tag: "script",
+          content: readFileSync(new URL("./src/lib/table-region.js", import.meta.url), "utf8"),
+        },
         // the three voices of the type system; see the Fonts guide
         { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
         {

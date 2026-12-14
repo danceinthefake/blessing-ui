@@ -114,7 +114,10 @@ await step("⌘K opens, typing filters, arrows + Enter select", async () => {
   await page.keyboard.press("Control+k");
   const dlg = page.locator(".bless-command");
   // WebKit under load can open the palette after 200 ms; wait for it, up to 3 s
-  await dlg.first().waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
+  await dlg
+    .first()
+    .waitFor({ state: "visible", timeout: 3000 })
+    .catch(() => {});
   expect(await dlg.first().isVisible(), "palette visible");
   await page.keyboard.type("zoom");
   await page.waitForTimeout(150);
@@ -314,8 +317,18 @@ await step("chat: Enter that confirms an IME conversion doesn't send", async () 
 // ---- Phase 21 components: drag, keyboard and layout flows ----
 await page.setViewportSize({ width: 1200, height: 900 });
 const L = (sel) => page.locator(sel);
+// Waits until the box stops moving (a smooth scroll or a transition), so that a slow runner does
+// not press on an old position.
 const centre = async (loc) => {
-  const b = await loc.boundingBox();
+  let b = await loc.boundingBox();
+  for (let i = 0; i < 20; i++) {
+    await page.waitForTimeout(50);
+    const next = await loc.boundingBox();
+    const same =
+      next && b && ["x", "y", "width", "height"].every((k) => Math.abs(next[k] - b[k]) < 0.5);
+    b = next;
+    if (same) break;
+  }
   return { x: b.x + b.width / 2, y: b.y + b.height / 2, b };
 };
 const drag = async (from, to, steps = 8) => {
@@ -601,6 +614,7 @@ await step("select with a click, Alt+arrow and drag edit the plan, arrows are dr
   await page.keyboard.press("Alt+ArrowRight");
   const moved = await label();
   expect(moved !== before, "Alt+Right moved the task a day");
+  await bar.scrollIntoViewIfNeeded();
   const c = await centre(bar);
   const w = c.b.width;
   await drag({ x: c.b.x + w / 2, y: c.y }, { x: c.b.x + w / 2 + 56, y: c.y });
