@@ -5,6 +5,7 @@ import {
   compareVersions,
   extractReleaseNotes,
   inferBump,
+  isPrerelease,
   parseVersion,
   promoteChangelog,
   updatePackageVersion,
@@ -25,6 +26,53 @@ describe("release-lib", () => {
     expect(() => parseVersion("01.2.3")).toThrow();
     expect(() => bumpVersion("0.13.0", "0.13.0")).toThrow();
     expect(() => bumpVersion("0.13.0", "0.12.9")).toThrow();
+  });
+
+  it("parses and orders prerelease versions by semver precedence", () => {
+    expect(parseVersion("1.0.0-alpha.0")).toEqual([1, 0, 0]);
+    expect(isPrerelease("1.0.0-alpha.0")).toBe(true);
+    expect(isPrerelease("1.0.0")).toBe(false);
+    const ordered = [
+      "1.0.0-alpha",
+      "1.0.0-alpha.1",
+      "1.0.0-alpha.beta",
+      "1.0.0-beta",
+      "1.0.0-beta.2",
+      "1.0.0-beta.11",
+      "1.0.0-rc.1",
+      "1.0.0",
+    ];
+    for (let i = 1; i < ordered.length; i++) {
+      expect(compareVersions(ordered[i], ordered[i - 1])).toBeGreaterThan(0);
+      expect(compareVersions(ordered[i - 1], ordered[i])).toBeLessThan(0);
+    }
+    expect(compareVersions("1.0.0-alpha.0", "1.0.0-alpha.0")).toBe(0);
+    expect(() => parseVersion("1.0.0-alpha.01")).toThrow();
+    expect(() => parseVersion("1.0.0-")).toThrow();
+    expect(() => parseVersion("1.0.0+build.1")).toThrow();
+  });
+
+  it("bumps from a prerelease to the next prerelease or to its release", () => {
+    expect(bumpVersion("1.0.0-alpha.0", "prerelease")).toBe("1.0.0-alpha.1");
+    expect(bumpVersion("1.0.0-alpha.9", "prerelease")).toBe("1.0.0-alpha.10");
+    expect(bumpVersion("1.0.0-alpha", "prerelease")).toBe("1.0.0-alpha.0");
+    expect(bumpVersion("1.0.0-alpha.3", "major")).toBe("1.0.0");
+    expect(bumpVersion("1.2.0-rc.1", "minor")).toBe("1.2.0");
+    expect(bumpVersion("1.2.3-rc.1", "patch")).toBe("1.2.3");
+    expect(bumpVersion("1.2.3-rc.1", "minor")).toBe("1.3.0");
+    expect(bumpVersion("1.0.0-alpha.3", "1.0.0-beta.0")).toBe("1.0.0-beta.0");
+    expect(bumpVersion("1.0.0-alpha.3", "1.0.0")).toBe("1.0.0");
+    expect(() => bumpVersion("1.0.0", "prerelease")).toThrow(/not a prerelease/);
+    expect(() => bumpVersion("1.0.0", "1.0.0-rc.1")).toThrow(/must be greater/);
+  });
+
+  it("promotes Unreleased into a prerelease section and writes the version", () => {
+    const sample = "# Changelog\n\n## Unreleased\n\n- New.\n\n## 0.14.0 — 2026-11-28\n\n- Old.\n";
+    const { changelog, notes } = promoteChangelog(sample, "1.0.0-alpha.1", "2026-12-15");
+    expect(changelog).toContain("## 1.0.0-alpha.1 — 2026-12-15\n");
+    expect(notes).toBe("- New.");
+    const raw = '{\n  "version": "1.0.0-alpha.0"\n}\n';
+    expect(updatePackageVersion(raw, "1.0.0-alpha.1")).toBe('{\n  "version": "1.0.0-alpha.1"\n}\n');
   });
 
   it("infers minor when Added or Changed has entries, and patch when only Fixed does", () => {

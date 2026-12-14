@@ -1,4 +1,5 @@
 export function parseVersion(version: string): [number, number, number];
+export function isPrerelease(version: string): boolean;
 export function compareVersions(a: string, b: string): number;
 export function bumpVersion(current: string, target: string): string;
 export function inferBump(unreleasedBody: string): "patch" | "minor";

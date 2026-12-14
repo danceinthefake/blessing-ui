@@ -1,5 +1,6 @@
 // Cut a blessing-ui release in one command:
-//   pnpm release [patch|minor|major|X.Y.Z] [--dry-run] [--push] [--skip-checks]
+//   pnpm release [patch|minor|major|prerelease|X.Y.Z[-pre]] [--dry-run] [--push] [--skip-checks]
+// From a prerelease, the default is the next prerelease (1.0.0-alpha.0 -> 1.0.0-alpha.1).
 // Validates git state & CHANGELOG.md, runs test/build/consumer checks (updating sizes.json),
 // bumps packages/svelte/package.json, promotes "## Unreleased", commits `chore: release X.Y.Z`, and tags `vX.Y.Z`.
 import { execFileSync } from "node:child_process";
@@ -9,6 +10,7 @@ import {
   bumpVersion,
   extractReleaseNotes,
   inferBump,
+  isPrerelease,
   promoteChangelog,
   updatePackageVersion,
 } from "./release-lib.mjs";
@@ -26,7 +28,9 @@ for (const f of flags) {
   }
 }
 if (flags.has("--help") || positional.length > 1) {
-  console.log("Usage: pnpm release [patch|minor|major|X.Y.Z] [--dry-run] [--push] [--skip-checks]");
+  console.log(
+    "Usage: pnpm release [patch|minor|major|prerelease|X.Y.Z[-pre]] [--dry-run] [--push] [--skip-checks]",
+  );
   process.exit(0);
 }
 
@@ -78,7 +82,8 @@ if (!unreleasedNotes) {
   process.exit(1);
 }
 
-const bumpArg = positional[0] ?? inferBump(unreleasedNotes);
+const bumpArg =
+  positional[0] ?? (isPrerelease(currentVersion) ? "prerelease" : inferBump(unreleasedNotes));
 const nextVersion = bumpVersion(currentVersion, bumpArg);
 const tag = `v${nextVersion}`;
 
@@ -103,7 +108,9 @@ console.log(`Release plan: ${currentVersion} → ${nextVersion} (${tag}) on ${to
 console.log(
   positional[0]
     ? `  bump: ${positional[0]} (explicit)`
-    : `  bump: ${bumpArg} (inferred from CHANGELOG.md)`,
+    : isPrerelease(currentVersion)
+      ? `  bump: ${bumpArg} (the current version is a prerelease)`
+      : `  bump: ${bumpArg} (inferred from CHANGELOG.md)`,
 );
 console.log("\nRelease notes:\n" + notes + "\n");
 

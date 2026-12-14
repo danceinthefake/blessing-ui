@@ -30,7 +30,11 @@ jobs:
           v="${GITHUB_REF_NAME#v}"
           awk -v v="$v" '/^## /{p = index($0, "## " v " ") == 1; next} p' CHANGELOG.md > notes.md
           test -s notes.md
-      - run: npm stage publish --provenance --access public
+      # npm needs a dist-tag for a prerelease, so that `npm install blessing-ui` keeps the last release.
+      - name: stage on npm
+        run: |
+          case "$GITHUB_REF_NAME" in *-*) tag=next ;; *) tag=latest ;; esac
+          npm stage publish --provenance --access public --tag "$tag"
         working-directory: packages/svelte
       - name: say what is left to do
         run: |
@@ -39,6 +43,9 @@ jobs:
             echo
             echo "Approve it with 2FA at https://www.npmjs.com/package/blessing-ui, or run \`npm stage list\` and \`npm stage approve <id>\`."
           } >> "$GITHUB_STEP_SUMMARY"
-      - run: gh release create "$GITHUB_REF_NAME" --title "${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+      - name: GitHub release
+        run: |
+          case "$GITHUB_REF_NAME" in *-*) pre=--prerelease ;; *) pre= ;; esac
+          gh release create "$GITHUB_REF_NAME" --title "${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag $pre
         env:
           GH_TOKEN: ${{ github.token }}
