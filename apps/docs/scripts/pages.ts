@@ -1,9 +1,9 @@
 // Writes the component pages and the home page. Run: pnpm --filter docs pages
 // The guide and design pages in src/content/docs are edited by hand. This script does not touch them.
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
-import { groups, type Entry } from "../../../docs/.vitepress/components.ts";
+import { groups, type Entry } from "../src/lib/components.ts";
 
 const repo = fileURLToPath(new URL("../../..", import.meta.url));
 const app = fileURLToPath(new URL("..", import.meta.url));
@@ -61,15 +61,6 @@ for (const file of readdirSync(componentsDir).filter((f) => f.endsWith(".svelte"
   byName.set(name, { name, slug: kebab(name), text: name, primary: true });
 }
 
-// The list above comes from the frozen Vue docs. These descriptions use Vue words, so the Svelte site
-// gives its own text.
-const SVELTE_TEXT: Record<string, string> = {
-  BlessSlideTransition: "Height transition for content that an if block shows or hides",
-  BlessSkew: "Skewed container, counter-skews its children",
-  BlessIcon: "Built-in drawn icons and an SVG wrapper for your own icon",
-};
-for (const entry of byName.values()) entry.text = SVELTE_TEXT[entry.name] ?? entry.text;
-
 if (byName.size !== 442) throw new Error(`pages: expected 442 components, got ${byName.size}`);
 
 const slugs = new Map<string, string>();
@@ -83,13 +74,7 @@ const shorts = [...byName.keys()].map((name) => name.replace(/^Bless/, ""));
 const owner = (demo: string) =>
   shorts.filter((s) => demo.startsWith(s)).sort((a, b) => b.length - a.length)[0];
 
-const badImport = (src: string) => /^\s*import\s.+from\s+"(vitepress|@tiptap\/|pinia)"/m.test(src);
 const demos = readdirSync(demosDir).filter((f) => f.endsWith(".svelte"));
-const usable = new Map<string, string>();
-for (const demo of demos) {
-  const src = readFileSync(resolve(demosDir, demo), "utf8");
-  if (!badImport(src)) usable.set(demo, src);
-}
 
 const labelOf = (file: string, short: string) => {
   const stem = file.replace(/\.svelte$/, "");
@@ -103,7 +88,7 @@ const componentRoot = resolve(content, "components");
 mkdirSync(componentRoot, { recursive: true });
 for (const entry of byName.values()) {
   const short = entry.name.replace(/^Bless/, "");
-  const mine = [...usable.keys()].filter((demo) => owner(demo) === short).sort();
+  const mine = demos.filter((demo) => owner(demo) === short).sort();
   const names = [entry.name, ...(entry.also ?? [])];
   const imports = [
     'import Demo from "../../../components/Demo.astro";',
@@ -148,7 +133,7 @@ ${names.map((name) => (names.length > 1 ? `### ${name.replace(/^Bless/, "")}\n\n
   made++;
 }
 
-// The overview lists each page under its sidebar group of the old list, A to Z inside a group.
+// The overview lists each page under its group, A to Z inside a group.
 const grouped = new Set<string>();
 const sections = groups.map((group) => {
   const names = group.items.flatMap((item) => [item.name, ...(item.also ?? [])]);
