@@ -619,10 +619,17 @@ await step("select with a click, Alt+arrow and drag edit the plan, arrows are dr
   const w = c.b.width;
   await drag({ x: c.b.x + w / 2, y: c.y }, { x: c.b.x + w / 2 + 56, y: c.y });
   expect((await label()) !== moved, "dragging moved it again");
-  const end = await centre(bar.locator(".bless-gantt__grip--end"));
+  const grip = bar.locator(".bless-gantt__grip--end");
+  await grip.scrollIntoViewIfNeeded();
+  const end = await centre(grip);
   const w0 = (await bar.boundingBox()).width;
   await drag(end, { x: end.x + 56, y: end.y });
-  expect((await bar.boundingBox()).width > w0, "the end grip lengthened the task");
+  let w1 = w0;
+  for (let i = 0; i < 20 && w1 <= w0; i++) {
+    await page.waitForTimeout(50);
+    w1 = (await bar.boundingBox()).width;
+  }
+  expect(w1 > w0, `the end grip lengthened the task (${w0} → ${w1})`);
 });
 
 section("ShortcutRecorder");
