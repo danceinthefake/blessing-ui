@@ -2,7 +2,7 @@
 import { BlessTagCloud } from "blessing-ui";
 
 const tags = [
-  { label: "vue", weight: 48 },
+  { label: "svelte", weight: 48 },
   { label: "elixir", weight: 31 },
   { label: "accessibility", weight: 27 },
   { label: "tokens", weight: 12 },

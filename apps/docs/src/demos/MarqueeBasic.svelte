@@ -1,7 +1,7 @@
 <script lang="ts">
 import { BlessBadge, BlessMarquee } from "blessing-ui";
 
-const names = ["Vue 3", "Elixir", "Phoenix", "Tiptap", "Vite", "pnpm", "Cloudflare", "Playwright"];
+const names = ["Svelte 5", "Elixir", "Phoenix", "Tiptap", "Vite", "pnpm", "Cloudflare", "Playwright"];
 </script>
 
 <div class="col" style="max-width: 560px"><BlessMarquee label="Built with" speed={50}>{#each names as n (n)}

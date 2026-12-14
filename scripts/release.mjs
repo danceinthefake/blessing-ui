@@ -1,7 +1,7 @@
 // Cut a blessing-ui release in one command:
 //   pnpm release [patch|minor|major|X.Y.Z] [--dry-run] [--push] [--skip-checks]
 // Validates git state & CHANGELOG.md, runs test/build/consumer checks (updating sizes.json),
-// bumps package.json, promotes "## Unreleased", commits `chore: release X.Y.Z`, and tags `vX.Y.Z`.
+// bumps packages/svelte/package.json, promotes "## Unreleased", commits `chore: release X.Y.Z`, and tags `vX.Y.Z`.
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -66,7 +66,7 @@ try {
   console.warn("Warning: could not fetch origin; continuing with local refs.");
 }
 
-const pkgPath = resolve(root, "package.json");
+const pkgPath = resolve(root, "packages/svelte/package.json");
 const changelogPath = resolve(root, "CHANGELOG.md");
 const pkgText = readFileSync(pkgPath, "utf8");
 const changelogText = readFileSync(changelogPath, "utf8");
@@ -113,9 +113,9 @@ if (dryRun) {
 }
 
 if (!skipChecks) {
-  run("pnpm", ["test"]);
-  run("pnpm", ["build"]);
-  run("node", ["e2e/consumer/check.mjs"]);
+  run("pnpm", ["-r", "test"]);
+  run("pnpm", ["--filter", "blessing-ui", "build"]);
+  run("node", ["e2e/consumer-svelte/check.mjs"]);
 }
 
 writeFileSync(pkgPath, nextPkgText);
@@ -127,10 +127,10 @@ if (!extractReleaseNotes(readFileSync(changelogPath, "utf8"), nextVersion)) {
   process.exit(1);
 }
 
-const filesToStage = ["package.json", "CHANGELOG.md"];
+const filesToStage = ["packages/svelte/package.json", "CHANGELOG.md"];
 const dirty = capture("git", ["status", "--porcelain"]);
-if (dirty.includes("docs/.vitepress/sizes.json")) {
-  filesToStage.push("docs/.vitepress/sizes.json");
+if (dirty.includes("apps/docs/src/generated/sizes.json")) {
+  filesToStage.push("apps/docs/src/generated/sizes.json");
 }
 
 run("git", ["add", ...filesToStage]);

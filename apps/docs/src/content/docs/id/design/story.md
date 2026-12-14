@@ -1,8 +1,6 @@
 ---
-title: "story"
+title: "Cerita"
 ---
-
-# Cerita
 
 Blessing UI bermula dari sebuah pertanyaan. Apa yang diperlukan untuk mengubah tampilan satu situs web menjadi sistem komponen yang utuh, tanpa menyalin apa pun darinya?
 
@@ -22,11 +20,11 @@ Logo seri ini ditulis dengan goresan yang semuanya jajaran genjang. Kemiringanny
 
 Dalam cerita, sang tokoh utama mendirikan lingkaran game doujin dan menamainya **Blessing Software**. Nama itu kemungkinan besar milik sang heroine. Karakter 恵 dibaca _Megumi_ dan berarti berkah. Seri ini tidak pernah mengatakannya terang-terangan, tetapi itulah alasan merah mudanya menjadi bawaan di sini. Library komponen adalah jenis produk yang bisa dibuat oleh lingkaran itu.
 
-Logo lingkaran itu adalah bunga lima kelopak, satu kelopak untuk setiap anggota. Badannya lembut, dan masing-masing punya satu ujung tajam. Logo kami adalah bunga itu, digambar ulang dengan bahasa sistem. Ada lima kelopak berbentuk tetes dengan kemiringan khas, dalam warna kelima anggota. Setiap warna adalah sebuah [palet](../guide/palettes) yang bisa Anda pakai untuk seluruh library. Pendiri lingkaran duduk di tengah bunga. Warnanya juga sebuah palet, tetapi logo tetap membiarkan tengahnya kosong. Nama dan bentuknya hanya anggukan ke arah itu, tidak lebih. Lihat catatan di bagian bawah.
+Logo lingkaran itu adalah bunga lima kelopak, satu kelopak untuk setiap anggota. Badannya lembut, dan masing-masing punya satu ujung tajam. Logo kami adalah bunga itu, digambar ulang dengan bahasa sistem. Ada lima kelopak berbentuk tetes dengan kemiringan khas, dalam warna kelima anggota. Setiap warna adalah sebuah [palet](/id/guide/palettes/) yang bisa Anda pakai untuk seluruh library. Pendiri lingkaran duduk di tengah bunga. Warnanya juga sebuah palet, tetapi logo tetap membiarkan tengahnya kosong. Nama dan bentuknya hanya anggukan ke arah itu, tidak lebih. Lihat catatan di bagian bawah.
 
 ## Yang dipertahankan
 
-Hal-hal ini menjadi [merek](./brand):
+Hal-hal ini menjadi [merek](/id/design/brand/):
 
 - Satu sudut: −10° (`--bless-lean`). Sekarang ia merespons perhatian. Tombol, tag, tab, dan isian tempat Anda mengetik miring saat hover, fokus, atau ditekan. Hanya huruf besar yang miring saat diam.
 - Satu aksen di atas skala abu-abu. Merah muda sang heroine adalah bawaannya.
@@ -39,12 +37,12 @@ Hal-hal ini menjadi [merek](./brand):
 Sumbernya adalah situs pemasaran, dan sebuah library harus melakukan lebih. Semua di bawah ini milik kami:
 
 - **Aksesibilitas.** Cincin fokus, peran ARIA pada menu, dialog, grid, dan tablist, `prefers-reduced-motion`, dan kontras AA. Untuk kontras, kami menggelapkan aksen satu langkah di mana pun ia menjadi teks. Kami memperdalam isiannya agar teks putih di atasnya mencapai 4.5:1. Kami menerangkannya untuk teks di mode gelap. Kami melakukan hal yang sama untuk merah peringatan. Situs itu tidak punya semua ini.
-- **Bahasa desain.** Enam benang seri ini menjadi enam aturan: miring saat diperhatikan, warna berarti terpilih, menulis di halaman, menyatu saat berkelompok, meluap sekali saja, dan kepedulian di atas tontonan. Lihat [bahasa desain](./). Ini perbedaan terbesar dari situs itu. Merah mudanya ada pada benda yang diam. Di sini aksen hanya muncul pada apa yang dipilih seseorang.
-- **Gerak.** Tiga lapis, seperti serialnya: dasar yang lembut di setiap kemunculan, kotak teks gim untuk bagian yang berbicara, dan adegan komedi yang bisa dipilih. Pengaturan tenang memberi lebih sedikit. Lihat [gerak](../guide/motion).
+- **Bahasa desain.** Enam benang seri ini menjadi enam aturan: miring saat diperhatikan, warna berarti terpilih, menulis di halaman, menyatu saat berkelompok, meluap sekali saja, dan kepedulian di atas tontonan. Lihat [bahasa desain](/id/design/). Ini perbedaan terbesar dari situs itu. Merah mudanya ada pada benda yang diam. Di sini aksen hanya muncul pada apa yang dipilih seseorang.
+- **Gerak.** Tiga lapis, seperti serialnya: dasar yang lembut di setiap kemunculan, kotak teks gim untuk bagian yang berbicara, dan adegan komedi yang bisa dipilih. Pengaturan tenang memberi lebih sedikit. Lihat [gerak](/id/guide/motion/).
 - **Mode gelap.** Abu-abu yang sama dibalik, dengan satu pertukaran token. Huruf tipis naik satu ketebalan, karena garis tipis terlihat lebih tipis sebagai teks terang di latar gelap.
 - **Token.** Setiap nilai yang ditulis mati di situs itu menjadi custom property `--bless-*`. Anda bisa menyetel ulang tampilan tanpa mengubah komponen.
 - **Platform.** `<dialog>`, Popover API, `<details>`, kontrol formulir bawaan, tanggal `Intl`, scroll-snap, dan CSS anchor positioning. Ini bagian dari browser sendiri, diberi gaya dan tidak dibuat ulang.
-- **Dokumentasi sebagai light novel.** Situs dokumentasi dibaca seperti light novel dalam volume dan bab. Situs itu memakai dua kebiasaan anime TV: eyecatch saat jeda dan cuplikan episode berikutnya di akhir. Lihat [kredit](./credits#tampilan).
+- **Dokumentasi sebagai light novel.** Situs dokumentasi dibaca seperti light novel dalam volume dan bab. Situs itu memakai dua kebiasaan anime TV: eyecatch saat jeda dan cuplikan episode berikutnya di akhir. Lihat [kredit](/id/design/credits/#tampilan).
 - **Kanan-ke-kiri.** Properti logis di semua tempat. Kemiringan berbalik dengan arah baca.
 - **Keluasan.** Situs itu memerlukan navigasi, daftar, dan modal. Library ini punya 441 komponen, dari tombol sampai tabel data sampai utas obrolan. Ia juga punya kumpulan [blok](/blocks/) siap salin. Kami memeriksa cakupannya terhadap daftar komponen [shadcn/ui](https://ui.shadcn.com/) dan [PrimeVue](https://primevue.org/), agar tidak ada yang jelas terlewat. Setiap komponen di sini adalah implementasi sendiri. Library ini tidak memakai apa pun dari kedua proyek itu.
 

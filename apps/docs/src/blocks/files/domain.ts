@@ -1,4 +1,4 @@
-// Types and pure rules of a file tree. No Vue here.
+// Types and pure rules of a file tree. No Svelte here.
 export interface Node {
   id: string;
   name: string;

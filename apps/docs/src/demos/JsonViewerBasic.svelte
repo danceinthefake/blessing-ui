@@ -5,7 +5,7 @@ const response = {
   id: 42,
   title: "Flat by design",
   published: true,
-  tags: ["ui", "vue", "square"],
+  tags: ["ui", "svelte", "square"],
   author: { name: "Megumi", roles: ["editor", "reader"], email: null },
   metrics: Array.from({ length: 6 }, (_, i) => ({ day: i + 1, views: (i + 1) * 120 })),
 };

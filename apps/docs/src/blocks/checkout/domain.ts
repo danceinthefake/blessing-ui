@@ -1,4 +1,4 @@
-// Types and pure rules of a checkout. No Vue here.
+// Types and pure rules of a checkout. No Svelte here.
 export interface Line {
   id: string;
   name: string;

@@ -1,8 +1,6 @@
 ---
-title: "story"
+title: "Story"
 ---
-
-# Story
 
 Blessing UI started as a question. What does it take to turn the look of one website into a whole component system, without copying anything from it?
 
@@ -22,11 +20,11 @@ The series logo is set in strokes that are all parallelograms. They have the sam
 
 In the story, the protagonist founds a doujin game circle and calls it **Blessing Software**. The name most likely belongs to the heroine. The character 恵 reads _Megumi_ and means blessing. The series never says this outright, but it is why her pink is the default here. A component library is the kind of product that the circle can make.
 
-The logo of the circle is a five-petal flower, with one petal for each member. The bodies are soft, and each has one sharp point. Our mark is that flower, redrawn in the terms of the system. It has five teardrop petals at the house lean, in the colors of the five members. Each color is a [palette](../guide/palettes) that you can switch the whole library to. The founder of the circle sits at the center of the flower. His color is a palette too, but the mark keeps its empty middle. The name and the shape are nods in that direction and nothing more. See the note at the bottom.
+The logo of the circle is a five-petal flower, with one petal for each member. The bodies are soft, and each has one sharp point. Our mark is that flower, redrawn in the terms of the system. It has five teardrop petals at the house lean, in the colors of the five members. Each color is a [palette](/guide/palettes/) that you can switch the whole library to. The founder of the circle sits at the center of the flower. His color is a palette too, but the mark keeps its empty middle. The name and the shape are nods in that direction and nothing more. See the note at the bottom.
 
 ## What was kept
 
-These items became the [brand](./brand):
+These items became the [brand](/design/brand/):
 
 - One angle: −10° (`--bless-lean`). It now responds to attention. Buttons, tags, tabs, and the fields you type into lean on hover, focus, or press. Only big type leans at rest.
 - One accent on a scale of grays. The pink of the heroine is the default.
@@ -39,14 +37,14 @@ These items became the [brand](./brand):
 The source is a marketing site, and a library has to do more. Everything below is ours:
 
 - **Accessibility.** Focus rings, ARIA roles on menus, dialogs, grids, and tablists, `prefers-reduced-motion`, and AA contrast. For contrast, we darkened the accent one step wherever it is text. We deepened its fills so that white text on them reaches 4.5:1. We lightened it for text in dark mode. We did the same for the alert red. The site had none of this.
-- **A design language.** The six threads of the series became six rules: lean on attention, color means chosen, write on the page, fuse when grouped, overflow once, and care over spectacle. See the [design language](./). This is the biggest departure from the site. Its pink sat on things at rest. Here the accent appears only on what someone chose.
-- **Motion.** Three layers, like the series: a soft base on every appearance, a game text box for the parts that talk, and opt-in comedy beats. A calm setting gives less. See [motion](../guide/motion).
+- **A design language.** The six threads of the series became six rules: lean on attention, color means chosen, write on the page, fuse when grouped, overflow once, and care over spectacle. See the [design language](/design/). This is the biggest departure from the site. Its pink sat on things at rest. Here the accent appears only on what someone chose.
+- **Motion.** Three layers, like the series: a soft base on every appearance, a game text box for the parts that talk, and opt-in comedy beats. A calm setting gives less. See [motion](/guide/motion/).
 - **Dark mode.** The same grays turn over, with one token swap. Thin type steps up one weight, because hairlines look thinner as light text on a dark background.
 - **Tokens.** Every value that the site hard-coded became a `--bless-*` custom property. You can retune the look without a change to a component.
 - **The platform.** `<dialog>`, the Popover API, `<details>`, native form controls, `Intl` dates, scroll-snap, and CSS anchor positioning. These are the parts of the browser itself, styled and not rebuilt.
-- **The docs as a light novel.** The docs site reads like a light novel in volumes and chapters. It uses two habits of TV anime: the eyecatch at a break and the next-episode preview at the end. See the [credits](./credits#the-look).
+- **The docs as a light novel.** The docs site reads like a light novel in volumes and chapters. It uses two habits of TV anime: the eyecatch at a break and the next-episode preview at the end. See the [credits](/design/credits/#the-look).
 - **Right-to-left.** Logical properties throughout. The lean flips with the reading direction.
-- **Breadth.** The site needed a nav, a list, and a modal. The library has 441 components, from a button to a data table to a chat thread. It also has a set of copy-in [blocks](../blocks/). We checked coverage against the component lists of [shadcn/ui](https://ui.shadcn.com/) and [PrimeVue](https://primevue.org/), so that nothing obvious is missing. Every component here is its own implementation. The library uses nothing from either project.
+- **Breadth.** The site needed a nav, a list, and a modal. The library has 441 components, from a button to a data table to a chat thread. It also has a set of copy-in [blocks](/blocks/). We checked coverage against the component lists of [shadcn/ui](https://ui.shadcn.com/) and [PrimeVue](https://primevue.org/), so that nothing obvious is missing. Every component here is its own implementation. The library uses nothing from either project.
 
 ## What was bent
 

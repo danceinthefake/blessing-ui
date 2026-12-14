@@ -1,4 +1,4 @@
-// Types and pure rules of a billing account. No Vue here.
+// Types and pure rules of a billing account. No Svelte here.
 export interface Plan {
   id: string;
   name: string;

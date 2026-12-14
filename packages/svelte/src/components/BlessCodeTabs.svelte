@@ -22,7 +22,7 @@
   const chosen: Record<string, string> = {};
 
   export interface BlessCodeTabsProps {
-    /** packages to add, for example `blessing-ui vue` */
+    /** packages to add, for example `blessing-ui marked` */
     install?: string;
     /** add them as dev dependencies */
     dev?: boolean;

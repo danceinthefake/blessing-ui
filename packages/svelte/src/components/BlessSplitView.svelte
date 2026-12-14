@@ -19,7 +19,7 @@
     class?: string;
     onback?: () => void;
     master?: Snippet<[{ open: () => void; stacked: boolean }]>;
-    /** detail pane (Vue `detail` slot) */
+    /** the detail pane */
     detailPane?: Snippet<[{ stacked: boolean }]>;
     [key: string]: unknown;
   }

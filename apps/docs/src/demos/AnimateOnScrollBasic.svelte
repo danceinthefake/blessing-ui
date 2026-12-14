@@ -1,7 +1,7 @@
 <script lang="ts">
 import { BlessCard, BlessText, useAnimateOnScroll } from "blessing-ui";
 let el = $state<HTMLElement>();
-const animateOnScroll = useAnimateOnScroll(el, { threshold: 0.4 });
+const animateOnScroll = useAnimateOnScroll(() => el, { threshold: 0.4 });
 </script>
 
 <div bind:this={el} class="aos" data-visible={animateOnScroll.visible}><BlessCard label="Reveal"><BlessText as="p">Fades in once when 40% of it is in view.</BlessText></BlessCard></div>

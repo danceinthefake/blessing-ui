@@ -2,14 +2,14 @@
 
 Blessing UI is a Svelte 5 component library. The docs site is Astro Starlight in `apps/docs`. Vue 0.14 stays frozen in `packages/vue`.
 
-The visual language comes from saenai.tv. The notes stay outside this repository. The story is in docs/design/story. The UI is gray. One accent family supplies color. Megumi pink is the default. Five more accents use `data-palette`. Plates stay upright and lean when they need attention.
+The visual language comes from saenai.tv. The notes stay outside this repository. The story is on the [story page](https://ui.blessing.id/design/story/). The UI is gray. One accent family supplies color. Megumi pink is the default. Five more accents use `data-palette`. Plates stay upright and lean when they need attention.
 
 Writing standard: all prose follows ASD-STE100. See the "Writing standard" section in [README.md](./README.md).
 
 ## 1. Principles
 
 1. **Tokens first.** Every component reads `--bless-*` only. No hard-coded colors, sizes, or durations in components. Theming = override custom props.
-2. **Square plates that lean on attention.** One shape: the upright plate with a square outline, for everything from a button to an avatar. It leans −10° (`--bless-lean`) while hovered, focused or pressed. Content counter-skews so text stays upright. Only big display type leans at rest. The circles are the radio, the knob and the gauge, where the circle is the function. Rules: [design language](docs/design/index.md), docs/guide/conventions.
+2. **Square plates that lean on attention.** One shape: the upright plate with a square outline, for everything from a button to an avatar. It leans −10° (`--bless-lean`) while hovered, focused or pressed. Content counter-skews so text stays upright. Only big display type leans at rest. The circles are the radio, the knob and the gauge, where the circle is the function. Rules: [design language](https://ui.blessing.id/design/) and [conventions](https://ui.blessing.id/guide/conventions/).
 3. **Color means chosen.** Idle things are ink and outline. The accent appears only on what is selected, active, open, pressed or done, plus the focus ring and links. Hover never adds color.
 4. **Fluid, one breakpoint.** `clamp()` for type. Single `800px` breakpoint for layout changes.
 5. **Quiet motion.** Hover = opacity `.6` over `.3s`, plus the lean. No bounces. Respect `prefers-reduced-motion`.
@@ -34,6 +34,8 @@ Writing standard: all prose follows ASD-STE100. See the "Writing standard" secti
 Dark theme ✅: the library redefines gray, border, rule, backdrop, and shadow tokens. `--bless-font-weight-thin` changes from 100 to 300, because light-on-dark text looks thinner. This applies under `prefers-color-scheme: dark` (unless `data-theme="light"`) and under `:root[data-theme="dark"]`. The fills of the accent keep their color. Each palette's `accent-text` is lifted to 4.5:1 on the dark grays. The library sets `color-scheme`, so native controls follow. `useTheme()` and `BlessThemeToggle` manage the attribute and `localStorage`.
 
 ## 3. Component roadmap
+
+The phase records below are history. Most phases were built in the Vue library before the move to Svelte 5. Thus, words such as composable, slot, `.vue`, and VitePress in them refer to that time. Sections 4 and 5 give the current rules.
 
 Order = build order. Each row: saenai.tv origin → generic component.
 
@@ -542,7 +544,7 @@ Sixteen components, 302 → 318. Each uses native platform APIs only: the librar
 
 ### Site types (2026-11-16)
 
-From Phase 35, each round takes its components from the "Not yet" lists of the [site types](docs/design/site-types.md) page. That page sorts websites and apps into 18 groups by what people do on them. For each group, it lists the components and blocks that serve it and the parts that are missing. If a round adds one of those parts, move it from "Not yet" to "Today" and update the count in the overview table. Do this in the English page and in the Indonesian page (`docs/id/design/site-types.md`).
+From Phase 35, each round takes its components from the "Not yet" lists of the [site types](https://ui.blessing.id/design/site-types/) page. That page sorts websites and apps into 18 groups by what people do on them. For each group, it lists the components and blocks that serve it and the parts that are missing. If a round adds one of those parts, move it from "Not yet" to "Today" and update the count in the overview table. Do this in the English page and in the Indonesian page (`docs/id/design/site-types.md`).
 
 After Phase 44 the first list was complete, so the page no longer has "Not yet" lists. It is a map of the groups and the parts that serve them. A new gap gets its own line again.
 
@@ -866,28 +868,28 @@ The user chose both: new blocks for the site-type groups that have no block, thr
 
 ## 4. API conventions
 
-- Component prefix `Bless`, file `src/components/BlessButton.vue`, class prefix `bless-`.
-- Props: kebab in template, camel in script. Color/size props accept **token keys**, not raw values.
-- `v-model` for open/selected state. Emit `update:modelValue` only.
-- Slots over render props. Named slots `prefix` / `suffix` for icons.
-- No global plugin: tree-shakable named exports from `src/index.ts`. Router links via `app.provide(blessLinkKey, RouterLink)`.
-- Every component: `defineProps` typed, `defineEmits` typed, `defineOptions({ name })`.
+- Component prefix `Bless`, file `packages/svelte/src/components/BlessButton.svelte`, class prefix `bless-`.
+- Each component declares a `Bless<Name>Props` interface in `<script module>` and reads it with `$props()`. Color and size props accept **token keys**, not raw values.
+- Open and selected state use `$bindable()` props, so the consumer writes `bind:open` or `bind:value`.
+- Events are callback props with lowercase names, for example `onclose` and `onselect`.
+- Content goes in snippets. The default is `children`. Named snippets such as `prefix` and `suffix` hold icons.
+- No global plugin: tree-shakable named exports from `packages/svelte/src/index.ts`. A link renders an `a` element. `provideLink` sets a custom link component.
+- Each component imports its own stylesheet from `@blessing-ui/core/styles/components/`. There is no component-scoped `<style>`.
+- Shared reactive logic is in runes (`packages/svelte/src/runes/*.svelte.ts`). A rune takes a getter, such as `() => el`, and returns an object with getter properties.
 
-## 5. Repo layout (target)
+## 5. Repo layout
 
 ```
 blessing-ui/
-  tokens.css            ✅
-  preview.html          ✅ tokens demo
-  src/
-    index.ts            named exports
-    components/*.vue
-    composables/        useTheme, useFloating, useFieldId, useRovingFocus, useMedia, useGesture, …
-  docs/                 VitePress site ✅ — components/*.md (demo + generated API), demos/*.vue, guide/
-  package.json          exports: ./tokens.css, . (ESM), ./style.css
+  packages/
+    core/               tokens.css, component CSS, locales, framework-free helpers
+    svelte/             the blessing-ui package: src/components/ (components and primitives), src/runes/, CLI in bin/
+    vue/                @blessing-ui/vue 0.14, frozen
+  apps/docs/            Astro Starlight site: content/, demos/*.svelte, blocks/, generated/
+  e2e/                  Playwright sweep, axe, motion, blocks, interaction, and consumer checks
 ```
 
-Tooling: Vite and `vite-plugin-dts`, and Vitest and `@vue/test-utils` (one smoke test per component). There is no Storybook. The VitePress docs site is both the dev playground and the documentation (`docs/`, GitHub Pages via `.github/workflows/docs.yml`).
+Tooling: Vite with vite-plugin-svelte, svelte-package, svelte-check, Vitest, and Svelte Testing Library. There is no Storybook. The Astro Starlight site is both the dev playground and the documentation (`apps/docs`). CI builds it and deploys it after the e2e browsers pass on main.
 
 ## 6. Non-goals
 

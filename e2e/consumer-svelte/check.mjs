@@ -74,5 +74,8 @@ if (all > LIMIT_ALL_JS || allCss > LIMIT_ALL_CSS) {
   process.exit(1);
 }
 
+// the size of each component alone, for the Bundle size page
+sh("node sizes.mjs");
+
 rmSync(resolve(here, tgz));
 console.log("✓ Svelte consumer check passed");

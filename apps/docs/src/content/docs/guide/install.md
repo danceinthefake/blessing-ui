@@ -27,7 +27,7 @@ The package needs Svelte 5.25 or later.
 
 Each component is a named export. The bundler loads that stylesheet and the tokens once.
 
-A button is about 1 KB of JS and 1 KB of CSS after gzip. The tokens add about 2 KB once. The [bundle size](./sizes) page lists every component.
+A button is about 1.5 KB of JS and 1 KB of CSS after gzip. The tokens add about 2 KB once. The [bundle size](/guide/sizes/) page lists every component.
 
 You can load every stylesheet in one step.
 
@@ -68,4 +68,4 @@ If you want tokens and no components, import the token sheet.
 
 ## Next
 
-[Dark mode](./dark-mode) follows the system. [Palettes](./palettes) sets the accent. The [design language](../design/) explains the look.
+[Dark mode](/guide/dark-mode/) follows the system. [Palettes](/guide/palettes/) sets the accent. The [design language](/design/) explains the look.

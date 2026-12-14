@@ -7,7 +7,7 @@ const data: BlessTreemapNode[] = [
     label: "src",
     children: [
       { id: "components", label: "components", value: 940 },
-      { id: "composables", label: "composables", value: 210 },
+      { id: "runes", label: "runes", value: 210 },
       { id: "types", label: "types", value: 64 },
     ],
   },

@@ -24,7 +24,7 @@ let open = $state(false);
 <BlessText as="p">第{n}話 — resize under 800px for the drawer</BlessText>
 {/each}
 </BlessSection>{#snippet background()}
-<div style="\n          height: 100%;\n          background: repeating-linear-gradient(\n            45deg,\n            var(--bless-color-surface) 0 12px,\n            var(--bless-color-bg) 12px 24px\n          );\n        " />{/snippet}
+<div style="height: 100%; background: repeating-linear-gradient(45deg, var(--bless-color-surface) 0 12px, var(--bless-color-bg) 12px 24px);" />{/snippet}
 {#snippet sidebar()}
 <BlessText as="p" size="xl" weight="thin" leading="none" style="margin-bottom: var(--bless-space-8)">Blessing</BlessText><BlessSidebarNav items={navItems} active={active} onselect={
           (i, e) => {

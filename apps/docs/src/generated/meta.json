@@ -4282,7 +4282,7 @@
     "name": "install",
     "type": "string",
     "required": false,
-    "description": "packages to add, for example `blessing-ui vue`"
+    "description": "packages to add, for example `blessing-ui marked`"
    },
    {
     "name": "dev",
@@ -19500,7 +19500,7 @@
     "name": "headline",
     "type": "\"label\" | \"hanging\"",
     "required": false,
-    "description": "`label` (default): small bold uppercase title + pale skewed watermark — the TV site.\n`hanging`: one big tracked title hung off the bottom edge of the `#band` slot, with\n`subtitle` under it — the film site. No watermark.",
+    "description": "`label` (default): small bold uppercase title + pale skewed watermark — the TV site.\n`hanging`: one big tracked title hung off the bottom edge of the `band` snippet, with\n`subtitle` under it — the film site. No watermark.",
     "default": "\"label\""
    },
    {
@@ -19529,7 +19529,7 @@
     "name": "titleSlot",
     "type": "Snippet",
     "required": false,
-    "description": "named title slot"
+    "description": "a snippet for the title, in place of the `title` text"
    },
    {
     "name": "children",
@@ -21434,7 +21434,7 @@
     "name": "detailPane",
     "type": "Snippet<[{ stacked: boolean }]>",
     "required": false,
-    "description": "detail pane (Vue `detail` slot)"
+    "description": "the detail pane"
    }
   ],
   "exposed": []
@@ -21841,7 +21841,7 @@
     "name": "clickable",
     "type": "boolean | \"all\"",
     "required": false,
-    "description": "completed steps are buttons that emit select; \"all\" makes every step one"
+    "description": "completed steps are buttons that call onselect; \"all\" makes every step one"
    },
    {
     "name": "label",

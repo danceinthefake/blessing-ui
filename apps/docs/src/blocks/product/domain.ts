@@ -1,4 +1,4 @@
-// Types and pure rules of a product page. No Vue here.
+// Types and pure rules of a product page. No Svelte here.
 export interface Option {
   key: string;
   name: string;

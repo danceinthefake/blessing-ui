@@ -2,7 +2,7 @@
 import { BlessCallScreen, type BlessCallPerson } from "blessing-ui";
 import { art } from "./_data";
 
-// a planning call; in a real app the video slot holds a <video> with the stream of each person
+// a planning call; in a real app the video snippet holds a <video> with the stream of each person
 const people: BlessCallPerson[] = [
   { id: "ana", name: "Ana Putri", speaking: true },
   { id: "budi", name: "Budi Santoso", muted: true },

@@ -34,3 +34,25 @@
   color: var(--bless-color-text-muted);
   font-size: var(--bless-text-lg);
 }
+
+/* Starlight asides use their own color scale. Map them to the tokens, so the text keeps AA contrast in each mood. */
+.starlight-aside {
+  background-color: var(--bless-color-surface);
+  color: var(--bless-color-text);
+}
+.starlight-aside--note {
+  --sl-color-asides-text-accent: var(--bless-color-info-text);
+  --sl-color-asides-border: var(--bless-color-info);
+}
+.starlight-aside--tip {
+  --sl-color-asides-text-accent: var(--bless-color-accent-text);
+  --sl-color-asides-border: var(--bless-color-accent);
+}
+.starlight-aside--caution {
+  --sl-color-asides-text-accent: var(--bless-color-text);
+  --sl-color-asides-border: var(--bless-color-warning);
+}
+.starlight-aside--danger {
+  --sl-color-asides-text-accent: var(--bless-color-danger-text);
+  --sl-color-asides-border: var(--bless-color-danger);
+}

@@ -1,7 +1,8 @@
-// Writes component pages, the home page, and the guide pages. Run: pnpm --filter docs pages
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+// Writes the component pages and the home page. Run: pnpm --filter docs pages
+// The guide and design pages in src/content/docs are edited by hand. This script does not touch them.
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, relative, resolve } from "node:path";
+import { resolve } from "node:path";
 import { groups, type Entry } from "../../../docs/.vitepress/components.ts";
 
 const repo = fileURLToPath(new URL("../../..", import.meta.url));
@@ -9,7 +10,12 @@ const app = fileURLToPath(new URL("..", import.meta.url));
 const content = resolve(app, "src/content/docs");
 const demosDir = resolve(app, "src/demos");
 const componentsDir = resolve(repo, "packages/svelte/src/components");
-const INTERNAL = new Set(["BlessMenuList", "BlessOrgChartNode", "BlessTreeItem", "BlessQueryGroup"]);
+const INTERNAL = new Set([
+  "BlessMenuList",
+  "BlessOrgChartNode",
+  "BlessTreeItem",
+  "BlessQueryGroup",
+]);
 
 const kebab = (name: string) =>
   name
@@ -21,7 +27,12 @@ const kebab = (name: string) =>
 const yaml = (value: string) => JSON.stringify(value.replace(/\s+/g, " ").trim());
 
 const mdxText = (value: string) =>
-  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\{/g, "\\{").replace(/\}/g, "\\}");
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\{/g, "\\{")
+    .replace(/\}/g, "\\}");
 
 interface PageEntry extends Entry {
   primary: boolean;
@@ -49,6 +60,15 @@ for (const file of readdirSync(componentsDir).filter((f) => f.endsWith(".svelte"
   if (INTERNAL.has(name) || byName.has(name)) continue;
   byName.set(name, { name, slug: kebab(name), text: name, primary: true });
 }
+
+// The list above comes from the frozen Vue docs. These descriptions use Vue words, so the Svelte site
+// gives its own text.
+const SVELTE_TEXT: Record<string, string> = {
+  BlessSlideTransition: "Height transition for content that an if block shows or hides",
+  BlessSkew: "Skewed container, counter-skews its children",
+  BlessIcon: "Built-in drawn icons and an SVG wrapper for your own icon",
+};
+for (const entry of byName.values()) entry.text = SVELTE_TEXT[entry.name] ?? entry.text;
 
 if (byName.size !== 442) throw new Error(`pages: expected 442 components, got ${byName.size}`);
 
@@ -128,138 +148,40 @@ ${names.map((name) => (names.length > 1 ? `### ${name.replace(/^Bless/, "")}\n\n
   made++;
 }
 
-const INSTALL = `---
-title: Install
-description: Add the Svelte package and render one component.
+// The overview lists each page under its sidebar group of the old list, A to Z inside a group.
+const grouped = new Set<string>();
+const sections = groups.map((group) => {
+  const names = group.items.flatMap((item) => [item.name, ...(item.also ?? [])]);
+  names.forEach((name) => grouped.add(name));
+  return { title: group.title, names };
+});
+const rest = [...byName.keys()].filter((name) => !grouped.has(name));
+if (rest.length) sections.push({ title: "More", names: rest });
+const line = (name: string) => {
+  const entry = byName.get(name);
+  if (!entry) throw new Error(`pages: ${name} is in a group but has no page`);
+  return `- [${name.replace(/^Bless/, "")}](/components/${entry.slug}/): ${mdxText(entry.text)}`;
+};
+writeFileSync(
+  resolve(componentRoot, "index.mdx"),
+  `---
+title: Components
+description: Every component of Blessing UI, by group.
+sidebar:
+  label: Overview
+  order: 0
 ---
 
-Add the Svelte package. Then render one component.
+Blessing UI has ${byName.size} components in ${sections.length} groups. Each page tells when to use the component, and when not to. Then it shows live demos and the props. Import each component from \`blessing-ui\`.
 
-## Package
-
-\`\`\`sh
-pnpm add blessing-ui
-\`\`\`
-
-The package needs Svelte 5.25 or later.
-
-## First component
-
-\`\`\`svelte
-<script lang="ts">
-  import { BlessButton, BlessSection } from "blessing-ui";
-</script>
-
-<BlessSection title="News">
-  <BlessButton>More</BlessButton>
-</BlessSection>
-\`\`\`
-
-Each component is a named export. The bundler loads that stylesheet and the tokens once.
-
-A button is about 1 KB of JS and 1 KB of CSS after gzip. The tokens add about 2 KB once. The [bundle size](./sizes) page lists every component.
-
-You can load every stylesheet in one step.
-
-\`\`\`ts
-import "blessing-ui/style.css";
-\`\`\`
-
-## Peers
-
-\`marked\` is an optional peer. Only BlessMarkdown uses it. \`@tiptap/core\` is an optional peer. Only BlessEditor uses it. \`@unovis/svelte\` is an optional peer. Only BlessChart uses it. Install a peer only when you use that component.
-
-## Browser
-
-The library needs evergreen browsers. It uses the Popover API, dialog, color-mix(), and CSS nesting. It does not ship polyfills.
-
-## Router link
-
-A link renders an \`a\` element. SvelteKit handles those links. Call \`provideLink\` when you want a custom link component.
-
-\`\`\`svelte
-<script lang="ts">
-  import { provideLink } from "blessing-ui";
-  import CustomLink from "./CustomLink.svelte";
-
-  provideLink(CustomLink);
-</script>
-\`\`\`
-
-An href that starts with / or is a bare relative path goes to that component as \`to\`. Any other href stays a native \`a\` element.
-
-## Tokens only
-
-If you want tokens and no components, import the token sheet.
-
-\`\`\`css
-@import "blessing-ui/tokens.css";
-\`\`\`
-
-## Next
-
-[Dark mode](./dark-mode) follows the system. [Palettes](./palettes) sets the accent. The [design language](../design/) explains the look.
-`;
-
-const mapProse = (src: string, fn: (part: string) => string) =>
-  src.split(/(```[\s\S]*?```)/g).map((part, i) => (i % 2 === 1 ? part : fn(part))).join("");
-
-const cleanProse = (src: string) =>
-  mapProse(src, (part) => {
-    let text = part.replace(/<script\b[\s\S]*?<\/script>/g, "");
-    text = text.replace(/^:::.*$/gm, "");
-    text = text.replace(/<Eyecatch\b[^>]*>([\s\S]*?)<\/Eyecatch>/g, (_m, inner: string) => `${inner.trim()}\n`);
-    text = text.replace(/<ChapterCards\b[\s\S]*?\/>/g, (block) => {
-      const items = [...block.matchAll(/title:\s*['"]([^'"]+)['"][\s\S]*?link:\s*['"]([^'"]+)['"]/g)];
-      if (!items.length) return "";
-      return `${items.map((item) => `- [${item[1]}](${item[2]})`).join("\n")}\n`;
-    });
-    text = text.replace(/<Demo\b[^>]*>[\s\S]*?<\/Demo>/g, "");
-    text = text.replace(/<[A-Z][A-Za-z0-9]*\b[^>]*\/>/g, "");
-    text = text.replace(/<[A-Z][A-Za-z0-9]*\b[^>]*>[\s\S]*?<\/[A-Z][A-Za-z0-9]*>/g, "");
-    return text;
-  });
-
-const toPage = (src: string, fallback: string) => {
-  let body = cleanProse(src).trim();
-  let title = fallback;
-  const fm = body.match(/^---\n([\s\S]*?)\n---/);
-  if (fm) {
-    const found = fm[1].match(/^title:\s*(.+)$/m);
-    if (found) title = found[1].trim().replace(/^["']|["']$/g, "");
-    body = body.slice(fm[0].length).trim();
-  }
-  const h1 = body.match(/^#\s+(.+)\n?/);
-  if (h1 && h1[1].trim() === title) body = body.slice(h1[0].length).trim();
-  return `---\ntitle: ${yaml(title)}\n---\n\n${body}\n`;
-};
-
-const copyTree = (from: string, to: string) => {
-  for (const name of readdirSync(from)) {
-    const src = resolve(from, name);
-    const dest = resolve(to, name);
-    if (statSync(src).isDirectory()) {
-      mkdirSync(dest, { recursive: true });
-      copyTree(src, dest);
-      continue;
-    }
-    if (!name.endsWith(".md")) continue;
-    const rel = relative(resolve(repo, "docs"), src).replaceAll("\\", "/");
-    if (rel === "guide/install.md") {
-      mkdirSync(dirname(dest), { recursive: true });
-      writeFileSync(dest, INSTALL);
-      continue;
-    }
-    const fallback = name.replace(/\.md$/, "");
-    mkdirSync(dirname(dest), { recursive: true });
-    writeFileSync(dest, toPage(readFileSync(src, "utf8"), fallback));
-  }
-};
-
-for (const folder of ["guide", "design", "id"]) {
-  const src = resolve(repo, "docs", folder);
-  if (existsSync(src)) copyTree(src, resolve(content, folder));
-}
+${sections
+  .map((section) => {
+    const names = [...new Set(section.names)].sort((a, b) => a.localeCompare(b));
+    return `## ${section.title}\n\n${names.map(line).join("\n")}`;
+  })
+  .join("\n\n")}
+`,
+);
 
 writeFileSync(
   resolve(content, "index.mdx"),
@@ -276,7 +198,7 @@ hero:
       icon: right-arrow
       variant: primary
     - text: Components
-      link: /components/button/
+      link: /components/
       variant: minimal
 ---
 `,

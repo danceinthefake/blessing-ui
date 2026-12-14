@@ -1,10 +1,8 @@
 ---
-title: "brand"
+title: "Merek"
 ---
 
-# Merek
-
-Identitas Blessing UI adalah sistem desain itu sendiri. Logonya tidak memerlukan apa pun yang belum dipakai sebuah komponen. [Cerita](./story) menjelaskan dari mana sistem ini berasal.
+Identitas Blessing UI adalah sistem desain itu sendiri. Logonya tidak memerlukan apa pun yang belum dipakai sebuah komponen. [Cerita](/id/design/story/) menjelaskan dari mana sistem ini berasal.
 
 <div style="display:flex;align-items:center;gap:24px;margin:16px 0 8px">
   <img src="/logo.svg" width="96" height="96" alt="">
@@ -15,18 +13,20 @@ Identitas Blessing UI adalah sistem desain itu sendiri. Logonya tidak memerlukan
 
 ## Enam unsur
 
-| Unsur      | Nilai                                                                                                                                                                                                                    | Tempat Anda melihatnya                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| Nama       | **Blessing**. Nama ini mengacu pada sebuah lingkaran perangkat lunak fiksi (lihat [cerita](./story))                                                                                                                     | wordmark, nama paket                                                                                |
-| Suasana    | tiga waktu dalam sehari: **Daylight** (porselen hangat `#F6F1EE`, tinta `#241F26`), **Senja** (`data-theme="golden"`, `#F6E7D4`), dan **Night** (`data-theme="dark"`, biru kobalt berbintang `#111525`). Satu aksen dari enam [palet](../guide/palettes) | kertas halaman, lembar terangkat, seni pita langit hero, hal terpilih, dan fokus |
-| Geometri   | sudut lembut tenang (`--bless-radius: 14px` untuk kartu, pil bulat `999px` tanpa miring untuk tombol, switch, chip, dan lencana, serta garis bawah datar `0px` untuk isian). Kemiringan −10° (`--bless-lean`) khusus untuk label merek persegi, eyecatch, dan pelat nama pembicara | setiap kartu, tombol, isian, label, dan setiap kelopak logo |
-| Huruf      | tiga suara: sans UI (`Plus Jakarta Sans` / `Inter`), serif editorial (`--bless-font-serif`, `Newsreader` / `Georgia`) untuk judul hero, `BlessNovelBox`, dan bacaan panjang, serta monospace tabular (`--bless-font-mono`). Huruf kalimat di mana-mana | teks isi, label, judul, dialog, stempel waktu, watermark miring halus |
-| Elevasi    | "Cahaya, bukan garis": kartu `surface` terangkat tanpa garis tepi dengan bayangan hangat (`--bless-shadow-sm`, `--bless-shadow-plate`, `--bless-shadow-art`) dan tepi atas terang (`--bless-edge`). Aksen khusus untuk pilihan dan fokus | popover, menu, tooltip, toast, modal, sheet, kartu, dan rak sampul |
-| Suara      | bingkai hero dua mode (media penuh saat ada sampul; pita langit *Fine* dengan kelopak netral bertakik dan chip peran bergaris tipis bila tanpa foto) serta `BlessNovelBox` berkaca buram dengan medalion potret/logo opsional dan ikon bawaan (`BlessIcon`) | hero halaman depan, halaman pembuka, kotak dialog, dan kontrol |
+| Unsur    | Nilai                                                                                                                                                                                                                                                                              | Tempat Anda melihatnya                                                           |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Nama     | **Blessing**. Nama ini mengacu pada sebuah lingkaran perangkat lunak fiksi (lihat [cerita](/id/design/story/))                                                                                                                                                                     | wordmark, nama paket                                                             |
+| Suasana  | tiga waktu dalam sehari: **Daylight** (porselen hangat `#F6F1EE`, tinta `#241F26`), **Senja** (`data-theme="golden"`, `#F6E7D4`), dan **Night** (`data-theme="dark"`, biru kobalt berbintang `#111525`). Satu aksen dari enam [palet](/id/guide/palettes/)                         | kertas halaman, lembar terangkat, seni pita langit hero, hal terpilih, dan fokus |
+| Geometri | sudut lembut tenang (`--bless-radius: 14px` untuk kartu, pil bulat `999px` tanpa miring untuk tombol, switch, chip, dan lencana, serta garis bawah datar `0px` untuk isian). Kemiringan −10° (`--bless-lean`) khusus untuk label merek persegi, eyecatch, dan pelat nama pembicara | setiap kartu, tombol, isian, label, dan setiap kelopak logo                      |
+| Huruf    | tiga suara: sans UI (`Plus Jakarta Sans` / `Inter`), serif editorial (`--bless-font-serif`, `Newsreader` / `Georgia`) untuk judul hero, `BlessNovelBox`, dan bacaan panjang, serta monospace tabular (`--bless-font-mono`). Huruf kalimat di mana-mana                             | teks isi, label, judul, dialog, stempel waktu, watermark miring halus            |
+| Elevasi  | "Cahaya, bukan garis": kartu `surface` terangkat tanpa garis tepi dengan bayangan hangat (`--bless-shadow-sm`, `--bless-shadow-plate`, `--bless-shadow-art`) dan tepi atas terang (`--bless-edge`). Aksen khusus untuk pilihan dan fokus                                           | popover, menu, tooltip, toast, modal, sheet, kartu, dan rak sampul               |
+| Suara    | bingkai hero dua mode (media penuh saat ada sampul; pita langit _Fine_ dengan kelopak netral bertakik dan chip peran bergaris tipis bila tanpa foto) serta `BlessNovelBox` berkaca buram dengan medalion potret/logo opsional dan ikon bawaan (`BlessIcon`)                        | hero halaman depan, halaman pembuka, kotak dialog, dan kontrol                   |
 
-## Logo {#mark}
+<a id="mark"></a>
 
-Bunga yang miring. Lingkaran fiksi yang memberi nama Blessing memakai bunga lima kelopak sebagai logonya, satu kelopak untuk setiap anggota (lihat [cerita](./story)). Logo kami menggambarnya ulang dengan bahasa sistem. Ada lima kelopak berbentuk tetes di sekitar bagian tengah yang kosong. Kelopaknya tajam di tengah dan lembut di luar. Setiap kelopak punya kemiringan khas −10°. Bunganya berputar seolah baru tertiup angin. Lima kelopak itu adalah lima dari enam [palet](../guide/palettes). Yang keenam, Tomoya, adalah pendiri lingkaran itu. Tomoya berada di tengah yang dibiarkan kosong oleh logo.
+## Logo
+
+Bunga yang miring. Lingkaran fiksi yang memberi nama Blessing memakai bunga lima kelopak sebagai logonya, satu kelopak untuk setiap anggota (lihat [cerita](/id/design/story/)). Logo kami menggambarnya ulang dengan bahasa sistem. Ada lima kelopak berbentuk tetes di sekitar bagian tengah yang kosong. Kelopaknya tajam di tengah dan lembut di luar. Setiap kelopak punya kemiringan khas −10°. Bunganya berputar seolah baru tertiup angin. Lima kelopak itu adalah lima dari enam [palet](/id/guide/palettes/). Yang keenam, Tomoya, adalah pendiri lingkaran itu. Tomoya berada di tengah yang dibiarkan kosong oleh logo.
 
 | File                              | Pemakaian                                                                                                                                         |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

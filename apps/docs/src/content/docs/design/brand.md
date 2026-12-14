@@ -1,10 +1,8 @@
 ---
-title: "brand"
+title: "Brand"
 ---
 
-# Brand
-
-The identity of Blessing UI is the design system itself. The logo needs nothing that a component does not already use. The [story](./story) tells where the system came from.
+The identity of Blessing UI is the design system itself. The logo needs nothing that a component does not already use. The [story](/design/story/) tells where the system came from.
 
 <div style="display:flex;align-items:center;gap:24px;margin:16px 0 8px">
   <img src="/logo.svg" width="96" height="96" alt="">
@@ -15,18 +13,18 @@ The identity of Blessing UI is the design system itself. The logo needs nothing 
 
 ## Six elements
 
-| Element    | Value                                                                                                                                                                                                                             | Where you see it                                                                                   |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Name       | **Blessing**. It is a nod to a fictional software circle (see the [story](./story))                                                                                                                                               | wordmark, package name                                                                             |
-| Moods      | three times of day: **Daylight** (sunlit warm porcelain `#F6F1EE`, ink `#241F26`), **Golden hour** (`data-theme="golden"`, `#F6E7D4`), and **Night** (`data-theme="dark"`, starry cobalt `#111525`). One accent at a time from six [palettes](../guide/palettes) | page paper, lifted sheets, sky-ribbon hero art, anything chosen, focus |
-| Geometry   | calm soft corners (`--bless-radius: 14px` for cards, un-skewed `999px` pills for buttons, switches, chips, and badges, flat `0px` manuscript underlines for fields). `--bless-lean` (−10°) stays exclusively on rectangular brand tags, eyecatches, and speaker nameplates | every card, button, field, tag, and every petal of the mark |
-| Type       | three voices: UI sans (`Plus Jakarta Sans` / `Inter`), editorial serif (`--bless-font-serif`, `Newsreader` / `Georgia`) for hero titles, `BlessNovelBox`, and long-form reading, and tabular monospace (`--bless-font-mono`). Sentence case everywhere | body, labels, headings, dialogue, timestamps, quiet italic watermarks |
-| Elevation  | "Light, not lines": borderless raised `surface` sheets with warm ambient shadows (`--bless-shadow-sm`, `--bless-shadow-plate`, `--bless-shadow-art`) and a luminous top edge (`--bless-edge`). Accent color stays strictly for choices and focus | popovers, menus, tooltips, toasts, modals, sheets, cards, and cover shelves |
-| Voice      | dual-mode hero frame (full-bleed media when cover art exists; *Fine*-inspired sky-ribbon with notched neutral petals and outline role chips otherwise) and frosted `BlessNovelBox` with optional portrait/emblem medallion, paired with built-in drawn icons (`BlessIcon`) | home hero, landing pages, dialogue boxes, and controls |
+| Element   | Value                                                                                                                                                                                                                                                                      | Where you see it                                                            |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Name      | **Blessing**. It is a nod to a fictional software circle (see the [story](/design/story/))                                                                                                                                                                                 | wordmark, package name                                                      |
+| Moods     | three times of day: **Daylight** (sunlit warm porcelain `#F6F1EE`, ink `#241F26`), **Golden hour** (`data-theme="golden"`, `#F6E7D4`), and **Night** (`data-theme="dark"`, starry cobalt `#111525`). One accent at a time from six [palettes](/guide/palettes/)            | page paper, lifted sheets, sky-ribbon hero art, anything chosen, focus      |
+| Geometry  | calm soft corners (`--bless-radius: 14px` for cards, un-skewed `999px` pills for buttons, switches, chips, and badges, flat `0px` manuscript underlines for fields). `--bless-lean` (−10°) stays exclusively on rectangular brand tags, eyecatches, and speaker nameplates | every card, button, field, tag, and every petal of the mark                 |
+| Type      | three voices: UI sans (`Plus Jakarta Sans` / `Inter`), editorial serif (`--bless-font-serif`, `Newsreader` / `Georgia`) for hero titles, `BlessNovelBox`, and long-form reading, and tabular monospace (`--bless-font-mono`). Sentence case everywhere                     | body, labels, headings, dialogue, timestamps, quiet italic watermarks       |
+| Elevation | "Light, not lines": borderless raised `surface` sheets with warm ambient shadows (`--bless-shadow-sm`, `--bless-shadow-plate`, `--bless-shadow-art`) and a luminous top edge (`--bless-edge`). Accent color stays strictly for choices and focus                           | popovers, menus, tooltips, toasts, modals, sheets, cards, and cover shelves |
+| Voice     | dual-mode hero frame (full-bleed media when cover art exists; _Fine_-inspired sky-ribbon with notched neutral petals and outline role chips otherwise) and frosted `BlessNovelBox` with optional portrait/emblem medallion, paired with built-in drawn icons (`BlessIcon`) | home hero, landing pages, dialogue boxes, and controls                      |
 
 ## Mark
 
-The leaning flower. The fictional circle that gave Blessing its name has a five-petal flower for a logo, with one petal for each member (see the [story](./story)). Ours redraws it in the terms of the system. It has five teardrop petals around an empty middle. The petals are sharp at the center and soft outside. Each petal has the house −10° lean. The flower turns as if it just caught the wind. The five petals are five of the six [palettes](../guide/palettes). The sixth, Tomoya, is the founder of the circle. Tomoya belongs at the center that the mark leaves empty.
+The leaning flower. The fictional circle that gave Blessing its name has a five-petal flower for a logo, with one petal for each member (see the [story](/design/story/)). Ours redraws it in the terms of the system. It has five teardrop petals around an empty middle. The petals are sharp at the center and soft outside. Each petal has the house −10° lean. The flower turns as if it just caught the wind. The five petals are five of the six [palettes](/guide/palettes/). The sixth, Tomoya, is the founder of the circle. Tomoya belongs at the center that the mark leaves empty.
 
 | File                              | Use                                                                                                                             |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -48,7 +46,7 @@ The leaning flower. The fictional circle that gave Blessing its name has a five-
 
 ## Wordmark
 
-The wordmark is `Blessing` in bold sentence-case sans (or thin weight in display uses), followed by a skewed −10° `UI` (or app) tag in **ink** at rest so accent color stays reserved for chosen states (*color means chosen*). The wordmark is built from tokens, not shipped as an image. The site nav uses `siteTitle` and CSS, the same recipe as below.
+The wordmark is `Blessing` in bold sentence-case sans (or thin weight in display uses), followed by a skewed −10° `UI` (or app) tag in **ink** at rest so accent color stays reserved for chosen states (_color means chosen_). The wordmark is built from tokens, not shipped as an image. The site nav uses `siteTitle` and CSS, the same recipe as below.
 
 <p class="brand-wordmark">Blessing <span class="brand-wordmark__ui"><span>UI</span></span></p>
 

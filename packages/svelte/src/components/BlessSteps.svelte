@@ -11,7 +11,7 @@
   export interface BlessStepsProps {
     steps: BlessStep[];
     orientation?: "horizontal" | "vertical";
-    /** completed steps are buttons that emit select; "all" makes every step one */
+    /** completed steps are buttons that call onselect; "all" makes every step one */
     clickable?: boolean | "all";
     label?: string;
     labels?: Partial<BlessStepsLabels>;

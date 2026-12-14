@@ -6,7 +6,7 @@
 
 [![npm](https://img.shields.io/npm/v/blessing-ui)](https://www.npmjs.com/package/blessing-ui) [![ci](https://github.com/danceinthefake/blessing-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/danceinthefake/blessing-ui/actions/workflows/ci.yml)
 
-Blessing UI is a Svelte 5 component library and a set of design tokens. Daylight, golden hour, and night are the three moods. Six palettes supply the accent, and the accent marks only a choice. The rules are in the [design language](docs/design/index.md). The [story](docs/design/story.md) tells where the look came from.
+Blessing UI is a Svelte 5 component library and a set of design tokens. Daylight, golden hour, and night are the three moods. Six palettes supply the accent, and the accent marks only a choice. The rules are in the [design language](https://ui.blessing.id/design/). The [story](https://ui.blessing.id/design/story/) tells where the look came from.
 
 Vue 0.14 stays in `packages/vue` as `@blessing-ui/vue`. It does not gain features. The published package is `blessing-ui` from `packages/svelte`.
 
@@ -74,7 +74,7 @@ Tokens only (no components):
 </BlessStage>
 ```
 
-SvelteKit handles links. The install page shows a custom link. Bind a value with `bind:value` or `bind:open`. A slot in the tables below is a snippet prop.
+SvelteKit handles links. The install page shows a custom link. Bind a value with `bind:value` or `bind:open`.
 
 The docs are also in [Bahasa Indonesia](https://ui.blessing.id/id/), apart from the component pages.
 
@@ -82,452 +82,452 @@ The words that components say are English by default. `provideLabels(labelsId)` 
 
 ## Components
 
-442 components across eight groups. Every one styles itself from `--bless-*` tokens and ships with a test and a docs page.
+442 components across eight groups. Every one styles itself from `--bless-*` tokens and ships with a test and a docs page. The page of each component on [ui.blessing.id](https://ui.blessing.id) lists its props, with a live demo.
 
 ### Primitives
 
-| Component                             | Purpose                                                | Key props / slots                                                                                               |
-| ------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `BlessSkew`                           | Plate that leans on attention. Its slot stays upright  | `as`, `color`                                                                                                   |
-| `BlessButton`                         | Button or anchor                                       | `variant` solid/outline/ghost, `color`, `size`, `href`, `disabled`, `loading`. `#prefix` `#suffix`              |
-| `BlessBadge`                          | Small label, ink by default                            | `color`, `scaled`                                                                                               |
-| `BlessDash`                           | Inline 10×1px separator                                | `color`                                                                                                         |
-| `BlessSeparator`                      | `<hr>` / vertical rule, optional label                 | `orientation`, `decorative`, `color`, `label`                                                                   |
-| `BlessIcon`                           | SVG slot wrapper                                       | `size`, `label`                                                                                                 |
-| `BlessText`                           | Typography helper                                      | `as`, `size`, `weight`, `tracking`, `leading`, `muted`, `uppercase`                                             |
-| `BlessLink`                           | Text link, always underlined, router-aware             | `href`, `external` (new tab, arrow, hidden words), `muted`, `labels`                                            |
-| `BlessKbd`                            | Key combo                                              | `keys[]` or slot                                                                                                |
-| `BlessHighlight`                      | Text with the search terms marked                      | `text`, `query` (a search, or a list of whole terms). Native `<mark>`, case and accents ignored                 |
-| `BlessReadMore`                       | Long text cut to some lines, with a button to show all | `lines`, `v-model:open`, `labels`. Default slot: the text. The button shows only when the text is cut           |
-| `BlessSpoiler`                        | Text hidden under a blur until a click shows it        | `hint`, `block`, `v-model:shown`                                                                                |
-| `BlessFootnotes` / `BlessFootnoteRef` | Numbered notes with marks that link both ways          | `notes`, `id`. With `BlessFootnoteRef` `n`, `id`                                                                |
-| `BlessGlossary`                       | A term with a dotted line that shows its meaning       | `definition`, `term`, `placement`. Default slot: the term                                                       |
-| `BlessRelativeTime`                   | "3 hours ago" in any language, kept up to date         | `value`, `locale`, `numeric`, `format`, `live`, `now`                                                           |
-| `BlessThemeToggle`                    | Light/dark switch or 3-way group                       | `mode` switch/group, `label`, `labels`                                                                          |
-| `BlessLanguageSwitcher`               | Pick the language: a select, or links                  | `languages[{code,label}]`, `v-model`, `href(code)` for links, `labels`                                          |
-| `BlessSpinner`                        | Loading indicator (`role=status`)                      | `size`, `color`, `label`. `BlessButton loading` uses it                                                         |
-| `BlessEmpty`                          | Empty state                                            | `title`, `description`, `variant` outline/plain. `#icon` `#title` `#description` default=actions                |
-| `BlessButtonGroup`                    | Joined buttons                                         | `orientation`, `label`                                                                                          |
-| `BlessIndicator`                      | Count / dot badge on any element                       | `value` number or true, `max`, `color`, `position`                                                              |
-| `BlessTimeline`                       | Vertical rail of events                                | `items[{title,time,description,color}]`. `#default="{item}"` `#dot`                                             |
-| `BlessChangelog`                      | Release notes, with the changes in groups              | `releases`, `level`, `locale`                                                                                   |
-| `BlessSwap`                           | Two-face toggle                                        | `v-model`, `label`, `effect` fade/rotate/flip. `#on` `#off`                                                     |
-| `BlessWatermarkOverlay`               | Tiled text watermark over content                      | `text`, `gap`, `angle`, `fontSize`, `opacity`, `color`                                                          |
-| `BlessCircularProgress`               | Ring progress                                          | `value` (omit = spinning), `max`, `size`, `thickness`, `color`, `showValue`, `format`                           |
-| `BlessLoadingBar` + `useLoadingBar()` | Top-of-page progress                                   | `height`, `position`, `color`. `start()` `stop()` `set(p)` `track(promise)`                                     |
-| `BlessSlideTransition`                | Height 0 ↔ auto                                        | `appear`. Wrap one `v-if` element with `transition: height`                                                     |
-| `BlessClientOnly`                     | Browser-only render                                    | `#fallback`                                                                                                     |
-| `BlessChip`                           | Compact token, removable                               | `label`, `icon`, `image`, `removable`, `color`, `size`. Emits `remove`                                          |
-| `BlessTagCloud`                       | Tags sized by weight                                   | `tags` `[{label,weight,href}]`, `min`, `max`, `sort`, `label`. Emits `select`                                   |
-| `BlessMeterGroup`                     | Multi-segment meter                                    | `segments[{label,value,color}]`, `max`, `legend`, `format`, `orientation`                                       |
-| `BlessConnectionStatus`               | Online, offline, or reconnecting                       | `state` online/connecting/offline (your socket), `always`, `labels`. Reads `navigator.onLine`                   |
-| `BlessBlockUI`                        | Blocking overlay                                       | `blocked`, `fullscreen`. `#indicator`                                                                           |
-| `BlessMockup`                         | Browser / window / phone frame                         | `type`, `title`, `dark`                                                                                         |
-| `BlessItem`                           | Media + title + description + actions                  | `title`, `description`, `href`, `button`, `variant` plain/outline/surface, `size`. `#media` `#actions`          |
-| `BlessAvatar`                         | Image with initials fallback                           | `src`, `name`, `size`, `lean`, `color`                                                                          |
-| `BlessAvatarGroup`                    | Fused row of avatars with a +N plate                   | `items`, `max`, `size`, `color`, `labels`                                                                       |
-| `BlessSkeleton`                       | Placeholder that breathes (no shimmer)                 | `width`, `height`, `lines`, `avatar`                                                                            |
-| `BlessAspectRatio`                    | Ratio box                                              | `ratio`                                                                                                         |
-| `BlessProgress`                       | Bar, determinate or not                                | `value`, `max`, `label`, `showValue`, `color`, `size`                                                           |
-| `BlessAlert`                          | Inline notice                                          | `title`, `color`, `live`, `dismissible`, `v-model`. `#icon` `#title`                                            |
-| `BlessBanner`                         | Page-wide announcement bar                             | `color`, `dismissible`, `persist`, `v-model`, `label`. `#action`                                                |
-| `BlessConsentBanner`                  | A cookie consent bar with a choice per category        | `categories` `{key,label,description,required}`, `v-model`, `persist`, `position`, `policyHref`. Emits `change` |
-| `BlessNotificationPrefs`              | A grid of events by channel                            | `events`, `channels`, `v-model` `{event: [channels]}`                                                           |
-| `BlessCopyButton`                     | Copy text, with a Copied state                         | `value`, `variant`, `size`, `timeout`, `labels`. Emits `copy`                                                   |
+| Component                             | Purpose                                                  |
+| ------------------------------------- | -------------------------------------------------------- |
+| `BlessSkew`                           | Plate that leans on attention. Its content stays upright |
+| `BlessButton`                         | Button or anchor                                         |
+| `BlessBadge`                          | Small label, ink by default                              |
+| `BlessDash`                           | Inline 10×1px separator                                  |
+| `BlessSeparator`                      | `<hr>` / vertical rule, optional label                   |
+| `BlessIcon`                           | Drawn icons, or a wrapper for your own SVG               |
+| `BlessText`                           | Typography helper                                        |
+| `BlessLink`                           | Text link, always underlined, router-aware               |
+| `BlessKbd`                            | Key combo                                                |
+| `BlessHighlight`                      | Text with the search terms marked                        |
+| `BlessReadMore`                       | Long text cut to some lines, with a button to show all   |
+| `BlessSpoiler`                        | Text hidden under a blur until a click shows it          |
+| `BlessFootnotes` / `BlessFootnoteRef` | Numbered notes with marks that link both ways            |
+| `BlessGlossary`                       | A term with a dotted line that shows its meaning         |
+| `BlessRelativeTime`                   | "3 hours ago" in any language, kept up to date           |
+| `BlessThemeToggle`                    | Light/dark switch or 3-way group                         |
+| `BlessLanguageSwitcher`               | Pick the language: a select, or links                    |
+| `BlessSpinner`                        | Loading indicator (`role=status`)                        |
+| `BlessEmpty`                          | Empty state                                              |
+| `BlessButtonGroup`                    | Joined buttons                                           |
+| `BlessIndicator`                      | Count / dot badge on any element                         |
+| `BlessTimeline`                       | Vertical rail of events                                  |
+| `BlessChangelog`                      | Release notes, with the changes in groups                |
+| `BlessSwap`                           | Two-face toggle                                          |
+| `BlessWatermarkOverlay`               | Tiled text watermark over content                        |
+| `BlessCircularProgress`               | Ring progress                                            |
+| `BlessLoadingBar` + `useLoadingBar()` | Top-of-page progress                                     |
+| `BlessSlideTransition`                | Height 0 ↔ auto                                          |
+| `BlessClientOnly`                     | Browser-only render                                      |
+| `BlessChip`                           | Compact token, removable                                 |
+| `BlessTagCloud`                       | Tags sized by weight                                     |
+| `BlessMeterGroup`                     | Multi-segment meter                                      |
+| `BlessConnectionStatus`               | Online, offline, or reconnecting                         |
+| `BlessBlockUI`                        | Blocking overlay                                         |
+| `BlessMockup`                         | Browser / window / phone frame                           |
+| `BlessItem`                           | Media + title + description + actions                    |
+| `BlessAvatar`                         | Image with initials fallback                             |
+| `BlessAvatarGroup`                    | Fused row of avatars with a +N plate                     |
+| `BlessSkeleton`                       | Placeholder that breathes (no shimmer)                   |
+| `BlessAspectRatio`                    | Ratio box                                                |
+| `BlessProgress`                       | Bar, determinate or not                                  |
+| `BlessAlert`                          | Inline notice                                            |
+| `BlessBanner`                         | Page-wide announcement bar                               |
+| `BlessConsentBanner`                  | A cookie consent bar with a choice per category          |
+| `BlessNotificationPrefs`              | A grid of events by channel                              |
+| `BlessCopyButton`                     | Copy text, with a Copied state                           |
 
 ### Forms
 
-| Component                          | Purpose                                                                                                 | Key props / slots                                                                                                                                                                                                                |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BlessLabel`                       | `<label>` with required mark and hint                                                                   | `for`, `required`, `hint`                                                                                                                                                                                                        |
-| `BlessInput`                       | Text-like input                                                                                         | `v-model`, `type`, `size`, `invalid`, `description`, `error`. `#prefix` `#suffix`                                                                                                                                                |
-| `BlessInputGroup`                  | Shared surface: addons + any control                                                                    | `size`, `disabled`. `#prefix` `#suffix` (text or `BlessButton`), default = `BlessInput`/`BlessSelect`                                                                                                                            |
-| `BlessTextarea`                    | Auto-growing textarea                                                                                   | `v-model`, `rows`, `autogrow`, `maxlength`, `counter`, `error`                                                                                                                                                                   |
-| `BlessCheckbox`                    | Native checkbox                                                                                         | `v-model` (bool or array), `value`, `indeterminate`, `description`                                                                                                                                                               |
-| `BlessRadioGroup` / `BlessRadio`   | Native radios                                                                                           | group `v-model`, `label`, `orientation`. Radio `value`, `description`                                                                                                                                                            |
-| `BlessSwitch`                      | `role=switch` toggle                                                                                    | `v-model`, `size`, `labelPosition`                                                                                                                                                                                               |
-| `BlessRating`                      | Star rating on native radios                                                                            | `v-model`, `max`, `icon`, `size`, `readonly`                                                                                                                                                                                     |
-| `BlessFileInput`                   | File input + drop zone                                                                                  | `v-model` File[], `accept`, `multiple`, `hint`, `list`, `invalid`                                                                                                                                                                |
-| `BlessColorPicker`                 | `<input type=color>` + swatches                                                                         | `v-model` hex, `swatches[]`, `showValue`                                                                                                                                                                                         |
-| `BlessColorSwatches`               | A set of ready colors, to pick one                                                                      | `swatches`, `v-model`, `size`                                                                                                                                                                                                    |
-| `BlessContrastChecker`             | Two colors in, the contrast ratio and WCAG levels out                                                   | `v-model:text`, `v-model:background`. `contrastRatio`, `wcagLevels`                                                                                                                                                              |
-| `BlessPaletteViewer`               | The shades of each color with the contrast                                                              | `palettes` `{name,shades[{label,value}]}`                                                                                                                                                                                        |
-| `BlessIconPicker`                  | A grid of your icons with a search                                                                      | `icons` `{name,path,keywords}`, `viewBox`, `stroke`, `v-model`                                                                                                                                                                   |
-| `BlessTypeScale`                   | A specimen of the font sizes                                                                            | `steps` `{name,size,lineHeight,weight}`, `sample`                                                                                                                                                                                |
-| `BlessPasswordMeter`               | Strength `<meter>` from rules                                                                           | `value`, `rules[{label,test}]`, `labels`, `showRules`                                                                                                                                                                            |
-| `BlessListbox`                     | `role=listbox`, keyboard + typeahead                                                                    | `v-model` (array when `multiple`), `options`, `rows`, `label`. `#default="{option, selected}"`                                                                                                                                   |
-| `BlessKnob`                        | Rotary dial on `<input type=range>`                                                                     | `v-model`, `min`, `max`, `step`, `size`, `sweep`, `format`, `label`                                                                                                                                                              |
-| `BlessSignaturePad`                | Canvas signature                                                                                        | `v-model` data URL, `height`, `lineWidth`, `color`, `type`. Emits `end`. Exposes `clear()` `isEmpty()`                                                                                                                           |
-| `BlessEditor`                      | Rich text toolbar for Tiptap                                                                            | `editor` (from `useEditor`), `tools[]`, `minHeight`. Default slot = `<EditorContent>`. `#toolbar` `#footer`. Optional peer `@tiptap/vue-3`                                                                                       |
-| `BlessRange`                       | Two-thumb range                                                                                         | `v-model` [lo, hi], `min`, `max`, `step`, `gap`, `label`, `showValue`, `format`                                                                                                                                                  |
-| `BlessTimePicker`                  | `<input type=time>` + datalist                                                                          | `v-model` "HH:MM", `step` (minutes), `min`, `max`, `hour12`, `seconds`, `size`                                                                                                                                                   |
-| `BlessSlotPicker`                  | The free times of a day, as buttons to pick one                                                         | `slots`, `v-model`, `locale`                                                                                                                                                                                                     |
-| `BlessSeatPicker`                  | A map of seats in rows, with prices by zone                                                             | `rows` `{label,seats}`, `zones` `{key,label,price,color}`, `v-model`, `max`, `currency`, `locale`                                                                                                                                |
-| `BlessTicket`                      | An event ticket with a tear line and a QR code                                                          | `event`, `subtitle`, `date`, `time`, `venue`, `seat`, `holder`, `code`, `qr`                                                                                                                                                     |
-| `BlessRsvp`                        | Going, maybe, or not going, with counts                                                                 | `v-model` yes/maybe/no, `counts`, `going`, `label`                                                                                                                                                                               |
-| `BlessCountdownBanner`             | A strip with the time left to an event                                                                  | `to`, `title`, `locale`, `now`. Banner props pass through. `#action`. Emits `start`                                                                                                                                              |
-| `BlessAvailabilityGrid`            | A week of time cells, to mark when a person is free                                                     | `days`, `v-model`, `day-start`, `day-end`, `step`                                                                                                                                                                                |
-| `BlessDateTimePicker`              | A date and a time in one field                                                                          | `v-model` `YYYY-MM-DDTHH:MM`, `min`, `max`, `step`, `hour12`, `locale`, `size`, `labels`                                                                                                                                         |
-| `BlessCronInput`                   | A cron schedule, with the next run times                                                                | `v-model` `"0 9 * * 1-5"`, `count`, `locale`, `disabled`, `labels`. `blessCronNext(expr, from, count)`                                                                                                                           |
-| `BlessRecurrencePicker`            | A rule that repeats, in one sentence                                                                    | `v-model` `{freq,interval,days,end}`, `locale`. `toRRule(rule)`                                                                                                                                                                  |
-| `BlessOpeningHours`                | The hours of each day, and Open now                                                                     | `hours` (7 days of `{open,close}`), `timeZone`, `locale`, `now`                                                                                                                                                                  |
-| `BlessHabitTracker`                | A grid of days for each habit, with the streak                                                          | `habits` `{id,name}`, `v-model:done`, `days`, `end`, `locale`                                                                                                                                                                    |
-| `BlessQuotaUsage`                  | The limits of a plan as bars, with the use in words                                                     | `quotas` `{label,used,limit,unit}`, `warn`, `locale`. `#footer`                                                                                                                                                                  |
-| `BlessKeyValueEditor`              | Rows of key and value pairs to edit                                                                     | `v-model` `[{key,value,enabled}]`, `toggle`, `secret`, `disabled`, `labels`. An empty row always at the end                                                                                                                      |
-| `BlessQueryBuilder`                | Filter rules in nested all and any groups                                                               | `fields` `[{name,label,type,options}]`, `v-model` `{match,rules}`, `maxDepth`, `disabled`, `labels`. Plain data, no filtering                                                                                                    |
-| `BlessRuleBuilder`                 | When, if, then automation rules                                                                         | `triggers`, `conditions`, `actions` `{id,label}`, `v-model` `{when,if,then}`. Emits `save`                                                                                                                                       |
-| `BlessFilterBar`                   | Filters as chips in a row                                                                               | `fields`, `v-model` (rules)                                                                                                                                                                                                      |
-| `BlessFacetFilter`                 | Catalog filters with counts and a price range                                                           | `facets` `{id,label,options}`, `v-model`, `v-model:price`, `priceRange`                                                                                                                                                          |
-| `BlessStoreLocator`                | Stores by distance with hours and directions                                                            | `stores` `{id,name,address,distance,open,hours,phone,directions}`, `v-model`                                                                                                                                                     |
-| `BlessDeliveryPicker`              | A delivery day and time window with fees                                                                | `days` `{date,windows}`, `v-model`, `currency`                                                                                                                                                                                   |
-| `BlessOrderHistory`                | Past orders with status and buy again                                                                   | `orders` `{id,number,date,status,total,items,href}`. Emits `again`                                                                                                                                                               |
-| `BlessReturnRequest`               | Pick items and a reason for a return                                                                    | `items` `{id,name,quantity,price,image}`, `reasons`. Emits `submit`                                                                                                                                                              |
-| `BlessEmojiPicker`                 | Search and pick an emoji, by group, recent first                                                        | `emojis`, `columns`, `v-model:recent`, `recentLimit`, `persist`, `labels`. Emits `select`                                                                                                                                        |
-| `BlessUploader`                    | Upload queue                                                                                            | `url`, `field`, `headers`, `accept`, `multiple`, `auto`, `maxSize`. Emits `upload(item, progress, done, fail)` `done` `error`. Exposes `start()` `clear()`                                                                       |
-| `BlessInputNumber`                 | Number with ± and Intl format                                                                           | `v-model` number, `min`, `max`, `step`, `buttons`, `prefix`, `suffix`, `format`, `locale`                                                                                                                                        |
-| `BlessPasswordInput`               | Password + reveal + meter                                                                               | `v-model`, `meter`. Wraps `BlessInput`                                                                                                                                                                                           |
-| `BlessApiKeyField`                 | A secret key with show, copy and make a new key                                                         | `value`, `name`, `created`, `lastUsed`, `regenerable`. Emits `copy` `regenerate`                                                                                                                                                 |
-| `BlessPermissionMatrix`            | Roles by permissions as check boxes                                                                     | `roles` `{key,label,locked}`, `permissions` `{key,label,group}`, `v-model` `{role: [permissions]}`                                                                                                                               |
-| `BlessFeatureFlags`                | Flags with a switch and the rollout share                                                               | `flags` `{key,name,description,rollout,env}`, `v-model`. Emits `toggle`                                                                                                                                                          |
-| `BlessIncidentTimeline`            | The updates of an incident with states and times                                                        | `title`, `impact`, `affected`, `updates` `{status,time,text}`                                                                                                                                                                    |
-| `BlessSystemStatus`                | The parts of a service with their state                                                                 | `parts` `{name,status,description}`, `updated`                                                                                                                                                                                   |
-| `BlessWebhookLog`                  | Sent events with the status and a retry button                                                          | `deliveries` `{id,event,status,time,duration,request,response}`, `retrying`. Emits `retry`                                                                                                                                       |
-| `BlessInputTags`                   | Free-text tags                                                                                          | `v-model` string[], `separators`, `max`, `duplicates`                                                                                                                                                                            |
-| `BlessFloatLabel`                  | Floating / in-field label                                                                               | `label`, `for`, `variant` over/in. Wrap a control with `placeholder=" "`                                                                                                                                                         |
-| `BlessFieldset`                    | `<fieldset>` + legend                                                                                   | `legend`, `toggleable`, `v-model:collapsed`, `disabled`                                                                                                                                                                          |
-| `BlessInplace`                     | Click to edit                                                                                           | `v-model:active`, `dismissible`. `#display` `#content="{close}"`                                                                                                                                                                 |
-| `BlessCompare`                     | Before / after slider                                                                                   | `v-model` 0–100, `orientation`. `#before` `#after`                                                                                                                                                                               |
-| `BlessCascadeSelect`               | Nested options, one column per level                                                                    | `v-model`, `options[{value,label,children}]`, `showPath`, `separator`, `size`. Emits `select(option, path)`                                                                                                                      |
-| `BlessTreeSelect`                  | Tree in a popover                                                                                       | `v-model` id or id[], `nodes`, `multiple`, `leafOnly`, `size`. Emits `select`                                                                                                                                                    |
-| `BlessInputMask`                   | Pattern-masked `BlessInput`                                                                             | `v-model` masked, `mask` (`#` digit `A` letter `*` either), `placeholder`. Emits `update:raw`                                                                                                                                    |
-| `BlessCardInput`                   | Card number: groups, brand, Luhn check                                                                  | `v-model` (digits), `validate`, `labels`. Emits `brand`                                                                                                                                                                          |
-| `BlessDurationInput`               | Time as `h:mm:ss` or `1h 30m`                                                                           | `v-model` (seconds), `seconds`, `min`, `max`, `labels`                                                                                                                                                                           |
-| `BlessPhoneInput`                  | Country code and phone number (E.164)                                                                   | `v-model`, `v-model:country`, `countries`, `defaultCountry`, `locale`, `labels`                                                                                                                                                  |
-| `BlessAddressFields`               | Address fields that follow the country                                                                  | `v-model` `{country,line1,line2,city,region,postal}`, `countries`, `formats`, `locale`, `label`                                                                                                                                  |
-| `BlessPresetRange`                 | A date range with presets next to a calendar                                                            | `v-model` `[start,end]`, `presets`, `today`, `locale`, `weekStart`                                                                                                                                                               |
-| `BlessOrderList`                   | Reorderable list                                                                                        | `v-model` items, `rowKey`, `buttons`. Drag, ↑↓, Alt+arrows. Emits `move`. `#default="{item,index}"`                                                                                                                              |
-| `BlessCountUp`                     | Number that counts up to its value, optionally as odometer reels                                        | `value`, `duration`, `locale`, `options` (Intl), `appear`, `odometer`                                                                                                                                                            |
-| `BlessTimer`                       | Countdown, stopwatch or interval timer with Start / Pause / Reset                                       | `mode`, `duration`, `phases[{label,seconds}]`, `rounds`, `autostart`, `controls`, `v-model:running`. Emits `finish` `phase`. Exposes `start` `pause` `reset` `toggle`                                                            |
-| `BlessGauge`                       | Read-only gauge with zones, as a half circle or a bar (role=meter)                                      | `value`, `min`, `max`, `zones[{to,color,label}]`, `variant` arc/linear, `label`, `format`                                                                                                                                        |
-| `BlessGantt`                       | Schedule: task bars on a day axis with progress, dependencies and a today line. Draggable if `editable` | `v-model:tasks` `[{id,label,start,end,progress,after}]`, `editable`, `dayWidth`, `rowHeight`, `from`, `to`, `locale`, `labelWidth`, `v-model:selected`. Emits `select` `change`                                                  |
-| `BlessShortcutRecorder`            | Press-to-record key combo with conflict detection                                                       | `v-model` for example `Ctrl+K`, `taken` (list or `{combo: name}`), `allowBare`, `label`, `placeholder`. Emits `conflict`                                                                                                         |
-| `BlessShortcutSheet`               | Keyboard shortcuts in groups, with a search                                                             | `groups`, `search`                                                                                                                                                                                                               |
-| `BlessDiff`                        | Line diff of two texts, inline or side by side, with folding                                            | `a`, `b`, `mode` inline/split, `context`, `lineNumbers`, `labelA`, `labelB`, `label`                                                                                                                                             |
-| `BlessCodeBlock`                   | Code listing with copy, line marks, line numbers and file tabs. You bring the highlighter               | `code`, `lang`, `filename`, `files[{name,code,lang}]`, `v-model:active`, `lines` "2,4-6", `lineNumbers`, `copy`, `wrap`. Emits `copy`. `#code="{code,lang,lines}"`                                                               |
-| `BlessCodeTabs`                    | One command in tabs for each package manager                                                            | `install`, `dev`, `run`, `exec`, `tabs`, `managers`, `group`                                                                                                                                                                     |
-| `BlessMarkdown`                    | Markdown text, rendered without `v-html` ([marked](https://marked.js.org/) lexer, installed by you)     | `source`, `lexer`, `level`                                                                                                                                                                                                       |
-| `BlessArticleHeader`               | The top of an article                                                                                   | `title`, `topic`, `summary`, `author`, `date`, `updated`, `minutes`, `level`                                                                                                                                                     |
-| `BlessShareBar`                    | Share with Web Share or copy the link                                                                   | `url`, `title`, `targets`. Emits `shared`                                                                                                                                                                                        |
-| `BlessRelatedArticles`             | Articles to read next                                                                                   | `articles` `{id,title,href,image,topic,minutes}`, `level`                                                                                                                                                                        |
-| `BlessMarquee`                     | Ticker with no visible loop point. Pauses on hover, focus and a button. Still under reduced motion      | `speed`, `reverse`, `pauseOnHover`, `controls`, `v-model:paused`, `label`                                                                                                                                                        |
-| `BlessMasonry`                     | Variable-height cards packed into columns, in reading order                                             | `items`, `rowKey`, `columns`, `minWidth`, `gap`, `label`. `#default="{item,index}"`                                                                                                                                              |
-| `BlessSplitView`                   | Master / detail: draggable divider on a wide screen, one pane at a time on a narrow screen              | `v-model` master width %, `v-model:detail` (stacked), `breakpoint`, `min`, `max`, `storageKey`, `labels`. Emits `back`. `#master="{open}"` `#detail`                                                                             |
-| `BlessRadialMenu`                  | Round menu around the pointer: right-click, long touch (slide and release) or the menu key              | `items[{id,label,icon,disabled}]`, `v-model:open`, `radius`, `holdMs`, `disabled`, `label`. Emits `select`. Default slot is the target, `#item="{item,index}"`                                                                   |
-| `BlessLoupe`                       | Magnifier lens over an image: hover, touch-drag or arrow keys                                           | `src`, `alt`, `zoomSrc`, `zoom`, `size`                                                                                                                                                                                          |
-| `BlessSliderCaptcha`               | Slide the piece into the gap (a human check, not security)                                              | `v-model:verified`, `src`, `tolerance`, `label`. Emits `verify({ms})` `fail`. Exposes `reset()`. ←→ + Enter from the keyboard                                                                                                    |
-| `BlessSwipeDeck`                   | Stack of cards: swipe or press to accept / reject / skip                                                | `v-model` remaining cards, `rowKey`, `label`, `controls`, `threshold`, `labels`. Emits `decide(item, decision)` `undo(item)`. `#card` `#empty`. Exposes `accept` `reject` `skip` `undo`                                          |
-| `BlessHotspots`                    | Numbered pins on an image or diagram, each with a popover                                               | `v-model` spots `[{id,x,y,label}]` (percent), `v-model:active`, `src`, `alt`, `editable`, `placement`. Emits `add` `remove`. `#spot="{spot,index}"`, default slot for a diagram                                                  |
-| `BlessCropper`                     | Crop and rotate an image. Exports the cropped pixels                                                    | `src`, `aspect`, `crossorigin`, `controls`, `label`. `v-model` rect `{x,y,width,height,rotation}`. `toBlob({type,quality,maxWidth})`. Emits `ready` `error`                                                                      |
-| `BlessKanban`                      | Board: columns of cards, drag or keys between columns                                                   | `v-model` columns `[{id,title,items,limit}]`, `rowKey`, `label`. Emits `move(item, from, to)`. `#card="{item,column,index}"` `#header="{column}"`                                                                                |
-| `BlessStickyBoard`                 | Sticky notes that you add, edit, color and move                                                         | `v-model` `{id,text,x,y,color}`, `height`                                                                                                                                                                                        |
-| `BlessTaskList`                    | Tasks with an assignee, a due date and subtasks                                                         | `v-model` `{id,title,done,assignee,due,subtasks}`, `today`, `locale`, `addable`                                                                                                                                                  |
-| `BlessApprovalFlow`                | The steps of a request with approvers                                                                   | `steps` `{id,title,approvers,rule}`, `me`. Emits `decide`                                                                                                                                                                        |
-| `BlessVersionHistory`              | Saved versions with a restore button                                                                    | `versions` `{id,label,author,time,summary,added,removed}`, `v-model:selected`. Emits `restore`                                                                                                                                   |
-| `BlessMention`                     | Textarea with `@` / `#` suggestions                                                                     | `v-model`, `options` (list or `{trigger: list}`), `triggers`, `limit`, `label`. Other props go to `BlessTextarea`. Emits `select(option, trigger)`                                                                               |
-| `BlessHeatmapCalendar`             | Activity grid, one square per day                                                                       | `data` {iso: count}, `end`, `weeks`, `weekStart`, `levels`, `max`, `locale`, `unit`, `legend`. `v-model` picked day. Arrows move by day / week                                                                                   |
-| `BlessUptimeBar`                   | Status history, one segment per period                                                                  | `items` [{status, label}], `locale`, `labels`. Summary percent read by screen readers                                                                                                                                            |
-| `BlessSortable`                    | Reorder a list or grid by drag handle or keyboard                                                       | `v-model` items, `rowKey`, `label`, `columns`. Drag, Space + arrows, Esc cancels. Emits `move`. `#default="{item,index}"`                                                                                                        |
-| `BlessPickList`                    | Transfer between two listboxes                                                                          | `v-model:source`, `v-model:target`, `labels`, `rows`                                                                                                                                                                             |
-| `BlessSelect`                      | Styled native `<select>` (picker styled too on Chrome 135+)                                             | `v-model`, `options` (groups ok), `placeholder`, `size`, `error`                                                                                                                                                                 |
-| `BlessSlider`                      | Native range                                                                                            | `v-model`, `min`, `max`, `step`, `showValue`, `format`                                                                                                                                                                           |
-| `BlessToggle` / `BlessToggleGroup` | Pressed buttons                                                                                         | toggle `v-model:pressed`, `value`. Group `v-model`, `type` single/multiple                                                                                                                                                       |
-| `BlessCombobox`                    | Searchable select                                                                                       | `v-model`, `options`, `multiple`, `creatable` (emits `create`), `size`                                                                                                                                                           |
-| `BlessTimezonePicker`              | IANA time zone search with offsets                                                                      | `v-model`, `zones`, `at`, `detect`, `placeholder`                                                                                                                                                                                |
-| `BlessDatePicker`                  | Calendar in a popover                                                                                   | `v-model` ISO string or `[start,end]`, `range`, `min`, `max`, `locale`, `nativeOnTouch`                                                                                                                                          |
-| `BlessCalendar`                    | Month grid                                                                                              | same as DatePicker plus `weekStart`, `disabledDates`, `month`                                                                                                                                                                    |
-| `BlessInputOTP`                    | One-time code cells                                                                                     | `v-model`, `length`, `numeric`, `separators`, `masked`. Emits `complete`                                                                                                                                                         |
-| `BlessPinPad`                      | On-screen keypad for a PIN                                                                              | `v-model`, `length`, `name`, `disabled`, `invalid`, `labels`. Emits `complete`. Hardware digits work too                                                                                                                         |
-| `BlessForm` / `BlessField`         | Constraint-API form + field wiring, optional schema                                                     | form `schema` (Standard Schema), emits `submit(FormData, event, value)` / `invalid`. Field `label`, `required`, `description`, `error`, `name`. `#default="{ id, error, describedby }"`                                          |
-| `BlessNodeGraph`                   | Editable node-and-link diagram. Keyboard linking, acyclic option                                        | `v-model:nodes` `{id,x,y,label}`, `v-model:edges` `{from,to}`, `v-model:selected`, `v-model:view`, `snap`, `acyclic`, `editable`, `nodeWidth`, `nodeHeight`, `label`, `labels`. `#node`. `connect` `disconnect` `move` `remove`  |
-| `BlessFormula`                     | Safe expression field: live result, exact errors, did-you-mean, variable chips                          | `v-model`, `variables` `{name,label?,value}`, `functions`, `label`, `placeholder`, `disabled`, `locale`, `labels`. `result`                                                                                                      |
-| `BlessRangeCalendar`               | Month where drags add or remove days (availability). Keyboard painting, blocks summary                  | `v-model` `string[]` (YYYY-MM-DD), `month`, `weekStart`, `locale`, `min`, `max`, `disabledDates`, `label`, `labels`. `#summary`. `change`                                                                                        |
-| `BlessScheduler`                   | Day/week time grid. Drag to create/move/resize, overlap lanes, keyboard, snap                           | `v-model` events `{id,title,date,start,end}` (minutes), `v-model:date`, `v-model:selected`, `view`, `weekStart`, `dayStart`, `dayEnd`, `snap`, `hourHeight`, `locale`, `editable`, `label`, `labels`. `create` `change` `remove` |
-| `BlessEventCalendar`               | A month of events in a grid                                                                             | `events`, `v-model:date`, `max`, `select`                                                                                                                                                                                        |
+| Component                          | Purpose                                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `BlessLabel`                       | `<label>` with required mark and hint                                                                   |
+| `BlessInput`                       | Text-like input                                                                                         |
+| `BlessInputGroup`                  | Shared surface: addons + any control                                                                    |
+| `BlessTextarea`                    | Auto-growing textarea                                                                                   |
+| `BlessCheckbox`                    | Native checkbox                                                                                         |
+| `BlessRadioGroup` / `BlessRadio`   | Native radios                                                                                           |
+| `BlessSwitch`                      | `role=switch` toggle                                                                                    |
+| `BlessRating`                      | Star rating on native radios                                                                            |
+| `BlessFileInput`                   | File input + drop zone                                                                                  |
+| `BlessColorPicker`                 | `<input type=color>` + swatches                                                                         |
+| `BlessColorSwatches`               | A set of ready colors, to pick one                                                                      |
+| `BlessContrastChecker`             | Two colors in, the contrast ratio and WCAG levels out                                                   |
+| `BlessPaletteViewer`               | The shades of each color with the contrast                                                              |
+| `BlessIconPicker`                  | A grid of your icons with a search                                                                      |
+| `BlessTypeScale`                   | A specimen of the font sizes                                                                            |
+| `BlessPasswordMeter`               | Strength `<meter>` from rules                                                                           |
+| `BlessListbox`                     | `role=listbox`, keyboard + typeahead                                                                    |
+| `BlessKnob`                        | Rotary dial on `<input type=range>`                                                                     |
+| `BlessSignaturePad`                | Canvas signature                                                                                        |
+| `BlessEditor`                      | Rich text toolbar for Tiptap                                                                            |
+| `BlessRange`                       | Two-thumb range                                                                                         |
+| `BlessTimePicker`                  | `<input type=time>` + datalist                                                                          |
+| `BlessSlotPicker`                  | The free times of a day, as buttons to pick one                                                         |
+| `BlessSeatPicker`                  | A map of seats in rows, with prices by zone                                                             |
+| `BlessTicket`                      | An event ticket with a tear line and a QR code                                                          |
+| `BlessRsvp`                        | Going, maybe, or not going, with counts                                                                 |
+| `BlessCountdownBanner`             | A strip with the time left to an event                                                                  |
+| `BlessAvailabilityGrid`            | A week of time cells, to mark when a person is free                                                     |
+| `BlessDateTimePicker`              | A date and a time in one field                                                                          |
+| `BlessCronInput`                   | A cron schedule, with the next run times                                                                |
+| `BlessRecurrencePicker`            | A rule that repeats, in one sentence                                                                    |
+| `BlessOpeningHours`                | The hours of each day, and Open now                                                                     |
+| `BlessHabitTracker`                | A grid of days for each habit, with the streak                                                          |
+| `BlessQuotaUsage`                  | The limits of a plan as bars, with the use in words                                                     |
+| `BlessKeyValueEditor`              | Rows of key and value pairs to edit                                                                     |
+| `BlessQueryBuilder`                | Filter rules in nested all and any groups                                                               |
+| `BlessRuleBuilder`                 | When, if, then automation rules                                                                         |
+| `BlessFilterBar`                   | Filters as chips in a row                                                                               |
+| `BlessFacetFilter`                 | Catalog filters with counts and a price range                                                           |
+| `BlessStoreLocator`                | Stores by distance with hours and directions                                                            |
+| `BlessDeliveryPicker`              | A delivery day and time window with fees                                                                |
+| `BlessOrderHistory`                | Past orders with status and buy again                                                                   |
+| `BlessReturnRequest`               | Pick items and a reason for a return                                                                    |
+| `BlessEmojiPicker`                 | Search and pick an emoji, by group, recent first                                                        |
+| `BlessUploader`                    | Upload queue                                                                                            |
+| `BlessInputNumber`                 | Number with ± and Intl format                                                                           |
+| `BlessPasswordInput`               | Password + reveal + meter                                                                               |
+| `BlessApiKeyField`                 | A secret key with show, copy and make a new key                                                         |
+| `BlessPermissionMatrix`            | Roles by permissions as check boxes                                                                     |
+| `BlessFeatureFlags`                | Flags with a switch and the rollout share                                                               |
+| `BlessIncidentTimeline`            | The updates of an incident with states and times                                                        |
+| `BlessSystemStatus`                | The parts of a service with their state                                                                 |
+| `BlessWebhookLog`                  | Sent events with the status and a retry button                                                          |
+| `BlessInputTags`                   | Free-text tags                                                                                          |
+| `BlessFloatLabel`                  | Floating / in-field label                                                                               |
+| `BlessFieldset`                    | `<fieldset>` + legend                                                                                   |
+| `BlessInplace`                     | Click to edit                                                                                           |
+| `BlessCompare`                     | Before / after slider                                                                                   |
+| `BlessCascadeSelect`               | Nested options, one column per level                                                                    |
+| `BlessTreeSelect`                  | Tree in a popover                                                                                       |
+| `BlessInputMask`                   | Pattern-masked `BlessInput`                                                                             |
+| `BlessCardInput`                   | Card number: groups, brand, Luhn check                                                                  |
+| `BlessDurationInput`               | Time as `h:mm:ss` or `1h 30m`                                                                           |
+| `BlessPhoneInput`                  | Country code and phone number (E.164)                                                                   |
+| `BlessAddressFields`               | Address fields that follow the country                                                                  |
+| `BlessPresetRange`                 | A date range with presets next to a calendar                                                            |
+| `BlessOrderList`                   | Reorderable list                                                                                        |
+| `BlessCountUp`                     | Number that counts up to its value, optionally as odometer reels                                        |
+| `BlessTimer`                       | Countdown, stopwatch or interval timer with Start / Pause / Reset                                       |
+| `BlessGauge`                       | Read-only gauge with zones, as a half circle or a bar (role=meter)                                      |
+| `BlessGantt`                       | Schedule: task bars on a day axis with progress, dependencies and a today line. Draggable if `editable` |
+| `BlessShortcutRecorder`            | Press-to-record key combo with conflict detection                                                       |
+| `BlessShortcutSheet`               | Keyboard shortcuts in groups, with a search                                                             |
+| `BlessDiff`                        | Line diff of two texts, inline or side by side, with folding                                            |
+| `BlessCodeBlock`                   | Code listing with copy, line marks, line numbers and file tabs. You bring the highlighter               |
+| `BlessCodeTabs`                    | One command in tabs for each package manager                                                            |
+| `BlessMarkdown`                    | Markdown text, rendered without `v-html` ([marked](https://marked.js.org/) lexer, installed by you)     |
+| `BlessArticleHeader`               | The top of an article                                                                                   |
+| `BlessShareBar`                    | Share with Web Share or copy the link                                                                   |
+| `BlessRelatedArticles`             | Articles to read next                                                                                   |
+| `BlessMarquee`                     | Ticker with no visible loop point. Pauses on hover, focus and a button. Still under reduced motion      |
+| `BlessMasonry`                     | Variable-height cards packed into columns, in reading order                                             |
+| `BlessSplitView`                   | Master / detail: draggable divider on a wide screen, one pane at a time on a narrow screen              |
+| `BlessRadialMenu`                  | Round menu around the pointer: right-click, long touch (slide and release) or the menu key              |
+| `BlessLoupe`                       | Magnifier lens over an image: hover, touch-drag or arrow keys                                           |
+| `BlessSliderCaptcha`               | Slide the piece into the gap (a human check, not security)                                              |
+| `BlessSwipeDeck`                   | Stack of cards: swipe or press to accept / reject / skip                                                |
+| `BlessHotspots`                    | Numbered pins on an image or diagram, each with a popover                                               |
+| `BlessCropper`                     | Crop and rotate an image. Exports the cropped pixels                                                    |
+| `BlessKanban`                      | Board: columns of cards, drag or keys between columns                                                   |
+| `BlessStickyBoard`                 | Sticky notes that you add, edit, color and move                                                         |
+| `BlessTaskList`                    | Tasks with an assignee, a due date and subtasks                                                         |
+| `BlessApprovalFlow`                | The steps of a request with approvers                                                                   |
+| `BlessVersionHistory`              | Saved versions with a restore button                                                                    |
+| `BlessMention`                     | Textarea with `@` / `#` suggestions                                                                     |
+| `BlessHeatmapCalendar`             | Activity grid, one square per day                                                                       |
+| `BlessUptimeBar`                   | Status history, one segment per period                                                                  |
+| `BlessSortable`                    | Reorder a list or grid by drag handle or keyboard                                                       |
+| `BlessPickList`                    | Transfer between two listboxes                                                                          |
+| `BlessSelect`                      | Styled native `<select>` (picker styled too on Chrome 135+)                                             |
+| `BlessSlider`                      | Native range                                                                                            |
+| `BlessToggle` / `BlessToggleGroup` | Pressed buttons                                                                                         |
+| `BlessCombobox`                    | Searchable select                                                                                       |
+| `BlessTimezonePicker`              | IANA time zone search with offsets                                                                      |
+| `BlessDatePicker`                  | Calendar in a popover                                                                                   |
+| `BlessCalendar`                    | Month grid                                                                                              |
+| `BlessInputOTP`                    | One-time code cells                                                                                     |
+| `BlessPinPad`                      | On-screen keypad for a PIN                                                                              |
+| `BlessForm` / `BlessField`         | Constraint-API form + field wiring, optional schema                                                     |
+| `BlessNodeGraph`                   | Editable node-and-link diagram. Keyboard linking, acyclic option                                        |
+| `BlessFormula`                     | Safe expression field: live result, exact errors, did-you-mean, variable chips                          |
+| `BlessRangeCalendar`               | Month where drags add or remove days (availability). Keyboard painting, blocks summary                  |
+| `BlessScheduler`                   | Day/week time grid. Drag to create/move/resize, overlap lanes, keyboard, snap                           |
+| `BlessEventCalendar`               | A month of events in a grid                                                                             |
 
 ### Layout & navigation
 
-| Component                                   | Purpose                                                                                       | Key props / slots                                                                                                                                          |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BlessStage`                                | Page shell, sidebar → drawer under 800px                                                      | `v-model:open`. `#sidebar` default `#footer` `#background`                                                                                                 |
-| `BlessSidebarNav`                           | Vertical nav list                                                                             | `items`, `active`. Emits `select`. `#item`                                                                                                                 |
-| `BlessNavigationMenu`                       | Horizontal nav with panels                                                                    | `items[{label,href,items[]}]`. Emits `select`. `#panel`                                                                                                    |
-| `BlessMenubar`                              | Bar of `BlessDropdownMenu`s                                                                   | `label`                                                                                                                                                    |
-| `BlessSteps`                                | Stepper                                                                                       | `steps[{label,description}]`, `v-model` index, `orientation`, `clickable`. Emits `select`                                                                  |
-| `BlessTree`                                 | Nested `<details>` tree                                                                       | `nodes[{label,id,href,icon,children,open,disabled}]`, `v-model:selected`. Emits `select` `change`                                                          |
-| `BlessFileTree`                             | Files and folders from a flat list of paths                                                   | `paths`, `v-model:selected`, `expanded`                                                                                                                    |
-| `BlessJsonViewer`                           | Any value as an open-and-close tree                                                           | `value`, `labels`, `openDepth`, `limit`, `label`                                                                                                           |
-| `BlessLogViewer`                            | A live log with colors, a filter, and follow                                                  | `lines`, `v-model:follow`, `height`, `label`, `labels`. ANSI colors, filter, virtual rows                                                                  |
-| `BlessTerminal`                             | Shell output with a prompt and history                                                        | `lines` `{kind,text}`, `prompt`, `title`, `readonly`. Emits `run`                                                                                          |
-| `BlessApiEndpoint`                          | One endpoint of an API reference                                                              | `method`, `path`, `summary`, `description`, `params`, `example`, `responses`                                                                               |
-| `BlessDeployList`                           | Deploys with state and rollback                                                               | `deploys` `{id,state,env,commit,message,branch,author,time,duration,url,live}`. Emits `rollback`, `redeploy`                                               |
-| `BlessCommitList`                           | Commits by day with hashes and changes                                                        | `commits` `{sha,title,author,time,added,removed,url}`, `locale`, `timeZone`                                                                                |
-| `BlessRequestInspector`                     | One HTTP request and its response                                                             | `method`, `url`, `status`, `statusText`, `duration`, `size`, `request`, `response` `{headers,body}`                                                        |
-| `BlessMapPins`                              | Web map tiles with pins                                                                       | `v-model:center`, `v-model:zoom`, `v-model:selected`, `pins` `{id,lat,lng,label}`, `tiles`, `attribution`, `height`                                        |
-| `BlessRouteSteps`                           | The turns of a route                                                                          | `steps` `{turn,text,distance,duration}`, `current`, `locale`                                                                                               |
-| `BlessWeatherForecast`                      | Weather now and for the next days                                                             | `place`, `temp`, `weather`, `feelsLike`, `humidity`, `wind`, `days` `{date,weather,high,low,rain}`, `unit`, `locale`                                       |
-| `BlessMeasureConverter`                     | Length, mass, volume, and temperature                                                         | `v-model:kind`, `v-model:amount`, `v-model:from`, `v-model:to`, `locale`                                                                                   |
-| `BlessPlaceSearch`                          | Search for places with distance                                                               | `search` `(q) => Promise<{id,name,address,distance,kind}[]>`, `delay`, `minLength`, `v-model`, `locale`                                                    |
-| `BlessSearchResult`                         | One search hit with marked words                                                              | `title`, `href`, `snippet`, `query`, `kind`, `date`                                                                                                        |
-| `BlessSearchResults`                        | A results page with facets and pages                                                          | `query`, `results`, `total`, `pageSize`, `facets`, `sorts`, `suggestion`, `v-model:selected`, `v-model:sort`, `v-model:page`. Emits `suggest`              |
-| `BlessAzIndex`                              | A list by first letter with a jump bar                                                        | `items` `{label,href}`, `letters`, `locale`                                                                                                                |
-| `BlessKnowledgeArticle`                     | A help article with contents and feedback                                                     | `title`, `updated`, `sections` `{title,body}`, `related`. Emits `helpful`                                                                                  |
-| `BlessSavedForm`                            | A long form that keeps a draft                                                                | `storageKey`, `delay`, `v-model` values, `locale`. Emits `submit`, `later`                                                                                 |
-| `BlessCheckAnswers`                         | Answers to review before you send                                                             | `groups` `{title,rows:{key,label,value,href}}`, `declaration`. Emits `change`, `submit`                                                                    |
-| `BlessApplicationStatus`                    | Where a request is and what comes next                                                        | `title`, `reference`, `steps` `{label,date,note}`, `current`, `state`, `next`, `action`, `actionHref`, `actionLabel`                                       |
-| `BlessEligibilityCheck`                     | Questions that lead to a result                                                               | `questions` `{id,text,hint,options:{label,next}}`, `outcomes` `{id,title,body,eligible,href,cta}`. Emits `result`                                          |
-| `BlessDocumentChecklist`                    | Documents to send with their state                                                            | `docs` `{id,name,hint,required,accept,state,file,reason}`. Emits `upload`, `remove`                                                                        |
-| `BlessLogoCloud`                            | Customer logos in a calm grid                                                                 | `logos` `{name,src,href}`, `title`, `mono`                                                                                                                 |
-| `BlessFeatureGrid`                          | Product features with icons                                                                   | `features` `{title,text,href}`, `columns`, slot `icon`                                                                                                     |
-| `BlessTeamGrid`                             | The people of a team                                                                          | `people` `{name,role,photo,bio,links}`                                                                                                                     |
-| `BlessContactForm`                          | A contact form with a clear result                                                            | `topics`, `state`. Emits `submit` `{name,email,topic,message}`                                                                                             |
-| `BlessPortfolioGrid`                        | Work in a grid with filters                                                                   | `works` `{id,title,kind,image,imageAlt,href,year}`, `v-model:filter`                                                                                       |
-| `BlessArtifactPanel`                        | A document the model writes, with versions                                                    | `title`, `versions`, `v-model:version`, `lang`, `filename`, `writing`. Emits `close`                                                                       |
-| `BlessContextChips`                         | Files and pages that go with a message                                                        | `items` `{id,label,kind,detail}`, `addable`. Emits `remove`, `add`                                                                                         |
-| `BlessRunTrace`                             | The steps of an agent run                                                                     | `steps` `{id,name,kind,status,start,duration,input,output,children}`, `locale`                                                                             |
-| `BlessPromptLibrary`                        | Saved prompts with fill-in fields                                                             | `prompts` `{id,title,text,tags}`. Emits `use`                                                                                                              |
-| `BlessAnswerCompare`                        | Two answers and a vote                                                                        | `answers` `[{text,source},{text,source}]`, `prompt`, `blind`, `v-model` vote                                                                               |
-| `BlessTokenCost`                            | The tokens of a request and their cost                                                        | `usage` `{input,output,cached}`, `prices` per million, `model`, `currency`, `locale`                                                                       |
-| `BlessContainer`                            | Centerd max-width box                                                                         | `size` sm/md/lg/full, `padded`, `as`                                                                                                                       |
-| `BlessStack`                                | Flex row / column                                                                             | `direction`, `gap` token, `align`, `justify`, `wrap`, `as`                                                                                                 |
-| `BlessGrid`                                 | Responsive columns                                                                            | `columns` (most), `min` (narrowest), `gap` token, `align`, `as`                                                                                            |
-| `BlessScrollTop`                            | Back-to-top button                                                                            | `threshold`, `target`, `position`, `label`                                                                                                                 |
-| `BlessReadingProgress`                      | A thin bar that fills as the reader scrolls                                                   | `target`, `position`, `minutes`, `wpm`. Emits `done`                                                                                                       |
-| `BlessAffix`                                | Sticky wrapper                                                                                | `offset`, `v-model:stuck`. `#default="{stuck}"`                                                                                                            |
-| `BlessToc`                                  | Table of contents with the current heading marked                                             | `items` `[{id,label,level}]`, `selector`, `label`, `rootMargin`                                                                                            |
-| `BlessToolbar`                              | Start / center / end bar                                                                      | `label`, `surface`. `#start` `#center` `#end`                                                                                                              |
-| `BlessSelectionToolbar`                     | Actions above the selected text                                                               | `actions`, `min-length`, `action`, `#toolbar`                                                                                                              |
-| `BlessBulkActionBar`                        | A bar of actions for the selected rows                                                        | `count`, `fixed`, `clear`, default slot                                                                                                                    |
-| `BlessPanel`                                | Titled box                                                                                    | `title`, `toggleable`, `v-model:collapsed`, `surface`. `#actions` `#footer`                                                                                |
-| `BlessStepper`                              | Steps + panels                                                                                | `steps`, `v-model`, `orientation`, `labels`. `#default="{step,index,next,prev,last}"` `#actions`. Emits `finish`                                           |
-| `BlessSplitButton`                          | Button + menu                                                                                 | `label`, `items`, `color`, `variant`, `size`. Emits `click` `select`                                                                                       |
-| `BlessDataView`                             | List / grid + pagination                                                                      | `items`, `pageSize`, `columns`, `v-model:layout`, `rowKey`. `#default="{item,index,layout}"` `#header` `#empty`                                            |
-| `BlessDeferredContent`                      | Mount on scroll into view                                                                     | `rootMargin`, `minHeight`. `#placeholder`. Emits `load`                                                                                                    |
-| `BlessTreeTable`                            | Expandable rows                                                                               | `rows` (with `children`), `columns`, `rowKey`, `treeColumn`, `v-model:expanded`, `defaultExpanded`. `#cell-*` pass through                                 |
-| `BlessOrgChart`                             | Node tree with connectors                                                                     | `nodes`, `v-model:selected`. `#node="{node, selected}"`. Emits `select`                                                                                    |
-| `BlessBottomTabs`                           | Mobile bottom nav / dock                                                                      | `items[{label,value,icon,href,badge}]`, `v-model`, `variant` bar/dock, `inline`. Emits `select`                                                            |
-| `BlessSpeedDial`                            | FAB with fan-out actions                                                                      | `actions[{label,value,icon,color}]`, `direction`, `color`, `v-model:open`, `inline`. Emits `select`                                                        |
-| `BlessVirtualScroller`                      | Windowed list (fixed row height)                                                              | `items`, `itemHeight`, `height`, `overscan`, `rowKey`. Exposes `scrollTo(i)`. `#default="{item,index}"`                                                    |
-| `BlessBreadcrumb`                           | Trail                                                                                         | `items[{label,href}]`, `separator`. `#item`                                                                                                                |
-| `BlessPagination`                           | Page list                                                                                     | `v-model`, `total`, `siblings`, `href(page)`                                                                                                               |
-| `BlessTabs`                                 | ARIA tablist                                                                                  | `tabs`, `v-model`, `activation`, `color`. `#default="{tab}"` `#tab`                                                                                        |
-| `BlessSection` / `BlessWatermark`           | Titled block with a giant watermark word                                                      | `title`, `watermark`, `watermarkPosition`, `headingLevel`                                                                                                  |
-| `BlessEyecatch`                             | Anime title card: kicker, title, big number, accent slash                                     | `kicker`, `title`, `num`, `headingLevel`, `accent`. Default slot                                                                                           |
-| `BlessBackground`                           | Tiled texture layer                                                                           | `src`, `offset`, `mode`, `opacity`                                                                                                                         |
-| `BlessCard`                                 | Flat surface                                                                                  | `label`, `labelColor`, `surface`, `bordered`, `href`. `#media` `#footer`                                                                                   |
-| `BlessList` / `BlessListItem`               | Divided rows                                                                                  | item `meta`, `badge`, `href`. `#suffix`                                                                                                                    |
-| `BlessCollapsible` / `BlessAccordion(Item)` | `<details>` based                                                                             | `v-model:open`, `title`, `disabled`. Accordion `type` single/multiple                                                                                      |
-| `BlessScrollArea`                           | Thin scrollbar + fade                                                                         | `axis`, `fade`, `height`, `width`                                                                                                                          |
-| `BlessResizable`                            | Two-pane split                                                                                | `v-model` (% of first pane), `direction`, `min`, `max`, `step`. `#a` `#b`                                                                                  |
-| `BlessTable`                                | Typed table, stacks on mobile                                                                 | `columns`, `rows`, `rowKey`, `caption`, `striped`, `stack`. `#cell-<key>`                                                                                  |
-| `BlessDataTable`                            | Table + sort/search/select/paginate                                                           | `columns` (+`sortable`, `hideable`), `rows`, `rowKey`, `selectable`, `searchable`, `pageSize`. `#toolbar` `#cell-<key>`                                    |
-| `BlessSpreadsheet`                          | A grid of cells to edit and paste into                                                        | `v-model` string[][], `columns`, `minColumns`, `readonly`, `label`                                                                                         |
-| `BlessInfiniteCanvas`                       | Pan / zoom surface. Ctrl+wheel and pinch zoom, arrows and +/− from the keyboard               | `v-model:view` `{x,y,zoom}`, `minZoom`, `maxZoom`, `grid`, `controls`, `wheelZoom`, `label`, `labels`. Exposes `fit` `centerOn` `zoomBy` `reset` `toWorld` |
-| `BlessDock`                                 | Magnifying icon dock. Toolbar keys, links or buttons, badge. Off for touch and reduced motion | `items` `{id,label,icon?,href?,badge?,disabled?}`, `position`, `size`, `magnification`, `radius`, `label`. `#item`. `select`                               |
+| Component                                   | Purpose                                                                                       |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `BlessStage`                                | Page shell, sidebar → drawer under 800px                                                      |
+| `BlessSidebarNav`                           | Vertical nav list                                                                             |
+| `BlessNavigationMenu`                       | Horizontal nav with panels                                                                    |
+| `BlessMenubar`                              | Bar of `BlessDropdownMenu`s                                                                   |
+| `BlessSteps`                                | Stepper                                                                                       |
+| `BlessTree`                                 | Nested `<details>` tree                                                                       |
+| `BlessFileTree`                             | Files and folders from a flat list of paths                                                   |
+| `BlessJsonViewer`                           | Any value as an open-and-close tree                                                           |
+| `BlessLogViewer`                            | A live log with colors, a filter, and follow                                                  |
+| `BlessTerminal`                             | Shell output with a prompt and history                                                        |
+| `BlessApiEndpoint`                          | One endpoint of an API reference                                                              |
+| `BlessDeployList`                           | Deploys with state and rollback                                                               |
+| `BlessCommitList`                           | Commits by day with hashes and changes                                                        |
+| `BlessRequestInspector`                     | One HTTP request and its response                                                             |
+| `BlessMapPins`                              | Web map tiles with pins                                                                       |
+| `BlessRouteSteps`                           | The turns of a route                                                                          |
+| `BlessWeatherForecast`                      | Weather now and for the next days                                                             |
+| `BlessMeasureConverter`                     | Length, mass, volume, and temperature                                                         |
+| `BlessPlaceSearch`                          | Search for places with distance                                                               |
+| `BlessSearchResult`                         | One search hit with marked words                                                              |
+| `BlessSearchResults`                        | A results page with facets and pages                                                          |
+| `BlessAzIndex`                              | A list by first letter with a jump bar                                                        |
+| `BlessKnowledgeArticle`                     | A help article with contents and feedback                                                     |
+| `BlessSavedForm`                            | A long form that keeps a draft                                                                |
+| `BlessCheckAnswers`                         | Answers to review before you send                                                             |
+| `BlessApplicationStatus`                    | Where a request is and what comes next                                                        |
+| `BlessEligibilityCheck`                     | Questions that lead to a result                                                               |
+| `BlessDocumentChecklist`                    | Documents to send with their state                                                            |
+| `BlessLogoCloud`                            | Customer logos in a calm grid                                                                 |
+| `BlessFeatureGrid`                          | Product features with icons                                                                   |
+| `BlessTeamGrid`                             | The people of a team                                                                          |
+| `BlessContactForm`                          | A contact form with a clear result                                                            |
+| `BlessPortfolioGrid`                        | Work in a grid with filters                                                                   |
+| `BlessArtifactPanel`                        | A document the model writes, with versions                                                    |
+| `BlessContextChips`                         | Files and pages that go with a message                                                        |
+| `BlessRunTrace`                             | The steps of an agent run                                                                     |
+| `BlessPromptLibrary`                        | Saved prompts with fill-in fields                                                             |
+| `BlessAnswerCompare`                        | Two answers and a vote                                                                        |
+| `BlessTokenCost`                            | The tokens of a request and their cost                                                        |
+| `BlessContainer`                            | Centerd max-width box                                                                         |
+| `BlessStack`                                | Flex row / column                                                                             |
+| `BlessGrid`                                 | Responsive columns                                                                            |
+| `BlessScrollTop`                            | Back-to-top button                                                                            |
+| `BlessReadingProgress`                      | A thin bar that fills as the reader scrolls                                                   |
+| `BlessAffix`                                | Sticky wrapper                                                                                |
+| `BlessToc`                                  | Table of contents with the current heading marked                                             |
+| `BlessToolbar`                              | Start / center / end bar                                                                      |
+| `BlessSelectionToolbar`                     | Actions above the selected text                                                               |
+| `BlessBulkActionBar`                        | A bar of actions for the selected rows                                                        |
+| `BlessPanel`                                | Titled box                                                                                    |
+| `BlessStepper`                              | Steps + panels                                                                                |
+| `BlessSplitButton`                          | Button + menu                                                                                 |
+| `BlessDataView`                             | List / grid + pagination                                                                      |
+| `BlessDeferredContent`                      | Mount on scroll into view                                                                     |
+| `BlessTreeTable`                            | Expandable rows                                                                               |
+| `BlessOrgChart`                             | Node tree with connectors                                                                     |
+| `BlessBottomTabs`                           | Mobile bottom nav / dock                                                                      |
+| `BlessSpeedDial`                            | FAB with fan-out actions                                                                      |
+| `BlessVirtualScroller`                      | Windowed list (fixed row height)                                                              |
+| `BlessBreadcrumb`                           | Trail                                                                                         |
+| `BlessPagination`                           | Page list                                                                                     |
+| `BlessTabs`                                 | ARIA tablist                                                                                  |
+| `BlessSection` / `BlessWatermark`           | Titled block with a giant watermark word                                                      |
+| `BlessEyecatch`                             | Anime title card: kicker, title, big number, accent slash                                     |
+| `BlessBackground`                           | Tiled texture layer                                                                           |
+| `BlessCard`                                 | Flat surface                                                                                  |
+| `BlessList` / `BlessListItem`               | Divided rows                                                                                  |
+| `BlessCollapsible` / `BlessAccordion(Item)` | `<details>` based                                                                             |
+| `BlessScrollArea`                           | Thin scrollbar + fade                                                                         |
+| `BlessResizable`                            | Two-pane split                                                                                |
+| `BlessTable`                                | Typed table, stacks on mobile                                                                 |
+| `BlessDataTable`                            | Table + sort/search/select/paginate                                                           |
+| `BlessSpreadsheet`                          | A grid of cells to edit and paste into                                                        |
+| `BlessInfiniteCanvas`                       | Pan / zoom surface. Ctrl+wheel and pinch zoom, arrows and +/− from the keyboard               |
+| `BlessDock`                                 | Magnifying icon dock. Toolbar keys, links or buttons, badge. Off for touch and reduced motion |
 
 ### Overlays
 
-| Component                         | Purpose                                                                            | Key props / slots                                                                                                                                                                                        |
-| --------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BlessModal`                      | Native `<dialog>`                                                                  | `v-model`, `title`, `hash` (deep link), `size`, `dismissible`. `#footer`                                                                                                                                 |
-| `BlessAlertDialog`                | Confirm dialog                                                                     | `v-model`, `title`, `description`, `labels`, `color`, `loading`. Emits `confirm` `cancel`                                                                                                                |
-| `BlessSheet`                      | Side panel                                                                         | `v-model`, `side`, `title`, `size`, `handle`. `#footer`                                                                                                                                                  |
-| `BlessDrawer`                     | Bottom sheet with swipe-to-close                                                   | `v-model`, `title`                                                                                                                                                                                       |
-| `BlessPopover`                    | Popover API panel                                                                  | `v-model:open`, `placement`, `trigger` click/hover/manual, `modal`. `#trigger` `#default="{close}"`                                                                                                      |
-| `BlessTooltip`                    | Hover/focus tip                                                                    | `text`, `placement`, `delay`. `#content`                                                                                                                                                                 |
-| `BlessHoverCard`                  | Rich hover popover                                                                 | `placement`, `openDelay`, `closeDelay`. `#trigger`                                                                                                                                                       |
-| `BlessDropdownMenu`               | ARIA menu                                                                          | `items` (item/checkbox/radio/separator/label/sub), `placement`, `v-model:checked`, `v-model:radios`. Emits `select`. `#trigger`                                                                          |
-| `BlessContextMenu`                | Menu on right click                                                                | `items`. Wraps its slot                                                                                                                                                                                  |
-| `BlessCommand`                    | ⌘K palette                                                                         | `v-model:open`, `v-model:history`, `items` (groups, keywords, shortcuts), `scopes`, `recent`, `recentLimit`, `persist`, `labels`, `inline`, `hotkey`. Emits `select`. `#footer`                          |
-| `BlessGallery`                    | Thumb grid + lightbox                                                              | `items`, `v-model` index, `columns`, `loop`                                                                                                                                                              |
-| `BlessLightbox`                   | One image from a list, in full, with zoom and swipe                                | `items`, `v-model` (index), `loop`, `zoom`                                                                                                                                                               |
-| `BlessConfirmPopup`               | Confirm in a popover                                                               | `message`, `title`, `labels`, `color`, `placement`, `v-model:open`. Emits `confirm` `cancel`                                                                                                             |
-| `BlessDialogHost` + `useDialog()` | Programmatic modals                                                                | `open({ title, component, props, text, size, dismissible })` → Promise, `close(id, result)`                                                                                                              |
-| `BlessTour`                       | Spotlight walkthrough                                                              | `steps[{target,title,text,placement}]`, `v-model:open`, `v-model:step`, `spotlight`, `labels`. Emits `finish` `skip`                                                                                     |
-| `BlessToaster` + `useToast()`     | Notifications                                                                      | `position`. `toast()`, `success()`, `error()`, `warning()`, `info()`, `dismiss()`                                                                                                                        |
-| `BlessNotificationInbox`          | Bell with a badge and a list of notices                                            | `items` `[{id,title,body,time,read,href}]`, `v-model:open`, `placement`, `max`, `labels`. Emits `read`, `readAll`, `dismiss`, `select`                                                                   |
-| `BlessSplash`                     | First-visit overlay                                                                | `once`, `duration`, `labels`. Emits `done`                                                                                                                                                               |
-| `BlessConfetti`                   | Confetti burst fired with `fire(from?, angle?)`. Off under reduced motion          | `count`, `colors`, `duration`, `spread`, `power`, `gravity`. `done`                                                                                                                                      |
-| `BlessCoachmark`                  | Pulsing new-dot with a bubble. Remembers dismissal by id                           | `text`, `id`, `placement`, `dismissOnUse`, `v-model:dismissed`, `labels`. `dismiss`                                                                                                                      |
-| `BlessOnboardingChecklist`        | Getting-started checklist: real checkboxes, progress, collapse, dismiss, persisted | `items` `{id,label,description?,action?}`, `v-model:done`, `v-model:collapsed`, `v-model:dismissed`, `title`, `persist`, `floating`, `dismissible`, `labels`. `#complete`. `select` `complete` `dismiss` |
+| Component                         | Purpose                                                                            |
+| --------------------------------- | ---------------------------------------------------------------------------------- |
+| `BlessModal`                      | Native `<dialog>`                                                                  |
+| `BlessAlertDialog`                | Confirm dialog                                                                     |
+| `BlessSheet`                      | Side panel                                                                         |
+| `BlessDrawer`                     | Bottom sheet with swipe-to-close                                                   |
+| `BlessPopover`                    | Popover API panel                                                                  |
+| `BlessTooltip`                    | Hover/focus tip                                                                    |
+| `BlessHoverCard`                  | Rich hover popover                                                                 |
+| `BlessDropdownMenu`               | ARIA menu                                                                          |
+| `BlessContextMenu`                | Menu on right click                                                                |
+| `BlessCommand`                    | ⌘K palette                                                                         |
+| `BlessGallery`                    | Thumb grid + lightbox                                                              |
+| `BlessLightbox`                   | One image from a list, in full, with zoom and swipe                                |
+| `BlessConfirmPopup`               | Confirm in a popover                                                               |
+| `BlessDialogHost` + `useDialog()` | Programmatic modals                                                                |
+| `BlessTour`                       | Spotlight walkthrough                                                              |
+| `BlessToaster` + `useToast()`     | Notifications                                                                      |
+| `BlessNotificationInbox`          | Bell with a badge and a list of notices                                            |
+| `BlessSplash`                     | First-visit overlay                                                                |
+| `BlessConfetti`                   | Confetti burst fired with `fire(from?, angle?)`. Off under reduced motion          |
+| `BlessCoachmark`                  | Pulsing new-dot with a bubble. Remembers dismissal by id                           |
+| `BlessOnboardingChecklist`        | Getting-started checklist: real checkboxes, progress, collapse, dismiss, persisted |
 
 ### Conversation
 
-| Component               | Purpose                                             | Key props / slots                                                                                                              |
-| ----------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `BlessMessage`          | Avatar + header + content + footer row              | `name`, `time`, `avatar`, `align` start/end, `compact`. `#avatar` `#header` `#footer` `#actions`                               |
-| `BlessThread`           | Nested comment thread                               | `comments` `[{id,name,avatar,time,body,replies,collapsed}]`, `maxDepth`, `labels`. `#default` `#footer` `#actions` per comment |
-| `BlessMarginComments`   | Comments next to the parts of a text                | `blocks`, `comments` `{id,block,author,text,time}`. Emits `add`                                                                |
-| `BlessShareAccess`      | Who can open a file, and how                        | `v-model:people` `{id,name,email,role}`, `v-model:linkAccess`, `link`. Emits `invite`                                          |
-| `BlessMindMap`          | A central idea with branches                        | `root` `{label,children}`                                                                                                      |
-| `BlessTimeTracker`      | Timer and time entries by day                       | `v-model` `{id,task,start,end}`, `v-model:running`, `locale`, `timeZone`                                                       |
-| `BlessRoomBooking`      | Rooms and free times for a day                      | `rooms`, `bookings` `{room,start,end,title}`, `from`, `to`, `v-model`. Emits `book`                                            |
-| `BlessFileBrowser`      | Files of a folder as a grid or a list               | `items` `{id,name,folder,size,modified}`, `path`, `v-model:view`, `locale`. Emits `open`, `navigate`                           |
-| `BlessReactions`        | Emoji reactions with counts under a post            | `v-model` `{emoji,count,active}`, `max`, `addable`. Emits `toggle`                                                             |
-| `BlessActivityFeed`     | What people did, in groups by day                   | `events` `{id,actor,action,target,href,time}`, `locale`, `now`. `#event`                                                       |
-| `BlessPostComposer`     | Write a post with images and a poll                 | `v-model`, `max`, `maxImages`, `author`. Emits `post`                                                                          |
-| `BlessStories`          | Story rings and a timed viewer                      | `people` `{id,name,avatar,seen,stories}`, `duration`. Emits `seen`                                                             |
-| `BlessFollowButton`     | Follow with the count of followers                  | `v-model`, `name`, `followers`, `locale`                                                                                       |
-| `BlessTrendList`        | Topics people talk about now                        | `trends` `{id,topic,category,posts,href}`, `locale`                                                                            |
-| `BlessReportDialog`     | Report a post or a person                           | `v-model:open`, `subject`, `reasons`. Emits `report`                                                                           |
-| `BlessGroupCard`        | A group with a cover and a join button              | `name`, `members`, `href`, `cover`, `description`, `faces`, `private`, `v-model`                                               |
-| `BlessForumTopics`      | Forum topics with replies and the last post         | `topics` `{id,title,href,author,replies,views,last,pinned,locked,solved,tags}`, `locale`                                       |
-| `BlessLeaderboard`      | Ranked rows with the place, the move and the score  | `rows` `{id,name,score,avatar,previous}`, `me`, `limit`, `format`                                                              |
-| `BlessReviewSummary`    | The average stars and a bar for each level          | `counts` (5★ to 1★), `filterable`, `v-model:filter`, `locale`                                                                  |
-| `BlessProfileCard`      | A person with a cover, a bio, counts and follow     | `name`, `handle`, `avatar`, `cover`, `bio`, `stats`, `href`, `followable`, `v-model:following`. `#actions`                     |
-| `BlessBubble`           | Message bubble                                      | `variant` surface/accent/outline/plain, `align`, `collapsible`, `lines`, `reactions[]`. Emits `react`                          |
-| `BlessReadReceipt`      | Sent, delivered, and read marks                     | `status`, `readBy`, `time`, `locale`. Emits `retry`                                                                            |
-| `BlessEmailView`        | An email with sender, recipients, attachments       | `subject`, `from`, `to`, `cc`, `date`, `body`, `attachments`                                                                   |
-| `BlessEmailComposer`    | To, Cc, subject, and message fields                 | `v-model` `{to,cc,subject,body}`. Emits `send`, `discard`                                                                      |
-| `BlessCallScreen`       | Video tiles with call controls                      | `people` `{id,name,avatar,muted,cameraOff,speaking}`, `v-model:muted`, `v-model:camera`, `v-model:sharing`. Emits `leave`      |
-| `BlessContactPicker`    | Search people and pick one or more                  | `contacts` `{id,name,detail,avatar}`, `recent`, `multiple`, `v-model`                                                          |
-| `BlessMarker`           | Inline status / note / separator / row              | `variant` status/note/separator/border, `color`, `shimmer`. `#icon`                                                            |
-| `BlessAttachment`       | File / image chip                                   | `name`, `description`, `src`, `href`, `state` idle/uploading/error, `progress`, `size`, `removable`. Emits `remove`            |
-| `BlessMessageScroller`  | Chat viewport                                       | `height`, `initial`, `threshold`. Emits `reachTop` `atBottom`. Exposes `scrollToBottom()` `scrollTo(id)` `loadHistory(fn)`     |
-| `BlessConversationList` | Chats with the last message and unread count        | `conversations` `{id,name,last,time,unread,online,typing}`, `v-model`                                                          |
-| `BlessQuestionnaire`    | Multi-step single/multiple/freeform                 | `questions[]`, `v-model` answers, `v-model:step`, `shortcuts`, `labels`. Emits `submit` `skip`                                 |
-| `BlessQuiz`             | Questions with choices, a check and a score         | `questions` `{question,choices,answer,explain}`. Emits `finish`                                                                |
-| `BlessFlashcards`       | Cards with a question and an answer                 | `cards` `{front,back}`. Emits `finish`                                                                                         |
-| `BlessLessonPath`       | The lessons of a course as a path                   | `lessons` `{id,title,meta,done}`. Emits `select`                                                                               |
-| `BlessCourseCard`       | A course with its facts and progress                | `title`, `href`, `image`, `teacher`, `lessons`, `duration`, `level`, `progress`                                                |
-| `BlessGradebook`        | Scores by student and assignment                    | `students`, `assignments` `{id,title,max}`, `v-model` scores, `editable`, `pass`, `locale`                                     |
-| `BlessAssignment`       | Instructions, hand-in, and grade                    | `title`, `due`, `points`, `instructions`, `v-model` files, `submitted`, `late`, `grade`, `feedback`. Emits `submit`            |
-| `BlessCertificate`      | A certificate of completion                         | `name`, `course`, `date`, `issuer`, `signer`, `signerRole`, `code`, `verifyUrl`                                                |
-| `BlessLessonVideo`      | A video with notes in time                          | `src`, `title`, `poster`, `captions`, `captionsLang`, `v-model` notes `{id,at,text}`                                           |
-| `BlessAchievements`     | Badges that a user earns, with progress             | `achievements` `{id,title,icon,description,earned,progress}`                                                                   |
-| `BlessPoll`             | One-question vote with results                      | `question`, `options` `[{value,label,votes}]`, `v-model`, `closed`, `labels`. Emits `vote`                                     |
-| `BlessPresenceCursors`  | Live pointers of other people over an area          | `cursors` `[{id,name,x,y,color}]` (0–1 of the area), `track`. Emits `move({x,y} \| null)`. Default slot: the shared content    |
-| `BlessTypingIndicator`  | Who is typing now                                   | `names`, `labels` (`one`, `two`, `many`). A status line with pulsing dots                                                      |
-| `BlessPromptInput`      | The text box of a chat with an assistant            | `v-model`, `busy`, `attach`, `send`, `stop`                                                                                    |
-| `BlessStreamingText`    | Text that comes in part by part, with a caret       | `text`, `done`, `pace`                                                                                                         |
-| `BlessToolCall`         | One step of an assistant, with its input and output | `name`, `status`, `input`, `output`, `v-model:open`                                                                            |
-| `BlessReasoning`        | The thinking of a model, in a panel that folds      | `text`, `streaming`, `duration`, `v-model:open`                                                                                |
-| `BlessSources`          | The sources of a reply, with numbered marks         | `sources`, `id`                                                                                                                |
-| `BlessMessageFeedback`  | Good, bad, copy and retry under a reply             | `v-model:rating`, `copy`, `retry`, `reasons`                                                                                   |
-| `BlessContextMeter`     | How much of the context window the tokens use       | `parts`, `max`, `warn`                                                                                                         |
-| `BlessModelPicker`      | A select for a model, with notes and marks          | `v-model`, `models` `{id,name,description,speed,cost,tags,disabled}`                                                           |
-| `BlessAgentPlan`        | The steps of an agent, each with its state          | `steps` `{id,title,status,detail}`, `title`                                                                                    |
-| `BlessChatHistory`      | Past chats in groups by age                         | `chats` `{id,title,time}`, `v-model:selected`, `search`, `now`. Emits `select` `rename` `remove`                               |
-| `BlessVoiceInput`       | A microphone button that turns speech into text     | `v-model`, `lang`, `continuous`, `disabled`. Emits `result` `error`                                                            |
-| `BlessSuggestions`      | Ready prompts as a row of chips                     | `items`, `scroll`, `select`                                                                                                    |
+| Component               | Purpose                                             |
+| ----------------------- | --------------------------------------------------- |
+| `BlessMessage`          | Avatar + header + content + footer row              |
+| `BlessThread`           | Nested comment thread                               |
+| `BlessMarginComments`   | Comments next to the parts of a text                |
+| `BlessShareAccess`      | Who can open a file, and how                        |
+| `BlessMindMap`          | A central idea with branches                        |
+| `BlessTimeTracker`      | Timer and time entries by day                       |
+| `BlessRoomBooking`      | Rooms and free times for a day                      |
+| `BlessFileBrowser`      | Files of a folder as a grid or a list               |
+| `BlessReactions`        | Emoji reactions with counts under a post            |
+| `BlessActivityFeed`     | What people did, in groups by day                   |
+| `BlessPostComposer`     | Write a post with images and a poll                 |
+| `BlessStories`          | Story rings and a timed viewer                      |
+| `BlessFollowButton`     | Follow with the count of followers                  |
+| `BlessTrendList`        | Topics people talk about now                        |
+| `BlessReportDialog`     | Report a post or a person                           |
+| `BlessGroupCard`        | A group with a cover and a join button              |
+| `BlessForumTopics`      | Forum topics with replies and the last post         |
+| `BlessLeaderboard`      | Ranked rows with the place, the move and the score  |
+| `BlessReviewSummary`    | The average stars and a bar for each level          |
+| `BlessProfileCard`      | A person with a cover, a bio, counts and follow     |
+| `BlessBubble`           | Message bubble                                      |
+| `BlessReadReceipt`      | Sent, delivered, and read marks                     |
+| `BlessEmailView`        | An email with sender, recipients, attachments       |
+| `BlessEmailComposer`    | To, Cc, subject, and message fields                 |
+| `BlessCallScreen`       | Video tiles with call controls                      |
+| `BlessContactPicker`    | Search people and pick one or more                  |
+| `BlessMarker`           | Inline status / note / separator / row              |
+| `BlessAttachment`       | File / image chip                                   |
+| `BlessMessageScroller`  | Chat viewport                                       |
+| `BlessConversationList` | Chats with the last message and unread count        |
+| `BlessQuestionnaire`    | Multi-step single/multiple/freeform                 |
+| `BlessQuiz`             | Questions with choices, a check and a score         |
+| `BlessFlashcards`       | Cards with a question and an answer                 |
+| `BlessLessonPath`       | The lessons of a course as a path                   |
+| `BlessCourseCard`       | A course with its facts and progress                |
+| `BlessGradebook`        | Scores by student and assignment                    |
+| `BlessAssignment`       | Instructions, hand-in, and grade                    |
+| `BlessCertificate`      | A certificate of completion                         |
+| `BlessLessonVideo`      | A video with notes in time                          |
+| `BlessAchievements`     | Badges that a user earns, with progress             |
+| `BlessPoll`             | One-question vote with results                      |
+| `BlessPresenceCursors`  | Live pointers of other people over an area          |
+| `BlessTypingIndicator`  | Who is typing now                                   |
+| `BlessPromptInput`      | The text box of a chat with an assistant            |
+| `BlessStreamingText`    | Text that comes in part by part, with a caret       |
+| `BlessToolCall`         | One step of an assistant, with its input and output |
+| `BlessReasoning`        | The thinking of a model, in a panel that folds      |
+| `BlessSources`          | The sources of a reply, with numbered marks         |
+| `BlessMessageFeedback`  | Good, bad, copy and retry under a reply             |
+| `BlessContextMeter`     | How much of the context window the tokens use       |
+| `BlessModelPicker`      | A select for a model, with notes and marks          |
+| `BlessAgentPlan`        | The steps of an agent, each with its state          |
+| `BlessChatHistory`      | Past chats in groups by age                         |
+| `BlessVoiceInput`       | A microphone button that turns speech into text     |
+| `BlessSuggestions`      | Ready prompts as a row of chips                     |
 
 ### Chart
 
-| Component                  | Purpose                                                             | Key props / slots                                                                                                                             |
-| -------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BlessChart`               | Themed frame for any [Unovis](https://unovis.dev) chart             | `title`, `description`, `height`, `legend[]`. `#header` `#legend` `#footer`, default = chart                                                  |
-| `BlessQrCode`              | QR SVG from a module matrix ([uqr](https://github.com/unjs/uqr))    | `matrix` boolean[][], `value`, `size`, `border`, `color`, `background`, `frame`                                                               |
-| `BlessSparkline`           | Tiny inline trend: line, bar or win/loss                            | `data`, `type`, `width`, `height`, `color`, `negativeColor`, `fill`, `dot`, `label`, `format`                                                 |
-| `BlessStat`                | KPI tile: value, change, trend                                      | `label`, `value`, `delta`, `goodWhen`, `deltaUnit`, `data`, `labels`. `#hint`                                                                 |
-| `BlessVitalsPanel`         | Body readings with the normal range                                 | `vitals` `{id,label,value,unit,normal,time}`, `locale`                                                                                        |
-| `BlessMedicationSchedule`  | Doses for the day to mark as taken                                  | `doses` `{id,medicine,amount,time,note}`, `now`, `v-model`                                                                                    |
-| `BlessWorkoutLog`          | Sets with weight and reps, and last time                            | `exercise`, `v-model` `{weight,reps,done}`, `previous`, `unit`                                                                                |
-| `BlessBodyMap`             | A body outline to point at pain                                     | `v-model` (parts such as `head`, `leftArm`)                                                                                                   |
-| `BlessAppointmentCard`     | A visit with the doctor, place, and time                            | `title`, `date`, `time`, `person`, `place`, `video`, `status`. Emits `join`, `reschedule`, `cancel`                                           |
-| `BlessDeviceTile`          | A device with a switch and a reading                                | `name`, `room`, `icon`, `reading`, `offline`, `sensor`, `v-model`                                                                             |
-| `BlessThermostat`          | A dial for the target temperature                                   | `v-model`, `current`, `v-model:mode`, `min`, `max`, `step`, `unit`                                                                            |
-| `BlessFloorPlan`           | Rooms of a home with their devices                                  | `rooms` `{id,name,x,y,w,h}`, `devices`, `columns`, `v-model`. Slot `room`                                                                     |
-| `BlessSceneButtons`        | Buttons that set many devices at once                               | `scenes` `{id,name,icon,description}`, `v-model`. Emits `run`                                                                                 |
-| `BlessBatteryLevel`        | Battery charge with charging and low                                | `level`, `charging`, `low`, `label`                                                                                                           |
-| `BlessBalanceCard`         | An account balance with the change                                  | `label`, `amount`, `currency`, `change`, `period`, `v-model:masked`                                                                           |
-| `BlessTransactionList`     | Payments grouped by day with totals                                 | `transactions` `{id,title,amount,date,category,icon,pending}`, `currency`, `locale`                                                           |
-| `BlessPriceTicker`         | Prices that scroll, with the change                                 | `items` `{symbol,price,change}`, `currency`, `locale`, `speed`                                                                                |
-| `BlessDescriptions`        | Label and value pairs for a detail page                             | `items` `[{label,value}]`, `columns`, `bordered`. `#value`                                                                                    |
-| `BlessRecordHeader`        | The top of a record page                                            | `title`, `code`, `status`, `color`, `facts`, `level`                                                                                          |
-| `BlessCsvImport`           | Import a CSV with column matching                                   | `fields` `{key,label,required}`, `preview`. Emits `import`. `loadText(csv)`                                                                   |
-| `BlessAuditLog`            | Who changed what, with old and new values                           | `entries` `{id,who,when,action,target,changes,source}`                                                                                        |
-| `BlessInvoice`             | An invoice with lines, tax, and totals                              | `number`, `issued`, `due`, `from`, `to`, `lines` `{description,quantity,price,tax}`, `status`, `paid`, `notes`                                |
-| `BlessTicketView`          | A help desk ticket with a reply box                                 | `subject`, `number`, `customer`, `priority`, `messages` `{id,from,role,time,body}`, `v-model:status`. Emits `reply`                           |
-| `BlessSlaTimer`            | Time left to answer, with a breach state                            | `label`, `due`, `window`, `warn`, `now`, `met`                                                                                                |
-| `BlessLineItemEditor`      | Rows of products with totals                                        | `v-model` `{id,product,quantity,unit,price,discount,tax}`, `units`, `currency`                                                                |
-| `BlessJournalEntry`        | Debit and credit lines that must balance                            | `accounts`, `v-model` `{id,account,debit,credit,memo}`. Emits `post`                                                                          |
-| `BlessStockLevels`         | Stock with a reorder point and low state                            | `items` `{sku,name,location,onHand,reserved,reorderAt,unit}`                                                                                  |
-| `BlessBillOfMaterials`     | A tree of parts with quantities                                     | `product`, `parts` `{id,name,sku,quantity,unit,cost,children}`, `v-model:count`                                                               |
-| `BlessSkuField`            | A barcode or SKU field for scanners                                 | `v-model`, `kind`, `clearOnScan`, `label`. Emits `scan`                                                                                       |
-| `BlessUnitConverter`       | Convert between units such as boxes and pieces                      | `units` `{id,name,perBase}`, `v-model:amount`, `v-model:from`, `v-model:to`                                                                   |
-| `BlessDocumentStatus`      | The states of a document with the next step                         | `states` `{id,label,time}`, `v-model`, `stopped`. Emits `advance`                                                                             |
-| `BlessPayslip`             | Pay of a period with the net pay                                    | `employee`, `company`, `period`, `payDate`, `earnings`, `deductions` `{label,amount}`                                                         |
-| `BlessWorkOrderCard`       | A work order with progress and state                                | `number`, `product`, `target`, `done`, `unit`, `station`, `due`, `state`. Emits `start`, `pause`, `finish`                                    |
-| `BlessProductionCounter`   | Good and scrap counts with big buttons                              | `v-model:good`, `v-model:scrap`, `target`                                                                                                     |
-| `BlessMachineBoard`        | Machines with their state and time                                  | `machines` `{id,name,state,minutes,job,reading}`, `sort`. Emits `select`                                                                      |
-| `BlessOeeGauge`            | OEE from availability, performance, quality                         | `availability`, `performance`, `quality`, `goal`                                                                                              |
-| `BlessDowntimePicker`      | The reason for a stop, with big buttons                             | `reasons` `{id,label,planned,icon}`, `machine`, `v-model`. Emits `save`                                                                       |
-| `BlessWorkInstructions`    | The steps of a job with pictures                                    | `steps` `{title,body,image,alt,caution}`, `job`, `v-model`. Emits `finish`                                                                    |
-| `BlessQualityCheck`        | Pass or fail checks and measures with limits                        | `items` `{id,label,min,max,unit}`, `v-model`. Emits `submit`                                                                                  |
-| `BlessShiftHandover`       | Notes from one shift to the next                                    | `title`, `by`, `notes`, `facts`, `v-model:issues` `{id,text,level,closed,owner}`, `readBy`. Emits `acknowledge`                               |
-| `BlessPickingList`         | Items to pick with a scan to confirm                                | `v-model` `{id,sku,name,location,quantity,picked}`, `order`. Emits `complete`                                                                 |
-| `BlessTreemap`             | Squarified treemap of a tree of sizes. Drill-down path and keyboard | `data` `{id,label,value?,children?,color?}`, `v-model:path`, `height`, `format`, `label`, `labels`. `select`                                  |
-| `BlessSankey`              | Flows between steps, as bands                                       | `links` `[{source,target,value}]`, `nodes` `[{id,label,color}]`, `height`, `format`, `label`, `labels`. Plain SVG, a table for screen readers |
-| `BlessBarChart`            | Bars for categories, side by side or stacked                        | `data`, `x`, `series`, `stacked`, `horizontal`                                                                                                |
-| `BlessLineChart`           | Lines or areas over a number or a date axis                         | `data`, `x`, `series`, `area`, `format-x`                                                                                                     |
-| `BlessDonutChart`          | Parts of one whole, as a ring or a pie                              | `data`, `pie`, `size`, `format`                                                                                                               |
-| `BlessScatterChart`        | Points on two number axes, or bubbles with a size                   | `points`, `groups`, `x-label`, `y-label`                                                                                                      |
-| `BlessBoxPlot`             | The spread of values in groups                                      | `groups`, `format`                                                                                                                            |
-| `BlessHeatmap`             | A grid of rows and columns, colored by value                        | `rows`, `columns`, `values`, `color`                                                                                                          |
-| `BlessHistogram`           | Raw values in round bins, as bars                                   | `values`, `bins`, `color`                                                                                                                     |
-| `BlessWaterfallChart`      | How a value goes up and down, step by step                          | `steps`, `format`                                                                                                                             |
-| `BlessBulletChart`         | One value against a target and bands, in one thin bar               | `label`, `value`, `target`, `bands`                                                                                                           |
-| `BlessCandlestick`         | Open, high, low and close of each period                            | `data`, `up`, `down`, `format`                                                                                                                |
-| `BlessOrderBook`           | Bids and asks with depth and spread                                 | `bids`, `asks` `{price,size}`, `depth`, `precision`                                                                                           |
-| `BlessCurrencyConverter`   | Convert an amount between currencies                                | `rates`, `v-model:amount`, `v-model:from`, `v-model:to`, `updated`                                                                            |
-| `BlessBudgetBars`          | Spending against the plan by category                               | `budgets` `{name,spent,budget}`, `currency`, `locale`                                                                                         |
-| `BlessPaymentSchedule`     | The payments of a loan, month by month                              | `principal`, `rate`, `months`, `start`, `paid`, `currency`                                                                                    |
-| `BlessSunburst`            | A tree of parts as rings around a center                            | `data`, `size`, `format`                                                                                                                      |
-| `BlessDumbbell`            | Two values for each row, joined by a line                           | `data`, `color`, `format`                                                                                                                     |
-| `BlessWaffle`              | Parts of a whole as a grid of 100 squares                           | `data`, `format`                                                                                                                              |
-| `BlessPyramid`             | Back-to-back bars for two groups on each row                        | `data`, `colors`, `format`                                                                                                                    |
-| `BlessRadialBar`           | Rings that fill to a share, one for each goal                       | `data` `{label,value,max,color}`, `size`, `format`                                                                                            |
-| `BlessStreamgraph`         | Stacked areas around a center line                                  | `data`, `x`, `series`, `height`, `format`                                                                                                     |
-| `BlessPareto`              | Bars from high to low, with the running share                       | `data`, `cut`, `color`, `format`                                                                                                              |
-| `BlessBumpChart`           | The rank of each item over time                                     | `data`, `x`, `series`, `lower`, `format`                                                                                                      |
-| `BlessLollipop`            | A thin stick with a dot for each category                           | `data` `{label,value,color}`, `sort`, `color`, `format`                                                                                       |
-| `BlessVenn`                | Two or three circles that overlap                                   | `sets` `{key,label,size,color}`, `overlaps` `{keys,size}`, `format`                                                                           |
-| `BlessRoseChart`           | Wedges of equal angle whose size is the value                       | `data` `{label,value,color}`, `color`, `size`, `format`                                                                                       |
-| `BlessSlopeChart`          | Two columns with a line for each item                               | `data` `{label,start,end,color}`, `format`, `height`                                                                                          |
-| `BlessBeeswarm`            | Each value as a dot on one axis, with no overlap                    | `data` (numbers or `{value,label,group}`), `groups`, `radius`, `format`                                                                       |
-| `BlessMarimekko`           | Bars whose width and height both show a share                       | `data`, `x`, `series`, `height`, `format`                                                                                                     |
-| `BlessPictogram`           | A count as rows of icons                                            | `data` `{label,value,color}`, `unit`, `noun`, `format`. `#icon`                                                                               |
-| `BlessRangeChart`          | Floating bars from a low to a high value                            | `data` `{label,low,high,value}`, `color`, `format`                                                                                            |
-| `BlessChordDiagram`        | Groups around a circle with ribbons for flows                       | `groups` `{key,label,color}`, `matrix`, `size`, `format`                                                                                      |
-| `BlessParallelCoordinates` | Each item as a line across several axes                             | `data`, `name`, `axes` `{key,label,format}`, `height`                                                                                         |
-| `BlessSmallMultiples`      | A grid of small line charts on one scale                            | `series` `{label,values,color}`, `steps`, `height`, `format`                                                                                  |
-| `BlessSleepChart`          | The stages of sleep across a night                                  | `spans` `{stage,start,end}`, `height`                                                                                                         |
-| `BlessControlChart`        | Measures over time with control limits                              | `values`, `points`, `center`, `ucl`, `lcl`, `unit`, `height`                                                                                  |
-| `BlessPricingTable`        | Plans side by side, with a monthly or yearly switch                 | `plans`, `v-model:period`, `currency`, `select`                                                                                               |
-| `BlessPrice`               | A price with a sale and a unit price                                | `amount`, `was`, `unitPrice`, `unit`, `currency`, `size`                                                                                      |
-| `BlessProductCard`         | A product with image, price, rating, add                            | `name`, `href`, `image`, `price`, `was`, `rating`, `reviews`, `badge`, `soldOut`. Emits `add`                                                 |
-| `BlessCartDrawer`          | The cart in a side panel with checkout                              | `v-model` `{id,name,price,quantity,image,variant}`, `v-model:open`, `max`. Emits `checkout`                                                   |
-| `BlessWishlistButton`      | A heart that saves a product                                        | `v-model`, `name`, `count`                                                                                                                    |
-| `BlessTestimonials`        | Quotes with a name, a role and stars                                | `items` `{quote,name,role,avatar,rating}`, `layout` grid/single                                                                               |
-| `BlessFaqSearch`           | Questions and answers with a search                                 | `items` `{question,answer}`                                                                                                                   |
-| `BlessComparisonTable`     | Features by plan, with checks and values                            | `plans` `{key,label,note,highlight}`, `rows` `{label,group,values}`, `label`                                                                  |
-| `BlessNewsletterSignup`    | An email field and a button, with a thank-you                       | `v-model`, `status` idle/loading/done, `error`, `privacyHref`. Emits `subscribe`                                                              |
-| `BlessOrderSummary`        | The lines of an order, then the sums and the total                  | `lines` `{id,name,price,quantity,note,image}`, `currency`, `locale`, `discount`, `shipping`, `tax`. `#footer="{total}"`                       |
-| `BlessCouponInput`         | A field for a code, then the saving                                 | `applied` `{code,saving}`, `error`, `loading`, `uppercase`. Emits `apply` `remove`                                                            |
-| `BlessShipmentTracker`     | The steps of a delivery, with the latest update                     | `stage` 0–4, `dates`, `events` `{time,text,place}`, `problem`, `carrier`, `tracking`, `trackingUrl`                                           |
-| `BlessVariantPicker`       | The options of a product, with sold-out values                      | `options` `{key,name,values[{value,label,color,soldOut}]}`, `v-model`                                                                         |
-| `BlessFunnel`              | Stages with the share left at each step                             | `stages` `[{label,value}]`, `format`, `color`, `label`, `labels`                                                                              |
-| `BlessRadar`               | Spider chart, one shape per series                                  | `axes`, `series` `[{name,values,color}]`, `max`, `rings`, `size`, `format`, `label`                                                           |
+| Component                  | Purpose                                                             |
+| -------------------------- | ------------------------------------------------------------------- |
+| `BlessChart`               | Themed frame for any [Unovis](https://unovis.dev) chart             |
+| `BlessQrCode`              | QR SVG from a module matrix ([uqr](https://github.com/unjs/uqr))    |
+| `BlessSparkline`           | Tiny inline trend: line, bar or win/loss                            |
+| `BlessStat`                | KPI tile: value, change, trend                                      |
+| `BlessVitalsPanel`         | Body readings with the normal range                                 |
+| `BlessMedicationSchedule`  | Doses for the day to mark as taken                                  |
+| `BlessWorkoutLog`          | Sets with weight and reps, and last time                            |
+| `BlessBodyMap`             | A body outline to point at pain                                     |
+| `BlessAppointmentCard`     | A visit with the doctor, place, and time                            |
+| `BlessDeviceTile`          | A device with a switch and a reading                                |
+| `BlessThermostat`          | A dial for the target temperature                                   |
+| `BlessFloorPlan`           | Rooms of a home with their devices                                  |
+| `BlessSceneButtons`        | Buttons that set many devices at once                               |
+| `BlessBatteryLevel`        | Battery charge with charging and low                                |
+| `BlessBalanceCard`         | An account balance with the change                                  |
+| `BlessTransactionList`     | Payments grouped by day with totals                                 |
+| `BlessPriceTicker`         | Prices that scroll, with the change                                 |
+| `BlessDescriptions`        | Label and value pairs for a detail page                             |
+| `BlessRecordHeader`        | The top of a record page                                            |
+| `BlessCsvImport`           | Import a CSV with column matching                                   |
+| `BlessAuditLog`            | Who changed what, with old and new values                           |
+| `BlessInvoice`             | An invoice with lines, tax, and totals                              |
+| `BlessTicketView`          | A help desk ticket with a reply box                                 |
+| `BlessSlaTimer`            | Time left to answer, with a breach state                            |
+| `BlessLineItemEditor`      | Rows of products with totals                                        |
+| `BlessJournalEntry`        | Debit and credit lines that must balance                            |
+| `BlessStockLevels`         | Stock with a reorder point and low state                            |
+| `BlessBillOfMaterials`     | A tree of parts with quantities                                     |
+| `BlessSkuField`            | A barcode or SKU field for scanners                                 |
+| `BlessUnitConverter`       | Convert between units such as boxes and pieces                      |
+| `BlessDocumentStatus`      | The states of a document with the next step                         |
+| `BlessPayslip`             | Pay of a period with the net pay                                    |
+| `BlessWorkOrderCard`       | A work order with progress and state                                |
+| `BlessProductionCounter`   | Good and scrap counts with big buttons                              |
+| `BlessMachineBoard`        | Machines with their state and time                                  |
+| `BlessOeeGauge`            | OEE from availability, performance, quality                         |
+| `BlessDowntimePicker`      | The reason for a stop, with big buttons                             |
+| `BlessWorkInstructions`    | The steps of a job with pictures                                    |
+| `BlessQualityCheck`        | Pass or fail checks and measures with limits                        |
+| `BlessShiftHandover`       | Notes from one shift to the next                                    |
+| `BlessPickingList`         | Items to pick with a scan to confirm                                |
+| `BlessTreemap`             | Squarified treemap of a tree of sizes. Drill-down path and keyboard |
+| `BlessSankey`              | Flows between steps, as bands                                       |
+| `BlessBarChart`            | Bars for categories, side by side or stacked                        |
+| `BlessLineChart`           | Lines or areas over a number or a date axis                         |
+| `BlessDonutChart`          | Parts of one whole, as a ring or a pie                              |
+| `BlessScatterChart`        | Points on two number axes, or bubbles with a size                   |
+| `BlessBoxPlot`             | The spread of values in groups                                      |
+| `BlessHeatmap`             | A grid of rows and columns, colored by value                        |
+| `BlessHistogram`           | Raw values in round bins, as bars                                   |
+| `BlessWaterfallChart`      | How a value goes up and down, step by step                          |
+| `BlessBulletChart`         | One value against a target and bands, in one thin bar               |
+| `BlessCandlestick`         | Open, high, low and close of each period                            |
+| `BlessOrderBook`           | Bids and asks with depth and spread                                 |
+| `BlessCurrencyConverter`   | Convert an amount between currencies                                |
+| `BlessBudgetBars`          | Spending against the plan by category                               |
+| `BlessPaymentSchedule`     | The payments of a loan, month by month                              |
+| `BlessSunburst`            | A tree of parts as rings around a center                            |
+| `BlessDumbbell`            | Two values for each row, joined by a line                           |
+| `BlessWaffle`              | Parts of a whole as a grid of 100 squares                           |
+| `BlessPyramid`             | Back-to-back bars for two groups on each row                        |
+| `BlessRadialBar`           | Rings that fill to a share, one for each goal                       |
+| `BlessStreamgraph`         | Stacked areas around a center line                                  |
+| `BlessPareto`              | Bars from high to low, with the running share                       |
+| `BlessBumpChart`           | The rank of each item over time                                     |
+| `BlessLollipop`            | A thin stick with a dot for each category                           |
+| `BlessVenn`                | Two or three circles that overlap                                   |
+| `BlessRoseChart`           | Wedges of equal angle whose size is the value                       |
+| `BlessSlopeChart`          | Two columns with a line for each item                               |
+| `BlessBeeswarm`            | Each value as a dot on one axis, with no overlap                    |
+| `BlessMarimekko`           | Bars whose width and height both show a share                       |
+| `BlessPictogram`           | A count as rows of icons                                            |
+| `BlessRangeChart`          | Floating bars from a low to a high value                            |
+| `BlessChordDiagram`        | Groups around a circle with ribbons for flows                       |
+| `BlessParallelCoordinates` | Each item as a line across several axes                             |
+| `BlessSmallMultiples`      | A grid of small line charts on one scale                            |
+| `BlessSleepChart`          | The stages of sleep across a night                                  |
+| `BlessControlChart`        | Measures over time with control limits                              |
+| `BlessPricingTable`        | Plans side by side, with a monthly or yearly switch                 |
+| `BlessPrice`               | A price with a sale and a unit price                                |
+| `BlessProductCard`         | A product with image, price, rating, add                            |
+| `BlessCartDrawer`          | The cart in a side panel with checkout                              |
+| `BlessWishlistButton`      | A heart that saves a product                                        |
+| `BlessTestimonials`        | Quotes with a name, a role and stars                                |
+| `BlessFaqSearch`           | Questions and answers with a search                                 |
+| `BlessComparisonTable`     | Features by plan, with checks and values                            |
+| `BlessNewsletterSignup`    | An email field and a button, with a thank-you                       |
+| `BlessOrderSummary`        | The lines of an order, then the sums and the total                  |
+| `BlessCouponInput`         | A field for a code, then the saving                                 |
+| `BlessShipmentTracker`     | The steps of a delivery, with the latest update                     |
+| `BlessVariantPicker`       | The options of a product, with sold-out values                      |
+| `BlessFunnel`              | Stages with the share left at each step                             |
+| `BlessRadar`               | Spider chart, one shape per series                                  |
 
 Blessing does not bundle a chart library. `BlessChart` maps `--bless-color-chart-{1..5}`, type and dark mode onto Unovis' `--vis-*` variables, and adds a legend. Install Unovis yourself:
 
 ```sh
-pnpm add @unovis/vue @unovis/ts
+pnpm add @unovis/svelte @unovis/ts
 ```
 
-```vue
-<BlessChart title="Views" :legend="['S1', 'S2']">
-  <VisXYContainer :data>
-    <VisLine :x="(d) => d.x" :y="[(d) => d.a, (d) => d.b]" />
+```svelte
+<BlessChart title="Views" legend={["S1", "S2"]}>
+  <VisXYContainer {data}>
+    <VisLine x={(d) => d.x} y={[(d) => d.a, (d) => d.b]} />
     <VisAxis type="x" /><VisAxis type="y" />
     <VisTooltip /><VisCrosshair />
   </VisXYContainer>
@@ -538,47 +538,47 @@ Any other SVG chart library works too. Read `var(--bless-color-chart-N)` for ser
 
 ### Mobile
 
-| Component             | Purpose                    | Key props / slots                                                                                                                          |
-| --------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `BlessLayout`         | App shell                  | `v-model:left` / `v-model:right`, `breakpoint`, `reveal`, `leftWidth`, `rightWidth`, `swipe`. `#header` `#footer` `#left` `#right` default |
-| `BlessPullToRefresh`  | Drag down to reload        | `threshold`, `max`, `scrollTarget`. Emits `refresh(done)`. `#indicator="{ready,busy,pull}"`                                                |
-| `BlessSlideItem`      | Swipe a row for actions    | `threshold`, `sticky`. `#left` `#right="{reset}"`. Emits `left(reset)` `right(reset)` `slide`                                              |
-| `BlessActionSheet`    | Actions in a bottom drawer | `v-model:open`, `actions[{label,value,icon,description,danger}]`, `title`, `grid`, `cancel`. Emits `select` `cancel`                       |
-| `BlessTabPanels`      | Swipeable panels           | `v-model`, `panels[]`, `swipeable`, `loop`, `threshold`. `#default="{panel,index}"`. Exposes `next()` `prev()`                             |
-| `BlessInfiniteScroll` | Load more at the end       | `disabled`, `offset`, `root`, `doneText`. Emits `load(done)`. `#loading` `#done`. Exposes `reset()`                                        |
+| Component             | Purpose                    |
+| --------------------- | -------------------------- |
+| `BlessLayout`         | App shell                  |
+| `BlessPullToRefresh`  | Drag down to reload        |
+| `BlessSlideItem`      | Swipe a row for actions    |
+| `BlessActionSheet`    | Actions in a bottom drawer |
+| `BlessTabPanels`      | Swipeable panels           |
+| `BlessInfiniteScroll` | Load more at the end       |
 
 Gestures: `usePan(el, cb)` · `useSwipe(el, cb, { threshold, axis })` · `useLongPress(el, cb, { ms })` · `useTouchRepeat(el, cb, { delay, interval })`. Safe-area tokens `--bless-safe-{top,bottom,left,right}`.
 
 ### Media
 
-| Component               | Purpose                                                                         | Key props / slots                                                                                                         |
-| ----------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `BlessImg`              | Lazy image                                                                      | `src`, `alt`, `ratio`, `fit`, `loading`, `placeholder`, `srcset`, `sizes`. Default slot = caption overlay. `#error`       |
-| `BlessFigure`           | An image with a caption and a credit                                            | `src`, `alt`, `caption`, `credit`, `creditHref`, `width`                                                                  |
-| `BlessPullQuote`        | A big quote with the speaker                                                    | `text`, `speaker`, `role`, `cite`, `align`                                                                                |
-| `BlessLiveBlog`         | Timed updates with a new-updates button                                         | `updates` `{id,time,title,body,pinned,key}`, `live`                                                                       |
-| `BlessPaywall`          | The end of a free preview with plans                                            | `plans` `{id,name,price,note}`, `pick`, `signInHref`. Emits `subscribe`                                                   |
-| `BlessVideo`            | Responsive embed / video                                                        | `src`, `title`, `ratio`, `native`, `poster`                                                                               |
-| `BlessParallax`         | Slow-scrolling background                                                       | `src`, `height`, `speed`. `#media` default                                                                                |
-| `BlessCarousel`         | Scroll-snap slider                                                              | `v-model`, `perView`, `gap`, `loop`, `autoplay`, `dots`, `arrows`                                                         |
-| `BlessPosterRow`        | A row of posters that scrolls                                                   | `title`, `items` `{id,title,image,href,meta}`, `shape`                                                                    |
-| `BlessEpisodeList`      | Episodes with length, summary, and progress                                     | `episodes` `{id,number,title,minutes,summary,image,progress}`, `current`. Emits `play`                                    |
-| `BlessPlayQueue`        | The next tracks in order                                                        | `current`, `v-model` `{id,title,artist,seconds,image}`. Emits `play`                                                      |
-| `BlessContinueWatching` | Where you stopped, with a remove button                                         | `items` `{id,title,subtitle,image,href,progress,minutes}`. Emits `remove`                                                 |
-| `BlessAudioPlayer`      | Track list player                                                               | `tracks`, `v-model` index, `color`. Emits `play` `pause` `ended`                                                          |
-| `BlessMiniPlayer`       | A small player with the controls                                                | `title`, `artist`, `image`, `duration`, `v-model:playing`, `v-model:position`, `docked`. Emits `previous`, `next`, `open` |
-| `BlessWaveform`         | Audio peaks to click or key to seek                                             | `peaks`, `src`, `bars`, `height`, `v-model`, `label`, `valueText`. Emits `seek`                                           |
-| `BlessTranscript`       | Lines of text that follow the media time                                        | `cues`, `time`, `follow`. Emits `seek`                                                                                    |
-| `BlessLyrics`           | Song lines that follow the playback                                             | `lines` `{time,text}`, `position`. Emits `seek`                                                                           |
-| `BlessChapterList`      | The chapters of an episode, with the current one                                | `chapters`, `time`, `duration`. Emits `seek`                                                                              |
-| `BlessWorldClock`       | The time now in several time zones                                              | `zones`, `locale`, `hour12`, `home`, `now`                                                                                |
-| `BlessAudioRecorder`    | Record from the microphone, with a preview                                      | `maxDuration`, `mimeType`, `bars`, `labels`. Emits `record(blob)` `error`. Native MediaRecorder                           |
-| `BlessCameraCapture`    | Take a photo with the camera, in the page                                       | `facing` user/environment, `type`, `quality`, `labels`. Emits `capture(blob)` `error`. Native getUserMedia                |
-| `BlessAnnotator`        | Draw / move / resize boxes and pins on an image. Regions as fractions. Keyboard | `v-model` regions `{id,x,y,w?,h?,label}`, `v-model:selected`, `v-model:tool`, `src`, `alt`, `editable`, `label`, `labels` |
+| Component               | Purpose                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| `BlessImg`              | Lazy image                                                                      |
+| `BlessFigure`           | An image with a caption and a credit                                            |
+| `BlessPullQuote`        | A big quote with the speaker                                                    |
+| `BlessLiveBlog`         | Timed updates with a new-updates button                                         |
+| `BlessPaywall`          | The end of a free preview with plans                                            |
+| `BlessVideo`            | Responsive embed / video                                                        |
+| `BlessParallax`         | Slow-scrolling background                                                       |
+| `BlessCarousel`         | Scroll-snap slider                                                              |
+| `BlessPosterRow`        | A row of posters that scrolls                                                   |
+| `BlessEpisodeList`      | Episodes with length, summary, and progress                                     |
+| `BlessPlayQueue`        | The next tracks in order                                                        |
+| `BlessContinueWatching` | Where you stopped, with a remove button                                         |
+| `BlessAudioPlayer`      | Track list player                                                               |
+| `BlessMiniPlayer`       | A small player with the controls                                                |
+| `BlessWaveform`         | Audio peaks to click or key to seek                                             |
+| `BlessTranscript`       | Lines of text that follow the media time                                        |
+| `BlessLyrics`           | Song lines that follow the playback                                             |
+| `BlessChapterList`      | The chapters of an episode, with the current one                                |
+| `BlessWorldClock`       | The time now in several time zones                                              |
+| `BlessAudioRecorder`    | Record from the microphone, with a preview                                      |
+| `BlessCameraCapture`    | Take a photo with the camera, in the page                                       |
+| `BlessAnnotator`        | Draw / move / resize boxes and pins on an image. Regions as fractions. Keyboard |
 
-### Composables
+### Runes
 
-`useMedia(query?)` · `reducedMotion()` / `scrollBehavior(b?)` · `useHash()` · `useScrollSpy(ids | selector, { rootMargin, root })` → `{ active }` · `useAnimateOnScroll(el, { threshold, rootMargin, once })` → `{ visible }` · `useDialog()` → `{ open, close }` · gestures (see Mobile) · `useResizeObserver(el)` · `useFullscreen(el?)` · `useVisibility()` · `useScroll(el?)` · `useLoadingBar()` · `applyMask(mask, input)` / `unmask(mask, masked)` · `useTheme()` → `{ theme, isDark, set, toggle, palette, setPalette }` · `useFloating(anchor, floating, active, { placement, offset, padding, boundary, arrow })` → `{ x, y, side, arrowX, arrowY, update }` · `useToast()` · `useDataTable(rows, { rowKey, pageSize, searchKeys, server, total })` · date helpers `toISO` `fromISO` `addDays` `addMonths` `isoToday`.
+`useMedia(query?)` · `reducedMotion()` / `scrollBehavior(b?)` · `useHash()` · `useScrollSpy(ids | selector, { rootMargin, getRoot })` → `{ active }` · `useAnimateOnScroll(() => el, { threshold, rootMargin, once })` → `{ visible }` · `useDialog()` → `{ open, close }` · gestures (see Mobile) · `useResizeObserver(() => el)` · `useFullscreen(() => el)` · `useVisibility()` · `useScroll(() => el)` · `useLoadingBar()` · `applyMask(mask, input)` / `unmask(mask, masked)` · `useTheme()` → `{ theme, isDark, set, toggle, palette, setPalette }` · `useFloating(() => anchor, () => floating, () => active, { placement, offset, padding, boundary, arrow })` → `{ x, y, side, arrowX, arrowY, update }` · `useToast()` · `useDataTable(rows, { rowKey, pageSize, searchKeys, server, total })` · date helpers `toISO` `fromISO` `addDays` `addMonths` `isoToday`. Each rune takes a getter for an element or a value, and returns an object with live values. Read them from the object, for example `spy.active`, because a destructured value does not update.
 
 ### Types
 
@@ -586,7 +586,7 @@ Gestures: `usePan(el, cb)` · `useSwipe(el, cb, { threshold, axis })` · `useLon
 
 ## Blocks
 
-Finished sections (a news list, a sign-in form, a dashboard shell) ship as source that you copy into your project. They are not a package that you import. Each section is a folder. The folder holds `index.vue`, optional `parts/`, `use<Name>.ts`, `domain.ts`, and `api.ts` with an offline mock. It imports only from `blessing-ui` and itself. Run `npx blessing-ui add <block>` to copy one into `src/features/` (Nuxt: `app/features/`), and `npx blessing-ui list` to see them all. Browse them under **Blocks** in the docs. The contract is in `docs/blocks/README.md`.
+Finished sections (a news list, a sign-in form, a dashboard shell) ship as source that you copy into your project. They are not a package that you import. Each section is a folder. The folder holds `index.svelte`, optional `parts/`, `use<Name>.svelte.ts`, `domain.ts`, and `api.ts` with an offline mock. It imports only from `blessing-ui` and itself. Run `npx blessing-ui add <block>` to copy one into `src/features/` (SvelteKit: `src/lib/features/`), and `npx blessing-ui list` to see them all. Browse them under **Blocks** in the docs. The contract is in `apps/docs/src/blocks/README.md`.
 
 ## Tokens
 
@@ -652,7 +652,7 @@ All prose in this repository follows ASD-STE100 (Simplified Technical English), 
 The rules cover these items:
 
 - The README, `CHANGELOG.md`, `DESIGN.md`, and `e2e/README.md`.
-- The pages in `docs/guide` and `docs/components`.
+- The pages in `apps/docs/src/content/docs`.
 - Commit messages, pull request descriptions, and code comments.
 
 Follow these rules:
@@ -672,14 +672,14 @@ The `release` workflow cuts the release notes from the `CHANGELOG.md` heading th
 
 ## Credits
 
-Blessing UI takes its look from saenai.tv. It uses the WAI-ARIA patterns, WCAG 2.1, and methods such as the squarified treemap and the Luhn check. Vite, VitePress, Vitest, Playwright, axe-core, and other tools build and test it. The [credits page](docs/design/credits.md) names each one, with links and what it is for.
+Blessing UI takes its look from saenai.tv. It uses the WAI-ARIA patterns, WCAG 2.1, and methods such as the squarified treemap and the Luhn check. Svelte, Vite, Astro, Starlight, Vitest, Playwright, axe-core, and other tools build and test it. The [credits page](https://ui.blessing.id/design/credits/) names each one, with links and what it is for.
 
-If a change uses something from an external party, add it to the credits page (`docs/design/credits.md` and `docs/id/design/credits.md`) in the same change. This covers a package, a tool, a font, a method, a standard, a design, or a project that you compared with.
+If a change uses something from an external party, add it to the credits page (`apps/docs/src/content/docs/design/credits.md` and `apps/docs/src/content/docs/id/design/credits.md`) in the same change. This covers a package, a tool, a font, a method, a standard, a design, or a project that you compared with.
 
 ## License
 
 Copyright © 2026 DanceInTheFake. Code and design are [MIT](LICENSE).
 
-The name of the anime that this project takes its look from, its characters, and its artwork belong to their respective owners. This license does not cover them. Blessing UI is an independent fan project. See the [story](docs/design/story.md).
+The name of the anime that this project takes its look from, its characters, and its artwork belong to their respective owners. This license does not cover them. Blessing UI is an independent fan project. See the [story](https://ui.blessing.id/design/story/).
 
 We checked component coverage against the lists of [shadcn/ui](https://ui.shadcn.com/) and [PrimeVue](https://primevue.org/). Every component is an independent implementation. The library uses nothing from either project. Both names belong to their owners.

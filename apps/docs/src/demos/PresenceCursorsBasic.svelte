@@ -23,7 +23,7 @@ onMount(() => {
 onDestroy(() => clearInterval(timer));
 </script>
 
-<div class="col" style="max-width: none"><BlessAvatarGroup items={cursors.map((c) => ({ name: c.name }))} size="sm" /><BlessPresenceCursors cursors={cursors} onmove={(e) => { (() => { me = e })() }}><div style="\n          block-size: 220px;\n          padding: 16px;\n          border: 1px dashed var(--bless-color-rule);\n          color: var(--bless-color-text-muted);\n        ">
+<div class="col" style="max-width: none"><BlessAvatarGroup items={cursors.map((c) => ({ name: c.name }))} size="sm" /><BlessPresenceCursors cursors={cursors} onmove={(e) => { (() => { me = e })() }}><div style="block-size: 220px; padding: 16px; border: 1px dashed var(--bless-color-rule); color: var(--bless-color-text-muted);">
         Storyboard, scene 3. Move your pointer here.
       </div></BlessPresenceCursors><p style="margin: 0; font-size: 0.875rem">
       You: {me ? `${Math.round(me.x * 100)}%, ${Math.round(me.y * 100)}%` : "outside"}</p></div>

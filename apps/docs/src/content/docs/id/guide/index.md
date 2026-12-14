@@ -4,12 +4,10 @@ title: "Panduan"
 
 Pasang pustaka, beri warna Anda sendiri, dan pelajari aturan yang diikuti setiap bagian.
 
-
 ## Mulai
 
 - [Instalasi](/id/guide/install)
 - [Ukuran bundle](/id/guide/sizes)
-
 
 ## Tema
 
@@ -22,13 +20,11 @@ Pasang pustaka, beri warna Anda sendiri, dan pelajari aturan yang diikuti setiap
 - [Kanan-ke-kiri](/id/guide/rtl)
 - [Menerjemahkan](/id/guide/translating)
 
-
 ## Membangun
 
 - [Konvensi](/id/guide/conventions)
 
-
-## Composable
+## Rune
 
 - [Scroll spy](/id/guide/scroll-spy)
 - [Animasi saat menggulir](/id/guide/animate-on-scroll)

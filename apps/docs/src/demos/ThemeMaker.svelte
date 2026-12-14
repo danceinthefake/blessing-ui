@@ -1,13 +1,11 @@
 <script lang="ts">
-import { onMount } from "svelte";
-
-import { BlessCodeBlock, BlessColorPicker, BlessField, BlessInput, contrastRatio } from "blessing-ui";
-import { useData } from "vitepress";
-import { css, derive, grays, onGrays } from "../.vitepress/theme/palette";
+import { BlessCodeBlock, BlessColorPicker, BlessField, BlessInput, contrastRatio, useTheme } from "blessing-ui";
+import { css, derive, grays, onGrays } from "../lib/palette";
 import PaletteRetint from "./PaletteRetint.svelte";
 
-const data = useData();
-const id = $derived(data.lang.startsWith("id"));
+let { lang = "en" }: { lang?: string } = $props();
+const theme = useTheme();
+const id = $derived(lang.startsWith("id"));
 const t = $derived(id
     ? {
         petal: "Warna kelopak",
@@ -45,13 +43,10 @@ let name = $state("mine");
 const slug = $derived(name.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-") || "mine");
 const p = $derived(derive(petal));
 const code = $derived(css(slug, p));
-// the preview follows the site theme, so it takes the dark text cut on dark.
-// The server renders light, so read the theme only after mount (no hydration mismatch).
-let mounted = $state(false);
-onMount(() => (mounted = true));
+// the preview follows the site theme, so it takes the dark text cut on dark
 const vars = $derived(({
   "--bless-color-accent": p.accent,
-  "--bless-color-accent-text": mounted && data.isDark ? p.dark : p["accent-text"],
+  "--bless-color-accent-text": theme.isDark ? p.dark : p["accent-text"],
   "--bless-color-accent-soft": p["accent-soft"],
   "--bless-color-accent-2": p["accent-2"],
   "--bless-color-badge": p.badge,
@@ -84,10 +79,6 @@ const checks = $derived([
   padding: var(--bless-space-4);
   border: 1px solid var(--bless-color-border);
   min-width: 0;
-  /* the docs theme resolves these on :root; resolve them again here so links take the new palette */
-  --vp-c-brand-1: var(--bless-color-accent-text);
-  --vp-c-brand-2: var(--bless-color-accent-2);
-  --vp-c-brand-3: var(--bless-color-accent);
 }
 .maker__preview .row {
   display: flex;

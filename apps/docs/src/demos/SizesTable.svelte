@@ -1,6 +1,6 @@
 <script lang="ts">
 import { BlessDataTable, type BlessDataColumn } from "blessing-ui";
-import sizes from "../.vitepress/sizes.json";
+import sizes from "../generated/sizes.json";
 
 type Row = { name: string; js: number; css: number; total: number };
 const rows: Row[] = sizes.map((s) => ({ ...s, total: s.js + s.css }));

@@ -2,11 +2,11 @@
 import { useMedia, useResizeObserver, useScroll, useVisibility } from "blessing-ui";
 
 let box = $state<HTMLElement>();
-const resizeObserver = useResizeObserver(box);
+const resizeObserver = useResizeObserver(() => box);
 const scroll = useScroll();
 const visibility = useVisibility();
 const wide = useMedia("(min-width: 800px)");
-// reducedMotion() reads once when called; for a live ref, the same query through useMedia
+// reducedMotion() reads once when called; for a live value, the same query through useMedia
 const reduce = useMedia("(prefers-reduced-motion: reduce)");
 </script>
 

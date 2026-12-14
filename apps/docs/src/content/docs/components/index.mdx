@@ -1,0 +1,476 @@
+---
+title: Components
+description: Every component of Blessing UI, by group.
+sidebar:
+  label: Overview
+  order: 0
+---
+
+Blessing UI has 442 components in 8 groups. Each page tells when to use the component, and when not to. Then it shows live demos and the props. Import each component from `blessing-ui`.
+
+## Primitives
+
+- [Alert](/components/alert/): Inline notice
+- [AspectRatio](/components/aspect-ratio/): Ratio box
+- [Avatar](/components/avatar/): Image with initials fallback
+- [AvatarGroup](/components/avatar-group/): Fused row of avatars with a +N plate
+- [Badge](/components/badge/): Small pill
+- [Banner](/components/banner/): Page-wide announcement bar
+- [BlockUI](/components/block-ui/): Overlay that blocks its content
+- [Button](/components/button/): Button or anchor
+- [ButtonGroup](/components/button-group/): Joined buttons
+- [Changelog](/components/changelog/): Release notes, with the changes in groups
+- [Chip](/components/chip/): Removable pill
+- [CircularProgress](/components/circular-progress/): Ring progress, determinate or spinning
+- [ClientOnly](/components/client-only/): Render only in the browser
+- [ConnectionStatus](/components/connection-status/): Online, offline, or reconnecting
+- [ConsentBanner](/components/consent-banner/): A cookie consent bar with a choice per category
+- [CopyButton](/components/copy-button/): Copy text with a Copied state
+- [Dash](/components/dash/): Inline 10×1px separator
+- [Empty](/components/empty/): Empty state
+- [Eyecatch](/components/eyecatch/): Anime title card between two parts of a page
+- [FootnoteRef](/components/footnote-ref/): Numbered notes with marks that link both ways
+- [Footnotes](/components/footnotes/): Numbered notes with marks that link both ways
+- [Glossary](/components/glossary/): A term with a dotted line that shows its meaning
+- [Highlight](/components/highlight/): Text with the search terms marked
+- [Icon](/components/icon/): Built-in drawn icons and an SVG wrapper for your own icon
+- [Indicator](/components/indicator/): Count or dot badge anchored on any element
+- [Item](/components/item/): Media + title + description + actions
+- [Kbd](/components/kbd/): Key combo
+- [LanguageSwitcher](/components/language-switcher/): Pick the language: a select or a list of links
+- [Link](/components/link/): Text link, always underlined; router-aware
+- [LoadingBar](/components/loading-bar/): Top-of-page progress via useLoadingBar()
+- [MeterGroup](/components/meter-group/): Multi-segment meter with legend
+- [Mockup](/components/mockup/): Browser / window / phone frame
+- [NotificationPrefs](/components/notification-prefs/): A grid of events by channel
+- [NovelBox](/components/novel-box/): Visual-novel text box with speaker plate and typed line
+- [PaletteToggle](/components/palette-toggle/): Accent palette swatches
+- [Progress](/components/progress/): Bar, determinate or not
+- [ReadMore](/components/read-more/): Long text cut to some lines, with a button to show all
+- [RelativeTime](/components/relative-time/): Time ago, in your language, kept up to date
+- [Separator](/components/separator/): `&lt;hr&gt;` / vertical rule, optional label
+- [Skeleton](/components/skeleton/): Shimmer placeholder
+- [Skew](/components/skew/): Skewed container, counter-skews its children
+- [SlideTransition](/components/slide-transition/): Height transition for content that an if block shows or hides
+- [Spinner](/components/spinner/): Loading indicator (`role=status`)
+- [Spoiler](/components/spoiler/): Text hidden under a blur until a click shows it
+- [Swap](/components/swap/): Two-face toggle (icon swap)
+- [TagCloud](/components/tag-cloud/): Tags sized by weight
+- [Text](/components/text/): Typography helper
+- [ThemeToggle](/components/theme-toggle/): Light/dark switch or 3-way group
+- [Timeline](/components/timeline/): Vertical rail of dated events
+- [Watermark](/components/watermark/): Giant faint word behind a block
+- [WatermarkOverlay](/components/watermark-overlay/): Tiled text watermark over content
+
+## Forms
+
+- [AddressFields](/components/address-fields/): Address fields that follow the country
+- [ApiKeyField](/components/api-key-field/): A secret key with show, copy and make a new key
+- [ApprovalFlow](/components/approval-flow/): The steps of a request with approvers
+- [ArticleHeader](/components/article-header/): The top of an article
+- [AvailabilityGrid](/components/availability-grid/): A week of time cells, to mark when a person is free
+- [Calendar](/components/calendar/): Month grid
+- [CardInput](/components/card-input/): Card number with groups, brand, and Luhn check
+- [CascadeSelect](/components/cascade-select/): Nested options, one column per level
+- [Checkbox](/components/checkbox/): Native checkbox
+- [CodeBlock](/components/code-block/): Copy button, line highlight, tabs per file
+- [CodeTabs](/components/code-tabs/): One command in tabs for each package manager
+- [ColorPicker](/components/color-picker/): Native colour input + swatches
+- [ColorSwatches](/components/color-swatches/): A set of ready colors, to pick one
+- [Combobox](/components/combobox/): Searchable select
+- [Compare](/components/compare/): Before / after slider
+- [ContrastChecker](/components/contrast-checker/): Two colors in, the contrast ratio and WCAG levels out
+- [CountdownBanner](/components/countdown-banner/): A strip with the time left to an event
+- [CountUp](/components/count-up/): Numbers that roll to a new value
+- [CronInput](/components/cron-input/): A cron schedule, with the next run times
+- [Cropper](/components/cropper/): Crop and rotate an image, export the pixels
+- [DatePicker](/components/date-picker/): Calendar in a popover
+- [DateTimePicker](/components/date-time-picker/): A date and a time in one field
+- [DeliveryPicker](/components/delivery-picker/): A delivery day and time window with fees
+- [Diff](/components/diff/): Side-by-side and inline text diff
+- [DurationInput](/components/duration-input/): Time as h:mm:ss or 1h 30m, held in seconds
+- [Editor](/components/editor/): Rich text: skewed toolbar around a Tiptap editor
+- [EmojiPicker](/components/emoji-picker/): Search and pick an emoji
+- [EventCalendar](/components/event-calendar/): A month of events in a grid
+- [FacetFilter](/components/facet-filter/): Catalog filters with counts and a price range
+- [FeatureFlags](/components/feature-flags/): Flags with a switch and the rollout share
+- [Field](/components/field/): Constraint-API form + field wiring
+- [Fieldset](/components/fieldset/): Legend group, toggleable
+- [FileInput](/components/file-input/): Native file input with drop zone
+- [FilterBar](/components/filter-bar/): Filters as chips in a row
+- [FloatLabel](/components/float-label/): Floating / in-field label wrapper
+- [Form](/components/form/): Constraint-API form + field wiring
+- [Formula](/components/formula/): Typed calculation checked as you type
+- [Gantt](/components/gantt/): Bars on a time axis, draggable, with dependencies
+- [Gauge](/components/gauge/): Zoned meter: semi-circle or linear
+- [HabitTracker](/components/habit-tracker/): A grid of days for each habit, with the streak
+- [HeatmapCalendar](/components/heatmap-calendar/): Contribution-style grid, one square per day
+- [Hotspots](/components/hotspots/): Numbered pins on an image or diagram, with popovers
+- [IconPicker](/components/icon-picker/): A grid of your icons with a search
+- [IncidentTimeline](/components/incident-timeline/): The updates of an incident with states and times
+- [Inplace](/components/inplace/): Click-to-edit
+- [Input](/components/input/): Text-like input
+- [InputGroup](/components/input-group/): Shared surface: addons + any control
+- [InputMask](/components/input-mask/): Pattern-masked input (# A *)
+- [InputNumber](/components/input-number/): Number with ± steppers and Intl format
+- [InputOTP](/components/input-otp/): One-time code cells
+- [InputTags](/components/input-tags/): Free-text tags
+- [Kanban](/components/kanban/): Columns of cards, drag between columns, WIP limits
+- [KeyValueEditor](/components/key-value-editor/): Rows of key and value pairs to edit
+- [Knob](/components/knob/): Rotary dial on a native range input
+- [Label](/components/label/): `&lt;label&gt;` with required mark and hint
+- [Listbox](/components/listbox/): Single / multi select list, role=listbox
+- [Loupe](/components/loupe/): Magnifier over an image on hover or touch
+- [Markdown](/components/markdown/): Markdown text, safely rendered
+- [Marquee](/components/marquee/): Seamless scrolling ticker that pauses
+- [Masonry](/components/masonry/): Variable-height cards in columns
+- [Mention](/components/mention/): @ / # suggestions inside a textarea
+- [NodeGraph](/components/node-graph/): Draggable nodes and links on a pan/zoom canvas
+- [OpeningHours](/components/opening-hours/): The hours of each day, and Open now
+- [OrderHistory](/components/order-history/): Past orders with status and buy again
+- [OrderList](/components/order-list/): Drag / button / Alt+arrow reorder
+- [PaletteViewer](/components/palette-viewer/): The shades of each color with the contrast
+- [PasswordInput](/components/password-input/): Password with reveal toggle and meter
+- [PasswordMeter](/components/password-meter/): Strength meter from rules
+- [PermissionMatrix](/components/permission-matrix/): Roles by permissions as check boxes
+- [PhoneInput](/components/phone-input/): Country code select and phone number (E.164)
+- [PickList](/components/pick-list/): Two listboxes with transfer buttons
+- [PinPad](/components/pin-pad/): On-screen keypad for a PIN
+- [PresetRange](/components/preset-range/): A date range with presets next to a calendar
+- [QueryBuilder](/components/query-builder/): Filter rules in nested all and any groups
+- [QuotaUsage](/components/quota-usage/): The limits of a plan as bars, with the use in words
+- [RadialMenu](/components/radial-menu/): Press-and-hold or right-click radial menu
+- [Radio](/components/radio/): Native radios
+- [RadioGroup](/components/radio-group/): Native radios
+- [Range](/components/range/): Two-thumb range on native inputs
+- [RangeCalendar](/components/range-calendar/): Paint many days by dragging
+- [Rating](/components/rating/): Star rating on native radios
+- [RecurrencePicker](/components/recurrence-picker/): A rule that repeats, in one sentence
+- [RelatedArticles](/components/related-articles/): Articles to read next
+- [ReturnRequest](/components/return-request/): Pick items and a reason for a return
+- [Rsvp](/components/rsvp/): Going, maybe, or not going, with counts
+- [RuleBuilder](/components/rule-builder/): When, if, then automation rules
+- [Scheduler](/components/scheduler/): Day or week grid: drag to create, move and resize
+- [SeatPicker](/components/seat-picker/): A map of seats in rows, with prices by zone
+- [Select](/components/select/): Styled native `&lt;select&gt;`
+- [ShareBar](/components/share-bar/): Share with Web Share or copy the link
+- [ShortcutRecorder](/components/shortcut-recorder/): Press a key combo to record it
+- [ShortcutSheet](/components/shortcut-sheet/): Keyboard shortcuts in groups, with a search
+- [SignaturePad](/components/signature-pad/): Draw a signature on canvas
+- [Slider](/components/slider/): Native range
+- [SliderCaptcha](/components/slider-captcha/): Slide the piece into the gap: a human check
+- [SlotPicker](/components/slot-picker/): The free times of a day, as buttons to pick one
+- [Sortable](/components/sortable/): Drag-to-reorder list or grid, keyboard grab and move
+- [SplitView](/components/split-view/): Master / detail with a draggable divider
+- [StickyBoard](/components/sticky-board/): Sticky notes that you add, edit, color and move
+- [StoreLocator](/components/store-locator/): Stores by distance with hours and directions
+- [SwipeDeck](/components/swipe-deck/): Stack of cards to accept, reject or skip, with undo
+- [Switch](/components/switch/): `role=switch` toggle
+- [SystemStatus](/components/system-status/): The parts of a service with their state
+- [TaskList](/components/task-list/): Tasks with an assignee, a due date and subtasks
+- [Textarea](/components/textarea/): Auto-growing textarea
+- [Ticket](/components/ticket/): An event ticket with a tear line and a QR code
+- [TimePicker](/components/time-picker/): Native time input with quick picks
+- [Timer](/components/timer/): Countdown, stopwatch and interval timer
+- [TimezonePicker](/components/timezone-picker/): IANA time zone search with offsets
+- [Toggle](/components/toggle/): Pressed buttons
+- [ToggleGroup](/components/toggle-group/): Pressed buttons
+- [TreeSelect](/components/tree-select/): Tree in a popover, single or multiple
+- [TypeScale](/components/type-scale/): A specimen of the font sizes
+- [Uploader](/components/uploader/): Queue, progress, cancel — XHR or your own
+- [UptimeBar](/components/uptime-bar/): Status history, one segment per period
+- [VersionHistory](/components/version-history/): Saved versions with a restore button
+- [WebhookLog](/components/webhook-log/): Sent events with the status and a retry button
+
+## Layout & navigation
+
+- [Accordion](/components/accordion/): Collapsibles, one open at a time
+- [AccordionItem](/components/accordion-item/): Collapsibles, one open at a time
+- [Affix](/components/affix/): Sticky wrapper with an offset
+- [AnswerCompare](/components/answer-compare/): Two answers and a vote
+- [ApiEndpoint](/components/api-endpoint/): One endpoint of an API reference
+- [ApplicationStatus](/components/application-status/): Where a request is and what comes next
+- [ArtifactPanel](/components/artifact-panel/): A document the model writes, with versions
+- [AzIndex](/components/az-index/): A list by first letter with a jump bar
+- [Background](/components/background/): Tiled texture layer
+- [BottomTabs](/components/bottom-tabs/): Mobile bottom nav bar or floating dock
+- [Breadcrumb](/components/breadcrumb/): Trail
+- [BulkActionBar](/components/bulk-action-bar/): A bar of actions for the selected rows
+- [Card](/components/card/): Flat surface
+- [CheckAnswers](/components/check-answers/): Answers to review before you send
+- [Collapsible](/components/collapsible/): `&lt;details&gt;` based
+- [CommitList](/components/commit-list/): Commits by day with hashes and changes
+- [ContactForm](/components/contact-form/): A contact form with a clear result
+- [Container](/components/container/): Centred max-width box
+- [ContextChips](/components/context-chips/): Files and pages that go with a message
+- [DataTable](/components/data-table/): Table + sort/search/select/paginate
+- [DataView](/components/data-view/): List / grid with pagination
+- [DeferredContent](/components/deferred-content/): Render when scrolled into view
+- [DeployList](/components/deploy-list/): Deploys with state and rollback
+- [Dock](/components/dock/): Icon strip that swells under the pointer
+- [DocumentChecklist](/components/document-checklist/): Documents to send with their state
+- [EligibilityCheck](/components/eligibility-check/): Questions that lead to a result
+- [FeatureGrid](/components/feature-grid/): Product features with icons
+- [FileTree](/components/file-tree/): Files and folders from a flat list of paths
+- [Grid](/components/grid/): Responsive columns with token gap
+- [InfiniteCanvas](/components/infinite-canvas/): Pan and zoom surface for your own content
+- [JsonViewer](/components/json-viewer/): Any value as an open-and-close tree
+- [KnowledgeArticle](/components/knowledge-article/): A help article with contents and feedback
+- [List](/components/list/): Divided rows
+- [ListItem](/components/list-item/): Divided rows
+- [LogoCloud](/components/logo-cloud/): Customer logos in a calm grid
+- [LogViewer](/components/log-viewer/): A live log with colors, a filter, and follow
+- [MapPins](/components/map-pins/): Web map tiles with pins
+- [MeasureConverter](/components/measure-converter/): Length, mass, volume, and temperature
+- [Menubar](/components/menubar/): Bar of `BlessDropdownMenu`s
+- [NavigationMenu](/components/navigation-menu/): Horizontal nav with panels
+- [OrgChart](/components/org-chart/): Node tree with connectors
+- [Pagination](/components/pagination/): Page list
+- [Panel](/components/panel/): Titled box with actions, toggleable
+- [PlaceSearch](/components/place-search/): Search for places with distance
+- [PortfolioGrid](/components/portfolio-grid/): Work in a grid with filters
+- [PromptLibrary](/components/prompt-library/): Saved prompts with fill-in fields
+- [ReadingProgress](/components/reading-progress/): A thin bar that fills as the reader scrolls
+- [RequestInspector](/components/request-inspector/): One HTTP request and its response
+- [Resizable](/components/resizable/): Two-pane split
+- [RouteSteps](/components/route-steps/): The turns of a route
+- [RunTrace](/components/run-trace/): The steps of an agent run
+- [SavedForm](/components/saved-form/): A long form that keeps a draft
+- [ScrollArea](/components/scroll-area/): Thin scrollbar + fade
+- [ScrollTop](/components/scroll-top/): Back-to-top button past a threshold
+- [SearchResult](/components/search-result/): One search hit with marked words
+- [SearchResults](/components/search-results/): A results page with facets and pages
+- [Section](/components/section/): Titled block with giant skewed word
+- [SelectionToolbar](/components/selection-toolbar/): Actions above the selected text
+- [SidebarNav](/components/sidebar-nav/): Vertical nav list
+- [SpeedDial](/components/speed-dial/): FAB with fan-out actions
+- [SplitButton](/components/split-button/): Button with a menu half
+- [Spreadsheet](/components/spreadsheet/): A grid of cells to edit and paste into
+- [Stack](/components/stack/): Flex row / column with token gap
+- [Stage](/components/stage/): Page shell, sidebar → drawer under 800px
+- [Stepper](/components/stepper/): Steps header + panels + next / back
+- [Steps](/components/steps/): Stepper with done / current / upcoming
+- [Table](/components/table/): Typed table, stacks on mobile
+- [Tabs](/components/tabs/): ARIA tablist
+- [TeamGrid](/components/team-grid/): The people of a team
+- [Terminal](/components/terminal/): Shell output with a prompt and history
+- [Toc](/components/toc/): Table of contents with current heading
+- [TokenCost](/components/token-cost/): The tokens of a request and their cost
+- [Toolbar](/components/toolbar/): Start / center / end bar
+- [Tree](/components/tree/): Nested details tree, role=tree
+- [TreeTable](/components/tree-table/): Expandable rows on BlessTable
+- [VirtualScroller](/components/virtual-scroller/): Windowed list for long data
+- [Watermark](/components/watermark/): Giant faint word behind a block
+- [WeatherForecast](/components/weather-forecast/): Weather now and for the next days
+
+## Overlays
+
+- [AlertDialog](/components/alert-dialog/): Confirm dialog
+- [Coachmark](/components/coachmark/): Pulsing new-dot on one control, seen once
+- [Command](/components/command/): ⌘K palette
+- [Confetti](/components/confetti/): Canvas burst of paper, fired from code
+- [ConfirmPopup](/components/confirm-popup/): Confirm inside a popover
+- [ContextMenu](/components/context-menu/): Menu on right click
+- [DialogHost](/components/dialog-host/): Programmatic modals via useDialog()
+- [Drawer](/components/drawer/): Bottom sheet with swipe-to-close
+- [DropdownMenu](/components/dropdown-menu/): ARIA menu
+- [Gallery](/components/gallery/): Thumb grid + lightbox
+- [HoverCard](/components/hover-card/): Rich hover popover
+- [Lightbox](/components/lightbox/): One image from a list, in full, with zoom and swipe
+- [Modal](/components/modal/): Native `&lt;dialog&gt;`
+- [NotificationInbox](/components/notification-inbox/): Bell with a badge and a list of notices
+- [OnboardingChecklist](/components/onboarding-checklist/): First steps with progress that persists
+- [Popover](/components/popover/): Popover API panel
+- [Sheet](/components/sheet/): Side panel
+- [Splash](/components/splash/): First-visit overlay
+- [Toaster](/components/toaster/): Notifications
+- [Tooltip](/components/tooltip/): Hover/focus tip
+- [Tour](/components/tour/): Step-by-step spotlight walkthrough
+
+## Conversation
+
+- [Achievements](/components/achievements/): Badges that a user earns, with progress
+- [ActivityFeed](/components/activity-feed/): What people did, in groups by day
+- [AgentPlan](/components/agent-plan/): The steps of an agent, each with its state
+- [Assignment](/components/assignment/): Instructions, hand-in, and grade
+- [Attachment](/components/attachment/): File / image chip
+- [Bubble](/components/bubble/): Message bubble
+- [CallScreen](/components/call-screen/): Video tiles with call controls
+- [Certificate](/components/certificate/): A certificate of completion
+- [ChatHistory](/components/chat-history/): Past chats in groups by age
+- [ContactPicker](/components/contact-picker/): Search people and pick one or more
+- [ContextMeter](/components/context-meter/): How much of the context window the tokens use
+- [ConversationList](/components/conversation-list/): Chats with the last message and unread count
+- [CourseCard](/components/course-card/): A course with its facts and progress
+- [EmailComposer](/components/email-composer/): To, Cc, subject, and message fields
+- [EmailView](/components/email-view/): An email with sender, recipients, attachments
+- [FileBrowser](/components/file-browser/): Files of a folder as a grid or a list
+- [Flashcards](/components/flashcards/): Cards with a question and an answer
+- [FollowButton](/components/follow-button/): Follow with the count of followers
+- [ForumTopics](/components/forum-topics/): Forum topics with replies and the last post
+- [Gradebook](/components/gradebook/): Scores by student and assignment
+- [GroupCard](/components/group-card/): A group with a cover and a join button
+- [Leaderboard](/components/leaderboard/): Ranked rows with the place, the move and the score
+- [LessonPath](/components/lesson-path/): The lessons of a course as a path
+- [LessonVideo](/components/lesson-video/): A video with notes in time
+- [MarginComments](/components/margin-comments/): Comments next to the parts of a text
+- [Marker](/components/marker/): Inline status / note / separator / row
+- [Message](/components/message/): Avatar + header + content + footer row
+- [MessageFeedback](/components/message-feedback/): Good, bad, copy and retry under a reply
+- [MessageScroller](/components/message-scroller/): Chat viewport
+- [MindMap](/components/mind-map/): A central idea with branches
+- [ModelPicker](/components/model-picker/): A select for a model, with notes and marks
+- [Poll](/components/poll/): One-question vote with results
+- [PostComposer](/components/post-composer/): Write a post with images and a poll
+- [PresenceCursors](/components/presence-cursors/): Live pointers of other people over an area
+- [ProfileCard](/components/profile-card/): A person with a cover, a bio, counts and follow
+- [PromptInput](/components/prompt-input/): The text box of a chat with an assistant
+- [Questionnaire](/components/questionnaire/): Multi-step single/multiple/freeform
+- [Quiz](/components/quiz/): Questions with choices, a check and a score
+- [Reactions](/components/reactions/): Emoji reactions with counts under a post
+- [ReadReceipt](/components/read-receipt/): Sent, delivered, and read marks
+- [Reasoning](/components/reasoning/): The thinking of a model, in a panel that folds
+- [ReportDialog](/components/report-dialog/): Report a post or a person
+- [ReviewSummary](/components/review-summary/): The average stars and a bar for each level
+- [RoomBooking](/components/room-booking/): Rooms and free times for a day
+- [ShareAccess](/components/share-access/): Who can open a file, and how
+- [Sources](/components/sources/): The sources of a reply, with numbered marks
+- [Stories](/components/stories/): Story rings and a timed viewer
+- [StreamingText](/components/streaming-text/): Text that comes in part by part, with a caret
+- [Suggestions](/components/suggestions/): Ready prompts as a row of chips
+- [Thread](/components/thread/): Nested comment thread
+- [TimeTracker](/components/time-tracker/): Timer and time entries by day
+- [ToolCall](/components/tool-call/): One step of an assistant, with its input and output
+- [TrendList](/components/trend-list/): Topics people talk about now
+- [TypingIndicator](/components/typing-indicator/): Who is typing now
+- [VoiceInput](/components/voice-input/): A microphone button that turns speech into text
+
+## Chart
+
+- [AppointmentCard](/components/appointment-card/): A visit with the doctor, place, and time
+- [AuditLog](/components/audit-log/): Who changed what, with old and new values
+- [BalanceCard](/components/balance-card/): An account balance with the change
+- [BarChart](/components/bar-chart/): Bars for categories, side by side or stacked
+- [BatteryLevel](/components/battery-level/): Battery charge with charging and low
+- [Beeswarm](/components/beeswarm/): Each value as a dot on one axis, with no overlap
+- [BillOfMaterials](/components/bill-of-materials/): A tree of parts with quantities
+- [BodyMap](/components/body-map/): A body outline to point at pain
+- [BoxPlot](/components/box-plot/): The spread of values in groups
+- [BudgetBars](/components/budget-bars/): Spending against the plan by category
+- [BulletChart](/components/bullet-chart/): One value against a target and bands, in one thin bar
+- [BumpChart](/components/bump-chart/): The rank of each item over time
+- [Candlestick](/components/candlestick/): Open, high, low and close of each period
+- [CartDrawer](/components/cart-drawer/): The cart in a side panel with checkout
+- [Chart](/components/chart/): Themed frame for any [Unovis](https://unovis.dev) chart
+- [ChordDiagram](/components/chord-diagram/): Groups around a circle with ribbons for flows
+- [ComparisonTable](/components/comparison-table/): Features by plan, with checks and values
+- [ControlChart](/components/control-chart/): Measures over time with control limits
+- [CouponInput](/components/coupon-input/): A field for a code, then the saving
+- [CsvImport](/components/csv-import/): Import a CSV with column matching
+- [CurrencyConverter](/components/currency-converter/): Convert an amount between currencies
+- [Descriptions](/components/descriptions/): Label and value pairs for a detail page
+- [DeviceTile](/components/device-tile/): A device with a switch and a reading
+- [DocumentStatus](/components/document-status/): The states of a document with the next step
+- [DonutChart](/components/donut-chart/): Parts of one whole, as a ring or a pie
+- [DowntimePicker](/components/downtime-picker/): The reason for a stop, with big buttons
+- [Dumbbell](/components/dumbbell/): Two values for each row, joined by a line
+- [FaqSearch](/components/faq-search/): Questions and answers with a search
+- [FloorPlan](/components/floor-plan/): Rooms of a home with their devices
+- [Funnel](/components/funnel/): Stages with the share that is left at each step
+- [Heatmap](/components/heatmap/): A grid of rows and columns, colored by value
+- [Histogram](/components/histogram/): Raw values in round bins, as bars
+- [Invoice](/components/invoice/): An invoice with lines, tax, and totals
+- [JournalEntry](/components/journal-entry/): Debit and credit lines that must balance
+- [LineChart](/components/line-chart/): Lines or areas over a number or a date axis
+- [LineItemEditor](/components/line-item-editor/): Rows of products with totals
+- [Lollipop](/components/lollipop/): A thin stick with a dot for each category
+- [MachineBoard](/components/machine-board/): Machines with their state and time
+- [Marimekko](/components/marimekko/): Bars whose width and height both show a share
+- [MedicationSchedule](/components/medication-schedule/): Doses for the day to mark as taken
+- [NewsletterSignup](/components/newsletter-signup/): An email field and a button, with a thank-you
+- [OeeGauge](/components/oee-gauge/): OEE from availability, performance, quality
+- [OrderBook](/components/order-book/): Bids and asks with depth and spread
+- [OrderSummary](/components/order-summary/): The lines of an order, then the sums and the total
+- [ParallelCoordinates](/components/parallel-coordinates/): Each item as a line across several axes
+- [Pareto](/components/pareto/): Bars from high to low, with the running share
+- [PaymentSchedule](/components/payment-schedule/): The payments of a loan, month by month
+- [Payslip](/components/payslip/): Pay of a period with the net pay
+- [PickingList](/components/picking-list/): Items to pick with a scan to confirm
+- [Pictogram](/components/pictogram/): A count as rows of icons
+- [Price](/components/price/): A price with a sale and a unit price
+- [PriceTicker](/components/price-ticker/): Prices that scroll, with the change
+- [PricingTable](/components/pricing-table/): Plans side by side, with a monthly or yearly switch
+- [ProductCard](/components/product-card/): A product with image, price, rating, add
+- [ProductionCounter](/components/production-counter/): Good and scrap counts with big buttons
+- [Pyramid](/components/pyramid/): Back-to-back bars for two groups on each row
+- [QrCode](/components/qr-code/): QR code SVG from a module matrix (uqr)
+- [QualityCheck](/components/quality-check/): Pass or fail checks and measures with limits
+- [Radar](/components/radar/): Spider chart: one shape per series
+- [RadialBar](/components/radial-bar/): Rings that fill to a share, one for each goal
+- [RangeChart](/components/range-chart/): Floating bars from a low to a high value
+- [RecordHeader](/components/record-header/): The top of a record page
+- [RoseChart](/components/rose-chart/): Wedges of equal angle whose size is the value
+- [Sankey](/components/sankey/): Flows between steps, as bands
+- [ScatterChart](/components/scatter-chart/): Points on two number axes, or bubbles with a size
+- [SceneButtons](/components/scene-buttons/): Buttons that set many devices at once
+- [ShiftHandover](/components/shift-handover/): Notes from one shift to the next
+- [ShipmentTracker](/components/shipment-tracker/): The steps of a delivery, with the latest update
+- [SkuField](/components/sku-field/): A barcode or SKU field for scanners
+- [SlaTimer](/components/sla-timer/): Time left to answer, with a breach state
+- [SleepChart](/components/sleep-chart/): The stages of sleep across a night
+- [SlopeChart](/components/slope-chart/): Two columns with a line for each item
+- [SmallMultiples](/components/small-multiples/): A grid of small line charts on one scale
+- [Sparkline](/components/sparkline/): Tiny inline line, bar and win/loss chart
+- [Stat](/components/stat/): KPI tile: value, change, and trend
+- [StockLevels](/components/stock-levels/): Stock with a reorder point and low state
+- [Streamgraph](/components/streamgraph/): Stacked areas around a center line
+- [Sunburst](/components/sunburst/): A tree of parts as rings around a center
+- [Testimonials](/components/testimonials/): Quotes with a name, a role and stars
+- [Thermostat](/components/thermostat/): A dial for the target temperature
+- [TicketView](/components/ticket-view/): A help desk ticket with a reply box
+- [TransactionList](/components/transaction-list/): Payments grouped by day with totals
+- [Treemap](/components/treemap/): Part-to-whole rectangles with drill-down
+- [UnitConverter](/components/unit-converter/): Convert between units such as boxes and pieces
+- [VariantPicker](/components/variant-picker/): The options of a product, with sold-out values
+- [Venn](/components/venn/): Two or three circles that overlap
+- [VitalsPanel](/components/vitals-panel/): Body readings with the normal range
+- [Waffle](/components/waffle/): Parts of a whole as a grid of 100 squares
+- [WaterfallChart](/components/waterfall-chart/): How a value goes up and down, step by step
+- [WishlistButton](/components/wishlist-button/): A heart that saves a product
+- [WorkInstructions](/components/work-instructions/): The steps of a job with pictures
+- [WorkOrderCard](/components/work-order-card/): A work order with progress and state
+- [WorkoutLog](/components/workout-log/): Sets with weight and reps, and last time
+
+## Mobile
+
+- [ActionSheet](/components/action-sheet/): Action list in a bottom drawer
+- [InfiniteScroll](/components/infinite-scroll/): Load more at the end
+- [Layout](/components/layout/): App shell: header, footer, drawers, safe areas
+- [PullToRefresh](/components/pull-to-refresh/): Drag down to reload
+- [SlideItem](/components/slide-item/): Swipe a row to reveal actions
+- [TabPanels](/components/tab-panels/): Swipeable panel pager
+
+## Media
+
+- [Annotator](/components/annotator/): Draw boxes and pins on an image
+- [AudioPlayer](/components/audio-player/): Track list player
+- [AudioRecorder](/components/audio-recorder/): Record from the microphone, with a preview
+- [CameraCapture](/components/camera-capture/): Take a photo with the camera, in the page
+- [Carousel](/components/carousel/): Scroll-snap slider
+- [ChapterList](/components/chapter-list/): The chapters of an episode, with the current one
+- [ContinueWatching](/components/continue-watching/): Where you stopped, with a remove button
+- [EpisodeList](/components/episode-list/): Episodes with length, summary, and progress
+- [Figure](/components/figure/): An image with a caption and a credit
+- [Img](/components/img/): Lazy image with ratio, placeholder, error
+- [LiveBlog](/components/live-blog/): Timed updates with a new-updates button
+- [Lyrics](/components/lyrics/): Song lines that follow the playback
+- [MiniPlayer](/components/mini-player/): A small player with the controls
+- [Parallax](/components/parallax/): Background that scrolls slower
+- [Paywall](/components/paywall/): The end of a free preview with plans
+- [PlayQueue](/components/play-queue/): The next tracks in order
+- [PosterRow](/components/poster-row/): A row of posters that scrolls
+- [PullQuote](/components/pull-quote/): A big quote with the speaker
+- [Transcript](/components/transcript/): Lines of text that follow the media time
+- [Video](/components/video/): Responsive embed or native video
+- [Waveform](/components/waveform/): Audio peaks that you click or key to seek
+- [WorldClock](/components/world-clock/): The time now in several time zones

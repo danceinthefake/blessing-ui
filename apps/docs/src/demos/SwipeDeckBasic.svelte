@@ -9,7 +9,7 @@ interface Pitch {
 let deck = $state<Pitch[]>([
   { id: 1, title: "Dark theme for the docs", note: "Already in. Ship a screenshot." },
   { id: 2, title: "Ten more blocks", note: "Pricing tables, a calendar page, a kanban page." },
-  { id: 3, title: "A native-app wrapper", note: "Out of scope for a Vue library." },
+  { id: 3, title: "A native-app wrapper", note: "Out of scope for a Svelte library." },
   { id: 4, title: "Per-component CSS bundles", note: "Done in 0.1.0." },
 ]);
 let log = $state<string[]>([]);

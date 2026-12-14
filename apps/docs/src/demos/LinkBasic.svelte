@@ -4,7 +4,7 @@ import { BlessLink, BlessText } from "blessing-ui";
 
 <BlessText as="p">
     Read the <BlessLink href="/guide/install">install guide</BlessLink>, or the
-    <BlessLink href="https://vuejs.org/guide/introduction.html" external>Vue guide</BlessLink>
+    <BlessLink href="https://svelte.dev/docs/svelte/overview" external>Svelte docs</BlessLink>
     first.
   </BlessText><BlessText as="p" size="sm" muted>
     Photo by a friend. <BlessLink href="/design/credits" muted>Credits</BlessLink></BlessText>

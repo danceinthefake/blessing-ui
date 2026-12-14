@@ -1,0 +1,62 @@
+---
+title: Blocks
+description: Finished sections that you copy into your app as source.
+sidebar:
+  label: Overview
+  order: 0
+---
+
+import BlockCards from "../../../components/BlockCards.astro";
+
+A block is a finished section, for example a news list, a schedule table, or a sign-in form. Blessing components build it. It ships as source that you copy into your project. It is not a package that you import.
+
+Run `npx blessing-ui add <block>` to copy the folder into `src/features/`. A SvelteKit app uses `src/lib/features/`. You can also copy the folder by hand. Then rename what you like, and point its data at your backend. If the block has an offline `api.ts`, replace it with your adapter. If not, the arrays at the top of `index.svelte` hold the data.
+
+Each block follows one contract:
+
+- `index.svelte`: the block. It imports only from `blessing-ui` and its own folder.
+- `parts/`: sub-components, for a block that outgrows one file.
+- `use<Name>.svelte.ts`: state and behavior, as a plain Svelte rune.
+- `domain.ts` and `api.ts`: types, pure helpers, and a port with an offline mock.
+
+Nothing crosses block folders. If you delete one block, the others still build.
+
+:::tip[Two kinds]
+The Official site blocks are the sections of the front page of an anime official site. Blessing was drawn for these shapes. The other groups are product screens. Accounts and admin, People and messages, Work, Money, and Everyday cover each kind of site on the [site types](/design/site-types/) page. Site frame has the header and the footer that go around the pages of any site. Shop has a product page and a checkout. Marketing has a landing page.
+:::
+
+## Official site
+
+<BlockCards group="Official site" />
+
+## Accounts and admin
+
+<BlockCards group="Accounts and admin" />
+
+## People and messages
+
+<BlockCards group="People and messages" />
+
+## Work
+
+<BlockCards group="Work" />
+
+## Money
+
+<BlockCards group="Money" />
+
+## Everyday
+
+<BlockCards group="Everyday" />
+
+## Site frame
+
+<BlockCards group="Site frame" />
+
+## Shop
+
+<BlockCards group="Shop" />
+
+## Marketing
+
+<BlockCards group="Marketing" />

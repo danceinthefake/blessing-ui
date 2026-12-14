@@ -13,7 +13,7 @@ const scrollSpy = useScrollSpy(
 </script>
 
 <div class="row" style="align-items: flex-start"><BlessSidebarNav items={sections.map((s) => ({ label: s.label, href: `#${s.id}` }))} active={`#${scrollSpy.active}`} style="position: sticky; top: 80px; min-width: 120px" /><div class="col" style="max-width: none">{#each sections as s (s.id)}
-<section id={s.id} style="\n          min-height: 260px;\n          padding: 12px;\n          background: var(--bless-color-surface);\n          scroll-margin-top: 80px;\n        "><b>{s.label}</b> — scroll the page; the nav follows.
+<section id={s.id} style="min-height: 260px; padding: 12px; background: var(--bless-color-surface); scroll-margin-top: 80px;"><b>{s.label}</b> — scroll the page; the nav follows.
       </section>
 {/each}
 </div></div>

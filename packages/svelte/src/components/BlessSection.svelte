@@ -9,7 +9,7 @@
     headingLevel?: 1 | 2 | 3 | 4;
     /**
      * `label` (default): small bold uppercase title + pale skewed watermark — the TV site.
-     * `hanging`: one big tracked title hung off the bottom edge of the `#band` slot, with
+     * `hanging`: one big tracked title hung off the bottom edge of the `band` snippet, with
      * `subtitle` under it — the film site. No watermark.
      */
     headline?: "label" | "hanging";
@@ -17,7 +17,7 @@
     subtitle?: string;
     class?: string;
     band?: Snippet;
-    /** named title slot */
+    /** a snippet for the title, in place of the `title` text */
     titleSlot?: Snippet;
     children?: Snippet;
     [key: string]: unknown;

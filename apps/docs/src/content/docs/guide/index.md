@@ -4,12 +4,10 @@ title: "Guide"
 
 Install the library, give it your colors, and learn the rules that every part follows.
 
-
 ## Start
 
 - [Install](/guide/install)
 - [Bundle size](/guide/sizes)
-
 
 ## Theming
 
@@ -22,13 +20,11 @@ Install the library, give it your colors, and learn the rules that every part fo
 - [Right-to-left](/guide/rtl)
 - [Translating](/guide/translating)
 
-
 ## Building
 
 - [Conventions](/guide/conventions)
 
-
-## Composables
+## Runes
 
 - [Scroll spy](/guide/scroll-spy)
 - [Animate on scroll](/guide/animate-on-scroll)

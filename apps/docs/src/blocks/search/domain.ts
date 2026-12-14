@@ -1,4 +1,4 @@
-// Types and pure rules of a search. No Vue here.
+// Types and pure rules of a search. No Svelte here.
 export interface Doc {
   id: string;
   title: string;

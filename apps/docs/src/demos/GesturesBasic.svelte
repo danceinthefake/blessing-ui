@@ -13,7 +13,7 @@ let pan = $state<HTMLElement>();
 let pos = $state({ x: 0, y: 0 });
 let dragging = $state(false);
 let from = { x: 0, y: 0 };
-usePan(pan, ({ dx, dy, phase }) => {
+usePan(() => pan, ({ dx, dy, phase }) => {
   if (phase === "start") ((from = { ...pos }), (dragging = true));
   if (phase === "move") pos = { x: from.x + dx, y: from.y + dy };
   if (phase === "end" || phase === "cancel") dragging = false;
@@ -33,22 +33,22 @@ function nudge(e: KeyboardEvent) {
 
 // swipe: fires once on release
 let strip = $state<HTMLElement>();
-const swipe = useSwipe(strip, () => {}, { threshold: 40, axis: "x" });
+const swipe = useSwipe(() => strip, () => {}, { threshold: 40, axis: "x" });
 
 // long press: hold 500ms without moving
 let hold = $state<HTMLElement>();
 let held = $state(0);
-const longPress = useLongPress(hold, () => held++, { ms: 500 });
+const longPress = useLongPress(() => hold, () => held++, { ms: 500 });
 
 // touch repeat: ± steppers
 let plus = $state<HTMLElement>();
 let minus = $state<HTMLElement>();
 let count = $state(0);
-useTouchRepeat(plus, () => count++);
-useTouchRepeat(minus, () => count--);
+useTouchRepeat(() => plus, () => count++);
+useTouchRepeat(() => minus, () => count--);
 </script>
 
-<div class="g"><div class="g__row"><div class="g__pad"><div bind:this={pan} class="g__plate bless-lean" class:g__plate--dragging={dragging} style:translate={`${pos.x}px ${pos.y}px`} tabindex="0" role="img" aria-label="Draggable plate — arrow keys move it" onkeydown={nudge}><span>drag</span></div></div><BlessText size="xs" muted>usePan — {Math.round(pos.x)}, {Math.round(pos.y)}</BlessText></div><div class="g__row"><div bind:this={strip} class="g__strip">swipe ← →</div><BlessText size="xs" muted>useSwipe — {swipe.direction ?? "…"}</BlessText></div><div class="g__row"><!-- refs on Bless components are instances; the composables want an element --><span bind:this={hold} class="g__wrap"><BlessButton>{longPress.pressing ? "holding…" : "hold me"}</BlessButton></span><BlessText size="xs" muted>useLongPress — {held}×</BlessText></div><div class="g__row"><div class="row" style="gap: 4px"><span bind:this={minus} class="g__wrap"><BlessButton size="sm" variant="outline" aria-label="Decrease">−</BlessButton></span><BlessText weight="bold" style="min-width: 2.5em; text-align: center">{count}</BlessText><span bind:this={plus} class="g__wrap"><BlessButton size="sm" variant="outline" aria-label="Increase">+</BlessButton></span></div><BlessText size="xs" muted>useTouchRepeat — hold a button</BlessText></div></div>
+<div class="g"><div class="g__row"><div class="g__pad"><div bind:this={pan} class="g__plate bless-lean" class:g__plate--dragging={dragging} style:translate={`${pos.x}px ${pos.y}px`} tabindex="0" role="img" aria-label="Draggable plate — arrow keys move it" onkeydown={nudge}><span>drag</span></div></div><BlessText size="xs" muted>usePan — {Math.round(pos.x)}, {Math.round(pos.y)}</BlessText></div><div class="g__row"><div bind:this={strip} class="g__strip">swipe ← →</div><BlessText size="xs" muted>useSwipe — {swipe.direction ?? "…"}</BlessText></div><div class="g__row"><!-- bind:this on a Bless component gives the instance; the runes want an element --><span bind:this={hold} class="g__wrap"><BlessButton>{longPress.pressing ? "holding…" : "hold me"}</BlessButton></span><BlessText size="xs" muted>useLongPress — {held}×</BlessText></div><div class="g__row"><div class="row" style="gap: 4px"><span bind:this={minus} class="g__wrap"><BlessButton size="sm" variant="outline" aria-label="Decrease">−</BlessButton></span><BlessText weight="bold" style="min-width: 2.5em; text-align: center">{count}</BlessText><span bind:this={plus} class="g__wrap"><BlessButton size="sm" variant="outline" aria-label="Increase">+</BlessButton></span></div><BlessText size="xs" muted>useTouchRepeat — hold a button</BlessText></div></div>
 
 <style>
 .g {

@@ -1,4 +1,4 @@
-// Types and pure rules of a booking. No Vue here.
+// Types and pure rules of a booking. No Svelte here.
 export interface Service {
   id: string;
   name: string;

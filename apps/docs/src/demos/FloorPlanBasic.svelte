@@ -25,7 +25,7 @@ const set = (id: string, on: boolean) => {
 </script>
 
 <BlessFloorPlan bind:value={open} rooms={rooms} devices={devices} style="max-width: 560px">{#snippet room({ room, devices: list })}
-<h4 style="margin: 0 0 8px">{room.name}</h4><div style="\n          display: grid;\n          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n          gap: 8px;\n        ">{#each list as d (d.id)}
+<h4 style="margin: 0 0 8px">{room.name}</h4><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px;">{#each list as d (d.id)}
 <BlessDeviceTile value={!!d.on} name={d.name} icon={d.icon} />
 {/each}
 </div>{/snippet}

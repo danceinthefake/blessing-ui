@@ -1,6 +1,6 @@
 ---
 title: "Skew"
-description: "Skewed container, counter-skews its slot"
+description: "Skewed container, counter-skews its children"
 ---
 
 import Demo from "../../../components/Demo.astro";
@@ -8,7 +8,7 @@ import PropsTable from "../../../components/PropsTable.astro";
 import SkewBasic from "../../../demos/SkewBasic.svelte";
 import SkewBasicSrc from "../../../demos/SkewBasic.svelte?raw";
 
-<p class="bless-lead">Skewed container, counter-skews its slot</p>
+<p class="bless-lead">Skewed container, counter-skews its children</p>
 
 <Demo title="Basic" code={SkewBasicSrc}>
   <SkewBasic client:only="svelte" />

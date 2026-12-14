@@ -37,6 +37,14 @@
 - Copy buttons: when the browser refuses the older copy command, no hidden field stays on the page.
 - Docs: the prompt library page shows the field syntax `{{name}}`. Before, the name was missing from the text.
 - Docs: the API tables of `BlessDataTable` and `BlessQuiz` show all props, slots, events, and labels.
+- `blessing-ui`: the package exports `contrastRatio`, `hexToRgb`, `luminance`, and `wcagLevels` again. The Svelte port had lost them.
+- `blessing-ui`: the package contains its README and LICENSE files.
+- Docs: the guide pages, the design language page, and their Indonesian copies show their live demos and Svelte code again. The code uses runes, snippets, and callback props, not the Vue API.
+- Docs: the Indonesian install page describes the Svelte package. Before, it described the Vue package and the Nuxt module.
+- Docs: the theme maker and the bundle size pages work. The bundle size table comes from the packed Svelte package.
+- Docs: links between pages and to headings work. Before, 803 relative links went to pages that do not exist.
+- Docs: the `/components/` and `/blocks/` overview pages are back, and the social preview card says "Svelte 5 component library".
+- Docs: demos keep their first style rule. Before, a literal `\n` in a `style` attribute made the browser drop it.
 
 ## 0.14.0 — 2026-11-28
 

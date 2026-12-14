@@ -1,4 +1,4 @@
-// Types and pure rules of past orders. No Vue here.
+// Types and pure rules of past orders. No Svelte here.
 export interface Item {
   id: string;
   name: string;
