@@ -18,7 +18,7 @@
     "format": "oxfmt .",
     "release": "node scripts/release.mjs",
     "docs:dev": "pnpm --filter docs dev",
-    "docs:build": "pnpm --filter docs meta && pnpm --filter docs blocks && pnpm --filter docs build",
+    "docs:build": "pnpm --filter blessing-ui build && pnpm --filter docs meta && pnpm --filter docs blocks && pnpm --filter docs build",
     "docs:preview": "pnpm --filter docs exec astro preview --port 4173",
     "docs:meta": "pnpm --filter docs meta",
     "docs:pages": "pnpm --filter docs pages",

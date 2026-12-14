@@ -149,6 +149,7 @@ jobs:
           cd ../base
           pnpm install --frozen-lockfile
           if [ -f apps/docs/astro.config.mjs ]; then
+            pnpm --filter blessing-ui build
             pnpm --filter docs build
           else
             pnpm docs:build
