@@ -1,6 +1,6 @@
 // Cut a blessing-ui release in one command:
 //   pnpm release [patch|minor|major|prerelease|X.Y.Z[-pre]] [--dry-run] [--push] [--skip-checks]
-// From a prerelease, the default is the next prerelease (1.0.0-alpha.0 -> 1.0.0-alpha.1).
+// From a prerelease, the default is the next prerelease (0.15.0-rc.0 -> 0.15.0-rc.1).
 // Validates git state & CHANGELOG.md, runs test/build/consumer checks (updating sizes.json),
 // bumps packages/svelte/package.json, promotes "## Unreleased", commits `chore: release X.Y.Z`, and tags `vX.Y.Z`.
 import { execFileSync } from "node:child_process";

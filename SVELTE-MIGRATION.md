@@ -515,7 +515,7 @@ Every wave exits only when `svelte-check`, Vitest unit tests, `ssr.test.ts`, `la
 Both architectural choices are locked before Phase 0 starts:
 
 1. **CSS delivery:** `packages/svelte` uses external plain BEM `.css` files shared in `packages/core/src/styles/`. Each component imports its own `.css` file for tree-shaking while keeping `(0, 1, 0)` specificity and cross-component selectors intact.
-2. **npm package naming:** `packages/svelte` publishes under the unscoped `blessing-ui` package name (`v1.0.0`) with zero runtime dependency on an external `@blessing-ui/core` npm package (`packages/core` stays `"private": true` in the monorepo and its compiled helpers, tokens, and CSS ship inside `packages/svelte/dist/`). `packages/vue` stays frozen in the monorepo as `@blessing-ui/vue` alongside the git tag `vue-v0.14-frozen`.
+2. **npm package naming:** `packages/svelte` publishes under the unscoped `blessing-ui` package name with zero runtime dependency on an external `@blessing-ui/core` npm package (`packages/core` stays `"private": true` in the monorepo and its compiled helpers, tokens, and CSS ship inside `packages/svelte/dist/`). `packages/vue` stays frozen in the monorepo as `@blessing-ui/vue` alongside the git tag `vue-v0.14-frozen`. The version stays below 1.0.0 while the library is in active development, so the first Svelte release is 0.15.0 (decided 2026-12-15).
 
 <a id="proof-plan"></a>
 
