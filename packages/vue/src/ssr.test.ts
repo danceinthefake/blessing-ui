@@ -10,12 +10,12 @@ import { createSSRApp, type Component } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-// left out: they pull in vitepress itself (LayoutFull, StageFull, ThemeMaker) or ProseMirror, which needs a
-// real DOM to build its document (Editor), and AudioPlayerBasic builds a WAV Blob that jsdom can't
-const demos = import.meta.glob<Component>(
-  ["../../../docs/demos/*.vue", "!../../../docs/demos/{Audio,Editor,LayoutFull,StageFull,ThemeMaker}*.vue"],
-  { eager: true, import: "default" },
-);
+// left out: ProseMirror needs a real DOM to build its document (Editor), and AudioPlayerBasic builds
+// a WAV Blob that jsdom can't
+const demos = import.meta.glob<Component>(["../demos/*.vue", "!../demos/{Audio,Editor}*.vue"], {
+  eager: true,
+  import: "default",
+});
 
 // jsdom has no ResizeObserver / IntersectionObserver; components only construct them after mount
 for (const name of ["ResizeObserver", "IntersectionObserver"] as const)

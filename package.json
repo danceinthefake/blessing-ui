@@ -30,24 +30,14 @@
     "e2e:consumer:vue": "pnpm build:vue && node e2e/consumer/check.mjs"
   },
   "devDependencies": {
-    "@tiptap/pm": "^3.33.1",
-    "@tiptap/starter-kit": "^3.33.1",
-    "@tiptap/vue-3": "^3.33.1",
     "@types/node": "^26.6.6",
-    "@unovis/ts": "^1.8.1",
-    "@unovis/vue": "^1.8.1",
     "axe-core": "^4.14.0",
-    "marked": "^18.2.0",
     "oxfmt": "^0.78.0",
     "pixelmatch": "^8.0.0",
     "playwright": "^1.65.0",
     "pngjs": "^7.0.0",
     "typescript": "^6.0.3",
-    "uqr": "^0.1.3",
-    "vitepress": "^1.6.4",
-    "vitest": "^5.1.0",
-    "vue": "^3.5.45",
-    "vue-component-meta": "^3.3.14"
+    "vitest": "^5.1.0"
   },
   "engines": {
     "node": ">=26"

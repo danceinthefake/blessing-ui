@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/public/logo.svg" width="96" height="96" alt="">
+  <img src="apps/docs/public/logo.svg" width="96" height="96" alt="">
 </p>
 
 # Blessing UI

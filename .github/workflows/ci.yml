@@ -148,20 +148,12 @@ jobs:
           git worktree add ../base "$base"
           cd ../base
           pnpm install --frozen-lockfile
-          if [ -f apps/docs/astro.config.mjs ]; then
-            pnpm --filter blessing-ui build
-            pnpm --filter docs build
-          else
-            pnpm docs:build
-          fi
+          pnpm --filter blessing-ui build
+          pnpm --filter docs build
       - name: compare
         run: |
           pnpm --filter docs exec astro preview --port 4173 &
-          if [ -f ../base/apps/docs/astro.config.mjs ]; then
-            (cd ../base && pnpm --filter docs exec astro preview --port 4174) &
-          else
-            (cd ../base && pnpm exec vitepress preview docs --port 4174) &
-          fi
+          (cd ../base && pnpm --filter docs exec astro preview --port 4174) &
           sleep 5
           node e2e/visual.mjs http://localhost:4174 http://localhost:4173 visual-out
       - uses: actions/upload-artifact@v7

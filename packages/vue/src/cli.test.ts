@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { afterEach, expect, it } from "vitest";
 import { add } from "../bin/blessing-ui.mjs";
 
-const from = resolve(__dirname, "../../../docs/blocks");
+const from = resolve(__dirname, "../blocks");
 let dir = "";
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 const fresh = () => (dir = mkdtempSync(join(tmpdir(), "bless-add-")));

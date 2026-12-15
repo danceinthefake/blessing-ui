@@ -2,8 +2,6 @@ node_modules
 dist
 .svelte-kit
 .vitest
-docs/.vitepress/dist
-docs/.vitepress/cache
 apps/docs/dist
 apps/docs/.astro
 e2e/consumer/node_modules
