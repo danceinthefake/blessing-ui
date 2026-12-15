@@ -13,6 +13,8 @@ pnpm add blessing-ui
 
 Paket ini butuh Svelte 5.25 atau yang lebih baru.
 
+Jika kamu memakai Vue, pasang `blessing-ui@^0.14`. Mulai 0.15, paket ini hanya untuk Svelte.
+
 ## Komponen pertama
 
 ```svelte

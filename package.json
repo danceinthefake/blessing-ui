@@ -26,8 +26,7 @@
     "docs:shots": "pnpm --filter docs shots",
     "e2e": "node e2e/sweep.mjs chromium,firefox,webkit && node e2e/axe.mjs && node e2e/motion.mjs && node e2e/interact.mjs chromium && node e2e/interact.mjs firefox && node e2e/interact.mjs webkit && node e2e/blocks.mjs chromium && node e2e/blocks.mjs firefox && node e2e/blocks.mjs webkit",
     "e2e:changed": "node e2e/changed.mjs",
-    "e2e:consumer": "pnpm --filter blessing-ui build && node e2e/consumer-svelte/check.mjs",
-    "e2e:consumer:vue": "pnpm build:vue && node e2e/consumer/check.mjs"
+    "e2e:consumer": "pnpm --filter blessing-ui build && node e2e/consumer-svelte/check.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

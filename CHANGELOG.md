@@ -2,10 +2,15 @@
 
 ## Unreleased
 
+### Breaking
+
+- `blessing-ui` is a Svelte 5 package from this version. It needs Svelte 5.25 or later, and it does not work in a Vue app.
+- If you use Vue, stay on 0.14: `pnpm add blessing-ui@^0.14`. The Vue library gets no new versions on npm.
+
 ### Added
 
 - Svelte 5 is the primary library in `packages/svelte`. The npm name stays `blessing-ui`.
-- Vue 0.14 stays frozen in `packages/vue` as `@blessing-ui/vue`. It does not gain features.
+- Vue 0.14 stays frozen in the repository in `packages/vue`. It does not gain features, and it is not on npm as a separate package.
 - The docs site is Astro Starlight in `apps/docs`. It covers 442 components and 48 blocks.
 - The `blessing-ui` command copies a Svelte block into a Vite app or a SvelteKit app.
 - `BlessInputTags`: `labels` (`added`, `removed`) gives the text that a screen reader hears, with Indonesian text. Before, it was English only.
