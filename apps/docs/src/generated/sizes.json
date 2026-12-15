@@ -91,7 +91,7 @@
   },
   {
     "name": "BlessArtifactPanel",
-    "js": 3290,
+    "js": 3269,
     "css": 1069
   },
   {
@@ -286,7 +286,7 @@
   },
   {
     "name": "BlessCascadeSelect",
-    "js": 4721,
+    "js": 4727,
     "css": 1137
   },
   {
@@ -416,7 +416,7 @@
   },
   {
     "name": "BlessConsentBanner",
-    "js": 3343,
+    "js": 3323,
     "css": 1794
   },
   {
@@ -521,7 +521,7 @@
   },
   {
     "name": "BlessDataTable",
-    "js": 14042,
+    "js": 14012,
     "css": 3122
   },
   {
@@ -531,12 +531,12 @@
   },
   {
     "name": "BlessDatePicker",
-    "js": 6551,
+    "js": 6548,
     "css": 1469
   },
   {
     "name": "BlessDateTimePicker",
-    "js": 7627,
+    "js": 7628,
     "css": 1605
   },
   {
@@ -686,7 +686,7 @@
   },
   {
     "name": "BlessField",
-    "js": 1441,
+    "js": 1430,
     "css": 402
   },
   {
@@ -951,7 +951,7 @@
   },
   {
     "name": "BlessKnowledgeArticle",
-    "js": 2447,
+    "js": 2431,
     "css": 859
   },
   {
@@ -1021,7 +1021,7 @@
   },
   {
     "name": "BlessLiveBlog",
-    "js": 1525,
+    "js": 1531,
     "css": 771
   },
   {
@@ -1331,7 +1331,7 @@
   },
   {
     "name": "BlessPoll",
-    "js": 3440,
+    "js": 3451,
     "css": 1712
   },
   {
@@ -1441,7 +1441,7 @@
   },
   {
     "name": "BlessQuestionnaire",
-    "js": 5427,
+    "js": 5437,
     "css": 2604
   },
   {
@@ -1471,7 +1471,7 @@
   },
   {
     "name": "BlessRadio",
-    "js": 949,
+    "js": 959,
     "css": 545
   },
   {
@@ -1486,7 +1486,7 @@
   },
   {
     "name": "BlessRangeCalendar",
-    "js": 5707,
+    "js": 5708,
     "css": 1589
   },
   {
@@ -1521,7 +1521,7 @@
   },
   {
     "name": "BlessReasoning",
-    "js": 1202,
+    "js": 1190,
     "css": 665
   },
   {
@@ -1696,7 +1696,7 @@
   },
   {
     "name": "BlessShortcutRecorder",
-    "js": 2371,
+    "js": 2384,
     "css": 635
   },
   {
@@ -1876,7 +1876,7 @@
   },
   {
     "name": "BlessStreamingText",
-    "js": 813,
+    "js": 795,
     "css": 270
   },
   {
@@ -2016,7 +2016,7 @@
   },
   {
     "name": "BlessToc",
-    "js": 1165,
+    "js": 1145,
     "css": 407
   },
   {
@@ -2071,12 +2071,12 @@
   },
   {
     "name": "BlessTreeSelect",
-    "js": 7679,
+    "js": 7652,
     "css": 1611
   },
   {
     "name": "BlessTreeTable",
-    "js": 2049,
+    "js": 2044,
     "css": 854
   },
   {

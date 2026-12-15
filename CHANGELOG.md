@@ -2,8 +2,6 @@
 
 ## Unreleased
 
-## 0.15.0 — 2026-12-15
-
 ### Breaking
 
 - `blessing-ui` is a Svelte 5 package from this version. It needs Svelte 5.25 or later, and it does not work in a Vue app.
