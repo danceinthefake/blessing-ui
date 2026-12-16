@@ -42,8 +42,10 @@
   let progress = $state(0);
   let words = $state(0);
   let el = $state<HTMLElement | undefined>();
+  let bar = $state<HTMLElement | undefined>();
   let own = $state(false);
   let frame = 0;
+  let watch;
 
   function read() {
     frame = 0;
@@ -79,14 +81,28 @@
     own = el !== document.documentElement && (o === "auto" || o === "scroll");
     (own ? el : window).addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
-    words = (el.textContent ?? "").split(/\s+/).filter(Boolean).length;
+    words = wordCount(el);
     read();
+    if (typeof MutationObserver !== "function") return;
+    watch?.disconnect();
+    const mine = bar;
+    watch = new MutationObserver((records) => {
+      if (!el || (mine && records.every((record) => mine.contains(record.target)))) return;
+      const next = wordCount(el);
+      if (next !== words) words = next;
+    });
+    watch.observe(el, { childList: true, subtree: true, characterData: true });
+  }
+
+  function wordCount(node: HTMLElement) {
+    return (node.textContent ?? "").split(/\s+/).filter(Boolean).length;
   }
 
   $effect(() => {
     target;
     bind();
     return () => {
+      watch?.disconnect();
       if (el) (own ? el : window).removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
@@ -97,7 +113,7 @@
   const pct = $derived(Math.round(progress * 100));
 </script>
 
-<div class={["bless-reading", `bless-reading--${position}`, className].filter(Boolean).join(" ")} {...rest}>
+<div bind:this={bar} class={["bless-reading", `bless-reading--${position}`, className].filter(Boolean).join(" ")} {...rest}>
   <div
     class="bless-reading__track"
     role="progressbar"

@@ -41,6 +41,8 @@ document.addEventListener("click", (event) => {
   }
   const copy = event.target.closest?.("button.copy");
   if (copy) navigator.clipboard.writeText(copy.parentElement?.querySelector("pre")?.innerText ?? "");
+  const blockButton = event.target.closest?.(".block button");
+  if (blockButton) blockAction(blockButton);
 });
 
 document.addEventListener("keydown", (event) => {
@@ -62,6 +64,8 @@ applyMood(savedMood());
 addEventListener("scroll", markNav, { passive: true });
 const storedPalette = localStorage.getItem("bless-palette");
 if (storedPalette) applyPalette(storedPalette);
+bindBlockPreviews();
+bindBlockFrame();
 
 function insertStrip() {
   if (document.querySelector("p.strip")) return;
@@ -219,4 +223,192 @@ async function openSearch() {
 
 function closeSearch() {
   if (searchBox) searchBox.hidden = true;
+}
+
+const blockFiles = new Map();
+
+function blockAction(button) {
+  const block = button.closest(".block");
+  if (!block) return;
+  const label = button.textContent.trim();
+  if (label === "Show code" || label === "Hide code") {
+    toggleBlockCode(button);
+    return;
+  }
+  if (label === "Desktop" || label === "Phone") {
+    setBlockWidth(block, label === "Phone");
+    return;
+  }
+  if (label === "Copy all" || label === "Copy file" || label === "Copied") {
+    copyBlock(button);
+    return;
+  }
+  if (button.getAttribute("role") === "tab") selectBlockFile(button);
+}
+
+function toggleBlockCode(button) {
+  const panel = button.closest(".block")?.querySelector(".block__code");
+  const open = button.getAttribute("aria-expanded") !== "true";
+  button.setAttribute("aria-expanded", String(open));
+  button.textContent = open ? "Hide code" : "Show code";
+  if (panel) panel.style.display = open ? "" : "none";
+}
+
+function setBlockWidth(block, phone) {
+  const preview = block.querySelector(".block__preview");
+  if (!preview) return;
+  preview.classList.toggle("block__preview--phone", phone);
+  preview.classList.toggle("block__preview--desktop", !phone);
+  for (const button of block.querySelectorAll(".block__seg button")) {
+    button.setAttribute("aria-pressed", String(button.textContent.trim() === (phone ? "Phone" : "Desktop")));
+  }
+}
+
+function selectBlockFile(button) {
+  const block = button.closest(".block");
+  if (!block) return;
+  for (const tab of block.querySelectorAll(".block__tabs [role=tab]")) {
+    tab.setAttribute("aria-selected", String(tab === button));
+  }
+  showBlockFile(block, button.textContent.trim());
+}
+
+function copyBlock(button) {
+  const block = button.closest(".block");
+  if (!block) return;
+  const kind = button.closest(".block__tabs") ? "file" : "all";
+  const label = kind === "file" ? "Copy file" : "Copy all";
+  blockSource(block, kind).then((text) => {
+    if (!text) return;
+    return navigator.clipboard.writeText(text).then(() => {
+      button.textContent = "Copied";
+      setTimeout(() => {
+        button.textContent = label;
+      }, 1200);
+    });
+  }).catch(() => {});
+}
+
+function showBlockFile(block, name) {
+  loadBlockFiles(block).then((files) => {
+    const code = block.querySelector(".block__src code");
+    if (!code || !files || !(name in files)) return;
+    code.textContent = files[name];
+  }).catch(() => {});
+}
+
+function blockSource(block, kind) {
+  return loadBlockFiles(block).then((files) => {
+    if (!files) return block.querySelector(".block__src")?.innerText ?? "";
+    if (kind === "file") {
+      const active = block.querySelector(".block__tabs [role=tab][aria-selected=true]");
+      return files[active?.textContent.trim()] ?? "";
+    }
+    const names = Object.keys(files).sort((a, b) =>
+      a === "index.svelte" ? -1 : b === "index.svelte" ? 1 : a.localeCompare(b),
+    );
+    return names.map((name) => `/* ---- ${name} ---- */\n${files[name]}`).join("\n\n");
+  });
+}
+
+function loadBlockFiles(block) {
+  const slug = blockSlug(block);
+  if (!slug) return Promise.resolve(null);
+  if (blockFiles.has(slug)) return Promise.resolve(blockFiles.get(slug));
+  return fetch(`/block-src/${slug}.json`).then((response) => {
+    if (!response.ok) throw new Error(String(response.status));
+    return response.json();
+  }).then((files) => {
+    blockFiles.set(slug, files);
+    return files;
+  }).catch(() => {
+    blockFiles.set(slug, null);
+    return null;
+  });
+}
+
+function blockSlug(block) {
+  const src =
+    block.querySelector("iframe.block__frame")?.getAttribute("src") ||
+    block.querySelector("a.block__open")?.getAttribute("href") ||
+    "";
+  const name = src.split("?")[0].replace(/\/$/, "").split("/").pop() || "";
+  if (name.endsWith("-frame")) return name.slice(0, -"-frame".length);
+  if (name.endsWith("-full")) return name.slice(0, -"-full".length);
+  return "";
+}
+
+function bindBlockPreviews() {
+  for (const frame of document.querySelectorAll("iframe.block__frame")) {
+    const base = Number.parseInt(frame.style.height, 10);
+    frame.dataset.baseH = String(Number.isFinite(base) ? base : 0);
+    frame.addEventListener("load", () => syncBlockTheme(frame));
+  }
+  addEventListener("message", onBlockMessage);
+  const watch = new MutationObserver(syncAllBlockThemes);
+  watch.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class", "data-theme", "data-palette", "data-motion"],
+  });
+}
+
+function onBlockMessage(event) {
+  const data = event.data;
+  if (!data || (data.type !== "bless-ready" && data.type !== "bless-height")) return;
+  const frame = [...document.querySelectorAll("iframe.block__frame")].find((node) => node.contentWindow === event.source);
+  if (!frame) return;
+  if (data.type === "bless-height") {
+    const base = Number(frame.dataset.baseH) || 0;
+    const next = Math.max(base, Number(data.h) || 0);
+    if (next) frame.style.height = `${next}px`;
+  }
+  syncBlockTheme(frame);
+}
+
+function syncAllBlockThemes() {
+  for (const frame of document.querySelectorAll("iframe.block__frame")) syncBlockTheme(frame);
+}
+
+function syncBlockTheme(frame) {
+  const root = document.documentElement;
+  const theme = root.dataset.theme || (root.classList.contains("dark") ? "dark" : "light");
+  frame.contentWindow?.postMessage(
+    {
+      type: "bless-theme",
+      dark: root.classList.contains("dark"),
+      theme,
+      palette: root.dataset.palette || "",
+      motion: root.dataset.motion || "",
+    },
+    "*",
+  );
+}
+
+function bindBlockFrame() {
+  if (!document.querySelector(".block-frame")) return;
+  addEventListener("message", (event) => {
+    if (event.source !== parent || event.data?.type !== "bless-theme") return;
+    const root = document.documentElement;
+    const theme = event.data.theme || (event.data.dark ? "dark" : "light");
+    root.classList.toggle("dark", theme === "dark");
+    root.dataset.theme = theme;
+    if (event.data.palette && event.data.palette !== "megumi") root.dataset.palette = event.data.palette;
+    else root.removeAttribute("data-palette");
+    if (event.data.motion) root.dataset.motion = event.data.motion;
+    else root.removeAttribute("data-motion");
+  });
+  let last = 0;
+  const post = () => {
+    const box = document.querySelector(".block-frame");
+    if (!box) return;
+    box.style.minHeight = "0px";
+    const h = document.documentElement.scrollHeight;
+    box.style.minHeight = "";
+    if (h === last) return;
+    last = h;
+    parent.postMessage({ type: "bless-height", h }, "*");
+  };
+  new ResizeObserver(post).observe(document.body);
+  parent.postMessage({ type: "bless-ready" }, "*");
+  post();
 }
