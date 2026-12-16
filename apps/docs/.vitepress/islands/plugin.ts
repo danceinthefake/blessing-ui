@@ -2,6 +2,7 @@
 // suffix, for example `import ButtonBasic from "../demos/ButtonBasic.svelte?island"`, and use the
 // result as a Vue component: `<ButtonBasic />`. The server build renders the component with
 // `svelte/server`, and the browser mounts the live example. Vue attributes become Svelte props.
+import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vitepress";
 
@@ -28,12 +29,14 @@ export function svelteIslands(): Plugin {
     },
     load(id, options) {
       if (!id.startsWith(PREFIX)) return null;
-      const file = JSON.stringify(id.slice(PREFIX.length));
+      const file = id.slice(PREFIX.length);
+      const docsRoot = fileURLToPath(new URL("../..", import.meta.url));
+      const islandId = relative(docsRoot, file).split("\\").join("/");
       const side = options?.ssr ? "server" : "client";
       return [
-        `import Component from ${file};`,
+        `import Component from ${JSON.stringify(file)};`,
         `import { island } from ${runtime(side)};`,
-        `export default island(Component);`,
+        `export default island(Component, ${JSON.stringify(islandId)});`,
       ].join("\n");
     },
   };

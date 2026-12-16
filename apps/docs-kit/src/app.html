@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    %sveltekit.head%
+    <script>
+      try {
+        var root = document.documentElement;
+        var bless = localStorage.getItem("bless-theme");
+        var appearance = localStorage.getItem("vitepress-theme-appearance");
+        if (!appearance) {
+          appearance = "light";
+          localStorage.setItem("vitepress-theme-appearance", appearance);
+        }
+        var dark =
+          bless === "dark" ||
+          ((bless === "system" || appearance === "auto") &&
+            matchMedia("(prefers-color-scheme: dark)").matches) ||
+          (bless !== "golden" && bless !== "light" && bless !== "system" && appearance === "dark");
+        if (bless === "golden") root.dataset.theme = "golden";
+        else if (dark) root.dataset.theme = "dark";
+        else root.dataset.theme = "light";
+        root.classList.toggle("dark", dark);
+        var palette = localStorage.getItem("bless-palette");
+        if (palette) root.dataset.palette = palette;
+        if (localStorage.getItem("bless-motion") === "calm") root.dataset.motion = "calm";
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div style="display: contents">%sveltekit.body%</div>
+    <script type="module" src="/islands/islands.js"></script>
+    <script type="module" src="/behavior.js"></script>
+  </body>
+</html>

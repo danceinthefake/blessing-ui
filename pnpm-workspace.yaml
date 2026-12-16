@@ -2,5 +2,6 @@ packages:
   - "packages/*"
   - "!packages/vue" # Frozen 0.14 source archive
   - "apps/*"
+  - "!apps/docs-kit" # Own install. Kept out of the root lockfile.
 allowBuilds:
   esbuild: true

@@ -7,7 +7,7 @@ import type { Component } from "svelte";
 import { mount, unmount } from "svelte";
 import { defineComponent, h, onBeforeUnmount, onMounted, onUpdated, ref } from "vue";
 
-export function island(component: Component<Record<string, unknown>>) {
+export function island(component: Component<Record<string, unknown>>, _id = "") {
   return defineComponent({
     name: "SvelteIsland",
     inheritAttrs: false,
