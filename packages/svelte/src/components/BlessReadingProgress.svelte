@@ -113,7 +113,11 @@
   const pct = $derived(Math.round(progress * 100));
 </script>
 
-<div bind:this={bar} class={["bless-reading", `bless-reading--${position}`, className].filter(Boolean).join(" ")} {...rest}>
+<div
+  bind:this={bar}
+  class={["bless-reading", `bless-reading--${position}`, className].filter(Boolean).join(" ")}
+  {...rest}
+>
   <div
     class="bless-reading__track"
     role="progressbar"
