@@ -40,6 +40,8 @@ try {
   await page.locator(".VPNavBar .nav-calm").click();
   await button.click();
   await page.waitForURL("**/guide/install");
+  // VitePress changes the URL before it loads the page, so wait for the new title too.
+  await page.locator("h1", { hasText: /^Install/ }).first().waitFor({ timeout: 15000 });
   await ready(page);
   assert.equal((await page.locator("h1").first().innerText()).split("\n")[0], "Install");
   await page.reload();

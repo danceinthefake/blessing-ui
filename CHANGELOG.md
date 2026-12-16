@@ -69,6 +69,7 @@
 - Docs: in the inplace demo, only Enter closes the editor. Before, each key closed it.
 - Docs: the checkboxes of the bulk action bar demo work. The pull-to-refresh demo does not refresh when the page loads. The theme maker preview shows the new colors.
 - Docs: the demos and blocks pass a type check.
+- Docs: the chosen mood stays when the browser reports a color scheme change while a page unloads. Before, Night could change to Daylight on the next page.
 
 ## 0.14.0 — 2026-11-28
 

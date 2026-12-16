@@ -30,6 +30,9 @@ const ignore = [
   /ERR_NAME_NOT_RESOLVED/,
   /Failed to load resource/,
   /youtube|mozilla\.net|picsum/,
+  // WebKit rejects a Cache API call when its page unloads. Our code does not use the Cache API.
+  // The YouTube embed of the video page does, and the error shows on the next page.
+  /Context is stopped/,
 ];
 // known third-party noise, scoped to a page: ProseMirror throws this in headless WebKit only
 // (tiptap issues #4498 / #5118); Chromium and Firefox are clean, real WebKit users are not affected.

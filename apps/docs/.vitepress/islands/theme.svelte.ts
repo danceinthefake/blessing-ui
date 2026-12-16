@@ -41,7 +41,14 @@ export function connectTheme(dark: { value: boolean }) {
       });
     });
   });
+  // A page that unloads can get a late color-scheme change (Chromium sends one during navigation).
+  // VitePress then follows the system, and the saved mood must not change because of it.
+  let leaving = false;
+  addEventListener("beforeunload", () => (leaving = true));
+  addEventListener("pagehide", () => (leaving = true));
+  addEventListener("pageshow", () => (leaving = false));
   return (d: boolean) => {
+    if (leaving) return;
     if (d && !bless.isDark) bless.set("dark");
     else if (!d && bless.isDark) bless.set("light");
   };
