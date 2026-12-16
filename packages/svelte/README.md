@@ -48,7 +48,7 @@ The [blocks page](https://ui.blessing.id/blocks/) lists each block.
 - [Changelog](https://github.com/danceinthefake/blessing-ui/blob/main/CHANGELOG.md)
 - [Credits](https://ui.blessing.id/design/credits/)
 
-The Vue 3 version stays as `@blessing-ui/vue` 0.14. It does not get new features.
+For Vue 3, install `blessing-ui@^0.14`. The source is archived in `packages/vue`.
 
 ## License
 

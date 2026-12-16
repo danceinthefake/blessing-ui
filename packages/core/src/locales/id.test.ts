@@ -4,17 +4,12 @@ import { resolve } from "node:path";
 import { expect, expectTypeOf, test } from "vitest";
 import { labelsId, type BlessLabelsFull } from "./id";
 
-test("labelsId covers exactly the packs used by Svelte and Vue components", () => {
-  const packages = resolve(import.meta.dirname, "../../..");
+test("labelsId covers exactly the packs used by Svelte components", () => {
+  const cwd = resolve(import.meta.dirname, "../../../svelte/src/components");
   const names = new Set<string>();
-  for (const framework of ["svelte", "vue"]) {
-    const cwd = resolve(packages, framework, "src/components");
-    const files = globSync(`Bless*.${framework}`, { cwd });
-    expect(files.length, framework).toBeGreaterThan(0);
-    for (const file of files) {
-      const source = readFileSync(resolve(cwd, file), "utf8");
-      for (const match of source.matchAll(/\buseLabelPack\(\s*["'](\w+)["']/g)) names.add(match[1]);
-    }
+  for (const file of globSync("Bless*.svelte", { cwd })) {
+    const source = readFileSync(resolve(cwd, file), "utf8");
+    for (const match of source.matchAll(/\buseLabelPack\(\s*["'](\w+)["']/g)) names.add(match[1]);
   }
   expect(Object.keys(labelsId).sort()).toEqual([...names].sort());
 });

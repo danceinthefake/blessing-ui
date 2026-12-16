@@ -1,5 +1,6 @@
 packages:
   - "packages/*"
+  - "!packages/vue" # Frozen 0.14 source archive
   - "apps/*"
 allowBuilds:
   esbuild: true

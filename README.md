@@ -8,7 +8,7 @@
 
 Blessing UI is a Svelte 5 component library and a set of design tokens. Daylight, golden hour, and night are the three moods. Six palettes supply the accent, and the accent marks only a choice. The rules are in the [design language](https://ui.blessing.id/design/). The [story](https://ui.blessing.id/design/story/) tells where the look came from.
 
-The published package is `blessing-ui` from `packages/svelte`. From 0.15, it is Svelte only. If you use Vue, install `blessing-ui@^0.14`. Vue 0.14 stays frozen in `packages/vue` and does not gain features.
+The published package is `blessing-ui` from `packages/svelte`. From 0.15, it is Svelte only. If you use Vue, install `blessing-ui@^0.14`. The frozen Vue 0.14 source remains in `packages/vue`, outside the pnpm workspace and CI. VitePress still uses Vue to render the docs site.
 
 Docs, with every component live: **[ui.blessing.id](https://ui.blessing.id)**
 

@@ -10,10 +10,8 @@
   "scripts": {
     "dev": "pnpm --filter docs dev",
     "build": "pnpm -r build",
-    "build:vue": "pnpm --filter @blessing-ui/vue build",
-    "build:fast": "pnpm --filter @blessing-ui/vue build:fast",
+    "build:fast": "pnpm --filter blessing-ui build:fast",
     "test": "pnpm -r test",
-    "test:vue": "pnpm --filter @blessing-ui/vue test",
     "typecheck": "pnpm -r typecheck",
     "format": "oxfmt .",
     "release": "node scripts/release.mjs",

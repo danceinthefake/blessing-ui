@@ -27,7 +27,6 @@ jobs:
       - run: pnpm -r test
       - run: pnpm --filter @blessing-ui/core build
       - run: pnpm --filter blessing-ui build
-      - run: pnpm --filter @blessing-ui/vue build
       - run: node e2e/consumer-svelte/check.mjs
 
   docs:
