@@ -1,6 +1,6 @@
 # Phase 5 · VitePress, Starlight and SvelteKit
 
-Keep VitePress in production while testing whether the current site can load less JavaScript and CSS. The archived Starlight site is the strongest full-site alternative to investigate. The SvelteKit pilot demonstrates that the live examples can render in static HTML with a much smaller page budget. It still needs the full docs experience before we can estimate migration savings.
+Keep VitePress in production while testing whether the current site can load less JavaScript and CSS. The archived Starlight site is the strongest full-site alternative to investigate. The SvelteKit pilot demonstrates that the live examples can render in static HTML with a much smaller page budget. It still needs the full docs experience before we can estimate migration savings. A five-page SveltePress build is smaller than the optimized Starlight pages and larger than the SvelteKit pilot.
 
 ## What we compared
 
@@ -74,3 +74,7 @@ The separate SvelteKit checks passed in Chromium, Firefox and WebKit. They exerc
 ## Next decision
 
 Measure page-specific CSS and deferred scripts in VitePress first. All four pages loaded 808 KiB of external CSS. Then compare Starlight with current content, server-rendered demos and corrected languages. Include full navigation, search and theme persistence in SvelteKit before using its size to justify a migration.
+
+The [Starlight follow-up](starlight/README.md) measures how direct imports affect the full archived site and tests prerendering on Button and Markdown.
+
+The [SveltePress pilot](docs-sveltepress/README.md) adds a sidebar, a locale menu, a theme control, and search on the same four routes. Its light-mode totals are 363, 427, 373, and 366 KiB. Search finds the Markdown page and does not navigate to it.

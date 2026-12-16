@@ -2,6 +2,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+const press = process.argv.includes("--sveltepress");
 const docs = resolve(import.meta.dirname, "../../apps/docs");
 mkdirSync("static", { recursive: true });
 copyFileSync(resolve(docs, "public/hero-light.png"), "static/hero-light.png");
@@ -14,9 +15,9 @@ for (const route of [
   "id/guide/conventions",
 ]) {
   const source = readFileSync(resolve(docs, route + ".md"), "utf8");
-  const dir = resolve(import.meta.dirname, "src/routes", route);
+  const dir = resolve("src/routes", route);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(resolve(dir, "+page.svx"), translate(source));
+  writeFileSync(resolve(dir, press ? "+page.md" : "+page.svx"), translate(source));
 }
 
 function translate(source) {
@@ -44,5 +45,7 @@ function translate(source) {
       return "<Props {rows} />";
     });
   if (/<Demo |<template #code>|\?island/.test(body)) throw new Error("Unsupported demo syntax");
+  if (press)
+    return `---\ntitle: ${title}\n---\n\n<script>\n${imports.join("\n")}\n</script>\n\n${body.replace(/^# .+$/m, "")}`;
   return `<script>\n${imports.join("\n")}\n</script>\n\n<svelte:head><title>${title} · Blessing UI</title></svelte:head>\n\n${body}`;
 }

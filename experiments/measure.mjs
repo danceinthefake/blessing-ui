@@ -3,14 +3,23 @@ import { chromium } from "playwright";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 
-const sites = { VitePress: 4295, Starlight: 4297, SvelteKit: 4296 };
+const investigate = process.argv.includes("--starlight");
+const press = process.argv.includes("--sveltepress");
+const sites = press
+  ? { VitePress: 4295, Candidate: 4298, SvelteKit: 4296, SveltePress: 4299 }
+  : investigate
+    ? { Starlight: 4297, Candidate: 4298, VitePress: 4295, SvelteKit: 4296 }
+    : { VitePress: 4295, Starlight: 4297, SvelteKit: 4296 };
 const routes = {
   "components/button": "Button",
   "components/markdown": "Markdown",
   "guide/conventions": "Conventions",
   "id/guide/conventions": "Konvensi",
 };
-const report = new URL("./report/", import.meta.url);
+const report = new URL(
+  press ? "./report/sveltepress/" : investigate ? "./report/starlight/" : "./report/",
+  import.meta.url,
+);
 mkdirSync(report, { recursive: true });
 const results = [];
 const browser = await chromium.launch();
@@ -58,12 +67,25 @@ async function sample(page, site, port, route, heading, width, mood) {
   page.setDefaultTimeout(12000);
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (/hydration[_ ](mismatch|failed)/i.test(message.text())) errors.push(message.text());
+  });
   await page.addInitScript((value) => {
-    for (const key of ["bless-theme", "vitepress-theme-appearance", "starlight-theme"])
+    for (const key of [
+      "bless-theme",
+      "vitepress-theme-appearance",
+      "starlight-theme",
+      "SVELTEPRESS_DARK_MODE",
+    ])
       localStorage.setItem(key, value);
     performance.setResourceTimingBufferSize(2000);
   }, mood);
-  const url = "http://localhost:" + port + "/" + route + (site === "Starlight" ? "/" : "");
+  const url =
+    "http://localhost:" +
+    port +
+    "/" +
+    route +
+    (["Starlight", "Candidate"].includes(site) ? "/" : "");
   const response = await page.goto(url, { waitUntil: "networkidle" });
   if (!response?.ok()) throw new Error("Failed to load " + url);
   const control =
@@ -88,13 +110,22 @@ async function sample(page, site, port, route, heading, width, mood) {
         );
       return {
         htmlKiB: Math.round(new TextEncoder().encode(html).length / 1024),
+        inlineCssKiB: Math.round(
+          new TextEncoder().encode(
+            Array.from(doc.querySelectorAll("style"), (style) => style.textContent).join(""),
+          ).length / 1024,
+        ),
+        mainLang: doc.querySelector("main")?.lang,
         jsKiB: kib(".js"),
         cssKiB: kib(".css"),
         lang: doc.documentElement.lang,
         title: doc.title,
         headings: Array.from(doc.querySelectorAll("h1"), (el) => el.textContent.trim()),
         ssrControl: control ? !!doc.querySelector(control) : null,
-        overflow: document.documentElement.scrollWidth - innerWidth,
+        overflow: Math.max(
+          0,
+          document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
         background: getComputedStyle(document.body).backgroundColor,
       };
     },
@@ -114,10 +145,14 @@ async function sample(page, site, port, route, heading, width, mood) {
 }
 
 function writeGallery() {
+  const columns = Object.keys(sites).length;
   const rows = results.map(
     (r) =>
       "<figure><figcaption>" +
-      r.site +
+      (r.site === "Candidate" ? "Optimized Starlight" : r.site) +
+      " · " +
+      (r.htmlKiB + r.jsKiB + r.cssKiB) +
+      " KiB total" +
       " · " +
       r.htmlKiB +
       " KiB HTML · " +
@@ -133,7 +168,7 @@ function writeGallery() {
       '"></a></figure>',
   );
   const groups = [];
-  for (let i = 0; i < rows.length; i += 3) {
+  for (let i = 0; i < rows.length; i += columns) {
     const { heading, width, mood } = results[i];
     groups.push(
       "<h2>" +
@@ -143,13 +178,15 @@ function writeGallery() {
         " × 900 · " +
         mood +
         "</h2><section>" +
-        rows.slice(i, i + 3).join("") +
+        rows.slice(i, i + columns).join("") +
         "</section>",
     );
   }
   writeFileSync(
     new URL("index.html", report),
-    '<!doctype html><meta charset="utf-8"><title>Docs comparison</title><style>body{font:16px system-ui;margin:3vw;background:#eee}section{display:flex;gap:1vw}figure{margin:0;width:31vw}img{width:100%;max-width:fit-content;margin-top:1em}</style><h1>Docs comparison</h1><p>Changed pixels are relative to VitePress. Open a screenshot at its original size.</p>' +
+    '<!doctype html><meta charset="utf-8"><title>Docs comparison</title><style>body{font:16px system-ui;margin:3vw;background:#eee}section{display:flex;gap:1vw}figure{margin:0;flex:1;min-width:0}img{width:100%;max-width:fit-content;margin-top:1em}</style><h1>Docs comparison</h1><p>Changed pixels are relative to ' +
+      Object.keys(sites)[0] +
+      ". SvelteKit and SveltePress are five-page pilots. Open a screenshot at its original size.</p>" +
       groups.join(""),
   );
 }

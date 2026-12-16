@@ -1,0 +1,19 @@
+{
+  "name": "blessing-sveltepress-pilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../docs-svelte/prepare.mjs --sveltepress && vite build",
+    "preview": "node serve.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "4.0.1",
+    "@sveltejs/kit": "3.5.3",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@sveltepress/theme-default": "8.12.3",
+    "@sveltepress/vite": "1.10.0",
+    "marked": "18.2.0",
+    "svelte": "5.60.2",
+    "vite": "8.3.8"
+  }
+}
