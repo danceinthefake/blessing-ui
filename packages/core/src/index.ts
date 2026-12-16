@@ -12,3 +12,4 @@ export * from "./utils/money";
 export * from "./utils/adoptCss";
 export { labelsId } from "./locales/id";
 export type { BlessLabelsFull, BlessLabelPack } from "./locales/types";
+export * from "./helpers/markdown";

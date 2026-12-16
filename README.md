@@ -12,7 +12,7 @@ The published package is `blessing-ui` from `packages/svelte`. From 0.15, it is 
 
 Docs, with every component live: **[ui.blessing.id](https://ui.blessing.id)**
 
-- 442 components, from button to data table to chat. Only `--bless-*` custom properties style them. There is no Tailwind dependency.
+- 443 components, from button to data table to chat. Only `--bless-*` custom properties style them. There is no Tailwind dependency.
 - Native platform first: `<dialog>`, Popover API, `<details>`, native form controls, `Intl` dates, and scroll-snap. There is no positioning, date, or table library.
 - Accessible defaults: focus rings, ARIA tablist, dialog, and tables, and `prefers-reduced-motion`
 - ESM and tree-shakable. `svelte` is the required peer. `@tiptap/core`, `@unovis/svelte`, and `marked` are optional. BlessButton is about 1.5 KB of JS and about 4.2 KB of CSS after gzip. The full catalog is about 390 KB of JS and about 86 KB of CSS after gzip.
@@ -82,7 +82,7 @@ The words that components say are English by default. `provideLabels(labelsId)` 
 
 ## Components
 
-442 components across eight groups. Every one styles itself from `--bless-*` tokens and ships with a test and a docs page. The page of each component on [ui.blessing.id](https://ui.blessing.id) lists its props, with a live demo.
+443 components across eight groups. Every one styles itself from `--bless-*` tokens and ships with a test and a docs page. The page of each component on [ui.blessing.id](https://ui.blessing.id) lists its props, with a live demo.
 
 ### Primitives
 
@@ -216,6 +216,7 @@ The words that components say are English by default. `provideLabels(labelsId)` 
 | `BlessCodeBlock`                   | Code listing with copy, line marks, line numbers and file tabs. You bring the highlighter               |
 | `BlessCodeTabs`                    | One command in tabs for each package manager                                                            |
 | `BlessMarkdown`                    | Markdown text, rendered without `v-html` ([marked](https://marked.js.org/) lexer, installed by you)     |
+| `BlessMarkdownPreview`             | Read and edit Markdown in Editorial, Studio, and Story layouts                                           |
 | `BlessArticleHeader`               | The top of an article                                                                                   |
 | `BlessShareBar`                    | Share with Web Share or copy the link                                                                   |
 | `BlessRelatedArticles`             | Articles to read next                                                                                   |

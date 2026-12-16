@@ -1076,8 +1076,13 @@
   },
   {
     "name": "BlessMarkdown",
-    "js": 2413,
-    "css": 688
+    "js": 3856,
+    "css": 1110
+  },
+  {
+    "name": "BlessMarkdownPreview",
+    "js": 14059,
+    "css": 4020
   },
   {
     "name": "BlessMarker",

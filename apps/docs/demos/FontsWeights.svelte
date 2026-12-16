@@ -11,7 +11,7 @@
   <p
     style="margin: 0; font-family: var(--bless-font-mono); font-size: 13px; color: var(--bless-color-text-muted);"
   >
-    04:12 · VOL 04 · 442 components (tabular monospace)
+    04:12 · VOL 04 · 443 components (tabular monospace)
   </p>
   <BlessText size="md" weight="normal">日本語 — Noto Sans JP, or the system gothic</BlessText>
 </div>

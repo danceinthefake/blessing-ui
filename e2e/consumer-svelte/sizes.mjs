@@ -67,7 +67,7 @@ const sizes = [];
 // a few at a time: each build is small, and running them together keeps the check quick
 for (let i = 0; i < names.length; i += 8)
   sizes.push(...(await Promise.all(names.slice(i, i + 8).map(measure))));
-if (sizes.length !== 442) throw new Error(`sizes: expected 442 components, got ${sizes.length}`);
+if (sizes.length !== 443) throw new Error(`sizes: expected 443 components, got ${sizes.length}`);
 writeFileSync(
   resolve(root, "apps/docs/.vitepress/sizes.json"),
   JSON.stringify(sizes, null, 2) + "\n",

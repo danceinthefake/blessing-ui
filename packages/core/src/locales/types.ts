@@ -1353,6 +1353,31 @@ export type BlessLabelsFull = {
     >
   >;
   BlessMarimekko: Required<NonNullable<Partial<{ column: string; share: string }> | undefined>>;
+  BlessMarkdownPreview: {
+    edit: string;
+    done: string;
+    write: string;
+    split: string;
+    preview: string;
+    modes: string;
+    editor: string;
+    resize: string;
+    toc: string;
+    empty: string;
+    stats: (words: number, minutes: number) => string;
+    chapter: (n: number) => string;
+    intro: string;
+    copyLink: string;
+    copied: string;
+    copyFailed: string;
+    enlarge: (alt: string) => string;
+    anchor: (title: string) => string;
+    note: string;
+    tip: string;
+    important: string;
+    warning: string;
+    caution: string;
+  };
   BlessMarquee: Required<NonNullable<Partial<{ play: string; pause: string }> | undefined>>;
   BlessMeasureConverter: Required<
     NonNullable<

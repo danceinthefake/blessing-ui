@@ -1,6 +1,6 @@
 # blessing-ui
 
-Blessing UI is a Svelte 5 component library with 442 components, three moods, and six palettes. The docs, with a live demo for each component, are at [ui.blessing.id](https://ui.blessing.id).
+Blessing UI is a Svelte 5 component library with 443 components, three moods, and six palettes. The docs, with a live demo for each component, are at [ui.blessing.id](https://ui.blessing.id).
 
 ## Install
 

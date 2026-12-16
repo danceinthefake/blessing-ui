@@ -25,6 +25,15 @@ Shows Markdown text, such as a comment, a release note, or a message from a mode
 - It supports GFM: tables with column alignment, task lists (as disabled checkboxes), and ~~strikethrough~~.
 - Code blocks get a `language-*` class, so you can add a highlighter. The component does not color code.
 
+## Reading and interaction
+
+Use [Markdown Preview](./markdown-preview) for a full reader, live editor, or chapter cards. For a single text block, set `variant="editorial"` for serif prose and `measure` for a 65ch column.
+
+- Set `anchors` to add heading links. Use `idPrefix` to keep IDs unique across documents.
+- Start a quote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, or `[!CAUTION]` on its own line. Set `callouts={false}` to keep plain quotes. Use `labels` to change alert titles and anchor labels.
+- Pass a `code` snippet that accepts `{ code, lang }` or an `image` snippet that accepts `{ src, alt, title }`. Only safe image URLs reach the snippet.
+- Pass `oncheckbox(taskIndex, checked)` to enable task controls. The first task has index zero. Update the source in your callback to save the change.
+
 ## Usage
 
 ```ts

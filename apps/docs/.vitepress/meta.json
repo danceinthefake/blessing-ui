@@ -12886,6 +12886,177 @@
     "default": "2"
    },
    {
+    "name": "variant",
+    "type": "\"default\" | \"editorial\"",
+    "required": false,
+    "description": "",
+    "default": "\"default\""
+   },
+   {
+    "name": "anchors",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "default": "false"
+   },
+   {
+    "name": "callouts",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "default": "true"
+   },
+   {
+    "name": "measure",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "default": "false"
+   },
+   {
+    "name": "idPrefix",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "default": "\"\""
+   },
+   {
+    "name": "labels",
+    "type": "Partial<BlessLabelsFull[\"BlessMarkdownPreview\"]>",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "class",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "default": "\"\""
+   }
+  ],
+  "events": [
+   {
+    "name": "oncheckbox",
+    "type": "(taskIndex: number, checked: boolean) => void",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "slots": [
+   {
+    "name": "code",
+    "type": "Snippet<[{ code: string; lang?: string }]>",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "image",
+    "type": "Snippet<[{ src: string; alt: string; title?: string }]>",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "exposed": []
+ },
+ "BlessMarkdownPreview": {
+  "props": [
+   {
+    "name": "source",
+    "type": "string",
+    "required": false,
+    "description": "Bind the draft to retain edits outside the preview.",
+    "bindable": true,
+    "default": "\"\""
+   },
+   {
+    "name": "lexer",
+    "type": "BlessMarkdownProps[\"lexer\"]",
+    "required": true,
+    "description": "Supply the lexer from marked."
+   },
+   {
+    "name": "variant",
+    "type": "\"editorial\" | \"studio\" | \"story\"",
+    "required": false,
+    "description": "",
+    "default": "\"editorial\""
+   },
+   {
+    "name": "view",
+    "type": "\"write\" | \"split\" | \"preview\"",
+    "required": false,
+    "description": "Studio pane selection.",
+    "bindable": true,
+    "default": "\"split\""
+   },
+   {
+    "name": "level",
+    "type": "BlessMarkdownProps[\"level\"]",
+    "required": false,
+    "description": "",
+    "default": "2"
+   },
+   {
+    "name": "idPrefix",
+    "type": "string",
+    "required": false,
+    "description": "Prefix for heading and chapter links on shared pages.",
+    "default": "\"\""
+   },
+   {
+    "name": "editable",
+    "type": "boolean",
+    "required": false,
+    "description": "Show the Edit and Done controls in Editorial.",
+    "default": "false"
+   },
+   {
+    "name": "toc",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "default": "true"
+   },
+   {
+    "name": "progress",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "default": "true"
+   },
+   {
+    "name": "codeCopy",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "default": "true"
+   },
+   {
+    "name": "lightbox",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "default": "true"
+   },
+   {
+    "name": "code",
+    "type": "BlessMarkdownProps[\"code\"]",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "image",
+    "type": "BlessMarkdownProps[\"image\"]",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "labels",
+    "type": "Partial<BlessMarkdownPreviewLabels>",
+    "required": false,
+    "description": ""
+   },
+   {
     "name": "class",
     "type": "string",
     "required": false,

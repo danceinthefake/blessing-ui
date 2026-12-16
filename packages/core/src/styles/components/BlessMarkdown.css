@@ -95,3 +95,81 @@
   font-size: var(--bless-text-sm);
   font-weight: var(--bless-font-weight-bold);
 }
+
+.bless-markdown--measure {
+  max-inline-size: 65ch;
+  margin-inline: auto;
+}
+.bless-markdown--editorial {
+  font-family: var(--bless-font-serif);
+  font-size: var(--bless-text-lg);
+  line-height: 1.7;
+}
+.bless-markdown--editorial :is(.bless-markdown__heading, table, .bless-markdown__callout) {
+  font-family: var(--bless-font-sans);
+}
+.bless-markdown--editorial .bless-markdown__heading {
+  font-size: 1.25em;
+  letter-spacing: -0.02em;
+}
+.bless-markdown--editorial :is(h1, h2).bless-markdown__heading {
+  font-size: 1.65em;
+}
+.bless-markdown__heading {
+  scroll-margin-block-start: 5rem;
+}
+.bless-markdown .bless-markdown__anchor {
+  display: inline-grid;
+  place-items: center;
+  color: var(--bless-color-text-muted);
+  text-decoration: none;
+  font: 1rem var(--bless-font-sans);
+  min-inline-size: 32px;
+  min-block-size: 32px;
+}
+.bless-markdown__task input {
+  accent-color: var(--bless-color-accent);
+}
+.bless-markdown__callout {
+  border-inline-start: 4px solid var(--_signal);
+  padding: var(--bless-space-4);
+  margin-block-end: var(--bless-space-4);
+  background: var(--bless-color-bg);
+  font-size: 1rem;
+}
+.bless-markdown__callout > :last-child {
+  margin-block-end: 0;
+}
+.bless-markdown__callout--note {
+  --_signal: var(--bless-color-info);
+}
+.bless-markdown__callout--important {
+  --_signal: var(--bless-color-text);
+}
+.bless-markdown__callout--tip {
+  --_signal: var(--bless-color-success);
+}
+.bless-markdown__callout--warning {
+  --_signal: var(--bless-color-warning);
+}
+.bless-markdown__callout--caution {
+  --_signal: var(--bless-color-danger);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bless-markdown__heading:not(:hover, :focus-within) .bless-markdown__anchor,
+  .bless-markdown .bless-code:not(:hover, :focus-within) .bless-code__copy {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bless-markdown__anchor,
+  .bless-markdown .bless-code__copy {
+    transition: opacity 140ms;
+  }
+}
+@media (pointer: coarse) {
+  .bless-markdown .bless-markdown__anchor {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}

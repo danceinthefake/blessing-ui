@@ -53,6 +53,30 @@ const go = async (p) => {
   return res;
 };
 
+section("MarkdownPreview");
+await go("/components/markdown-preview");
+await step("opens the image viewer and dismisses it with Escape", async () => {
+  const demo = page.locator(".bless-markdown-preview");
+  await demo.getByRole("button", { name: /Enlarge image/ }).click();
+  const viewer = page.locator("dialog[open] .bless-lightbox__image");
+  await viewer.waitFor();
+  await page.keyboard.press("Escape");
+  await viewer.waitFor({ state: "hidden" });
+});
+await step("keeps a Studio draft when reading chapters and following outline links", async () => {
+  const demo = page.locator(".demo__preview").first();
+  const layout = (name) => demo.getByRole("button", { name, exact: true }).click();
+  await layout("Studio");
+  await demo.getByRole("textbox").fill("# New draft\n\n## Place\n\nVisit here.");
+  await demo.locator("#letter-place").waitFor();
+  await layout("Story");
+  expect((await demo.getByRole("article").count()) === 2, "missing introduction or chapter");
+  await layout("Editorial");
+  await demo.getByRole("navigation").getByText("Place").click();
+  await page.waitForURL("**#letter-place");
+  expect(await demo.getByText("Visit here.").isVisible(), "draft was lost");
+});
+
 section("SlideTransition");
 skipping = !wanted("/components/slide-transition");
 await step("closes and opens, and still finishes under reduced motion", async () => {

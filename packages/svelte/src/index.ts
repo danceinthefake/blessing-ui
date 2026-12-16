@@ -433,6 +433,11 @@ export { default as BlessMarimekko } from "./components/BlessMarimekko.svelte";
 export type { BlessMarimekkoProps } from "./components/BlessMarimekko.svelte";
 export { default as BlessMarkdown } from "./components/BlessMarkdown.svelte";
 export type { BlessMarkdownProps } from "./components/BlessMarkdown.svelte";
+export { default as BlessMarkdownPreview } from "./components/BlessMarkdownPreview.svelte";
+export type {
+  BlessMarkdownPreviewProps,
+  BlessMarkdownPreviewLabels,
+} from "./components/BlessMarkdownPreview.svelte";
 export { default as BlessMarker } from "./components/BlessMarker.svelte";
 export type { BlessMarkerProps } from "./components/BlessMarker.svelte";
 export { default as BlessMarquee } from "./components/BlessMarquee.svelte";
