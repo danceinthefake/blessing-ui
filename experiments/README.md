@@ -77,4 +77,4 @@ Measure page-specific CSS and deferred scripts in VitePress first. All four page
 
 The [Starlight follow-up](starlight/README.md) measures how direct imports affect the full archived site and tests prerendering on Button and Markdown.
 
-The [SveltePress pilot](docs-sveltepress/README.md) adds a sidebar, a locale menu, a theme control, and search on the same four routes. Its light-mode totals are 363, 427, 373, and 366 KiB. Search finds the Markdown page and does not navigate to it.
+The [SveltePress benchmark](docs-sveltepress/README.md) compares the same routes with optimized Starlight, VitePress and both SvelteKit builds. It also checks that Pagefind results open a working demo.

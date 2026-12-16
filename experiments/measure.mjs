@@ -6,7 +6,7 @@ import { PNG } from "pngjs";
 const investigate = process.argv.includes("--starlight");
 const press = process.argv.includes("--sveltepress");
 const sites = press
-  ? { VitePress: 4295, Candidate: 4298, SvelteKit: 4296, SveltePress: 4299 }
+  ? { VitePress: 4295, Candidate: 4298, SvelteKit: 4296, SveltePress: 4299, DocsKit: 4301 }
   : investigate
     ? { Starlight: 4297, Candidate: 4298, VitePress: 4295, SvelteKit: 4296 }
     : { VitePress: 4295, Starlight: 4297, SvelteKit: 4296 };
@@ -85,7 +85,7 @@ async function sample(page, site, port, route, heading, width, mood) {
     port +
     "/" +
     route +
-    (["Starlight", "Candidate"].includes(site) ? "/" : "");
+    (["Starlight", "Candidate", "SveltePress"].includes(site) ? "/" : "");
   const response = await page.goto(url, { waitUntil: "networkidle" });
   if (!response?.ok()) throw new Error("Failed to load " + url);
   const control =
@@ -149,7 +149,11 @@ function writeGallery() {
   const rows = results.map(
     (r) =>
       "<figure><figcaption>" +
-      (r.site === "Candidate" ? "Optimized Starlight" : r.site) +
+      ({
+        Candidate: "Optimized Starlight",
+        DocsKit: "SvelteKit full site",
+        SvelteKit: "SvelteKit pilot",
+      }[r.site] ?? r.site) +
       " · " +
       (r.htmlKiB + r.jsKiB + r.cssKiB) +
       " KiB total" +
@@ -186,7 +190,7 @@ function writeGallery() {
     new URL("index.html", report),
     '<!doctype html><meta charset="utf-8"><title>Docs comparison</title><style>body{font:16px system-ui;margin:3vw;background:#eee}section{display:flex;gap:1vw}figure{margin:0;flex:1;min-width:0}img{width:100%;max-width:fit-content;margin-top:1em}</style><h1>Docs comparison</h1><p>Changed pixels are relative to ' +
       Object.keys(sites)[0] +
-      ". SvelteKit and SveltePress are five-page pilots. Open a screenshot at its original size.</p>" +
+      ". The SvelteKit pilot and SveltePress each cover five pages. Open a screenshot at its original size.</p>" +
       groups.join(""),
   );
 }

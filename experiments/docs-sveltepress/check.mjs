@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright";
 
-const searchFailures = [];
 for (const engine of [chromium, firefox, webkit]) {
   const browser = await engine.launch();
   try {
@@ -16,53 +15,40 @@ for (const engine of [chromium, firefox, webkit]) {
       if (msg.type() === "error" || /hydration[_ ](mismatch|failed)/i.test(msg.text()))
         errors.push(msg.text());
     });
-    await page.goto("/guide/conventions", { waitUntil: "networkidle" });
+    await page.goto("/guide/conventions/", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Language", exact: true }).click();
     await page
       .getByRole("menuitem", { name: /Bahasa Indonesia/ })
       .first()
       .click();
     await page.locator("html[lang=id] h1").filter({ hasText: "Konvensi" }).waitFor();
-    await page.goto("/guide/conventions", { waitUntil: "networkidle" });
+    await page.goto("/guide/conventions/", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: /Search documentation/ }).click();
     await page.locator("input.search-input").fill("Markdown");
-    const result = page.locator(".result-item", { hasText: "/components/markdown.html" }).first();
-    await result.waitFor();
+    const result = page
+      .locator(".result-item")
+      .filter({ has: page.locator(".result-url", { hasText: /^\/components\/markdown\/$/ }) })
+      .first();
     await result.click();
-    try {
-      await page.waitForURL(/\/components\/markdown(?:\.html)?$/, { timeout: 3000 });
-    } catch (error) {
-      errors.push("search stayed on " + page.url() + ": " + error.message.split("\n")[0]);
-    }
-    await page.goto("/components/button", { waitUntil: "networkidle" });
+    await page.waitForURL("**/components/markdown/");
+    await page.locator("h1").filter({ hasText: "Markdown" }).waitFor();
+    await page.locator("textarea[aria-label=Markdown]").first().fill("# Search navigation");
+    await page.getByRole("heading", { name: "Search navigation", exact: true }).waitFor();
+    await page.goto("/components/button/", { waitUntil: "networkidle" });
     assert.equal(await page.locator(".example").count(), 3);
     await page.locator(".example summary").first().click();
     assert.match(
       await page.locator(".example details[open] code").first().innerText(),
       /BlessButton/,
     );
-    await page.goto("/components/markdown-preview", { waitUntil: "networkidle" });
+    await page.goto("/components/markdown-preview/", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Studio", exact: true }).click();
     await page.locator(".example textarea").first().fill("# Draft\n\n## Chapter\n\nLive editing");
     await page.getByRole("button", { name: "Story", exact: true }).click();
     await page.getByText("Live editing", { exact: true }).first().waitFor();
-    const searchNotes = errors.filter((message) => message.startsWith("search stayed on "));
-    const unexpected = errors.filter(
-      (message) =>
-        !searchNotes.includes(message) &&
-        !(searchNotes.length && message.includes("navigation_route_missing")),
-    );
-    assert.deepEqual(unexpected, []);
-    if (searchNotes.length) searchFailures.push(engine.name());
-    console.log(engine.name(), searchNotes.length ? "search navigation failed" : "passed");
+    assert.deepEqual(errors, []);
+    console.log(engine.name(), "passed");
   } finally {
     await browser.close();
   }
-}
-if (searchFailures.length) {
-  console.error(
-    "Search results use .html URLs. The SvelteKit router rejects them. Failed: " +
-      searchFailures.join(", "),
-  );
-  process.exitCode = 1;
 }
