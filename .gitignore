@@ -11,3 +11,6 @@ e2e/consumer-svelte/dist
 e2e/consumer-svelte/*.tgz
 e2e/consumer-svelte/pnpm-lock.yaml
 .codegraph/
+
+/test-results/
+/playwright-report/

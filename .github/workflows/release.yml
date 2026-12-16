@@ -25,6 +25,7 @@ jobs:
         run: test "v$(node -p "require('./packages/svelte/package.json').version")" = "$GITHUB_REF_NAME"
       - name: build the package
         run: pnpm --filter blessing-ui build
+      - run: pnpm lint:package
       - name: notes from CHANGELOG
         run: |
           v="${GITHUB_REF_NAME#v}"

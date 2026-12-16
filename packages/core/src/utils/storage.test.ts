@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { readJson, readStore, removeStore, writeJson, writeStore } from "./storage";
 
 afterEach(() => {

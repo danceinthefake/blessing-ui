@@ -1,0 +1,543 @@
+{
+  "apps/docs/blocks/pricing/index.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "apps/docs/blocks/states/index.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "apps/docs/demos/ApiEndpointBasic.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "apps/docs/demos/AssignmentBasic.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "apps/docs/demos/MarkdownPreviewBasic.svelte": {
+    "svelte/require-each-key": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessActivityFeed.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessArticleHeader.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 3
+    }
+  },
+  "packages/svelte/src/components/BlessAuditLog.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 3
+    }
+  },
+  "packages/svelte/src/components/BlessAvailabilityGrid.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessAzIndex.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessBalanceCard.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessBatteryLevel.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/components/BlessBillOfMaterials.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    },
+    "svelte/prefer-svelte-reactivity": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/components/BlessCarousel.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessChangelog.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessChatHistory.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessClientOnly.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessCoachmark.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessCodeBlock.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    },
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessCommand.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessCommitList.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessConsentBanner.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessContinueWatching.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/components/BlessCronInput.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessCurrencyConverter.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessDash.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessDatePicker.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessDeliveryPicker.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 3
+    }
+  },
+  "packages/svelte/src/components/BlessDeviceTile.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/components/BlessDiff.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/components/BlessDock.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessDocumentChecklist.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessEpisodeList.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessEventCalendar.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessFaqSearch.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessFeatureFlags.svelte": {
+    "svelte/no-useless-children-snippet": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessFileTree.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessFlashcards.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/components/BlessForumTopics.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/components/BlessGlossary.svelte": {
+    "svelte/no-useless-children-snippet": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessGradebook.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessHabitTracker.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessInfiniteCanvas.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessInplace.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessInvoice.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    },
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessKanban.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessKeyValueEditor.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessLayout.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessLessonPath.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessLightbox.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessLineChart.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessLoupe.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessMarginComments.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessMarkdownPreview.svelte": {
+    "svelte/require-each-key": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessMasonry.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessMeasureConverter.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessMedicationSchedule.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 2
+    },
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessMindMap.svelte": {
+    "svelte/require-each-key": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessNavigationMenu.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessOeeGauge.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessOpeningHours.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessOrderSummary.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessPaletteViewer.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/components/BlessPasswordMeter.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessPaymentSchedule.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessPayslip.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessPhoneInput.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessPinPad.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessPlaceSearch.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    },
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessPopover.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessPortfolioGrid.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessPriceTicker.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/components/BlessProductCard.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessQualityCheck.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessRadialMenu.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessRecurrencePicker.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessRelativeTime.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessScheduler.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessShareBar.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessShiftHandover.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessShipmentTracker.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/components/BlessShortcutSheet.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessSlaTimer.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessSpeedDial.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessSplash.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessStoreLocator.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessTaskList.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessTerminal.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/components/BlessThemeToggle.svelte": {
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessTicketView.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessTimeTracker.svelte": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessTour.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    },
+    "svelte/prefer-writable-derived": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessTransactionList.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 2
+    },
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessTreeSelect.svelte": {
+    "svelte/no-useless-children-snippet": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessTreemap.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessVersionHistory.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessVideo.svelte": {
+    "svelte/no-unused-svelte-ignore": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessVitalsPanel.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 3
+    }
+  },
+  "packages/svelte/src/components/BlessWebhookLog.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessWishlistButton.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/components/BlessWorkOrderCard.svelte": {
+    "svelte/no-useless-mustaches": {
+      "count": 1
+    }
+  },
+  "packages/svelte/src/runes/useScrollSpy.svelte.ts": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/runes/useSortable.svelte.ts": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 2
+    }
+  },
+  "packages/svelte/src/runes/useToast.svelte.ts": {
+    "svelte/prefer-svelte-reactivity": {
+      "count": 1
+    }
+  }
+}

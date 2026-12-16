@@ -641,8 +641,18 @@ pnpm e2e:consumer   # pack blessing-ui and check the Svelte size budgets
 pnpm test           # workspace tests
 pnpm typecheck      # workspace type check
 pnpm --filter blessing-ui build
-pnpm format         # oxfmt
+pnpm lint           # ESLint for Svelte components and runes
+pnpm lint:package   # publint checks the built package
+pnpm format:svelte  # format changed .svelte files with Prettier
+pnpm format:check   # check changed .svelte files without writing
+pnpm format         # Oxfmt and format:svelte
 ```
+
+The Svelte formatter includes staged, unstaged, and new files. To check all changes since a commit, run `pnpm format:check <commit>`. CI compares the files with the base of the pull request or the previous push.
+
+ESLint checks the library, demos, blocks, and docs islands. `eslint-suppressions.json` records existing violations by file and rule. When you fix one, run `pnpm lint --prune-suppressions` and include the smaller list in your change.
+
+Core tests use Node by default. Add `// @vitest-environment jsdom` to a test file if it needs browser APIs.
 
 Design principles and roadmap: [DESIGN.md](./DESIGN.md).
 

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { edgeSpeed, useAutoScroll } from "./useAutoScroll";
 
 test("edgeSpeed is 0 in the middle and grows toward each end", () => {

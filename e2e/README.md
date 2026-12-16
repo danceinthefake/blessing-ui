@@ -11,7 +11,15 @@ Build the docs site and start a preview first: `pnpm docs:build && pnpm docs:pre
 - `node e2e/consumer-svelte/check.mjs` packs `blessing-ui`, installs it into a Svelte app, and type-checks it. It also measures the gzip size. When the size is over the limit, the script fails.
 - `pnpm e2e:changed [ref] [--build]` runs Chromium sweep, axe, interact, and blocks only on the pages reached by changes since `ref` (default `HEAD`). It starts `vitepress preview` on port 4173 when one is not already running.
 
-`pnpm e2e` runs sweep, axe, motion, interact, and blocks on Chromium, Firefox, and WebKit. WebKit needs the system libraries of Playwright. CI runs the same matrix. The visual job does not fail the run.
+`pnpm e2e` runs sweep, axe, motion, interact, and blocks on Chromium, Firefox, and WebKit. WebKit needs the system libraries of Playwright. CI runs these checks in separate jobs. The visual job does not fail the run.
+
+## Page sweep
+
+Playwright Test opens each page in an isolated browser context. Each browser has two CI jobs. Each job runs half of the pages with two workers. The interaction and block checks run separately, once per supported browser.
+
+Run one shard locally with `pnpm exec playwright test --project=firefox --shard=1/2`. Playwright starts the built docs on port 4173 if necessary. Set `E2E_BASE_URL` to use another server. To check a single page, run `E2E_ONLY=/components/button pnpm exec playwright test`.
+
+If a test fails, Playwright records the retry. A passing retry still flags the run as flaky and fails CI. Download the trace artifact for the failed job and run `pnpm exec playwright show-trace path/to/trace.zip`.
 
 ## Visual diff
 

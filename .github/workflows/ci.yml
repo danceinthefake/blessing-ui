@@ -17,16 +17,26 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Check changed Svelte files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then BASE=HEAD^; fi
+          pnpm format:check "$BASE"
+      - run: pnpm lint
       - run: pnpm -r typecheck
       - run: pnpm -r test
-      - run: pnpm --filter @blessing-ui/core build
-      - run: pnpm --filter blessing-ui build
+      # The workspace type check already runs tsc for Core and svelte-check for the library.
+      - run: pnpm build:fast
+      - run: pnpm lint:package
       - run: node e2e/consumer-svelte/check.mjs
 
   docs:
@@ -40,7 +50,7 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm docs:build
+      - run: pnpm build:fast && pnpm docs:site
       - uses: actions/upload-artifact@v7
         with:
           name: docs-dist
@@ -56,15 +66,21 @@ jobs:
       matrix:
         # axe and motion get their own runners: in series after the chromium sweep they took ~11 min
         include:
+          - { name: sweep-chromium-1, browser: chromium, shard: 1 }
+          - { name: sweep-chromium-2, browser: chromium, shard: 2 }
+          - { name: sweep-firefox-1, browser: firefox, shard: 1 }
+          - { name: sweep-firefox-2, browser: firefox, shard: 2 }
+          - { name: sweep-webkit-1, browser: webkit, shard: 1 }
+          - { name: sweep-webkit-2, browser: webkit, shard: 2 }
           - name: chromium
             browser: chromium
-            run: node e2e/docs.mjs && node e2e/sweep.mjs chromium && node e2e/interact.mjs chromium && node e2e/blocks.mjs chromium
+            run: node e2e/docs.mjs && node e2e/interact.mjs chromium && node e2e/blocks.mjs chromium
           - name: firefox
             browser: firefox
-            run: node e2e/sweep.mjs firefox && node e2e/interact.mjs firefox && node e2e/blocks.mjs firefox
+            run: node e2e/interact.mjs firefox && node e2e/blocks.mjs firefox
           - name: webkit
             browser: webkit
-            run: node e2e/sweep.mjs webkit && node e2e/interact.mjs webkit
+            run: node e2e/interact.mjs webkit
           - name: axe
             browser: chromium
             run: node e2e/axe.mjs
@@ -96,10 +112,20 @@ jobs:
       - if: steps.pw-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install ${{ matrix.browser }}
       - name: ${{ matrix.name }}
+        if: ${{ !matrix.shard }}
         run: |
           pnpm --filter docs exec vitepress preview --port 4173 &
           sleep 3
           ${{ matrix.run }}
+      - name: Sweep docs
+        if: matrix.shard
+        run: pnpm exec playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }}/2
+      - uses: actions/upload-artifact@v7
+        if: failure() && matrix.shard
+        with:
+          name: traces-${{ matrix.name }}
+          path: test-results/**/trace.zip
+          retention-days: 7
 
   # which component demos look different from the previous commit: a report (job summary and a
   # `visual-diff` artifact with base / head / diff pictures), never a gate, since changing how
