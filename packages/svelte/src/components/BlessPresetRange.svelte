@@ -50,9 +50,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPresetRange.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessCalendar from "./BlessCalendar.svelte";
+  import "@blessing-ui/core/styles/components/BlessPresetRange.css";
 
   let {
     presets: presetsProp,

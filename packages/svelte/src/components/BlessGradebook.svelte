@@ -37,9 +37,9 @@
 </script>
 
 <script lang="ts">
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessGradebook.css";
-  import { useLabelPack } from "../runes/useLabels.svelte";
 
   let {
     students,
@@ -151,7 +151,7 @@
             </td>
           {/each}
           <td class={["is-num", "bless-grades__avg", r.low ? "is-low" : ""].filter(Boolean).join(" ")}>
-            {#if r.low}<span aria-hidden="true">▼ </span>{/if}{pctFmt.format(r.avg)}{#if r.low}<span
+            {#if r.low}<span aria-hidden="true">{"▼ "}</span>{/if}{pctFmt.format(r.avg)}{#if r.low}<span
                 class="bless-sr">, {text.low}</span
               >{/if}
           </td>

@@ -17,8 +17,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessReadingProgress.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessReadingProgress.css";
 
   let {
     target,

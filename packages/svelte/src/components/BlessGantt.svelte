@@ -43,10 +43,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessGantt.css";
   import { isoToday } from "@blessing-ui/core/utils/date";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessGantt.css";
 
   const DAY = 86400000;
   const num = (isoStr: string) => {

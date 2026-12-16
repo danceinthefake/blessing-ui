@@ -33,8 +33,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessContactForm.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessContactForm.css";
 
   const EMPTY_TOPICS: string[] = [];
 

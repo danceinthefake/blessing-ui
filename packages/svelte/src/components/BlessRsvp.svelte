@@ -22,10 +22,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessRsvp.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatarGroup from "./BlessAvatarGroup.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessRsvp.css";
 
   const ANSWERS: BlessRsvpAnswer[] = ["yes", "maybe", "no"];
 

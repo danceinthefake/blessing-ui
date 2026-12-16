@@ -19,10 +19,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessStage.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useMedia } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/components/BlessStage.css";
 
   let {
     open = $bindable(false),

@@ -24,12 +24,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCalendar.css";
   import { untrack } from "svelte";
   import { addDays, addMonths, fromISO, isoToday, toISO } from "@blessing-ui/core/utils/date";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessCalendar.css";
 
   let {
     value = $bindable<string | [string, string] | undefined>(undefined),

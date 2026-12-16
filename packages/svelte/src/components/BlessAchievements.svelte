@@ -27,8 +27,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessAchievements.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessAchievements.css";
 
   let {
     achievements,

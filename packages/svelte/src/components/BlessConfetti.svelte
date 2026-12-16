@@ -18,9 +18,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessConfetti.css";
   import { burst, step, type Particle } from "@blessing-ui/core/utils/confetti";
   import { reducedMotion } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/components/BlessConfetti.css";
 
   const DEFAULT_COLORS = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "warning"];
 

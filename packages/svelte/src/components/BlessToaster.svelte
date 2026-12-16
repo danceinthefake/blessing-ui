@@ -15,12 +15,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessToaster.css";
   import { fly } from "svelte/transition";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { pauseToasts, resumeToasts, toastState, useToast } from "../runes/useToast.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessToaster.css";
 
   let {
     position = "bottom-end",

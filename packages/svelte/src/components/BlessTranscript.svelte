@@ -27,11 +27,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTranscript.css";
   import { tick } from "svelte";
   import { clockText, currentIndex } from "@blessing-ui/core/helpers/media";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { reducedMotion } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/components/BlessTranscript.css";
 
   let {
     cues,

@@ -25,10 +25,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCoachmark.css";
   import { readStore, writeStore } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessCoachmark.css";
 
   let {
     text,

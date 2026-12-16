@@ -35,13 +35,13 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessNotificationInbox.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useLink } from "../runes/useLink.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessIndicator from "./BlessIndicator.svelte";
   import BlessPopover from "./BlessPopover.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessNotificationInbox.css";
 
   let {
     items,

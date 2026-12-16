@@ -18,12 +18,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessInfiniteScroll.css";
-  import "@blessing-ui/core/styles/sr.css";
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
+  import "@blessing-ui/core/styles/components/BlessInfiniteScroll.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     disabled = false,
@@ -82,8 +82,13 @@
     return () => io?.disconnect();
   });
 
+  // a change of `disabled` sets `finished` both ways, but the first value does not
+  let shownDisabled = untrack(() => disabled);
   $effect(() => {
-    if (disabled) finished = true;
+    const d = disabled;
+    if (d === shownDisabled) return;
+    shownDisabled = d;
+    finished = d;
   });
 
   export function reset() {

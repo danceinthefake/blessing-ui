@@ -32,9 +32,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSelectionToolbar.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useRovingFocus } from "../runes/useRovingFocus.svelte";
+  import "@blessing-ui/core/styles/components/BlessSelectionToolbar.css";
 
   let {
     actions = [],

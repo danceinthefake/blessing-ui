@@ -32,9 +32,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessMarginComments.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessMarginComments.css";
 
   let {
     blocks,

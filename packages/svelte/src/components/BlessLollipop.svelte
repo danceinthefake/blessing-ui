@@ -26,12 +26,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/chart.css";
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessLollipop.css";
   import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
+  import "@blessing-ui/core/styles/chart.css";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessLollipop.css";
 
   const ROW = 28;
 
@@ -72,7 +72,7 @@
 <figure
   bind:this={box}
   class={["bless-plot", "bless-lollipop", className].filter(Boolean).join(" ")}
-  style={`--_c:${chartColor(color, 0)}`}
+  style:--_c={chartColor(color, 0)}
   {...rest}
 >
   <svg viewBox={`0 0 ${width.value} ${height}`} {height} class="bless-plot__svg" aria-hidden="true">

@@ -41,10 +41,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessQuiz.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessQuiz.css";
 
   let {
     questions,

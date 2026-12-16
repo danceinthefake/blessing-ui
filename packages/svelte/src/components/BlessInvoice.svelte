@@ -58,9 +58,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessInvoice.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessInvoice.css";
 
   let {
     number,
@@ -178,9 +178,8 @@
         {#each lines as l, i (i)}
           <tr>
             <td>
-              {l.description}
-              {#if l.tax}
-                <span class="bless-invoice__rate"> · {text.tax(l.tax)}</span>
+              {l.description}{#if l.tax}
+                <span class="bless-invoice__rate">{" · "}{text.tax(l.tax)}</span>
               {/if}
             </td>
             <td>{l.quantity}</td>

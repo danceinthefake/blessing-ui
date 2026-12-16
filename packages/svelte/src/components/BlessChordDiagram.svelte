@@ -56,10 +56,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessChordDiagram.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessChordDiagram.css";
 
   const C = 160;
   const R = 120;

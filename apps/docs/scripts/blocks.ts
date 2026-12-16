@@ -1,34 +1,30 @@
-// Writes blocks.json, block pages, and chromeless frame routes. Run: pnpm --filter docs blocks
-import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
+// Scaffolds blocks/<slug>.md for every blocks/<slug>/meta.ts, and writes the sidebar registry
+// .vitepress/blocks.json. Existing pages are never touched. Run: pnpm --filter docs blocks
+import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
-const blocks = fileURLToPath(new URL("../src/blocks", import.meta.url));
-const content = fileURLToPath(new URL("../src/content/docs/blocks", import.meta.url));
-const pages = fileURLToPath(new URL("../src/pages/blocks", import.meta.url));
-const generated = fileURLToPath(new URL("../src/generated", import.meta.url));
-
-const registry: { slug: string; title: string; group: string; summary: string; order: number }[] = [];
-
+const docs = fileURLToPath(new URL("..", import.meta.url));
+const dir = resolve(docs, "blocks");
+const registry: { slug: string; title: string; group: string; summary: string; order: number }[] =
+  [];
+let made = 0;
+// what to swap for real data: the offline api.ts where the block has one, else the arrays in index.svelte
 const intoApp = (folder: string) =>
   existsSync(resolve(folder, "api.ts"))
-    ? "Replace api.ts with your adapter. The view and the use-case stay the same."
-    : "The arrays at the top of index.svelte are where your data goes.";
+    ? "Replace `api.ts` with your real adapter. The view and the use-case stay the same."
+    : "It has no data layer: the arrays at the top of `index.svelte` are where your data goes.";
 
-const yaml = (value: string) => (/[:#]/.test(value) ? JSON.stringify(value) : value);
-
-for (const slug of readdirSync(blocks).sort()) {
-  const folder = resolve(blocks, slug);
+for (const slug of readdirSync(dir).sort()) {
+  const folder = resolve(dir, slug);
   if (!statSync(folder).isDirectory() || !existsSync(resolve(folder, "meta.ts"))) continue;
-  const meta = (
-    await import(pathToFileURL(resolve(folder, "meta.ts")).href)
-  ).default as {
+  const meta = (await import(pathToFileURL(resolve(folder, "meta.ts")).href)).default as {
     title: string;
     group: string;
     summary: string;
     components: string[];
     height?: string;
-    order?: number;
+    order?: number; // sidebar position within the group
   };
   registry.push({
     slug,
@@ -37,70 +33,65 @@ for (const slug of readdirSync(blocks).sort()) {
     summary: meta.summary,
     order: meta.order ?? 99,
   });
-  const summary = meta.summary.replace(/</g, "&lt;").replace(/\{/g, "\\{").replace(/\}/g, "\\}");
-  mkdirSync(content, { recursive: true });
-  writeFileSync(
-    resolve(content, `${slug}.mdx`),
-    `---
-title: ${yaml(meta.title)}
-description: ${yaml(meta.summary)}
-sidebar:
-  order: ${meta.order ?? 99}
+  // the preview iframe page: no docs chrome, so lib styles and the block's media queries run clean
+  const frame = resolve(dir, `${slug}-frame.md`);
+  if (!existsSync(frame))
+    writeFileSync(
+      frame,
+      `---
+layout: page
+navbar: false
+sidebar: false
+aside: false
+footer: false
+title: ${meta.title} (preview)
 ---
 
-import BlockDemo from "../../../components/BlockDemo.astro";
+<BlockFrame><Block /></BlockFrame>
 
-<p class="bless-lead">${summary}</p>
+<script setup>
+import Block from "./${slug}/index.svelte?island";
+</script>
+`,
+    );
+  const page = resolve(dir, `${slug}.md`);
+  if (existsSync(page)) continue;
+  writeFileSync(
+    page,
+    `---
+title: ${meta.title}
+aside: false
+---
 
-<BlockDemo height="${meta.height ?? "480px"}" frame="/blocks/${slug}-frame/" />
+# ${meta.title}
+
+<p class="bless-lead">${meta.summary.replace(/</g, "&lt;")}</p>
+
+<BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/${slug}-frame')" />
 
 ## Into your app
 
-Run \`npx blessing-ui add ${slug}\` to copy the folder to \`src/features/${slug}/\`. A SvelteKit app uses \`src/lib/features/${slug}/\`. Then render \`index.svelte\` from a page. ${intoApp(folder)}
+Run \`npx blessing-ui add ${slug}\` to copy the folder to \`src/features/${slug}/\` (SvelteKit: \`src/lib/features/${slug}/\`). Then render \`index.svelte\` from a page. ${intoApp(folder)}
 
-The parts on this page are ${meta.components.join(", ")}.
+<script setup>
+import { withBase } from "vitepress";
+import meta from "./${slug}/meta";
+const files = Object.fromEntries(
+  Object.entries(import.meta.glob("./${slug}/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))
+    .filter(([p]) => !p.endsWith("meta.ts"))
+    .map(([p, src]) => [p.replace("./${slug}/", ""), src]),
+);
+</script>
 `,
   );
-  mkdirSync(pages, { recursive: true });
-  writeFileSync(
-    resolve(pages, `${slug}-frame.astro`),
-    `---
-import "blessing-ui/style.css";
-import Block from "../../blocks/${slug}/index.svelte";
-import Hosts from "../../components/Hosts.svelte";
----
-
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${meta.title}</title>
-  </head>
-  <body>
-    <Block client:only="svelte" />
-    <Hosts client:load />
-  </body>
-</html>
-
-<style is:global>
-  body {
-    margin: 0;
-    background: var(--bless-color-bg);
-    color: var(--bless-color-text);
-  }
-</style>
-`,
-  );
+  made++;
 }
-
-if (registry.length !== 48) throw new Error(`blocks: expected 48, got ${registry.length}`);
-mkdirSync(generated, { recursive: true });
 writeFileSync(
-  resolve(generated, "blocks.json"),
+  resolve(docs, ".vitepress/blocks.json"),
   JSON.stringify(
-    registry.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug)),
+    registry.sort((a, b) => a.order - b.order),
     null,
     1,
-  ) + "\n",
+  ),
 );
-console.log(`blocks: ${registry.length} registered`);
+console.log(`blocks: ${registry.length} registered, ${made} pages created`);

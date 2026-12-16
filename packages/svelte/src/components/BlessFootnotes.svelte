@@ -16,8 +16,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessFootnotes.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessFootnotes.css";
 
   let {
     notes,
@@ -45,8 +45,7 @@
   <ol class="bless-footnotes__list">
     {#each notes as note, i (i)}
       <li id={`${id}-${i + 1}`} class="bless-footnotes__note">
-        <span>{note}</span>
-        <a
+        <span>{note}</span><a
           class="bless-footnotes__back"
           href={`#${id}-ref-${i + 1}`}
           aria-label={text.back(i + 1)}>↩</a

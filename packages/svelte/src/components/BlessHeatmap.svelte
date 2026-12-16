@@ -18,9 +18,9 @@
 </script>
 
 <script lang="ts">
+  import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessHeatmap.css";
-  import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
 
   let {
     rows,

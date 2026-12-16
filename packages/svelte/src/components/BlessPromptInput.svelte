@@ -27,12 +27,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPromptInput.css";
   import { fileSize } from "@blessing-ui/core/utils/fileSize";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAttachment from "./BlessAttachment.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessPromptInput.css";
 
   let {
     busy = false,

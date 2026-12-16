@@ -24,12 +24,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPoll.css";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessRadio from "./BlessRadio.svelte";
   import BlessRadioGroup from "./BlessRadioGroup.svelte";
+  import "@blessing-ui/core/styles/components/BlessPoll.css";
 
   let {
     question,

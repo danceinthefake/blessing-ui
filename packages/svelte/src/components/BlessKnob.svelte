@@ -19,8 +19,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessKnob.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
+  import "@blessing-ui/core/styles/components/BlessKnob.css";
 
   let {
     id: idProp,

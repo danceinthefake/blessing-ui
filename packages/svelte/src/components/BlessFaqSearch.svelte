@@ -30,9 +30,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessFaqSearch.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessInput from "./BlessInput.svelte";
+  import "@blessing-ui/core/styles/components/BlessFaqSearch.css";
 
   let { items, labels, class: className = "", ...rest }: BlessFaqSearchProps = $props();
 

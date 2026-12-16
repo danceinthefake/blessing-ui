@@ -26,9 +26,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessBulletChart.css";
   import { chartColor, niceTicks, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessBulletChart.css";
 
   let {
     label,

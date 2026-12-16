@@ -31,10 +31,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessArtifactPanel.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessCodeBlock from "./BlessCodeBlock.svelte";
+  import "@blessing-ui/core/styles/components/BlessArtifactPanel.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     title,

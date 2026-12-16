@@ -25,10 +25,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessAgentPlan.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessAgentPlan.css";
 
   const ICON: Partial<Record<BlessStepStatus, string>> = {
     done: "M3 8.5 6.5 12 13 4.5",

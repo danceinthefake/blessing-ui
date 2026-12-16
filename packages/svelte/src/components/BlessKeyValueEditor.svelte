@@ -25,10 +25,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessKeyValueEditor.css";
   import { tick } from "svelte";
   import { useFieldState } from "../runes/useFieldId.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessKeyValueEditor.css";
 
   let {
     toggle = false,

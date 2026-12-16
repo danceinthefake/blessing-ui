@@ -13,13 +13,13 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessMenuList.css";
   import { tick } from "svelte";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import BlessIcon from "./BlessIcon.svelte";
   import BlessKbd from "./BlessKbd.svelte";
   import BlessMenuList from "./BlessMenuList.svelte";
   import { useLink } from "../runes/useLink.svelte";
+  import "@blessing-ui/core/styles/components/BlessMenuList.css";
 
   let {
     items,

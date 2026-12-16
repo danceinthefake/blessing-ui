@@ -34,9 +34,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessForumTopics.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
+  import "@blessing-ui/core/styles/components/BlessForumTopics.css";
 
   let {
     topics,
@@ -101,7 +101,7 @@
             <strong class="bless-forum__title">{t.title}</strong>
           {/if}
           <span class="bless-forum__meta">
-            {text.by(t.author)}{#each t.tags ?? [] as tag (tag)} · #{tag}{/each}
+            {text.by(t.author)}{#each t.tags ?? [] as tag (tag)}{" · "}#{tag}{/each}
           </span>
         </div>
         <div class="bless-forum__stats">

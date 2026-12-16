@@ -24,9 +24,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessChapterList.css";
   import { clockText, currentIndex } from "@blessing-ui/core/helpers/media";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessChapterList.css";
 
   let {
     chapters,

@@ -17,8 +17,8 @@
 
 <script lang="ts">
   import { untrack } from "svelte";
-  import "@blessing-ui/core/styles/components/BlessToc.css";
   import { useScrollSpy } from "../runes/useScrollSpy.svelte";
+  import "@blessing-ui/core/styles/components/BlessToc.css";
 
   let {
     items,

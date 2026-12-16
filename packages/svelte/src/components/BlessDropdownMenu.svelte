@@ -24,12 +24,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessDropdownMenu.css";
   import { getContext, onMount, tick } from "svelte";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useFloating } from "../runes/useFloating.svelte";
   import BlessMenuList from "./BlessMenuList.svelte";
   import { menubarKey, type MenubarContext } from "./menu";
+  import "@blessing-ui/core/styles/components/BlessDropdownMenu.css";
 
   let {
     items,

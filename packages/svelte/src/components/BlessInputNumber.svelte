@@ -32,9 +32,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessInputNumber.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
+  import "@blessing-ui/core/styles/components/BlessInputNumber.css";
 
   let {
     id: idProp,

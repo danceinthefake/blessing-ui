@@ -30,8 +30,6 @@
 </script>
 
 <script lang="ts" generics="T">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessSortable.css";
   import { flip } from "svelte/animate";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { tick } from "svelte";
@@ -47,6 +45,8 @@
     type SortableMember,
   } from "../runes/useSortable.svelte";
   import { reducedMotion } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessSortable.css";
 
   let {
     rowKey,

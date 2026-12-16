@@ -25,11 +25,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessShortcutSheet.css";
   import { splitShortcut } from "@blessing-ui/core/utils/shortcut";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessInput from "./BlessInput.svelte";
   import BlessKbd from "./BlessKbd.svelte";
+  import "@blessing-ui/core/styles/components/BlessShortcutSheet.css";
 
   let {
     groups,

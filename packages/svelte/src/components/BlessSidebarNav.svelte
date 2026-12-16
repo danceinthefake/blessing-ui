@@ -21,10 +21,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSidebarNav.css";
   import { useLink } from "../runes/useLink.svelte";
   import BlessBadge from "./BlessBadge.svelte";
   import BlessDash from "./BlessDash.svelte";
+  import "@blessing-ui/core/styles/components/BlessSidebarNav.css";
 
   let {
     items,

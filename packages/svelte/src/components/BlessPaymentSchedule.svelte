@@ -67,9 +67,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPaymentSchedule.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessPaymentSchedule.css";
 
   let {
     principal,
@@ -129,7 +129,7 @@
         {#each rows as r (r.n)}
           <tr class={r.n <= paid ? "is-paid" : undefined}>
             <th scope="row">
-              {r.n}{#if r.n <= paid}<span class="bless-payments__paid"> ✓ {text.paid}</span>{/if}
+              {r.n}{#if r.n <= paid}<span class="bless-payments__paid">{" ✓ "}{text.paid}</span>{/if}
             </th>
             <td>{monthName.format(new Date(`${r.month}-01T00:00:00Z`))}</td>
             <td>{money.format(r.payment)}</td>

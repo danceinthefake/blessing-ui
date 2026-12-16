@@ -36,12 +36,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessChatHistory.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { toDate } from "@blessing-ui/core/helpers/relativeTime";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessInput from "./BlessInput.svelte";
+  import "@blessing-ui/core/styles/components/BlessChatHistory.css";
 
   let {
     chats,

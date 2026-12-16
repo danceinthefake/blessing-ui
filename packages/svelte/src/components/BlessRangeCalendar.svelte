@@ -32,8 +32,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessRangeCalendar.css";
   import { addDays, addMonths, fromISO, isoToday, toISO } from "@blessing-ui/core/utils/date";
   import {
     applyRange,
@@ -45,6 +43,8 @@
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessRangeCalendar.css";
 
   let {
     weekStart = 1,

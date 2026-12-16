@@ -30,7 +30,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessEmojiPicker.css";
   import { onMount, tick } from "svelte";
   import { blessEmojiGroupIcons, blessEmojis } from "@blessing-ui/core/helpers/emoji";
   import { isComposing } from "@blessing-ui/core/utils/ime";
@@ -38,6 +37,7 @@
   import { readJson, writeJson } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useRovingFocus } from "../runes/useRovingFocus.svelte";
+  import "@blessing-ui/core/styles/components/BlessEmojiPicker.css";
 
   let {
     emojis,

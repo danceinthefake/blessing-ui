@@ -14,9 +14,9 @@
 </script>
 
 <script lang="ts" generics="T extends string | number = string">
-  import "@blessing-ui/core/styles/components/BlessToggleGroup.css";
   import { setContext } from "svelte";
   import { toggleGroupKey, type ToggleGroupContext } from "./toggle";
+  import "@blessing-ui/core/styles/components/BlessToggleGroup.css";
 
   let {
     type = "single",

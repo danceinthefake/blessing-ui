@@ -24,8 +24,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessInput.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
+  import "@blessing-ui/core/styles/components/BlessInput.css";
 
   let {
     id: idProp,
@@ -80,7 +80,6 @@
     `bless-input--${size}`,
     isInvalid ? "bless-input--invalid" : "",
     disabled ? "bless-input--disabled" : "",
-    className,
   ]
     .filter(Boolean)
     .join(" ")}
@@ -95,7 +94,7 @@
       {type}
       {disabled}
       {readonly}
-      class="bless-input__control"
+      class={["bless-input__control", className].filter(Boolean).join(" ")}
       value={String(value)}
       aria-invalid={isInvalid ? "true" : undefined}
       aria-describedby={describedby}

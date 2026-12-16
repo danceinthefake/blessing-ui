@@ -23,10 +23,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessBanner.css";
   import { readStore, writeStore } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessBanner.css";
 
   let {
     color = "text",

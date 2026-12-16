@@ -11,7 +11,7 @@ export default defineConfig({
     rollupOptions: {
       input: `${entry}.ts`,
       external: [/^svelte(\/|$)/, "marked", "@tiptap/core", "@unovis/svelte"],
-      output: { entryFileNames: `${entry}.js`, inlineDynamicImports: true },
+      output: { entryFileNames: `${entry}.js`, codeSplitting: false },
     },
   },
 });

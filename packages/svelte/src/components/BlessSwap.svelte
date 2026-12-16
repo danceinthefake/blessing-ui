@@ -15,8 +15,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSwap.css";
   import { useFieldId } from "../runes/useFieldId.svelte";
+  import "@blessing-ui/core/styles/components/BlessSwap.css";
 
   let {
     id: idProp,

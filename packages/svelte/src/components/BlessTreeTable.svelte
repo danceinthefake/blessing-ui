@@ -24,8 +24,8 @@
 
 <script lang="ts" generics="T extends Record<string, unknown>">
   import { untrack } from "svelte";
-  import "@blessing-ui/core/styles/components/BlessTreeTable.css";
   import BlessTable from "./BlessTable.svelte";
+  import "@blessing-ui/core/styles/components/BlessTreeTable.css";
 
   type Flat = T & { __depth: number; __has: boolean; __open: boolean };
   type Id = string | number;

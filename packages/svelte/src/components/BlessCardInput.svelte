@@ -18,7 +18,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCardInput.css";
   import {
     cardBrand,
     cardDigits,
@@ -28,6 +27,7 @@
   } from "@blessing-ui/core/helpers/card";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessInput from "./BlessInput.svelte";
+  import "@blessing-ui/core/styles/components/BlessCardInput.css";
 
   let {
     validate = true,

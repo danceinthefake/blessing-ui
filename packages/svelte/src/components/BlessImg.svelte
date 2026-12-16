@@ -18,9 +18,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessImg.css";
   import { onMount } from "svelte";
   import BlessSkeleton from "./BlessSkeleton.svelte";
+  import "@blessing-ui/core/styles/components/BlessImg.css";
 
   let {
     src,

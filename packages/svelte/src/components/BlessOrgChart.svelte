@@ -14,8 +14,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessOrgChart.css";
   import BlessOrgChartNode from "./BlessOrgChartNode.svelte";
+  import "@blessing-ui/core/styles/components/BlessOrgChart.css";
 
   let {
     nodes,

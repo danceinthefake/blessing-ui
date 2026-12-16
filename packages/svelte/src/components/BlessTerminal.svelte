@@ -25,10 +25,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessTerminal.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessTerminal.css";
 
   let {
     lines,
@@ -110,12 +110,9 @@
   <div bind:this={box} class="bless-term__screen" role="log" aria-label={text.output} tabindex="0">
     {#each lines as l, i (i)}
       <div class={`bless-term__line is-${l.kind ?? "out"}`}>
-        {#if l.kind === "in"}
-          <span class="bless-term__prompt" aria-hidden="true">{`${prompt} `}</span>
-        {/if}
-        {#if l.kind === "err"}
-          <span class="bless-sr">{`${text.error} `}</span>
-        {/if}{l.text}
+        {#if l.kind === "in"}<span class="bless-term__prompt" aria-hidden="true"
+            >{`${prompt} `}</span
+          >{/if}{#if l.kind === "err"}<span class="bless-sr">{`${text.error} `}</span>{/if}{l.text}
       </div>
     {/each}
   </div>

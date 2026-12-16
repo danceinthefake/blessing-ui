@@ -21,9 +21,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessOeeGauge.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessGauge from "./BlessGauge.svelte";
+  import "@blessing-ui/core/styles/components/BlessOeeGauge.css";
 
   let {
     availability,
@@ -82,7 +82,7 @@
     {#each parts as p (p.key)}
       <div class={["bless-oee__part", p.key === weakest ? "is-weak" : ""].filter(Boolean).join(" ")}>
         <dt>
-          {text[p.key]}{#if p.key === weakest} · {text.below}{/if}
+          {text[p.key]}{#if p.key === weakest}{" · "}{text.below}{/if}
         </dt>
         <dd>
           <span class="bless-oee__value">{pct.format(p.value)}</span>

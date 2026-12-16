@@ -9,8 +9,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessHighlight.css";
   import { highlightRanges } from "@blessing-ui/core/helpers/highlight";
+  import "@blessing-ui/core/styles/components/BlessHighlight.css";
 
   let { text, query, class: className = "", ...rest }: BlessHighlightProps = $props();
 

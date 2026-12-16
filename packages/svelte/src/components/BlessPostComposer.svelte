@@ -30,12 +30,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessPostComposer.css";
   import { onDestroy } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessPostComposer.css";
 
   let {
     author,

@@ -46,10 +46,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessJournalEntry.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessJournalEntry.css";
 
   let {
     accounts,

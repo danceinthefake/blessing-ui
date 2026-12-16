@@ -29,9 +29,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessActionSheet.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessDrawer from "./BlessDrawer.svelte";
+  import "@blessing-ui/core/styles/components/BlessActionSheet.css";
 
   let {
     actions,
@@ -77,7 +77,13 @@
   }
 </script>
 
-<BlessDrawer bind:open {title} class={className} onclose={onClose} {...rest}>
+{#snippet cancelButton()}
+  <button type="button" class="bless-actionsheet__cancel" onclick={dismiss}>
+    {text.cancel}
+  </button>
+{/snippet}
+
+<BlessDrawer bind:open {title} footer={cancel ? cancelButton : undefined} class={className} onclose={onClose} {...rest}>
   <div
     class={["bless-actionsheet__list", grid ? "bless-actionsheet__list--grid" : ""]
       .filter(Boolean)
@@ -109,11 +115,4 @@
       </button>
     {/each}
   </div>
-  {#if cancel}
-    {#snippet footer()}
-      <button type="button" class="bless-actionsheet__cancel" onclick={dismiss}>
-        {text.cancel}
-      </button>
-    {/snippet}
-  {/if}
 </BlessDrawer>

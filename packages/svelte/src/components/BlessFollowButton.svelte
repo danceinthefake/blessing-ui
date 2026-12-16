@@ -25,9 +25,9 @@
 <script lang="ts">
   // The words change from Follow to Following, so the button has no aria-pressed:
   // a toggle with a name that changes would say the state twice.
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessFollowButton.css";
-  import { useLabelPack } from "../runes/useLabels.svelte";
 
   let {
     name,

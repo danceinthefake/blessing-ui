@@ -59,7 +59,6 @@
 
 <script lang="ts" generics="T extends Record<string, unknown>">
   import { untrack } from "svelte";
-  import "@blessing-ui/core/styles/components/BlessDataTable.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useDataTable } from "../runes/useDataTable.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -70,6 +69,7 @@
   import BlessPagination from "./BlessPagination.svelte";
   import BlessSelect from "./BlessSelect.svelte";
   import BlessText from "./BlessText.svelte";
+  import "@blessing-ui/core/styles/components/BlessDataTable.css";
 
   let {
     columns,
@@ -147,23 +147,10 @@
     pageSize: tableState.pageSize,
   });
 
-  let mounted = false;
+  // server mode asks for data once at mount and again on each sort, search, or page change
   $effect(() => {
-    if (!mounted) {
-      mounted = true;
-      if (server) onstate?.(snapshot());
-      return;
-    }
-    if (server) onstate?.(snapshot());
-  });
-
-  $effect(() => {
-    void tableState.sortKey;
-    void tableState.sortDir;
-    void tableState.query;
-    void tableState.page;
-    void tableState.pageSize;
-    if (mounted && server) onstate?.(snapshot());
+    const next = snapshot();
+    untrack(() => server && onstate?.(next));
   });
 
   const shown = $derived(columns.filter((c) => !tableState.hidden.has(c.key)));

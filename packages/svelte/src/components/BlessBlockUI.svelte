@@ -13,10 +13,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessBlockUI.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { tick } from "svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
+  import "@blessing-ui/core/styles/components/BlessBlockUI.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     blocked = false,

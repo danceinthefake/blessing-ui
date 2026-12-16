@@ -22,8 +22,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTimePicker.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
+  import "@blessing-ui/core/styles/components/BlessTimePicker.css";
 
   let {
     id: idProp,

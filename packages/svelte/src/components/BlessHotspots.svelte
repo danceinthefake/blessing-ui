@@ -25,8 +25,8 @@
 </script>
 
 <script lang="ts" generics="S extends BlessHotspot = BlessHotspot">
-  import "@blessing-ui/core/styles/components/BlessHotspots.css";
   import BlessPopover from "./BlessPopover.svelte";
+  import "@blessing-ui/core/styles/components/BlessHotspots.css";
 
   let {
     src,

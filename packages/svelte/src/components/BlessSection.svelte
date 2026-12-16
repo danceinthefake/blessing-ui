@@ -25,8 +25,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSection.css";
   import BlessWatermark from "./BlessWatermark.svelte";
+  import "@blessing-ui/core/styles/components/BlessSection.css";
 
   let {
     title,

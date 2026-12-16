@@ -586,7 +586,7 @@ Gestures: `usePan(el, cb)` · `useSwipe(el, cb, { threshold, axis })` · `useLon
 
 ## Blocks
 
-Finished sections (a news list, a sign-in form, a dashboard shell) ship as source that you copy into your project. They are not a package that you import. Each section is a folder. The folder holds `index.svelte`, optional `parts/`, `use<Name>.svelte.ts`, `domain.ts`, and `api.ts` with an offline mock. It imports only from `blessing-ui` and itself. Run `npx blessing-ui add <block>` to copy one into `src/features/` (SvelteKit: `src/lib/features/`), and `npx blessing-ui list` to see them all. Browse them under **Blocks** in the docs. The contract is in `apps/docs/src/blocks/README.md`.
+Finished sections (a news list, a sign-in form, a dashboard shell) ship as source that you copy into your project. They are not a package that you import. Each section is a folder. The folder holds `index.svelte`, optional `parts/`, `use<Name>.svelte.ts`, `domain.ts`, and `api.ts` with an offline mock. It imports only from `blessing-ui` and itself. Run `npx blessing-ui add <block>` to copy one into `src/features/` (SvelteKit: `src/lib/features/`), and `npx blessing-ui list` to see them all. Browse them under **Blocks** in the docs. The contract is in `apps/docs/blocks/README.md`.
 
 ## Tokens
 
@@ -632,7 +632,7 @@ Durations collapse to `0s` under `prefers-reduced-motion`. Tailwind v4 users can
 ```sh
 mise install        # Node 26 and pnpm 12
 pnpm install
-pnpm dev            # Astro Starlight docs at http://localhost:4321
+pnpm dev            # VitePress docs at http://localhost:5173
 pnpm docs:build     # metadata, block pages, and the static site
 pnpm docs:preview   # serve apps/docs/dist on port 4173
 pnpm e2e            # Playwright on Chromium, Firefox, and WebKit
@@ -652,7 +652,7 @@ All prose in this repository follows ASD-STE100 (Simplified Technical English), 
 The rules cover these items:
 
 - The README, `CHANGELOG.md`, `DESIGN.md`, and `e2e/README.md`.
-- The pages in `apps/docs/src/content/docs`.
+- The pages in `apps/docs`.
 - Commit messages, pull request descriptions, and code comments.
 
 Follow these rules:
@@ -672,9 +672,9 @@ The `release` workflow cuts the release notes from the `CHANGELOG.md` heading th
 
 ## Credits
 
-Blessing UI takes its look from saenai.tv. It uses the WAI-ARIA patterns, WCAG 2.1, and methods such as the squarified treemap and the Luhn check. Svelte, Vite, Astro, Starlight, Vitest, Playwright, axe-core, and other tools build and test it. The [credits page](https://ui.blessing.id/design/credits/) names each one, with links and what it is for.
+Blessing UI takes its look from saenai.tv. It uses the WAI-ARIA patterns, WCAG 2.1, and methods such as the squarified treemap and the Luhn check. Svelte, Vite, VitePress, Vue, Vitest, Playwright, axe-core, and other tools build and test it. The [credits page](https://ui.blessing.id/design/credits/) names each one, with links and what it is for.
 
-If a change uses something from an external party, add it to the credits page (`apps/docs/src/content/docs/design/credits.md` and `apps/docs/src/content/docs/id/design/credits.md`) in the same change. This covers a package, a tool, a font, a method, a standard, a design, or a project that you compared with.
+If a change uses something from an external party, add it to the credits page (`apps/docs/design/credits.md` and `apps/docs/id/design/credits.md`) in the same change. This covers a package, a tool, a font, a method, a standard, a design, or a project that you compared with.
 
 ## License
 

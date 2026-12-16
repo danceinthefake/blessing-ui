@@ -22,8 +22,8 @@
 
 <script lang="ts">
   import { untrack } from "svelte";
-  import "@blessing-ui/core/styles/components/BlessReasoning.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessReasoning.css";
 
   let {
     text: textProp,

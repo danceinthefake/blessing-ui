@@ -14,10 +14,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPasswordInput.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessInput from "./BlessInput.svelte";
   import BlessPasswordMeter from "./BlessPasswordMeter.svelte";
+  import "@blessing-ui/core/styles/components/BlessPasswordInput.css";
 
   let {
     meter = false,

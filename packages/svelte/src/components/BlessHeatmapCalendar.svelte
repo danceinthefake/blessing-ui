@@ -35,11 +35,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessHeatmapCalendar.css";
   import { onMount, tick } from "svelte";
   import { addDays, fromISO, isoToday, toISO } from "@blessing-ui/core/utils/date";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessHeatmapCalendar.css";
 
   let {
     value = $bindable<string | null>(null),

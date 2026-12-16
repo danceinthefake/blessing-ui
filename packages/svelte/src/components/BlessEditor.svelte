@@ -61,9 +61,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessEditor.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useRovingFocus } from "../runes/useRovingFocus.svelte";
+  import "@blessing-ui/core/styles/components/BlessEditor.css";
 
   const DEFAULT_TOOLS: BlessEditorTool[] = [
     "bold",

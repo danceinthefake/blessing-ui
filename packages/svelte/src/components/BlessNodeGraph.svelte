@@ -51,8 +51,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessNodeGraph.css";
   import { tick } from "svelte";
   import {
     edgeKey,
@@ -63,6 +61,8 @@
   } from "@blessing-ui/core/utils/graph";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessInfiniteCanvas from "./BlessInfiniteCanvas.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessNodeGraph.css";
 
   let {
     nodeWidth = 160,

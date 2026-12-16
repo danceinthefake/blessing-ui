@@ -33,13 +33,13 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessInfiniteCanvas.css";
   import { setContext } from "svelte";
   import { clampZoom, fitRect, toWorld as worldAt, zoomAt } from "@blessing-ui/core/utils/canvasView";
   import { blessCanvasKey, type BlessCanvasContext } from "./canvas";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessInfiniteCanvas.css";
 
   let {
     view = $bindable<CanvasView>({ x: 0, y: 0, zoom: 1 }),

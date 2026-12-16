@@ -32,10 +32,10 @@
 </script>
 
 <script lang="ts" generics="T extends BlessRadialItem = BlessRadialItem">
-  import "@blessing-ui/core/styles/components/BlessRadialMenu.css";
   import { tick } from "svelte";
   import { keepInside, polar, sectorAt } from "@blessing-ui/core/utils/radial";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
+  import "@blessing-ui/core/styles/components/BlessRadialMenu.css";
 
   let {
     items,

@@ -18,8 +18,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessRange.css";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
+  import "@blessing-ui/core/styles/components/BlessRange.css";
 
   let {
     id: idProp,

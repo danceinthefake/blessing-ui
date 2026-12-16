@@ -36,10 +36,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCountdownBanner.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessBanner from "./BlessBanner.svelte";
+  import "@blessing-ui/core/styles/components/BlessCountdownBanner.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     to,

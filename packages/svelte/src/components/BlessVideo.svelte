@@ -27,17 +27,13 @@
     native = false,
     poster,
     class: className = "",
-    style = "",
     children,
     ...rest
   }: BlessVideoProps = $props();
 
-  const mergedStyle = $derived(
-    style ? `aspect-ratio:${String(ratio)};${style}` : `aspect-ratio:${String(ratio)}`,
-  );
 </script>
 
-<div class={["bless-video", className].filter(Boolean).join(" ")} style={mergedStyle}>
+<div class={["bless-video", className].filter(Boolean).join(" ")} style:aspect-ratio={ratio}>
   {#if native}
     <!-- svelte-ignore a11y_media_has_caption -->
     <video {...rest} {src} {poster} {title} class="bless-video__media" controls playsinline>

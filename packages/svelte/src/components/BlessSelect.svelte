@@ -26,8 +26,8 @@
 </script>
 
 <script lang="ts" generics="T extends string | number = string | number">
-  import "@blessing-ui/core/styles/components/BlessSelect.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
+  import "@blessing-ui/core/styles/components/BlessSelect.css";
 
   let {
     id: idProp,

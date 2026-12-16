@@ -20,12 +20,12 @@
 </script>
 
 <script lang="ts" generics="T extends string | number = string | number">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessPickList.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessListbox from "./BlessListbox.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessPickList.css";
 
   let {
     rows = 6,

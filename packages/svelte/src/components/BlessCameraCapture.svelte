@@ -27,10 +27,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCameraCapture.css";
   import { onDestroy, tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessCameraCapture.css";
 
   let {
     facing = "user",

@@ -44,12 +44,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessCodeBlock.css";
   import { tick } from "svelte";
   import { copyText } from "@blessing-ui/core/utils/copyText";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessCodeBlock.css";
 
   let {
     code,

@@ -20,11 +20,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSunburst.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { totalOf } from "@blessing-ui/core/utils/treemap";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessSunburst.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     data,

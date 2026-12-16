@@ -29,10 +29,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessAudioRecorder.css";
   import { micLevel } from "@blessing-ui/core/utils/micLevel";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessAudioRecorder.css";
 
   type RecorderState = "idle" | "recording" | "paused" | "done" | "unavailable";
 

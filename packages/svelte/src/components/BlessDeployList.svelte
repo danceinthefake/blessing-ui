@@ -37,8 +37,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessDeployList.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessDeployList.css";
 
   // Pair each state with a distinct symbol so status does not rely on color alone.
   const MARK: Record<BlessDeployState, string> = {

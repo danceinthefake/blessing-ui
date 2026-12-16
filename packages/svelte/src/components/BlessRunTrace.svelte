@@ -29,8 +29,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessRunTrace.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessRunTrace.css";
 
   const MARK: Record<BlessTraceStatus, string> = { ok: "✓", error: "✕", running: "◐" };
 

@@ -37,9 +37,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessOrderSummary.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessOrderSummary.css";
 
   let {
     lines,
@@ -101,7 +101,7 @@
     {#if discount}
       <div class="is-discount">
         <dt>
-          {text.discount}{#if discountLabel} ({discountLabel}){/if}
+          {text.discount}{#if discountLabel}{" "}({discountLabel}){/if}
         </dt>
         <dd>−{money.format(discount)}</dd>
       </div>

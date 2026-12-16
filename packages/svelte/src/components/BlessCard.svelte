@@ -19,9 +19,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCard.css";
   import { useLink } from "../runes/useLink.svelte";
   import BlessSkew from "./BlessSkew.svelte";
+  import "@blessing-ui/core/styles/components/BlessCard.css";
 
   let {
     as = "div",

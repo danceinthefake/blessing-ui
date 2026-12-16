@@ -24,10 +24,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSheet.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessSheet.css";
 
   let {
     side = "right",

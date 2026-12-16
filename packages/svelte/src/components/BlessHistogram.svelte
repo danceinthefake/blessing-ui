@@ -23,8 +23,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/chart.css";
-  import "@blessing-ui/core/styles/sr.css";
   import {
     chartColor,
     histogramBins,
@@ -34,6 +32,8 @@
   } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
+  import "@blessing-ui/core/styles/chart.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   const PAD = 8;
   const BOTTOM = 22;

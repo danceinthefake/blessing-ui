@@ -16,8 +16,8 @@
 
 <script lang="ts">
   import { untrack } from "svelte";
-  import "@blessing-ui/core/styles/components/BlessStreamingText.css";
   import { reducedMotion } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/components/BlessStreamingText.css";
 
   let {
     text,
@@ -68,8 +68,7 @@
     {@render children({ text: shown })}
   {:else}
     {shown}
-  {/if}
-  {#if !done}
+  {/if}{#if !done}
     <span class="bless-streaming__caret" aria-hidden="true"></span>
   {/if}
 </div>

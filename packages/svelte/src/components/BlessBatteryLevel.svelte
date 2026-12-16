@@ -20,8 +20,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessBatteryLevel.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessBatteryLevel.css";
 
   let {
     level,
@@ -65,6 +65,6 @@
     <span class="bless-battery__fill" style={`inline-size:${value}%`}></span>
   </span>
   <span class="bless-battery__text" aria-hidden="true">
-    {value}%{#if charging} · {text.charging}{/if}{#if isLow} · {text.low}{/if}
+    {value}%{#if charging}{" · "}{text.charging}{/if}{#if isLow}{" · "}{text.low}{/if}
   </span>
 </span>

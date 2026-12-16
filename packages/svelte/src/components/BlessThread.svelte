@@ -26,10 +26,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessThread.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessMessage from "./BlessMessage.svelte";
   import BlessThread from "./BlessThread.svelte";
+  import "@blessing-ui/core/styles/components/BlessThread.css";
 
   let {
     comments,

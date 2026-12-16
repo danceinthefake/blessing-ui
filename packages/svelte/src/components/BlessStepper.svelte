@@ -27,11 +27,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessStepper.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessSteps from "./BlessSteps.svelte";
+  import "@blessing-ui/core/styles/components/BlessStepper.css";
 
   let {
     steps,
@@ -69,8 +69,15 @@
     if (current > 0) current--;
   }
 
+  // Like a watch: only a step change replays the panel animation and moves focus, not the first render.
+  let shownStep: number | undefined;
   $effect(() => {
-    void current;
+    const c = current;
+    if (shownStep === undefined || c === shownStep) {
+      shownStep = c;
+      return;
+    }
+    shownStep = c;
     void tick().then(() => {
       const el = panel;
       if (!el) return;

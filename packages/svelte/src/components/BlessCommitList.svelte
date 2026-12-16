@@ -30,11 +30,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCommitList.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessCopyButton from "./BlessCopyButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessCommitList.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     commits,

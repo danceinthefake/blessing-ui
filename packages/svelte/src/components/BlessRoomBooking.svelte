@@ -41,9 +41,9 @@
 </script>
 
 <script lang="ts">
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessRoomBooking.css";
-  import { useLabelPack } from "../runes/useLabels.svelte";
 
   const EMPTY_BOOKINGS: BlessRoomSlot[] = [];
   const STEP = 30;

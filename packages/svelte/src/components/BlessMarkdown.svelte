@@ -15,8 +15,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessMarkdown.css";
   import { useLink } from "../runes/useLink.svelte";
+  import "@blessing-ui/core/styles/components/BlessMarkdown.css";
 
   // Only these schemes may be a link or an image source. A relative path has no scheme. Control
   // characters and spaces are removed first, so "java\tscript:" is caught too.

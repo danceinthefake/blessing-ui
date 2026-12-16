@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "blocks/**/*.ts",
+    "blocks/**/*.svelte",
+    "demos/**/*.svelte",
+    "demos/**/*.ts",
+    ".vitepress/islands/**/*.svelte",
+    ".vitepress/islands/**/*.ts",
+    ".vitepress/theme/**/*.ts"
+  ]
+}

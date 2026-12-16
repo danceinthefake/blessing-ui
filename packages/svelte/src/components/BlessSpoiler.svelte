@@ -22,9 +22,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSpoiler.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessSpoiler.css";
 
   let {
     hint,
@@ -70,8 +70,7 @@
     inert={!shown || undefined}
   >
     {@render children?.()}
-  </span>
-  {#if !shown}
+  </span>{#if !shown}
     <button
       type="button"
       class="bless-spoiler__cover"

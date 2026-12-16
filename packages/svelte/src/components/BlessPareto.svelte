@@ -36,12 +36,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/chart.css";
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessPareto.css";
   import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
+  import "@blessing-ui/core/styles/chart.css";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessPareto.css";
 
   const BOTTOM = 22;
   const pct = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 0 });

@@ -14,10 +14,10 @@
 </script>
 
 <script lang="ts" generics="T extends string | number">
-  import "@blessing-ui/core/styles/components/BlessTabPanels.css";
   import { fly } from "svelte/transition";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { usePan } from "../runes/useGesture.svelte";
+  import "@blessing-ui/core/styles/components/BlessTabPanels.css";
 
   let {
     panels,

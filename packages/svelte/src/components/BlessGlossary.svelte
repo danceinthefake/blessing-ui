@@ -15,23 +15,23 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessGlossary.css";
   import BlessTooltip from "./BlessTooltip.svelte";
+  import "@blessing-ui/core/styles/components/BlessGlossary.css";
 
   let {
     definition,
     term,
     placement = "top",
     class: className = "",
-    children,
+    children: label,
     ...rest
   }: BlessGlossaryProps = $props();
 </script>
 
 <BlessTooltip {placement} delay={200}>
-  {#snippet trigger()}
+  {#snippet children()}
     <button type="button" class={["bless-glossary", className].filter(Boolean).join(" ")} {...rest}>
-      {@render children?.()}
+      {@render label?.()}
     </button>
   {/snippet}
   {#snippet content()}

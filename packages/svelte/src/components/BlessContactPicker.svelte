@@ -28,10 +28,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessContactPicker.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessChip from "./BlessChip.svelte";
+  import "@blessing-ui/core/styles/components/BlessContactPicker.css";
 
   let {
     contacts,

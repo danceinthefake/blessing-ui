@@ -42,10 +42,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSleepChart.css";
   import { chartColor, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
+  import "@blessing-ui/core/styles/components/BlessSleepChart.css";
 
   const ROWS: BlessSleepStage[] = ["awake", "rem", "light", "deep"];
   const COLOR: Record<BlessSleepStage, string> = {

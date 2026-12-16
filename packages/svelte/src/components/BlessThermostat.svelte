@@ -29,10 +29,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessThermostat.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessKnob from "./BlessKnob.svelte";
+  import "@blessing-ui/core/styles/components/BlessThermostat.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   const MODES: BlessThermostatMode[] = ["heat", "cool", "auto", "off"];
 

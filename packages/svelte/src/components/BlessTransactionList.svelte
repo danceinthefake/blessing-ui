@@ -29,9 +29,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTransactionList.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessTransactionList.css";
 
   let {
     transactions,
@@ -97,7 +97,7 @@
               <span class="bless-txns__title">{t.title}</span>
               {#if t.category || t.pending}
                 <span class="bless-txns__meta">
-                  {t.category ?? ""}{#if t.category && t.pending} · {/if}{#if t.pending}<span
+                  {t.category ?? ""}{#if t.category && t.pending}{" · "}{/if}{#if t.pending}<span
                       class="bless-txns__pending">{text.pending}</span
                     >{/if}
                 </span>

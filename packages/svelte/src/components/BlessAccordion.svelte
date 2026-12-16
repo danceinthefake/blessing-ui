@@ -10,9 +10,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessAccordion.css";
   import { setContext } from "svelte";
   import { accordionKey, type AccordionContext } from "./accordion";
+  import "@blessing-ui/core/styles/components/BlessAccordion.css";
 
   let {
     type = "single",

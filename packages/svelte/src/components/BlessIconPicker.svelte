@@ -24,9 +24,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessIconPicker.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessInput from "./BlessInput.svelte";
+  import "@blessing-ui/core/styles/components/BlessIconPicker.css";
 
   let {
     icons,

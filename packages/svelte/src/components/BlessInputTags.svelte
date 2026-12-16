@@ -27,12 +27,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessInputTags.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessChip from "./BlessChip.svelte";
+  import "@blessing-ui/core/styles/components/BlessInputTags.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     id: idProp,

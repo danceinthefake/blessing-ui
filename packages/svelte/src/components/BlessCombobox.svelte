@@ -35,7 +35,6 @@
 </script>
 
 <script lang="ts" generics="T extends string | number = string | number">
-  import "@blessing-ui/core/styles/components/BlessCombobox.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
@@ -43,6 +42,7 @@
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessBadge from "./BlessBadge.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessCombobox.css";
 
   let {
     id: idProp,

@@ -1,4 +1,4 @@
-// Writes src/generated/meta.json for every public Svelte component. Run: pnpm --filter docs meta
+// Writes .vitepress/meta.json for every public Svelte component. Run: pnpm --filter docs meta
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
@@ -6,14 +6,20 @@ import ts from "typescript";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 const dir = resolve(root, "packages/svelte/src/components");
-const outDir = fileURLToPath(new URL("../src/generated", import.meta.url));
-const INTERNAL = new Set(["BlessMenuList", "BlessOrgChartNode", "BlessTreeItem", "BlessQueryGroup"]);
+const outDir = fileURLToPath(new URL("../.vitepress", import.meta.url));
+const INTERNAL = new Set([
+  "BlessMenuList",
+  "BlessOrgChartNode",
+  "BlessTreeItem",
+  "BlessQueryGroup",
+]);
 
 interface Row {
   name: string;
   type: string;
   required?: boolean;
   default?: string;
+  bindable?: boolean;
   description: string;
 }
 
@@ -31,7 +37,8 @@ const membersOf = (members: ts.NodeArray<ts.TypeElement>, sf: ts.SourceFile): Ro
   const rows: Row[] = [];
   for (const member of members) {
     if (!ts.isPropertySignature(member)) continue;
-    if (!member.name || (!ts.isIdentifier(member.name) && !ts.isStringLiteral(member.name))) continue;
+    if (!member.name || (!ts.isIdentifier(member.name) && !ts.isStringLiteral(member.name)))
+      continue;
     rows.push({
       name: member.name.text,
       type: member.type ? member.type.getText(sf).replace(/\s+/g, " ").trim() : "unknown",
@@ -43,7 +50,13 @@ const membersOf = (members: ts.NodeArray<ts.TypeElement>, sf: ts.SourceFile): Ro
 };
 
 const propsOf = (source: string): Row[] => {
-  const sf = ts.createSourceFile("props.ts", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const sf = ts.createSourceFile(
+    "props.ts",
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TS,
+  );
   let rows: Row[] = [];
   const visit = (node: ts.Node) => {
     if (ts.isInterfaceDeclaration(node) && node.name.text.endsWith("Props") && isExport(node)) {
@@ -62,36 +75,49 @@ const propsOf = (source: string): Row[] => {
   return rows;
 };
 
-const exposedOf = (source: string): Row[] => {
-  const sf = ts.createSourceFile("mod.ts", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
-  const rows: Row[] = [];
-  const visit = (node: ts.Node) => {
-    if (ts.isFunctionDeclaration(node) && node.name && isExport(node) && !node.name.text.endsWith("Props")) {
-      rows.push({ name: node.name.text, type: "function", description: docOf(node, sf) });
+// Read the destructuring pattern, including aliases, inline declarations and generic defaults.
+function readInstance(source: string, rows: Row[]) {
+  const sf = ts.createSourceFile(
+    "instance.ts",
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TS,
+  );
+  const methods: Row[] = [];
+  for (const node of sf.statements) {
+    if (ts.isFunctionDeclaration(node) && node.name && isExport(node)) {
+      const args = node.parameters.map((param) => param.getText(sf)).join(", ");
+      methods.push({ name: node.name.text, type: "(" + args + ")", description: docOf(node, sf) });
     }
-    ts.forEachChild(node, visit);
-  };
-  visit(sf);
-  return rows.filter((r) => !r.name.endsWith("Props"));
-};
-
-const defaultsOf = (instance: string) => {
-  const map = new Map<string, string>();
-  const hit = instance.match(/let\s*\{([\s\S]*?)\}\s*(?::[\s\S]*?)?=\s*\$props\(\)/);
-  if (!hit) return map;
-  for (const line of hit[1].split("\n")) {
-    const named = line.match(/^\s*([A-Za-z_][\w]*)\s*=\s*(.+?)\s*,?\s*$/);
-    if (named) map.set(named[1], named[2].replace(/,$/, "").trim());
-    const renamed = line.match(/^\s*class\s*:\s*\w+\s*=\s*(.+?)\s*,?\s*$/);
-    if (renamed) map.set("class", renamed[1].replace(/,$/, "").trim());
+    if (!ts.isVariableStatement(node)) continue;
+    for (const decl of node.declarationList.declarations) {
+      if (!ts.isObjectBindingPattern(decl.name) || decl.initializer?.getText(sf) !== "$props()")
+        continue;
+      for (const element of decl.name.elements) readDefault(element, rows, sf);
+    }
   }
-  return map;
-};
+  return methods;
+}
 
-const moduleScript = (src: string) => src.match(/<script\s+module\b[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? "";
+function readDefault(element: ts.BindingElement, rows: Row[], sf: ts.SourceFile) {
+  const prop = element.propertyName ?? element.name;
+  if (!ts.isIdentifier(prop) && !ts.isStringLiteral(prop)) return;
+  const row = rows.find((r) => r.name === prop.text);
+  let value = element.initializer;
+  if (!row || !value) return;
+  if (ts.isCallExpression(value) && value.expression.getText(sf) === "$bindable") {
+    row.bindable = true;
+    value = value.arguments[0];
+  }
+  if (value) row.default = value.getText(sf).replace(/\s+/g, " ");
+}
+
+const moduleScript = (src: string) =>
+  src.match(/<script\s+module\b[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? "";
 const instanceScript = (src: string) => {
   const rest = src.replace(/<script\s+module\b[^>]*>[\s\S]*?<\/script>/, "");
-  return rest.match(/<script\b[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? "";
+  return rest.match(/<script\b(?:[^">]|"[^"]*")*>([\s\S]*?)<\/script>/)?.[1] ?? "";
 };
 
 const splitRows = (rows: Row[]) => {
@@ -100,25 +126,23 @@ const splitRows = (rows: Row[]) => {
   const slots: Row[] = [];
   for (const row of rows) {
     if (/\bSnippet\b/.test(row.type)) slots.push(row);
-    else if (/^on[A-Z]/.test(row.name) && /=>|\bFunction\b/.test(row.type)) events.push(row);
+    else if (/^on[A-Za-z]/.test(row.name) && /=>|\bFunction\b/.test(row.type)) events.push(row);
     else props.push(row);
   }
   return { props, events, slots };
 };
 
 const out: Record<string, unknown> = {};
-for (const file of readdirSync(dir).filter((f) => f.endsWith(".svelte")).sort()) {
+for (const file of readdirSync(dir)
+  .filter((f) => f.endsWith(".svelte"))
+  .sort()) {
   const name = file.replace(/\.svelte$/, "");
   if (INTERNAL.has(name)) continue;
   const src = readFileSync(resolve(dir, file), "utf8");
   const mod = moduleScript(src);
-  const split = splitRows(propsOf(mod));
-  const defaults = defaultsOf(instanceScript(src));
-  for (const row of split.props) {
-    const value = defaults.get(row.name);
-    if (value) row.default = value;
-  }
-  out[name] = { ...split, exposed: exposedOf(mod) };
+  const rows = propsOf(mod);
+  const exposed = readInstance(instanceScript(src), rows);
+  out[name] = { ...splitRows(rows), exposed };
 }
 
 if (Object.keys(out).length !== 442) {

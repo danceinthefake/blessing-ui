@@ -36,11 +36,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPricingTable.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessToggle from "./BlessToggle.svelte";
   import BlessToggleGroup from "./BlessToggleGroup.svelte";
+  import "@blessing-ui/core/styles/components/BlessPricingTable.css";
 
   let {
     plans,

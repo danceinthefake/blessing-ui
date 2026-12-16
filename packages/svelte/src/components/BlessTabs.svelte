@@ -21,9 +21,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTabs.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import BlessSkew from "./BlessSkew.svelte";
+  import "@blessing-ui/core/styles/components/BlessTabs.css";
 
   let {
     tabs,
@@ -110,18 +110,15 @@
     {/each}
   </div>
   {#each tabs as t (t.value)}
-    {#if t.value === current}
-      <div
-        role="tabpanel"
-        class="bless-tabs__panel"
-        id={`${uid}-panel-${ix(t)}`}
-        aria-labelledby={`${uid}-tab-${ix(t)}`}
-        tabindex="0"
-      >
-        {#if children}
-          {@render children({ tab: t, active: t.value === current })}
-        {/if}
-      </div>
-    {/if}
+    <div
+      role="tabpanel"
+      hidden={t.value !== current}
+      class="bless-tabs__panel"
+      id={`${uid}-panel-${ix(t)}`}
+      aria-labelledby={`${uid}-tab-${ix(t)}`}
+      tabindex="0"
+    >
+      {@render children?.({ tab: t, active: t.value === current })}
+    </div>
   {/each}
 </div>

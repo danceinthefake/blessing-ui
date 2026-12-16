@@ -53,10 +53,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessQueryBuilder.css";
   import { setContext } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import QueryGroupView from "./BlessQueryGroup.svelte";
+  import "@blessing-ui/core/styles/components/BlessQueryBuilder.css";
 
   let {
     fields,

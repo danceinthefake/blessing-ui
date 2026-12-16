@@ -31,10 +31,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessPickingList.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSkuField from "./BlessSkuField.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessPickingList.css";
 
   let {
     order,

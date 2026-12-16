@@ -25,11 +25,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCouponInput.css";
-  import "@blessing-ui/core/styles/sr.css";
+  import { untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessInput from "./BlessInput.svelte";
+  import "@blessing-ui/core/styles/components/BlessCouponInput.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     applied,
@@ -56,9 +57,13 @@
   let code = $state("");
   let status = $state("");
 
+  // like the 0.14 watch: speak and clear only when the applied code changes, not at mount
+  let shownCode = untrack(() => applied?.code);
   $effect(() => {
     const c = applied?.code;
-    status = c ? text.applied(c) : "";
+    if (c === shownCode) return;
+    shownCode = c;
+    status = c ? untrack(() => text.applied(c)) : "";
     if (c) code = "";
   });
 

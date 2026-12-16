@@ -23,12 +23,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessDateTimePicker.css";
   import { untrack } from "svelte";
   import { useFieldId } from "../runes/useFieldId.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessDatePicker from "./BlessDatePicker.svelte";
   import BlessTimePicker from "./BlessTimePicker.svelte";
+  import "@blessing-ui/core/styles/components/BlessDateTimePicker.css";
 
   let {
     id: idProp,

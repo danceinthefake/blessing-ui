@@ -25,9 +25,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessContextChips.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessChip from "./BlessChip.svelte";
+  import "@blessing-ui/core/styles/components/BlessContextChips.css";
 
   let {
     items,

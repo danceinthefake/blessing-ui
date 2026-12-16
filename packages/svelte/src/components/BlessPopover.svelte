@@ -32,10 +32,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPopover.css";
   import { tick } from "svelte";
   import { adoptCss } from "@blessing-ui/core/utils/adoptCss";
   import { useFloating } from "../runes/useFloating.svelte";
+  import "@blessing-ui/core/styles/components/BlessPopover.css";
 
   let {
     open = $bindable(false),

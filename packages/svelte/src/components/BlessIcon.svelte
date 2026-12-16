@@ -15,8 +15,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessIcon.css";
   import { blessIcons, type BlessIconShape } from "@blessing-ui/core/helpers/icons";
+  import "@blessing-ui/core/styles/components/BlessIcon.css";
 
   const TOKENS = ["2xs", "xs", "sm", "md", "lg", "xl"];
 

@@ -24,9 +24,9 @@
 </script>
 
 <script lang="ts">
+  import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessMessage.css";
   import "@blessing-ui/core/styles/sr.css";
-  import BlessAvatar from "./BlessAvatar.svelte";
 
   let {
     name,

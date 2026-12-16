@@ -26,8 +26,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSlaTimer.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessSlaTimer.css";
 
   const MARK = { ok: "◷", warning: "!", breached: "✕", met: "✓", wait: "◷" } as const;
 
@@ -98,7 +98,7 @@
     <span class="bless-sla__label">{label}</span>
     <span class="bless-sla__time">
       <span aria-hidden="true">{MARK[phase]}</span>
-      {words}{#if phase === "warning"} · {text.atRisk}{/if}
+      {words}{#if phase === "warning"}{" · "}{text.atRisk}{/if}
     </span>
   </div>
   {#if !met}

@@ -47,8 +47,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessScheduler.css";
   import { tick, untrack } from "svelte";
   import { addDays, fromISO, isoToday, toISO } from "@blessing-ui/core/utils/date";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
@@ -63,6 +61,8 @@
   } from "@blessing-ui/core/utils/schedule";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessScheduler.css";
 
   type Drag =
     | { kind: "make"; date: string; a: number }

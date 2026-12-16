@@ -21,9 +21,9 @@
 </script>
 
 <script lang="ts" generics="T = unknown">
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessOrderList.css";
   import "@blessing-ui/core/styles/sr.css";
-  import { useLabelPack } from "../runes/useLabels.svelte";
 
   let {
     value = $bindable<T[]>([]),

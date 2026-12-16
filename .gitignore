@@ -3,7 +3,9 @@ dist
 .svelte-kit
 .vitest
 apps/docs/dist
-apps/docs/.astro
+apps/docs/.vitepress/cache
+apps/docs/.vitepress/.temp
+parity-out
 e2e/consumer-svelte/node_modules
 e2e/consumer-svelte/dist
 e2e/consumer-svelte/*.tgz

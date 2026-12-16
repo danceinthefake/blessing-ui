@@ -34,10 +34,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessRequestInspector.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessCodeBlock from "./BlessCodeBlock.svelte";
   import BlessTabs from "./BlessTabs.svelte";
+  import "@blessing-ui/core/styles/components/BlessRequestInspector.css";
 
   let {
     method,

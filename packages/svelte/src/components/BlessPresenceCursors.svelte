@@ -20,8 +20,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPresenceCursors.css";
   import { reducedMotion } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/components/BlessPresenceCursors.css";
 
   let {
     cursors,

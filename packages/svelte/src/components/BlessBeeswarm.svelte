@@ -60,12 +60,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessBeeswarm.css";
-  import "@blessing-ui/core/styles/chart.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { chartColor, niceTicks, numberText, quantile, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
+  import "@blessing-ui/core/styles/components/BlessBeeswarm.css";
+  import "@blessing-ui/core/styles/chart.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   const BOTTOM = 22;
 

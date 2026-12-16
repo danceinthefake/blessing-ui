@@ -15,10 +15,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessListItem.css";
   import { useLink } from "../runes/useLink.svelte";
   import BlessBadge from "./BlessBadge.svelte";
   import BlessDash from "./BlessDash.svelte";
+  import "@blessing-ui/core/styles/components/BlessListItem.css";
 
   let {
     meta,
@@ -44,9 +44,7 @@
         {@render meta()}
       {:else if meta}
         {meta}
-      {/if}
-      <BlessDash />
-      {#if badge}
+      {/if}<BlessDash />{#if badge}
         <BlessBadge scaled>{badge === true ? "NEW!" : badge}</BlessBadge>
       {/if}
     </span>

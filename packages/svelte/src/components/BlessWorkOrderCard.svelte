@@ -39,9 +39,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessWorkOrderCard.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessWorkOrderCard.css";
 
   const MARK: Record<BlessWorkOrderState, string> = {
     queued: "○",
@@ -102,7 +102,7 @@
     </span>
   </div>
   <h3 class="bless-workorder__product">{product}</h3>
-  <p class="bless-workorder__meta">{#if station}{station}{/if}{#if station && due} · {/if}{#if due}{text.due(due)}{/if}</p>
+  <p class="bless-workorder__meta">{#if station}{station}{/if}{#if station && due}{" · "}{/if}{#if due}{text.due(due)}{/if}</p>
   <div class="bless-workorder__progress">
     <span class="bless-workorder__count">{progressLabel}</span>
     <progress value={done} max={target} aria-label={progressLabel}></progress>

@@ -35,9 +35,9 @@
 </script>
 
 <script lang="ts">
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessDocumentChecklist.css";
-  import { useLabelPack } from "../runes/useLabels.svelte";
 
   let {
     docs,
@@ -114,7 +114,7 @@
               <span class="bless-docs__hint">{d.hint}</span>
             {/if}
             <span class="bless-docs__state">
-              {text[d.state]}{#if d.file} · {d.file}{/if}
+              {text[d.state]}{#if d.file}{" · "}{d.file}{/if}
             </span>
             {#if d.state === "rejected" && d.reason}
               <span class="bless-docs__reason">{d.reason}</span>

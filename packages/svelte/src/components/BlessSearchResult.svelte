@@ -15,8 +15,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSearchResult.css";
   import BlessHighlight from "./BlessHighlight.svelte";
+  import "@blessing-ui/core/styles/components/BlessSearchResult.css";
 
   let {
     title,

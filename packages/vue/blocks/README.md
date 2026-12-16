@@ -23,4 +23,4 @@ Rules:
 - Small blocks are just `index.vue` + `meta.ts`. Empty layers are never created "for later".
 - Into Nuxt: drop the folder into `app/features/<slug>/`, add a three-line page that renders `index.vue`.
 
-These are the frozen Vue blocks. The build copies them into `dist/blocks/`, and `blocks.json` lists them for `npx blessing-ui add`. The Svelte blocks are in `apps/docs/src/blocks/`.
+These are the frozen Vue blocks. The build copies them into `dist/blocks/`, and `blocks.json` lists them for `npx blessing-ui add`. The Svelte blocks are in `apps/docs/blocks/`.

@@ -1,7 +1,7 @@
 // The cost of each component on its own: bundle `blessing-ui/components/BlessX` from the
 // installed package, minified, with svelte and the optional peers (marked, Tiptap, Unovis) left out
 // as in a real app, and gzip the result. The tokens are not counted: every app loads them once.
-// Writes apps/docs/src/generated/sizes.json for the docs table. Run by check.mjs after it installs
+// Writes apps/docs/.vitepress/sizes.json for the docs table. Run by check.mjs after it installs
 // the packed package.
 import { readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -69,7 +69,7 @@ for (let i = 0; i < names.length; i += 8)
   sizes.push(...(await Promise.all(names.slice(i, i + 8).map(measure))));
 if (sizes.length !== 442) throw new Error(`sizes: expected 442 components, got ${sizes.length}`);
 writeFileSync(
-  resolve(root, "apps/docs/src/generated/sizes.json"),
+  resolve(root, "apps/docs/.vitepress/sizes.json"),
   JSON.stringify(sizes, null, 2) + "\n",
 );
 const kb = (b) => (b / 1000).toFixed(1);

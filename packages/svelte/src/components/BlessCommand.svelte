@@ -48,7 +48,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCommand.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { readJson, writeJson } from "@blessing-ui/core/utils/storage";
@@ -56,6 +55,7 @@
   import BlessIcon from "./BlessIcon.svelte";
   import BlessKbd from "./BlessKbd.svelte";
   import BlessModal from "./BlessModal.svelte";
+  import "@blessing-ui/core/styles/components/BlessCommand.css";
 
   let {
     items,

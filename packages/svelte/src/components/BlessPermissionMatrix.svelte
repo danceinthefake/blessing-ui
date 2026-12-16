@@ -40,10 +40,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessPermissionMatrix.css";
   import { isOn, setCell } from "@blessing-ui/core/utils/checkMatrix";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessPermissionMatrix.css";
 
   let {
     roles,

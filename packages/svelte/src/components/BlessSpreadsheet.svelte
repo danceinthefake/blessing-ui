@@ -30,9 +30,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSpreadsheet.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
+  import "@blessing-ui/core/styles/components/BlessSpreadsheet.css";
 
   let {
     columns,

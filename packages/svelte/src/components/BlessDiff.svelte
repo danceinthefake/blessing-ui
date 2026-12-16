@@ -17,9 +17,9 @@
 </script>
 
 <script lang="ts">
+  import { diffLines, type DiffRow } from "@blessing-ui/core/utils/diffLines";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessDiff.css";
-  import { diffLines, type DiffRow } from "@blessing-ui/core/utils/diffLines";
 
   let {
     a,

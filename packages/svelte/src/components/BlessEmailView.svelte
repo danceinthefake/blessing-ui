@@ -36,10 +36,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessEmailView.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAttachment from "./BlessAttachment.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
+  import "@blessing-ui/core/styles/components/BlessEmailView.css";
 
   let {
     subject,

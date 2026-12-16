@@ -23,10 +23,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessReportDialog.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessModal from "./BlessModal.svelte";
+  import "@blessing-ui/core/styles/components/BlessReportDialog.css";
 
   let {
     subject = "this post",

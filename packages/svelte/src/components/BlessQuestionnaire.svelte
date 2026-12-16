@@ -26,7 +26,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessQuestionnaire.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -35,6 +34,7 @@
   import BlessRadio from "./BlessRadio.svelte";
   import BlessRadioGroup from "./BlessRadioGroup.svelte";
   import BlessTextarea from "./BlessTextarea.svelte";
+  import "@blessing-ui/core/styles/components/BlessQuestionnaire.css";
 
   let {
     questions,
@@ -66,8 +66,15 @@
   const legendId = $derived(`${uid}-q${step}`);
   let item = $state<HTMLElement | undefined>();
 
+  // Like a watch: a new question clears the error and takes focus, but the first render does not.
+  let shownStep: number | undefined;
   $effect(() => {
-    step;
+    const st = step;
+    if (shownStep === undefined || st === shownStep) {
+      shownStep = st;
+      return;
+    }
+    shownStep = st;
     error = "";
     tick().then(() => item?.focus());
   });

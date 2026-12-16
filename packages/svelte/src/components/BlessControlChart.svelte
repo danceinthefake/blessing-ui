@@ -43,11 +43,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessControlChart.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { niceTicks, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
+  import "@blessing-ui/core/styles/components/BlessControlChart.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   const PAD = { l: 48, r: 72, t: 12, b: 24 };
 

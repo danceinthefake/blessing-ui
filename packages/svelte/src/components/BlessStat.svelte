@@ -24,10 +24,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessStat.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSparkline from "./BlessSparkline.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessStat.css";
 
   const arrow = { up: "▲", down: "▼", flat: "▬" } as const;
 
@@ -78,8 +78,9 @@
   </div>
   {#if delta !== undefined}
     <div class={["bless-stat__delta", bad ? "bless-stat__delta--bad" : ""].filter(Boolean).join(" ")}>
-      <span aria-hidden="true">{arrow[dir]}</span>
-      <span class="bless-stat__sr bless-sr">{words[dir]}</span>
+      <span aria-hidden="true">{arrow[dir]}</span><span class="bless-stat__sr bless-sr"
+        >{words[dir]}</span
+      >
       {shown}
     </div>
   {/if}

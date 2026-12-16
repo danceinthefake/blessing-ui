@@ -21,9 +21,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessGallery.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessLightbox from "./BlessLightbox.svelte";
+  import "@blessing-ui/core/styles/components/BlessGallery.css";
 
   let {
     items,

@@ -24,9 +24,9 @@
 </script>
 
 <script lang="ts">
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessLessonPath.css";
-  import { useLabelPack } from "../runes/useLabels.svelte";
 
   let { lessons, labels, class: className = "", onselect, ...rest }: BlessLessonPathProps = $props();
 
@@ -87,7 +87,7 @@
           <span class="bless-path__text">
             <strong>{l.title}</strong>
             <span class="bless-path__meta">
-              {#if l.meta}{l.meta} · {/if}{text[st]}
+              {#if l.meta}{l.meta}{" · "}{/if}{text[st]}
             </span>
           </span>
         </button>

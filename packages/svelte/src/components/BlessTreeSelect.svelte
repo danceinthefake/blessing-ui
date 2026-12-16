@@ -19,12 +19,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTreeSelect.css";
   import { tick } from "svelte";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import BlessChip from "./BlessChip.svelte";
   import BlessPopover from "./BlessPopover.svelte";
   import BlessTree from "./BlessTree.svelte";
+  import "@blessing-ui/core/styles/components/BlessTreeSelect.css";
 
   let {
     id: idProp,

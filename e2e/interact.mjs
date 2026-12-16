@@ -47,8 +47,8 @@ const go = async (p) => {
     console.log(heading);
     heading = "";
   }
-  const path = p.endsWith("/") ? p : `${p}/`;
-  const res = await page.goto(base + path, { waitUntil: "networkidle" });
+  const path = p;
+  const res = await page.goto(base + path, { waitUntil: "domcontentloaded" });
   await ready(page);
   return res;
 };
@@ -59,7 +59,7 @@ await step("closes and opens, and still finishes under reduced motion", async ()
   for (const reducedMotion of ["no-preference", "reduce"]) {
     await page.emulateMedia({ reducedMotion });
     await go("/components/slide-transition");
-    const demo = page.locator(".demo__live").first();
+    const demo = page.locator(".demo__preview").first();
     const body = demo.locator("div[style*='padding']");
     await demo.getByRole("button").click();
     await page.waitForTimeout(500);
@@ -262,7 +262,7 @@ await step("inbox: opening a mail clears its unread dot and fills the pane", asy
 });
 await page.setViewportSize({ width: 390, height: 800 });
 await step("inbox on a phone: one pane at a time, Back returns to the list", async () => {
-  await page.reload({ waitUntil: "networkidle" });
+  await page.reload({ waitUntil: "domcontentloaded" });
   expect(await page.locator(".inbox__pane").isHidden(), "pane hidden until a mail is opened");
   await page.locator(".inbox__list .bless-item").nth(1).click();
   await page.waitForTimeout(150);

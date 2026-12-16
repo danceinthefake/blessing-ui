@@ -27,11 +27,11 @@
 </script>
 
 <script lang="ts" generics="T">
-  import "@blessing-ui/core/styles/components/BlessDataView.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessPagination from "./BlessPagination.svelte";
   import BlessToggle from "./BlessToggle.svelte";
   import BlessToggleGroup from "./BlessToggleGroup.svelte";
+  import "@blessing-ui/core/styles/components/BlessDataView.css";
 
   let {
     items,

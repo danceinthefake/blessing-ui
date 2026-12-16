@@ -16,10 +16,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCountUp.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { untrack } from "svelte";
   import { reducedMotion } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/components/BlessCountUp.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 

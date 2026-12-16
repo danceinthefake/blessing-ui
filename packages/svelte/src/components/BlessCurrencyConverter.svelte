@@ -24,9 +24,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCurrencyConverter.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessCurrencyConverter.css";
 
   let {
     rates,
@@ -115,6 +115,6 @@
     {fmt(to, amount * rate)}
   </output>
   <p class="bless-fx__rate">
-    {fmt(from, 1)} = {fmt(to, rate)}{#if updated} · {text.updated(updated)}{/if}
+    {fmt(from, 1)} = {fmt(to, rate)}{#if updated}{" · "}{text.updated(updated)}{/if}
   </p>
 </div>

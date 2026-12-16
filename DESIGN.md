@@ -1,6 +1,6 @@
 # Blessing UI — design document
 
-Blessing UI is a Svelte 5 component library. The docs site is Astro Starlight in `apps/docs`. Vue 0.14 stays frozen in `packages/vue`.
+Blessing UI is a Svelte 5 component library. The docs site is VitePress in `apps/docs`. Vue 0.14 stays frozen in `packages/vue`.
 
 The visual language comes from saenai.tv. The notes stay outside this repository. The story is on the [story page](https://ui.blessing.id/design/story/). The UI is gray. One accent family supplies color. Megumi pink is the default. Five more accents use `data-palette`. Plates stay upright and lean when they need attention.
 
@@ -544,7 +544,7 @@ Sixteen components, 302 → 318. Each uses native platform APIs only: the librar
 
 ### Site types (2026-11-16)
 
-From Phase 35, each round takes its components from the "Not yet" lists of the [site types](https://ui.blessing.id/design/site-types/) page. That page sorts websites and apps into 18 groups by what people do on them. For each group, it lists the components and blocks that serve it and the parts that are missing. If a round adds one of those parts, move it from "Not yet" to "Today" and update the count in the overview table. Do this in the English page and in the Indonesian page (`apps/docs/src/content/docs/id/design/site-types.md`).
+From Phase 35, each round takes its components from the "Not yet" lists of the [site types](https://ui.blessing.id/design/site-types/) page. That page sorts websites and apps into 18 groups by what people do on them. For each group, it lists the components and blocks that serve it and the parts that are missing. If a round adds one of those parts, move it from "Not yet" to "Today" and update the count in the overview table. Do this in the English page and in the Indonesian page (`apps/docs/id/design/site-types.md`).
 
 After Phase 44 the first list was complete, so the page no longer has "Not yet" lists. It is a map of the groups and the parts that serve them. A new gap gets its own line again.
 
@@ -885,11 +885,11 @@ blessing-ui/
     core/               tokens.css, component CSS, locales, framework-free helpers
     svelte/             the blessing-ui package: src/components/ (components and primitives), src/runes/, CLI in bin/
     vue/                @blessing-ui/vue 0.14, frozen: src/, the Vue blocks in blocks/, and the SSR test demos in demos/
-  apps/docs/            Astro Starlight site: content/, demos/*.svelte, blocks/, generated/
+  apps/docs/            VitePress site: guide/, components/, demos/*.svelte, blocks/, .vitepress/
   e2e/                  Playwright sweep, axe, motion, blocks, interaction, and consumer checks
 ```
 
-Tooling: Vite with vite-plugin-svelte, svelte-package, svelte-check, Vitest, and Svelte Testing Library. There is no Storybook. The Astro Starlight site is both the dev playground and the documentation (`apps/docs`). CI builds it and deploys it after the e2e browsers pass on main.
+Tooling: Vite with vite-plugin-svelte, svelte-package, svelte-check, Vitest, and Svelte Testing Library. There is no Storybook. The VitePress site is both the dev playground and the documentation (`apps/docs`). CI builds it and deploys it after the e2e browsers pass on main.
 
 ## 6. Non-goals
 

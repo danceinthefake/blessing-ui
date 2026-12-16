@@ -39,8 +39,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessRouteSteps.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessRouteSteps.css";
 
   // the angle of the arrow for each turn; straight up is 0
   const ANGLE: Partial<Record<BlessTurn, number>> = {

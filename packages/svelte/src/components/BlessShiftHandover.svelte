@@ -33,9 +33,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessShiftHandover.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessShiftHandover.css";
 
   const LEVEL_ORDER: BlessIssueLevel[] = ["stop", "watch", "info"];
   const MARK: Record<BlessIssueLevel, string> = { stop: "✕", watch: "!", info: "i" };
@@ -119,7 +119,7 @@
                 {text[i.level]}
               </span>
               <span class="bless-handover__text"
-                >{i.text}{#if i.owner} · {text.owner(i.owner)}{/if}</span
+                >{i.text}{#if i.owner}{" · "}{text.owner(i.owner)}{/if}</span
               >
             </label>
           </li>

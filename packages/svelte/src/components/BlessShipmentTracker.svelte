@@ -32,9 +32,9 @@
 </script>
 
 <script lang="ts">
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessShipmentTracker.css";
-  import { useLabelPack } from "../runes/useLabels.svelte";
 
   let {
     stage,
@@ -129,7 +129,7 @@
         {#each events as e, i (i)}
           <li>
             <span class="bless-ship__meta">{e.time}</span>
-            <span>{e.text}{#if e.place} · {e.place}{/if}</span>
+            <span>{e.text}{#if e.place}{" · "}{e.place}{/if}</span>
           </li>
         {/each}
       </ol>
@@ -137,7 +137,7 @@
   {/if}
   {#if tracking}
     <p class="bless-ship__tracking">
-      {text.tracking}{#if carrier} ({carrier}){/if}:
+      {text.tracking}{#if carrier}{" "}({carrier}){/if}:
       {#if trackingUrl}
         <a href={trackingUrl}>{tracking}</a>
       {:else}

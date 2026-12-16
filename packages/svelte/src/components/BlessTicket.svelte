@@ -23,9 +23,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTicket.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessQrCode from "./BlessQrCode.svelte";
+  import "@blessing-ui/core/styles/components/BlessTicket.css";
 
   let {
     event,

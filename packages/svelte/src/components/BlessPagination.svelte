@@ -22,11 +22,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPagination.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useLink } from "../runes/useLink.svelte";
   import BlessIcon from "./BlessIcon.svelte";
   import BlessSkew from "./BlessSkew.svelte";
+  import "@blessing-ui/core/styles/components/BlessPagination.css";
 
   let {
     total,

@@ -38,14 +38,14 @@
 </script>
 
 <script lang="ts" generics="T">
-  import "@blessing-ui/core/styles/components/BlessKanban.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { onMount, tick } from "svelte";
   import { flip } from "svelte/animate";
   import { useAutoScroll } from "@blessing-ui/core/utils/useAutoScroll";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessKanban.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     columns = $bindable<BlessKanbanColumn<T>[]>([]),
@@ -267,7 +267,7 @@
           <h3 class="bless-kanban__title">{col.title}</h3>
         {/if}
         <span class="bless-kanban__count">
-          {col.items.length}{#if col.limit != null} / {col.limit}{/if}
+          {col.items.length}{#if col.limit != null}{" / "}{col.limit}{/if}
         </span>
       </header>
       <ul

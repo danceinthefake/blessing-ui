@@ -26,11 +26,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessLightbox.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
   import BlessModal from "./BlessModal.svelte";
+  import "@blessing-ui/core/styles/components/BlessLightbox.css";
 
   let {
     items,

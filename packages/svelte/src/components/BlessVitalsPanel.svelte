@@ -35,8 +35,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessVitalsPanel.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessVitalsPanel.css";
 
   const MARK = { low: "▼", high: "▲", normal: "✓" } as const;
 

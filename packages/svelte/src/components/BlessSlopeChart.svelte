@@ -25,12 +25,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/chart.css";
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessSlopeChart.css";
   import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
+  import "@blessing-ui/core/styles/chart.css";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessSlopeChart.css";
 
   const TOP = 28;
 

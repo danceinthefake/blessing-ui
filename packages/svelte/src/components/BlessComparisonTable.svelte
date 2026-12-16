@@ -35,9 +35,9 @@
 </script>
 
 <script lang="ts">
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessComparisonTable.css";
-  import { useLabelPack } from "../runes/useLabels.svelte";
 
   let {
     plans,

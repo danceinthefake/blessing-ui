@@ -27,11 +27,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTreemap.css";
   import { tick } from "svelte";
   import { neighbour, squarify, totalOf } from "@blessing-ui/core/utils/treemap";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
+  import "@blessing-ui/core/styles/components/BlessTreemap.css";
 
   let {
     data,

@@ -28,9 +28,9 @@
 </script>
 
 <script lang="ts">
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessSkuField.css";
-  import { useLabelPack } from "../runes/useLabels.svelte";
 
   let {
     kind = "barcode",

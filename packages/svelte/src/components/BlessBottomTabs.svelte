@@ -27,10 +27,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessBottomTabs.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useLink } from "../runes/useLink.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessBottomTabs.css";
 
   let {
     items,

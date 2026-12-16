@@ -31,10 +31,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessBalanceCard.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessBalanceCard.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     label,
@@ -117,7 +117,7 @@
   </p>
   {#if change !== undefined && !masked}
     <p class={["bless-balance__change", change < 0 ? "is-down" : "is-up"].join(" ")}>
-      {changeText}{#if period} · {period}{/if}
+      {changeText}{#if period}{" · "}{period}{/if}
     </p>
   {/if}
   {#if children}

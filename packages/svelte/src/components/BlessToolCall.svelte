@@ -23,9 +23,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessToolCall.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
+  import "@blessing-ui/core/styles/components/BlessToolCall.css";
 
   let {
     name,

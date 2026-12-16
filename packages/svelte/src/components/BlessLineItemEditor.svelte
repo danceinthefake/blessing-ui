@@ -56,10 +56,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessLineItemEditor.css";
   import { tick } from "svelte";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessLineItemEditor.css";
 
   let {
     value = $bindable<BlessLineItem[]>([]),

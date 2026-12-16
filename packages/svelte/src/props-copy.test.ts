@@ -27,6 +27,8 @@ const ALLOWED_PROP_COPIES: Record<string, string> = {
   "BlessRequestInspector:tab": "The inspector opens on the response tab.",
   "BlessStreamingText:shown":
     "The visible text catches up to the incoming text at the configured pace.",
+  "BlessTimeTracker:task":
+    "The task box keeps the typed text while an effect follows the running timer.",
   "BlessTreeTable:local": "Expanded rows start from defaultExpanded and then follow the user.",
 };
 

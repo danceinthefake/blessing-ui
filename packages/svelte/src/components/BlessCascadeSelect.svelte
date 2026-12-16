@@ -23,11 +23,11 @@
 </script>
 
 <script lang="ts" generics="T extends string | number = string | number">
-  import "@blessing-ui/core/styles/components/BlessCascadeSelect.css";
   import { tick } from "svelte";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import BlessPopover from "./BlessPopover.svelte";
+  import "@blessing-ui/core/styles/components/BlessCascadeSelect.css";
 
   let {
     options,

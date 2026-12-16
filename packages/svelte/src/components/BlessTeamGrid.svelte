@@ -16,10 +16,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTeamGrid.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
+  import "@blessing-ui/core/styles/components/BlessTeamGrid.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let { people, labels, class: className = "", ...rest }: BlessTeamGridProps = $props();
 

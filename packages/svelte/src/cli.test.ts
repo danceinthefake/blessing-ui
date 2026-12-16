@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, expect, it } from "vitest";
 import { add, blockNames, defaultDir } from "../bin/blessing-ui.mjs";
 
-const from = resolve(fileURLToPath(new URL("../../../apps/docs/src/blocks", import.meta.url)));
+const from = resolve(fileURLToPath(new URL("../../../apps/docs/blocks", import.meta.url)));
 const dirs: string[] = [];
 afterEach(() => {
   for (const d of dirs) rmSync(d, { recursive: true, force: true });

@@ -19,8 +19,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessReadReceipt.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessReadReceipt.css";
 
   const MARK: Record<BlessReceiptStatus, string> = {
     sending: "◷",

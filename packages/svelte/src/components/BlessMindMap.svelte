@@ -33,9 +33,9 @@
 </script>
 
 <script lang="ts">
+  import { chartColor } from "@blessing-ui/core/helpers/chart";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessMindMap.css";
-  import { chartColor } from "@blessing-ui/core/helpers/chart";
 
   let { root, class: className = "", ...rest }: BlessMindMapProps = $props();
 

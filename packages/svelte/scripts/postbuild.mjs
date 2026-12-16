@@ -35,10 +35,7 @@ for (const shared of ["sr.css", "chart.css"]) {
 const compDir = join(dist, "components");
 let linked = 0;
 if (existsSync(compDir)) {
-  for (const f of readdirSync(compDir)
-    .filter((x) => x.endsWith(".svelte"))
-    .sort()) {
-    const name = f.replace(/\.svelte$/, "");
+  for (const name of dependencyOrder(compDir)) {
     const cssPath = join(coreDist, "styles/components", `${name}.css`);
     if (existsSync(cssPath)) {
       cssParts.push(readFileSync(cssPath, "utf8"));
@@ -48,9 +45,9 @@ if (existsSync(compDir)) {
 }
 writeFileSync(join(dist, "blessing-ui.css"), cssParts.join("\n"));
 
-// 6. Copy Svelte blocks when apps/docs/src/blocks exists
-const blocksDir = "../../apps/docs/src/blocks";
-const blocksJson = "../../apps/docs/src/generated/blocks.json";
+// 6. Copy Svelte blocks when apps/docs/blocks exists
+const blocksDir = "../../apps/docs/blocks";
+const blocksJson = "../../apps/docs/.vitepress/blocks.json";
 if (existsSync(blocksDir) && existsSync(blocksJson)) {
   cpSync(blocksDir, join(dist, "blocks"), {
     recursive: true,
@@ -68,6 +65,29 @@ if (leftovers.length) {
 console.log(
   `postbuild: bundled core + ${linked} component stylesheets, wrote dist/blessing-ui.css (${(cssParts.join("\n").length / 1024).toFixed(0)} KB)`,
 );
+
+// Child components come before their parents, as with per-component imports.
+// Thus a parent rule (.bless-button) wins over a child rule (.bless-skew).
+function dependencyOrder(dir) {
+  const names = readdirSync(dir)
+    .filter((x) => x.endsWith(".svelte"))
+    .map((x) => x.replace(/\.svelte$/, ""))
+    .sort();
+  const known = new Set(names);
+  const order = [];
+  const seen = new Set();
+  const visit = (name) => {
+    if (seen.has(name)) return;
+    seen.add(name);
+    const src = readFileSync(join(dir, `${name}.svelte`), "utf8");
+    for (const m of src.matchAll(/from\s+["']\.\/(\w+)\.svelte["']/g)) {
+      if (known.has(m[1])) visit(m[1]);
+    }
+    order.push(name);
+  };
+  for (const name of names) visit(name);
+  return order;
+}
 
 function removeTests(dir) {
   for (const f of walk(dir)) {

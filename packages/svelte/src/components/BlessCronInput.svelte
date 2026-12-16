@@ -26,10 +26,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCronInput.css";
   import { blessCronNext, cronField } from "@blessing-ui/core/helpers/cron";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessCronInput.css";
 
   const KEYS = ["minute", "hour", "day", "month", "weekday"] as const;
 

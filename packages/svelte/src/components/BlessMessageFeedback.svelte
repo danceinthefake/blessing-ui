@@ -32,12 +32,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessMessageFeedback.css";
   import { copyText } from "@blessing-ui/core/utils/copyText";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessTextarea from "./BlessTextarea.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessMessageFeedback.css";
 
   let {
     copy,

@@ -24,12 +24,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSplitButton.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessButtonGroup from "./BlessButtonGroup.svelte";
   import BlessDropdownMenu from "./BlessDropdownMenu.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessSplitButton.css";
 
   let {
     label,

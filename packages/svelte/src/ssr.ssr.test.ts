@@ -6,6 +6,7 @@ import BlessButton from "./components/BlessButton.svelte";
 import BlessDash from "./components/BlessDash.svelte";
 import BlessIcon from "./components/BlessIcon.svelte";
 import BlessLink from "./components/BlessLink.svelte";
+import BlessLollipop from "./components/BlessLollipop.svelte";
 import BlessSeparator from "./components/BlessSeparator.svelte";
 import BlessSkew from "./components/BlessSkew.svelte";
 import BlessSpinner from "./components/BlessSpinner.svelte";
@@ -31,6 +32,15 @@ const cases = [
 ] as const;
 
 describe("Svelte 5 SSR contract (C4)", () => {
+  it("keeps the lollipop series color when a caller sets the chart width", () => {
+    const { body } = render(BlessLollipop, {
+      props: { data: [{ label: "Episode", value: 12 }], style: "max-width: 560px" },
+    });
+    const figure = body.match(/<figure[^>]*>/)?.[0];
+    expect(figure).toMatch(/max-width:\s*560px/);
+    expect(figure).toMatch(/--_c:\s*var\(--bless-color-chart-1\)/);
+  });
+
   for (const [name, Component, props] of cases) {
     it(`renders ${name} on the server without throwing`, () => {
       const out = render(Component as never, { props: props as never });

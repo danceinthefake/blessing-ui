@@ -27,9 +27,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessMarquee.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { reducedMotion } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/components/BlessMarquee.css";
 
   let {
     speed = 40,

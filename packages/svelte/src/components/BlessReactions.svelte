@@ -22,10 +22,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessReactions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessEmojiPicker from "./BlessEmojiPicker.svelte";
   import BlessPopover from "./BlessPopover.svelte";
+  import "@blessing-ui/core/styles/components/BlessReactions.css";
 
   let {
     addable = true,

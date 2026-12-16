@@ -14,11 +14,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTooltip.css";
   import { tick } from "svelte";
   import { adoptCss } from "@blessing-ui/core/utils/adoptCss";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { useFloating } from "../runes/useFloating.svelte";
+  import "@blessing-ui/core/styles/components/BlessTooltip.css";
 
   let {
     text,
@@ -143,8 +143,7 @@
   }}
 >
   {@render children?.()}
-</span>
-<span
+</span><span
   bind:this={tipEl}
   id={tipId}
   popover="manual"

@@ -67,10 +67,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessLogViewer.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessVirtualScroller from "./BlessVirtualScroller.svelte";
+  import "@blessing-ui/core/styles/components/BlessLogViewer.css";
 
   let {
     lines,

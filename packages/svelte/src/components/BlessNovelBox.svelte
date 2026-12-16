@@ -27,11 +27,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessNovelBox.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessNovelBox.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     name,

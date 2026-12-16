@@ -14,9 +14,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessFloatLabel.css";
   import { untrack } from "svelte";
   import { useLabelFor } from "../runes/useFieldId.svelte";
+  import "@blessing-ui/core/styles/components/BlessFloatLabel.css";
 
   let {
     label,

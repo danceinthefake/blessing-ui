@@ -29,8 +29,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSavedForm.css";
+  import { onMount, untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessSavedForm.css";
 
   let {
     storageKey,
@@ -93,20 +94,26 @@
     if (write(values)) savedAt = Date.now();
   }
 
-  $effect(() => {
-  if (typeof localStorage === "undefined") return;
+  onMount(() => {
     const d = read();
     if (d && JSON.stringify(d.values) !== JSON.stringify(values)) draft = d;
     ready = true;
+    // the person can leave before the delay ends: keep the last change
     return () => {
       if (timer) save();
     };
   });
 
+  // Like a watch: the first run only starts tracking `values`, and only a later change saves.
+  let tracking = false;
   $effect(() => {
-    const v = values;
-    void JSON.stringify(v);
-    if (!ready || draft) return;
+    JSON.stringify(values);
+    if (!tracking) {
+      tracking = true;
+      return;
+    }
+    // no save while the person still has to choose about an old draft
+    if (!ready || untrack(() => draft)) return;
     stopTimer();
     timer = setTimeout(save, delay);
   });

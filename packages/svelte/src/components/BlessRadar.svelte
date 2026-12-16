@@ -23,8 +23,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessRadar.css";
   import { polygon, radarMax, spoke } from "@blessing-ui/core/helpers/radar";
+  import "@blessing-ui/core/styles/components/BlessRadar.css";
 
   let {
     axes,

@@ -11,12 +11,14 @@
 
 - Svelte 5 is the primary library in `packages/svelte`. The npm name stays `blessing-ui`.
 - Vue 0.14 stays frozen in the repository in `packages/vue`. It does not gain features, and it is not on npm as a separate package.
-- The docs site is Astro Starlight in `apps/docs`. It covers 442 components and 48 blocks.
+- The docs site is VitePress in `apps/docs`. It covers 442 components and 48 blocks.
 - The `blessing-ui` command copies a Svelte block into a Vite app or a SvelteKit app.
 - `BlessInputTags`: `labels` (`added`, `removed`) gives the text that a screen reader hears, with Indonesian text. Before, it was English only.
 
 ### Fixed
 
+- The docs use the 0.14 VitePress theme again. The home page, controls, component examples, and blocks run Svelte 5.
+- Component styles load after the styles of the parts they use. This keeps link buttons aligned in both individual imports and the full stylesheet.
 - `BlessInputNumber`: the field keeps the typed text while it has focus, so a person can delete and type after a decimal point. Before, "1.5", Backspace, "6" gave 16, and a second point gave NaN.
 - `BlessQueryBuilder`: a number field keeps the typed text in the same way. Before, "1.5", Backspace, "6" gave 61.
 - `BlessMeasureConverter`: an empty field shows no result, and `amount` keeps its last number. Before, `amount` became an empty string.
@@ -54,6 +56,19 @@
 - Docs: links between pages and to headings work. Before, 803 relative links went to pages that do not exist.
 - Docs: the `/components/` and `/blocks/` overview pages are back, and the social preview card says "Svelte 5 component library".
 - Docs: demos keep their first style rule. Before, a literal `\n` in a `style` attribute made the browser drop it.
+- `blessing-ui`: the package exports the same names as 0.14 again: 355 types and helpers, for example `BlessDataColumn`, `BlessTreeNode`, `evaluateFormula`, `parseCsv`, and `loadPeaks`. `BlessQueryGroup` is the query type again, as in 0.14. The internal parts `BlessMenuList`, `BlessOrgChartNode`, `BlessQueryGroup`, and `BlessTreeItem` are not exported.
+- `BlessDataTable`: in server mode, `onstate` runs one time at mount and one time for each change. Before, it ran two times.
+- `BlessInfiniteScroll`: a change of `disabled` sets the finished state in both directions, as in 0.14. Before, the "done" content showed at mount when `disabled` was true, and it stayed after `disabled` became false.
+- `BlessCouponInput`: the status text changes only when the applied code changes. Before, it also spoke the code at mount.
+- `BlessTimeTracker`: the task field shows the task of a running timer, also one that starts outside the component.
+- `BlessOnboardingChecklist`: the checklist writes to storage only after a change. Before, it also wrote at mount.
+- Blocks: the booking, checkout, files, help, onboarding, sign-in, orders, product, podcast, search, and trip blocks react to a change only, as in 0.14. Before, some took the focus when the page loaded.
+- Blocks: the filter of the members table and the state picker of the states block work. The table remove action works. Before, it stopped with an error.
+- Blocks: the deck picker of the study block, the order picker of the warehouse block, and the priority picker of the support block work again.
+- Blocks: in the chat block, only Enter (without Shift) sends. In the help block, the back link does not change the address to `#top`.
+- Docs: in the inplace demo, only Enter closes the editor. Before, each key closed it.
+- Docs: the checkboxes of the bulk action bar demo work. The pull-to-refresh demo does not refresh when the page loads. The theme maker preview shows the new colors.
+- Docs: the demos and blocks pass a type check.
 
 ## 0.14.0 — 2026-11-28
 

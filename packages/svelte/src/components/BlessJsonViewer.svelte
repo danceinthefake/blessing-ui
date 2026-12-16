@@ -11,10 +11,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessJsonViewer.css";
   import { jsonToNodes } from "@blessing-ui/core/helpers/json";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessTree from "./BlessTree.svelte";
+  import "@blessing-ui/core/styles/components/BlessJsonViewer.css";
 
   let {
     value,

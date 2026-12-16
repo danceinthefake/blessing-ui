@@ -29,10 +29,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessAuditLog.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
+  import "@blessing-ui/core/styles/components/BlessAuditLog.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let { entries, labels, class: className = "", ...rest }: BlessAuditLogProps = $props();
 
@@ -76,7 +76,7 @@
               <span class="bless-audit__target">{e.target}</span>
             </span>
             <span class="bless-audit__when">
-              {e.when}{#if e.source} · {e.source}{/if}
+              {e.when}{#if e.source}{" · "}{e.source}{/if}
             </span>
           </div>
           {#if e.changes?.length}

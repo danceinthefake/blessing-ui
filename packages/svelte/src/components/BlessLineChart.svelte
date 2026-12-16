@@ -25,9 +25,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/chart.css";
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessLineChart.css";
   import {
     chartColor,
     niceTicks,
@@ -35,6 +32,9 @@
     scale,
   } from "@blessing-ui/core/helpers/chart";
   import { useWidth } from "../runes/useWidth.svelte";
+  import "@blessing-ui/core/styles/chart.css";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessLineChart.css";
 
   const PAD = 8;
   const BOTTOM = 22;

@@ -23,8 +23,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessRadialBar.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
+  import "@blessing-ui/core/styles/components/BlessRadialBar.css";
 
   let {
     data,

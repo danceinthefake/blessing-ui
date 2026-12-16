@@ -45,14 +45,14 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessUploader.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { tick } from "svelte";
   import { fileSize } from "@blessing-ui/core/utils/fileSize";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessFileInput from "./BlessFileInput.svelte";
   import BlessProgress from "./BlessProgress.svelte";
+  import "@blessing-ui/core/styles/components/BlessUploader.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     url,

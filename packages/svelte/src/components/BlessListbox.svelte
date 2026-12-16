@@ -23,9 +23,9 @@
 </script>
 
 <script lang="ts" generics="T extends string | number = string | number">
-  import "@blessing-ui/core/styles/components/BlessListbox.css";
   import { untrack } from "svelte";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
+  import "@blessing-ui/core/styles/components/BlessListbox.css";
 
   let {
     id: idProp,

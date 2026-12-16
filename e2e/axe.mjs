@@ -12,6 +12,8 @@ const base = process.argv[2] ?? "http://localhost:4173";
 const prose = [
   "/",
   "/id/",
+  "/blocks/",
+  "/components/",
   ...["guide", "design", "id/guide", "id/design"].flatMap((dir) => contentPages(dir)),
 ];
 const frames = new Set(framePages());
@@ -28,50 +30,58 @@ const browser = await chromium.launch();
 const queue = ["light", "dark"].flatMap((scheme) => pages.map((path) => ({ scheme, path })));
 const found = [];
 async function worker() {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
-  // the docs open light on a first visit; "auto" makes them follow the emulated color scheme
-  await page.addInitScript(() => localStorage.setItem("starlight-theme", "auto"));
+  const context = await browser.newContext({ viewport: { width: 1200, height: 900 } });
+  await context.addInitScript(() => {
+    const mood = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    localStorage.setItem("bless-theme", mood);
+    localStorage.setItem("vitepress-theme-appearance", mood);
+  });
+  let page = await context.newPage();
+  let visits = 0;
   for (let job; (job = queue.shift());) {
+    if (visits++ === 16) {
+      await page.close();
+      page = await context.newPage();
+      visits = 1;
+    }
     const { scheme, path } = job;
     await page.emulateMedia({ colorScheme: scheme });
-    // external media (video page) may never go network-idle; the DOM is what axe needs
-    await page
-      .goto(base + path, { waitUntil: "networkidle", timeout: 20000 })
-      .catch(() => page.waitForLoadState("domcontentloaded"));
+    await page.goto(base + path, { waitUntil: "domcontentloaded", timeout: 20000 });
     // a prose page is checked whole; a component page by its demos; a frame by its body
     await ready(page);
     const whole = prose.includes(path);
     const frame = frames.has(path);
-    if (!whole && !frame && !(await page.locator(".demo__live").count())) continue;
+    if (!whole && !frame && !(await page.locator(".demo__preview").count())) continue;
     // the docs fade a hovered part; park the pointer away from (0,0) and let the fade settle
     await page.mouse.move(1150, 850);
-    if (whole) await page.waitForTimeout(500);
-    // Expressive Code makes an overflowing code block focusable after a debounced idle callback.
-    // Wait for it. If it never comes, axe reports scrollable-region-focusable.
-    await page
-      .waitForFunction(
-        () =>
-          [...document.querySelectorAll(".expressive-code pre")].every(
-            (pre) => pre.scrollWidth <= pre.clientWidth || pre.hasAttribute("tabindex"),
-          ),
-        null,
-        { timeout: 3000 },
-      )
-      .catch(() => {});
+    if (whole || frame) await page.waitForTimeout(500);
+    // Staggered rows start transparent. Measure the text after the entry animation
+    // has finished, without waiting for looping indicators or long media playback.
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      const entering = document.getAnimations().filter((animation) => {
+        const end = animation.effect?.getComputedTiming().endTime;
+        return animation.playState === "running" && end <= 2000;
+      });
+      await Promise.allSettled(entering.map((animation) => animation.finished));
+    });
     await page.addScriptTag({ content: axeSrc });
     const r = await page.evaluate(
       (include) =>
         // eslint-disable-next-line no-undef
         axe.run(
           { include, exclude: [[".bless-watermark"]] },
-          { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] },
+          {
+            runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"],
+            resultTypes: ["violations"],
+          },
         ),
-      whole ? [[".sl-markdown-content"]] : frame ? [["body"]] : [[".demo__live"]],
+      whole ? [[".VPContent"]] : frame ? [[".block-frame"]] : [[".demo__preview"]],
     );
     const bad = r.violations.filter((v) => ["serious", "critical"].includes(v.impact));
     if (bad.length) found.push({ scheme, path, bad });
   }
-  await page.close();
+  await context.close();
 }
 // AXE_TABS=1 checks one page at a time, for a machine with little free memory
 await Promise.all(Array.from({ length: Number(process.env.AXE_TABS) || 4 }, worker));

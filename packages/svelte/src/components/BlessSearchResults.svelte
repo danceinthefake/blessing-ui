@@ -41,11 +41,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSearchResults.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessFacetFilter from "./BlessFacetFilter.svelte";
   import BlessPagination from "./BlessPagination.svelte";
   import BlessSearchResult from "./BlessSearchResult.svelte";
+  import "@blessing-ui/core/styles/components/BlessSearchResults.css";
 
   let {
     query,

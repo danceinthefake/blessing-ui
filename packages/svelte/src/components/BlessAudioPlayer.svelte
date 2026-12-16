@@ -29,11 +29,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessAudioPlayer.css";
   import { untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
   import BlessSkew from "./BlessSkew.svelte";
+  import "@blessing-ui/core/styles/components/BlessAudioPlayer.css";
 
   let {
     tracks,

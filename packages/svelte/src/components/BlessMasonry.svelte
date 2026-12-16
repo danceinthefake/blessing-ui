@@ -15,8 +15,8 @@
 </script>
 
 <script lang="ts" generics="T = unknown">
-  import "@blessing-ui/core/styles/components/BlessMasonry.css";
   import { tick } from "svelte";
+  import "@blessing-ui/core/styles/components/BlessMasonry.css";
 
   let {
     items,

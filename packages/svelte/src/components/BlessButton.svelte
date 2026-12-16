@@ -24,10 +24,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessButton.css";
   import { useLink } from "../runes/useLink.svelte";
   import BlessSkew from "./BlessSkew.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
+  import "@blessing-ui/core/styles/components/BlessButton.css";
 
   let {
     variant = "solid",
@@ -89,7 +89,5 @@
     <BlessSpinner size="sm" label="" />
   {:else if prefix}
     {@render prefix()}
-  {/if}
-  {@render children?.()}
-  {@render suffix?.()}
+  {/if}{@render children?.()}{@render suffix?.()}
 </BlessSkew>

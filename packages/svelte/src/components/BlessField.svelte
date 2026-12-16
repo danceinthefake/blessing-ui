@@ -25,11 +25,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessField.css";
   import { getContext, onMount, untrack } from "svelte";
   import { provideField } from "../runes/useFieldId.svelte";
   import { blessFormKey, type BlessFormContext } from "./form";
   import BlessLabel from "./BlessLabel.svelte";
+  import "@blessing-ui/core/styles/components/BlessField.css";
 
   let {
     label,

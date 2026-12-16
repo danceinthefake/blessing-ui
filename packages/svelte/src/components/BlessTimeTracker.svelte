@@ -38,8 +38,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTimeTracker.css";
+  import { untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessTimeTracker.css";
 
   let {
     value = $bindable<BlessTimeEntry[]>([]),
@@ -66,8 +67,16 @@
     ...labels,
   });
 
-  let task = $state("");
+  let task = $state(untrack(() => running?.task ?? ""));
   let now = $state(0);
+  // a timer started outside, or restored, shows its task in the box
+  let shownTask = untrack(() => running?.task);
+  $effect(() => {
+    const t = running?.task;
+    if (t === shownTask) return;
+    shownTask = t;
+    if (t !== undefined) task = t;
+  });
 
   $effect(() => {
     if (!running || typeof window === "undefined") return;

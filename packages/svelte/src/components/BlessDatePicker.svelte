@@ -22,7 +22,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessDatePicker.css";
   import { tick } from "svelte";
   import { fromISO } from "@blessing-ui/core/utils/date";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
@@ -30,6 +29,7 @@
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessCalendar from "./BlessCalendar.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessDatePicker.css";
 
   let {
     id: idProp,

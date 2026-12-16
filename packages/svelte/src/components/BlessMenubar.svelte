@@ -10,9 +10,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessMenubar.css";
   import { setContext } from "svelte";
   import { menubarKey, type MenubarContext } from "./menu";
+  import "@blessing-ui/core/styles/components/BlessMenubar.css";
 
   let { label, class: className = "", children, ...rest }: BlessMenubarProps = $props();
 

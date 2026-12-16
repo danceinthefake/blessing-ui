@@ -25,9 +25,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessContrastChecker.css";
   import { contrastRatio, hexToRgb, wcagLevels } from "@blessing-ui/core/utils/contrast";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessContrastChecker.css";
 
   const FIELDS = ["text", "background"] as const;
   const LEVELS = ["aaText", "aaLarge", "aaaText", "aaaLarge", "ui"] as const;

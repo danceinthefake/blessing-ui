@@ -26,9 +26,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessFunnel.css";
   import { funnelRows } from "@blessing-ui/core/helpers/funnel";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessFunnel.css";
 
   let {
     stages,

@@ -40,9 +40,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessShareAccess.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
+  import "@blessing-ui/core/styles/components/BlessShareAccess.css";
 
   const ROLES: BlessAccessRole[] = ["view", "comment", "edit"];
 

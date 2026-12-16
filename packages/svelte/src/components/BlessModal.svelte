@@ -24,11 +24,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessModal.css";
   import { tick } from "svelte";
   import { useHash } from "../runes/useHash.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessModal.css";
 
   let {
     title,

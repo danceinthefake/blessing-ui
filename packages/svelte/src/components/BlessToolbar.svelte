@@ -14,8 +14,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessToolbar.css";
   import { useRovingFocus } from "../runes/useRovingFocus.svelte";
+  import "@blessing-ui/core/styles/components/BlessToolbar.css";
 
   let {
     label = "Toolbar",

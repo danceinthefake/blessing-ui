@@ -29,9 +29,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTaskList.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
+  import "@blessing-ui/core/styles/components/BlessTaskList.css";
 
   let {
     tasks = $bindable<BlessTask[]>([]),
@@ -113,7 +113,7 @@
           {/if}
           {#if t.due}
             <span class={["bless-tasks__due", isLate(t) ? "is-late" : ""].filter(Boolean).join(" ")}>
-              {text.due(formatDate(t.due))}{#if isLate(t)} · {text.late}{/if}
+              {text.due(formatDate(t.due))}{#if isLate(t)}{" · "}{text.late}{/if}
             </span>
           {/if}
           {#if t.assignee}

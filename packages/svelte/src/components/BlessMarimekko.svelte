@@ -24,10 +24,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessMarimekko.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessMarimekko.css";
 
   const pct = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 0 });
   const num = (r: BlessChartRow, k: string) => Math.max(0, Number(r[k]) || 0);

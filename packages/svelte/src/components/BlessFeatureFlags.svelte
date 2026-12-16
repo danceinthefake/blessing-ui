@@ -25,9 +25,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessFeatureFlags.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSwitch from "./BlessSwitch.svelte";
+  import "@blessing-ui/core/styles/components/BlessFeatureFlags.css";
 
   let {
     flags,

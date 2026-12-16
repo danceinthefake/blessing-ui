@@ -20,8 +20,8 @@
   // An anime eyecatch: the title card at a break. A slash of accent wipes across a dark band
   // when the band first scrolls into view. A band that is in view when the page opens shows at
   // once, because an entrance on arrival reads as a flicker.
-  import "@blessing-ui/core/styles/components/BlessEyecatch.css";
   import { useAnimateOnScroll } from "../runes/useAnimateOnScroll.svelte";
+  import "@blessing-ui/core/styles/components/BlessEyecatch.css";
 
   let {
     kicker,

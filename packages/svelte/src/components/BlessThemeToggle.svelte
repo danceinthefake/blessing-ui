@@ -20,12 +20,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessThemeToggle.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useTheme, type BlessTheme } from "../runes/useTheme.svelte";
   import BlessIcon from "./BlessIcon.svelte";
   import BlessToggle from "./BlessToggle.svelte";
   import BlessToggleGroup from "./BlessToggleGroup.svelte";
+  import "@blessing-ui/core/styles/components/BlessThemeToggle.css";
 
   let {
     mode = "switch",

@@ -28,11 +28,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessForm.css";
   import { setContext, tick } from "svelte";
   import { SvelteMap } from "svelte/reactivity";
   import { formValues, issuesToErrors } from "@blessing-ui/core/helpers/schema";
   import { blessFormKey, type BlessFormContext } from "./form";
+  import "@blessing-ui/core/styles/components/BlessForm.css";
 
   let {
     schema,

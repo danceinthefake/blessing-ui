@@ -22,10 +22,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessLanguageSwitcher.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { useLink } from "../runes/useLink.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessLanguageSwitcher.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     languages,

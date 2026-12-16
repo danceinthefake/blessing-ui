@@ -19,8 +19,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSlideItem.css";
   import { usePan } from "../runes/useGesture.svelte";
+  import "@blessing-ui/core/styles/components/BlessSlideItem.css";
 
   let {
     threshold = 80,

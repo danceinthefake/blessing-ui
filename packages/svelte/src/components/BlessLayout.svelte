@@ -21,9 +21,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessLayout.css";
   import { tick } from "svelte";
   import { usePan } from "../runes/useGesture.svelte";
+  import "@blessing-ui/core/styles/components/BlessLayout.css";
 
   let {
     breakpoint = 1024,

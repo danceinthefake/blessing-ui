@@ -18,8 +18,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessConnectionStatus.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessConnectionStatus.css";
 
   let {
     state: connectionState,

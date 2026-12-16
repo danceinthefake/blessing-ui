@@ -30,9 +30,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPlayQueue.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSortable from "./BlessSortable.svelte";
+  import "@blessing-ui/core/styles/components/BlessPlayQueue.css";
 
   let {
     current,

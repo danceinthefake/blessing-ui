@@ -34,10 +34,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessFormula.css";
   import { tick } from "svelte";
   import { evaluate, usedNames } from "@blessing-ui/core/utils/formula";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessFormula.css";
 
   let {
     value = $bindable(""),

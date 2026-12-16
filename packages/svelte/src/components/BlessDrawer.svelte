@@ -57,17 +57,8 @@
   labels={text}
   class={["bless-drawer", className].filter(Boolean).join(" ")}
   onclose={handleClose}
+  {titleSlot}
+  {footer}
+  {children}
   {...rest}
->
-  {#if titleSlot}
-    {#snippet title()}
-      {@render titleSlot()}
-    {/snippet}
-  {/if}
-  {@render children?.()}
-  {#if footer}
-    {#snippet footer()}
-      {@render footer()}
-    {/snippet}
-  {/if}
-</BlessSheet>
+/>

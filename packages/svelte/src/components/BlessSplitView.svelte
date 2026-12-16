@@ -26,11 +26,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSplitView.css";
-  import { tick } from "svelte";
+  import { tick, untrack } from "svelte";
   import { readStore, writeStore } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessResizable from "./BlessResizable.svelte";
+  import "@blessing-ui/core/styles/components/BlessSplitView.css";
 
   let {
     breakpoint = 560,
@@ -77,16 +77,31 @@
     return () => ro.disconnect();
   });
 
+  // Like a watch: save the size only after it changes, not on the first render.
+  let savedSize: number | undefined;
   $effect(() => {
-    if (!storageKey) return;
-    writeStore(storageKey, String(size));
+    const v = size;
+    if (savedSize === undefined) {
+      savedSize = v;
+      return;
+    }
+    if (v === savedSize) return;
+    savedSize = v;
+    if (storageKey) writeStore(storageKey, String(v));
   });
 
+  // stacked: hand focus to the pane that just appeared, so keyboard and screen-reader users are not left on nothing
+  let shownDetail: boolean | undefined;
   $effect(() => {
-    void detail;
-    if (!narrow) return;
+    const d = detail;
+    if (shownDetail === undefined || d === shownDetail) {
+      shownDetail = d;
+      return;
+    }
+    shownDetail = d;
+    if (!untrack(() => narrow)) return;
     void tick().then(() => {
-      if (detail) detailEl?.focus();
+      if (d) detailEl?.focus();
       else masterEl?.focus();
     });
   });

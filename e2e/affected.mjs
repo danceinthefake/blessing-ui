@@ -16,8 +16,8 @@ const changed = new Set([
 const read = (f) => readFileSync(f, "utf8");
 const ls = (dir) => readdirSync(dir);
 const compDir = "packages/svelte/src/components";
-const docs = "apps/docs/src/content/docs";
-const blockDir = "apps/docs/src/blocks";
+const docs = "apps/docs";
+const blockDir = "apps/docs/blocks";
 
 const src = Object.fromEntries(
   ls(compDir)
@@ -25,9 +25,9 @@ const src = Object.fromEntries(
     .map((f) => [f.replace(".svelte", ""), read(`${compDir}/${f}`)]),
 );
 const pageOf = new Map();
-for (const f of ls(`${docs}/components`).filter((f) => /\.mdx?$/.test(f)))
+for (const f of ls(`${docs}/components`).filter((f) => /\.md$/.test(f)))
   for (const m of read(`${docs}/components/${f}`).matchAll(/<PropsTable name="(Bless\w+)"/g))
-    pageOf.set(m[1], `/components/${f.replace(/\.mdx?$/, "")}`);
+    pageOf.set(m[1], `/components/${f.replace(/\.md$/, "")}`);
 const blocks = Object.fromEntries(
   ls(blockDir)
     .filter((d) => !d.includes("."))
@@ -56,8 +56,8 @@ const importers = (path) =>
 
 for (const f of changed) {
   let m;
-  if (/\.test\.ts$|^e2e\/|\.md$/.test(f) && !f.startsWith("apps/docs/src/content/")) continue;
-  if (/^apps\/docs\/src\/generated\/(meta|blocks)\.json$|^apps\/docs\/public\//.test(f)) continue;
+  if (/\.test\.ts$|^e2e\/|\.md$/.test(f) && !f.startsWith("apps/docs/")) continue;
+  if (/^apps\/docs\/\.vitepress\/(meta|blocks)\.json$|^apps\/docs\/public\//.test(f)) continue;
   if ((m = f.match(/^packages\/svelte\/src\/components\/(Bless\w+)\.svelte$/))) reach(m[1]);
   else if ((m = f.match(/^packages\/svelte\/src\/components\/(\w+)\.(ts|css)$/)))
     importers(`./${m[1]}`);
@@ -66,20 +66,18 @@ for (const f of changed) {
     for (const [slug, text] of Object.entries(blocks))
       if (text.includes(m[1])) pages.add(`/blocks/${slug}`);
     for (const dir of ["guide", "id/guide"])
-      for (const g of ls(`${docs}/${dir}`).filter((g) => /\.mdx?$/.test(g)))
+      for (const g of ls(`${docs}/${dir}`).filter((g) => /\.md$/.test(g)))
         if (read(`${docs}/${dir}/${g}`).includes(m[1]))
-          pages.add(`/${dir}/${g.replace(/\.mdx?$/, "")}`);
-  } else if ((m = f.match(/^apps\/docs\/src\/blocks\/([\w-]+)\//))) pages.add(`/blocks/${m[1]}`);
+          pages.add(`/${dir}/${g.replace(/\.md$/, "")}`);
+  } else if ((m = f.match(/^apps\/docs\/blocks\/([\w-]+)\//))) pages.add(`/blocks/${m[1]}`);
   else if (
-    (m = f.match(
-      /^apps\/docs\/src\/content\/docs\/((?:id\/)?(?:components|guide|design|blocks))\/([\w-]+)\.mdx?$/,
-    ))
+    (m = f.match(/^apps\/docs\/((?:id\/)?(?:components|guide|design|blocks))\/([\w-]+)\.md$/))
   )
     pages.add(`/${m[1]}/${m[2] === "index" ? "" : m[2]}`);
-  else if ((m = f.match(/^apps\/docs\/src\/demos\/(\w+)\.svelte$/))) {
-    for (const d of ls(`${docs}/components`).filter((d) => /\.mdx?$/.test(d)))
+  else if ((m = f.match(/^apps\/docs\/demos\/(\w+)\.svelte$/))) {
+    for (const d of ls(`${docs}/components`).filter((d) => /\.md$/.test(d)))
       if (read(`${docs}/components/${d}`).includes(m[1]))
-        pages.add(`/components/${d.replace(/\.mdx?$/, "")}`);
+        pages.add(`/components/${d.replace(/\.md$/, "")}`);
   } else everything = true;
 }
 for (const name of reached) {

@@ -52,8 +52,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessOpeningHours.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessOpeningHours.css";
 
   let {
     hours,
@@ -148,7 +148,7 @@
     {#each hours as shifts, d (d)}
       <div class={["bless-hours__day", here?.day === d ? "is-today" : ""].filter(Boolean).join(" ")}>
         <dt>
-          {dayName(d)}{#if here?.day === d}<span class="bless-hours__today"> · {text.today}</span>{/if}
+          {dayName(d)}{#if here?.day === d}<span class="bless-hours__today">{" · "}{text.today}</span>{/if}
         </dt>
         <dd>
           {#if shifts.length}

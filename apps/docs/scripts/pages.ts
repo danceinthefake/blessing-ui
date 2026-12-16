@@ -1,123 +1,47 @@
-// Writes the component pages and the home page. Run: pnpm --filter docs pages
-// The guide and design pages in src/content/docs are edited by hand. This script does not touch them.
-import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
+// Scaffolds apps/docs/components/<slug>.md for every registry entry that has no page yet.
+// Existing pages are never touched — edit them freely. Run: pnpm docs:pages
+import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
-import { groups, type Entry } from "../src/lib/components.ts";
+import { groups } from "../.vitepress/components.ts";
 
-const repo = fileURLToPath(new URL("../../..", import.meta.url));
-const app = fileURLToPath(new URL("..", import.meta.url));
-const content = resolve(app, "src/content/docs");
-const demosDir = resolve(app, "src/demos");
-const componentsDir = resolve(repo, "packages/svelte/src/components");
-const INTERNAL = new Set([
-  "BlessMenuList",
-  "BlessOrgChartNode",
-  "BlessTreeItem",
-  "BlessQueryGroup",
-]);
-
-const kebab = (name: string) =>
-  name
-    .replace(/^Bless/, "")
-    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
-    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
-    .toLowerCase();
-
-const yaml = (value: string) => JSON.stringify(value.replace(/\s+/g, " ").trim());
-
-const mdxText = (value: string) =>
-  value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\{/g, "\\{")
-    .replace(/\}/g, "\\}");
-
-interface PageEntry extends Entry {
-  primary: boolean;
-}
-
-const byName = new Map<string, PageEntry>();
-for (const group of groups) {
-  for (const item of group.items) {
-    if (!byName.has(item.name)) byName.set(item.name, { ...item, primary: true });
-    for (const extra of item.also ?? []) {
-      if (!byName.has(extra)) {
-        byName.set(extra, {
-          name: extra,
-          slug: kebab(extra),
-          text: item.text,
-          primary: false,
-        });
-      }
-    }
-  }
-}
-
-for (const file of readdirSync(componentsDir).filter((f) => f.endsWith(".svelte"))) {
-  const name = file.replace(/\.svelte$/, "");
-  if (INTERNAL.has(name) || byName.has(name)) continue;
-  byName.set(name, { name, slug: kebab(name), text: name, primary: true });
-}
-
-if (byName.size !== 442) throw new Error(`pages: expected 442 components, got ${byName.size}`);
-
-const slugs = new Map<string, string>();
-for (const entry of byName.values()) {
-  const prev = slugs.get(entry.slug);
-  if (prev) throw new Error(`pages: slug ${entry.slug} is used by ${prev} and ${entry.name}`);
-  slugs.set(entry.slug, entry.name);
-}
-
-const shorts = [...byName.keys()].map((name) => name.replace(/^Bless/, ""));
-const owner = (demo: string) =>
-  shorts.filter((s) => demo.startsWith(s)).sort((a, b) => b.length - a.length)[0];
-
-const demos = readdirSync(demosDir).filter((f) => f.endsWith(".svelte"));
-
-const labelOf = (file: string, short: string) => {
-  const stem = file.replace(/\.svelte$/, "");
-  const rest = stem.startsWith(short) ? stem.slice(short.length) : stem;
-  const label = rest.replace(/([A-Z])/g, " $1").trim();
-  return label || "Example";
-};
-
+const docs = fileURLToPath(new URL("..", import.meta.url));
+const demos = readdirSync(resolve(docs, "demos")).filter((f) => f.endsWith(".svelte"));
+// a demo belongs to the longest component name it starts with (ButtonGroupBasic → ButtonGroup, not Button)
+const shorts = groups.flatMap((g) => g.items.map((e) => e.name.replace(/^Bless/, "")));
+const owner = (d: string) =>
+  shorts.filter((s) => d.startsWith(s)).sort((a, b) => b.length - a.length)[0];
 let made = 0;
-const componentRoot = resolve(content, "components");
-mkdirSync(componentRoot, { recursive: true });
-for (const entry of byName.values()) {
-  const short = entry.name.replace(/^Bless/, "");
-  const mine = demos.filter((demo) => owner(demo) === short).sort();
-  const names = [entry.name, ...(entry.also ?? [])];
-  const imports = [
-    'import Demo from "../../../components/Demo.astro";',
-    'import PropsTable from "../../../components/PropsTable.astro";',
-    ...mine.flatMap((demo) => {
-      const id = demo.replace(/\.svelte$/, "");
-      return [
-        `import ${id} from "../../../demos/${demo}";`,
-        `import ${id}Src from "../../../demos/${demo}?raw";`,
-      ];
-    }),
-  ];
-  const blocks = mine
-    .map((demo) => {
-      const id = demo.replace(/\.svelte$/, "");
-      return `<Demo title=${yaml(labelOf(demo, short))} code={${id}Src}>\n  <${id} client:only="svelte" />\n</Demo>`;
-    })
-    .join("\n\n");
-  const lead = mdxText(entry.text);
-  const body = `---
-title: ${yaml(short)}
-description: ${yaml(entry.text)}
+
+for (const g of groups)
+  for (const e of g.items) {
+    const file = resolve(docs, "components", `${e.slug}.md`);
+    if (existsSync(file)) continue;
+    const short = e.name.replace(/^Bless/, "");
+    const mine = demos.filter((d) => owner(d) === short);
+    const names = [e.name, ...(e.also ?? [])];
+    const imports = mine
+      .map((d) => `import ${d.replace(".svelte", "")} from "../demos/${d}?island";`)
+      .join("\n");
+    const blocks = mine
+      .map((d) => {
+        const c = d.replace(".svelte", "");
+        const label = c
+          .slice(short.length)
+          .replace(/([A-Z])/g, " $1")
+          .trim();
+        return `<Demo title="${label}">\n  <${c} />\n  <template #code>\n\n<<< ../demos/${d}\n\n  </template>\n</Demo>`;
+      })
+      .join("\n\n");
+    const md = `---
+title: ${short}
 ---
 
-${imports.join("\n")}
+# ${short}
 
-<p class="bless-lead">${lead}</p>
+<p class="bless-lead">${e.text.replace(/`/g, "").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
 
-${blocks || "This page has no demo yet."}
+${blocks || "<!-- add apps/docs/demos/" + short + "Basic.svelte then re-run pnpm docs:pages, or write a <Demo> here -->"}
 
 ## Usage
 
@@ -127,66 +51,13 @@ import { ${names.join(", ")} } from "blessing-ui";
 
 ## API
 
-${names.map((name) => (names.length > 1 ? `### ${name.replace(/^Bless/, "")}\n\n` : "") + `<PropsTable name="${name}" />`).join("\n\n")}
+${names.map((n) => (names.length > 1 ? `### ${n}\n\n` : "") + `<PropsTable name="${n}" />`).join("\n\n")}
+
+<script setup>
+${imports}
+</script>
 `;
-  writeFileSync(resolve(componentRoot, `${entry.slug}.mdx`), body);
-  made++;
-}
-
-// The overview lists each page under its group, A to Z inside a group.
-const grouped = new Set<string>();
-const sections = groups.map((group) => {
-  const names = group.items.flatMap((item) => [item.name, ...(item.also ?? [])]);
-  names.forEach((name) => grouped.add(name));
-  return { title: group.title, names };
-});
-const rest = [...byName.keys()].filter((name) => !grouped.has(name));
-if (rest.length) sections.push({ title: "More", names: rest });
-const line = (name: string) => {
-  const entry = byName.get(name);
-  if (!entry) throw new Error(`pages: ${name} is in a group but has no page`);
-  return `- [${name.replace(/^Bless/, "")}](/components/${entry.slug}/): ${mdxText(entry.text)}`;
-};
-writeFileSync(
-  resolve(componentRoot, "index.mdx"),
-  `---
-title: Components
-description: Every component of Blessing UI, by group.
-sidebar:
-  label: Overview
-  order: 0
----
-
-Blessing UI has ${byName.size} components in ${sections.length} groups. Each page tells when to use the component, and when not to. Then it shows live demos and the props. Import each component from \`blessing-ui\`.
-
-${sections
-  .map((section) => {
-    const names = [...new Set(section.names)].sort((a, b) => a.localeCompare(b));
-    return `## ${section.title}\n\n${names.map(line).join("\n")}`;
-  })
-  .join("\n\n")}
-`,
-);
-
-writeFileSync(
-  resolve(content, "index.mdx"),
-  `---
-title: Blessing UI
-description: Warm paper, quiet ink, told like a story.
-template: splash
-hero:
-  title: Blessing UI
-  tagline: Warm paper, quiet ink, told like a story.
-  actions:
-    - text: Guide
-      link: /guide/
-      icon: right-arrow
-      variant: primary
-    - text: Components
-      link: /components/
-      variant: minimal
----
-`,
-);
-
-console.log(`pages: ${made} component pages`);
+    writeFileSync(file, md);
+    made++;
+  }
+console.log(`pages: ${made} created`);

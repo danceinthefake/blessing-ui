@@ -29,12 +29,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessModelPicker.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessListbox from "./BlessListbox.svelte";
   import BlessPopover from "./BlessPopover.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessModelPicker.css";
 
   let {
     models,

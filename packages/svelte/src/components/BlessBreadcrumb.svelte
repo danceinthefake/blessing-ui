@@ -17,8 +17,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessBreadcrumb.css";
   import { useLink } from "../runes/useLink.svelte";
+  import "@blessing-ui/core/styles/components/BlessBreadcrumb.css";
 
   let {
     items,

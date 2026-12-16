@@ -22,10 +22,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessContextMeter.css";
   import { chartColor } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessPopover from "./BlessPopover.svelte";
+  import "@blessing-ui/core/styles/components/BlessContextMeter.css";
 
   let {
     parts,

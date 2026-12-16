@@ -34,12 +34,13 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessOnboardingChecklist.css";
+  import { untrack } from "svelte";
   import { readJson, writeJson } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessCheckbox from "./BlessCheckbox.svelte";
   import BlessProgress from "./BlessProgress.svelte";
+  import "@blessing-ui/core/styles/components/BlessOnboardingChecklist.css";
 
   let {
     items,
@@ -75,7 +76,9 @@
   const storageKey = $derived(persist ? `bless-checklist:${persist}` : null);
 
   let ready = $state(false);
-  let told = false;
+  // onfinish runs when the list becomes finished, not for a list that starts finished
+  let told = untrack(() => finished);
+  let saved = "";
 
   $effect(() => {
     if (typeof window === "undefined") return;
@@ -87,15 +90,18 @@
     if (s?.done) done = s.done;
     if (typeof s?.collapsed === "boolean") collapsed = s.collapsed;
     if (s?.dismissed) dismissed = true;
+    saved = untrack(() => JSON.stringify({ done, collapsed, dismissed }));
     ready = true;
   });
 
+  // like the 0.14 watch: write only a change, not the state that was just read
   $effect(() => {
     if (!ready || !storageKey) return;
-    void done;
-    void collapsed;
-    void dismissed;
-    writeJson(storageKey, { done, collapsed, dismissed });
+    const next = { done, collapsed, dismissed };
+    const json = JSON.stringify(next);
+    if (json === saved) return;
+    saved = json;
+    writeJson(storageKey, next);
   });
 
   $effect(() => {

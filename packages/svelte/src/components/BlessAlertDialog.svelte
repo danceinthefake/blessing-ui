@@ -23,11 +23,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessAlertDialog.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessModal from "./BlessModal.svelte";
+  import "@blessing-ui/core/styles/components/BlessAlertDialog.css";
 
   let {
     title,
@@ -78,7 +78,7 @@
   }
 </script>
 
-<div bind:this={rootEl}>
+<div bind:this={rootEl} style="display: contents">
   <BlessModal
     bind:open
     {title}

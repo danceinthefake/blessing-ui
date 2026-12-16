@@ -37,8 +37,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCropper.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { untrack } from "svelte";
   import {
     initialBox,
@@ -50,6 +48,8 @@
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessCropper.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     src,

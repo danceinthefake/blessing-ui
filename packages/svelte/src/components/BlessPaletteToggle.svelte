@@ -15,9 +15,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPaletteToggle.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { blessPalettes, useTheme, type BlessPalette } from "../runes/useTheme.svelte";
+  import "@blessing-ui/core/styles/components/BlessPaletteToggle.css";
 
   let {
     label,

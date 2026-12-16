@@ -26,10 +26,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessVersionHistory.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
+  import "@blessing-ui/core/styles/components/BlessVersionHistory.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     versions,
@@ -77,7 +77,7 @@
           </span>
           <span class="bless-versions__who">
             <BlessAvatar name={v.author} src={v.avatar} alt="" size="xs" />
-            {v.author}{#if v.label} · {v.time}{/if}
+            {v.author}{#if v.label}{" · "}{v.time}{/if}
           </span>
           {#if v.summary}
             <span class="bless-versions__summary">{v.summary}</span>

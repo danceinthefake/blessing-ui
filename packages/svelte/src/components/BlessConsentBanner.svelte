@@ -34,12 +34,12 @@
 
 <script lang="ts">
   import { untrack } from "svelte";
-  import "@blessing-ui/core/styles/components/BlessConsentBanner.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { readJson, writeJson } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessSwitch from "./BlessSwitch.svelte";
+  import "@blessing-ui/core/styles/components/BlessConsentBanner.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     categories,
@@ -134,7 +134,7 @@
                   [c.key]: (e.currentTarget as HTMLInputElement).checked,
                 })}
             >
-              {c.label}{#if c.required} · {text.required}{/if}
+              {c.label}{#if c.required}{" · "}{text.required}{/if}
             </BlessSwitch>
             {#if c.description}
               <p class="bless-consent__desc">{c.description}</p>

@@ -20,13 +20,13 @@
 </script>
 
 <script lang="ts" generics="T">
-  import "@blessing-ui/core/styles/components/BlessSwipeDeck.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { fly } from "svelte/transition";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { usePan } from "../runes/useGesture.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessSwipeDeck.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     value = $bindable<T[]>([]),

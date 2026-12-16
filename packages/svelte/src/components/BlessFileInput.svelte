@@ -27,12 +27,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessFileInput.css";
   import { tick } from "svelte";
   import { fileSize } from "@blessing-ui/core/utils/fileSize";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessFileInput.css";
 
   let {
     value = $bindable<File[]>([]),

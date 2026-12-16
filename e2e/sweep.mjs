@@ -13,8 +13,8 @@ const all = [
   ...["guide", "design", "id/guide", "id/design"].flatMap((dir) => contentPages(dir)),
   ...componentPages({ index: true }),
   ...blockDocPages(),
-  "/stage-example/",
-  "/layout-example/",
+  "/stage-example",
+  "/layout-example",
 ];
 const pages = all.filter(wanted);
 process.stdout.write(note(all.length, pages.length));
@@ -34,10 +34,7 @@ const ignore = [
 // known third-party noise, scoped to a page: ProseMirror throws this in headless WebKit only
 // (tiptap issues #4498 / #5118); Chromium and Firefox are clean, real WebKit users are not affected.
 const allow = {
-  "/components/editor/": [/Applying a mismatched transaction/],
-  // Starlight can paint the header after the server HTML. The mismatch is not a Blessing component.
-  "/": [/Hydration completed but contains mismatches/],
-  "/id/": [/Hydration completed but contains mismatches/],
+  "/components/editor": [/Applying a mismatched transaction/],
 };
 const engines = { chromium, firefox, webkit };
 let failed = 0;
@@ -61,22 +58,20 @@ for (const name of want) {
   };
   watch(page);
   let bad = 0;
-  for (const path of pages) {
+  for (const [index, path] of pages.entries()) {
+    if (index && index % 32 === 0) {
+      await page.close();
+      page = await ctx.newPage();
+      watch(page);
+    }
     for (let attempt = 0; attempt < 2; attempt++) {
       errors.length = 0;
       try {
-        // media/iframe demos (podcast, video) can keep WebKit from reaching networkidle;
-        // fall back to load if the page itself arrived, still failing on real load errors
-        await page
-          .goto(base + path, { waitUntil: "networkidle", timeout: 20000 })
-          .catch(async (e) => {
-            if (!/Timeout/.test(e.message)) throw e;
-            await page.waitForLoadState("load", { timeout: 5000 });
-          });
+        await page.goto(base + path, { waitUntil: "domcontentloaded", timeout: 20000 });
         await ready(page);
         await page.waitForTimeout(150);
         // exercise: click the first demo button if any, press Escape
-        const btn = page.locator(".demo__live button").first();
+        const btn = page.locator(".demo__preview button").first();
         if (await btn.count()) await btn.click({ timeout: 1000 }).catch(() => {});
         await page.keyboard.press("Escape").catch(() => {});
         await page.waitForTimeout(100);

@@ -20,9 +20,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessInputOTP.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
+  import "@blessing-ui/core/styles/components/BlessInputOTP.css";
 
   let {
     id: idProp,

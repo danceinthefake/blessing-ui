@@ -39,12 +39,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessApiKeyField.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { copyText } from "@blessing-ui/core/utils/copyText";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessConfirmPopup from "./BlessConfirmPopup.svelte";
+  import "@blessing-ui/core/styles/components/BlessApiKeyField.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     value,

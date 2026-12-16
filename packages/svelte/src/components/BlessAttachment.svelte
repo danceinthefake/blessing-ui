@@ -30,10 +30,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessAttachment.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessProgress from "./BlessProgress.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
+  import "@blessing-ui/core/styles/components/BlessAttachment.css";
 
   let {
     name,

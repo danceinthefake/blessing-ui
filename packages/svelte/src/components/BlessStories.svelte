@@ -37,12 +37,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessStories.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessModal from "./BlessModal.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessStories.css";
 
   let {
     people,
@@ -117,9 +117,16 @@
     return stopTimer;
   });
 
+  // Like the watches of 0.14: a story counts as seen when it changes while open, or when the viewer opens.
+  let seenFirst = true;
   $effect(() => {
     const s = story;
-    if (s && open && person) onseen?.(person.id, s.id);
+    const o = open;
+    if (seenFirst) {
+      seenFirst = false;
+      return;
+    }
+    if (s && o && person) onseen?.(person.id, s.id);
   });
 
   function onKey(e: KeyboardEvent) {

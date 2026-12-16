@@ -32,8 +32,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSystemStatus.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessSystemStatus.css";
 
   let { parts, updated, labels, class: className = "", ...rest }: BlessSystemStatusProps = $props();
 

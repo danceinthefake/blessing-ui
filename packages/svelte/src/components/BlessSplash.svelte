@@ -21,12 +21,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSplash.css";
   import { onMount, tick } from "svelte";
   import { fade } from "svelte/transition";
   import { readStore, writeStore } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { reducedMotion } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/components/BlessSplash.css";
 
   let {
     once,

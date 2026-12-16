@@ -26,11 +26,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessProductCard.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessPrice from "./BlessPrice.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessProductCard.css";
 
   let {
     name,
@@ -78,7 +78,7 @@
     </h3>
     {#if rating !== undefined}
       <p class="bless-product__rating">
-        <span aria-hidden="true">★ {stars}{#if reviews !== undefined} ({reviews}){/if}</span>
+        <span aria-hidden="true">★ {stars}{#if reviews !== undefined}{" "}({reviews}){/if}</span>
         <span class="bless-sr">{text.rated(stars, reviews ?? 0)}</span>
       </p>
     {/if}

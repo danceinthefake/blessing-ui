@@ -26,12 +26,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessAvailabilityGrid.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { tick } from "svelte";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { fmtTime } from "@blessing-ui/core/utils/schedule";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessAvailabilityGrid.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     days,

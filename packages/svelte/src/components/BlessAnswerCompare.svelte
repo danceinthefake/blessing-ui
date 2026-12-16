@@ -28,8 +28,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessAnswerCompare.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessAnswerCompare.css";
 
   const VOTES: readonly BlessAnswerVote[] = ["a", "b", "tie", "bad"];
 

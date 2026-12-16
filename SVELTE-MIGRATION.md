@@ -21,11 +21,11 @@ The repository has a large surface area that couples to Vue across components, c
 | Locale packs (`src/locales/id.ts`)                             | 1 file           | None                         | `packages/core`                                                     |
 | Unit test files (`src/**/*.test.ts`)                           | 356 files        | Vitest and `@vue/test-utils` | Split across `packages/core`, `packages/svelte`, and `packages/vue` |
 | Vue-only framework adapters (`src/nuxt.ts`, `src/resolver.ts`) | 2 files          | `@nuxt/kit` and Vue resolver | Frozen in `packages/vue`                                            |
-| Documentation pages (`docs/**/*.md`)                           | 583 files        | VitePress                    | `apps/docs` (Astro Starlight)                                       |
+| Documentation pages (`docs/**/*.md`)                           | 583 files        | VitePress                    | `apps/docs` (VitePress)                                       |
 | Documentation demos and block views (`docs/**/*.vue`)          | 534 files        | VitePress and Vue            | `apps/docs` (Svelte 5 islands)                                      |
 | Block directories (`docs/blocks/*`)                            | 48 folders       | Vue and TypeScript           | `apps/docs` and shipped in `packages/svelte`                        |
-| End-to-end scripts (`e2e/*`)                                   | 20 files         | Playwright against VitePress | `e2e/` against Astro Starlight and `packages/svelte`                |
-| GitHub Actions workflows (`.github/workflows/*`)               | 2 files          | Node 24 and VitePress        | Node 26, monorepo CI, Astro Starlight deploy                        |
+| End-to-end scripts (`e2e/*`)                                   | 20 files         | Playwright against VitePress | `e2e/` against VitePress and `packages/svelte`                |
+| GitHub Actions workflows (`.github/workflows/*`)               | 2 files          | Node 24 and VitePress        | Node 26, monorepo CI, VitePress deploy                        |
 
 The four internal helper components are `BlessMenuList`, `BlessOrgChartNode`, `BlessQueryGroup`, and `BlessTreeItem`. Together with the 442 unique public components, they account for all 446 `.vue` files in `src/components/`.
 
@@ -35,7 +35,7 @@ This specification defines the complete target architecture, API rules, subsyste
 
 ## 2. Concepts
 
-A **monorepo** is one git repository that manages multiple workspace packages through `pnpm-workspace.yaml`. Here, the monorepo separates framework-free assets from the active Svelte 5 library, the frozen Vue 3.5 library, and the Astro Starlight documentation site.
+A **monorepo** is one git repository that manages multiple workspace packages through `pnpm-workspace.yaml`. Here, the monorepo separates framework-free assets from the active Svelte 5 library, the frozen Vue 3.5 library, and the VitePress documentation site.
 
 A **Svelte 5 rune** is a compiler primitive (`$props`, `$bindable`, `$state`, `$derived`, `$effect`) that replaces Vue reactivity and compiler macros (`defineProps`, `defineModel`, `ref`, `computed`, `watchEffect`).
 
@@ -43,7 +43,9 @@ A **Snippet** is a Svelte 5 typed renderable fragment (`Snippet` or `Snippet<[Ar
 
 A **BEM CSS contract** is a plain CSS naming rule (`bless-<component>__<part>` and `bless-<component>--<modifier>`) that styles light DOM elements using only `--bless-*` design tokens.
 
-An **Astro island** is an interactive Svelte 5 component embedded inside a static Astro Starlight page with a hydration directive such as `client:load` or `client:visible`.
+A **Svelte island** is a Svelte component inside a VitePress page. The server renders its HTML. The browser mounts the interactive component in the same place.
+
+
 
 A **Hoare contract** is a falsifiable rule `{P} C {Q}` with preconditions `P`, operation `C`, postconditions `Q`, invariants `I`, and failure behavior.
 
@@ -84,7 +86,7 @@ flowchart TD
   core["packages/core (@blessing-ui/core)"]
   svelte["packages/svelte (Svelte 5 library + CLI)"]
   vue["packages/vue (frozen Vue 3.5 library)"]
-  docs["apps/docs (Astro Starlight + @astrojs/svelte)"]
+  docs["apps/docs (VitePress + Svelte islands)"]
   e2e["e2e (Playwright + consumer tarball checks)"]
 
   svelte --> core
@@ -127,19 +129,16 @@ blessing-ui/
         resolver.ts
         index.ts
   apps/
-    docs/                        # Astro Starlight + @astrojs/svelte
-      astro.config.mjs
-      scripts/
-        meta.ts                  # Svelte 5 prop/snippet/method extractor
-        blocks.ts                # block registry and frame page generator
-        pages.ts                 # component page scaffolder
-        shots.mjs                # screenshot helper
-      src/
-        content/docs/            # Starlight MDX guides, design docs, 442 component pages
-        demos/                   # Svelte 5 live component demos
-        blocks/                  # 48 Svelte 5 interactive blocks
-        pages/blocks/            # chromeless *-frame preview routes
-        components/              # Demo.astro, BlockDemo.astro, PropsTable.astro, ThemeBar.svelte
+    docs/                        # VitePress with Svelte 5 examples
+      .vitepress/                # theme, island bridge, registries, and generated API data
+      guide/                     # English guides
+      design/                    # design language
+      id/                        # Indonesian pages
+      components/                # component reference
+      demos/                     # Svelte 5 examples
+      blocks/                    # block sources, documentation, and frame pages
+      scripts/                   # metadata, page scaffolds, and screenshots
+
   e2e/
     consumer/                    # isolated Svelte 5 + Vite tarball consumer test
     sweep.mjs
@@ -278,27 +277,15 @@ The table below specifies the Svelte 5 target design for all 17 reactive modules
 
 <a id="docs-blocks-cli-spec"></a>
 
-### 3.7 Astro Starlight Docs, Metadata Extractor, 48 Blocks, and CLI
+### 3.7 VitePress Docs, Metadata Extractor, 48 Blocks, and CLI
 
-`apps/docs` replaces VitePress with Astro Starlight (`@astrojs/starlight`) and `@astrojs/svelte`. Starlight renders static Markdown and MDX pages, provides built-in sidebar navigation and Pagefind search, and hydrates live Svelte 5 demos and blocks cleanly.
+The 0.14 site defines the page structure, navigation, typography, colors, and responsive layout. VitePress builds the Markdown pages and the Vue theme. The examples use the Svelte library.
 
-**Starlight theming and layout:** `apps/docs` imports `@blessing-ui/core/tokens.css` and maps Starlight CSS custom properties (`--sl-color-*`, `--sl-font`) onto `--bless-*` tokens. A `ThemeBar.svelte` island in the Starlight header controls Blessing UI's three moods (`light`, `dark`, `golden`), six palettes (`megumi` through `tomoya`), and calm motion toggle, keeping `data-theme` synchronized with Starlight's color scheme.
+The theme imports each Svelte example with `?island`. The bridge renders it with `svelte/server` and mounts it in the browser. The wrapper uses `display: contents` to preserve layout. The component unmounts when the reader leaves the page. The theme synchronizes the mood, palette, and motion settings with the block frames.
 
-**Svelte 5 metadata extractor (`apps/docs/scripts/meta.ts`):** Because `vue-component-meta` only parses `.vue` files, `apps/docs/scripts/meta.ts` replaces it with a Node 26 TypeScript script backed by the TypeScript Compiler API and `svelte2tsx` (from `svelte-check`'s toolchain). For every public `.svelte` component in `packages/svelte/src/components/`, the script extracts:
+The TypeScript compiler API reads props, callback props, snippets, and exported instance methods. `scripts/meta.ts` writes the results to `.vitepress/meta.json` for `PropsTable.vue`. The component pages include the same Svelte source that they run. `scripts/pages.ts` scaffolds missing pages and preserves hand-written guidance.
 
-1. Props (name, TypeScript type string, required flag, default value, JSDoc description, and whether `$bindable`).
-2. Callback props (`on*` handlers separated cleanly in the API table).
-3. Snippets (`children` and named `Snippet` props with slot parameter types).
-4. Exported imperative methods (`export function ...`).
-   The script writes `apps/docs/src/generated/meta.json` consumed by `PropsTable.astro`.
-
-**Component pages and demos:** `apps/docs/scripts/pages.ts` reads the shared catalog registry (`components.ts` with all 8 groups and 442 unique public components) and scaffolds `.mdx` pages under `apps/docs/src/content/docs/components/`. Each page imports its Svelte 5 demos from `apps/docs/src/demos/*.svelte`, mounts them inside `<Demo title="...">` with `client:load`, and embeds the raw `.svelte` source code via `?raw` imports so code samples never drift from live demos.
-
-**Block preview frames and all 48 blocks:** Every block in `apps/docs/src/blocks/<slug>/` keeps its clean architecture (`meta.ts`, `domain.ts`, `api.ts`, optional `use<Name>.svelte.ts`, `index.svelte`, and optional `parts/*.svelte`). Pure `domain.ts` and `api.ts` files carry over directly from the existing blocks without rewrite. `apps/docs/scripts/blocks.ts` generates:
-
-1. `apps/docs/src/generated/blocks.json` (ordered registry of all 48 blocks).
-2. A Starlight MDX page at `apps/docs/src/content/docs/blocks/<slug>.mdx` with `<BlockDemo>` showing the live iframe, component chips, source file viewer, and `npx blessing-ui add <slug>` instructions.
-3. A chromeless Astro preview route at `apps/docs/src/pages/blocks/<slug>-frame.astro` that loads only `tokens.css`, Blessing UI styles, and `<Block client:load />` with zero Starlight chrome so media queries and Playwright `blocks.mjs` test the block in isolation.
+Each block lives in `apps/docs/blocks/<slug>/`. The block generator updates `.vitepress/blocks.json` and creates missing documentation and frame pages. The frame displays the block without navigation so the block responds to the preview width.
 
 The table below groups all 48 blocks into four migration waves of 12 blocks each.
 
@@ -321,19 +308,21 @@ The table below groups all 48 blocks into four migration waves of 12 blocks each
 
 **Unit and SSR tests:** `packages/svelte` runs Vitest with `@sveltejs/vite-plugin-svelte` and `@testing-library/svelte` (plus Svelte 5 `mount`, `unmount`, `flushSync` where low-level lifecycle checks are needed). `packages/svelte/src/ssr.test.ts` renders every demo using `render()` from `svelte/server`, injects the HTML into jsdom, hydrates it with `hydrate()`, and fails on any server error or hydration warning.
 
-**Consumer tarball check (`e2e/consumer/check.mjs`):** Pack tarballs for `@blessing-ui/core` and `packages/svelte`, unpack them directly into `e2e/consumer/node_modules/` (avoiding unpublished registry lookups), run `svelte-check --tsconfig ./tsconfig.json`, build `ENTRY=one` (`BlessButton` only) and `ENTRY=all` (entire catalog) with Vite, and enforce:
+**Consumer tarball check (`e2e/consumer-svelte/check.mjs`):** Pack tarballs for `@blessing-ui/core` and `packages/svelte`, unpack them directly into `e2e/consumer-svelte/node_modules/` (avoiding unpublished registry lookups), run `svelte-check --tsconfig ./tsconfig.json`, build `ENTRY=one` (`BlessButton` only) and `ENTRY=all` (entire catalog) with Vite, and enforce:
 
 1. Single-component CSS contains `--bless-color-accent:` and excludes `.bless-datatable`.
 2. Single-component gzip budgets stay within `<= 4500 B` CSS and `<= 3500 B` JS.
 3. Full-catalog gzip budgets stay within `<= 90000 B` CSS and `<= 430000 B` JS. The Svelte catalog measured `390254 B` gz JS.
-4. `sizes.mjs` records per-component gzip cost into `apps/docs/src/generated/sizes.json`.
+4. `sizes.mjs` records per-component gzip cost into `apps/docs/.vitepress/sizes.json`.
 
-**Playwright E2E (`e2e/`):** Update `e2e/sweep.mjs`, `axe.mjs`, `motion.mjs`, `interact.mjs`, `blocks.mjs`, `visual.mjs`, `affected.mjs`, and `changed.mjs` to serve `apps/docs/dist` on port `4173` (via `pnpm --filter docs preview --port 4173`) and match Astro Starlight routes (`/components/<slug>/`, `/blocks/<slug>-frame/`). Keep the full browser matrix: Chromium, Firefox, WebKit, dedicated `axe-core` runner, dedicated `motion` runner, and non-blocking `visual.mjs` diff against the previous commit.
+The Playwright suites exercise the built site on port 4173. They wait for Svelte to mount before operating controls. The visual job compares demos with the previous commit. Contract C9 compares pages with the 0.14 reference.
+
+
 
 **GitHub Actions (`.github/workflows/ci.yml` and `.github/workflows/release.yml`):**
 
 1. Upgrade every `actions/setup-node` step from `node-version: 24` to `node-version: 26`.
-2. Run `packages/core` tests and build, `packages/svelte` `svelte-check`, unit/SSR tests, build, and `e2e/consumer/check.mjs`.
+2. Run `packages/core` tests and build, `packages/svelte` `svelte-check`, unit/SSR tests, build, and `e2e/consumer-svelte/check.mjs`.
 3. Run frozen `packages/vue` tests and build whenever `packages/core/**` or `packages/vue/**` changes so the legacy package stays green.
 4. Build `apps/docs`, upload `apps/docs/dist` as `docs-dist`, run the 5-job Playwright matrix, and deploy `apps/docs/dist` to Cloudflare Pages (`blessing-ui`) on pushes to `main`.
 5. Update `release.yml` to run on Node 26, match package versions against tags, and preserve npm OIDC trusted staging (`npm stage publish --provenance --access public`) with 2FA approval.
@@ -389,20 +378,20 @@ Every migration milestone must satisfy the eight Hoare contracts below. No phase
 ### Contract C5: Packaging, Tree-Shaking, and Consumer Size Budgets
 
 - **Precondition `P`:** `packages/svelte` compiles with `@sveltejs/package` and runs `scripts/postbuild.mjs`.
-- **Operation `C`:** Run `node e2e/consumer/check.mjs` against packed tarballs in an isolated Vite plus Svelte 5 app.
+- **Operation `C`:** Run `node e2e/consumer-svelte/check.mjs` against packed tarballs in an isolated Vite plus Svelte 5 app.
 - **Postcondition `Q`:** Consumer `svelte-check` exits `0`. Single-component `BlessButton` build includes `--bless-color-accent:`, excludes `.bless-datatable`, and meets gzip budgets (`<= 4500 B` CSS, `<= 3500 B` JS). Full-catalog build meets gzip budgets (`<= 90000 B` CSS, `<= 430000 B` JS).
 - **Invariant `I`:** Shipped `.d.ts` files never require optional peer packages (`@tiptap/core`, `@unovis/svelte`, `marked`) to be installed unless the consumer uses those specific integrations.
-- **Failure behavior:** Any budget overrun, broken declaration, or leaked CSS causes `e2e/consumer/check.mjs` to exit non-zero.
+- **Failure behavior:** Any budget overrun, broken declaration, or leaked CSS causes `e2e/consumer-svelte/check.mjs` to exit non-zero.
 
 <a id="contract-c6"></a>
 
-### Contract C6: Astro Starlight Docs, Generated Metadata, and 48 Blocks
+### Contract C6: VitePress Docs, Generated Metadata, and 48 Blocks
 
 - **Precondition `P`:** All migrated components and 48 blocks exist in `packages/svelte` and `apps/docs`.
 - **Operation `C`:** Run `pnpm --filter docs meta`, `pnpm --filter docs blocks`, and `pnpm --filter docs build`.
-- **Postcondition `Q`:** `meta.json` contains entries for all 442 unique public components generated directly from TypeScript and Svelte source. `blocks.json` lists all 48 blocks. Astro builds `apps/docs/dist` with zero broken links or SSR errors. Every `/blocks/<slug>-frame/` route renders without Starlight chrome.
-- **Invariant `I`:** All documentation prose follows ASD-STE100 and TLAS ordering, and code tabs stay synchronized with live `.svelte` demos via `?raw` imports.
-- **Failure behavior:** Missing metadata, broken MDX imports, or Astro build errors fail the docs job.
+- **Postcondition `Q`:** `meta.json` contains entries for all 442 unique public components generated directly from TypeScript and Svelte source. `blocks.json` lists all 48 blocks. VitePress builds `apps/docs/dist` with zero broken links or SSR errors. Every `/blocks/<slug>-frame` route renders without navigation.
+- **Invariant `I`:** All documentation prose follows ASD-STE100 and TLAS ordering, and code tabs stay synchronized with live `.svelte` demos through VitePress source includes.
+- **Failure behavior:** Missing metadata, broken Markdown imports, or VitePress build errors fail the docs job.
 
 <a id="contract-c7"></a>
 
@@ -423,6 +412,25 @@ Every migration milestone must satisfy the eight Hoare contracts below. No phase
 - **Postcondition `Q`:** Zero console errors, zero uncaught page errors, zero hydration mismatches, zero critical or serious `axe-core` violations across light, dark, and golden moods, and proven reduced-motion behavior on every page and block.
 - **Invariant `I`:** Interactive hit targets meet minimum sizes (`>= 44x44px` touch, `>= 32x32px` pointer), focus remains trapped inside open modals with Escape return, and visual diffs report cleanly in CI without blocking intentional visual changes.
 - **Failure behavior:** Any E2E failure blocks Cloudflare Pages deployment on `main`.
+
+<a id="contract-c9"></a>
+
+### Contract C9: Visual parity with 0.14
+
+Serve the 0.14 reference and the candidate on separate ports. Run the same browser against both sites. Compare full pages and demo regions at desktop and phone widths in Daylight and Night.
+
+Review each difference before release. Svelte examples, API signatures, bundle sizes, edit dates, and live data can change. Missing controls, empty previews, unexpected layout changes, and rendering errors fail the check.
+
+Use the changed regions in `report.json` to separate framework changes from rendering problems.
+
+| Region | What can change | What to check |
+| --- | --- | --- |
+| Home and catalog | Framework name, install command and links | The same chapters, navigation, theme controls and card layout |
+| Guides and API tables | Svelte imports, bindings, callbacks, snippets, methods and package sizes | Both languages, all public entries and working source panels |
+| Component previews | Framework-specific code, example filenames and links | Geometry and controls after sample data, fonts and editors load |
+| Block frames | Generated IDs, media playback and time-dependent content | All 48 frames at both widths, including dark mode and the phone switch |
+
+The [browser checks](e2e/README.md) include instructions for rerunning a single route. A difference caused by animation or loading needs a second comparison after the content settles.
 
 <a id="phased-roadmap"></a>
 
@@ -458,7 +466,7 @@ Execute the migration in six sequential phases. Each phase produces a self-conta
 1. Configure `packages/svelte` with Svelte 5, `@sveltejs/package`, `@sveltejs/vite-plugin-svelte`, `svelte-check`, Vitest, and `@testing-library/svelte`.
 2. Implement all 17 reactive modules in `packages/svelte/src/runes/*.svelte.ts` plus `portal.ts` and their unit and SSR tests.
 3. Migrate the first vertical slice of 10 foundational primitives (`BlessSkew`, `BlessButton`, `BlessBadge`, `BlessDash`, `BlessSeparator`, `BlessIcon`, `BlessText`, `BlessSpinner`, `BlessLink`, `BlessThemeToggle`).
-4. Build `packages/svelte/scripts/postbuild.mjs` and port `e2e/consumer/check.mjs` to validate the packed Svelte tarball.
+4. Build `packages/svelte/scripts/postbuild.mjs` and port `e2e/consumer-svelte/check.mjs` to validate the packed Svelte tarball.
 5. Port repo-wide invariant tests (`svelte-order.test.ts`, `props-copy.test.ts`, `ssr.test.ts`).
 6. **Exit gate:** Contracts C3, C4 (for the slice), and C5 (single-component `BlessButton` size and typecheck) pass.
 
@@ -483,17 +491,18 @@ The table below accounts for all 446 `.vue` files in `src/components/` across th
 
 Note that 10 components from Phase 2 plus 437 wave slots equal 447 entries because one public component appears in two sidebar groups, covering all 442 unique public components and all 4 internal components (446 total `.svelte` files).
 
-Every wave exits only when `svelte-check`, Vitest unit tests, `ssr.test.ts`, `labels.test.ts`, `svelte-order.test.ts`, `props-copy.test.ts`, and `e2e/consumer/check.mjs` pass.
+Every wave exits only when `svelte-check`, Vitest unit tests, `ssr.test.ts`, `labels.test.ts`, `svelte-order.test.ts`, `props-copy.test.ts`, and `e2e/consumer-svelte/check.mjs` pass.
 
 <a id="phase-4"></a>
 
-### Phase 4: Astro Starlight Docs, 48 Blocks, and CLI
+### Phase 4: VitePress Docs, 48 Blocks, and CLI
 
-1. Scaffold `apps/docs` with Astro Starlight, `@astrojs/svelte`, and Blessing UI token theme bridge (`ThemeBar.svelte`).
+1. Restore the VitePress site under `apps/docs` and connect the Svelte island bridge.
+
 2. Build `apps/docs/scripts/meta.ts`, `apps/docs/scripts/pages.ts`, `apps/docs/scripts/blocks.ts`, and `apps/docs/scripts/shots.mjs`.
-3. Migrate guide, design-language, and token documentation pages from `docs/` to `apps/docs/src/content/docs/`.
-4. Convert component demos to Svelte 5 (`apps/docs/src/demos/*.svelte`) and generate all 442 component documentation pages.
-5. Port all 48 blocks across Waves B1, B2, B3, and B4 into `apps/docs/src/blocks/`, preserving `domain.ts` and `api.ts` and generating `/blocks/<slug>-frame/` routes.
+3. Migrate guide, design-language, and token documentation pages from `docs/` to `apps/docs/`.
+4. Convert component demos to Svelte 5 (`apps/docs/demos/*.svelte`) and document all 442 public components.
+5. Port all 48 blocks across Waves B1, B2, B3, and B4 into `apps/docs/blocks/`, preserving `domain.ts` and `api.ts` and generating `/blocks/<slug>-frame` routes.
 6. Update `packages/svelte/bin/blessing-ui.mjs` and `cli.test.ts`, and ship `dist/blocks/` during `postbuild.mjs`.
 7. **Exit gate:** Contracts C6 and C7 pass.
 
@@ -503,19 +512,21 @@ Every wave exits only when `svelte-check`, Vitest unit tests, `ssr.test.ts`, `la
 
 1. Point Playwright suites (`sweep.mjs`, `axe.mjs`, `motion.mjs`, `interact.mjs`, `blocks.mjs`, `visual.mjs`, `affected.mjs`, `changed.mjs`) at `apps/docs/dist`.
 2. Run the full multi-browser Playwright suite (Chromium, Firefox, WebKit), `axe-core`, and reduced-motion suite, fixing every defect found.
-3. Update `.github/workflows/ci.yml` and `.github/workflows/release.yml` for Node 26, monorepo filters, Astro Starlight build/deploy, and npm OIDC staging.
-4. Update `DESIGN.md`, `DESIGN-LANGUAGE.md`, `README.md`, and `CHANGELOG.md` to document Svelte 5 as the primary library, frozen Vue maintenance status, Astro Starlight docs, and Node 26.
+3. Update `.github/workflows/ci.yml` and `.github/workflows/release.yml` for Node 26, monorepo filters, VitePress build/deploy, and npm OIDC staging.
+4. Update `DESIGN.md`, `DESIGN-LANGUAGE.md`, `README.md`, and `CHANGELOG.md` to document Svelte 5 as the primary library, frozen Vue maintenance status, VitePress docs, and Node 26.
 5. Run a personal-information scan across the diff before pushing or releasing.
-6. **Exit gate:** All eight contracts (C1 through C8) pass in full.
+6. **Exit gate:** All nine contracts (C1 through C9) pass in full.
 
 <a id="approved-decisions"></a>
 
 ## 6. Approved Decisions
 
-Both architectural choices are locked before Phase 0 starts:
+The migration uses three design decisions.
 
 1. **CSS delivery:** `packages/svelte` uses external plain BEM `.css` files shared in `packages/core/src/styles/`. Each component imports its own `.css` file for tree-shaking while keeping `(0, 1, 0)` specificity and cross-component selectors intact.
 2. **npm package naming:** `packages/svelte` publishes under the unscoped `blessing-ui` package name with zero runtime dependency on an external `@blessing-ui/core` npm package (`packages/core` stays `"private": true` in the monorepo and its compiled helpers, tokens, and CSS ship inside `packages/svelte/dist/`). `packages/vue` stays frozen in the monorepo as `@blessing-ui/vue` alongside the git tag `vue-v0.14-frozen`. The version stays below 1.0.0 while the library is in active development, so the first Svelte release is 0.15.0 (decided 2026-12-15).
+
+3. **Documentation** keeps the 0.14 VitePress layout and serves Svelte 5 components through the island bridge. Framework-specific examples and API tables describe the Svelte package.
 
 <a id="proof-plan"></a>
 
@@ -523,7 +534,7 @@ Both architectural choices are locked before Phase 0 starts:
 
 Every contract maps to exact automated commands run on Node 26. No milestone is complete until its commands pass on the latest diff.
 
-The table below lists the proof commands and required outcomes for Contracts C1 through C8.
+The table below lists the proof commands and required outcomes for Contracts C1 through C9.
 
 | Contract                           | Proof command                                                                      | Required proof                                                                                                              |
 | ---------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -531,7 +542,8 @@ The table below lists the proof commands and required outcomes for Contracts C1 
 | C2 Core purity and contrast        | `pnpm --filter @blessing-ui/core test && pnpm --filter @blessing-ui/core build`    | Zero Vue or Svelte imports in `packages/core`, WCAG AA `>= 4.5:1` across all 3 moods and 6 palettes                         |
 | C3 Reactive runes and SSR          | `pnpm --filter blessing-ui test src/runes`                                         | All 17 rune modules pass browser and SSR isolation tests with zero leaked listeners                                         |
 | C4 Svelte 5 API and SSR parity     | `pnpm --filter blessing-ui check && pnpm --filter blessing-ui test`                | Zero `svelte-check` errors, all component, order, prop-copy, callback-freshness, label, and SSR hydration tests pass        |
-| C5 Packaging and size budgets      | `pnpm --filter blessing-ui build && node e2e/consumer/check.mjs`                   | Consumer `svelte-check` passes, `BlessButton` CSS `<= 4500 B` gz and JS `<= 3500 B` gz, full catalog within budget          |
-| C6 Astro Starlight docs and blocks | `pnpm --filter docs meta && pnpm --filter docs blocks && pnpm --filter docs build` | `meta.json` covers 442 public components, `blocks.json` covers 48 blocks, Astro build succeeds cleanly                      |
+| C5 Packaging and size budgets      | `pnpm --filter blessing-ui build && node e2e/consumer-svelte/check.mjs`                   | Consumer `svelte-check` passes, `BlessButton` CSS `<= 4500 B` gz and JS `<= 3500 B` gz, full catalog within budget          |
+| C6 VitePress docs and blocks | `pnpm --filter docs meta && pnpm --filter docs blocks && pnpm --filter docs build` | `meta.json` covers 442 public components, `blocks.json` covers 48 blocks, VitePress build succeeds cleanly                      |
 | C7 Block CLI                       | `pnpm --filter blessing-ui test src/cli.test.ts`                                   | `list` and `add` pass for Vite and SvelteKit targets with recursive sibling resolution and zero overwrite without `--force` |
 | C8 Playwright E2E and CI parity    | `pnpm e2e`                                                                         | Chromium, Firefox, WebKit sweeps, `interact`, `blocks`, `axe-core`, and `motion` suites exit `0`                            |
+| C9 Visual parity | `node e2e/parity.mjs http://localhost:4174 http://localhost:4173` | Review the report and screenshots for each changed page. |

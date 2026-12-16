@@ -38,9 +38,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessEligibilityCheck.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessEligibilityCheck.css";
 
   let {
     questions,

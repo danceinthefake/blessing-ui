@@ -10,7 +10,7 @@ import { ready } from "./site.mjs";
 const name = process.argv[2] ?? "chromium";
 const engine = { chromium, firefox, webkit }[name];
 const base = (process.argv[3] ?? "http://localhost:4173") + "/blocks/";
-const every = JSON.parse(readFileSync("apps/docs/src/generated/blocks.json", "utf8"));
+const every = JSON.parse(readFileSync("apps/docs/.vitepress/blocks.json", "utf8"));
 const blocks = every.filter(({ slug }) => wanted(`/blocks/${slug}`));
 process.stdout.write(note(every.length, blocks.length));
 const axeSrc = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
@@ -65,11 +65,11 @@ for (const { slug } of blocks)
       // one load for each width; the theme follows the emulated color scheme without a reload
       const p = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: "light" });
       // the docs open light on a first visit; "auto" makes them follow the emulated color scheme
-      await p.addInitScript(() => localStorage.setItem("starlight-theme", "auto"));
+      await p.addInitScript(() => localStorage.setItem("vitepress-theme-appearance", "auto"));
       const errs = [];
       p.on("pageerror", (e) => errs.push(e.message));
       p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
-      await p.goto(`${base}${slug}-frame/`, { waitUntil: "networkidle" });
+      await p.goto(`${base}${slug}-frame`, { waitUntil: "domcontentloaded" });
       await ready(p);
       // the pointer rests at 0,0 and would hover, and so fade, whatever sits there
       await p.mouse.move(w - 1, h - 1);
@@ -109,7 +109,7 @@ page.on("pageerror", (e) => {
 const go = async (slug) => {
   skipping = !wanted(`/blocks/${slug}`);
   if (skipping) throw new Skip();
-  const res = await page.goto(`${base}${slug}-frame/`, { waitUntil: "networkidle" });
+  const res = await page.goto(`${base}${slug}-frame`, { waitUntil: "networkidle" });
   await ready(page);
   return res;
 };
@@ -369,7 +369,7 @@ await step("on a phone, the menu button opens the links in a sheet", async () =>
   await go("header");
   await page.setViewportSize({ width: 390, height: 800 });
   try {
-    await page.reload({ waitUntil: "networkidle" });
+    await page.reload({ waitUntil: "domcontentloaded" });
     await ready(page);
     expect(!(await page.locator(".site-header__nav").isVisible()), "nav still in the bar");
     await page.getByRole("button", { name: "Menu" }).click();
@@ -454,16 +454,28 @@ await step(
     await go("booking");
     await page.getByRole("button", { name: "Continue" }).click();
     expect(/Pick a day/.test(await text(".booking__problem")), "no day problem");
-    await page.getByRole("gridcell", { name: /24 November/ }).click();
-    await page.waitForTimeout(500);
-    await page.locator(".bless-slots label", { hasText: /16[.:]00/ }).click();
+    // The calendar opens in the current month. Availability depends on the date.
+    const days = page.locator(
+      '.bless-calendar__day:not(.bless-calendar__day--outside):not([aria-disabled="true"])',
+    );
+    const conflict = page.locator('.bless-slots input[value="16:00"]');
+    for (const day of await days.all()) {
+      await day.click();
+      await conflict.waitFor({ state: "attached" });
+      if (await conflict.isEnabled()) break;
+    }
+    expect(await conflict.isEnabled(), "no day with a free 16:00 slot");
+    await page.locator(".bless-slots label", { has: page.locator('input[value="16:00"]') }).click();
     await page.getByRole("button", { name: "Continue" }).click();
     await page.getByLabel("Name").fill("Budi");
     await page.getByLabel("Email").fill("budi@blessing.test");
     await page.getByRole("button", { name: "Book" }).click();
     await page.waitForTimeout(900);
     expect(/Someone booked 16:00/.test(await text(".booking__problem")), "no taken-time problem");
-    await page.locator(".bless-slots label", { hasText: /10[.:]00/ }).click();
+    await page
+      .locator('.bless-slots label:has(input:enabled:not([value="16:00"]))')
+      .first()
+      .click();
     await page.getByRole("button", { name: "Continue" }).click();
     await page.getByRole("button", { name: "Book" }).click();
     await page.waitForTimeout(900);
@@ -685,11 +697,11 @@ await step(
   "times follow the zone, an RSVP counts, and a new event says what it overlaps",
   async () => {
     await go("calendar");
-    expect(/9:00\s*Standup/.test(await text(".bless-evcal")), "no standup at 9:00");
+    const calendar = page.locator(".bless-evcal");
+    await calendar.filter({ hasText: /9:00\s*Standup/ }).waitFor();
     await page.getByLabel("Show times in").fill("Tokyo");
     await page.getByRole("option", { name: /Tokyo/ }).first().click();
-    await page.waitForTimeout(300);
-    expect(/11:00\s*Standup/.test(await text(".bless-evcal")), "the standup did not move to 11:00");
+    await calendar.filter({ hasText: /11:00\s*Standup/ }).waitFor();
     await page.getByRole("button", { name: /Team dinner/ }).click();
     expect(
       /20:30 to 22:30 \(18:30 in Jakarta\)/.test(await text("dialog[open]")),
@@ -756,10 +768,13 @@ await step(
     await go("podcast");
     await page.waitForTimeout(500);
     await page.getByRole("button", { name: /The price that we picked/ }).click();
-    await page.waitForTimeout(800);
-    expect(/1:3\d \/ 2:30/.test(await text(".bless-audio__time")), "the chapter did not seek");
+    // A seek can finish before the audio device starts playback.
     const toggle = page.locator(".bless-audio__toggle");
-    expect((await toggle.getAttribute("aria-pressed")) === "true", "it does not play");
+    await page.locator('.bless-audio__toggle[aria-pressed="true"]').waitFor({ timeout: 5000 });
+    await page
+      .locator(".bless-audio__time")
+      .filter({ hasText: /1:3\d \/ 2:30/ })
+      .waitFor({ timeout: 4000 });
     await page.getByRole("tab", { name: "Transcript" }).click();
     await page.waitForTimeout(500);
     expect(
@@ -779,7 +794,7 @@ await step(
   "a picked order ships off the stock, a delivery comes in by barcode, and low items go to the supplier",
   async () => {
     await go("warehouse");
-    expect(/2 of 6 items need a reorder/.test(await text(".wh")), "no reorder count");
+    await page.locator(".wh").filter({ hasText: "2 of 6 items need a reorder" }).waitFor();
     await page.getByRole("button", { name: /Order more of 2 items/ }).click();
     await page.getByRole("button", { name: "Send to the supplier" }).click();
     await page.waitForTimeout(900);

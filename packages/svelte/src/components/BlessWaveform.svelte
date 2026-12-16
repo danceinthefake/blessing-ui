@@ -23,8 +23,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessWaveform.css";
   import { downsample, loadPeaks } from "@blessing-ui/core/helpers/waveform";
+  import "@blessing-ui/core/styles/components/BlessWaveform.css";
 
   let {
     value = $bindable(0),

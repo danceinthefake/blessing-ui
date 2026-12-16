@@ -31,10 +31,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessEmailComposer.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessInputTags from "./BlessInputTags.svelte";
+  import "@blessing-ui/core/styles/components/BlessEmailComposer.css";
 
   let {
     value = $bindable<BlessEmailDraft>({ to: [], cc: [], subject: "", body: "" }),

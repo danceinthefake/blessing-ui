@@ -21,12 +21,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessBulkActionBar.css";
   import { fly } from "svelte/transition";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { useRovingFocus } from "../runes/useRovingFocus.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessBulkActionBar.css";
 
   let {
     count,

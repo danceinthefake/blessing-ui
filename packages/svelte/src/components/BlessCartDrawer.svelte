@@ -37,11 +37,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessCartDrawer.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessSheet from "./BlessSheet.svelte";
+  import "@blessing-ui/core/styles/components/BlessCartDrawer.css";
 
   let {
     currency = "USD",

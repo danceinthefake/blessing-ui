@@ -32,8 +32,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessEpisodeList.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessEpisodeList.css";
 
   let {
     episodes,
@@ -106,7 +106,7 @@
             {e.title}
           </h4>
           <p class="bless-episodes__meta">
-            {text.length(e.minutes)}{#if status} · <strong>{status}</strong>{/if}
+            {text.length(e.minutes)}{#if status}{" · "}<strong>{status}</strong>{/if}
           </p>
           {#if e.summary}
             <p class="bless-episodes__summary">{e.summary}</p>

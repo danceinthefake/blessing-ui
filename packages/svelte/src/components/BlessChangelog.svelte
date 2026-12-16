@@ -29,9 +29,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessChangelog.css";
   import { fromISO } from "@blessing-ui/core/utils/date";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessChangelog.css";
 
   // the groups in the order of Keep a Changelog
   const ORDER: BlessChangeType[] = [
@@ -81,7 +81,7 @@
     <article class="bless-changelog__release">
       <header class="bless-changelog__head">
         <svelte:element this={`h${level}`} class="bless-changelog__version">
-          {r.version}{#if r.title} · {r.title}{/if}
+          {r.version}{#if r.title}{" · "}{r.title}{/if}
         </svelte:element>
         {#if r.date}
           <time class="bless-changelog__date" datetime={r.date}>

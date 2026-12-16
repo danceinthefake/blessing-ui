@@ -10,7 +10,13 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "allowImportingTsExtensions": true,
-    "types": ["node"]
+    "types": ["node", "svelte"],
+    "resolveJsonModule": true
   },
-  "include": ["scripts"]
+  "include": [
+    "scripts",
+    ".vitepress/config.ts",
+    ".vitepress/islands/client.svelte.ts",
+    ".vitepress/islands/server.ts"
+  ]
 }

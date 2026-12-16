@@ -1,6 +1,6 @@
 # Blessing UI — design language
 
-Status: **implemented.** The component library is Svelte 5. The docs site is Astro Starlight. Vue 0.14 stays in `packages/vue` and does not gain features. All seven build steps below are in the library (September 2026). Decisions still open are listed at the end.
+Status: **implemented.** The component library is Svelte 5. The docs site is VitePress. Vue 0.14 stays in `packages/vue` and does not gain features. All seven build steps below are in the library (September 2026). Decisions still open are listed at the end.
 
 A revamp is decided but not built yet (2026-11-25). See [Revamp 2026-11](#revamp-2026-11) at the end. Until it is built, the rest of this file describes the library as it is.
 
@@ -76,7 +76,7 @@ The main button stands out by weight (solid against outline), not by color. On a
 
 ## Motion
 
-Motion follows the three layers of the series. The base is soft: an appearance rises out of a short soft focus and settles. The voice is for the parts that talk: dialogs and toasts wipe up like the text box of a visual novel. Flair is the comedy beat: a pop or a shake, opt-in only. Care over spectacle still overrides all three. Hover stays a fade and a lean, calm motion removes travel and flair, and reduced motion removes everything. See `apps/docs/src/content/docs/guide/motion.mdx`.
+Motion follows the three layers of the series. The base is soft: an appearance rises out of a short soft focus and settles. The voice is for the parts that talk: dialogs and toasts wipe up like the text box of a visual novel. Flair is the comedy beat: a pop or a shake, opt-in only. Care over spectacle still overrides all three. Hover stays a fade and a lean, calm motion removes travel and flair, and reduced motion removes everything. See `apps/docs/guide/motion.md`.
 
 ## Build order
 

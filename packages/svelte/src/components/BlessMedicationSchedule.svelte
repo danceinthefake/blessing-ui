@@ -25,8 +25,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessMedicationSchedule.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessMedicationSchedule.css";
 
   let {
     doses,
@@ -94,7 +94,7 @@
           <span class="bless-meds__main">
             <span class="bless-meds__name">{d.medicine}</span>
             <span class="bless-meds__amount">
-              {d.amount}{#if d.note} · {d.note}{/if}
+              {d.amount}{d.note ? ` · ${d.note}` : ""}
             </span>
           </span>
           {#if late(d)}

@@ -28,9 +28,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessKnowledgeArticle.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessToc from "./BlessToc.svelte";
+  import "@blessing-ui/core/styles/components/BlessKnowledgeArticle.css";
 
   let {
     title,

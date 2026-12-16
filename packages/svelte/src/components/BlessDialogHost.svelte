@@ -5,10 +5,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessDialogHost.css";
   import type { Component } from "svelte";
   import BlessModal from "./BlessModal.svelte";
   import { dialogState, useDialog } from "../runes/useDialog.svelte";
+  import "@blessing-ui/core/styles/components/BlessDialogHost.css";
 
   const { close } = useDialog();
 </script>

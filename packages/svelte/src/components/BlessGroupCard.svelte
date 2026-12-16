@@ -30,11 +30,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessGroupCard.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatarGroup from "./BlessAvatarGroup.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessGroupCard.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     name,

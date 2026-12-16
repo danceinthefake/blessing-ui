@@ -32,8 +32,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessMachineBoard.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessMachineBoard.css";
 
   const ORDER: BlessMachineState[] = ["down", "offline", "setup", "idle", "running"];
   const MARK: Record<BlessMachineState, string> = {

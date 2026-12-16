@@ -21,11 +21,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessPaletteViewer.css";
   import { contrastRatio } from "@blessing-ui/core/utils/contrast";
   import { copyText } from "@blessing-ui/core/utils/copyText";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessPaletteViewer.css";
 
   let {
     palettes,

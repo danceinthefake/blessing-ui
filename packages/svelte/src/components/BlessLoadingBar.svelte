@@ -10,8 +10,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessLoadingBar.css";
   import { loadingBarState, useLoadingBar } from "../runes/useLoadingBar.svelte";
+  import "@blessing-ui/core/styles/components/BlessLoadingBar.css";
 
   let {
     height = "3px",

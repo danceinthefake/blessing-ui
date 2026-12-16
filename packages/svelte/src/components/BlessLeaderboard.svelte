@@ -41,11 +41,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessLeaderboard.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
+  import "@blessing-ui/core/styles/components/BlessLeaderboard.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     rows,

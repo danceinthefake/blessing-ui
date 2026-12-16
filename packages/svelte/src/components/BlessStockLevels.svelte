@@ -40,8 +40,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessStockLevels.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessStockLevels.css";
 
   const ORDER: Record<BlessStockState, number> = { out: 0, low: 1, ok: 2 };
   const MARK: Record<BlessStockState, string> = { ok: "✓", low: "!", out: "✕" };

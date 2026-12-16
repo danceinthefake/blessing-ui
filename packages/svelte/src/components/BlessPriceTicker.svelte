@@ -21,9 +21,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPriceTicker.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessMarquee from "./BlessMarquee.svelte";
+  import "@blessing-ui/core/styles/components/BlessPriceTicker.css";
 
   let {
     items,

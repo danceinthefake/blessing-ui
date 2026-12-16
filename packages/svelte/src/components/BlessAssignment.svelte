@@ -36,10 +36,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessAssignment.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessFileInput from "./BlessFileInput.svelte";
+  import "@blessing-ui/core/styles/components/BlessAssignment.css";
 
   let {
     title,

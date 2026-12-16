@@ -26,13 +26,13 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/chart.css";
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessSankey.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { layoutSankey } from "@blessing-ui/core/helpers/sankey";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
+  import "@blessing-ui/core/styles/chart.css";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessSankey.css";
 
   const NODE = 12;
   const PAD = 8;

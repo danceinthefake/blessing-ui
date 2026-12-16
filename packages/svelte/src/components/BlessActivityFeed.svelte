@@ -28,10 +28,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessActivityFeed.css";
   import { toDate } from "@blessing-ui/core/helpers/relativeTime";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessRelativeTime from "./BlessRelativeTime.svelte";
+  import "@blessing-ui/core/styles/components/BlessActivityFeed.css";
 
   let {
     events,

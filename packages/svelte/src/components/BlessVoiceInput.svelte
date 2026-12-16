@@ -25,10 +25,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessVoiceInput.css";
   import { micLevel } from "@blessing-ui/core/utils/micLevel";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessVoiceInput.css";
 
   // the Web Speech API has no types in the DOM library yet: this is the part the component uses
   interface Recognition {

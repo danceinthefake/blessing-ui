@@ -23,9 +23,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPosterRow.css";
   import { scrollBehavior } from "../runes/useMedia.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessPosterRow.css";
 
   let {
     title,

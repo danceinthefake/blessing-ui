@@ -38,10 +38,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTicketView.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessTicketView.css";
 
   let {
     subject,
@@ -98,7 +98,7 @@
     <h2 class="bless-tkview__subject">{subject}</h2>
     <div class="bless-tkview__meta">
       <span
-        >{customer.name}{#if customer.email} · {customer.email}{/if}</span
+        >{customer.name}{#if customer.email}{" · "}{customer.email}{/if}</span
       >
       <span class={["bless-tkview__prio", `is-${priority}`].join(" ")}>
         <span aria-hidden="true">{PRIO[priority]}</span>

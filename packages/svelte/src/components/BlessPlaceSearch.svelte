@@ -34,10 +34,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPlaceSearch.css";
   import { untrack } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessPlaceSearch.css";
 
   let {
     search,

@@ -17,10 +17,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessRadioGroup.css";
   import { setContext } from "svelte";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import { radioKey, type RadioGroupContext } from "./radio";
+  import "@blessing-ui/core/styles/components/BlessRadioGroup.css";
 
   let {
     id: idProp,

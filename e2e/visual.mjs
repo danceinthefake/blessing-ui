@@ -33,15 +33,15 @@ mkdirSync(out, { recursive: true });
 /** the screenshots of every demo on a page, or null when the page is not there */
 async function shoot(page, url) {
   const res = await page
-    .goto(url, { waitUntil: "networkidle", timeout: 25000 })
+    .goto(url, { waitUntil: "domcontentloaded", timeout: 25000 })
     .catch(() =>
       page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 }).catch(() => null),
     );
   if (!res || res.status() >= 400) return null;
-  await ready(page);
+  if (await page.locator(".svelte-island").count()) await ready(page);
   await page.evaluate(() => document.fonts.ready).catch(() => {});
   await page.waitForTimeout(250);
-  const demos = page.locator(".demo__live");
+  const demos = page.locator(".demo__preview, .demo__live");
   const shots = [];
   for (let i = 0, n = await demos.count(); i < n; i++) {
     shots.push(
@@ -71,7 +71,7 @@ const keep = (scheme, slug, i, tag, buf) => {
 };
 
 async function check(browser, scheme, slug, page) {
-  const path = `/components/${slug}/`;
+  const path = `/components/${slug}`;
   const head = await shoot(page, headUrl + path);
   const base = await shoot(page, baseUrl + path);
   if (!head && !base) return found.errors.push(`${scheme} ${slug}: not found on either build`);
@@ -133,7 +133,7 @@ for (const scheme of ["light", "dark"]) {
         reducedMotion: "reduce",
       });
       // the docs open light on a first visit; "auto" makes them follow the emulated color scheme
-      await ctx.addInitScript(() => localStorage.setItem("starlight-theme", "auto"));
+      await ctx.addInitScript(() => localStorage.setItem("vitepress-theme-appearance", "auto"));
       const page = await ctx.newPage();
       for (let slug; (slug = queue.shift());) {
         await check(browser, scheme, slug, page).catch((e) =>

@@ -89,10 +89,17 @@
     active = Math.max(0, files.findIndex((f) => f.name === name));
   });
 
+  // Only a tab change records a choice. The first render does not, so nothing is saved until a person picks.
+  let shownTab: number | undefined;
   $effect(() => {
-    const name = files[active]?.name;
-    if (name === undefined) return;
-    chosen[group] = name;
+    const a = active;
+    if (shownTab === undefined || a === shownTab) {
+      shownTab = a;
+      return;
+    }
+    shownTab = a;
+    const name = files[a]?.name;
+    if (name !== undefined) chosen[group] = name;
   });
 
   $effect(() => {

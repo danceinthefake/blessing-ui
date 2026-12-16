@@ -46,9 +46,9 @@
 </script>
 
 <script lang="ts">
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessWeatherForecast.css";
-  import { useLabelPack } from "../runes/useLabels.svelte";
 
   const CLOUD_D = "M14 36h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0-1 18z";
   const UNDER: Partial<Record<BlessWeather, [string, string]>> = {

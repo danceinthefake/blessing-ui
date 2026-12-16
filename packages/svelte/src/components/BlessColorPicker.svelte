@@ -15,9 +15,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessColorPicker.css";
   import { useFieldId } from "../runes/useFieldId.svelte";
   import BlessColorSwatches from "./BlessColorSwatches.svelte";
+  import "@blessing-ui/core/styles/components/BlessColorPicker.css";
 
   let {
     id: idProp,

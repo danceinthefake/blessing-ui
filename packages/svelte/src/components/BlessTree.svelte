@@ -14,9 +14,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTree.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import BlessTreeItem from "./BlessTreeItem.svelte";
+  import "@blessing-ui/core/styles/components/BlessTree.css";
 
   let {
     nodes,

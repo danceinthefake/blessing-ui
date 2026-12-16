@@ -39,8 +39,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessAnnotator.css";
   import { tick } from "svelte";
   import {
     boxFrom,
@@ -52,6 +50,8 @@
   } from "@blessing-ui/core/utils/annotate";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessAnnotator.css";
 
   const TOOLS = ["select", "box", "pin"] as const;
   const ARROW_DIRS: Record<string, readonly [number, number]> = {

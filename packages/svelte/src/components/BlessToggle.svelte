@@ -17,10 +17,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessToggle.css";
   import { getContext } from "svelte";
   import BlessSkew from "./BlessSkew.svelte";
   import { toggleGroupKey, type ToggleGroupContext } from "./toggle";
+  import "@blessing-ui/core/styles/components/BlessToggle.css";
 
   let {
     value,

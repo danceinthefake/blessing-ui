@@ -39,14 +39,14 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessEventCalendar.css";
-  import "@blessing-ui/core/styles/sr.css";
   import { untrack } from "svelte";
   import { addDays, addMonths, fromISO, isoToday, toISO } from "@blessing-ui/core/utils/date";
   import { fmtTime, weekOf } from "@blessing-ui/core/utils/schedule";
   import { chartColor } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessEventCalendar.css";
+  import "@blessing-ui/core/styles/sr.css";
 
   let {
     events,

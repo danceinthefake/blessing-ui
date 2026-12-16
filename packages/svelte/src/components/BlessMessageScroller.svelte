@@ -22,12 +22,12 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessMessageScroller.css";
   import { tick } from "svelte";
   import { fade } from "svelte/transition";
   import { scrollBehavior } from "../runes/useMedia.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessMessageScroller.css";
 
   let {
     threshold = 48,
@@ -113,7 +113,7 @@
   });
 </script>
 
-<div class={["bless-message-scroller", className].filter(Boolean).join(" ")} style={`--_h: ${height}`} {...rest}>
+<div class={["bless-message-scroller", className].filter(Boolean).join(" ")} {...rest} style:--_h={height}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll box takes focus, so that a keyboard can scroll it) -->
   <div
     bind:this={viewport}

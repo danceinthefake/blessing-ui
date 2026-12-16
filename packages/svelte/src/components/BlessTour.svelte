@@ -34,13 +34,13 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessTour.css";
   import { tick } from "svelte";
   import { portal } from "../runes/portal";
   import { useFloating } from "../runes/useFloating.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { scrollBehavior } from "../runes/useMedia.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/components/BlessTour.css";
 
   let {
     steps,

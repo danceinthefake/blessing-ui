@@ -19,11 +19,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessNavigationMenu.css";
   import { tick } from "svelte";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useFloating } from "../runes/useFloating.svelte";
   import { useLink } from "../runes/useLink.svelte";
+  import "@blessing-ui/core/styles/components/BlessNavigationMenu.css";
 
   let {
     items,

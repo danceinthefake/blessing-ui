@@ -25,9 +25,9 @@
 </script>
 
 <script lang="ts">
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessSceneButtons.css";
-  import { useLabelPack } from "../runes/useLabels.svelte";
 
   let {
     scenes,

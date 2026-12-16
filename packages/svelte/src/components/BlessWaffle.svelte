@@ -31,8 +31,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessWaffle.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
+  import "@blessing-ui/core/styles/components/BlessWaffle.css";
 
   let {
     data,

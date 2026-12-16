@@ -42,10 +42,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessApiEndpoint.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessCodeBlock from "./BlessCodeBlock.svelte";
   import BlessTabs from "./BlessTabs.svelte";
+  import "@blessing-ui/core/styles/components/BlessApiEndpoint.css";
 
   let {
     method,
@@ -126,8 +126,7 @@
           {#each params as p (`${p.in}:${p.name}`)}
             <tr>
               <th scope="row">
-                <code>{p.name}</code>
-                <span class={["bless-api__need", p.required ? "is-required" : ""].filter(Boolean).join(" ")}>
+                <code>{p.name}</code><span class={["bless-api__need", p.required ? "is-required" : ""].filter(Boolean).join(" ")}>
                   {p.required ? text.required : text.optional}
                 </span>
                 {#if p.description}

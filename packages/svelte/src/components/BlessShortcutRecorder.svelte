@@ -25,8 +25,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessShortcutRecorder.css";
   import {
     isModifierKey,
     shortcutFromEvent,
@@ -34,6 +32,8 @@
   } from "@blessing-ui/core/utils/shortcut";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessKbd from "./BlessKbd.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessShortcutRecorder.css";
 
   let {
     taken,

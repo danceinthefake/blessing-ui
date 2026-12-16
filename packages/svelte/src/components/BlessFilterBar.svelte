@@ -14,7 +14,6 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessFilterBar.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { noValue, opKey, opsFor } from "@blessing-ui/core/helpers/query";
@@ -23,6 +22,7 @@
   import BlessInput from "./BlessInput.svelte";
   import BlessPopover from "./BlessPopover.svelte";
   import BlessSelect from "./BlessSelect.svelte";
+  import "@blessing-ui/core/styles/components/BlessFilterBar.css";
 
   let {
     fields,

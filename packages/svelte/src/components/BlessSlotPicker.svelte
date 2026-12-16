@@ -23,9 +23,9 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessSlotPicker.css";
   import { fmtTime } from "@blessing-ui/core/utils/schedule";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessSlotPicker.css";
 
   let {
     slots,

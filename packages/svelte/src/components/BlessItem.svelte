@@ -19,8 +19,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessItem.css";
   import { useLink } from "../runes/useLink.svelte";
+  import "@blessing-ui/core/styles/components/BlessItem.css";
 
   let {
     title,

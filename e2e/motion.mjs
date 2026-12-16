@@ -12,10 +12,15 @@ const pages = componentPages();
 const essential = new Set(["bless-spin", "bless-circular-spin"]);
 
 const browser = await chromium.launch();
-const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
+const context = await browser.newContext({ reducedMotion: "reduce" });
+let page = await context.newPage();
 let failed = 0;
-for (const path of pages) {
-  await page.goto(base + path, { waitUntil: "networkidle", timeout: 20000 });
+for (const [index, path] of pages.entries()) {
+  if (index && index % 32 === 0) {
+    await page.close();
+    page = await context.newPage();
+  }
+  await page.goto(base + path, { waitUntil: "domcontentloaded", timeout: 20000 });
   await ready(page);
   // The docs theme flattens every animation under reduce, which would hide the library's gaps
   await page.evaluate(() => {
@@ -39,7 +44,7 @@ for (const path of pages) {
     (essential) =>
       document
         .getAnimations()
-        .filter((a) => a.playState === "running" && a.effect?.target?.closest(".demo__live"))
+        .filter((a) => a.playState === "running" && a.effect?.target?.closest(".demo__preview"))
         .filter((a) => !essential.includes(a.animationName))
         .filter((a) => {
           const t = a.effect.getComputedTiming();

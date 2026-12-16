@@ -31,8 +31,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessBodyMap.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessBodyMap.css";
 
   // Front view: the right side of the person is on the left of the picture.
   const SHAPES: { part: BlessBodyPart; d: string }[] = [

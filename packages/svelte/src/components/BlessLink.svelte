@@ -15,10 +15,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessLink.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useLink } from "../runes/useLink.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessLink.css";
 
   let {
     href,

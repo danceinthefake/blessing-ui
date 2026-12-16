@@ -15,10 +15,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessScrollTop.css";
   import { fade } from "svelte/transition";
   import { reducedMotion, scrollBehavior } from "../runes/useMedia.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/components/BlessScrollTop.css";
 
   let {
     threshold = 300,

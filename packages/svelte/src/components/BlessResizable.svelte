@@ -20,8 +20,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessResizable.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
+  import "@blessing-ui/core/styles/components/BlessResizable.css";
 
   let {
     direction = "horizontal",

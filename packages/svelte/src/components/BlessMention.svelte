@@ -18,11 +18,11 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessMention.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { useFloating } from "../runes/useFloating.svelte";
   import BlessTextarea from "./BlessTextarea.svelte";
+  import "@blessing-ui/core/styles/components/BlessMention.css";
 
   let {
     options,

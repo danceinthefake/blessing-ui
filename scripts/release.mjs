@@ -136,8 +136,8 @@ if (!extractReleaseNotes(readFileSync(changelogPath, "utf8"), nextVersion)) {
 
 const filesToStage = ["packages/svelte/package.json", "CHANGELOG.md"];
 const dirty = capture("git", ["status", "--porcelain"]);
-if (dirty.includes("apps/docs/src/generated/sizes.json")) {
-  filesToStage.push("apps/docs/src/generated/sizes.json");
+if (dirty.includes("apps/docs/.vitepress/sizes.json")) {
+  filesToStage.push("apps/docs/.vitepress/sizes.json");
 }
 
 run("git", ["add", ...filesToStage]);

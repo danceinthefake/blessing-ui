@@ -29,8 +29,8 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/components/BlessPortfolioGrid.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/components/BlessPortfolioGrid.css";
 
   let {
     works,
@@ -81,7 +81,7 @@
           <span class="bless-folio__caption">
             <span class="bless-folio__title">{w.title}</span>
             <span class="bless-folio__meta">
-              {w.kind}{#if w.year} · {w.year}{/if}
+              {w.kind}{#if w.year}{" · "}{w.year}{/if}
             </span>
           </span>
         </svelte:element>

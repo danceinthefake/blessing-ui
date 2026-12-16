@@ -51,10 +51,10 @@
 </script>
 
 <script lang="ts">
-  import "@blessing-ui/core/styles/sr.css";
-  import "@blessing-ui/core/styles/components/BlessRecurrencePicker.css";
   import { isoToday } from "@blessing-ui/core/utils/date";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/components/BlessRecurrencePicker.css";
 
   const FREQS: BlessRepeatFreq[] = ["daily", "weekly", "monthly", "yearly"];
 
