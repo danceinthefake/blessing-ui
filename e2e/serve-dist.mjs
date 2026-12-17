@@ -3,8 +3,7 @@ import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join, resolve, sep } from "node:path";
 
-const root = resolve(process.argv[2] ?? "apps/docs/dist");
-const port = Number(process.argv[3] ?? 4173);
+const { root, port } = readArgs(process.argv.slice(2));
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -36,6 +35,22 @@ const server = createServer((req, res) => {
 server.listen(port, "127.0.0.1", () => {
   console.log("docs " + port);
 });
+
+function readArgs(args) {
+  const positionals = [];
+  let flagPort = 0;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === "--port") {
+      flagPort = Number(args[++i]);
+      continue;
+    }
+    positionals.push(args[i]);
+  }
+  return {
+    root: resolve(positionals[0] ?? "apps/docs/dist"),
+    port: flagPort || Number(positionals[1] ?? 4173),
+  };
+}
 
 function findFile(requestUrl) {
   const url = new URL(requestUrl, "http://127.0.0.1");

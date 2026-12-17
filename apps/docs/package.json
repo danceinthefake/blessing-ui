@@ -14,7 +14,7 @@
     "check:examples": "svelte-check --tsconfig ./tsconfig.check.json",
     "dev": "pnpm --dir ../docs-kit exec vite dev --host 127.0.0.1 --port 4173 --strictPort",
     "build": "node -e \"console.log('Run pnpm docs:site to build the docs.')\"",
-    "preview": "node ../../e2e/serve-dist.mjs dist 4173"
+    "preview": "node ../../e2e/serve-dist.mjs dist"
   },
   "devDependencies": {
     "@blessing-ui/core": "workspace:*",

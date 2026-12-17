@@ -174,11 +174,15 @@ jobs:
           cd ../base
           pnpm install --frozen-lockfile
           pnpm --filter blessing-ui build
-          pnpm --filter docs build
+          pnpm docs:site
       - name: compare
         run: |
           node e2e/serve-dist.mjs apps/docs/dist 4173 &
-          (cd ../base && pnpm --filter docs preview --port 4174) &
+          if [ -f ../base/e2e/serve-dist.mjs ]; then
+            node ../base/e2e/serve-dist.mjs ../base/apps/docs/dist 4174 &
+          else
+            (cd ../base && pnpm --filter docs preview --port 4174) &
+          fi
           sleep 5
           node e2e/visual.mjs http://localhost:4174 http://localhost:4173 visual-out
       - uses: actions/upload-artifact@v7
