@@ -377,6 +377,11 @@ export const groups: { title: string; items: Entry[] }[] = [
         slug: "code-tabs",
         text: "One command in tabs for each package manager",
       },
+      {
+        name: "BlessGherkin",
+        slug: "gherkin",
+        text: "Gherkin scenario block with copy button and examples table",
+      },
       { name: "BlessMarkdown", slug: "markdown", text: "Markdown text, safely rendered" },
       { name: "BlessMarkdownPreview", slug: "markdown-preview", text: "Read and edit Markdown" },
       { name: "BlessArticleHeader", slug: "article-header", text: "The top of an article" },
@@ -708,6 +713,7 @@ export const groups: { title: string; items: Entry[] }[] = [
       { name: "BlessMenubar", slug: "menubar", text: "Bar of `BlessDropdownMenu`s" },
       { name: "BlessBreadcrumb", slug: "breadcrumb", text: "Trail" },
       { name: "BlessPagination", slug: "pagination", text: "Page list" },
+      { name: "BlessPageNav", slug: "page-nav", text: "Previous and next page links" },
       { name: "BlessTabs", slug: "tabs", text: "ARIA tablist" },
       {
         name: "BlessSection",

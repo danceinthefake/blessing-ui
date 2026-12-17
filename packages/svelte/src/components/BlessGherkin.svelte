@@ -54,13 +54,12 @@
   const examplesLabel = $derived(labels.examples ?? "Examples");
 
   async function onCopy() {
-    if (await copyText(code)) {
-      copied = true;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        copied = false;
-      }, 1500);
-    }
+    await copyText(code);
+    copied = true;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      copied = false;
+    }, 1500);
   }
 
   function toTableData(ex: BlessGherkinExample) {

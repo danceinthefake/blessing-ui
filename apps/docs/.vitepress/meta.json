@@ -9322,6 +9322,73 @@
   "slots": [],
   "exposed": []
  },
+ "BlessGherkin": {
+  "props": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "examples",
+    "type": "BlessGherkinExample[]",
+    "required": false,
+    "description": "",
+    "default": "[]"
+   },
+   {
+    "name": "copy",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "default": "true"
+   },
+   {
+    "name": "wrap",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "default": "true"
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "default": "\"Gherkin scenario\""
+   },
+   {
+    "name": "labels",
+    "type": "Partial<BlessGherkinLabels>",
+    "required": false,
+    "description": "",
+    "default": "{}"
+   },
+   {
+    "name": "class",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "default": "\"\""
+   }
+  ],
+  "events": [],
+  "slots": [],
+  "exposed": []
+ },
  "BlessGlossary": {
   "props": [
    {
@@ -14956,6 +15023,39 @@
     "description": ""
    }
   ],
+  "exposed": []
+ },
+ "BlessPageNav": {
+  "props": [
+   {
+    "name": "prev",
+    "type": "BlessPageNavItem",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "next",
+    "type": "BlessPageNavItem",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "labels",
+    "type": "Partial<BlessPageNavLabels>",
+    "required": false,
+    "description": "",
+    "default": "{}"
+   },
+   {
+    "name": "class",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "default": "\"\""
+   }
+  ],
+  "events": [],
+  "slots": [],
   "exposed": []
  },
  "BlessPagination": {
