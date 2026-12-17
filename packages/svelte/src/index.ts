@@ -265,6 +265,8 @@ export { default as BlessEpisodeList } from "./components/BlessEpisodeList.svelt
 export type { BlessEpisodeListProps } from "./components/BlessEpisodeList.svelte";
 export { default as BlessEventCalendar } from "./components/BlessEventCalendar.svelte";
 export type { BlessEventCalendarProps } from "./components/BlessEventCalendar.svelte";
+export { default as BlessExcerpt } from "./components/BlessExcerpt.svelte";
+export type { BlessExcerptLabels, BlessExcerptProps } from "./components/BlessExcerpt.svelte";
 export { default as BlessEyecatch } from "./components/BlessEyecatch.svelte";
 export type { BlessEyecatchProps } from "./components/BlessEyecatch.svelte";
 export { default as BlessFacetFilter } from "./components/BlessFacetFilter.svelte";
