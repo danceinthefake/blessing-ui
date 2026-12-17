@@ -1,4 +1,4 @@
-.bless-scatter__dot {
+.bless-plot__mark.bless-scatter__dot {
   fill: color-mix(in srgb, var(--_c) 70%, transparent);
   stroke: var(--_c);
   stroke-width: 1;
