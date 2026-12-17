@@ -16,7 +16,6 @@ aside: false
 This is a _composition_ block. It imports the six section blocks. Run `npx blessing-ui add site` to copy it with those folders next to it: `news/`, `onair/`, `character/`, `staff/`, `release/`, `story/`. Put your key visual in the `background` snippet. Swap the `api.ts` of News and Character for your CMS. Replace the arrays at the top of the other four.
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./site/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./site/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))

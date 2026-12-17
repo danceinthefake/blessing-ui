@@ -14,7 +14,6 @@ aside: false
 Run `npx blessing-ui add product` to copy the folder to `src/features/product/` (SvelteKit: `src/lib/features/product/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./product/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./product/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))

@@ -14,7 +14,6 @@ aside: false
 Run `npx blessing-ui add settings` to copy the folder to `src/features/settings/` (SvelteKit: `src/lib/features/settings/`). Then render `index.svelte` from a page. Load `saved` from your API and send `form` in `save()`. Discard already puts `saved` back.
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./settings/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./settings/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))

@@ -93,8 +93,7 @@ Beberapa komponen bekerja dengan paket yang Anda pasang sendiri. Pustaka ini tid
 Alat-alat ini membangun, menguji, dan mendokumentasikan pustaka.
 
 - [Vite](https://vite.dev/) dengan [vite-plugin-svelte](https://github.com/sveltejs/vite-plugin-svelte), [svelte-package](https://svelte.dev/docs/kit/packaging) untuk paket, dan [TypeScript](https://www.typescriptlang.org/) dengan [svelte-check](https://github.com/sveltejs/language-tools).
-- [VitePress](https://vitepress.dev/) untuk situs ini, [Shiki](https://shiki.style/) untuk warna kode (tema GitHub light high-contrast).
-- [Vue](https://vuejs.org/) untuk tema VitePress.
+- [SvelteKit](https://svelte.dev/docs/kit) untuk situs ini, [Shiki](https://shiki.style/) untuk warna kode (tema GitHub light high-contrast).
 - [Vitest](https://vitest.dev/), [Svelte Testing Library](https://testing-library.com/docs/svelte-testing-library/intro/), dan [jsdom](https://github.com/jsdom/jsdom) untuk uji unit.
 - [Playwright](https://playwright.dev/) untuk pemeriksaan di Chromium, Firefox, dan WebKit, dengan [axe-core](https://github.com/dequelabs/axe-core), [pixelmatch](https://github.com/mapbox/pixelmatch), dan [pngjs](https://github.com/pngjs/pngjs) untuk audit dan perbandingan visual.
 - [oxfmt](https://oxc.rs/) dari proyek Oxc untuk format kode.

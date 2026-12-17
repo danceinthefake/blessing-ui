@@ -13,10 +13,5 @@
     "types": ["node", "svelte"],
     "resolveJsonModule": true
   },
-  "include": [
-    "scripts",
-    ".vitepress/config.ts",
-    ".vitepress/islands/client.svelte.ts",
-    ".vitepress/islands/server.ts"
-  ]
+  "include": ["scripts"]
 }

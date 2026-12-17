@@ -15,7 +15,7 @@ Run each preview in a separate terminal from the repository root. Build the curr
 ```sh
 pnpm install --frozen-lockfile
 pnpm docs:build
-pnpm --filter docs exec vitepress preview --port 4295
+node e2e/serve-dist.mjs apps/docs/dist 4295
 ```
 
 Extract the historical sources into a temporary directory. Keep the same Node and pnpm versions available outside the repository.

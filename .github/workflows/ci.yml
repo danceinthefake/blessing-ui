@@ -114,7 +114,7 @@ jobs:
       - name: ${{ matrix.name }}
         if: ${{ !matrix.shard }}
         run: |
-          pnpm --filter docs exec vitepress preview --port 4173 &
+          node e2e/serve-dist.mjs apps/docs/dist 4173 &
           sleep 3
           ${{ matrix.run }}
       - name: Sweep docs
@@ -177,7 +177,7 @@ jobs:
           pnpm --filter docs build
       - name: compare
         run: |
-          pnpm --filter docs exec vitepress preview --port 4173 &
+          node e2e/serve-dist.mjs apps/docs/dist 4173 &
           (cd ../base && pnpm --filter docs preview --port 4174) &
           sleep 5
           node e2e/visual.mjs http://localhost:4174 http://localhost:4173 visual-out

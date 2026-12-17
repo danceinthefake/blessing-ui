@@ -67,14 +67,13 @@ aside: false
 
 <p class="bless-lead">${meta.summary.replace(/</g, "&lt;")}</p>
 
-<BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/${slug}-frame')" />
+<BlockDemo :files :components="meta.components" :height="meta.height" :frame="/blocks/${slug}-frame" />
 
 ## Into your app
 
 Run \`npx blessing-ui add ${slug}\` to copy the folder to \`src/features/${slug}/\` (SvelteKit: \`src/lib/features/${slug}/\`). Then render \`index.svelte\` from a page. ${intoApp(folder)}
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./${slug}/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./${slug}/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))

@@ -93,8 +93,7 @@ Some components work with a package that you install. The library does not impor
 These tools build, test, and document the library.
 
 - [Vite](https://vite.dev/) with [vite-plugin-svelte](https://github.com/sveltejs/vite-plugin-svelte), [svelte-package](https://svelte.dev/docs/kit/packaging) for the package, and [TypeScript](https://www.typescriptlang.org/) with [svelte-check](https://github.com/sveltejs/language-tools).
-- [VitePress](https://vitepress.dev/) for this site, [Shiki](https://shiki.style/) for the code colors (the GitHub light high-contrast theme).
-- [Vue](https://vuejs.org/) for the VitePress theme.
+- [SvelteKit](https://svelte.dev/docs/kit) for this site, [Shiki](https://shiki.style/) for the code colors (the GitHub light high-contrast theme).
 - [Vitest](https://vitest.dev/), [Svelte Testing Library](https://testing-library.com/docs/svelte-testing-library/intro/), and [jsdom](https://github.com/jsdom/jsdom) for the unit tests.
 - [Playwright](https://playwright.dev/) for the checks in Chromium, Firefox, and WebKit, with [axe-core](https://github.com/dequelabs/axe-core), [pixelmatch](https://github.com/mapbox/pixelmatch), and [pngjs](https://github.com/pngjs/pngjs) for the audits and the visual diff.
 - [oxfmt](https://oxc.rs/) from the Oxc project for the format of the code.

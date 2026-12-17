@@ -14,7 +14,6 @@ aside: false
 Run `npx blessing-ui add dashboard` to copy the folder to `src/features/dashboard/` (SvelteKit: `src/lib/features/dashboard/`). Then render `index.svelte` from a page. It has no data layer: the arrays at the top of `index.svelte` are where your data goes.
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./dashboard/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./dashboard/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))

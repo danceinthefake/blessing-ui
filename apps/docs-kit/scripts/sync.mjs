@@ -1,55 +1,45 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+import { catalogEntries, searchEntries } from "./prove-pages.mjs";
 
 const kit = resolve(import.meta.dirname, "..");
-const dist = resolve(kit, "../docs/dist");
+const pub = resolve(kit, "../docs/public");
 const stat = resolve(kit, "static");
 mkdirSync(stat, { recursive: true });
 
-function copyAssets(dir) {
+function copyAssets(dir, root) {
   for (const name of readdirSync(dir)) {
     const from = join(dir, name);
     const info = statSync(from);
     if (info.isDirectory()) {
-      if (name === "assets") cpSync(from, join(stat, "assets"), { recursive: true });
-      else copyAssets(from);
+      copyAssets(from, root);
       continue;
     }
-    if (name.endsWith(".html")) continue;
-    const dest = join(stat, relative(dist, from));
+    const dest = join(stat, relative(root, from));
     mkdirSync(join(dest, ".."), { recursive: true });
     cpSync(from, dest);
   }
 }
-copyAssets(dist);
+copyAssets(pub, pub);
+writeStableStyle();
 
-const pages = [];
-const search = [];
-function walk(dir) {
-  for (const name of readdirSync(dir)) {
-    const from = join(dir, name);
-    if (statSync(from).isDirectory()) {
-      walk(from);
-      continue;
-    }
-    if (!name.endsWith(".html") || name === "404.html") continue;
-    const file = relative(dist, from);
-    const bare = file.slice(0, -".html".length);
-    const slug = bare === "index" ? "" : bare.endsWith("/index") ? bare.slice(0, -"/index".length) : bare;
-    pages.push({ slug, file });
-    const html = readFileSync(from, "utf8");
-    const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.replace(/ \| Blessing UI$/, "") ?? slug;
-    const headings = [...html.matchAll(/<h[123][^>]*>([^<]+)/g)].slice(0, 8).map((match) => match[1]);
-    search.push({ url: "/" + slug, title, text: headings.join(" ") });
-  }
-}
-walk(dist);
-pages.sort((a, b) => a.slug.localeCompare(b.slug));
+const pages = catalogEntries();
 mkdirSync(resolve(kit, "src/lib"), { recursive: true });
 writeFileSync(resolve(kit, "src/lib/catalog.json"), JSON.stringify(pages));
-writeFileSync(join(stat, "search.json"), JSON.stringify(search));
+writeFileSync(join(stat, "search.json"), JSON.stringify(searchEntries()));
 writeBlockSources();
 console.log("pages", pages.length);
+
+function writeStableStyle() {
+  const from = resolve(kit, "vendor/assets");
+  const assets = join(stat, "assets");
+  mkdirSync(assets, { recursive: true });
+  for (const name of readdirSync(from)) {
+    if (name !== "docs.css" && !name.endsWith(".woff2")) continue;
+    cpSync(join(from, name), join(assets, name));
+  }
+  cpSync(resolve(kit, "vendor/vp-icons.css"), join(stat, "vp-icons.css"));
+}
 
 function writeBlockSources() {
   const blocks = resolve(kit, "../docs/blocks");

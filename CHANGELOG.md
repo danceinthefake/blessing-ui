@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- The published docs build comes from the SvelteKit docs kit. The docs package no longer depends on VitePress.
+
 ## 0.15.0 — 2026-12-16
 
 ### Breaking

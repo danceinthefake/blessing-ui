@@ -14,7 +14,6 @@ aside: false
 Run `npx blessing-ui add help` to copy the folder to `src/features/help/` (SvelteKit: `src/lib/features/help/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./help/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./help/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))

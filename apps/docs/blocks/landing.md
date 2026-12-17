@@ -14,7 +14,6 @@ aside: false
 Run `npx blessing-ui add landing` to copy the folder to `src/features/landing/` (SvelteKit: `src/lib/features/landing/`). Then render `index.svelte` from a page. It has no data layer: the arrays at the top of `index.svelte` are where your data goes.
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./landing/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./landing/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))

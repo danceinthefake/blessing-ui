@@ -48,7 +48,6 @@ title: OG card
 </div>
 
 <script setup>
-import { withBase } from "vitepress";
 import OgShot from "./.vitepress/islands/OgShot.svelte?island";
 import { groups } from "./.vitepress/components";
 

@@ -3,13 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/sync.mjs && vite build --config vite.islands.config.js && vite build",
+    "build": "node scripts/sync.mjs && node scripts/build-pages.mjs && vite build --config vite.islands.config.js && vite build",
     "preview": "vite preview --port 4301 --strictPort --host 127.0.0.1"
   },
   "devDependencies": {
+    "@shikijs/transformers": "2.1.0",
     "@sveltejs/adapter-static": "4.0.1",
     "@sveltejs/kit": "3.5.3",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "markdown-it": "14.1.0",
+    "markdown-it-container": "4.0.0",
+    "shiki": "2.1.0",
     "svelte": "5.60.2",
     "vite": "8.3.8"
   }

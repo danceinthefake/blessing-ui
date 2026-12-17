@@ -14,7 +14,6 @@ aside: false
 Run `npx blessing-ui add footer` to copy the folder to `src/features/footer/` (SvelteKit: `src/lib/features/footer/`). Put `index.svelte` in the `footer` snippet of [Layout](../components/layout), or at the end of your app shell. Your links go in the arrays at the top of `index.svelte`. Replace `api.ts` with a POST to your mailing-list service. The view stays the same.
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./footer/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./footer/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))

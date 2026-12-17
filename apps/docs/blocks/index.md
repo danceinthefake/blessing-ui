@@ -26,7 +26,6 @@ Nothing crosses block folders. Delete one and the others still build.
 
 <script setup>
 import blocks from "../.vitepress/blocks.json";
-import { withBase } from "vitepress";
 const groups = [...new Set(blocks.map((b) => b.group))];
 const cards = (g) =>
   blocks

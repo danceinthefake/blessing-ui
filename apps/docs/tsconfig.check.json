@@ -5,8 +5,6 @@
     "blocks/**/*.svelte",
     "demos/**/*.svelte",
     "demos/**/*.ts",
-    ".vitepress/islands/**/*.svelte",
-    ".vitepress/islands/**/*.ts",
-    ".vitepress/theme/**/*.ts"
+    ".vitepress/islands/**/*.svelte"
   ]
 }

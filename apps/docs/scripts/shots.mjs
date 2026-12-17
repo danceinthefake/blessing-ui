@@ -1,6 +1,6 @@
 // Run pnpm docs:shots after pnpm docs:build. Pass "blocks" to skip the hero and social card.
 import { chromium } from "playwright";
-import { serve } from "vitepress";
+import { spawn } from "node:child_process";
 import { copyFileSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ready } from "../../../e2e/site.mjs";
@@ -8,7 +8,7 @@ import { ready } from "../../../e2e/site.mjs";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const blocks = JSON.parse(readFileSync(root + "/.vitepress/blocks.json", "utf8"));
 const port = 4179;
-const preview = await serve({ root, port });
+const server = await startPreview();
 const browser = await chromium.launch();
 try {
   for (const mood of ["light", "dark"]) {
@@ -47,7 +47,45 @@ try {
   }
 } finally {
   await browser.close();
-  preview.server.close();
+  server.kill();
+}
+
+async function startPreview() {
+  const server = spawn(
+    process.execPath,
+    [
+      fileURLToPath(new URL("../../../e2e/serve-dist.mjs", import.meta.url)),
+      root + "/dist",
+      String(port),
+    ],
+    { stdio: ["ignore", "pipe", "inherit"] },
+  );
+  await waitForPreview(server);
+  return server;
+}
+
+function waitForPreview(server) {
+  let log = "";
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("docs preview exited early")), 10000);
+    server.stdout.on("data", (chunk) => {
+      log = takePreview(log, chunk, timer, resolve);
+    });
+    server.on("exit", (code) => {
+      clearTimeout(timer);
+      reject(new Error("docs preview exited early " + code));
+    });
+  });
+}
+
+function takePreview(log, chunk, timer, resolve) {
+  const next = log + chunk.toString();
+  process.stdout.write(chunk);
+  if (next.includes("docs " + port)) {
+    clearTimeout(timer);
+    resolve();
+  }
+  return next;
 }
 
 async function visit(page, path) {

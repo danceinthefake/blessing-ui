@@ -11,7 +11,7 @@ From the repository root, build and serve the reference docs in one terminal.
 ```sh
 pnpm install --frozen-lockfile
 pnpm docs:build
-pnpm --filter docs exec vitepress preview --port 4295
+node e2e/serve-dist.mjs apps/docs/dist 4295
 ```
 
 In another terminal, capture the reference once. Use the second command to compare a candidate. Set `E2E_BASE_URL` to the candidate's preview URL if it uses another port.

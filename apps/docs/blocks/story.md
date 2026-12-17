@@ -14,7 +14,6 @@ aside: false
 Run `npx blessing-ui add story` to copy the folder to `src/features/story/` (SvelteKit: `src/lib/features/story/`). Then render `index.svelte` from a page. It has no data layer: the arrays at the top of `index.svelte` are where your data goes.
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./story/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./story/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))

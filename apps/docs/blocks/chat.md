@@ -14,7 +14,6 @@ aside: false
 Run `npx blessing-ui add chat` to copy the folder to `src/features/chat/` (SvelteKit: `src/lib/features/chat/`). Then render `index.svelte` from a page. Messages live in `useChat.ts`. Swap its canned reply for your socket or API, and `send()` for your post call.
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./chat/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./chat/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))

@@ -24,6 +24,10 @@ document.addEventListener("click", (event) => {
     event.preventDefault();
     openSearch();
   }
+  if (event.target.classList?.contains("kit-search-backdrop")) closeSearch();
+  if (searchBox && !searchBox.hidden && !searchBox.contains(event.target) && !event.target.closest?.(".DocSearch-Button")) {
+    closeSearch();
+  }
   const language = event.target.closest?.('[aria-label="Change language"]');
   if (language) {
     const menu = language.closest(".VPNavBarTranslations")?.querySelector(".menu");
@@ -50,16 +54,28 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault();
     openSearch();
   }
+  if (event.key === "/" && !editingField(event)) {
+    event.preventDefault();
+    openSearch();
+  }
   if (event.key === "Escape") {
     document.querySelector(".VPSidebar")?.classList.remove("open");
     closeSearch();
   }
 });
 
+function editingField(event) {
+  const element = event.target;
+  if (!element || !element.tagName) return false;
+  const tag = element.tagName;
+  return element.isContentEditable || tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA";
+}
+
 markActive();
-insertStrip();
 markNav();
 fillOutline();
+fillUpdated();
+waitCards();
 applyMood(savedMood());
 addEventListener("scroll", markNav, { passive: true });
 const storedPalette = localStorage.getItem("bless-palette");
@@ -67,33 +83,37 @@ if (storedPalette) applyPalette(storedPalette);
 bindBlockPreviews();
 bindBlockFrame();
 
-function insertStrip() {
-  if (document.querySelector("p.strip")) return;
-  const path = location.pathname.replace(/\/$/, "") || "/";
-  const id = path.startsWith("/id/");
-  const section = path.replace(/^\/id/, "").split("/")[1];
-  const label =
-    section === "guide" ? (id ? "Panduan" : "Guide") : section === "design" ? (id ? "Desain" : "Design") : "";
-  const volume = section === "guide" ? "01" : section === "design" ? "04" : "";
-  if (!label || path.split("/").length > (id ? 3 : 2)) return;
-  const strip = document.createElement("p");
-  strip.className = "strip";
-  strip.setAttribute("aria-hidden", "true");
-  strip.setAttribute("data-v-69698c92", "");
-  const dot = document.createElement("span");
-  dot.className = "strip__dot";
-  dot.setAttribute("data-v-69698c92", "");
-  const text = document.createElement("span");
-  text.setAttribute("data-v-69698c92", "");
-  text.textContent = "Volume " + volume + " · " + label;
-  strip.append(dot, text);
-  document.querySelector("main.main")?.before(strip);
+function waitCards() {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || typeof IntersectionObserver !== "function") return;
+  for (const grid of document.querySelectorAll(".cards")) {
+    if (grid.getBoundingClientRect().top < innerHeight) continue;
+    grid.classList.add("cards--wait");
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      grid.classList.remove("cards--wait");
+      grid.classList.add("bless-stagger");
+      observer.disconnect();
+    }, { threshold: 0.15 });
+    observer.observe(grid);
+  }
+}
+
+function fillUpdated() {
+  const format = new Intl.DateTimeFormat(undefined, { dateStyle: "short", timeStyle: "short" });
+  for (const time of document.querySelectorAll(".VPLastUpdated time[datetime]")) {
+    const date = new Date(time.getAttribute("datetime"));
+    if (Number.isNaN(date.getTime())) continue;
+    time.textContent = format.format(date);
+  }
 }
 
 function fillOutline() {
   const list = document.querySelector(".VPDocOutlineItem.root");
   if (!list || list.querySelector("a")) return;
-  const heads = [...document.querySelectorAll(".vp-doc h2[id], .vp-doc h3[id]")];
+  const heads = [...document.querySelectorAll(".vp-doc h2[id], .vp-doc h3[id]")].filter((heading) =>
+    heading.querySelector(":scope > .header-anchor"),
+  );
   if (!heads.length) return;
   const scope = "data-v-c471090d";
   const item = (heading) => {
@@ -197,32 +217,107 @@ async function openSearch() {
   if (!searchBox) {
     const pages = await fetch("/search.json").then((response) => response.json());
     searchBox = document.createElement("div");
+    searchBox.className = "kit-search";
+    searchBox.style.cssText = "position:fixed;z-index:100;inset:0;display:none";
     searchBox.innerHTML =
-      '<div role="dialog" aria-modal="true" aria-label="Search" style="position:fixed;inset:10vh 0 auto;margin:auto;z-index:100;width:min(640px,92vw);background:var(--vp-c-bg);color:var(--vp-c-text-1);border:1px solid var(--vp-c-border);border-radius:12px;padding:12px"><input aria-label="Search" style="width:100%;font:inherit;padding:8px;border:1px solid var(--vp-c-border);background:transparent;color:inherit" /><div class="kit-hits" style="margin-top:8px;max-height:50vh;overflow:auto"></div></div>';
+      '<div class="kit-search-backdrop" style="position:absolute;inset:0;background:var(--vp-backdrop-bg-color)"></div><div role="dialog" aria-modal="true" aria-label="Search" style="position:relative;z-index:1;padding:12px;margin:64px auto;background:var(--vp-local-search-bg);color:var(--vp-c-text-1);width:min(100vw - 60px,900px);height:min-content;border-radius:6px"><input aria-label="Search" style="width:100%;font:inherit;padding:8px;border:1px solid var(--vp-c-divider);border-radius:4px;background:transparent;color:inherit" /><div class="kit-hits" style="margin-top:8px;max-height:50vh;overflow:auto"></div></div>';
     document.body.append(searchBox);
     const input = searchBox.querySelector("input");
     const hits = searchBox.querySelector(".kit-hits");
     input.addEventListener("input", () => {
-      const query = input.value.trim().toLowerCase();
-      hits.replaceChildren();
-      for (const page of pages) {
-        if (query && !`${page.title} ${page.text}`.toLowerCase().includes(query)) continue;
-        const link = document.createElement("a");
-        link.href = page.url || "/";
-        link.textContent = page.title;
-        link.style.display = "block";
-        link.style.padding = "6px 0";
-        hits.append(link);
-        if (hits.childElementCount > 12) break;
-      }
+      fillSearchHits(hits, pages, input.value.trim().toLowerCase());
+    });
+    input.addEventListener("keydown", (event) => {
+      onSearchKey(event, hits);
     });
   }
   searchBox.hidden = false;
+  searchBox.style.display = "flex";
+  document.documentElement.style.overflow = "hidden";
   searchBox.querySelector("input").focus();
 }
 
+function fillSearchHits(hits, pages, query) {
+  hits.replaceChildren();
+  for (const page of searchMatches(pages, query)) {
+    if (hits.childElementCount >= 12) break;
+    const link = document.createElement("a");
+    link.href = page.url || "/";
+    link.innerHTML = searchHitLabel(page.title, query);
+    link.style.display = "block";
+    link.style.padding = "6px 0";
+    hits.append(link);
+  }
+  markSearchHit(hits, 0);
+}
+
+function searchHitLabel(title, query) {
+  if (!query) return escapeSearch(title);
+  const at = title.toLowerCase().indexOf(query);
+  if (at < 0) return escapeSearch(title);
+  const end = at + query.length;
+  return (
+    escapeSearch(title.slice(0, at)) +
+    '<mark style="background:var(--vp-local-search-highlight-bg);color:var(--vp-local-search-highlight-text)">' +
+    escapeSearch(title.slice(at, end)) +
+    "</mark>" +
+    escapeSearch(title.slice(end))
+  );
+}
+
+function escapeSearch(value) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+function onSearchKey(event, hits) {
+  const links = [...hits.querySelectorAll("a")];
+  if (!links.length) return;
+  const current = links.findIndex((link) => link.getAttribute("aria-selected") === "true");
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    markSearchHit(hits, current + 1);
+    return;
+  }
+  if (event.key === "ArrowUp") {
+    event.preventDefault();
+    markSearchHit(hits, current < 0 ? links.length - 1 : current - 1);
+    return;
+  }
+  if (event.key !== "Enter") return;
+  const link = links[current < 0 ? 0 : current];
+  if (!link) return;
+  event.preventDefault();
+  location.href = link.href;
+}
+
+function searchMatches(pages, query) {
+  const titleHits = [];
+  const textHits = [];
+  for (const page of pages) {
+    const title = page.title.toLowerCase();
+    if (!query || title.includes(query)) titleHits.push(page);
+    else if (`${title} ${page.text}`.toLowerCase().includes(query)) textHits.push(page);
+  }
+  return titleHits.concat(textHits);
+}
+
+function markSearchHit(hits, index) {
+  const links = [...hits.querySelectorAll("a")];
+  if (!links.length) return;
+  const next = (index + links.length) % links.length;
+  for (let i = 0; i < links.length; i++) {
+    const on = i === next;
+    links[i].setAttribute("aria-selected", on ? "true" : "false");
+    links[i].style.background = on ? "var(--vp-c-bg-soft)" : "";
+  }
+}
+
 function closeSearch() {
-  if (searchBox) searchBox.hidden = true;
+  if (!searchBox) return;
+  searchBox.hidden = true;
+  searchBox.style.display = "none";
+  document.documentElement.style.overflow = "";
+  document.querySelector(".DocSearch-Button")?.focus({ preventScroll: true });
 }
 
 const blockFiles = new Map();

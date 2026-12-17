@@ -14,7 +14,6 @@ aside: false
 Run `npx blessing-ui add release` to copy the folder to `src/features/release/` (SvelteKit: `src/lib/features/release/`). Then render `index.svelte` from a page. It has no data layer: the arrays at the top of `index.svelte` are where your data goes.
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./release/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./release/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))

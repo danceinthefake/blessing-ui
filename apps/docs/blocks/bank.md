@@ -14,7 +14,6 @@ aside: false
 Run `npx blessing-ui add bank` to copy the folder to `src/features/bank/` (SvelteKit: `src/lib/features/bank/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
 
 <script setup>
-import { withBase } from "vitepress";
 import meta from "./bank/meta";
 const files = Object.fromEntries(
   Object.entries(import.meta.glob("./bank/**/*.{svelte,ts}", { query: "?raw", import: "default", eager: true }))
