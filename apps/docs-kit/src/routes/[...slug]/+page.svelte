@@ -5,6 +5,9 @@
 <svelte:head>
   <title>{data.title}</title>
   <link rel="stylesheet" href={data.css} />
+  {#each data.styles as href (href)}
+    <link rel="stylesheet" href={href} />
+  {/each}
   <link rel="stylesheet" href="/vp-icons.css" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />

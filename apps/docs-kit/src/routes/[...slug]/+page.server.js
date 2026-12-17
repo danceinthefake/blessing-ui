@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, resolve } from "node:path";
 import catalog from "../../lib/catalog.json";
 
 const root = resolve(process.cwd(), "generated");
@@ -18,7 +18,21 @@ export function load({ params }) {
   if (!css) throw new Error("Missing stylesheet in " + page.file);
   const start = html.indexOf('<div id="app">');
   if (start < 0) throw new Error("Missing app root in " + page.file);
-  return { title, css, app: sliceApp(html, start) };
+  return { title, css, styles: islandStyles(html), app: sliceApp(html, start) };
+}
+
+// Link each island stylesheet in the head so the first paint has its layout.
+function islandStyles(html) {
+  const styles = [];
+  const seen = new Set();
+  for (const match of html.matchAll(/data-island="([^"]+)"/g)) {
+    const name = basename(match[1]).replace(/\.svelte$/, "");
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    const href = "/islands/assets/" + name + ".css";
+    if (existsSync(resolve(process.cwd(), "static" + href))) styles.push(href);
+  }
+  return styles;
 }
 
 function decodeTitle(value) {
