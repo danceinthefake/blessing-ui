@@ -1,7 +1,7 @@
 // Verify the VitePress shell and the Svelte components together after a direct visit and SPA navigation.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { ready } from "./site.mjs";
+import { pageNoise, ready } from "./site.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4173";
 const browser = await chromium.launch();
@@ -11,7 +11,9 @@ try {
     viewport: { width: 1280, height: 900 },
     colorScheme: "dark",
   });
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => {
+    if (!pageNoise(error.message)) errors.push(error.message);
+  });
   page.on("console", (message) => {
     if (message.type() === "error" && /hydration/i.test(message.text()))
       errors.push(message.text());

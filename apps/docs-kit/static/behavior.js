@@ -204,12 +204,16 @@ function applyMood(mood) {
 }
 
 function applyPalette(name) {
-  if (name) document.documentElement.dataset.palette = name;
+  const id = String(name || "").toLowerCase();
+  const active = id && id !== "megumi" ? id : "";
+  if (active) document.documentElement.dataset.palette = active;
   else delete document.documentElement.dataset.palette;
-  if (name) localStorage.setItem("bless-palette", name);
+  if (active) localStorage.setItem("bless-palette", active);
   else localStorage.removeItem("bless-palette");
   for (const button of document.querySelectorAll(".nav-palette button")) {
-    button.setAttribute("aria-pressed", String(button.getAttribute("aria-label") === name));
+    const label = (button.getAttribute("aria-label") || "").toLowerCase();
+    const on = active ? label === active : label === "megumi";
+    button.setAttribute("aria-pressed", String(on));
   }
 }
 

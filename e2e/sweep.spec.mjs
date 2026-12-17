@@ -1,6 +1,6 @@
 import { expect, test } from "playwright/test";
 import { wanted } from "./only.mjs";
-import { blockDocPages, componentPages, contentPages, ready, untranslated } from "./site.mjs";
+import { blockDocPages, componentPages, contentPages, pageNoise, ready, untranslated } from "./site.mjs";
 
 const all = [
   "/",
@@ -51,7 +51,9 @@ for (const path of pages) {
     }
     const unexpected = errors.filter(
       (message) =>
-        !ignore.some((r) => r.test(message)) && !(allow[path] ?? []).some((r) => r.test(message)),
+        !pageNoise(message) &&
+        !ignore.some((r) => r.test(message)) &&
+        !(allow[path] ?? []).some((r) => r.test(message)),
     );
     expect([...new Set(unexpected)]).toEqual([]);
   });

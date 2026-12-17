@@ -2,6 +2,10 @@
 import { readdirSync } from "node:fs";
 
 export const contentRoot = "apps/docs";
+
+export function pageNoise(message) {
+  return /ResizeObserver loop completed with undelivered notifications/.test(message);
+}
 export const frameRoot = "apps/docs/blocks";
 
 const stem = (file) => file.replace(/\.md$/, "");

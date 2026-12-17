@@ -2,13 +2,14 @@
 // Usage: node e2e/interact.mjs [chromium|firefox] [baseUrl]
 import { chromium, firefox, webkit } from "playwright";
 import { wanted } from "./only.mjs";
-import { ready } from "./site.mjs";
+import { pageNoise, ready } from "./site.mjs";
 
 const engine = { chromium, firefox, webkit }[process.argv[2] ?? "chromium"];
 const base = process.argv[3] ?? "http://localhost:4173";
 const browser = await engine.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
 page.on("pageerror", (e) => {
+  if (pageNoise(e.message)) return;
   console.log("  pageerror:", e.message);
   failed++;
 });

@@ -5,7 +5,7 @@ import { chromium, firefox, webkit } from "playwright";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { note, wanted } from "./only.mjs";
-import { ready } from "./site.mjs";
+import { pageNoise, ready } from "./site.mjs";
 
 const name = process.argv[2] ?? "chromium";
 const engine = { chromium, firefox, webkit }[name];
@@ -67,7 +67,9 @@ for (const { slug } of blocks)
       // the docs open light on a first visit; "auto" makes them follow the emulated color scheme
       await p.addInitScript(() => localStorage.setItem("vitepress-theme-appearance", "auto"));
       const errs = [];
-      p.on("pageerror", (e) => errs.push(e.message));
+      p.on("pageerror", (e) => {
+        if (!pageNoise(e.message)) errs.push(e.message);
+      });
       p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
       await p.goto(`${base}${slug}-frame`, { waitUntil: "domcontentloaded" });
       await ready(p);
@@ -103,6 +105,7 @@ for (const { slug } of blocks)
 // 2. flows
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 page.on("pageerror", (e) => {
+  if (pageNoise(e.message)) return;
   console.log("  pageerror:", e.message);
   failed++;
 });

@@ -45,7 +45,7 @@
   let bar = $state<HTMLElement | undefined>();
   let own = $state(false);
   let frame = 0;
-  let watch;
+  let watch: MutationObserver | undefined;
 
   function read() {
     frame = 0;
