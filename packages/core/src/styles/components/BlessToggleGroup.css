@@ -2,7 +2,18 @@
   display: inline-flex;
   flex-wrap: wrap;
 }
-/* fuse when grouped: one plate — no gap, shared borders, and the group leans as one (.bless-lean) */
+/* fuse when grouped: one plate — no gap, shared borders, and only outer corners round */
+.bless-toggle-group > .bless-toggle {
+  border-radius: 0;
+}
+.bless-toggle-group > .bless-toggle:first-child {
+  border-start-start-radius: var(--bless-radius-plate);
+  border-end-start-radius: var(--bless-radius-plate);
+}
+.bless-toggle-group > .bless-toggle:last-child {
+  border-start-end-radius: var(--bless-radius-plate);
+  border-end-end-radius: var(--bless-radius-plate);
+}
 .bless-toggle-group > .bless-toggle + .bless-toggle {
   margin-inline-start: calc(-1 * var(--bless-border-width));
 }
@@ -11,4 +22,7 @@
 .bless-toggle-group > .bless-toggle:focus-visible {
   position: relative;
   z-index: 1;
+}
+.bless-toggle-group > .bless-toggle--on + .bless-toggle--on {
+  border-inline-start-color: color-mix(in srgb, var(--_on) 25%, var(--_c));
 }
