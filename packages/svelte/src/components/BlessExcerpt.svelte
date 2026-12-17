@@ -122,24 +122,16 @@
     <span class="bless-excerpt__name"><span>{title}</span></span>
   {/if}
 
-  {#if subtitle || headerActions || (reader && showControls)}
+  {#if subtitle || headerActions}
     <header class="bless-excerpt__head">
       {#if subtitle}
         <span class="bless-excerpt__meta">{subtitle}</span>
       {/if}
-      <div class="bless-excerpt__head-actions">
-        {@render headerActions?.()}
-        {#if reader && showControls}
-          <BlessButton
-            type="button"
-            size="sm"
-            variant="ghost"
-            onclick={() => (readerOpen = true)}
-          >
-            {text.openReader}
-          </BlessButton>
-        {/if}
-      </div>
+      {#if headerActions}
+        <div class="bless-excerpt__head-actions">
+          {@render headerActions()}
+        </div>
+      {/if}
     </header>
   {/if}
 
