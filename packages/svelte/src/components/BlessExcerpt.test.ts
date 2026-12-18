@@ -58,4 +58,16 @@ describe("BlessExcerpt", () => {
     expect(screen.getByRole("button", { name: "Show all" })).toBeTruthy();
     expect(screen.getAllByRole("button", { name: "Read in modal" }).length).toBeGreaterThan(0);
   });
+
+  it("forwards readerSize to the reader modal dialog", () => {
+    const { container } = render(BlessExcerpt, {
+      props: {
+        title: "Wide document",
+        alwaysControls: true,
+        readerSize: "full",
+        children: bodySnippet("<p>Wide table content.</p>"),
+      },
+    });
+    expect(container.querySelector("dialog.bless-modal--full")).toBeTruthy();
+  });
 });

@@ -134,7 +134,7 @@
 
 .bless-excerpt__reader-body {
   min-width: 0;
-  max-width: 72ch;
+  width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

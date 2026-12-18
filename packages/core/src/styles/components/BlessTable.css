@@ -20,6 +20,7 @@
   padding: var(--bless-space-2) var(--bless-space-3);
   border-bottom: calc(2 * var(--bless-border-width)) solid var(--bless-color-rule);
   text-align: start;
+  vertical-align: middle;
   font-size: var(--bless-text-xs);
   font-weight: var(--bless-font-weight-bold);
   letter-spacing: var(--bless-tracking-wider);

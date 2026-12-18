@@ -22,10 +22,12 @@
   position: relative;
   outline: 0;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   width: min(100% - 2 * var(--bless-space-4), var(--_w, 640px));
   max-height: calc(100dvh - 2 * var(--bless-space-4));
   border-radius: var(--bless-radius);
-  overflow: auto;
+  overflow: hidden;
   background: var(--bless-color-bg);
   box-shadow: var(--bless-shadow-plate);
   animation: bless-voice var(--bless-duration-voice) var(--bless-ease-snap);
@@ -74,6 +76,7 @@
   outline-offset: 2px;
 }
 .bless-modal__header {
+  flex: none;
   padding: var(--bless-space-6) var(--bless-space-16) 0 var(--bless-space-6);
 }
 .bless-modal__title {
@@ -87,9 +90,13 @@
   border: 0;
 }
 .bless-modal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   padding: var(--bless-space-6);
 }
 .bless-modal__footer {
+  flex: none;
   padding: var(--bless-space-4) var(--bless-space-6);
   border-top: var(--bless-border-width) solid var(--bless-color-border);
   display: flex;

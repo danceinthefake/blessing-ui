@@ -24,6 +24,8 @@
     open?: boolean;
     /** Enable the focused BlessModal reader button */
     reader?: boolean;
+    /** Reader modal width preset */
+    readerSize?: "md" | "lg" | "full";
     /** Custom title for the reader dialog */
     readerTitle?: string;
     /** Force overflow controls visible even before layout measurement */
@@ -50,6 +52,7 @@
     maxHeight = "11rem",
     open = $bindable(false),
     reader = true,
+    readerSize = "lg",
     readerTitle,
     alwaysControls = false,
     labels,
@@ -176,7 +179,7 @@
 </section>
 
 {#if reader && (showControls || readerOpen)}
-  <BlessModal bind:open={readerOpen} size="lg" title={modalHeading}>
+  <BlessModal bind:open={readerOpen} size={readerSize} title={modalHeading}>
     {#snippet titleSlot()}
       <span class="bless-excerpt__reader-title">
         {#if code}
