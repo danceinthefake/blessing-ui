@@ -2,9 +2,24 @@
 
 ## Unreleased
 
+### Added
+
+- `BlessGherkin` and `tokenizeGherkin`: display Gherkin scenarios with sans-serif prose, monospace keywords, copy button, and `BlessTable` examples support.
+- `BlessPageNav`: previous and next document navigation links with optional chapter code pills.
+- `BlessExcerpt`: clamped rich-content card with inline expand and focused `BlessModal` reader mode, with Indonesian labels in `labelsId`.
+- `derivePalette`, `paletteCss`, and `BLESS_MOOD_SURFACES`: derive WCAG 2.1 AA accent palettes from a single petal hex color across Daylight, Golden hour, and Night.
+- `BlessListItem`: add the `badgeColor` prop.
+- `BlessMarkdownPreview`: add editorial, studio, and story preview modes.
+
 ### Changed
 
 - The published docs build comes from the SvelteKit docs kit. The docs package no longer depends on VitePress.
+
+### Fixed
+
+- `BlessToggleGroup`: round only the outer corners of grouped toggles and mix the shared border between active adjacent toggles.
+- `BlessKbd`, `BlessModal`, `BlessTable`, and `BlessNovelBox`: fix keycap wrapping, modal body scrolling, table header alignment, and static novel box chevron styling.
+- `BlessScatterChart`: keep the scatter dot fill on plot marks.
 
 ## 0.15.0 — 2026-12-16
 
