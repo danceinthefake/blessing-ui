@@ -906,6 +906,18 @@ export type BlessLabelsFull = {
       | undefined
     >
   >;
+  BlessExcerpt: Required<
+    NonNullable<
+      | Partial<{
+          expand: string;
+          collapse: string;
+          openReader: string;
+          closeReader: string;
+          readerTitle: string;
+        }>
+      | undefined
+    >
+  >;
   BlessFacetFilter: Required<
     NonNullable<
       | Partial<{

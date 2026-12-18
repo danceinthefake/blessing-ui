@@ -25,13 +25,7 @@
   import { useLink } from "../runes/useLink.svelte";
   import "@blessing-ui/core/styles/components/BlessPageNav.css";
 
-  let {
-    prev,
-    next,
-    labels = {},
-    class: className = "",
-    ...rest
-  }: BlessPageNavProps = $props();
+  let { prev, next, labels = {}, class: className = "", ...rest }: BlessPageNavProps = $props();
 
   const link = useLink();
   const navLabel = $derived(labels.nav ?? "Page navigation");
@@ -48,7 +42,11 @@
     {#if prev}
       {@const tag = link(prev.href)}
       {#if typeof tag.is === "string"}
-        <svelte:element this={tag.is} {...tag.attrs} class="bless-pagenav__link bless-pagenav__link--prev">
+        <svelte:element
+          this={tag.is}
+          {...tag.attrs}
+          class="bless-pagenav__link bless-pagenav__link--prev"
+        >
           <span class="bless-pagenav__kicker">
             <span aria-hidden="true">←</span>
             <span>{prev.kicker ?? prevLabel}</span>
@@ -74,7 +72,11 @@
     {#if next}
       {@const tag = link(next.href)}
       {#if typeof tag.is === "string"}
-        <svelte:element this={tag.is} {...tag.attrs} class="bless-pagenav__link bless-pagenav__link--next">
+        <svelte:element
+          this={tag.is}
+          {...tag.attrs}
+          class="bless-pagenav__link bless-pagenav__link--next"
+        >
           <span class="bless-pagenav__kicker">
             {#if next.code}<span class="bless-pagenav__code"><span>{next.code}</span></span>{/if}
             <span>{next.kicker ?? nextLabel}</span>

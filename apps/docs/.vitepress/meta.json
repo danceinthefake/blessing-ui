@@ -7961,6 +7961,99 @@
   "slots": [],
   "exposed": []
  },
+ "BlessExcerpt": {
+  "props": [
+   {
+    "name": "title",
+    "type": "string",
+    "required": false,
+    "description": "Leaning nameplate label above the excerpt card"
+   },
+   {
+    "name": "subtitle",
+    "type": "string",
+    "required": false,
+    "description": "Optional metadata line in the card header"
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "required": false,
+    "description": "Optional monospace code plate shown in the reader dialog title"
+   },
+   {
+    "name": "tone",
+    "type": "\"accent\" | \"ink\"",
+    "required": false,
+    "description": "Nameplate visual tone",
+    "default": "\"accent\""
+   },
+   {
+    "name": "maxHeight",
+    "type": "string",
+    "required": false,
+    "description": "Collapsed height limit (CSS length)",
+    "default": "\"11rem\""
+   },
+   {
+    "name": "open",
+    "type": "boolean",
+    "required": false,
+    "description": "Whether the full content is expanded inline",
+    "bindable": true,
+    "default": "false"
+   },
+   {
+    "name": "reader",
+    "type": "boolean",
+    "required": false,
+    "description": "Enable the focused BlessModal reader button",
+    "default": "true"
+   },
+   {
+    "name": "readerTitle",
+    "type": "string",
+    "required": false,
+    "description": "Custom title for the reader dialog"
+   },
+   {
+    "name": "alwaysControls",
+    "type": "boolean",
+    "required": false,
+    "description": "Force overflow controls visible even before layout measurement",
+    "default": "false"
+   },
+   {
+    "name": "labels",
+    "type": "Partial<BlessExcerptLabels>",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "class",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "default": "\"\""
+   }
+  ],
+  "events": [],
+  "slots": [
+   {
+    "name": "headerActions",
+    "type": "Snippet",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "children",
+    "type": "Snippet",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "exposed": []
+ },
  "BlessEyecatch": {
   "props": [
    {
@@ -12284,6 +12377,13 @@
     "type": "boolean | string",
     "required": false,
     "description": "badge text; true = NEW!"
+   },
+   {
+    "name": "badgeColor",
+    "type": "\"badge\" | \"accent\" | \"danger\" | \"warning\" | \"success\" | \"info\" | \"text\"",
+    "required": false,
+    "description": "badge color token",
+    "default": "\"text\""
    },
    {
     "name": "href",

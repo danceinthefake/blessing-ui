@@ -78,11 +78,7 @@
   }
 </script>
 
-<figure
-  class={["bless-gherkin", className].filter(Boolean).join(" ")}
-  aria-label={label}
-  {...rest}
->
+<figure class={["bless-gherkin", className].filter(Boolean).join(" ")} aria-label={label} {...rest}>
   {#if description}
     <p class="bless-gherkin__desc">{description}</p>
   {/if}
@@ -102,14 +98,28 @@
       </div>
     {/if}
 
-    <pre class={["bless-gherkin__pre", wrap ? "bless-gherkin__pre--wrap" : ""].filter(Boolean).join(" ")}><code class="bless-gherkin__code">{#each lines as line, i (i)}<span
-          class={[
-            "bless-gherkin__line",
-            line.kind === "step" ? "bless-gherkin__line--step" : "",
-            line.kind === "header" ? "bless-gherkin__line--header" : "",
-          ]
-            .filter(Boolean)
-            .join(" ")}>{#each line.tokens as tok, j (j)}{#if tok.kind === "keyword"}<span class="bless-gherkin__kw">{tok.text}</span>{:else if tok.kind === "placeholder"}<span class="bless-gherkin__placeholder">{tok.text}</span>{:else if tok.kind === "tag"}<span class="bless-gherkin__tag">{tok.text}</span>{:else if tok.kind === "comment"}<span class="bless-gherkin__comment">{tok.text}</span>{:else}{tok.text}{/if}{/each}{i < lines.length - 1 ? "\n" : ""}</span>{/each}</code></pre>
+    <pre
+      class={["bless-gherkin__pre", wrap ? "bless-gherkin__pre--wrap" : ""]
+        .filter(Boolean)
+        .join(" ")}><code class="bless-gherkin__code"
+        >{#each lines as line, i (i)}<span
+            class={[
+              "bless-gherkin__line",
+              line.kind === "step" ? "bless-gherkin__line--step" : "",
+              line.kind === "header" ? "bless-gherkin__line--header" : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+            >{#each line.tokens as tok, j (j)}{#if tok.kind === "keyword"}<span
+                  class="bless-gherkin__kw">{tok.text}</span
+                >{:else if tok.kind === "placeholder"}<span class="bless-gherkin__placeholder"
+                  >{tok.text}</span
+                >{:else if tok.kind === "tag"}<span class="bless-gherkin__tag">{tok.text}</span
+                >{:else if tok.kind === "comment"}<span class="bless-gherkin__comment"
+                  >{tok.text}</span
+                >{:else}{tok.text}{/if}{/each}{i < lines.length - 1 ? "\n" : ""}</span
+          >{/each}</code
+      ></pre>
   </div>
 
   {#each examples as ex, idx (idx)}

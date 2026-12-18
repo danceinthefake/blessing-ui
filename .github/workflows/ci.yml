@@ -1,14 +1,14 @@
 name: ci
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
@@ -52,14 +52,78 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:fast && pnpm docs:site
       - uses: actions/upload-artifact@v7
+        if: github.event_name != 'push' || github.ref == 'refs/heads/main'
         with:
           name: docs-dist
           path: apps/docs/dist
           retention-days: 1
 
+  # Pull requests run Chromium e2e: affected pages when scoped, full Chromium for global changes.
+  e2e-pr:
+    name: e2e · pr chromium
+    needs: docs
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: docs-dist
+          path: apps/docs/dist
+      - name: Compute affected pages
+        id: affected
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          ONLY=$(node e2e/affected.mjs "$BASE")
+          echo "only=$ONLY" >> "$GITHUB_OUTPUT"
+      - name: playwright version
+        if: steps.affected.outputs.only != '-'
+        id: pw
+        run: echo "version=$(node -p "require('./node_modules/playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: cache playwright browsers
+        if: steps.affected.outputs.only != '-'
+        id: pw-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.pw.outputs.version }}-chromium
+      - if: steps.affected.outputs.only != '-'
+        run: pnpm exec playwright install-deps chromium
+      - if: steps.affected.outputs.only != '-' && steps.pw-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install chromium
+      - name: Run scoped Chromium e2e
+        if: steps.affected.outputs.only != '-' && steps.affected.outputs.only != '*'
+        env:
+          E2E_ONLY: ${{ steps.affected.outputs.only }}
+        run: node e2e/changed.mjs
+      - name: Run full Chromium e2e
+        if: steps.affected.outputs.only == '*'
+        run: |
+          pnpm exec playwright test --project=chromium
+          node e2e/serve-dist.mjs apps/docs/dist 4173 &
+          sleep 3
+          node e2e/docs.mjs && node e2e/interact.mjs chromium && node e2e/blocks.mjs chromium && node e2e/axe.mjs && node e2e/motion.mjs
+      - uses: actions/upload-artifact@v7
+        if: failure() && steps.affected.outputs.only == '*'
+        with:
+          name: traces-pr-chromium
+          path: test-results/**/trace.zip
+          retention-days: 7
+
+  # Main and manual runs execute the full 3-browser matrix.
   e2e:
     name: e2e · ${{ matrix.name }}
     needs: docs
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -133,7 +197,7 @@ jobs:
   visual:
     name: visual diff
     needs: docs
-    if: "${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore: release ') }}"
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && !startsWith(github.event.head_commit.message, 'chore: release '))
     runs-on: ubuntu-24.04
     continue-on-error: true
     steps:

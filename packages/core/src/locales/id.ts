@@ -643,6 +643,13 @@ export const labelsId: BlessLabelsFull = {
     more: (n) => `+${n} lagi`,
     less: "Tampilkan lebih sedikit",
   },
+  BlessExcerpt: {
+    expand: "Tampilkan penuh",
+    collapse: "Ringkas",
+    openReader: "Buka pembaca",
+    closeReader: "Tutup",
+    readerTitle: "Isi penuh",
+  },
   BlessFacetFilter: {
     title: "Filter",
     price: "Harga",

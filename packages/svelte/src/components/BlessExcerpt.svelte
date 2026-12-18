@@ -167,12 +167,7 @@
         {open ? text.collapse : text.expand}
       </BlessButton>
       {#if reader}
-        <BlessButton
-          type="button"
-          size="sm"
-          variant="outline"
-          onclick={() => (readerOpen = true)}
-        >
+        <BlessButton type="button" size="sm" variant="outline" onclick={() => (readerOpen = true)}>
           {text.openReader}
         </BlessButton>
       {/if}
@@ -196,7 +191,13 @@
       </div>
     {/if}
     {#snippet footer()}
-      <BlessButton type="button" size="sm" variant="solid" color="accent" onclick={() => (readerOpen = false)}>
+      <BlessButton
+        type="button"
+        size="sm"
+        variant="solid"
+        color="accent"
+        onclick={() => (readerOpen = false)}
+      >
         {text.closeReader}
       </BlessButton>
     {/snippet}
