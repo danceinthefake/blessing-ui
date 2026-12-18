@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.16.0 — 2026-12-18
+
 ### Added
 
 - `BlessGherkin` and `tokenizeGherkin`: display Gherkin scenarios with sans-serif prose, monospace keywords, copy button, and `BlessTable` examples support.
