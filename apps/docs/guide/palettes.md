@@ -64,6 +64,17 @@ The [theme maker](./theme-maker) makes this block from one petal color. A palett
 
 `setPalette()` and `BlessPaletteToggle` know only the six built-in palettes (`blessPalettes`). A custom palette does not appear in the toggle and does not survive a `setPalette` round-trip.
 
+## Derive a palette in code
+
+Use `derivePalette` and `paletteCss` to generate the same WCAG 2.1 AA accent tokens at build time or runtime. Both helpers check contrast against `BLESS_MOOD_SURFACES` across Daylight, Golden hour, and Night.
+
+```ts
+import { derivePalette, paletteCss, BLESS_MOOD_SURFACES } from "blessing-ui";
+
+const palette = derivePalette("#2a9d8f", BLESS_MOOD_SURFACES);
+const css = paletteCss("jade", palette);
+```
+
 <script setup>
 import PaletteToggle from "../.vitepress/islands/PaletteToggle.svelte?island";
 import PaletteRetint from "../demos/PaletteRetint.svelte?island";

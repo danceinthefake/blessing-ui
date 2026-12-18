@@ -40,7 +40,7 @@
     text: lineText,
     speed = 30,
     instant = false,
-    more = true,
+    more,
     interactive = false,
     labels,
     class: className = "",
@@ -65,6 +65,7 @@
   let timer = 0;
 
   const hasPortrait = $derived(Boolean(avatar || emblem || portrait));
+  const showMore = $derived(more ?? (interactive || !instant));
   const letters = $derived([...(lineText ?? "")]);
   const shown = $derived(
     revealed === null ? (lineText ?? "") : letters.slice(0, revealed).join(""),
@@ -151,9 +152,30 @@
           <g transform="rotate(-10 16 16)">
             <ellipse cx="16" cy="8" rx="4.2" ry="6.8" fill="#cc466a" />
             <ellipse cx="16" cy="8" rx="4.2" ry="6.8" fill="#e6a817" transform="rotate(72 16 16)" />
-            <ellipse cx="16" cy="8" rx="4.2" ry="6.8" fill="#2f75ad" transform="rotate(144 16 16)" />
-            <ellipse cx="16" cy="8" rx="4.2" ry="6.8" fill="#8f5c8a" transform="rotate(216 16 16)" />
-            <ellipse cx="16" cy="8" rx="4.2" ry="6.8" fill="#687b00" transform="rotate(288 16 16)" />
+            <ellipse
+              cx="16"
+              cy="8"
+              rx="4.2"
+              ry="6.8"
+              fill="#2f75ad"
+              transform="rotate(144 16 16)"
+            />
+            <ellipse
+              cx="16"
+              cy="8"
+              rx="4.2"
+              ry="6.8"
+              fill="#8f5c8a"
+              transform="rotate(216 16 16)"
+            />
+            <ellipse
+              cx="16"
+              cy="8"
+              rx="4.2"
+              ry="6.8"
+              fill="#687b00"
+              transform="rotate(288 16 16)"
+            />
           </g>
         </svg>
       {/if}
@@ -178,7 +200,7 @@
       {@render children?.()}
     {/if}
   </p>
-  {#if interactive && more}
+  {#if interactive && showMore}
     <button
       type="button"
       class="bless-novel__more bless-novel__more--btn"
@@ -187,7 +209,7 @@
     >
       <BlessIcon name="chevron-down" size="xs" />
     </button>
-  {:else if more}
+  {:else if showMore}
     <span class="bless-novel__more" aria-hidden="true">
       <BlessIcon name="chevron-down" size="xs" />
     </span>

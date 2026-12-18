@@ -265,6 +265,8 @@ export { default as BlessEpisodeList } from "./components/BlessEpisodeList.svelt
 export type { BlessEpisodeListProps } from "./components/BlessEpisodeList.svelte";
 export { default as BlessEventCalendar } from "./components/BlessEventCalendar.svelte";
 export type { BlessEventCalendarProps } from "./components/BlessEventCalendar.svelte";
+export { default as BlessExcerpt } from "./components/BlessExcerpt.svelte";
+export type { BlessExcerptLabels, BlessExcerptProps } from "./components/BlessExcerpt.svelte";
 export { default as BlessEyecatch } from "./components/BlessEyecatch.svelte";
 export type { BlessEyecatchProps } from "./components/BlessEyecatch.svelte";
 export { default as BlessFacetFilter } from "./components/BlessFacetFilter.svelte";
@@ -315,6 +317,8 @@ export { default as BlessGantt } from "./components/BlessGantt.svelte";
 export type { BlessGanttProps } from "./components/BlessGantt.svelte";
 export { default as BlessGauge } from "./components/BlessGauge.svelte";
 export type { BlessGaugeProps } from "./components/BlessGauge.svelte";
+export { default as BlessGherkin } from "./components/BlessGherkin.svelte";
+export type { BlessGherkinExample, BlessGherkinLabels, BlessGherkinProps } from "./components/BlessGherkin.svelte";
 export { default as BlessGlossary } from "./components/BlessGlossary.svelte";
 export type { BlessGlossaryProps } from "./components/BlessGlossary.svelte";
 export { default as BlessGradebook } from "./components/BlessGradebook.svelte";
@@ -498,6 +502,8 @@ export { default as BlessOrderSummary } from "./components/BlessOrderSummary.sve
 export type { BlessOrderSummaryProps } from "./components/BlessOrderSummary.svelte";
 export { default as BlessOrgChart } from "./components/BlessOrgChart.svelte";
 export type { BlessOrgChartProps } from "./components/BlessOrgChart.svelte";
+export { default as BlessPageNav } from "./components/BlessPageNav.svelte";
+export type { BlessPageNavItem, BlessPageNavLabels, BlessPageNavProps } from "./components/BlessPageNav.svelte";
 export { default as BlessPagination } from "./components/BlessPagination.svelte";
 export type { BlessPaginationProps } from "./components/BlessPagination.svelte";
 export { default as BlessPaletteToggle } from "./components/BlessPaletteToggle.svelte";
@@ -1273,3 +1279,7 @@ export {
 } from "@blessing-ui/core/utils/shortcut";
 export { edgeSpeed, useAutoScroll } from "@blessing-ui/core/utils/useAutoScroll";
 export type { BlessQueryGroup } from "@blessing-ui/core/helpers/query";
+export { tokenizeGherkin } from "@blessing-ui/core/helpers/gherkin";
+export type { GherkinLine, GherkinToken, GherkinTokenKind } from "@blessing-ui/core/helpers/gherkin";
+export { BLESS_MOOD_SURFACES, derivePalette, paletteCss } from "@blessing-ui/core/utils/palette";
+export type { BlessDerivedPalette, BlessMoodSurfaces } from "@blessing-ui/core/utils/palette";

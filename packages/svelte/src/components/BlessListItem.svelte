@@ -6,6 +6,8 @@
     meta?: string | Snippet;
     /** badge text; true = NEW! */
     badge?: boolean | string;
+    /** badge color token */
+    badgeColor?: "badge" | "accent" | "danger" | "warning" | "success" | "info" | "text";
     href?: string;
     class?: string;
     children?: Snippet;
@@ -23,6 +25,7 @@
   let {
     meta,
     badge,
+    badgeColor = "text",
     href,
     class: className = "",
     children,
@@ -45,7 +48,7 @@
       {:else if meta}
         {meta}
       {/if}<BlessDash />{#if badge}
-        <BlessBadge scaled>{badge === true ? "NEW!" : badge}</BlessBadge>
+        <BlessBadge color={badgeColor} scaled>{badge === true ? "NEW!" : badge}</BlessBadge>
       {/if}
     </span>
   {/if}

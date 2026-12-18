@@ -145,8 +145,8 @@ for (const file of readdirSync(dir)
   out[name] = { ...splitRows(rows), exposed };
 }
 
-if (Object.keys(out).length !== 443) {
-  throw new Error(`meta: expected 443 public components, got ${Object.keys(out).length}`);
+if (Object.keys(out).length !== 446) {
+  throw new Error(`meta: expected 446 public components, got ${Object.keys(out).length}`);
 }
 
 mkdirSync(outDir, { recursive: true });

@@ -6,10 +6,14 @@
   font-family: var(--bless-font-sans);
   font-size: var(--bless-text-xs);
   color: var(--bless-color-text);
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 /* a small upright plate per key; flat — no keycap shadow */
 .bless-kbd__key {
   display: inline-block;
+  flex: none;
   min-width: 1.2em;
   padding: 2px 5px;
   border: var(--bless-border-width) solid var(--bless-color-text-muted);
@@ -19,6 +23,9 @@
   line-height: 1;
   text-align: center;
   text-transform: var(--bless-label-case);
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
   transform: skewX(var(--bless-skew));
 }
 .bless-kbd__key > span {

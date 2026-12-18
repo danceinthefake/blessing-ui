@@ -1,27 +1,27 @@
 [
   {
     "name": "BlessAccordion",
-    "js": 432,
+    "js": 431,
     "css": 95
   },
   {
     "name": "BlessAccordionItem",
-    "js": 986,
+    "js": 983,
     "css": 659
   },
   {
     "name": "BlessAchievements",
-    "js": 1079,
+    "js": 1080,
     "css": 514
   },
   {
     "name": "BlessActionSheet",
-    "js": 3561,
+    "js": 3552,
     "css": 1347
   },
   {
     "name": "BlessActivityFeed",
-    "js": 2423,
+    "js": 2449,
     "css": 688
   },
   {
@@ -31,112 +31,112 @@
   },
   {
     "name": "BlessAffix",
-    "js": 658,
+    "js": 655,
     "css": 134
   },
   {
     "name": "BlessAgentPlan",
-    "js": 1517,
+    "js": 1519,
     "css": 943
   },
   {
     "name": "BlessAlert",
-    "js": 2247,
+    "js": 2243,
     "css": 668
   },
   {
     "name": "BlessAlertDialog",
-    "js": 4273,
+    "js": 4268,
     "css": 1630
   },
   {
     "name": "BlessAnnotator",
-    "js": 4433,
+    "js": 4436,
     "css": 1668
   },
   {
     "name": "BlessAnswerCompare",
-    "js": 1357,
+    "js": 1354,
     "css": 592
   },
   {
     "name": "BlessApiEndpoint",
-    "js": 4709,
+    "js": 4695,
     "css": 1557
   },
   {
     "name": "BlessApiKeyField",
-    "js": 5876,
+    "js": 5877,
     "css": 1705
   },
   {
     "name": "BlessApplicationStatus",
-    "js": 1538,
+    "js": 1537,
     "css": 882
   },
   {
     "name": "BlessAppointmentCard",
-    "js": 3095,
+    "js": 3093,
     "css": 1670
   },
   {
     "name": "BlessApprovalFlow",
-    "js": 3353,
+    "js": 3349,
     "css": 1666
   },
   {
     "name": "BlessArticleHeader",
-    "js": 1847,
+    "js": 1848,
     "css": 685
   },
   {
     "name": "BlessArtifactPanel",
-    "js": 3290,
+    "js": 3307,
     "css": 1082
   },
   {
     "name": "BlessAspectRatio",
-    "js": 442,
+    "js": 440,
     "css": 168
   },
   {
     "name": "BlessAssignment",
-    "js": 5336,
+    "js": 5325,
     "css": 1960
   },
   {
     "name": "BlessAttachment",
-    "js": 1987,
+    "js": 1988,
     "css": 1410
   },
   {
     "name": "BlessAudioPlayer",
-    "js": 3611,
+    "js": 3585,
     "css": 1208
   },
   {
     "name": "BlessAudioRecorder",
-    "js": 3115,
+    "js": 3107,
     "css": 1329
   },
   {
     "name": "BlessAuditLog",
-    "js": 1837,
+    "js": 1839,
     "css": 815
   },
   {
     "name": "BlessAvailabilityGrid",
-    "js": 2144,
+    "js": 2140,
     "css": 565
   },
   {
     "name": "BlessAvatar",
-    "js": 860,
+    "js": 856,
     "css": 410
   },
   {
     "name": "BlessAvatarGroup",
-    "js": 1327,
+    "js": 1328,
     "css": 448
   },
   {
@@ -146,42 +146,42 @@
   },
   {
     "name": "BlessBackground",
-    "js": 531,
+    "js": 528,
     "css": 209
   },
   {
     "name": "BlessBadge",
-    "js": 503,
+    "js": 501,
     "css": 635
   },
   {
     "name": "BlessBalanceCard",
-    "js": 1673,
+    "js": 1668,
     "css": 550
   },
   {
     "name": "BlessBanner",
-    "js": 2220,
+    "js": 2209,
     "css": 565
   },
   {
     "name": "BlessBarChart",
-    "js": 2591,
+    "js": 2590,
     "css": 514
   },
   {
     "name": "BlessBatteryLevel",
-    "js": 884,
+    "js": 883,
     "css": 471
   },
   {
     "name": "BlessBeeswarm",
-    "js": 2569,
+    "js": 2570,
     "css": 645
   },
   {
     "name": "BlessBillOfMaterials",
-    "js": 2033,
+    "js": 2027,
     "css": 625
   },
   {
@@ -191,7 +191,7 @@
   },
   {
     "name": "BlessBodyMap",
-    "js": 1372,
+    "js": 1374,
     "css": 332
   },
   {
@@ -206,12 +206,12 @@
   },
   {
     "name": "BlessBreadcrumb",
-    "js": 1106,
+    "js": 1105,
     "css": 367
   },
   {
     "name": "BlessBubble",
-    "js": 1018,
+    "js": 1016,
     "css": 714
   },
   {
@@ -231,87 +231,87 @@
   },
   {
     "name": "BlessBumpChart",
-    "js": 2198,
+    "js": 2199,
     "css": 637
   },
   {
     "name": "BlessButton",
-    "js": 1424,
+    "js": 1420,
     "css": 1112
   },
   {
     "name": "BlessButtonGroup",
-    "js": 405,
+    "js": 403,
     "css": 360
   },
   {
     "name": "BlessCalendar",
-    "js": 3920,
+    "js": 3927,
     "css": 992
   },
   {
     "name": "BlessCallScreen",
-    "js": 2011,
+    "js": 2012,
     "css": 912
   },
   {
     "name": "BlessCameraCapture",
-    "js": 2737,
+    "js": 2735,
     "css": 1249
   },
   {
     "name": "BlessCandlestick",
-    "js": 2359,
+    "js": 2360,
     "css": 557
   },
   {
     "name": "BlessCard",
-    "js": 1320,
+    "js": 1321,
     "css": 697
   },
   {
     "name": "BlessCardInput",
-    "js": 2307,
+    "js": 2305,
     "css": 793
   },
   {
     "name": "BlessCarousel",
-    "js": 3492,
+    "js": 3482,
     "css": 950
   },
   {
     "name": "BlessCartDrawer",
-    "js": 5184,
+    "js": 5179,
     "css": 2160
   },
   {
     "name": "BlessCascadeSelect",
-    "js": 4721,
+    "js": 4720,
     "css": 1127
   },
   {
     "name": "BlessCertificate",
-    "js": 1056,
+    "js": 1057,
     "css": 630
   },
   {
     "name": "BlessChangelog",
-    "js": 1212,
+    "js": 1214,
     "css": 588
   },
   {
     "name": "BlessChapterList",
-    "js": 1243,
+    "js": 1242,
     "css": 514
   },
   {
     "name": "BlessChart",
-    "js": 999,
+    "js": 996,
     "css": 652
   },
   {
     "name": "BlessChatHistory",
-    "js": 3013,
+    "js": 2994,
     "css": 1184
   },
   {
@@ -321,37 +321,37 @@
   },
   {
     "name": "BlessCheckbox",
-    "js": 1224,
+    "js": 1225,
     "css": 653
   },
   {
     "name": "BlessChip",
-    "js": 2146,
+    "js": 2147,
     "css": 638
   },
   {
     "name": "BlessChordDiagram",
-    "js": 1976,
+    "js": 1975,
     "css": 451
   },
   {
     "name": "BlessCircularProgress",
-    "js": 1034,
+    "js": 1032,
     "css": 475
   },
   {
     "name": "BlessClientOnly",
-    "js": 271,
+    "js": 269,
     "css": 0
   },
   {
     "name": "BlessCoachmark",
-    "js": 2209,
+    "js": 2188,
     "css": 1457
   },
   {
     "name": "BlessCodeBlock",
-    "js": 2273,
+    "js": 2271,
     "css": 764
   },
   {
@@ -361,37 +361,37 @@
   },
   {
     "name": "BlessCollapsible",
-    "js": 775,
+    "js": 774,
     "css": 659
   },
   {
     "name": "BlessColorPicker",
-    "js": 1431,
+    "js": 1426,
     "css": 633
   },
   {
     "name": "BlessColorSwatches",
-    "js": 886,
+    "js": 883,
     "css": 446
   },
   {
     "name": "BlessCombobox",
-    "js": 5736,
+    "js": 5725,
     "css": 1552
   },
   {
     "name": "BlessCommand",
-    "js": 5855,
+    "js": 5853,
     "css": 1404
   },
   {
     "name": "BlessCommitList",
-    "js": 3522,
+    "js": 3504,
     "css": 1675
   },
   {
     "name": "BlessCompare",
-    "js": 733,
+    "js": 729,
     "css": 519
   },
   {
@@ -401,47 +401,47 @@
   },
   {
     "name": "BlessConfetti",
-    "js": 1461,
+    "js": 1462,
     "css": 134
   },
   {
     "name": "BlessConfirmPopup",
-    "js": 4545,
+    "js": 4542,
     "css": 1455
   },
   {
     "name": "BlessConnectionStatus",
-    "js": 907,
+    "js": 908,
     "css": 298
   },
   {
     "name": "BlessConsentBanner",
-    "js": 3345,
+    "js": 3339,
     "css": 1768
   },
   {
     "name": "BlessContactForm",
-    "js": 2117,
+    "js": 2118,
     "css": 604
   },
   {
     "name": "BlessContactPicker",
-    "js": 3751,
+    "js": 3748,
     "css": 1119
   },
   {
     "name": "BlessContainer",
-    "js": 423,
+    "js": 422,
     "css": 191
   },
   {
     "name": "BlessContextChips",
-    "js": 2690,
+    "js": 2693,
     "css": 889
   },
   {
     "name": "BlessContextMenu",
-    "js": 6696,
+    "js": 6682,
     "css": 919
   },
   {
@@ -451,52 +451,52 @@
   },
   {
     "name": "BlessContinueWatching",
-    "js": 1236,
+    "js": 1237,
     "css": 573
   },
   {
     "name": "BlessContrastChecker",
-    "js": 2016,
+    "js": 2029,
     "css": 611
   },
   {
     "name": "BlessControlChart",
-    "js": 2594,
+    "js": 2595,
     "css": 533
   },
   {
     "name": "BlessConversationList",
-    "js": 1758,
+    "js": 1760,
     "css": 919
   },
   {
     "name": "BlessCopyButton",
-    "js": 2024,
+    "js": 2018,
     "css": 1203
   },
   {
     "name": "BlessCountUp",
-    "js": 1242,
+    "js": 1239,
     "css": 358
   },
   {
     "name": "BlessCountdownBanner",
-    "js": 3098,
+    "js": 3087,
     "css": 826
   },
   {
     "name": "BlessCouponInput",
-    "js": 3316,
+    "js": 3305,
     "css": 1869
   },
   {
     "name": "BlessCourseCard",
-    "js": 1204,
+    "js": 1205,
     "css": 596
   },
   {
     "name": "BlessCronInput",
-    "js": 2179,
+    "js": 2183,
     "css": 561
   },
   {
@@ -506,47 +506,47 @@
   },
   {
     "name": "BlessCsvImport",
-    "js": 3447,
+    "js": 3444,
     "css": 1490
   },
   {
     "name": "BlessCurrencyConverter",
-    "js": 1708,
+    "js": 1710,
     "css": 496
   },
   {
     "name": "BlessDash",
-    "js": 337,
+    "js": 335,
     "css": 183
   },
   {
     "name": "BlessDataTable",
-    "js": 14024,
+    "js": 13979,
     "css": 3120
   },
   {
     "name": "BlessDataView",
-    "js": 4289,
-    "css": 1142
+    "js": 4286,
+    "css": 1216
   },
   {
     "name": "BlessDatePicker",
-    "js": 6551,
+    "js": 6573,
     "css": 1466
   },
   {
     "name": "BlessDateTimePicker",
-    "js": 7627,
+    "js": 7632,
     "css": 1596
   },
   {
     "name": "BlessDeferredContent",
-    "js": 678,
+    "js": 673,
     "css": 0
   },
   {
     "name": "BlessDeliveryPicker",
-    "js": 1805,
+    "js": 1812,
     "css": 660
   },
   {
@@ -556,142 +556,147 @@
   },
   {
     "name": "BlessDescriptions",
-    "js": 629,
+    "js": 627,
     "css": 464
   },
   {
     "name": "BlessDeviceTile",
-    "js": 1640,
+    "js": 1645,
     "css": 912
   },
   {
     "name": "BlessDialogHost",
-    "js": 3322,
+    "js": 3314,
     "css": 862
   },
   {
     "name": "BlessDiff",
-    "js": 2444,
+    "js": 2437,
     "css": 801
   },
   {
     "name": "BlessDock",
-    "js": 1763,
+    "js": 1761,
     "css": 764
   },
   {
     "name": "BlessDocumentChecklist",
-    "js": 1659,
+    "js": 1643,
     "css": 670
   },
   {
     "name": "BlessDocumentStatus",
-    "js": 2269,
+    "js": 2263,
     "css": 1482
   },
   {
     "name": "BlessDonutChart",
-    "js": 1544,
+    "js": 1545,
     "css": 646
   },
   {
     "name": "BlessDowntimePicker",
-    "js": 2389,
+    "js": 2385,
     "css": 1493
   },
   {
     "name": "BlessDrawer",
-    "js": 2968,
+    "js": 2967,
     "css": 1028
   },
   {
     "name": "BlessDropdownMenu",
-    "js": 6626,
+    "js": 6614,
     "css": 919
   },
   {
     "name": "BlessDumbbell",
-    "js": 2245,
+    "js": 2237,
     "css": 676
   },
   {
     "name": "BlessDurationInput",
-    "js": 2046,
+    "js": 2038,
     "css": 746
   },
   {
     "name": "BlessEditor",
-    "js": 2373,
+    "js": 2380,
     "css": 920
   },
   {
     "name": "BlessEligibilityCheck",
-    "js": 1997,
+    "js": 1994,
     "css": 711
   },
   {
     "name": "BlessEmailComposer",
-    "js": 5615,
+    "js": 5603,
     "css": 1920
   },
   {
     "name": "BlessEmailView",
-    "js": 3412,
+    "js": 3399,
     "css": 1874
   },
   {
     "name": "BlessEmojiPicker",
-    "js": 6516,
+    "js": 6502,
     "css": 703
   },
   {
     "name": "BlessEmpty",
-    "js": 686,
+    "js": 683,
     "css": 437
   },
   {
     "name": "BlessEpisodeList",
-    "js": 1429,
+    "js": 1432,
     "css": 683
   },
   {
     "name": "BlessEventCalendar",
-    "js": 3545,
+    "js": 3533,
     "css": 1661
   },
   {
+    "name": "BlessExcerpt",
+    "js": 5064,
+    "css": 2095
+  },
+  {
     "name": "BlessEyecatch",
-    "js": 1038,
+    "js": 1037,
     "css": 626
   },
   {
     "name": "BlessFacetFilter",
-    "js": 1913,
+    "js": 1916,
     "css": 622
   },
   {
     "name": "BlessFaqSearch",
-    "js": 2157,
+    "js": 2156,
     "css": 1081
   },
   {
     "name": "BlessFeatureFlags",
-    "js": 1736,
+    "js": 1729,
     "css": 949
   },
   {
     "name": "BlessFeatureGrid",
-    "js": 706,
+    "js": 703,
     "css": 431
   },
   {
     "name": "BlessField",
-    "js": 1441,
+    "js": 1442,
     "css": 403
   },
   {
     "name": "BlessFieldset",
-    "js": 839,
+    "js": 838,
     "css": 522
   },
   {
@@ -701,57 +706,57 @@
   },
   {
     "name": "BlessFileBrowser",
-    "js": 2173,
+    "js": 2170,
     "css": 862
   },
   {
     "name": "BlessFileInput",
-    "js": 3348,
+    "js": 3338,
     "css": 802
   },
   {
     "name": "BlessFileTree",
-    "js": 2883,
+    "js": 2880,
     "css": 586
   },
   {
     "name": "BlessFilterBar",
-    "js": 7305,
+    "js": 7285,
     "css": 2557
   },
   {
     "name": "BlessFlashcards",
-    "js": 2605,
+    "js": 2606,
     "css": 1410
   },
   {
     "name": "BlessFloatLabel",
-    "js": 642,
+    "js": 638,
     "css": 495
   },
   {
     "name": "BlessFloorPlan",
-    "js": 1182,
+    "js": 1183,
     "css": 556
   },
   {
     "name": "BlessFollowButton",
-    "js": 1005,
+    "js": 1000,
     "css": 416
   },
   {
     "name": "BlessFootnoteRef",
-    "js": 566,
+    "js": 567,
     "css": 251
   },
   {
     "name": "BlessFootnotes",
-    "js": 771,
+    "js": 770,
     "css": 412
   },
   {
     "name": "BlessForm",
-    "js": 1154,
+    "js": 1150,
     "css": 79
   },
   {
@@ -761,7 +766,7 @@
   },
   {
     "name": "BlessForumTopics",
-    "js": 2055,
+    "js": 2056,
     "css": 821
   },
   {
@@ -771,52 +776,57 @@
   },
   {
     "name": "BlessGallery",
-    "js": 4830,
+    "js": 4838,
     "css": 1526
   },
   {
     "name": "BlessGantt",
-    "js": 3626,
+    "js": 3620,
     "css": 1015
   },
   {
     "name": "BlessGauge",
-    "js": 1375,
+    "js": 1373,
     "css": 653
   },
   {
+    "name": "BlessGherkin",
+    "js": 2997,
+    "css": 1222
+  },
+  {
     "name": "BlessGlossary",
-    "js": 3013,
+    "js": 3009,
     "css": 699
   },
   {
     "name": "BlessGradebook",
-    "js": 1981,
+    "js": 1978,
     "css": 633
   },
   {
     "name": "BlessGrid",
-    "js": 652,
+    "js": 650,
     "css": 55
   },
   {
     "name": "BlessGroupCard",
-    "js": 3122,
+    "js": 3117,
     "css": 1627
   },
   {
     "name": "BlessHabitTracker",
-    "js": 1666,
+    "js": 1673,
     "css": 625
   },
   {
     "name": "BlessHeatmap",
-    "js": 1294,
+    "js": 1293,
     "css": 552
   },
   {
     "name": "BlessHeatmapCalendar",
-    "js": 2498,
+    "js": 2497,
     "css": 562
   },
   {
@@ -831,22 +841,22 @@
   },
   {
     "name": "BlessHotspots",
-    "js": 4239,
+    "js": 4247,
     "css": 774
   },
   {
     "name": "BlessHoverCard",
-    "js": 3164,
+    "js": 3168,
     "css": 574
   },
   {
     "name": "BlessIcon",
-    "js": 1549,
+    "js": 1546,
     "css": 187
   },
   {
     "name": "BlessIconPicker",
-    "js": 2092,
+    "js": 2088,
     "css": 1043
   },
   {
@@ -861,57 +871,57 @@
   },
   {
     "name": "BlessIndicator",
-    "js": 756,
+    "js": 753,
     "css": 627
   },
   {
     "name": "BlessInfiniteCanvas",
-    "js": 3504,
+    "js": 3489,
     "css": 1411
   },
   {
     "name": "BlessInfiniteScroll",
-    "js": 2382,
+    "js": 2368,
     "css": 1258
   },
   {
     "name": "BlessInplace",
-    "js": 2287,
+    "js": 2288,
     "css": 523
   },
   {
     "name": "BlessInput",
-    "js": 1289,
+    "js": 1287,
     "css": 746
   },
   {
     "name": "BlessInputGroup",
-    "js": 586,
+    "js": 583,
     "css": 628
   },
   {
     "name": "BlessInputMask",
-    "js": 1728,
+    "js": 1723,
     "css": 746
   },
   {
     "name": "BlessInputNumber",
-    "js": 2038,
+    "js": 2040,
     "css": 505
   },
   {
     "name": "BlessInputOTP",
-    "js": 1732,
+    "js": 1736,
     "css": 427
   },
   {
     "name": "BlessInputTags",
-    "js": 3568,
+    "js": 3570,
     "css": 923
   },
   {
     "name": "BlessInvoice",
-    "js": 2691,
+    "js": 2680,
     "css": 832
   },
   {
@@ -921,152 +931,152 @@
   },
   {
     "name": "BlessJournalEntry",
-    "js": 3590,
+    "js": 3586,
     "css": 1534
   },
   {
     "name": "BlessJsonViewer",
-    "js": 2909,
+    "js": 2905,
     "css": 598
   },
   {
     "name": "BlessKanban",
-    "js": 3241,
+    "js": 3247,
     "css": 684
   },
   {
     "name": "BlessKbd",
-    "js": 608,
+    "js": 606,
     "css": 312
   },
   {
     "name": "BlessKeyValueEditor",
-    "js": 1860,
+    "js": 1856,
     "css": 708
   },
   {
     "name": "BlessKnob",
-    "js": 1603,
+    "js": 1597,
     "css": 651
   },
   {
     "name": "BlessKnowledgeArticle",
-    "js": 2447,
+    "js": 2449,
     "css": 872
   },
   {
     "name": "BlessLabel",
-    "js": 570,
+    "js": 567,
     "css": 313
   },
   {
     "name": "BlessLanguageSwitcher",
-    "js": 1444,
+    "js": 1448,
     "css": 480
   },
   {
     "name": "BlessLayout",
-    "js": 1825,
+    "js": 1822,
     "css": 581
   },
   {
     "name": "BlessLeaderboard",
-    "js": 2281,
+    "js": 2280,
     "css": 862
   },
   {
     "name": "BlessLessonPath",
-    "js": 1301,
+    "js": 1302,
     "css": 629
   },
   {
     "name": "BlessLessonVideo",
-    "js": 1611,
+    "js": 1604,
     "css": 628
   },
   {
     "name": "BlessLightbox",
-    "js": 4366,
+    "js": 4376,
     "css": 1388
   },
   {
     "name": "BlessLineChart",
-    "js": 3107,
+    "js": 3112,
     "css": 839
   },
   {
     "name": "BlessLineItemEditor",
-    "js": 2702,
+    "js": 2704,
     "css": 641
   },
   {
     "name": "BlessLink",
-    "js": 1006,
+    "js": 1005,
     "css": 334
   },
   {
     "name": "BlessList",
-    "js": 379,
+    "js": 378,
     "css": 153
   },
   {
     "name": "BlessListItem",
-    "js": 1327,
+    "js": 1353,
     "css": 883
   },
   {
     "name": "BlessListbox",
-    "js": 2025,
+    "js": 2023,
     "css": 505
   },
   {
     "name": "BlessLiveBlog",
-    "js": 1525,
+    "js": 1522,
     "css": 771
   },
   {
     "name": "BlessLoadingBar",
-    "js": 548,
+    "js": 546,
     "css": 278
   },
   {
     "name": "BlessLogViewer",
-    "js": 2807,
+    "js": 2801,
     "css": 863
   },
   {
     "name": "BlessLogoCloud",
-    "js": 671,
+    "js": 670,
     "css": 454
   },
   {
     "name": "BlessLollipop",
-    "js": 2047,
+    "js": 2045,
     "css": 541
   },
   {
     "name": "BlessLoupe",
-    "js": 1149,
+    "js": 1148,
     "css": 314
   },
   {
     "name": "BlessLyrics",
-    "js": 1089,
+    "js": 1086,
     "css": 434
   },
   {
     "name": "BlessMachineBoard",
-    "js": 1306,
+    "js": 1303,
     "css": 550
   },
   {
     "name": "BlessMapPins",
-    "js": 2408,
+    "js": 2423,
     "css": 710
   },
   {
     "name": "BlessMarginComments",
-    "js": 1434,
+    "js": 1444,
     "css": 562
   },
   {
@@ -1076,122 +1086,122 @@
   },
   {
     "name": "BlessMarkdown",
-    "js": 3856,
+    "js": 3851,
     "css": 1110
   },
   {
     "name": "BlessMarkdownPreview",
-    "js": 14059,
+    "js": 14186,
     "css": 4020
   },
   {
     "name": "BlessMarker",
-    "js": 550,
+    "js": 547,
     "css": 602
   },
   {
     "name": "BlessMarquee",
-    "js": 1171,
+    "js": 1170,
     "css": 569
   },
   {
     "name": "BlessMasonry",
-    "js": 1437,
+    "js": 1434,
     "css": 256
   },
   {
     "name": "BlessMeasureConverter",
-    "js": 2010,
+    "js": 2004,
     "css": 559
   },
   {
     "name": "BlessMedicationSchedule",
-    "js": 1379,
+    "js": 1381,
     "css": 518
   },
   {
     "name": "BlessMention",
-    "js": 4017,
+    "js": 4018,
     "css": 921
   },
   {
     "name": "BlessMenubar",
-    "js": 757,
+    "js": 755,
     "css": 371
   },
   {
     "name": "BlessMessage",
-    "js": 1498,
+    "js": 1499,
     "css": 845
   },
   {
     "name": "BlessMessageFeedback",
-    "js": 3901,
+    "js": 3883,
     "css": 1899
   },
   {
     "name": "BlessMessageScroller",
-    "js": 2524,
+    "js": 2507,
     "css": 1326
   },
   {
     "name": "BlessMeterGroup",
-    "js": 1156,
+    "js": 1155,
     "css": 495
   },
   {
     "name": "BlessMindMap",
-    "js": 1705,
+    "js": 1702,
     "css": 392
   },
   {
     "name": "BlessMiniPlayer",
-    "js": 2708,
+    "js": 2710,
     "css": 937
   },
   {
     "name": "BlessMockup",
-    "js": 672,
+    "js": 670,
     "css": 690
   },
   {
     "name": "BlessModal",
-    "js": 2816,
+    "js": 2819,
     "css": 839
   },
   {
     "name": "BlessModelPicker",
-    "js": 5630,
+    "js": 5625,
     "css": 1100
   },
   {
     "name": "BlessNavigationMenu",
-    "js": 3737,
+    "js": 3738,
     "css": 754
   },
   {
     "name": "BlessNewsletterSignup",
-    "js": 3103,
+    "js": 3098,
     "css": 1692
   },
   {
     "name": "BlessNodeGraph",
-    "js": 6543,
+    "js": 6537,
     "css": 1718
   },
   {
     "name": "BlessNotificationInbox",
-    "js": 5659,
+    "js": 5658,
     "css": 2153
   },
   {
     "name": "BlessNotificationPrefs",
-    "js": 1364,
+    "js": 1357,
     "css": 474
   },
   {
     "name": "BlessNovelBox",
-    "js": 3038,
+    "js": 3026,
     "css": 1083
   },
   {
@@ -1201,7 +1211,7 @@
   },
   {
     "name": "BlessOnboardingChecklist",
-    "js": 4212,
+    "js": 4196,
     "css": 2111
   },
   {
@@ -1216,7 +1226,7 @@
   },
   {
     "name": "BlessOrderHistory",
-    "js": 1852,
+    "js": 1849,
     "css": 781
   },
   {
@@ -1226,7 +1236,7 @@
   },
   {
     "name": "BlessOrderSummary",
-    "js": 1792,
+    "js": 1791,
     "css": 526
   },
   {
@@ -1235,18 +1245,23 @@
     "css": 669
   },
   {
+    "name": "BlessPageNav",
+    "js": 1330,
+    "css": 651
+  },
+  {
     "name": "BlessPagination",
     "js": 3007,
     "css": 715
   },
   {
     "name": "BlessPaletteToggle",
-    "js": 1365,
+    "js": 1361,
     "css": 341
   },
   {
     "name": "BlessPaletteViewer",
-    "js": 1715,
+    "js": 1714,
     "css": 530
   },
   {
@@ -1256,12 +1271,12 @@
   },
   {
     "name": "BlessParallax",
-    "js": 860,
+    "js": 861,
     "css": 290
   },
   {
     "name": "BlessParallelCoordinates",
-    "js": 2090,
+    "js": 2089,
     "css": 742
   },
   {
@@ -1271,17 +1286,17 @@
   },
   {
     "name": "BlessPasswordInput",
-    "js": 2500,
+    "js": 2502,
     "css": 1201
   },
   {
     "name": "BlessPasswordMeter",
-    "js": 1081,
+    "js": 1079,
     "css": 551
   },
   {
     "name": "BlessPaymentSchedule",
-    "js": 1840,
+    "js": 1841,
     "css": 455
   },
   {
@@ -1291,7 +1306,7 @@
   },
   {
     "name": "BlessPaywall",
-    "js": 2433,
+    "js": 2431,
     "css": 1568
   },
   {
@@ -1301,62 +1316,62 @@
   },
   {
     "name": "BlessPhoneInput",
-    "js": 3292,
+    "js": 3285,
     "css": 1471
   },
   {
     "name": "BlessPickList",
-    "js": 3941,
+    "js": 3934,
     "css": 1589
   },
   {
     "name": "BlessPickingList",
-    "js": 2799,
+    "js": 2797,
     "css": 959
   },
   {
     "name": "BlessPictogram",
-    "js": 1356,
+    "js": 1350,
     "css": 460
   },
   {
     "name": "BlessPinPad",
-    "js": 2416,
+    "js": 2415,
     "css": 1351
   },
   {
     "name": "BlessPlaceSearch",
-    "js": 2051,
+    "js": 2049,
     "css": 686
   },
   {
     "name": "BlessPlayQueue",
-    "js": 4743,
+    "js": 4725,
     "css": 1117
   },
   {
     "name": "BlessPoll",
-    "js": 3439,
+    "js": 3426,
     "css": 1693
   },
   {
     "name": "BlessPopover",
-    "js": 2954,
+    "js": 2964,
     "css": 553
   },
   {
     "name": "BlessPortfolioGrid",
-    "js": 1187,
+    "js": 1188,
     "css": 651
   },
   {
     "name": "BlessPostComposer",
-    "js": 3751,
+    "js": 3735,
     "css": 1914
   },
   {
     "name": "BlessPosterRow",
-    "js": 1345,
+    "js": 1344,
     "css": 726
   },
   {
@@ -1366,12 +1381,12 @@
   },
   {
     "name": "BlessPresetRange",
-    "js": 4758,
+    "js": 4782,
     "css": 1154
   },
   {
     "name": "BlessPrice",
-    "js": 1241,
+    "js": 1239,
     "css": 399
   },
   {
@@ -1381,57 +1396,57 @@
   },
   {
     "name": "BlessPricingTable",
-    "js": 3177,
-    "css": 1747
+    "js": 3173,
+    "css": 1811
   },
   {
     "name": "BlessProductCard",
-    "js": 3079,
+    "js": 3076,
     "css": 1616
   },
   {
     "name": "BlessProductionCounter",
-    "js": 1483,
+    "js": 1487,
     "css": 715
   },
   {
     "name": "BlessProfileCard",
-    "js": 2866,
+    "js": 2862,
     "css": 1615
   },
   {
     "name": "BlessProgress",
-    "js": 863,
+    "js": 860,
     "css": 672
   },
   {
     "name": "BlessPromptInput",
-    "js": 4284,
+    "js": 4292,
     "css": 2163
   },
   {
     "name": "BlessPromptLibrary",
-    "js": 1801,
+    "js": 1792,
     "css": 765
   },
   {
     "name": "BlessPullQuote",
-    "js": 658,
+    "js": 657,
     "css": 412
   },
   {
     "name": "BlessPullToRefresh",
-    "js": 1644,
+    "js": 1643,
     "css": 601
   },
   {
     "name": "BlessPyramid",
-    "js": 1376,
+    "js": 1377,
     "css": 536
   },
   {
     "name": "BlessQrCode",
-    "js": 760,
+    "js": 758,
     "css": 239
   },
   {
@@ -1441,112 +1456,112 @@
   },
   {
     "name": "BlessQueryBuilder",
-    "js": 4810,
+    "js": 4803,
     "css": 2254
   },
   {
     "name": "BlessQuestionnaire",
-    "js": 5455,
+    "js": 5452,
     "css": 2562
   },
   {
     "name": "BlessQuiz",
-    "js": 2883,
+    "js": 2879,
     "css": 1433
   },
   {
     "name": "BlessQuotaUsage",
-    "js": 1198,
+    "js": 1197,
     "css": 491
   },
   {
     "name": "BlessRadar",
-    "js": 1548,
+    "js": 1542,
     "css": 449
   },
   {
     "name": "BlessRadialBar",
-    "js": 1185,
+    "js": 1183,
     "css": 436
   },
   {
     "name": "BlessRadialMenu",
-    "js": 2399,
+    "js": 2403,
     "css": 596
   },
   {
     "name": "BlessRadio",
-    "js": 949,
+    "js": 944,
     "css": 545
   },
   {
     "name": "BlessRadioGroup",
-    "js": 962,
+    "js": 959,
     "css": 272
   },
   {
     "name": "BlessRange",
-    "js": 1375,
+    "js": 1368,
     "css": 612
   },
   {
     "name": "BlessRangeCalendar",
-    "js": 5703,
+    "js": 5701,
     "css": 1572
   },
   {
     "name": "BlessRangeChart",
-    "js": 2233,
+    "js": 2234,
     "css": 571
   },
   {
     "name": "BlessRating",
-    "js": 1083,
+    "js": 1082,
     "css": 509
   },
   {
     "name": "BlessReactions",
-    "js": 9863,
+    "js": 9852,
     "css": 1291
   },
   {
     "name": "BlessReadMore",
-    "js": 947,
+    "js": 944,
     "css": 344
   },
   {
     "name": "BlessReadReceipt",
-    "js": 932,
+    "js": 930,
     "css": 432
   },
   {
     "name": "BlessReadingProgress",
-    "js": 1317,
+    "js": 1478,
     "css": 376
   },
   {
     "name": "BlessReasoning",
-    "js": 1202,
+    "js": 1203,
     "css": 665
   },
   {
     "name": "BlessRecordHeader",
-    "js": 957,
+    "js": 956,
     "css": 573
   },
   {
     "name": "BlessRecurrencePicker",
-    "js": 2364,
+    "js": 2359,
     "css": 597
   },
   {
     "name": "BlessRelatedArticles",
-    "js": 986,
+    "js": 984,
     "css": 542
   },
   {
     "name": "BlessRelativeTime",
-    "js": 1011,
+    "js": 1014,
     "css": 0
   },
   {
@@ -1556,27 +1571,27 @@
   },
   {
     "name": "BlessRequestInspector",
-    "js": 4550,
+    "js": 4531,
     "css": 1478
   },
   {
     "name": "BlessResizable",
-    "js": 1255,
+    "js": 1259,
     "css": 469
   },
   {
     "name": "BlessReturnRequest",
-    "js": 3305,
+    "js": 3299,
     "css": 1552
   },
   {
     "name": "BlessReviewSummary",
-    "js": 1441,
+    "js": 1458,
     "css": 708
   },
   {
     "name": "BlessRoomBooking",
-    "js": 1930,
+    "js": 1932,
     "css": 748
   },
   {
@@ -1586,17 +1601,17 @@
   },
   {
     "name": "BlessRouteSteps",
-    "js": 1492,
+    "js": 1493,
     "css": 421
   },
   {
     "name": "BlessRsvp",
-    "js": 1981,
+    "js": 1989,
     "css": 830
   },
   {
     "name": "BlessRuleBuilder",
-    "js": 3114,
+    "js": 3109,
     "css": 1360
   },
   {
@@ -1611,13 +1626,13 @@
   },
   {
     "name": "BlessSavedForm",
-    "js": 1437,
+    "js": 1439,
     "css": 412
   },
   {
     "name": "BlessScatterChart",
-    "js": 2622,
-    "css": 559
+    "js": 2623,
+    "css": 563
   },
   {
     "name": "BlessSceneButtons",
@@ -1626,52 +1641,52 @@
   },
   {
     "name": "BlessScheduler",
-    "js": 5658,
+    "js": 5624,
     "css": 1814
   },
   {
     "name": "BlessScrollArea",
-    "js": 507,
+    "js": 505,
     "css": 280
   },
   {
     "name": "BlessScrollTop",
-    "js": 2181,
+    "js": 2172,
     "css": 554
   },
   {
     "name": "BlessSearchResult",
-    "js": 1381,
+    "js": 1382,
     "css": 502
   },
   {
     "name": "BlessSearchResults",
-    "js": 6381,
+    "js": 6390,
     "css": 1586
   },
   {
     "name": "BlessSeatPicker",
-    "js": 2373,
+    "js": 2365,
     "css": 866
   },
   {
     "name": "BlessSection",
-    "js": 995,
+    "js": 996,
     "css": 623
   },
   {
     "name": "BlessSelect",
-    "js": 1375,
+    "js": 1366,
     "css": 1075
   },
   {
     "name": "BlessSelectionToolbar",
-    "js": 2102,
+    "js": 2103,
     "css": 375
   },
   {
     "name": "BlessSeparator",
-    "js": 622,
+    "js": 620,
     "css": 372
   },
   {
@@ -1681,87 +1696,87 @@
   },
   {
     "name": "BlessShareBar",
-    "js": 1158,
+    "js": 1156,
     "css": 391
   },
   {
     "name": "BlessSheet",
-    "js": 2752,
+    "js": 2759,
     "css": 1028
   },
   {
     "name": "BlessShiftHandover",
-    "js": 2793,
+    "js": 2788,
     "css": 1538
   },
   {
     "name": "BlessShipmentTracker",
-    "js": 1818,
+    "js": 1817,
     "css": 995
   },
   {
     "name": "BlessShortcutRecorder",
-    "js": 2371,
+    "js": 2363,
     "css": 634
   },
   {
     "name": "BlessShortcutSheet",
-    "js": 2488,
+    "js": 2485,
     "css": 1133
   },
   {
     "name": "BlessSidebarNav",
-    "js": 1532,
+    "js": 1533,
     "css": 879
   },
   {
     "name": "BlessSignaturePad",
-    "js": 2562,
+    "js": 2556,
     "css": 1250
   },
   {
     "name": "BlessSkeleton",
-    "js": 615,
+    "js": 613,
     "css": 263
   },
   {
     "name": "BlessSkew",
-    "js": 600,
+    "js": 598,
     "css": 297
   },
   {
     "name": "BlessSkuField",
-    "js": 1464,
+    "js": 1459,
     "css": 539
   },
   {
     "name": "BlessSlaTimer",
-    "js": 1213,
+    "js": 1205,
     "css": 370
   },
   {
     "name": "BlessSleepChart",
-    "js": 2014,
+    "js": 2015,
     "css": 360
   },
   {
     "name": "BlessSlideItem",
-    "js": 1352,
+    "js": 1351,
     "css": 332
   },
   {
     "name": "BlessSlideTransition",
-    "js": 334,
+    "js": 333,
     "css": 0
   },
   {
     "name": "BlessSlider",
-    "js": 1166,
+    "js": 1165,
     "css": 613
   },
   {
     "name": "BlessSliderCaptcha",
-    "js": 2039,
+    "js": 2033,
     "css": 738
   },
   {
@@ -1771,72 +1786,72 @@
   },
   {
     "name": "BlessSlotPicker",
-    "js": 1290,
+    "js": 1288,
     "css": 652
   },
   {
     "name": "BlessSmallMultiples",
-    "js": 2860,
+    "js": 2862,
     "css": 663
   },
   {
     "name": "BlessSortable",
-    "js": 3627,
+    "js": 3609,
     "css": 632
   },
   {
     "name": "BlessSources",
-    "js": 936,
+    "js": 937,
     "css": 725
   },
   {
     "name": "BlessSparkline",
-    "js": 1615,
+    "js": 1613,
     "css": 319
   },
   {
     "name": "BlessSpeedDial",
-    "js": 1145,
+    "js": 1143,
     "css": 897
   },
   {
     "name": "BlessSpinner",
-    "js": 411,
+    "js": 409,
     "css": 341
   },
   {
     "name": "BlessSplash",
-    "js": 1149,
+    "js": 1144,
     "css": 494
   },
   {
     "name": "BlessSplitButton",
-    "js": 7865,
+    "js": 7859,
     "css": 1887
   },
   {
     "name": "BlessSplitView",
-    "js": 2289,
+    "js": 2281,
     "css": 641
   },
   {
     "name": "BlessSpoiler",
-    "js": 943,
+    "js": 944,
     "css": 443
   },
   {
     "name": "BlessSpreadsheet",
-    "js": 2525,
+    "js": 2506,
     "css": 567
   },
   {
     "name": "BlessStack",
-    "js": 603,
+    "js": 602,
     "css": 59
   },
   {
     "name": "BlessStage",
-    "js": 1367,
+    "js": 1364,
     "css": 795
   },
   {
@@ -1851,17 +1866,17 @@
   },
   {
     "name": "BlessSteps",
-    "js": 1103,
+    "js": 1091,
     "css": 768
   },
   {
     "name": "BlessStickyBoard",
-    "js": 1798,
+    "js": 1803,
     "css": 587
   },
   {
     "name": "BlessStockLevels",
-    "js": 1674,
+    "js": 1675,
     "css": 589
   },
   {
@@ -1871,7 +1886,7 @@
   },
   {
     "name": "BlessStories",
-    "js": 4803,
+    "js": 4817,
     "css": 1422
   },
   {
@@ -1881,52 +1896,52 @@
   },
   {
     "name": "BlessStreamingText",
-    "js": 808,
+    "js": 805,
     "css": 270
   },
   {
     "name": "BlessSuggestions",
-    "js": 815,
+    "js": 816,
     "css": 478
   },
   {
     "name": "BlessSunburst",
-    "js": 1731,
+    "js": 1730,
     "css": 548
   },
   {
     "name": "BlessSwap",
-    "js": 844,
+    "js": 840,
     "css": 460
   },
   {
     "name": "BlessSwipeDeck",
-    "js": 3663,
+    "js": 3648,
     "css": 1613
   },
   {
     "name": "BlessSwitch",
-    "js": 937,
+    "js": 936,
     "css": 647
   },
   {
     "name": "BlessSystemStatus",
-    "js": 1344,
+    "js": 1346,
     "css": 586
   },
   {
     "name": "BlessTabPanels",
-    "js": 1411,
+    "js": 1407,
     "css": 271
   },
   {
     "name": "BlessTable",
-    "js": 1206,
+    "js": 1205,
     "css": 583
   },
   {
     "name": "BlessTabs",
-    "js": 1656,
+    "js": 1647,
     "css": 647
   },
   {
@@ -1936,12 +1951,12 @@
   },
   {
     "name": "BlessTaskList",
-    "js": 2353,
+    "js": 2370,
     "css": 799
   },
   {
     "name": "BlessTeamGrid",
-    "js": 1513,
+    "js": 1512,
     "css": 803
   },
   {
@@ -1951,32 +1966,32 @@
   },
   {
     "name": "BlessTestimonials",
-    "js": 1903,
+    "js": 1904,
     "css": 958
   },
   {
     "name": "BlessText",
-    "js": 604,
+    "js": 598,
     "css": 338
   },
   {
     "name": "BlessTextarea",
-    "js": 1232,
+    "js": 1231,
     "css": 720
   },
   {
     "name": "BlessThemeToggle",
-    "js": 3662,
-    "css": 909
+    "js": 3660,
+    "css": 982
   },
   {
     "name": "BlessThermostat",
-    "js": 2716,
+    "js": 2717,
     "css": 1001
   },
   {
     "name": "BlessThread",
-    "js": 2193,
+    "js": 2192,
     "css": 1023
   },
   {
@@ -1986,7 +2001,7 @@
   },
   {
     "name": "BlessTicketView",
-    "js": 3715,
+    "js": 3712,
     "css": 1767
   },
   {
@@ -1996,27 +2011,27 @@
   },
   {
     "name": "BlessTimeTracker",
-    "js": 1969,
+    "js": 1977,
     "css": 642
   },
   {
     "name": "BlessTimeline",
-    "js": 811,
+    "js": 808,
     "css": 504
   },
   {
     "name": "BlessTimer",
-    "js": 2931,
+    "js": 2924,
     "css": 1313
   },
   {
     "name": "BlessTimezonePicker",
-    "js": 6286,
+    "js": 6276,
     "css": 1552
   },
   {
     "name": "BlessToaster",
-    "js": 2839,
+    "js": 2835,
     "css": 1052
   },
   {
@@ -2026,22 +2041,22 @@
   },
   {
     "name": "BlessToggle",
-    "js": 969,
+    "js": 965,
     "css": 627
   },
   {
     "name": "BlessToggleGroup",
-    "js": 585,
-    "css": 171
+    "js": 583,
+    "css": 272
   },
   {
     "name": "BlessTokenCost",
-    "js": 1345,
+    "js": 1341,
     "css": 346
   },
   {
     "name": "BlessToolCall",
-    "js": 1470,
+    "js": 1471,
     "css": 973
   },
   {
@@ -2051,12 +2066,12 @@
   },
   {
     "name": "BlessTooltip",
-    "js": 2740,
+    "js": 2739,
     "css": 520
   },
   {
     "name": "BlessTour",
-    "js": 4128,
+    "js": 4121,
     "css": 1416
   },
   {
@@ -2071,22 +2086,22 @@
   },
   {
     "name": "BlessTree",
-    "js": 2303,
+    "js": 2302,
     "css": 586
   },
   {
     "name": "BlessTreeSelect",
-    "js": 7679,
+    "js": 7678,
     "css": 1605
   },
   {
     "name": "BlessTreeTable",
-    "js": 2049,
+    "js": 2038,
     "css": 842
   },
   {
     "name": "BlessTreemap",
-    "js": 2866,
+    "js": 2858,
     "css": 572
   },
   {
@@ -2101,57 +2116,57 @@
   },
   {
     "name": "BlessTypingIndicator",
-    "js": 715,
+    "js": 716,
     "css": 361
   },
   {
     "name": "BlessUnitConverter",
-    "js": 1710,
+    "js": 1704,
     "css": 518
   },
   {
     "name": "BlessUploader",
-    "js": 6263,
+    "js": 6259,
     "css": 2146
   },
   {
     "name": "BlessUptimeBar",
-    "js": 1281,
+    "js": 1279,
     "css": 573
   },
   {
     "name": "BlessVariantPicker",
-    "js": 1209,
+    "js": 1206,
     "css": 698
   },
   {
     "name": "BlessVenn",
-    "js": 1942,
+    "js": 1943,
     "css": 529
   },
   {
     "name": "BlessVersionHistory",
-    "js": 1894,
+    "js": 1896,
     "css": 879
   },
   {
     "name": "BlessVideo",
-    "js": 694,
+    "js": 691,
     "css": 173
   },
   {
     "name": "BlessVirtualScroller",
-    "js": 1396,
+    "js": 1394,
     "css": 327
   },
   {
     "name": "BlessVitalsPanel",
-    "js": 1455,
+    "js": 1443,
     "css": 588
   },
   {
     "name": "BlessVoiceInput",
-    "js": 1827,
+    "js": 1822,
     "css": 645
   },
   {
@@ -2166,52 +2181,52 @@
   },
   {
     "name": "BlessWatermark",
-    "js": 388,
+    "js": 386,
     "css": 304
   },
   {
     "name": "BlessWatermarkOverlay",
-    "js": 868,
+    "js": 866,
     "css": 174
   },
   {
     "name": "BlessWaveform",
-    "js": 1344,
+    "js": 1355,
     "css": 366
   },
   {
     "name": "BlessWeatherForecast",
-    "js": 2353,
+    "js": 2352,
     "css": 709
   },
   {
     "name": "BlessWebhookLog",
-    "js": 2508,
+    "js": 2507,
     "css": 1618
   },
   {
     "name": "BlessWishlistButton",
-    "js": 1074,
+    "js": 1072,
     "css": 490
   },
   {
     "name": "BlessWorkInstructions",
-    "js": 2548,
+    "js": 2545,
     "css": 1493
   },
   {
     "name": "BlessWorkOrderCard",
-    "js": 2562,
+    "js": 2559,
     "css": 1488
   },
   {
     "name": "BlessWorkoutLog",
-    "js": 1784,
+    "js": 1790,
     "css": 581
   },
   {
     "name": "BlessWorldClock",
-    "js": 1159,
+    "js": 1157,
     "css": 357
   }
 ]
