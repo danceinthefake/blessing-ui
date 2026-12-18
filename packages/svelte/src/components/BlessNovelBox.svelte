@@ -152,9 +152,30 @@
           <g transform="rotate(-10 16 16)">
             <ellipse cx="16" cy="8" rx="4.2" ry="6.8" fill="#cc466a" />
             <ellipse cx="16" cy="8" rx="4.2" ry="6.8" fill="#e6a817" transform="rotate(72 16 16)" />
-            <ellipse cx="16" cy="8" rx="4.2" ry="6.8" fill="#2f75ad" transform="rotate(144 16 16)" />
-            <ellipse cx="16" cy="8" rx="4.2" ry="6.8" fill="#8f5c8a" transform="rotate(216 16 16)" />
-            <ellipse cx="16" cy="8" rx="4.2" ry="6.8" fill="#687b00" transform="rotate(288 16 16)" />
+            <ellipse
+              cx="16"
+              cy="8"
+              rx="4.2"
+              ry="6.8"
+              fill="#2f75ad"
+              transform="rotate(144 16 16)"
+            />
+            <ellipse
+              cx="16"
+              cy="8"
+              rx="4.2"
+              ry="6.8"
+              fill="#8f5c8a"
+              transform="rotate(216 16 16)"
+            />
+            <ellipse
+              cx="16"
+              cy="8"
+              rx="4.2"
+              ry="6.8"
+              fill="#687b00"
+              transform="rotate(288 16 16)"
+            />
           </g>
         </svg>
       {/if}
