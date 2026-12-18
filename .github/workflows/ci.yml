@@ -197,7 +197,7 @@ jobs:
   visual:
     name: visual diff
     needs: docs
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && !startsWith(github.event.head_commit.message, 'chore: release '))
+    if: "${{ github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && !startsWith(github.event.head_commit.message, 'chore: release ')) }}"
     runs-on: ubuntu-24.04
     continue-on-error: true
     steps:
