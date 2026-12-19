@@ -18,8 +18,7 @@
   position: relative;
   height: var(--_h);
   background: transparent; /* a line you write on, not a box */
-  border-bottom: calc(1.5 * var(--bless-border-width)) solid
-    color-mix(in srgb, var(--bless-color-text-muted) 55%, transparent);
+  border-bottom: calc(1.5 * var(--bless-border-width)) solid var(--bless-color-field-edge);
   transition: border-color var(--bless-duration-base) var(--bless-ease-out);
 }
 .bless-select__field::after {

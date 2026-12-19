@@ -32,6 +32,10 @@
   --bless-color-on-text: var(--bless-color-bg); /* text on a --bless-color-text fill */
   --bless-color-on-light: #241f26; /* text on warning / success fills (too pale for white) */
   --bless-color-border: rgb(36 31 38 / 0.1); /* quiet warm hairline; light and space part things */
+  /* a field edge: >=3:1 on bg, surface, and surface-2 in every mood (WCAG 1.4.11); resolves the mood's muted */
+  --bless-color-field-edge: color-mix(in srgb, var(--bless-color-text-muted) 80%, transparent);
+  /* the share of the text color in a soft badge's ink: APCA Lc 60 on its wash over bg, surface, and surface-2 */
+  --bless-badge-ink: 40%;
   --bless-color-hover: rgb(36 31 38 / 0.06); /* subtle hover surface wash (replaces 0.6 opacity fade) */
   --bless-color-rule: var(--bless-color-text);
   --bless-color-backdrop: rgb(36 31 38 / 0.55); /* dialog / sheet scrim, tinted with the ink */
@@ -183,7 +187,7 @@
 :root:not([data-theme="light"], [data-theme="golden"]) {
   @media (prefers-color-scheme: dark) {
     --bless-color-text: #f1ece8;
-    --bless-color-text-muted: #a3a6ba;
+    --bless-color-text-muted: #b3b6cb; /* APCA Lc 61 on surface */
     --bless-color-bg: #111525;
     --bless-color-surface: #1c2136;
     --bless-color-surface-glass: rgb(28 33 54 / 0.84);
@@ -206,8 +210,8 @@
     --bless-color-chart-3: #ffa800;
     --bless-color-chart-4: #c0e722;
     --bless-color-danger: #d63a3a; /* white 4.6:1; 3.3:1 as a border on dark surface */
-    --bless-color-danger-text: #f15757; /* 4.5:1 on dark surface */
-    --bless-color-info-text: #b57bff;
+    --bless-color-danger-text: #fe9d97; /* APCA Lc 61 on dark surface */
+    --bless-color-info-text: #caa7ff; /* APCA Lc 61 on dark surface */
     --bless-color-chart-5: #9aa4ad;
     /* light-on-dark reads thinner (irradiation); one step up keeps hairlines legible */
     --bless-font-weight-thin: 300;
@@ -216,7 +220,7 @@
 }
 :root[data-theme="dark"] {
   --bless-color-text: #f1ece8;
-  --bless-color-text-muted: #a3a6ba;
+  --bless-color-text-muted: #b3b6cb;
   --bless-color-bg: #111525;
   --bless-color-surface: #1c2136;
   --bless-color-surface-glass: rgb(28 33 54 / 0.84);
@@ -239,8 +243,8 @@
   --bless-color-chart-3: #ffa800;
   --bless-color-chart-4: #c0e722;
   --bless-color-danger: #d63a3a; /* white 4.6:1; 3.3:1 as a border on dark surface */
-  --bless-color-danger-text: #f15757;
-  --bless-color-info-text: #b57bff;
+  --bless-color-danger-text: #fe9d97;
+  --bless-color-info-text: #caa7ff;
   --bless-color-chart-5: #9aa4ad;
   --bless-font-weight-thin: 300;
   color-scheme: dark;
@@ -262,6 +266,7 @@
   --bless-color-hover: rgb(41 32 33 / 0.06);
   --bless-color-rule: #292021;
   --bless-color-on-light: #292021;
+  --bless-badge-ink: 55%; /* the amber well is darker, so the ink takes more of the text */
   --bless-edge: inset 0 1px 0 rgb(255 250 242 / 0.82);
   --bless-light:
     radial-gradient(92% 62% at 94% 0%, rgb(255 198 122 / 0.72) 0%, transparent 56%),
@@ -463,22 +468,22 @@
 
 /* ---- accent as text, dark ----
  * After the palettes so it wins: the light-mode text cuts are too dark for dark greys, so every
- * palette lifts to ≥4.5:1 on dark surface.
+ * palette lifts to APCA Lc 60 (and so >=4.5:1) on dark surface.
  */
 :root:not([data-theme="light"], [data-theme="golden"]) {
   @media (prefers-color-scheme: dark) {
-    --bless-color-accent-text: #f47a9c; /* Megumi, lifted for ≥6:1 on starry cobalt surface */
+    --bless-color-accent-text: #ff99b3; /* Megumi, lifted for APCA Lc 60 on starry cobalt surface */
     &[data-palette="utaha"] {
-      --bless-color-accent-text: #f37b75;
+      --bless-color-accent-text: #ff9c96;
     }
     &[data-palette="tomoya"] {
-      --bless-color-accent-text: #8c9eff;
+      --bless-color-accent-text: #a3b4fe;
     }
     &[data-palette="izumi"] {
-      --bless-color-accent-text: #78b7ea;
+      --bless-color-accent-text: #7fbef1;
     }
     &[data-palette="michiru"] {
-      --bless-color-accent-text: #c991c3;
+      --bless-color-accent-text: #dea5d8;
     }
     &[data-palette="eriri"] {
       --bless-color-accent-text: #bcd92b;
@@ -486,18 +491,18 @@
   }
 }
 :root[data-theme="dark"] {
-  --bless-color-accent-text: #f47a9c;
+  --bless-color-accent-text: #ff99b3;
   &[data-palette="utaha"] {
-    --bless-color-accent-text: #f37b75;
+    --bless-color-accent-text: #ff9c96;
   }
   &[data-palette="tomoya"] {
-    --bless-color-accent-text: #8c9eff;
+    --bless-color-accent-text: #a3b4fe;
   }
   &[data-palette="izumi"] {
-    --bless-color-accent-text: #78b7ea;
+    --bless-color-accent-text: #7fbef1;
   }
   &[data-palette="michiru"] {
-    --bless-color-accent-text: #c991c3;
+    --bless-color-accent-text: #dea5d8;
   }
   &[data-palette="eriri"] {
     --bless-color-accent-text: #bcd92b;

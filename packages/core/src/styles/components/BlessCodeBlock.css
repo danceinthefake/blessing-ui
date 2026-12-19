@@ -54,6 +54,8 @@
   text-transform: var(--bless-label-case);
 }
 .bless-code__copy {
+  min-width: 32px;
+  min-height: 32px; /* pointer target */
   padding: var(--bless-space-1) var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);

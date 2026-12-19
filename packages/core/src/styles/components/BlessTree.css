@@ -10,7 +10,7 @@
 .bless-tree__group {
   padding-inline-start: var(--bless-space-4);
   border-inline-start: var(--bless-border-width) solid var(--bless-color-border);
-  margin-inline-start: 9px;
+  margin-inline-start: var(--bless-space-3); /* under the chevron centre */
 }
 .bless-tree__row {
   border-radius: var(--bless-radius);
@@ -23,6 +23,7 @@
   background: none;
   color: inherit;
   font: inherit;
+  min-height: 32px; /* pointer target */
   line-height: var(--bless-leading-normal);
   text-align: start;
   text-decoration: none;
@@ -44,11 +45,13 @@
   font-weight: var(--bless-font-weight-bold);
 }
 .bless-tree__row--leaf {
-  padding-inline-start: calc(var(--bless-space-2) + 14px);
+  padding-inline-start: calc(
+    var(--bless-space-2) + 12px + var(--bless-space-1)
+  ); /* past the chevron and its gap */
 }
 .bless-tree__chevron {
   display: inline-block;
-  width: 10px;
+  width: 12px;
   color: var(--bless-color-text-muted);
   transition: transform var(--bless-duration-base);
 }

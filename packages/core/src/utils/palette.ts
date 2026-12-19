@@ -1,6 +1,6 @@
 // Derive an AA-compliant Blessing UI accent palette from a single petal hex color.
 // Checks all three moods: Daylight, Golden hour, and Night.
-import { contrastRatio, hexToRgb } from "./contrast";
+import { apcaContrast, contrastRatio, hexToRgb } from "./contrast";
 
 export interface BlessMoodSurfaces {
   readonly daylight: { readonly bg: string; readonly surface: string };
@@ -26,6 +26,7 @@ export interface BlessDerivedPalette {
 
 /**
  * Derive a WCAG 2.1 AA palette from one hex color across Daylight, Golden hour, and Night.
+ * Accent text also reaches APCA Lc 60, because a light text that passes 4.5:1 can still read faint on Night.
  * Throws if `petal` is not a valid 3- or 6-digit hex color.
  */
 export function derivePalette(
@@ -48,8 +49,8 @@ export function derivePalette(
 
   return {
     accent,
-    accentText: stepUntil(petal, (c) => minContrast(c, lightSurfaces) >= 4.5, "shade"),
-    accentTextDark: stepUntil(petal, (c) => minContrast(c, darkSurfaces) >= 4.5, "tint"),
+    accentText: stepUntil(petal, (c) => readable(c, lightSurfaces), "shade"),
+    accentTextDark: stepUntil(petal, (c) => readable(c, darkSurfaces), "tint"),
     accentSoft: isPale ? petal : tint(petal, 0.45),
     accent2: isPale ? tint(accent, 0.15) : tint(petal, 0.15),
     badge: accent,
@@ -59,7 +60,11 @@ export function derivePalette(
 
 /** Format a derived palette as a CSS custom-property block for `[data-palette="<name>"]`. */
 export function paletteCss(name: string, palette: BlessDerivedPalette): string {
-  const safe = name.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-") || "custom";
+  const safe =
+    name
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, "-") || "custom";
   const sel = `:root[data-palette="${safe}"]`;
   return [
     `${sel} {`,
@@ -82,12 +87,23 @@ export function paletteCss(name: string, palette: BlessDerivedPalette): string {
   ].join("\n");
 }
 
-function stepUntil(hex: string, ok: (candidate: string) => boolean, mode: "shade" | "tint"): string {
+function stepUntil(
+  hex: string,
+  ok: (candidate: string) => boolean,
+  mode: "shade" | "tint",
+): string {
   for (let i = 0; i <= 100; i++) {
     const candidate = mode === "shade" ? shade(hex, 1 - i / 100) : tint(hex, i / 100);
     if (ok(candidate)) return candidate;
   }
   return mode === "shade" ? "#000000" : "#ffffff";
+}
+
+/** Text that passes WCAG 4.5:1 and APCA Lc 60 on every background. */
+function readable(fg: string, bgs: readonly string[]): boolean {
+  return (
+    minContrast(fg, bgs) >= 4.5 && bgs.every((bg) => Math.abs(apcaContrast(fg, bg) ?? 0) >= 60)
+  );
 }
 
 function minContrast(fg: string, bgs: readonly string[]): number {
@@ -112,7 +128,11 @@ function toHex(channels: [number, number, number]): string {
   return (
     "#" +
     channels
-      .map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0"))
+      .map((v) =>
+        Math.max(0, Math.min(255, Math.round(v)))
+          .toString(16)
+          .padStart(2, "0"),
+      )
       .join("")
   );
 }

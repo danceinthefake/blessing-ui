@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+### Added
+
+- `--bless-color-field-edge`: the edge color of a field. It shows 3:1 or more on bg, surface, and surface-2 in every mood (WCAG 1.4.11).
+- `--bless-badge-ink`: the share of the text color in the text of a soft badge. It is 40%, and 55% in the golden hour mood.
+- `apcaContrast`: the APCA lightness contrast (Lc) of a text color on a background.
+
+### Fixed
+
+- Night mood: muted text, danger text, info text, and the accent text of five palettes now reach APCA Lc 60 on the surface. Before, they reached Lc 39 to Lc 58, although they passed WCAG 4.5:1.
+- Soft `BlessBadge` text reaches APCA Lc 60 on its own wash over bg, surface, and surface-2 in every mood and palette.
+- `derivePalette`: accent text also reaches APCA Lc 60 in every mood, so a custom palette does not bring back faint text on Night.
+- Fields show a 3:1 edge. Before, the edge was about 2.3:1. This applies to `BlessInput`, `BlessTextarea`, `BlessSelect`, `BlessCombobox`, `BlessDatePicker`, `BlessTimePicker`, `BlessInputNumber`, `BlessInputGroup`, `BlessInputTags`, `BlessInputOTP`, `BlessCascadeSelect`, `BlessTreeSelect`, `BlessPromptInput`, and the `BlessCommand` search row.
+- Pointer targets are 32px or more: the `sm` size of `BlessButton`, the rows of `BlessTree`, and the copy button of `BlessCodeBlock`. Before, they were 24px to 30px.
+- Spacing stays on the 4px grid in `BlessBadge`, `BlessKbd`, and `BlessTree`.
+
+### Changed
+
+- A unit test applies the `blessing-ux` audit rules to the tokens and the component stylesheets. Off-grid spacing that exists now is listed in the test. A new value off the grid fails the test.
+
 ## 0.16.0 — 2026-12-18
 
 ### Added

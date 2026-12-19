@@ -5,8 +5,7 @@
   height: var(--_h);
   background: transparent; /* a line you write on, not a box */
   border-radius: 0;
-  border-bottom: calc(1.5 * var(--bless-border-width)) solid
-    color-mix(in srgb, var(--bless-color-text-muted) 55%, transparent);
+  border-bottom: calc(1.5 * var(--bless-border-width)) solid var(--bless-color-field-edge);
   font-family: var(--bless-font-sans);
   color: var(--bless-color-text);
   transition: border-color var(--bless-duration-base) var(--bless-ease-out);

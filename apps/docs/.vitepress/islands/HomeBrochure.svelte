@@ -666,7 +666,7 @@
   /* starry cobalt night panel: the library parts inside read these tokens */
   --bless-color-text: #f1ece8;
   --bless-color-on-text: #111525;
-  --bless-color-text-muted: #a3a6ba;
+  --bless-color-text-muted: #b3b6cb;
   --bless-color-border: rgb(255 255 255 / 0.1);
   --bless-color-surface: #1c2136;
   --bless-color-surface-2: #242b47;

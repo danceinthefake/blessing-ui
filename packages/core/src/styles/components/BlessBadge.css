@@ -2,7 +2,7 @@
 .bless-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
+  padding: var(--bless-space-1) var(--bless-space-2);
   border-radius: var(--bless-radius-pill);
   font-family: var(--bless-font-sans);
   font-size: var(--bless-text-xs);
@@ -47,20 +47,32 @@
   background: var(--bless-color-surface-2);
   color: var(--bless-color-text-muted);
 }
-/* the *-text tokens hold 4.5:1 on bg and surface, not on their own 13% wash: a quarter of the
-   ink pulls them to at least 5:1 in every mood and palette */
+/* the *-text tokens hold APCA Lc 60 on bg and surface, not on their own 13% wash: mixing in
+   --bless-badge-ink of the text color keeps Lc 60 on the wash in every mood and palette */
 .bless-badge--soft.bless-badge--accent,
 .bless-badge--soft.bless-badge--badge {
   background: color-mix(in srgb, var(--bless-color-accent) 13%, transparent);
-  color: color-mix(in srgb, var(--bless-color-text) 25%, var(--bless-color-accent-text));
+  color: color-mix(
+    in srgb,
+    var(--bless-color-text) var(--bless-badge-ink),
+    var(--bless-color-accent-text)
+  );
 }
 .bless-badge--soft.bless-badge--danger {
   background: color-mix(in srgb, var(--bless-color-danger) 13%, transparent);
-  color: color-mix(in srgb, var(--bless-color-text) 25%, var(--bless-color-danger-text));
+  color: color-mix(
+    in srgb,
+    var(--bless-color-text) var(--bless-badge-ink),
+    var(--bless-color-danger-text)
+  );
 }
 .bless-badge--soft.bless-badge--info {
   background: color-mix(in srgb, var(--bless-color-info) 13%, transparent);
-  color: color-mix(in srgb, var(--bless-color-text) 25%, var(--bless-color-info-text));
+  color: color-mix(
+    in srgb,
+    var(--bless-color-text) var(--bless-badge-ink),
+    var(--bless-color-info-text)
+  );
 }
 .bless-badge--soft.bless-badge--warning {
   background: color-mix(in srgb, var(--bless-color-warning) 22%, transparent);
@@ -73,7 +85,7 @@
 /* outline: the film site's role tags — border + text in the colour, no fill */
 .bless-badge--outline {
   --_c: var(--bless-color-text-muted);
-  padding: 3px 9px;
+  padding: var(--bless-space-1) var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: color-mix(in srgb, var(--bless-color-bg) 45%, transparent);
   color: var(--_c);

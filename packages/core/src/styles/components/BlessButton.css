@@ -31,7 +31,7 @@
 }
 
 .bless-button--sm {
-  min-height: 30px;
+  min-height: 32px; /* the pointer target floor */
   padding: 0 var(--bless-space-3);
   font-size: var(--bless-text-xs);
 }
@@ -109,7 +109,7 @@
   justify-content: center;
 }
 .bless-button--icon.bless-button--sm {
-  width: 30px;
+  width: 32px;
   padding: 0;
 }
 .bless-button--icon.bless-button--md {
