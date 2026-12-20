@@ -177,7 +177,7 @@ export function mount(el) {
           ? c.action
           : "Review choice";
     app.innerHTML = `<article class="box stack e${exp} task"><div><small>${c.eyebrow}</small><h2 tabindex="-1" id="taskTitle">${c.title}</h2></div>
- ${c.art ? `<div class="strip" style="background-image:url(${c.art}.svg)"></div>` : ""}
+ ${c.art ? `<div class="strip" style="background-image:var(--${c.art})"></div>` : ""}
  <div class="grid"><div class="stack context">${[
    [subject, owner, change],
    [change, subject, owner],

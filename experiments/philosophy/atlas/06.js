@@ -34,7 +34,7 @@ export function mount(el) {
           "Answer the editor",
           "Read the revision",
         ];
-        return `<section class="box stack e${variant}">${blind ? "" : `<div class="row between"><h2>${n}</h2><small>${frame[i]}</small></div><div class="strip" style="background-image:url(${["train", "coast", "sky", "train"][i]}.svg)"></div>`}<strong>${lines[mode]}</strong><div class="edit">${before + after}</div><p>${state === "Pending" ? "Applying changes your private draft. The editor sees your decision." : state}</p><div class="row">${["Apply edit", "Decline", "Later"].map((action, j) => `<button data-index="${i}" data-choice="${j}" class="${j === 0 ? "primary" : ""}">${action}</button>`).join("")}</div></section>`;
+        return `<section class="box stack e${variant}">${blind ? "" : `<div class="row between"><h2>${n}</h2><small>${frame[i]}</small></div><div class="strip" style="background-image:var(--${["train", "coast", "sky", "train"][i]})"></div>`}<strong>${lines[mode]}</strong><div class="edit">${before + after}</div><p>${state === "Pending" ? "Applying changes your private draft. The editor sees your decision." : state}</p><div class="row">${["Apply edit", "Decline", "Later"].map((action, j) => `<button data-index="${i}" data-choice="${j}" class="${j === 0 ? "primary" : ""}">${action}</button>`).join("")}</div></section>`;
       })
       .join("");
     for (const a of el.querySelectorAll("#cards button"))

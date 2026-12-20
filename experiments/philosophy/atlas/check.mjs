@@ -152,6 +152,82 @@ try {
   assert.equal(await p.innerText("#delivery"), "1 receipt confirmed");
   await p.click('#reader [data-page="4"]');
   assert.equal(await p.locator("details").count(), 3);
+  await go(12);
+  await p.click("#later");
+  await p.click("#next");
+  await p.click("#next");
+  await p.click("#next");
+  assert.equal(await p.innerText("#next"), "Retry reply");
+  await p.evaluate(() => {
+    const set = (id, i) => {
+      const el = document.getElementById(id);
+      el.selectedIndex = i;
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    for (let a = 0; a < 4; a++)
+      for (let b = 0; b < 5; b++)
+        for (let c = 0; c < 5; c++) {
+          set("root", a);
+          set("section", b);
+          set("local", c);
+          const scope = b ? b - 1 : a;
+          if (
+            +document.querySelector("[data-section]").dataset.section !==
+              scope ||
+            +document.querySelector("[data-component]").dataset.component !==
+              (c ? c - 1 : scope)
+          )
+            throw Error("Bad inheritance");
+          if (document.getElementById("next").textContent !== "Retry reply")
+            throw Error("Lost recovery");
+        }
+  });
+  for (const width of [320, 1280]) {
+    await p.setViewportSize({ width, height: 820 });
+    await p.evaluate(() => {
+      const set = (id, i) => {
+        const el = document.getElementById(id);
+        el.selectedIndex = i;
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      };
+      set("section", 0);
+      set("local", 0);
+      for (let a = 0; a < 4; a++)
+        for (let b = 0; b < 6; b++)
+          for (let c = 0; c < 3; c++) {
+            set("root", a);
+            set("palette", b);
+            set("light", c);
+            if (
+              document.documentElement.scrollWidth > innerWidth ||
+              document.querySelector(".pass").innerText !==
+                "The last train left at six."
+            )
+              throw Error("Final layout or text changed");
+          }
+    });
+  }
+  await p.click("#next");
+  await p.click("#next");
+  assert.match(
+    await p.innerText("#counts"),
+    /Local edits · 1.*Reply attempts · 2/,
+  );
+  await p.click("#again");
+  await p.uncheck("#fail");
+  await p.click("#next");
+  await p.click("#next");
+  assert.equal(await p.innerText("#next"), "View receipt");
+  await p.click("#again");
+  await p.check("#fail");
+  await p.click("#decline");
+  await p.click("#next");
+  await p.click("#next");
+  assert.match(
+    await p.innerText("#counts"),
+    /Local edits · 0.*Reply attempts · 2/,
+  );
+  assert.equal(await p.innerText(".pass"), "The train left at six.");
   assert.deepEqual(errors, []);
   console.log("Passed studies 06–" + (5 + count));
 } finally {

@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-const shared = {
+export const shared = {
   "logo.svg": "../../../apps/docs/public/logo.svg",
   "coast.svg": "../identity/coast.svg",
   "sky.svg": "../components/sky.svg",

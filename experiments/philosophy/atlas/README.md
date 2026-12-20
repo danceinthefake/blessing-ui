@@ -27,3 +27,11 @@ Complete one bounded workflow in each setting. Choose an option, inspect the con
 ## 11 · Documentation
 
 Try the guided path from Home, then jump to the API during a pending example and return. Search filters page names and curated terms. The HTML example simulates the documented Button states. It does not run Svelte. Source material comes from [Button](../../../apps/docs/components/button.md), [Install](../../../apps/docs/guide/install.md), and [the basic demo](../../../apps/docs/demos/ButtonBasic.svelte).
+
+## 12 · Convergence
+
+Preview, apply, then change the Expression while delivery is interrupted. Only the reply should be retried. The browser check exercises all 100 inheritance configurations during the failure, then all 72 palette, mood and Expression combinations at two widths with inheritance restored. It also checks the uninterrupted path. The receipt is local and cannot establish exactly-once delivery by a real service.
+
+## Offline copy
+
+Run `node experiments/philosophy/atlas/offline.mjs` to generate and test one self-contained HTML file in `atlas/dist/field-notes.html`. The script uses the same shared assets as the server, embeds the local ES modules and verifies navigation through all seven studies with Chromium offline. The generated file is ignored by Git. The [decision report](../REPORT.md) explains the reasoning and limitations.

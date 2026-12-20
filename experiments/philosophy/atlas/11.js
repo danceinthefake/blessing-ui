@@ -20,6 +20,7 @@ const tags = [
   "button type submit variant loading disabled",
 ];
 export function mount(el) {
+  let requests = 0;
   let page = 0,
     variant = 0,
     busy = false,
@@ -51,7 +52,7 @@ export function mount(el) {
       ]
         .map(
           ([label, cta, result], i) =>
-            `<details><summary><div class="strip" style="background-image:url(${["train", "sky", "coast"][i]}.svg)"></div>${label}</summary><b>${cta}</b><p>${result}</p></details>`,
+            `<details><summary><div class="strip" style="background-image:var(--${["train", "sky", "coast"][i]})"></div>${label}</summary><b>${cta}</b><p>${result}</p></details>`,
         )
         .join("")}</div>${next(5, "Check the API")}`,
       `<h3>BlessButton · Selected props</h3><dl>${[
@@ -93,12 +94,14 @@ export function mount(el) {
     if (!b) return;
     if (b.id === "send" && !busy) {
       busy = true;
-      message = "1 pending request";
+      requests++;
+      message = requests + " pending request";
       sync();
     }
     if (b.id === "reply") {
       busy = false;
-      message = "1 receipt confirmed";
+      message = requests + " receipt confirmed";
+      requests = 0;
       sync();
       query(el, "send").focus();
     }

@@ -23,18 +23,7 @@ export function mount(el) {
       d.querySelector("p").textContent = status;
       d.getAnimations({ subtree: true }).forEach((a) => a.cancel());
       if (!ms || !d.parentNode.querySelector("input").checked) return;
-      const frames = [
-        { left: ["0%", "96%"] },
-        { transform: ["scaleX(1.06)", "scaleX(1)"] },
-        { transform: ["translateY(6px)", "translateY(0)"] },
-        { transform: ["scaleX(0)", "scaleX(1)"] },
-      ];
-      const run = (target, frames, duration, delay = 0) =>
-        target.animate(frames, { duration, delay, easing: "ease-out" });
-      if (i === 2) {
-        run(d.querySelector("h3"), frames[i], ms * 0.6);
-        run(d.querySelector("p"), frames[i], ms * 0.65, ms * 0.35);
-      } else run(d.querySelector("i"), frames[i], ms);
+      respond(d, i, ms);
     });
   }
   query(el, "toggle").onclick = () => {
@@ -46,4 +35,19 @@ export function mount(el) {
   reduce.addEventListener("change", play);
   play();
   return () => reduce.removeEventListener("change", play);
+}
+
+export function respond(d, i, ms) {
+  const frames = [
+    { left: ["0%", "96%"] },
+    { transform: ["scaleX(1.06)", "scaleX(1)"] },
+    { transform: ["translateY(6px)", "translateY(0)"] },
+    { transform: ["scaleX(0)", "scaleX(1)"] },
+  ];
+  const run = (target, frames, duration, delay = 0) =>
+    target.animate(frames, { duration, delay, easing: "ease-out" });
+  if (i === 2) {
+    run(d.querySelector("h3,h2"), frames[i], ms * 0.6);
+    run(d.querySelector("p"), frames[i], ms * 0.65, ms * 0.35);
+  } else run(d.querySelector("i"), frames[i], ms);
 }
