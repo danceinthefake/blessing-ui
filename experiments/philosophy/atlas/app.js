@@ -1,8 +1,9 @@
+import * as study9 from "./09.js";
 import * as study8 from "./08.js";
 let cleanup;
 import * as study7 from "./07.js";
 import * as six from "./06.js";
-const studies = [six, study7, study8];
+const studies = [six, study7, study8, study9];
 function render() {
   const i = Math.max(
     0,

@@ -379,3 +379,42 @@ input[type="checkbox"] {
 .e0 .swatch small {
   border-bottom: 2px solid;
 }
+.type {
+  max-width: 100%;
+  width: 460px;
+  min-width: 0;
+}
+.type.narrow {
+  width: 260px;
+}
+.type h2 {
+  font-size: 32px;
+  line-height: 1.2;
+}
+.t0,
+.t0 button,
+.t3 h2 {
+  font-family: Georgia, serif;
+}
+.t0 h2,
+.t3 h2 {
+  font-weight: 400;
+}
+.t2 h2,
+.t2 button {
+  font-style: italic;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+.t2 h2 {
+  text-transform: uppercase;
+}
+.figures {
+  font-variant-numeric: tabular-nums;
+}
+#specimens output {
+  color: var(--muted);
+}
+.stack {
+  grid-template-columns: minmax(0, 1fr);
+}

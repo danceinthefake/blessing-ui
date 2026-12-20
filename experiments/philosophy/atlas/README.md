@@ -15,3 +15,7 @@ Try rapid save and undo, then disable one response. The demonstration cancels in
 ## 08 · Color
 
 Switch between raw and tuned accents. Each surface uses the same pair in opposite directions for the sample action and label. The ratio compares sRGB relative luminance. The first 1% step toward black or white reaching 7:1 wins. This simple method does not guarantee perceptually uniform spacing. The samples are exploratory tokens, separate from the library.
+
+## 09 · Type and icons
+
+At a fixed column width, compare the cost of different labels with identical icons. The action row count reflects rendered layout in the current browser. Activate an icon to reveal its simulated action. Accessible names stay present with labels hidden. Measuring fit cannot establish comprehension.

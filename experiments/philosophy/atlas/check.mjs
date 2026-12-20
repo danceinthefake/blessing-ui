@@ -84,6 +84,22 @@ try {
   await p.selectOption("#mood", "0");
   await p.selectOption("#color", "1");
   assert.match(await p.locator("#tiles strong").nth(4).innerText(), /Below/);
+  await go(9);
+  await p.selectOption("#width", "1");
+  for (const copy of ["0", "1"]) {
+    await p.selectOption("#locale", copy);
+    for (const style of ["0", "1", "2"]) {
+      await p.selectOption("#icons", style);
+      assert.equal(await p.locator("#specimens svg").count(), 8);
+    }
+    console.log(
+      "260px",
+      copy,
+      await p.locator("#specimens output").allTextContents(),
+    );
+  }
+  await p.check("#hide");
+  assert.equal(await p.locator("#specimens button[aria-label]").count(), 8);
   assert.deepEqual(errors, []);
   console.log("Passed studies 06–" + (5 + count));
 } finally {
