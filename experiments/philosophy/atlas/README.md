@@ -11,3 +11,7 @@ Compare Structure with Decoration only, then hide cues. In the control condition
 ## 07 · Motion
 
 Try rapid save and undo, then disable one response. The demonstration cancels in-flight animations and updates text synchronously. The check counts five animations across four Expressions because Dialogue moves two elements. The 140 and 240 ms choices are trial timings. No response-time preference is inferred.
+
+## 08 · Color
+
+Switch between raw and tuned accents. Each surface uses the same pair in opposite directions for the sample action and label. The ratio compares sRGB relative luminance. The first 1% step toward black or white reaching 7:1 wins. This simple method does not guarantee perceptually uniform spacing. The samples are exploratory tokens, separate from the library.

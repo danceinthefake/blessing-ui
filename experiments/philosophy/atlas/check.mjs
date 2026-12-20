@@ -69,6 +69,21 @@ try {
   await p.click("#toggle");
   assert.equal(await p.evaluate(() => document.getAnimations().length), 0);
   await p.emulateMedia({ reducedMotion: "no-preference" });
+  await go(8);
+  for (let m = 0; m < 3; m++) {
+    await p.selectOption("#mood", String(m));
+    for (let i = 0; i < 4; i++) {
+      await p.selectOption("#expression", String(i));
+      assert(
+        (await p.locator("#tiles strong").allTextContents()).every(
+          (t) => parseFloat(t) >= 7,
+        ),
+      );
+    }
+  }
+  await p.selectOption("#mood", "0");
+  await p.selectOption("#color", "1");
+  assert.match(await p.locator("#tiles strong").nth(4).innerText(), /Below/);
   assert.deepEqual(errors, []);
   console.log("Passed studies 06–" + (5 + count));
 } finally {
