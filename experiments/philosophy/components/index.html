@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Component studies · Experiment 04</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="identity">
+          <img src="logo.svg" width="33" height="33" alt="" /><b
+            >Blessing <i>UI</i></b
+          ><span>Told like a Story &nbsp;·&nbsp; For Everyone</span>
+        </div>
+        <div class="tools">
+          <button id="blind" aria-pressed="false">Hide identity</button
+          ><button id="theme" aria-pressed="false">Dark</button
+          ><button
+            id="reset"
+            title="Reset chapter"
+            aria-label="Reset chapter"
+          ></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="banner">
+        <small>EXPERIMENT &nbsp; / &nbsp; 04</small>
+        <h1>Component studies</h1>
+        <p>One chapter. Eight interactions. Twelve ways to tell it.</p>
+      </div>
+      <div class="settings">
+        <section>
+          <h2>Design language</h2>
+          <div id="languages"></div>
+        </section>
+        <section>
+          <h2>Expression</h2>
+          <div id="expressions"></div>
+        </section>
+        <section>
+          <h2>Palette <span id="name"></span></h2>
+          <div id="swatches"></div>
+        </section>
+        <section>
+          <h2>Motion</h2>
+          <button role="switch" aria-checked="true" id="motion">On</button>
+        </section>
+      </div>
+      <div class="intro">
+        <h2>Chapter workspace</h2>
+        <button id="notes">Design notes</button>
+      </div>
+      <div class="grid">
+        <section>
+          <h2>Button</h2>
+          <div class="sample">
+            <div class="row">
+              <button class="main" id="save">Save draft</button
+              ><button id="restore">Revert</button>
+            </div>
+            <p id="saveStatus">Private draft · Ready to edit</p>
+          </div>
+        </section>
+        <section>
+          <h2>Input</h2>
+          <div class="sample">
+            <label for="title">Chapter title</label>
+            <div class="field">
+              <input id="title" maxlength="40" autocomplete="off" /><span
+                id="count"
+              ></span>
+            </div>
+            <p id="error" role="alert"></p>
+          </div>
+        </section>
+        <section>
+          <h2>Checkbox &amp; radio</h2>
+          <div class="sample">
+            <fieldset>
+              <legend>Who can review?</legend>
+              <label><input type="radio" name="who" checked />Editor</label
+              ><label><input type="radio" name="who" id="team" />Team</label>
+            </fieldset>
+            <label class="tick"
+              ><input type="checkbox" id="feedback" checked />Request
+              feedback</label
+            >
+          </div>
+        </section>
+        <section>
+          <h2>Tabs</h2>
+          <div class="sample">
+            <div role="tablist" aria-label="Chapter details">
+              <button role="tab" id="overview">Overview</button
+              ><button role="tab" id="activity">Activity</button
+              ><button role="tab" id="notesTab">Notes</button>
+            </div>
+            <div id="panel" tabindex="0" role="tabpanel"></div>
+          </div>
+        </section>
+        <section>
+          <h2>Card</h2>
+          <div class="sample">
+            <button class="book" id="card">
+              <span class="illustration"></span
+              ><span
+                ><small>CHAPTER 04</small><strong id="cardTitle"></strong
+                ><span id="cardState"></span
+              ></span>
+            </button>
+          </div>
+        </section>
+        <section>
+          <h2>Progress</h2>
+          <div class="sample">
+            <div class="progressTop">
+              <b>Reading progress</b><strong id="percent"></strong>
+            </div>
+            <progress id="track" max="8" aria-label="Pages read"></progress>
+            <div class="progressBottom">
+              <span id="page"></span><button id="advance">Next page</button>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2>Dialog</h2>
+          <div class="sample">
+            <button id="review" class="main">Send for review</button>
+            <p id="audience"></p>
+          </div>
+        </section>
+        <section>
+          <h2>Toast</h2>
+          <div class="sample">
+            <div class="notice" id="notice">
+              <span id="symbol"></span>
+              <div>
+                <b id="message"></b>
+                <p id="detail"></p>
+              </div>
+              <button id="dismiss" aria-label="Dismiss notification">×</button>
+            </div>
+            <button id="replay">Replay notification</button>
+          </div>
+        </section>
+      </div>
+      <footer>Local prototype · Your changes stay in this tab.</footer>
+    </main>
+    <dialog aria-labelledby="heading">
+      <button id="close" aria-label="Close">×</button>
+      <div id="inside"></div>
+    </dialog>
+    <span class="sr" id="live" role="status"></span>
+  </body>
+</html>

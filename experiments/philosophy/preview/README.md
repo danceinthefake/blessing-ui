@@ -21,3 +21,5 @@ Repeat with Payroll and Family. Open “Read the guide” for a short exercise t
 The review action, surrounding block, and guide are prototypes. The Expression switch applies to this preview as a whole. Component overrides, persistence, real network requests, and integration with the published package are outside this experiment. No participant study has been conducted.
 
 With the local server running and Playwright Chromium installed, run `node experiments/philosophy/preview/check.mjs`. It checks for horizontal overflow in all 36 combinations at five widths, exercises recovery in Studio, and checks reduced motion and dialog focus.
+
+Continue to [Experiment 4 · Component studies](../components/README.md).
