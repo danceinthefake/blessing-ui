@@ -30,3 +30,5 @@ These treatments vary typography, shape, and depth together. A preference for on
 ## Browser checks
 
 With the server running and Playwright Chromium installed, run `node experiments/philosophy/components/check.mjs`. The script checks 12 combinations at eight widths, cycles through palettes and themes, and exercises the chapter workflow in desktop and touch-enabled browser contexts. It also checks keyboard tab navigation, dialog focus return, per-component motion, and the reduced-motion override. This is a prototype outside the shipped library.
+
+Continue to [Experiment 5 · Visual identity](../identity/README.md).
