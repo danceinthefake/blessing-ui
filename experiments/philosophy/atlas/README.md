@@ -23,3 +23,7 @@ At a fixed column width, compare the cost of different labels with identical ico
 ## 10 · Applications
 
 Complete one bounded workflow in each setting. Choose an option, inspect the consequence and edit it. Lose the receipt, switch Expression, and recover without resubmitting. The six examples share a local state model. Real delivery, permissions, payroll, billing and grading are outside the prototype. The application states survive switching within this study. Test approval separately from receipt.
+
+## 11 · Documentation
+
+Try the guided path from Home, then jump to the API during a pending example and return. Search filters page names and curated terms. The HTML example simulates the documented Button states. It does not run Svelte. Source material comes from [Button](../../../apps/docs/components/button.md), [Install](../../../apps/docs/guide/install.md), and [the basic demo](../../../apps/docs/demos/ButtonBasic.svelte).

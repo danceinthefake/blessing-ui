@@ -477,3 +477,69 @@ input[type="checkbox"] {
 .task.e3 .strip {
   height: 64px;
 }
+.docs {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px;
+}
+#links {
+  gap: 4px;
+}
+#links button {
+  justify-content: flex-start;
+}
+#reader h2 {
+  font: 36px Georgia;
+}
+#reader .strip {
+  background-image: url(coast.svg);
+  height: 144px;
+}
+#reader pre {
+  margin: 0;
+  background: var(--bg);
+  padding: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#reader details .strip {
+  height: 80px;
+}
+#reader summary {
+  cursor: pointer;
+  padding: 8px;
+  font-weight: 600;
+}
+#reader dt {
+  font-weight: 700;
+}
+#reader dd {
+  margin: 4px 0 16px;
+}
+#reader .solid {
+  background: var(--text);
+  color: white;
+}
+#reader .ghost {
+  border-color: transparent;
+}
+#reader.e0 {
+  border-inline-start: 4px solid var(--accent);
+}
+#reader.e2 p {
+  padding: 12px;
+  background: var(--tint);
+  border-radius: 4px 20px 20px;
+}
+#reader.e3 p {
+  font: 18px/1.5 Georgia;
+}
+@media (max-width: 720px) {
+  .docs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}

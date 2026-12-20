@@ -133,6 +133,25 @@ try {
   await p.click("#act");
   await p.click("#act");
   assert.equal(await p.innerText("#act"), "Try again");
+  await go(11);
+  await p.fill("#search", "xyz");
+  assert.match(await p.innerText("#links"), /No matches/);
+  await p.fill("#search", "install");
+  await p.click("#links button");
+  await p.click("#reader button");
+  await p.click("#reader button");
+  await p.selectOption("#variant", "2");
+  await p.click("#send");
+  await p.click("#send");
+  assert.equal(await p.innerText("#delivery"), "1 pending request");
+  await p.click("#direct");
+  assert.match(await p.innerText("#reader"), /Default button/);
+  await p.click("#reader button");
+  assert.equal(await p.inputValue("#variant"), "2");
+  await p.click("#reply");
+  assert.equal(await p.innerText("#delivery"), "1 receipt confirmed");
+  await p.click('#reader [data-page="4"]');
+  assert.equal(await p.locator("details").count(), 3);
   assert.deepEqual(errors, []);
   console.log("Passed studies 06–" + (5 + count));
 } finally {
