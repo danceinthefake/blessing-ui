@@ -1,5 +1,7 @@
+let cleanup;
+import * as study7 from "./07.js";
 import * as six from "./06.js";
-const studies = [six];
+const studies = [six, study7];
 function render() {
   const i = Math.max(
     0,
@@ -19,7 +21,8 @@ function render() {
   area.id = "study";
   document.querySelector("#study").replaceWith(area);
   area.innerHTML = "";
-  s.mount(area);
+  cleanup?.();
+  cleanup = s.mount(area);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", render);

@@ -7,3 +7,7 @@ The experiments use local examples and in-memory data. Switching study starts a 
 ## 06 · Expression
 
 Compare Structure with Decoration only, then hide cues. In the control condition all four cards reduce to the same layout. With structure, each keeps a different relationship between the same two sentences. The test demonstrates visible variation. A participant would need to identify each Expression without labels to establish recognition.
+
+## 07 · Motion
+
+Try rapid save and undo, then disable one response. The demonstration cancels in-flight animations and updates text synchronously. The check counts five animations across four Expressions because Dialogue moves two elements. The 140 and 240 ms choices are trial timings. No response-time preference is inferred.

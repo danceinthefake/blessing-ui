@@ -38,6 +38,37 @@ try {
   }
   await p.selectOption("#version", "1");
   assert.equal(await p.locator(".e4").count(), 4);
+  await go(7);
+  await p.selectOption("#pace", "1");
+  assert.equal(
+    await p.evaluate(() => {
+      document.querySelector("#replay").click();
+      return document.getAnimations().length;
+    }),
+    5,
+  );
+  await p.locator(".e0 input").uncheck();
+  assert.equal(
+    await p.evaluate(() => {
+      const b = document.querySelector("#toggle");
+      b.click();
+      b.click();
+      return document.getAnimations().length;
+    }),
+    4,
+  );
+  await p.waitForTimeout(260);
+  assert.equal(
+    await p
+      .locator(".demo p")
+      .allTextContents()
+      .then((a) => a.every((x) => x === "Unsaved changes")),
+    true,
+  );
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  await p.click("#toggle");
+  assert.equal(await p.evaluate(() => document.getAnimations().length), 0);
+  await p.emulateMedia({ reducedMotion: "no-preference" });
   assert.deepEqual(errors, []);
   console.log("Passed studies 06–" + (5 + count));
 } finally {

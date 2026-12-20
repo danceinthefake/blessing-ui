@@ -299,3 +299,50 @@ footer.wrap {
 .e3 button {
   border-radius: 4px;
 }
+.demo {
+  position: relative;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+.demo p {
+  color: var(--accent);
+  font-weight: 600;
+}
+.demo i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left;
+}
+.e0 .demo i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.e1 .demo i {
+  height: 100%;
+  background: none;
+  border-inline: 4px solid var(--accent);
+  transform-origin: center;
+}
+.e2 .demo p {
+  margin-top: 8px;
+  background: var(--tint);
+  padding: 8px;
+  border-radius: 0 16px 16px;
+  width: fit-content;
+}
+.e2 .demo i {
+  display: none;
+}
+.e3 .demo h3 {
+  font: italic 24px Georgia;
+}
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 20px;
+}
