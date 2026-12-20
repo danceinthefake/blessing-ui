@@ -100,6 +100,39 @@ try {
   }
   await p.check("#hide");
   assert.equal(await p.locator("#specimens button[aria-label]").count(), 8);
+  await go(10);
+  for (let i = 0; i < 6; i++) {
+    await p.selectOption("#case", String(i));
+    await p.locator("[name=pick]").first().check();
+    if (i === 4) await p.locator("[name=pick]").last().check();
+    await p.check("#lose");
+    await p.click("#act");
+    await p.click("#back");
+    await p.click("#act");
+    await p.click("#act");
+    assert.equal(await p.innerText("#act"), "Check status");
+    await p.evaluate(() => {
+      for (let n = 0; n < 12; n++) {
+        for (const [id, v] of [
+          ["lang", Math.floor(n / 4)],
+          ["exp", n % 4],
+        ]) {
+          const el = document.getElementById(id);
+          el.selectedIndex = v;
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (document.getElementById("act").textContent !== "Check status")
+          throw Error("Lost pending task");
+      }
+    });
+    await p.click("#act");
+    assert.equal(await p.innerText("#act"), "Start over");
+  }
+  await p.click("#act");
+  await p.locator("[name=pick]").last().check();
+  await p.click("#act");
+  await p.click("#act");
+  assert.equal(await p.innerText("#act"), "Try again");
   assert.deepEqual(errors, []);
   console.log("Passed studies 06–" + (5 + count));
 } finally {

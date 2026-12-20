@@ -19,3 +19,7 @@ Switch between raw and tuned accents. Each surface uses the same pair in opposit
 ## 09 · Type and icons
 
 At a fixed column width, compare the cost of different labels with identical icons. The action row count reflects rendered layout in the current browser. Activate an icon to reveal its simulated action. Accessible names stay present with labels hidden. Measuring fit cannot establish comprehension.
+
+## 10 · Applications
+
+Complete one bounded workflow in each setting. Choose an option, inspect the consequence and edit it. Lose the receipt, switch Expression, and recover without resubmitting. The six examples share a local state model. Real delivery, permissions, payroll, billing and grading are outside the prototype. The application states survive switching within this study. Test approval separately from receipt.

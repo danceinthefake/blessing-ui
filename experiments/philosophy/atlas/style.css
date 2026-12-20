@@ -418,3 +418,62 @@ input[type="checkbox"] {
 .stack {
   grid-template-columns: minmax(0, 1fr);
 }
+.facts {
+  gap: 24px;
+}
+.task h2 {
+  font: normal 36px Georgia;
+}
+.task .strip {
+  height: 124px;
+}
+.task input {
+  margin: 0;
+  width: 20px;
+  accent-color: var(--accent);
+}
+.task fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.task legend {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.task fieldset label {
+  border-bottom: 1px solid var(--edge);
+  cursor: pointer;
+}
+.task fieldset label:has(:checked) {
+  color: var(--accent);
+  background: var(--tint);
+}
+.task .context > div {
+  padding: 12px;
+}
+.task.e0 .context {
+  border-left: 3px solid var(--accent);
+  gap: 4px;
+}
+.task.e1 .context > div {
+  border: 2px solid var(--text);
+}
+.task.e2 .owner {
+  border-radius: 4px 24px 24px;
+  background: var(--tint);
+}
+.task.e2 .decision {
+  border-left: 2px solid var(--edge);
+  padding-left: 16px;
+}
+.task.e3 .context p {
+  font: 19px/1.5 Georgia;
+}
+.task.e3 .context > div {
+  border-bottom: 1px solid var(--edge);
+}
+.task.e3 .strip {
+  height: 64px;
+}
