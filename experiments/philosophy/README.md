@@ -139,3 +139,5 @@ For the later prototype, check narrow and wide layouts, long translations, zoom,
 Only the small state model has been explored here. The eighteen human outcomes are hypotheses awaiting prototypes and observation.
 
 Continue to [Experiment 2 · Three ways to tell the same story](languages.md).
+
+Read [The last train left at six](REPORT.md) for the conclusions across all twelve experiments.
