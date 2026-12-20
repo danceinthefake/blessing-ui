@@ -132,3 +132,5 @@ Build three versions of one review, each with the same component, review block, 
 4. Repeat one payroll correction and one family date change. Ask what made the interface feel like Blessing UI with the mark hidden.
 
 Any silent overwrite, unexpected disclosure, or unreachable action requires revision. Among the remaining designs, favor the one people can explain accurately across settings. Keep the strongest alternatives available until the evidence distinguishes them. No user trial or visual comparison has been run yet.
+
+Continue to [Experiment 3 · Expression studio](preview/README.md).
