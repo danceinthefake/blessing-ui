@@ -29,9 +29,9 @@
 
   const en = {
     kicker: "Svelte 5 component library",
-    title: ["Warm paper, quiet ink,", "told like a story."],
+    title: ["Told like a Story", "For Everyone"],
     plate: `${count} components · 0 dependencies · MIT`,
-    lead: "Light and space part things. The accent shows what you chose. Controls rise softly on attention, tags carry a crisp −10° lean, and three moods carry the time of day.",
+    lead: "Publish a chapter, approve a timesheet, or plan a family trip. Build each step with anime-inspired components that show what changed and what comes next.",
     start: "Get started",
     browse: "Browse components",
     voiceName: "Megumi",
@@ -81,9 +81,8 @@
   const idn: typeof en = {
     ...en,
     kicker: "Pustaka komponen Svelte 5",
-    title: ["Kertas hangat, tinta tenang,", "diceritakan seperti kisah."],
     plate: `${count} komponen · 0 dependensi · MIT`,
-    lead: "Cahaya dan ruang memisahkan segalanya. Warna aksen menandai pilihan Anda. Kontrol terangkat lembut saat diperhatikan, label persegi membawa kemiringan −10°, dan tiga suasana membawa waktu dalam sehari.",
+    lead: "Terbitkan bab baru, setujui laporan jam kerja, atau rencanakan liburan keluarga. Dengan komponen bergaya anime, tunjukkan apa yang berubah dan apa langkah berikutnya.",
     start: "Mulai",
     browse: "Lihat komponen",
     voiceName: "Megumi",

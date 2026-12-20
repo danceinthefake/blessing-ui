@@ -4,6 +4,9 @@
 
 # Blessing UI
 
+**Told like a Story**<br>
+**For Everyone**
+
 [![npm](https://img.shields.io/npm/v/blessing-ui)](https://www.npmjs.com/package/blessing-ui) [![ci](https://github.com/danceinthefake/blessing-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/danceinthefake/blessing-ui/actions/workflows/ci.yml)
 
 Blessing UI is a Svelte 5 component library and a set of design tokens. Daylight, golden hour, and night are the three moods. Six palettes supply the accent, and the accent marks only a choice. The rules are in the [design language](https://ui.blessing.id/design/). The [story](https://ui.blessing.id/design/story/) tells where the look came from.

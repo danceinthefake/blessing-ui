@@ -4,24 +4,37 @@ title: Bahasa desain
 
 <Eyecatch kicker="Volume 04 · desain" title="Bahasa desain" num="04" :level="1" accent />
 
-Blessing UI mengambil enam benang filosofis dari _Saenai Heroine no Sodatekata_ sebagai aturan desainnya. Saat diam, sebuah kontrol tenang dan tegak. Perhatian mengangkatnya lembut; pilihan mengisinya dengan warna; label dan pelat nama membawa kemiringan −10°; kelompok menyatu dengan tetangganya. Di sini benang-benang itu adalah prinsip abstrak. Semuanya tidak terikat pada karakter, palet, atau warna mana pun. [Cerita](./story) menjelaskan dari mana tampilan ini berasal. [Merek](./brand) menunjukkan cara menggambarnya.
+Blessing UI berangkat dari enam benang yang kami temukan dalam _Saenai Heroine no Sodatekata_ (_Saekano_). Masing-masing hadir dalam kehidupan beberapa tokoh. Keenamnya berlaku untuk semua tema dan palet warna. [Cerita](./story) menelusuri asalnya. [Merek](./brand) menunjukkan wujud visualnya.
 
 ## Enam benang
 
-Seri ini dibangun di atas enam gagasan. Beberapa karakter menjalani setiap gagasan, dan tidak ada satu karakter pun yang memilikinya sendiri:
+### 1. Seni dan cinta
 
-| Benang                         | Gagasan dalam seri                                                                                                                              |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Seni dan cinta                 | Sebagian panggilan meminta Anda meninggalkan orang yang membentuk Anda. Seri ini menolak menyebutnya hanya pengkhianatan atau hanya keberanian. |
-| Arketipe dan keaslian          | Genre adalah lemari kostum. Menjadi asli berarti menolak memakai salah satunya, dan dilihat dengan tepat oleh seseorang yang mau melihat.       |
-| Kemungkinan dan komitmen       | Kisah harem hidup dari pintu-pintu yang terbuka. Tumbuh dewasa berarti akhirnya menutupnya, dan menerima kehilangan itu.                        |
-| Penikmat yang menjadi pencipta | Mencintai sebuah cerita berarti menerimanya. Membuatnya berarti bertanggung jawab atasnya. Gairah harus menjadi keahlian.                       |
-| Harga diri dan rasa memiliki   | Harga diri adalah baju zirah, dan zirah menahan teman di luar. Rasa memiliki bertanya apa yang kita letakkan, dan apakah itu memang diri kita.  |
-| Bakat dan takut dilampaui      | Bakat mengangkat yang membawanya dan mengusik semua orang di sampingnya. Murid membalas guru dengan melampauinya.                               |
+Kita bisa jatuh cinta pada sebuah karya sebelum mengenal penciptanya. Meski dihargai sebagai seniman, kita mungkin masih bertanya apakah kita dicintai sebagai pribadi. Terkadang panggilan yang mendekatkan kita justru meminta salah satu dari kita pergi.
+
+### 2. Arketipe dan keaslian
+
+Kadang kita mengenali sosok tokoh utama sebelum mengenal gadis di depan kita. Ia bisa menolak peran itu, menulisnya ulang, atau sangat menginginkannya. Untuk benar-benar mengenalnya, kita perlu membiarkan jawabannya mengubah cara kita memahami cerita itu.
+
+### 3. Kemungkinan dan komitmen
+
+Selama semua akhir masih mungkin, kita masing-masing bisa membayangkan tempat di adegan terakhir. Memilih satu masa depan berarti melepaskan yang lain, termasuk yang pernah kita bayangkan bersama. Sesudahnya muncul pertanyaan yang lebih lirih. Masih bisakah kita hadir dalam hidup satu sama lain, dan sebagai apa?
+
+### 4. Penikmat yang menjadi pencipta
+
+Ada cerita yang terus tinggal dalam benak sampai kita ingin menjawabnya dengan cerita sendiri. Kita mulai mengasah keterampilan saat membayangkan pengalaman pembaca atau pemain berikutnya. Berkarya menjadi tanggung jawab bersama ketika orang lain mengandalkan kita agar bisa mengerjakan bagiannya.
+
+### 5. Rasa memiliki dan hak bersuara
+
+Pengalaman pahit saat orang lain melihat diri kita mengajari kita apa yang perlu disembunyikan. Menjadi bagian dari kelompok berarti punya ruang untuk menjaga hal pribadi dan ikut menentukan urusan bersama. Bahkan ketika orang lain turun tangan membantu, bagian hidup kita yang mereka pegang tetap milik kita.
+
+### 6. Perbandingan dan harga diri
+
+Bakat orang lain bisa membuka mata kita terhadap berbagai kemungkinan sekaligus membuat kita bertanya apa yang masih bisa kita sumbangkan. Kita bisa iri pada orang yang ingin kita jadikan guru. Kadang kita menemukan kemampuan kita sendiri saat membantu orang itu melangkah lebih jauh.
 
 ## Aturan
 
-Setiap benang menjadi satu aturan yang ditunjukkan komponen: sebuah perilaku, sebuah bentuk, atau batas atas apa yang akan dilakukan library.
+Kontrol terangkat lembut saat penunjuk berada di atasnya. Warna menandai pilihan. Label nama pembicara memakai kemiringan −10°, dan kelompok berbagi satu bingkai.
 
 | Benang                         | Aturan                          | Di dalam library                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ------------------------------ | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -29,8 +42,8 @@ Setiap benang menjadi satu aturan yang ditunjukkan komponen: sebuah perilaku, se
 | Arketipe dan keaslian          | **Miring saat diperhatikan**    | Kontrol pil berdiri tegak saat diam dan merespons dengan geser nada aman-AA serta angkat lembut (`--bless-hover-lift`) saat di-hover tanpa memiringkan bentuk pilnya. Kemiringan khas −10° (`--bless-lean`, dicerminkan di RTL) khusus dipakai pada label aplikasi persegi, eyecatch, pelat nama pembicara, dan pelat berkelompok agar tetap terbaca dan khas. Cincin fokus tetap ada, sehingga gerak tidak pernah menjadi satu-satunya tanda. |
 | Kemungkinan dan komitmen       | **Warna berarti terpilih**      | Hal yang diam berupa tinta dan garis tepi. Hal yang terpilih (dipilih, aktif, terbuka, ditekan, atau selesai) terisi aksen. Hover tidak pernah menambah warna. Cincin fokus dan tautan tetap memakai aksen, sehingga tetap mudah ditemukan. Letak warna di layar memberi tahu apa yang diputuskan orang itu.                                                                                                                                                   |
 | Penikmat yang menjadi pencipta | **Menulis di halaman**          | Isian adalah garis tempat Anda menulis, bukan kotak untuk diisi. Garis aksen tumbuh di bawahnya saat Anda menulis. Membaca berubah menjadi menulis di tempat, jadi pakai [Inplace](/components/inplace), bukan formulir edit terpisah.                                                                                                                                                                                                                         |
-| Harga diri dan rasa memiliki   | **Menyatu saat berkelompok**    | Hal yang satu kelompok berbagi satu pelat. ButtonGroup adalah satu garis tepi dan miring sebagai satu. InputGroup adalah satu isian. ToggleGroup juga satu pelat. Rentang tanggal yang terpilih adalah satu pita. Setiap bagian yang sendirian tetap punya tepinya sendiri.                                                                                                                                                                                    |
-| Bakat dan takut dilampaui      | **Meluap, sekali saja**         | Pertumbuhan tampil sebagai sesuatu yang melampaui bingkainya. Watermark dan judul menggantung melewati bagiannya, dan bilah Progress yang selesai melewati jalurnya. Paling banyak satu hal meluap per layar. Jika lebih banyak yang meluap, tidak ada yang berarti lagi.                                                                                                                                                                                      |
+| Rasa memiliki dan hak bersuara | **Menyatu saat berkelompok**    | Hal yang satu kelompok berbagi satu pelat. ButtonGroup adalah satu garis tepi dan miring sebagai satu. InputGroup adalah satu isian. ToggleGroup juga satu pelat. Rentang tanggal yang terpilih adalah satu pita. Setiap bagian yang sendirian tetap punya tepinya sendiri.                                                                                                                                                                                    |
+| Perbandingan dan harga diri    | **Meluap, sekali saja**         | Pertumbuhan tampil sebagai sesuatu yang melampaui bingkainya. Watermark dan judul menggantung melewati bagiannya, dan bilah Progress yang selesai melewati jalurnya. Paling banyak satu hal meluap per layar. Jika lebih banyak yang meluap, tidak ada yang berarti lagi.                                                                                                                                                                                      |
 
 <Demo title="Coba sendiri: hover, tekan, pilih, tulis, selesaikan">
   <DesignRules />
@@ -43,7 +56,7 @@ Setiap benang menjadi satu aturan yang ditunjukkan komponen: sebuah perilaku, se
 
 ## Bobot
 
-Benang-benang itu tidak setara. Judul seri ini tentang membesarkan seorang heroine yang tidak cocok dengan tipe mana pun. Ini menaruh keaslian dan penciptaan di pusatnya. Komitmen menggerakkan akhir ceritanya.
+Setiap aturan memiliki prioritas berbeda. Saat aturan bertentangan, kepentingan pengguna diutamakan.
 
 | Tingkat                     | Aturan                                            | Peran                                                                                                                                                                   |
 | --------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -54,7 +67,7 @@ Benang-benang itu tidak setara. Judul seri ini tentang membesarkan seorang heroi
 
 ## Tombol
 
-Warna berarti terpilih juga berlaku untuk tombol utama. Tombol utama yang diam adalah pilihan yang ditawarkan halaman. Ia bukan pilihan yang dibuat orang itu. Jika Anda mewarnainya, Anda memilih untuk orang itu. Ajakan bertindak yang penuh warna adalah jenis kostum siap pakai yang ditolak oleh benang keaslian.
+Warna berarti terpilih juga berlaku untuk tombol utama. Tombol utama yang diam adalah pilihan yang ditawarkan halaman. Ia bukan pilihan yang dibuat orang itu. Jika Anda mewarnainya, Anda memilih untuk orang itu.
 
 | Tombol | Saat diam                | Hover (≥ 4.5:1 AA)          | Fokus         | Ditekan      |
 | ------ | ------------------------ | --------------------------- | ------------- | ------------ |

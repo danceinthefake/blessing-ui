@@ -1,7 +1,7 @@
 ---
 layout: home
 title: Blessing UI
-titleTemplate: Kertas hangat, tinta tenang, diceritakan seperti kisah
+titleTemplate: Told like a Story · For Everyone
 markdownStyles: false
 ---
 

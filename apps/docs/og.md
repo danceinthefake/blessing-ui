@@ -39,8 +39,8 @@ title: OG card
       <span class="og__ui"><span>UI</span></span>
     </div>
     <span class="og__chip">Svelte 5 component library</span>
-    <p class="og__title">Warm paper, quiet ink,<br />told like a story.</p>
-    <p class="og__tag">Light and space part things. Three time-of-day moods, six character palettes, zero dependencies.</p>
+    <p class="og__title">Told like a Story<br />For Everyone</p>
+    <p class="og__tag">Anime-inspired components for creative projects, everyday tasks, and professional tools.</p>
     <p class="og__meta">{{ count }} components · 0 dependencies · MIT</p>
   </div>
   <OgShot :src="withBase('/hero-light.png')" />
