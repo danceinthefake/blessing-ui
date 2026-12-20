@@ -137,3 +137,5 @@ Compare alternatives on the same facts and task. Ask someone to identify the cur
 For the later prototype, check narrow and wide layouts, long translations, zoom, contrast, keyboard focus, screen reader announcements, and touch. Reserve space for pending feedback. Keep repeated actions apart from destructive ones. Test each Expression with its own motion, with component animation disabled, and with reduced motion taking precedence. Check that people can still explain what happened when the animation is gone.
 
 Only the small state model has been explored here. The eighteen human outcomes are hypotheses awaiting prototypes and observation.
+
+Continue to [Experiment 2 · Three ways to tell the same story](languages.md).
