@@ -32,6 +32,20 @@ Pengalaman pahit saat orang lain melihat diri kita mengajari kita apa yang perlu
 
 Bakat orang lain bisa membuka mata kita terhadap berbagai kemungkinan sekaligus membuat kita bertanya apa yang masih bisa kita sumbangkan. Kita bisa iri pada orang yang ingin kita jadikan guru. Kadang kita menemukan kemampuan kita sendiri saat membantu orang itu melangkah lebih jauh.
 
+## Cara kami merancang interaksi
+
+Seorang penulis menyimpan draf. Balasannya kepada editor gagal terkirim. Apa yang harus ia ketahui sebelum mencoba lagi?
+
+Blessing UI memiliki satu bahasa desain. Untuk setiap komponen, blok, dan contoh dokumentasi, kami mengajukan tiga pertanyaan.
+
+- **Manuscript** menanyakan apa yang perlu dipahami pengguna. Drafnya sudah aman.
+- **Threshold** menanyakan apa yang bisa diputuskan pengguna. “Kirim ulang balasan” hanya mengirim balasan.
+- **Exchange** menanyakan tanggapan apa yang dibutuhkan pengguna. Penulis perlu tahu apakah editor sudah menerima keputusannya.
+
+Tujuan interaksi menentukan prinsip yang diutamakan. Threshold memimpin saat dialog meminta izin. Exchange memimpin saat dialog melaporkan kegagalan. Manuscript menjaga agar karya tetap terlihat sepanjang proses.
+
+Kami mengajukan pertanyaan yang sama untuk Continuity, Composition, Dialogue, dan Narration. Setiap [Expression](./brand) bisa menyajikan momen itu dengan cara berbeda. Pilihan dan akibatnya tetap sama. Tim pustaka menentukan penekanan saat merancang interaksi. Pengembang aplikasi tidak perlu menambahkan pengaturan khusus.
+
 ## Aturan
 
 Kontrol terangkat lembut saat penunjuk berada di atasnya. Warna menandai pilihan. Label nama pembicara memakai kemiringan −10°, dan kelompok berbagi satu bingkai.

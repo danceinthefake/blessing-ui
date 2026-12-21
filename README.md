@@ -633,6 +633,8 @@ Durations collapse to `0s` under `prefers-reduced-motion`. Tailwind v4 users can
 
 ## Development
 
+Before changing a component, block, or documentation example, follow the [design review process](DESIGN-LANGUAGE.md#design-review-process). Record your answers in the [pull request checklist](.github/pull_request_template.md) or link a design note.
+
 ```sh
 mise install        # Node 26 and pnpm 12
 pnpm install

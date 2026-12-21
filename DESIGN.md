@@ -6,6 +6,8 @@ The visual language comes from saenai.tv. The notes stay outside this repository
 
 Writing standard: all prose follows ASD-STE100. See the "Writing standard" section in [README.md](./README.md).
 
+Before implementation, follow the [design review process](DESIGN-LANGUAGE.md#design-review-process). Choose the leading principle for each interaction and explain how the others support it.
+
 ## 1. Principles
 
 1. **Tokens first.** Every component reads `--bless-*` only. No hard-coded colors, sizes, or durations in components. Theming = override custom props.

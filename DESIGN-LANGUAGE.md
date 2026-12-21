@@ -34,6 +34,54 @@ We learn what to hide from what it has cost us to be seen. To belong is to have 
 
 Someone else’s gift can show us what is possible and make us wonder what we have left to offer. We may envy the very person we want to learn from. Sometimes we discover what we can give by helping that person go further.
 
+## Design review process
+
+A writer accepts an edit. The draft saves, but the reply fails. “Retry reply” tells the writer which action remains. “Try again” leaves them guessing.
+
+Blessing UI has **one design language**. Manuscript, Threshold, and Exchange are three principles within it. Library contributors decide which principle leads each interaction. Applications do not select a principle through a prop, theme, or Expression.
+
+Use this process for each new or changed component, block, and documentation example. Record the answers in the pull request or a linked design note.
+
+### 1. Start with the person
+
+- **Told like a Story.** Describe the goal, the action, the result, and what the person can do next.
+- **For Everyone.** Try the same task in a different setting. Use words that fit each audience.
+- Read [the six threads](#the-six-threads). Explain which tension matters most here and how it changes the design.
+
+### 2. Answer all three questions
+
+| Principle | Question | Example from the review |
+| --- | --- | --- |
+| **Manuscript** | What must the person understand? | The writer saved draft 5. The editor still has revision 4. |
+| **Threshold** | What can the person decide, and what changes after that choice? | The writer can retry the reply without applying the edit twice. |
+| **Exchange** | What response does the person need, and who acts next? | The editor receives the decision. The writer sees a receipt. |
+
+Choose the lead from the purpose of the interaction. Explain why it leads and how the other two support it. If the surrounding block supplies an answer, name that block. If no decision exists, say so. A read-only status needs no extra button.
+
+The lead can change during a task. A dialog that asks permission leads with Threshold. The same dialog leads with Exchange when it reports a failed reply. Manuscript keeps the revision visible in both states.
+
+### 3. Translate the answers into each Expression
+
+An Expression determines how the story unfolds. All four must preserve the facts, permissions, available actions, and outcome. Palette and mood remain independent.
+
+| Expression | How the failed reply can appear |
+| --- | --- |
+| Continuity | Keep the draft in place as the reply status changes. |
+| Composition | Frame the saved draft and failed reply side by side. |
+| Dialogue | Identify the recipient and put “Retry reply” beside the failure message. |
+| Narration | Summarize what succeeded and what remains in one sentence. |
+
+Describe all four treatments before implementation. List which ones the current change implements and which remain proposals. The [interactive study](experiments/philosophy/atlas/README.md) demonstrates these concepts. The study does not define a released API.
+
+### 4. Review the result
+
+- Trace the normal path and a relevant interruption through the component, its block, and its documentation.
+- Make sure the person can distinguish what succeeded, what failed, and what remains unknown.
+- Repeat with a keyboard, without color cues, and with motion off. Test system reduced motion separately.
+- Record the observed result for each implemented Expression. Link the example or test and identify any gaps.
+
+Use the [pull request checklist](.github/pull_request_template.md) to review these answers. Revisit the lead when the purpose changes.
+
 ## As design rules
 
 The table records the existing design rules under the revised thread names. The design ideas reflect the original interpretation of each thread.

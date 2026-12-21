@@ -32,6 +32,20 @@ We learn what to hide from what it has cost us to be seen. To belong is to have 
 
 Someone else’s gift can show us what is possible and make us wonder what we have left to offer. We may envy the very person we want to learn from. Sometimes we discover what we can give by helping that person go further.
 
+## How we design an interaction
+
+A writer saves a draft. The reply to the editor fails. What must the writer know before trying again?
+
+Blessing UI uses one design language. We ask three questions for every component, block, and documentation example.
+
+- **Manuscript** asks what the person must understand. The draft is safe.
+- **Threshold** asks what the person can decide. “Retry reply” sends only the reply.
+- **Exchange** asks what response the person needs. The writer needs to know whether the editor received the decision.
+
+The purpose determines which principle leads. Threshold leads when a dialog asks for permission. Exchange leads when it reports a failure. Manuscript keeps the work visible throughout.
+
+We apply the same questions to Continuity, Composition, Dialogue, and Narration. Each [Expression](./brand) can present the moment differently. The choice and its consequences stay the same. The library team selects the emphasis during design. Applications need no extra setting.
+
 ## The rules
 
 Here’s how the current library puts these ideas into practice. A control lifts softly under your pointer. A choice fills it with color. Tags and nameplates carry the −10° lean, and groups share an outline.
