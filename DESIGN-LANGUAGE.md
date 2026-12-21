@@ -1,8 +1,8 @@
 # Blessing UI — design language
 
-Status: **implemented.** The component library is Svelte 5. The docs site is VitePress. Vue 0.14 stays in `packages/vue` and does not gain features. All seven build steps below are in the library (September 2026). Decisions still open are listed at the end.
+For the next Svelte pilot, use the [design specification](design/README.md) and [four Expressions](design/expressions.md). These proposals do not change the version 0.16.0 API.
 
-A revamp is decided but not built yet (2026-11-25). See [Revamp 2026-11](#revamp-2026-11) at the end. Until it is built, the rest of this file describes the library as it is.
+The [six threads](#the-six-threads) and [design review process](#design-review-process) guide new work. The [build record](#as-design-rules) below them includes earlier rules and the November 2026 revamp proposals.
 
 Blessing UI draws on six threads we see in _Saenai Heroine no Sodatekata_ (_Saekano_). Each thread runs through several lives in the story. All six carry across every theme and color palette.
 
@@ -71,7 +71,7 @@ An Expression determines how the story unfolds. All four must preserve the facts
 | Dialogue | Identify the recipient and put “Retry reply” beside the failure message. |
 | Narration | Summarize what succeeded and what remains in one sentence. |
 
-Describe all four treatments before implementation. List which ones the current change implements and which remain proposals. The [interactive study](experiments/philosophy/atlas/README.md) demonstrates these concepts. The study does not define a released API.
+Describe all [four treatments](design/expressions.md) before implementation. List which ones the current change implements and which remain proposals. The [interactive study](experiments/philosophy/atlas/README.md) demonstrates these concepts. The study does not define a released API.
 
 ### 4. Review the result
 

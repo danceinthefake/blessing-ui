@@ -659,7 +659,7 @@ ESLint checks the library, demos, blocks, and docs islands. `eslint-suppressions
 
 Core tests use Node by default. Add `// @vitest-environment jsdom` to a test file if it needs browser APIs.
 
-Design principles and roadmap: [DESIGN.md](./DESIGN.md).
+Read the [design specification for the next pilot](design/README.md). See [DESIGN.md](./DESIGN.md) for the earlier design principles and roadmap.
 
 ## Writing standard
 
