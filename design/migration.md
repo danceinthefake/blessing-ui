@@ -2,7 +2,7 @@
 
 A writer presses **Apply and reply**. The chapter saves before the reply fails. If the card loses the chapter, the writer loses context. If the button repeats the save, it can apply the edit twice. If the alert says only “Failed,” the writer cannot tell which action remains.
 
-The first batch moves these three responsibilities into the same [working example](pilot/README.md). The [Svelte package source](../packages/svelte/src/index.ts) now provides Expression support for **BlessCard**, **BlessButton**, and **BlessAlert**. This work is unreleased. Version 0.16.0 has no Expression props.
+The first batch moves these three responsibilities into the same [working example](pilot/README.md). The [Svelte package source](../packages/svelte/src/index.ts) supports Expressions in **BlessCard**, **BlessButton**, **BlessAlert**, and the nine form components below. This work is unreleased. Version 0.16.0 has no Expression props.
 
 ## Follow the decision
 
@@ -15,6 +15,28 @@ The first batch moves these three responsibilities into the same [working exampl
 The [six threads](../DESIGN-LANGUAGE.md#the-six-threads) explain why the example separates effort from delivery. Art and love asks us to protect the work. Possibility and commitment asks us to distinguish intention from a receipt. Belonging and voice keeps the draft private.
 
 In the payroll example, the same sequence saves corrected hours and requests approval. Only the manager can approve the request. A successful retry never changes pay.
+
+## Batch 2 · Correct the entry
+
+The time sheet says 25 hours. Rani worked nine. The [correction example](pilot/Correction.svelte) keeps the original entry visible while the person fixes it. The preview stays private. The example accepts whole hours from 1 to 24.
+
+| Components | Lead and reason | How the other principles help |
+| --- | --- | --- |
+| BlessForm and BlessField | Exchange leads on failure. Focus moves to the first invalid control and the label stays with the error. | Manuscript preserves the original hours. Threshold prevents an invalid preview. |
+| BlessInput, BlessTextarea, and BlessSelect | Manuscript keeps the value and the reason available during an edit. | Threshold separates typing from preview. Exchange identifies the range of valid hours. |
+| BlessRadioGroup and BlessRadio | Threshold keeps one recipient selected. The group owns the name and the selection. | Manuscript names the audience. Exchange repeats the recipient in the preview. |
+| BlessCheckbox and BlessSwitch | Threshold separates the required review from the choice to include a note. | Manuscript labels both choices. Exchange reports when the note stays private. |
+
+**Consumer becoming creator** explains why the original value matters. The person who reads the record can correct it in place. **Belonging and voice** explains why a note stays private until its author chooses to include it.
+
+| Expression | Form and fields | Choices |
+| --- | --- | --- |
+| Continuity | Keep the label above the writing line. | Keep the indicator beside its text. |
+| Composition | Frame the form and separate the label from the control. | Give each option a separate boundary. |
+| Dialogue | Mark the prompt and give the reply a tinted surface. | Frame the choice as a response. |
+| Narration | Constrain the reading width and use the reading face. | Keep the indicator and its explanation in reading order. |
+
+Each control applies its [Expression styles](../packages/core/src/styles/form-expressions.css) to its wrapper. The native element keeps its value, selection, and accessibility attributes. A local choice on BlessForm or BlessField applies only to that component. Use a section provider to change the whole form.
 
 ## Set the Expression
 
@@ -97,12 +119,12 @@ Run `node design/migration.mjs --remaining` to list the component sources. The i
 | Batch | Scope | Evidence to collect |
 | --- | --- | --- |
 | 1 · Review a change | Card, Button, Alert | Run the [studio checks](pilot/README.md#reproduce-the-review). Compare the saved result and the delivery attempts. |
-| 2 · Correct a value | Field, Input, Textarea, Select, Checkbox, Radio, Switch, Form | Change Expression during an invalid edit. Preserve the value, caret, label, error, and focus. |
+| 2 · Correct a value | Field, Input, Textarea, Select, Checkbox, Radio, RadioGroup, Switch, Form | Change Expression during an invalid edit. Preserve the value, caret, label, error, and focus. |
 | 3 · Work across boundaries | Dialogs, menus, navigation, and overlays | Preserve keyboard order, dismissal, and focus return across each boundary. |
 | 4 · Compare records | Tables, lists, charts, and other data views | Keep units, labels, selection, and reading order at narrow widths. |
 | 5 · Complete the inventory | Remaining components, internal helpers, and blocks | Record direct support or the parent that supplies context. Document any remaining gaps. |
 
-The next batches are proposals. Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
+Batches 3 through 5 are proposals. Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
 
 ## Reproduce the package checks
 
@@ -113,6 +135,7 @@ pnpm --filter blessing-ui build
 pnpm lint:package
 node design/pilot/check.mjs
 node design/pilot/interaction.mjs
+node design/pilot/forms.mjs
 ```
 
 The Chromium exercise covers the chapter and payroll in different viewport sizes. It includes the Eriri hover regression in Night. It does not establish screen reader behavior or participant preference.

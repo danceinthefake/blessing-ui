@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessSwitchProps {
+  export interface BlessSwitchProps extends BlessExpressionOptions {
     id?: string;
     checked?: boolean;
     disabled?: boolean;
@@ -15,10 +16,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/form-expressions.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessSwitch.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     checked = $bindable(false),
     disabled = false,
@@ -30,6 +35,9 @@
     ...rest
   }: BlessSwitchProps = $props();
 
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
+
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
   const fs = useFieldState();
@@ -37,6 +45,7 @@
 </script>
 
 <label
+  {...appearance}
   class={[
     "bless-switch",
     `bless-switch--${size}`,
@@ -60,7 +69,9 @@
     aria-invalid={fs.invalid || undefined}
     aria-describedby={describedby}
   />
-  <span class="bless-switch__track" aria-hidden="true"><span class="bless-switch__thumb"></span></span>
+  <span class="bless-switch__track" aria-hidden="true">
+    <span class="bless-switch__thumb"></span>
+  </span>
   {#if children}
     <span class="bless-switch__label">{@render children()}</span>
   {/if}

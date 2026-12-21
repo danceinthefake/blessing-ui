@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessOption } from "@blessing-ui/core/helpers/select";
 
   export type { BlessOption };
@@ -8,7 +9,9 @@
     options: BlessOption<T>[];
   }
 
-  export interface BlessSelectProps<T extends string | number = string | number> {
+  export interface BlessSelectProps<
+    T extends string | number = string | number,
+  > extends BlessExpressionOptions {
     id?: string;
     options: Array<BlessOption<T> | BlessSelectOptionGroup<T>>;
     value?: T | undefined;
@@ -26,10 +29,14 @@
 </script>
 
 <script lang="ts" generics="T extends string | number = string | number">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/form-expressions.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessSelect.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     options,
     value = $bindable<T | undefined>(undefined),
@@ -44,6 +51,9 @@
     onchange,
     ...rest
   }: BlessSelectProps<T> = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
@@ -73,6 +83,7 @@
 </script>
 
 <div
+  {...appearance}
   class={[
     "bless-select",
     `bless-select--${size}`,

@@ -1,0 +1,104 @@
+/* A form groups the decisions. Each control resolves its own Expression. */
+.bless-form[data-bless-expression="composition"] {
+  gap: var(--bless-space-4);
+  padding: var(--bless-space-4);
+  border: var(--bless-border-width) solid var(--bless-color-field-edge);
+}
+.bless-form[data-bless-expression="dialogue"] {
+  border-inline-start: var(--bless-space-1) solid var(--bless-color-accent-text);
+  padding-inline-start: var(--bless-space-4);
+}
+.bless-form[data-bless-expression="narration"] {
+  max-inline-size: 65ch;
+  margin-inline: auto;
+}
+:is(.bless-field, .bless-radio-group)[data-bless-expression="composition"] {
+  gap: var(--bless-space-1);
+}
+:is(.bless-field, .bless-radio-group)[data-bless-expression="composition"]
+  > :is(.bless-field__label, .bless-radio-group__label) {
+  border-block-end: var(--bless-border-width) solid var(--bless-color-field-edge);
+  padding-block-end: var(--bless-space-1);
+}
+:is(.bless-field, .bless-radio-group)[data-bless-expression="dialogue"]
+  > :is(.bless-field__label, .bless-radio-group__label) {
+  justify-self: start;
+  color: var(--bless-color-accent-text);
+  padding-inline-start: var(--bless-space-2);
+  border-inline-start: var(--bless-space-1) solid currentColor;
+}
+:is(.bless-field, .bless-radio-group)[data-bless-expression="narration"]
+  > :is(.bless-field__label, .bless-field__description, .bless-radio-group__label) {
+  font-family: var(--bless-font-serif);
+  line-height: var(--bless-leading-normal);
+}
+:is(.bless-input, .bless-textarea, .bless-select)[data-bless-expression="composition"]
+  > :is(.bless-input__field, .bless-textarea__field, .bless-select__field) {
+  border-inline: var(--bless-border-width) solid var(--bless-color-field-edge);
+  border-block-start: var(--bless-border-width) solid var(--bless-color-field-edge);
+  padding-inline: var(--bless-space-2);
+  box-sizing: border-box;
+}
+:is(.bless-input, .bless-textarea, .bless-select)[data-bless-expression="dialogue"]
+  > :is(.bless-input__field, .bless-textarea__field, .bless-select__field) {
+  background: var(--bless-color-hover);
+  border-radius: var(--bless-space-3) var(--bless-space-3) 0 0;
+  padding-inline: var(--bless-space-3);
+  box-sizing: border-box;
+}
+:is(.bless-input, .bless-textarea, .bless-select)[data-bless-expression="narration"] {
+  font-family: var(--bless-font-serif);
+  line-height: var(--bless-leading-normal);
+}
+:is(.bless-checkbox, .bless-radio, .bless-switch)[data-bless-expression="composition"] {
+  padding: var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-field-edge);
+}
+:is(.bless-checkbox, .bless-radio, .bless-switch)[data-bless-expression="dialogue"] {
+  padding: var(--bless-space-2) var(--bless-space-3);
+  border-radius: var(--bless-space-3);
+  border-end-end-radius: 0;
+  background: var(--bless-color-hover);
+}
+:is(.bless-checkbox, .bless-radio, .bless-switch)[data-bless-expression="narration"] {
+  font-family: var(--bless-font-serif);
+  line-height: var(--bless-leading-normal);
+}
+
+/* Keep cues on the wrapper. The native control owns focus, selection and error state. */
+:is(
+  .bless-form,
+  .bless-field,
+  .bless-radio-group,
+  .bless-input,
+  .bless-select,
+  .bless-textarea,
+  .bless-checkbox,
+  .bless-radio,
+  .bless-switch
+)[data-bless-expression] {
+  position: relative;
+  min-inline-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+      .bless-form--submitted,
+      .bless-field--invalid,
+      .bless-radio-group,
+      .bless-input,
+      .bless-select,
+      .bless-textarea,
+      .bless-checkbox,
+      .bless-radio,
+      .bless-switch
+    )[data-expression-motion="on"]:focus-within::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    animation-duration: var(--bless-expression-feedback);
+    animation-timing-function: ease-out;
+  }
+}

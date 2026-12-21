@@ -2,13 +2,14 @@
   import logo from "../../apps/docs/public/logo.svg";
   import { expressions, type Expression } from "./expression.ts";
   import { provideExpression } from "./context.ts";
+  import Correction from "./Correction.svelte";
   import Scene from "./Scene.svelte";
   let app = $state<Expression>("continuity");
   let section = $state<Expression>();
   let component = $state<Expression>();
   let motion = $state(true);
   let override = $state<boolean>();
-  let payroll = $state(false);
+  let scenario = $state("review");
   let mood = $state("light");
   let palette = $state("megumi");
   let art = $state(true);
@@ -37,8 +38,15 @@
   <div class="wrap bar">
     <strong><img src={logo} alt="" width="32" height="32" />Blessing UI</strong>
     <div class="switch" role="group" aria-label="Scenario">
-      <button aria-pressed={!payroll} onclick={() => (payroll = false)}>Chapter review</button>
-      <button aria-pressed={payroll} onclick={() => (payroll = true)}>Payroll</button>
+      <button aria-pressed={scenario === "review"} onclick={() => (scenario = "review")}>
+        Chapter review
+      </button>
+      <button aria-pressed={scenario === "payroll"} onclick={() => (scenario = "payroll")}>
+        Payroll
+      </button>
+      <button aria-pressed={scenario === "correction"} onclick={() => (scenario = "correction")}>
+        Correction
+      </button>
     </div>
     <button class="appearance" onclick={() => dialog.showModal()} aria-haspopup="dialog">
       <i></i>Appearance
@@ -65,10 +73,13 @@
   <div class="workspace">
     <div class="stage">
       {#each [false, true] as business}
-        <div hidden={business !== payroll}>
+        <div hidden={scenario !== (business ? "payroll" : "review")}>
           <Scene payroll={business} {section} {component} {override} {art} {indonesian} />
         </div>
       {/each}
+      <div hidden={scenario !== "correction"}>
+        <Correction {section} {component} {override} {indonesian} {art} />
+      </div>
     </div>
     <aside>
       <h2>Expression</h2>
@@ -80,7 +91,10 @@
         </select>
       </label>
       <label>
-        Reply control<select id="component" bind:value={component}>
+        {scenario === "correction" ? "Hours input" : "Reply control"}<select
+          id="component"
+          bind:value={component}
+        >
           <option value={undefined}>Inherit</option>
           {#each expressions as name}<option value={name}>{name}</option>{/each}
         </select>
@@ -99,7 +113,10 @@
       </label>
       <p class="reduced">System reduced motion is active.</p>
       <p class="tip">
-        Try switching Expressions after the first delivery fails. Your decision stays in place.
+        {#if scenario === "correction"}Try previewing 25 hours. Change the Expression while the
+          error is visible. Then enter 9 and review the private preview.
+        {:else}Try switching Expressions after the first delivery fails. Your decision stays in
+          place.{/if}
       </p>
       <button class="reference" aria-haspopup="dialog" onclick={() => reference.showModal()}>
         Pilot API reference

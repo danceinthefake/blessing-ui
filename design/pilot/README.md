@@ -4,7 +4,7 @@
 
 Maya asks for one word. A writer adds it, saves the sentence, and loses the connection. The writer needs to know which part of the work to repeat.
 
-The [Phase 7 migration](../migration.md) connects this pilot to BlessCard, BlessButton, and BlessAlert in the Svelte package source. The pilot holds the examples in memory. Refreshing the page clears both scenarios. No message or payroll request leaves the browser.
+The [Phase 7 migration](../migration.md) connects this pilot to BlessCard, BlessButton, and BlessAlert in the Svelte package source. The pilot holds the examples in memory. Refreshing the page clears all three scenarios. No message or payroll request leaves the browser.
 
 ## Follow the reply
 
@@ -18,6 +18,16 @@ From the repository root, run `node design/pilot/serve.mjs`. Open the [local pre
 6. Return to **Chapter review**. The earlier receipt remains in place.
 
 Use **Reset** to try another interruption. **Receipt lost** simulates a successful delivery with a missing response. **Check delivery** reads the original result without a second attempt. **Save fails** stops the first local save. Declining an edit skips that save.
+
+## Correct a time sheet
+
+1. Select **Correction**. Select **Preview correction** with the original 25 hours.
+2. Read the range error. Change the Expression. The control keeps the original value and the error.
+3. Enter **9**. Choose the recipient with the arrow keys. Write a note.
+4. Mark the shift as reviewed. Preview the correction. The note stays private.
+5. Turn on **Include note in preview**. Preview again to read the note with the corrected hours.
+
+The [form exercise](forms.mjs) switches Expressions programmatically to isolate the effect on focus and text selection. Clicking an Expression button in the studio gives that button focus. The exercise also tests keyboard selection and both languages at 260, 460, and 1280 px.
 
 ## What leads the interaction?
 
@@ -50,6 +60,7 @@ Run these commands from the repository root after installing workspace dependenc
 node design/pilot/check.mjs
 packages/svelte/node_modules/.bin/svelte-check --tsconfig design/pilot/tsconfig.json
 node design/pilot/interaction.mjs
+node design/pilot/forms.mjs
 ```
 
 The [browser exercise](interaction.mjs) covers server HTML, hydration, focus return, keyboard activation, recovery, scope changes, and motion. It tests English and Indonesian scene content at 260 and 460 px. The studio controls stay in English.

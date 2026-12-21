@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { BlessSchema } from "@blessing-ui/core/helpers/schema";
 
@@ -11,7 +12,7 @@
     pending: boolean;
   }
 
-  export interface BlessFormProps {
+  export interface BlessFormProps extends BlessExpressionOptions {
     /**
      * A Standard Schema (Zod, Valibot, ArkType...) checked after the browser checks pass. Its messages
      * show in the matching `BlessField`, by the `name` of the control. Form data is text, so use the
@@ -28,6 +29,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/form-expressions.css";
   import { setContext, tick } from "svelte";
   import { SvelteMap } from "svelte/reactivity";
   import { formValues, issuesToErrors } from "@blessing-ui/core/helpers/schema";
@@ -35,6 +38,8 @@
   import "@blessing-ui/core/styles/components/BlessForm.css";
 
   let {
+    expression,
+    expressionMotion,
     schema,
     onsubmit,
     oninvalid,
@@ -42,6 +47,9 @@
     children,
     ...rest
   }: BlessFormProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   let formEl = $state<HTMLFormElement | undefined>(undefined);
   let submitted = $state(false);
@@ -142,6 +150,7 @@
 <form
   bind:this={formEl}
   {...rest}
+  {...appearance}
   class={["bless-form", submitted ? "bless-form--submitted" : "", className]
     .filter(Boolean)
     .join(" ")}

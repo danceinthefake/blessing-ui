@@ -20,15 +20,15 @@ h2 {
   margin: 0;
 }
 button,
-select,
-input {
+select:where(:not(.correction *)),
+input:where(:not(.correction *)) {
   font: inherit;
   color: inherit;
   cursor: pointer;
   accent-color: var(--accent);
 }
 button,
-select {
+select:where(:not(.correction *)) {
   border: none;
   background: none;
   min-height: 38px;
@@ -37,8 +37,8 @@ select {
   font-weight: 600;
 }
 button:focus-visible,
-select:focus-visible,
-input:focus-visible,
+select:where(:not(.correction *)):focus-visible,
+input:where(:not(.correction *)):focus-visible,
 .actions .bless-button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -61,7 +61,7 @@ header {
 .intro,
 .choices button,
 .row,
-label,
+label:where(:not(.correction *)),
 .simulation,
 .actions {
   display: flex;
@@ -71,7 +71,7 @@ label,
 .bar,
 .intro,
 .row,
-label {
+label:where(:not(.correction *)) {
   justify-content: space-between;
 }
 .bar {
@@ -193,19 +193,19 @@ dialog h2 {
   letter-spacing: -0.4px;
 }
 .row,
-label {
+label:where(:not(.correction *)) {
   font-size: 14px;
   min-height: 48px;
 }
 .row b,
-select {
+select:where(:not(.correction *)) {
   text-transform: capitalize;
 }
 .row b {
   color: var(--accent);
   padding-right: 10px;
 }
-select {
+select:where(:not(.correction *)) {
   border: 1px solid var(--muted);
   border-radius: 9px;
   padding: 6px;
@@ -215,7 +215,7 @@ select {
 aside select {
   width: 136px;
 }
-input {
+input:where(:not(.correction *)) {
   width: 22px;
   height: 22px;
 }
@@ -556,10 +556,10 @@ article[data-bless-expression="narration"] .compare > div + div {
   aside {
     padding: 16px;
   }
-  label {
+  label:where(:not(.correction *)) {
     flex-wrap: wrap;
   }
-  select,
+  select:where(:not(.correction *)),
   button {
     min-height: 44px;
   }
@@ -583,11 +583,11 @@ article[data-bless-expression="narration"] .compare > div + div {
 }
 @media (any-pointer: coarse) {
   button,
-  select,
+  select:where(:not(.correction *)),
   .switch button {
     min-height: 44px;
   }
-  label:has(input) {
+  label:where(:not(.correction *)):has(input) {
     min-height: 44px;
     cursor: pointer;
   }
@@ -671,4 +671,43 @@ article[data-bless-expression="dialogue"] .hours {
 .reply[data-bless-expression="continuity"] .bless-alert {
   padding: 0;
   border: 0;
+}
+
+.editor {
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  overflow-wrap: anywhere;
+}
+.editor .bless-form {
+  gap: 16px;
+}
+.editor .pair {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.editor .actions > span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.editor .bless-alert {
+  background: var(--wash);
+}
+@media (max-width: 670px) {
+  .editor {
+    padding: 16px;
+  }
+  .editor .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .switch {
+    flex-wrap: wrap;
+    border-radius: 16px;
+  }
+  .switch button {
+    padding: 4px 6px;
+    font-size: 13px;
+  }
 }

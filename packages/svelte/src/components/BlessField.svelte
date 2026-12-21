@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessFieldSlotProps {
@@ -7,7 +8,7 @@
     describedby: string | undefined;
   }
 
-  export interface BlessFieldProps {
+  export interface BlessFieldProps extends BlessExpressionOptions {
     label?: string;
     hint?: string;
     required?: boolean;
@@ -25,6 +26,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/form-expressions.css";
   import { getContext, onMount, untrack } from "svelte";
   import { provideField } from "../runes/useFieldId.svelte";
   import { blessFormKey, type BlessFormContext } from "./form";
@@ -32,6 +35,8 @@
   import "@blessing-ui/core/styles/components/BlessField.css";
 
   let {
+    expression,
+    expressionMotion,
     label,
     hint,
     required = false,
@@ -43,6 +48,9 @@
     children,
     ...rest
   }: BlessFieldProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const generatedId = $props.id();
   // the id goes into the field context once, so it is fixed when the field mounts
@@ -59,9 +67,7 @@
   }
 
   const fieldName = $derived(name ?? found);
-  const schemaError = $derived(
-    fieldName ? (form?.errors.get(fieldName) ?? "") : "",
-  );
+  const schemaError = $derived(fieldName ? (form?.errors.get(fieldName) ?? "") : "");
   const shownError = $derived(error || nativeError || schemaError);
   const describedby = $derived(
     [description && `${uid}-desc`, shownError && `${uid}-err`].filter(Boolean).join(" ") ||
@@ -109,17 +115,14 @@
 
 <div
   bind:this={root}
-  class={[
-    "bless-field",
-    shownError ? "bless-field--invalid" : "",
-    className,
-  ]
+  class={["bless-field", shownError ? "bless-field--invalid" : "", className]
     .filter(Boolean)
     .join(" ")}
   onblurcapture={validate}
   oninvalidcapture={validate}
   oninput={onInput}
   {...rest}
+  {...appearance}
 >
   {#if label}
     <BlessLabel id={`${uid}-label`} for={uid} {required} {hint} class="bless-field__label">
