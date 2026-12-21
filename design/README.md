@@ -91,6 +91,8 @@ The pilot must compare corner radii, shadow strength, and overflow in a reading 
 
 ## Prove the design
 
+Use the [token and Expression architecture](architecture.md) for the Svelte pilot.
+
 1. Run the [Expression tests](expressions.md#acceptance-tests) in both the chapter review and the payroll correction.
 2. Show the task in a working block. Link the example directly to the relevant API reference.
 3. Give readers a direct route back from the reference to the interrupted example.

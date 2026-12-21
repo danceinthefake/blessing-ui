@@ -1,0 +1,39 @@
+/* Load after packages/core/tokens.css. Apply only to resolved pilot roots. */
+[data-bless-expression] {
+  --pilot-content: var(--bless-color-text);
+  --pilot-surface: var(--bless-color-surface);
+  --pilot-action: var(--bless-color-accent);
+  --pilot-action-label: var(--bless-color-on-accent);
+  --pilot-focus: var(--bless-color-accent-text);
+  --pilot-error: var(--bless-color-danger-text);
+  --pilot-label-font: var(--bless-font-sans);
+  --pilot-reading-font: var(--bless-font-serif);
+  --pilot-within: var(--bless-space-2);
+  --pilot-between: var(--bless-space-4);
+  --pilot-target: 32px;
+  --pilot-feedback: 140ms;
+  --pilot-emphasis: 240ms;
+}
+
+@media (any-pointer: coarse) {
+  [data-bless-expression] {
+    --pilot-target: 44px;
+  }
+}
+
+:where([data-motion="calm"]) [data-bless-expression],
+[data-bless-expression]:where([data-motion="calm"]) {
+  --pilot-emphasis: 140ms;
+}
+
+[data-bless-expression][data-expression-motion="off"] {
+  --pilot-feedback: 0ms;
+  --pilot-emphasis: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-bless-expression] {
+    --pilot-feedback: 0ms;
+    --pilot-emphasis: 0ms;
+  }
+}
