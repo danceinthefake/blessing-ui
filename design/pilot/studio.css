@@ -43,7 +43,7 @@ input:focus-visible,
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
-button:hover {
+button:not(.bless-button):hover {
   color: var(--accent);
 }
 .wrap {
@@ -353,10 +353,6 @@ mark {
 .actions .bless-button--outline {
   border-color: var(--muted);
 }
-.actions .bless-button--solid {
-  background: var(--pilot-action);
-  color: var(--pilot-action-label);
-}
 .cue {
   position: absolute;
   background: var(--accent);
@@ -404,7 +400,6 @@ article[data-bless-expression="composition"] .compare > div + div {
   background: var(--wash);
 }
 .reply[data-bless-expression="composition"] .result {
-  padding: 12px 18px;
   background: var(--wash);
 }
 .reply[data-bless-expression="composition"] .cue {
@@ -426,9 +421,6 @@ article[data-bless-expression="dialogue"] .compare > div {
   justify-content: end;
 }
 .reply[data-bless-expression="dialogue"] .result {
-  border: 1px solid var(--line);
-  border-radius: 16px 16px 0 16px;
-  padding: 12px 18px;
   justify-self: end;
 }
 .reply[data-bless-expression="dialogue"] .cue {
@@ -572,12 +564,6 @@ article[data-bless-expression="narration"] .compare > div + div {
     min-height: 44px;
   }
 }
-/* Keep the tested color pair during hover and pending feedback. */
-.reply .actions .primary.bless-button:is(:hover, [aria-disabled]) {
-  color: var(--pilot-action-label);
-  background: var(--pilot-action);
-  opacity: 1;
-}
 .actions .bless-button {
   transition-property: box-shadow, transform;
 }
@@ -665,4 +651,24 @@ article[data-bless-expression="dialogue"] .hours {
     padding: 4px;
     border-radius: 6px;
   }
+}
+
+.stage .bless-card > .bless-card__body {
+  padding: 0;
+}
+.stage .bless-card__media {
+  border-radius: inherit;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.reply .bless-alert {
+  background: transparent;
+}
+.reply .bless-alert__text {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.reply[data-bless-expression="continuity"] .bless-alert {
+  padding: 0;
+  border: 0;
 }

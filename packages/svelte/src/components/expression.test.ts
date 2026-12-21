@@ -1,0 +1,46 @@
+import { render } from "@testing-library/svelte";
+import { describe, expect, it } from "vitest";
+import { blessExpressions, defaults, resolveScope } from "../runes/useExpression.svelte";
+import BlessAlert from "./BlessAlert.svelte";
+import BlessButton from "./BlessButton.svelte";
+import BlessCard from "./BlessCard.svelte";
+
+describe("Expression choices", () => {
+  it("inherits each value independently without changing the parent", () => {
+    const app = resolveScope(defaults, { expression: "narration", expressionMotion: false });
+    const section = resolveScope(app, { expression: "composition" });
+    expect(resolveScope(section, { expressionMotion: true })).toEqual({
+      expression: "composition",
+      expressionMotion: true,
+    });
+    expect(resolveScope(section, { expression: "dialogue" })).toEqual({
+      expression: "dialogue",
+      expressionMotion: false,
+    });
+    expect(resolveScope(app, {})).toEqual({ expression: "narration", expressionMotion: false });
+    expect(defaults).toEqual({ expression: "continuity", expressionMotion: true });
+  });
+
+  const props = { expressionMotion: false };
+  const cases = {
+    BlessCard: () => render(BlessCard, { props }),
+    BlessButton: () => render(BlessButton, { props }),
+    BlessAlert: () => render(BlessAlert, { props }),
+  };
+  for (const [name, mount] of Object.entries(cases)) {
+    it(`updates ${name} in place and consumes both Expression props`, async () => {
+      const { container, rerender } = mount();
+      const root = container.firstElementChild!;
+      expect(root.getAttribute("data-bless-expression")).toBe("continuity");
+      expect(root.getAttribute("data-expression-motion")).toBe("off");
+      for (const expression of blessExpressions) {
+        await rerender({ expression, expressionMotion: true });
+        expect(container.firstElementChild).toBe(root);
+        expect(root.getAttribute("data-bless-expression")).toBe(expression);
+        expect(root.getAttribute("data-expression-motion")).toBe("on");
+        expect(root.hasAttribute("expression")).toBe(false);
+        expect(root.hasAttribute("expressionmotion")).toBe(false);
+      }
+    });
+  }
+});

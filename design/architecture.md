@@ -1,6 +1,6 @@
 # Design tokens and Expression architecture
 
-**Phase 5.** This [working prototype](pilot/) stays outside the published packages. It defines the starting point for the Svelte pilot. The names below are provisional.
+**Phase 5 design record.** The [Phase 7 migration](migration.md) moves the resolver to the Svelte package. The examples below describe the original pilot.
 
 A writer selects Narration for a chapter. The review section uses Composition to compare versions. The reply control uses Dialogue. While a reply is pending, the writer turns off its animation.
 

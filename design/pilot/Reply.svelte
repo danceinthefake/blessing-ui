@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tick } from "svelte";
+  import BlessAlert from "../../packages/svelte/src/components/BlessAlert.svelte";
   import BlessButton from "../../packages/svelte/src/components/BlessButton.svelte";
   import { useExpression, expressionAttributes } from "./context.ts";
   import type { ExpressionOptions } from "./expression.ts";
@@ -91,13 +92,15 @@
 <div bind:this={root} class="reply" {...expressionAttributes(scope)}>
   <div class="result">
     <span class="cue" aria-hidden="true" bind:this={cue}></span>
-    <div role="status" aria-atomic="true" id={description}>
+    <BlessAlert {expression} {expressionMotion} aria-atomic="true" id={description}>
       {#if context || reference}<p>{context} {reference}</p>{/if}
       <p class:error={stage === "failed" || stage === "saveError"}>{status}</p>
-    </div>
+    </BlessAlert>
   </div>
   <div class="actions">
     <BlessButton
+      {expression}
+      {expressionMotion}
       class="primary"
       color="accent"
       loading={pending}
@@ -107,10 +110,15 @@
       {action}
     </BlessButton>
     {#if stage === "review"}
-      {#if decline}<BlessButton variant="outline" onclick={() => decline && choose(decline)}>
+      {#if decline}<BlessButton
+          {expression}
+          {expressionMotion}
+          variant="outline"
+          onclick={() => decline && choose(decline)}
+        >
           {id ? "Tolak dan balas" : "Decline and reply"}
         </BlessButton>{/if}
-      <BlessButton variant="ghost" onclick={() => choose(defer)}>
+      <BlessButton {expression} {expressionMotion} variant="ghost" onclick={() => choose(defer)}>
         {id ? "Nanti" : "Later"}
       </BlessButton>
     {/if}

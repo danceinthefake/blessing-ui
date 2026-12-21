@@ -65,7 +65,7 @@
   box-shadow: var(--bless-shadow-sm);
 }
 .bless-button--solid.bless-button--accent:hover:not([aria-disabled]) {
-  background: color-mix(in srgb, var(--bless-color-accent) 88%, var(--bless-color-text));
+  background: var(--bless-color-accent);
   box-shadow: var(--bless-shadow-sm);
 }
 .bless-button--solid.bless-button--danger:hover:not([aria-disabled]) {
@@ -98,8 +98,9 @@
   cursor: not-allowed;
   opacity: 0.4;
 }
-.bless-button--loading {
+.bless-button--loading[aria-busy] {
   cursor: progress;
+  opacity: 1;
 }
 .bless-button--block {
   display: flex;
@@ -126,4 +127,24 @@
   align-items: center;
   gap: var(--bless-space-2);
   transform: none;
+}
+
+.bless-button[data-bless-expression] {
+  position: relative;
+}
+.bless-button[data-bless-expression="composition"] {
+  --bless-radius-plate: var(--bless-space-1);
+}
+.bless-button[data-bless-expression="composition"]:not(.bless-button--icon) > .bless-skew__inner {
+  gap: var(--bless-space-3);
+}
+.bless-button[data-bless-expression="dialogue"] {
+  border-end-end-radius: var(--bless-space-1);
+}
+.bless-button[data-bless-expression="narration"] {
+  --bless-radius-plate: var(--bless-space-2);
+}
+.bless-button[data-bless-expression="narration"] > .bless-skew__inner {
+  font-family: var(--bless-font-serif);
+  line-height: var(--bless-leading-tight);
 }

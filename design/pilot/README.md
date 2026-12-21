@@ -4,7 +4,7 @@
 
 Maya asks for one word. A writer adds it, saves the sentence, and loses the connection. The writer needs to know which part of the work to repeat.
 
-This pilot puts the [four Expressions](../expressions.md) around a real [BlessButton](../../packages/svelte/src/components/BlessButton.svelte). The pilot holds the examples in memory. Refreshing the page clears both scenarios. No message or payroll request leaves the browser.
+The [Phase 7 migration](../migration.md) connects this pilot to BlessCard, BlessButton, and BlessAlert in the Svelte package source. The pilot holds the examples in memory. Refreshing the page clears both scenarios. No message or payroll request leaves the browser.
 
 ## Follow the reply
 
@@ -40,7 +40,7 @@ Under **Appearance**, hide artwork and try flat, square panels. Switch off appli
 
 The component override changes the reply area alone. Select **Inherit** to restore the section choice. The motion override affects the Expression cue. A pending button still identifies work in progress.
 
-The [scene](Scene.svelte) owns the simulated request. The [reply control](Reply.svelte) presents the result. The [application](App.svelte) supplies the initial context and the two dialogs. The existing package API stays intact.
+The [scene](Scene.svelte) owns the simulated request. The [reply control](Reply.svelte) presents the result. The [application](App.svelte) supplies the initial context and the two dialogs. The released version 0.16.0 stays unchanged.
 
 ## Reproduce the review
 
@@ -54,6 +54,6 @@ node design/pilot/interaction.mjs
 
 The [browser exercise](interaction.mjs) covers server HTML, hydration, focus return, keyboard activation, recovery, scope changes, and motion. It tests English and Indonesian scene content at 260 and 460 px. The studio controls stay in English.
 
-One rendered test caught a problem that isolated token tests missed. The Eriri action label reached only 3.78:1 on hover in Night. The pilot now keeps the original foreground and fill together during hover and pending feedback. The published button still needs a separate review.
+One rendered test caught a problem that isolated token tests missed. The Eriri action label reached only 3.78:1 on hover in Night. The development button now keeps the original fill on hover. The studio limits its own hover color to its controls.
 
 Automated scans cover the review state across palettes, moods, and Expressions. They cannot establish how a screen reader announces each update. Test with participants before adopting a default across the library. Ask which version Maya has, what the manager approved, and what a retry changes.

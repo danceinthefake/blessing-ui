@@ -542,3 +542,62 @@
   --bless-skew: var(--bless-lean);
   --bless-skew-counter: calc(-1 * var(--bless-lean));
 }
+
+/* Expression cues draw on the frame. They never move the content or target. */
+:root {
+  --bless-expression-feedback: 140ms;
+  --bless-expression-emphasis: 240ms;
+}
+[data-motion="calm"] {
+  --bless-expression-emphasis: var(--bless-expression-feedback);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.bless-alert, .bless-card, .bless-button:is(:focus-visible, :active, [aria-busy="true"]))[data-expression-motion="on"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-sizing: border-box;
+    pointer-events: none;
+    opacity: 0;
+    animation-duration: var(--bless-expression-emphasis);
+    animation-timing-function: ease-out;
+  }
+  .bless-button[data-expression-motion="on"]:is(:focus-visible, :active, [aria-busy="true"])::after {
+    animation-duration: var(--bless-expression-feedback);
+  }
+  :where(.bless-card, .bless-alert, .bless-button)[data-expression-motion="on"][data-bless-expression="continuity"]::after {
+    background: radial-gradient(circle, currentColor 2px, transparent 3px) no-repeat;
+    background-size: 8px 8px;
+    animation-name: bless-follow;
+  }
+  :where(.bless-card, .bless-alert, .bless-button)[data-expression-motion="on"][data-bless-expression="composition"]::after {
+    border-inline: 2px solid currentColor;
+    animation-name: bless-frame;
+  }
+  :where(.bless-card, .bless-alert, .bless-button)[data-expression-motion="on"][data-bless-expression="dialogue"]::after {
+    animation-name: bless-answer;
+  }
+  :where(.bless-card, .bless-alert, .bless-button)[data-expression-motion="on"][data-bless-expression="narration"]::after {
+    background: linear-gradient(currentColor, currentColor) left bottom / 100% 2px no-repeat;
+    animation-name: bless-read;
+  }
+}
+@keyframes bless-follow {
+  from { opacity: 1; background-position: 15% 100%; }
+  to { opacity: 0; background-position: 85% 100%; }
+}
+@keyframes bless-frame {
+  from { opacity: 1; transform: scaleX(0.92); }
+  to { opacity: 0; transform: scaleX(1); }
+}
+@keyframes bless-answer {
+  0%, 45% { opacity: 0.8; box-shadow: inset 3px 0 currentColor; }
+  50%, 75% { opacity: 0.8; box-shadow: inset -3px 0 currentColor; }
+  to { opacity: 0; box-shadow: inset -3px 0 currentColor; }
+}
+@keyframes bless-read {
+  from { opacity: 1; background-size: 0% 2px; }
+  to { opacity: 0; background-size: 100% 2px; }
+}

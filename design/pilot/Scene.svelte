@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
-  import { provideExpression, expressionAttributes } from "./context.ts";
+  import BlessCard from "../../packages/svelte/src/components/BlessCard.svelte";
+  import { provideExpression } from "./context.ts";
   import type { Expression } from "./expression.ts";
   import { copy, type Stage } from "./copy.ts";
   import Reply from "./Reply.svelte";
@@ -20,8 +21,7 @@
     art: boolean;
     indonesian: boolean;
   } = $props();
-  const read = provideExpression(() => ({ expression: section }));
-  const scope = $derived(read());
+  provideExpression(() => ({ expression: section }));
   const text = $derived(copy(payroll, id));
   let stage = $state<Stage>("review");
   let fault = $state("delivery");
@@ -94,14 +94,16 @@
   }
 </script>
 
-<article {...expressionAttributes(scope)} lang={id ? "id" : "en"} data-stage={stage}>
-  <div class="cover">
-    {#if art}<Skyline {payroll} />{/if}
-    <div>
-      <p class="kicker">{text.chapter}</p>
-      <h2>{text.title}</h2>
+<BlessCard as="article" lang={id ? "id" : "en"} data-stage={stage}>
+  {#snippet media()}
+    <div class="cover">
+      {#if art}<Skyline {payroll} />{/if}
+      <div>
+        <p class="kicker">{text.chapter}</p>
+        <h2>{text.title}</h2>
+      </div>
     </div>
-  </div>
+  {/snippet}
   <div class="body">
     <div class="question">
       <strong>{text.source}</strong>
@@ -173,7 +175,7 @@
       defer={() => (stage = "deferred")}
     />
   </div>
-</article>
+</BlessCard>
 <div class="simulation">
   <label>
     Simulation<select

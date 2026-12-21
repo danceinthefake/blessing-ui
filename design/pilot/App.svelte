@@ -155,7 +155,10 @@
         delivery. Use Tab to focus the button and Enter or Space to activate it.
       </dd>
     </dl>
-    <p>The pilot wraps the existing button. Version 0.16.0 has no Expression props.</p>
+    <p>
+      The studio uses the development versions of BlessCard, BlessButton, and BlessAlert. Version
+      0.16.0 has no Expression props.
+    </p>
     <button class="done">Back to example</button>
   </form>
 </dialog>

@@ -49,3 +49,15 @@ describe("Svelte 5 SSR contract (C4)", () => {
     });
   }
 });
+
+it("isolates Expression choices between server renders", () => {
+  const link = render(BlessButton, {
+    props: { href: "/draft", expression: "dialogue", expressionMotion: false },
+  }).body;
+  expect(link).toContain('href="/draft"');
+  expect(link).toContain('data-bless-expression="dialogue"');
+  expect(link).toContain('data-expression-motion="off"');
+  const next = render(BlessButton, { props: {} }).body;
+  expect(next).toContain('data-bless-expression="continuity"');
+  expect(next).toContain('data-expression-motion="on"');
+});

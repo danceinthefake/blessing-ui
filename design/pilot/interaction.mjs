@@ -20,6 +20,7 @@ try {
   const card = page.locator("article:visible");
   const reply = card.locator(".reply");
   const primary = reply.locator(".primary");
+  const alert = reply.getByRole("status");
   const counts = page.locator("[data-counts]:visible");
   const stage = (value) => page.waitForSelector('article[data-stage="' + value + '"]:visible');
   const select = (name) => page.click('[data-choice="' + name + '"]');
@@ -38,6 +39,10 @@ try {
   };
   await page.addScriptTag({ path: createRequire(import.meta.url).resolve("axe-core/axe.min.js") });
   await axe();
+  assert(await card.evaluate((el) => el.classList.contains("bless-card")));
+  for (const el of [card, alert, primary]) {
+    assert.equal(await el.getAttribute("data-bless-expression"), "continuity");
+  }
   await primary.focus();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Enter");
@@ -52,6 +57,9 @@ try {
   await page.selectOption("#component", { index: 3 });
   assert.equal(await card.getAttribute("data-bless-expression"), "composition");
   assert.equal(await reply.getAttribute("data-bless-expression"), "dialogue");
+  for (const el of [alert, primary]) {
+    assert.equal(await el.getAttribute("data-bless-expression"), "dialogue");
+  }
   await open();
   await page.selectOption("#mood", "dark");
   await page.selectOption("#palette", "eriri");
@@ -110,8 +118,19 @@ try {
       return animate.apply(this, args);
     };
   });
+  const animations = {
+    continuity: "bless-follow",
+    composition: "bless-frame",
+    dialogue: "bless-answer",
+    narration: "bless-read",
+  };
+  const cueName = (el) => el.evaluate((node) => getComputedStyle(node, "::after").animationName);
   for (const name of expressions) {
     await select(name);
+    for (const el of [card, alert, primary]) {
+      assert.equal(await el.getAttribute("data-bless-expression"), name);
+      assert.equal(await cueName(el), animations[name]);
+    }
     await reply.getByText("Later", { exact: true }).click();
     await primary.click();
   }
@@ -120,10 +139,15 @@ try {
     expressions.flatMap((name) => [name, name]),
   );
   await page.selectOption("#override", { index: 2 });
+  assert.equal(await primary.getAttribute("data-expression-motion"), "off");
+  assert.equal(await card.getAttribute("data-expression-motion"), "on");
+  assert.equal(await cueName(primary), "none");
+  assert.equal(await cueName(alert), "none");
   await reply.getByText("Later", { exact: true }).click();
   await primary.click();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.selectOption("#override", { index: 1 });
+  for (const el of [card, alert, primary]) assert.equal(await cueName(el), "none");
   await primary.click();
   await reset();
   await page.waitForTimeout(500);

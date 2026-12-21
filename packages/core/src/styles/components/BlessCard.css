@@ -67,3 +67,27 @@
 .bless-card {
   animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }
+
+.bless-card[data-bless-expression] {
+  animation: none;
+}
+.bless-card[data-bless-expression="composition"] > .bless-card__body {
+  border-block-start: var(--bless-border-width) solid var(--bless-color-text-muted);
+}
+.bless-card[data-bless-expression="composition"] > .bless-card__footer {
+  border-top-color: var(--bless-color-text-muted);
+}
+.bless-card[data-bless-expression="dialogue"] {
+  border-end-end-radius: var(--bless-space-1);
+}
+.bless-card[data-bless-expression="dialogue"] > .bless-card__footer {
+  text-align: end;
+  background: var(--bless-color-hover);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+.bless-card[data-bless-expression="narration"] > .bless-card__body {
+  max-inline-size: 68ch;
+  margin-inline: auto;
+  line-height: var(--bless-leading-normal);
+}

@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessButtonProps {
+  export interface BlessButtonProps extends BlessExpressionOptions {
     variant?: "solid" | "outline" | "ghost";
     color?: "text" | "accent" | "danger";
     size?: "sm" | "md" | "lg";
@@ -24,12 +25,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
   import { useLink } from "../runes/useLink.svelte";
   import BlessSkew from "./BlessSkew.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
   import "@blessing-ui/core/styles/components/BlessButton.css";
 
   let {
+    expression,
+    expressionMotion,
     variant = "solid",
     color = "text",
     size = "md",
@@ -46,6 +50,9 @@
     suffix,
     ...rest
   }: BlessButtonProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const link = useLink();
   const tag = $derived(link(href, undefined, "button", rest.download));
@@ -76,6 +83,7 @@
   as={tag.is}
   {...tag.attrs}
   {...rest}
+  {...appearance}
   color={skewColor}
   class={classes}
   type={href ? undefined : type}
