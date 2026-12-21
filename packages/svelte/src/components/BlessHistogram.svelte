@@ -1,10 +1,11 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessHistogramLabels {
     range: string;
     count: string;
   }
 
-  export interface BlessHistogramProps {
+  export interface BlessHistogramProps extends BlessExpressionOptions {
     /** the raw values; the chart counts them in bins */
     values: number[];
     /** about how many bins; the edges are round numbers */
@@ -23,6 +24,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import {
     chartColor,
     histogramBins,
@@ -39,6 +42,8 @@
   const BOTTOM = 22;
 
   let {
+    expression,
+    expressionMotion,
     values,
     bins = 10,
     color = "chart-1",
@@ -50,6 +55,9 @@
     style: styleAttr = "",
     ...rest
   }: BlessHistogramProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessHistogram");
   const text = $derived<BlessHistogramLabels>({
@@ -86,6 +94,8 @@
   class={["bless-plot", "bless-histogram", className].filter(Boolean).join(" ")}
   style={figureStyle}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <svg viewBox={`0 0 ${width.value} ${height}`} {height} class="bless-plot__svg" aria-hidden="true">
     {#each yt as t (t)}

@@ -20,7 +20,7 @@ for (const file of readdirSync(directory)
     source.includes("expressionAttributes(");
   const forwarded =
     source.includes("BlessExpressionOptions") &&
-    /<Bless(?:Modal|Sheet|Drawer|DropdownMenu)\s+\{expression\}\s+\{expressionMotion\}/.test(
+    /<Bless(?:Modal|Sheet|Drawer|DropdownMenu|Table)\s+\{expression\}\s+\{expressionMotion\}/.test(
       source,
     );
   groups[wired || forwarded ? "wired" : "remaining"].push(name);

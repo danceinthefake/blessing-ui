@@ -28,6 +28,49 @@ import BlessBreadcrumb from "./BlessBreadcrumb.svelte";
 import BlessPageNav from "./BlessPageNav.svelte";
 import BlessBottomTabs from "./BlessBottomTabs.svelte";
 import BlessSidebarNav from "./BlessSidebarNav.svelte";
+import BlessTable from "./BlessTable.svelte";
+import BlessTreeTable from "./BlessTreeTable.svelte";
+import BlessDataTable from "./BlessDataTable.svelte";
+import BlessDataView from "./BlessDataView.svelte";
+import BlessComparisonTable from "./BlessComparisonTable.svelte";
+import BlessList from "./BlessList.svelte";
+import BlessListItem from "./BlessListItem.svelte";
+import BlessChart from "./BlessChart.svelte";
+import BlessHeatmapCalendar from "./BlessHeatmapCalendar.svelte";
+import BlessStat from "./BlessStat.svelte";
+import BlessPagination from "./BlessPagination.svelte";
+import BlessTimeline from "./BlessTimeline.svelte";
+import BlessBarChart from "./BlessBarChart.svelte";
+import BlessLineChart from "./BlessLineChart.svelte";
+import BlessBumpChart from "./BlessBumpChart.svelte";
+import BlessStreamgraph from "./BlessStreamgraph.svelte";
+import BlessDonutChart from "./BlessDonutChart.svelte";
+import BlessLollipop from "./BlessLollipop.svelte";
+import BlessRangeChart from "./BlessRangeChart.svelte";
+import BlessRoseChart from "./BlessRoseChart.svelte";
+import BlessSlopeChart from "./BlessSlopeChart.svelte";
+import BlessTreemap from "./BlessTreemap.svelte";
+import BlessCandlestick from "./BlessCandlestick.svelte";
+import BlessPareto from "./BlessPareto.svelte";
+import BlessBeeswarm from "./BlessBeeswarm.svelte";
+import BlessDumbbell from "./BlessDumbbell.svelte";
+import BlessPyramid from "./BlessPyramid.svelte";
+import BlessSunburst from "./BlessSunburst.svelte";
+import BlessRadar from "./BlessRadar.svelte";
+import BlessBoxPlot from "./BlessBoxPlot.svelte";
+import BlessScatterChart from "./BlessScatterChart.svelte";
+import BlessHeatmap from "./BlessHeatmap.svelte";
+import BlessHistogram from "./BlessHistogram.svelte";
+import BlessControlChart from "./BlessControlChart.svelte";
+import BlessWaterfallChart from "./BlessWaterfallChart.svelte";
+import BlessBulletChart from "./BlessBulletChart.svelte";
+import BlessParallelCoordinates from "./BlessParallelCoordinates.svelte";
+import BlessSankey from "./BlessSankey.svelte";
+import BlessChordDiagram from "./BlessChordDiagram.svelte";
+import BlessFunnel from "./BlessFunnel.svelte";
+import BlessGantt from "./BlessGantt.svelte";
+import BlessGauge from "./BlessGauge.svelte";
+import BlessMeterGroup from "./BlessMeterGroup.svelte";
 import BlessCard from "./BlessCard.svelte";
 
 describe("Expression choices", () => {
@@ -75,6 +118,64 @@ describe("Expression choices", () => {
       render(BlessPageNav, { props: { ...props, next: { label: "Next", href: "/next" } } }),
     BlessBottomTabs: () => render(BlessBottomTabs, { props: { ...props, items: [] } }),
     BlessSidebarNav: () => render(BlessSidebarNav, { props: { ...props, items: [] } }),
+    BlessTable: () => render(BlessTable, { props: { ...props, columns: [], rows: [] } }),
+    BlessTreeTable: () =>
+      render(BlessTreeTable, {
+        props: { ...props, columns: [], rows: [{ id: "1" }], rowKey: "id" },
+      }),
+    BlessDataTable: () =>
+      render(BlessDataTable, {
+        props: { ...props, columns: [], rows: [{ id: "1" }], rowKey: "id" },
+      }),
+    BlessDataView: () => render(BlessDataView, { props: { ...props, items: [] } }),
+    BlessComparisonTable: () =>
+      render(BlessComparisonTable, { props: { ...props, plans: [], rows: [] } }),
+    BlessList: () => render(BlessList, { props: { ...props } }),
+    BlessListItem: () => render(BlessListItem, { props: { ...props } }),
+    BlessChart: () => render(BlessChart, { props: { ...props } }),
+    BlessHeatmapCalendar: () => render(BlessHeatmapCalendar, { props: { ...props } }),
+    BlessStat: () => render(BlessStat, { props: { ...props, label: "Hours", value: 9 } }),
+    BlessPagination: () => render(BlessPagination, { props: { ...props, total: 10 } }),
+    BlessTimeline: () => render(BlessTimeline, { props: { ...props, items: [] } }),
+    BlessBarChart: () =>
+      render(BlessBarChart, { props: { ...props, data: [], x: "day", series: [] } }),
+    BlessLineChart: () =>
+      render(BlessLineChart, { props: { ...props, data: [], x: "day", series: [] } }),
+    BlessBumpChart: () =>
+      render(BlessBumpChart, { props: { ...props, data: [], x: "day", series: [] } }),
+    BlessStreamgraph: () =>
+      render(BlessStreamgraph, { props: { ...props, data: [], x: "day", series: [] } }),
+    BlessDonutChart: () => render(BlessDonutChart, { props: { ...props, data: [] } }),
+    BlessLollipop: () => render(BlessLollipop, { props: { ...props, data: [] } }),
+    BlessRangeChart: () => render(BlessRangeChart, { props: { ...props, data: [] } }),
+    BlessRoseChart: () => render(BlessRoseChart, { props: { ...props, data: [] } }),
+    BlessSlopeChart: () => render(BlessSlopeChart, { props: { ...props, data: [] } }),
+    BlessTreemap: () => render(BlessTreemap, { props: { ...props, data: [] } }),
+    BlessCandlestick: () => render(BlessCandlestick, { props: { ...props, data: [] } }),
+    BlessPareto: () => render(BlessPareto, { props: { ...props, data: [] } }),
+    BlessBeeswarm: () => render(BlessBeeswarm, { props: { ...props, data: [] } }),
+    BlessDumbbell: () => render(BlessDumbbell, { props: { ...props, data: [] } }),
+    BlessPyramid: () => render(BlessPyramid, { props: { ...props, data: [] } }),
+    BlessSunburst: () => render(BlessSunburst, { props: { ...props, data: [] } }),
+    BlessRadar: () => render(BlessRadar, { props: { ...props, axes: [], series: [] } }),
+    BlessBoxPlot: () => render(BlessBoxPlot, { props: { ...props, groups: [] } }),
+    BlessScatterChart: () => render(BlessScatterChart, { props: { ...props, points: [] } }),
+    BlessHeatmap: () =>
+      render(BlessHeatmap, { props: { ...props, rows: [], columns: [], values: [] } }),
+    BlessHistogram: () => render(BlessHistogram, { props: { ...props, values: [1, 2, 3] } }),
+    BlessControlChart: () => render(BlessControlChart, { props: { ...props, values: [1, 2, 3] } }),
+    BlessWaterfallChart: () => render(BlessWaterfallChart, { props: { ...props, steps: [] } }),
+    BlessBulletChart: () =>
+      render(BlessBulletChart, { props: { ...props, label: "hours", value: 3 } }),
+    BlessParallelCoordinates: () =>
+      render(BlessParallelCoordinates, { props: { ...props, data: [], name: "day", axes: [] } }),
+    BlessSankey: () => render(BlessSankey, { props: { ...props, links: [] } }),
+    BlessChordDiagram: () =>
+      render(BlessChordDiagram, { props: { ...props, groups: [], matrix: [] } }),
+    BlessFunnel: () => render(BlessFunnel, { props: { ...props, stages: [] } }),
+    BlessGantt: () => render(BlessGantt, { props: { ...props, tasks: [] } }),
+    BlessGauge: () => render(BlessGauge, { props: { ...props, value: 5 } }),
+    BlessMeterGroup: () => render(BlessMeterGroup, { props: { ...props, segments: [] } }),
     BlessCard: () => render(BlessCard, { props }),
     BlessButton: () => render(BlessButton, { props }),
     BlessAlert: () => render(BlessAlert, { props }),

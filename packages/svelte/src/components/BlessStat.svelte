@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessStatLabels {
@@ -7,7 +8,7 @@
     flat: string;
   }
 
-  export interface BlessStatProps {
+  export interface BlessStatProps extends BlessExpressionOptions {
     label: string;
     value: string | number;
     delta?: number | string;
@@ -24,6 +25,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSparkline from "./BlessSparkline.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -32,6 +35,8 @@
   const arrow = { up: "▲", down: "▼", flat: "▬" } as const;
 
   let {
+    expression,
+    expressionMotion,
     label,
     value,
     delta,
@@ -45,6 +50,9 @@
     hint,
     ...rest
   }: BlessStatProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const uid = $props.id();
   const pack = useLabelPack("BlessStat");
@@ -61,13 +69,18 @@
   );
   const bad = $derived(dir !== "flat" && dir !== goodWhen);
   const shown = $derived(
-    typeof delta === "number"
-      ? `${Math.abs(delta)}${deltaUnit}`
-      : String(delta ?? ""),
+    typeof delta === "number" ? `${Math.abs(delta)}${deltaUnit}` : String(delta ?? ""),
   );
 </script>
 
-<div class={["bless-stat", className].filter(Boolean).join(" ")} role="group" aria-labelledby="{uid}-l" {...rest}>
+<div
+  class={["bless-stat", className].filter(Boolean).join(" ")}
+  role="group"
+  aria-labelledby="{uid}-l"
+  {...rest}
+  {...appearance}
+  data-bless-view="stat"
+>
   <div id="{uid}-l" class="bless-stat__label">{label}</div>
   <div class="bless-stat__value">
     {#if children}
@@ -77,10 +90,12 @@
     {/if}
   </div>
   {#if delta !== undefined}
-    <div class={["bless-stat__delta", bad ? "bless-stat__delta--bad" : ""].filter(Boolean).join(" ")}>
-      <span aria-hidden="true">{arrow[dir]}</span><span class="bless-stat__sr bless-sr"
-        >{words[dir]}</span
-      >
+    <div
+      class={["bless-stat__delta", bad ? "bless-stat__delta--bad" : ""].filter(Boolean).join(" ")}
+    >
+      <span aria-hidden="true">{arrow[dir]}</span><span class="bless-stat__sr bless-sr">
+        {words[dir]}
+      </span>
       {shown}
     </div>
   {/if}

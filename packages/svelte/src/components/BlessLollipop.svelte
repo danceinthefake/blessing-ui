@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessLollipopItem {
     label: string;
     value: number;
@@ -11,7 +12,7 @@
     value: string;
   }
 
-  export interface BlessLollipopProps {
+  export interface BlessLollipopProps extends BlessExpressionOptions {
     data: BlessLollipopItem[];
     /** put the items in order of value, high first */
     sort?: boolean;
@@ -26,6 +27,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -36,6 +39,8 @@
   const ROW = 28;
 
   let {
+    expression,
+    expressionMotion,
     data,
     sort = false,
     color = "chart-1",
@@ -45,6 +50,9 @@
     class: className = "",
     ...rest
   }: BlessLollipopProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessLollipop");
   const text = $derived<BlessLollipopLabels>({
@@ -74,6 +82,8 @@
   class={["bless-plot", "bless-lollipop", className].filter(Boolean).join(" ")}
   style:--_c={chartColor(color, 0)}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <svg viewBox={`0 0 ${width.value} ${height}`} {height} class="bless-plot__svg" aria-hidden="true">
     {#each xt as t (t)}
@@ -91,10 +101,7 @@
       </g>
     {/each}
     {#each rows as r, i (r.label)}
-      <g
-        class="bless-lollipop__row"
-        style={r.color ? `--_c:${chartColor(r.color, 0)}` : undefined}
-      >
+      <g class="bless-lollipop__row" style={r.color ? `--_c:${chartColor(r.color, 0)}` : undefined}>
         <text
           class="bless-plot__cat"
           x={labelW}

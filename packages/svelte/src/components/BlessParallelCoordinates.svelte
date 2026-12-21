@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessChartRow } from "@blessing-ui/core/helpers/chart";
 
   export interface BlessParallelAxis {
@@ -11,7 +12,7 @@
     item: string;
   }
 
-  export interface BlessParallelCoordinatesProps {
+  export interface BlessParallelCoordinatesProps extends BlessExpressionOptions {
     /** one line for each row */
     data: BlessChartRow[];
     /** the field with the name of a row */
@@ -28,6 +29,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -39,6 +42,8 @@
   const BOTTOM = 20;
 
   let {
+    expression,
+    expressionMotion,
     data,
     name,
     axes,
@@ -48,6 +53,9 @@
     class: className = "",
     ...rest
   }: BlessParallelCoordinatesProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessParallelCoordinates");
   const text = $derived<BlessParallelCoordinatesLabels>({
@@ -90,13 +98,10 @@
   bind:this={box}
   class={["bless-plot", "bless-parallel", className].filter(Boolean).join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
-  <svg
-    viewBox={`0 0 ${width.value} ${height}`}
-    {height}
-    class="bless-plot__svg"
-    aria-hidden="true"
-  >
+  <svg viewBox={`0 0 ${width.value} ${height}`} {height} class="bless-plot__svg" aria-hidden="true">
     {#each axes as a, k (a.key)}
       <g>
         <line
@@ -106,12 +111,7 @@
           y1={TOP}
           y2={height - BOTTOM}
         />
-        <text
-          class="bless-plot__cat bless-parallel__name"
-          x={axisX[k]}
-          y="14"
-          text-anchor="middle"
-        >
+        <text class="bless-plot__cat bless-parallel__name" x={axisX[k]} y="14" text-anchor="middle">
           {a.label}
         </text>
         <text class="bless-plot__tick" x={axisX[k]} y={TOP - 6} text-anchor="middle">

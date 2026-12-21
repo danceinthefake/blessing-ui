@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessParetoItem {
     label: string;
     value: number;
@@ -18,7 +19,7 @@
     running: string;
   }
 
-  export interface BlessParetoProps {
+  export interface BlessParetoProps extends BlessExpressionOptions {
     data: BlessParetoItem[];
     /** the share that marks "the few": a dashed line, and the bars up to it are in full color */
     cut?: number;
@@ -36,6 +37,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -47,6 +50,8 @@
   const pct = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 0 });
 
   let {
+    expression,
+    expressionMotion,
     data,
     cut = 0.8,
     color = "chart-1",
@@ -58,6 +63,9 @@
     style = "",
     ...rest
   }: BlessParetoProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessPareto");
   const text = $derived<BlessParetoLabels>({
@@ -105,13 +113,10 @@
   class={["bless-plot", "bless-pareto", className].filter(Boolean).join(" ")}
   style={mergedStyle}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
-  <svg
-    viewBox={`0 0 ${width.value} ${height}`}
-    {height}
-    class="bless-plot__svg"
-    aria-hidden="true"
-  >
+  <svg viewBox={`0 0 ${width.value} ${height}`} {height} class="bless-plot__svg" aria-hidden="true">
     {#each yt as t (t)}
       <g>
         <line

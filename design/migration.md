@@ -2,7 +2,7 @@
 
 A writer presses **Apply and reply**. The chapter saves before the reply fails. If the card loses the chapter, the writer loses context. If the button repeats the save, it can apply the edit twice. If the alert says only “Failed,” the writer cannot tell which action remains.
 
-The first batch moves these three responsibilities into the same [working example](pilot/README.md). The [Svelte package source](../packages/svelte/src/index.ts) supports Expressions in 28 components across the first three batches. This work is unreleased. Version 0.16.0 has no Expression props.
+The first batch moves these three responsibilities into the same [working example](pilot/README.md). The [Svelte package source](../packages/svelte/src/index.ts) supports Expressions in 71 components across the first four batches. This work is unreleased. Version 0.16.0 has no Expression props.
 
 ## Follow the decision
 
@@ -57,6 +57,22 @@ Continuity keeps the existing panel shape and follows its edge. Composition sepa
 Use the [shared styles](../packages/core/src/styles/navigation-expressions.css) on the visible panel. The browser can place that panel above the page. The Svelte context still comes from the opening section. A local override changes the panel alone. Independent buttons inside it keep their own choices.
 
 The [component tests](../packages/svelte/src/components/expression.test.ts) cover all 16 additions. The [Chromium exercise](pilot/navigation.mjs) covers tabs, dropdown, tooltip, popover, drawer, modal, and confirmation. Separate browser trials remain open for the other navigation layouts and menu variants.
+
+## Batch 4 · Find the extra hour
+
+Rina logged 23 hours against a 22-hour schedule. The [Records scenario](pilot/Records.svelte) asks which shift needs checking. Sorting puts the longest shift first. The chart keeps May 17 between May 16 and May 18 so the reader can still see when the extra hour occurred.
+
+| Moment | Lead and reason | How the other principles help |
+| --- | --- | --- |
+| Compare the shifts | Manuscript keeps the date, plan, and recorded hours together. The chart preserves chronology and supplies a text table with units. | Threshold offers sorting. Exchange reports the direction through the column header. |
+| Choose a day | Threshold gives each shift a stable identity. Selecting a row only marks it for review. | Manuscript keeps the hours visible. Exchange updates the difference for the selection. |
+| Read the result | Exchange pairs the difference with a dated list. A matching shift needs no follow-up. The extra hour needs confirmation from Rina. | Manuscript retains the selected dates. Threshold leaves approval open. |
+
+**Belonging and voice** gives Rina a chance to explain the discrepancy. **Possibility and commitment** separates a recorded difference from authorization to change pay.
+
+**Judgment.** Keep the Expression at the edges of the comparison. Continuity preserves the familiar grid. Composition frames groups. Dialogue marks the leading edge and emphasizes prompts. Narration uses the reading face and a closing rule. The [shared styles](../packages/core/src/styles/data-expressions.css) give each view its own optional cue. The cues leave the scale, series colors, and row order alone.
+
+The first 260 px preview hid the logged value behind horizontal scrolling. The studio now wraps the headers and reserves space for selection. The [browser exercise](pilot/records.mjs) checks the table fits, the focused day survives a style change, and the chart retains the original dates and units. It covers DataTable, Stat, List, ListItem and BarChart together. Component tests check the Expression props on all 43 additions. Other chart geometries and assistive technology still need individual review.
 
 ## Set the Expression
 
@@ -134,7 +150,7 @@ The studio also arranges the surrounding comparison and animates the change in s
 
 ## Review progress
 
-Run `node design/migration.mjs --remaining` to list the component sources. The inventory counts direct use of the resolver and explicit forwarding to a migrated panel. Review the design separately for each component. Four internal files have no root export.
+Run `node design/migration.mjs --remaining` to list the component sources. The inventory counts direct use of the resolver and explicit forwarding to a migrated component. Review the design separately for each component. Four internal files have no root export.
 
 | Batch | Scope | Evidence to collect |
 | --- | --- | --- |
@@ -144,7 +160,7 @@ Run `node design/migration.mjs --remaining` to list the component sources. The i
 | 4 · Compare records | Tables, lists, charts, and other data views | Keep units, labels, selection, and reading order at narrow widths. |
 | 5 · Complete the inventory | Remaining components, internal helpers, and blocks | Record direct support or the parent that supplies context. Document any remaining gaps. |
 
-Batches 4 and 5 are proposals. Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
+Batch 5 is proposed. Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
 
 ## Reproduce the package checks
 
@@ -157,6 +173,7 @@ node design/pilot/check.mjs
 node design/pilot/interaction.mjs
 node design/pilot/forms.mjs
 node design/pilot/navigation.mjs
+node design/pilot/records.mjs
 ```
 
 The Chromium exercise covers the chapter and payroll in different viewport sizes. It includes the Eriri hover regression in Night. It does not establish screen reader behavior or participant preference.

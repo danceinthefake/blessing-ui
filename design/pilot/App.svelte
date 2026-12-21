@@ -2,6 +2,7 @@
   import logo from "../../apps/docs/public/logo.svg";
   import { expressions, type Expression } from "./expression.ts";
   import { provideExpression } from "./context.ts";
+  import Records from "./Records.svelte";
   import Handoff from "./Handoff.svelte";
   import Correction from "./Correction.svelte";
   import Scene from "./Scene.svelte";
@@ -51,6 +52,9 @@
       <button aria-pressed={scenario === "handoff"} onclick={() => (scenario = "handoff")}>
         Handoff
       </button>
+      <button aria-pressed={scenario === "records"} onclick={() => (scenario = "records")}>
+        Records
+      </button>
     </div>
     <button class="appearance" onclick={() => dialog.showModal()} aria-haspopup="dialog">
       <i></i>Appearance
@@ -84,6 +88,9 @@
       <div hidden={scenario !== "correction"}>
         <Correction {section} {component} {override} {indonesian} {art} />
       </div>
+      <div hidden={scenario !== "records"}>
+        <Records {section} {component} {override} {art} {indonesian} />
+      </div>
       <div hidden={scenario !== "handoff"}>
         <Handoff {section} {component} {override} {art} {indonesian} />
       </div>
@@ -98,11 +105,13 @@
         </select>
       </label>
       <label>
-        {scenario === "handoff"
-          ? "Preview dialog"
-          : scenario === "correction"
-            ? "Hours input"
-            : "Reply control"}<select id="component" bind:value={component}>
+        {scenario === "records"
+          ? "Chart"
+          : scenario === "handoff"
+            ? "Preview dialog"
+            : scenario === "correction"
+              ? "Hours input"
+              : "Reply control"}<select id="component" bind:value={component}>
           <option value={undefined}>Inherit</option>
           {#each expressions as name}<option value={name}>{name}</option>{/each}
         </select>
@@ -121,7 +130,9 @@
       </label>
       <p class="reduced">System reduced motion is active.</p>
       <p class="tip">
-        {#if scenario === "handoff"}Open the editor menu with the arrow keys. Press Escape to
+        {#if scenario === "records"}Sort the logged hours and select the longest shift. Change the
+          chart Expression. The days stay in date order.
+        {:else if scenario === "handoff"}Open the editor menu with the arrow keys. Press Escape to
           return. Try a different Expression for the preview dialog.
         {:else if scenario === "correction"}Try previewing 25 hours. Change the Expression while the
           error is visible. Then enter 9 and review the private preview.
@@ -166,7 +177,9 @@
   <form method="dialog">
     <h2 id="reference">Pilot API reference</h2>
     <p>
-      {#if scenario === "handoff"}
+      {#if scenario === "records"}Which day changed? Sort the table while keeping the chart in date
+        order.
+      {:else if scenario === "handoff"}
         Where does focus go? Escape returns to the trigger. After delivery, focus moves to the
         receipt.
       {:else if scenario === "correction"}
@@ -185,7 +198,13 @@
       </dd>
       <dt>expressionMotion</dt>
       <dd>Set true or false, or omit to inherit. System reduced motion always wins.</dd>
-      {#if scenario === "handoff"}
+      {#if scenario === "records"}
+        <dt>BlessDataTable</dt>
+        <dd>
+          Use a stable <code>rowKey</code> for selection. The chart reads the original rows and formats
+          the same unit for its accessible table.
+        </dd>
+      {:else if scenario === "handoff"}
         <dt>BlessModal</dt>
         <dd>
           Use <code>bind:open</code> for visibility. A local Expression changes the panel. Its footer

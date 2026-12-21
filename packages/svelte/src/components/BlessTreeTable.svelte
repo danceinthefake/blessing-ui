@@ -1,8 +1,11 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { BlessColumn } from "@blessing-ui/core/helpers/table";
 
-  export interface BlessTreeTableProps<T extends Record<string, unknown> = Record<string, unknown>> {
+  export interface BlessTreeTableProps<
+    T extends Record<string, unknown> = Record<string, unknown>,
+  > extends BlessExpressionOptions {
     columns: BlessColumn<T>[];
     rows: T[];
     rowKey: keyof T & string;
@@ -31,6 +34,8 @@
   type Id = string | number;
 
   let {
+    expression,
+    expressionMotion,
     columns,
     rows,
     rowKey,
@@ -124,6 +129,8 @@
 {/snippet}
 
 <BlessTable
+  {expression}
+  {expressionMotion}
   {columns}
   rows={flat}
   {rowKey}

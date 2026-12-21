@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessListItemProps {
+  export interface BlessListItemProps extends BlessExpressionOptions {
     /** leading meta, e.g. date */
     meta?: string | Snippet;
     /** badge text; true = NEW! */
@@ -17,12 +18,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { useLink } from "../runes/useLink.svelte";
   import BlessBadge from "./BlessBadge.svelte";
   import BlessDash from "./BlessDash.svelte";
   import "@blessing-ui/core/styles/components/BlessListItem.css";
 
   let {
+    expression,
+    expressionMotion,
     meta,
     badge,
     badgeColor = "text",
@@ -32,6 +37,9 @@
     suffix,
     ...rest
   }: BlessListItemProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const link = useLink();
   const tag = $derived(link(href, undefined, "div"));
@@ -58,7 +66,12 @@
   {/if}
 {/snippet}
 
-<li class={["bless-list-item", className].filter(Boolean).join(" ")} {...rest}>
+<li
+  class={["bless-list-item", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...appearance}
+  data-bless-view="list"
+>
   {#if typeof tag.is === "string"}
     <svelte:element this={tag.is} {...tag.attrs} class={rowClasses}>
       {@render rowContent()}

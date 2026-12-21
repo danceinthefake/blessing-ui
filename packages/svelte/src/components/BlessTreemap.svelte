@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { TreemapNode } from "@blessing-ui/core/utils/treemap";
 
   export type { TreemapNode as BlessTreemapNode };
@@ -10,7 +11,7 @@
     hint: string;
   }
 
-  export interface BlessTreemapProps {
+  export interface BlessTreemapProps extends BlessExpressionOptions {
     data: TreemapNode[];
     /** ids from the top down to the level being shown */
     path?: string[];
@@ -27,6 +28,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { tick } from "svelte";
   import { neighbour, squarify, totalOf } from "@blessing-ui/core/utils/treemap";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -34,6 +37,8 @@
   import "@blessing-ui/core/styles/components/BlessTreemap.css";
 
   let {
+    expression,
+    expressionMotion,
     data,
     path = $bindable<string[]>([]),
     height = 320,
@@ -44,6 +49,9 @@
     onselect,
     ...rest
   }: BlessTreemapProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessTreemap");
   const text = $derived<BlessTreemapLabels>({
@@ -157,7 +165,12 @@
   }
 </script>
 
-<div class={["bless-treemap", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-treemap", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...appearance}
+  data-bless-view="chart"
+>
   {#if trail.length}
     <nav class="bless-treemap__path" aria-label={text.path}>
       <button type="button" class="bless-treemap__crumb" onclick={() => up(0)}>{label}</button>
@@ -183,10 +196,7 @@
     {#each tiles as t, i (t.node.id)}
       <button
         type="button"
-        class={[
-          "bless-treemap__tile",
-          t.node.children?.length ? "bless-treemap__tile--group" : "",
-        ]
+        class={["bless-treemap__tile", t.node.children?.length ? "bless-treemap__tile--group" : ""]
           .filter(Boolean)
           .join(" ")}
         style={`left:${t.r.x}px;top:${t.r.y}px;width:${t.r.w}px;height:${t.r.h}px;--_c:${t.color}`}

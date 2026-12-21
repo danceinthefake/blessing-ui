@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessSwarmPoint {
     value: number;
     /** shown on hover */
@@ -16,7 +17,7 @@
     all: string;
   }
 
-  export interface BlessBeeswarmProps {
+  export interface BlessBeeswarmProps extends BlessExpressionOptions {
     data: (BlessSwarmPoint | number)[];
     /** the names and colors of the groups */
     groups?: { key: string; label: string; color?: string }[];
@@ -60,7 +61,15 @@
 </script>
 
 <script lang="ts">
-  import { chartColor, niceTicks, numberText, quantile, scale } from "@blessing-ui/core/helpers/chart";
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
+  import {
+    chartColor,
+    niceTicks,
+    numberText,
+    quantile,
+    scale,
+  } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
   import "@blessing-ui/core/styles/components/BlessBeeswarm.css";
@@ -70,6 +79,8 @@
   const BOTTOM = 22;
 
   let {
+    expression,
+    expressionMotion,
     data,
     groups = [],
     radius = 5,
@@ -80,6 +91,9 @@
     class: className = "",
     ...rest
   }: BlessBeeswarmProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessBeeswarm");
   const text = $derived<BlessBeeswarmLabels>({
@@ -151,6 +165,8 @@
   bind:this={box}
   class={["bless-plot", "bless-swarm", className].filter(Boolean).join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   {#if groups.length}
     <ul class="bless-swarm__legend" aria-hidden="true">

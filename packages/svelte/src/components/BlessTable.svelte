@@ -1,10 +1,13 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { BlessColumn } from "@blessing-ui/core/helpers/table";
 
   export type { BlessColumn };
 
-  export interface BlessTableProps<T extends Record<string, unknown> = Record<string, unknown>> {
+  export interface BlessTableProps<
+    T extends Record<string, unknown> = Record<string, unknown>,
+  > extends BlessExpressionOptions {
     columns: BlessColumn<T>[];
     rows: T[];
     rowKey?: keyof T & string;
@@ -21,9 +24,13 @@
 </script>
 
 <script lang="ts" generics="T extends Record<string, unknown>">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import "@blessing-ui/core/styles/components/BlessTable.css";
 
   let {
+    expression,
+    expressionMotion,
     columns,
     rows,
     rowKey,
@@ -37,6 +44,9 @@
     foot,
     ...rest
   }: BlessTableProps<T> = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const r = (role: string) => (stack ? role : undefined);
 </script>
@@ -52,6 +62,8 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="table"
 >
   {#if caption || captionSnippet}
     <caption class="bless-table__caption">

@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessChartRow, BlessChartSeries } from "@blessing-ui/core/helpers/chart";
 
   export interface BlessBarChartLabels {
     category: string;
   }
 
-  export interface BlessBarChartProps {
+  export interface BlessBarChartProps extends BlessExpressionOptions {
     /** one row for each category */
     data: BlessChartRow[];
     /** the field of a row that names its category */
@@ -28,12 +29,9 @@
 </script>
 
 <script lang="ts">
-  import {
-    chartColor,
-    niceTicks,
-    numberText,
-    scale,
-  } from "@blessing-ui/core/helpers/chart";
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
+  import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
   import "@blessing-ui/core/styles/chart.css";
@@ -43,6 +41,8 @@
   const BOTTOM = 22;
 
   let {
+    expression,
+    expressionMotion,
     data,
     x,
     series,
@@ -55,6 +55,9 @@
     class: className = "",
     ...rest
   }: BlessBarChartProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessBarChart");
   const text = $derived<BlessBarChartLabels>({
@@ -166,13 +169,17 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <svg viewBox={`0 0 ${width.value} ${height}`} {height} class="bless-plot__svg" aria-hidden="true">
     {#each ticks as t (t)}
       <g>
         {#if horizontal}
           <line
-            class={["bless-plot__grid", t === 0 ? "bless-plot__zero" : ""].filter(Boolean).join(" ")}
+            class={["bless-plot__grid", t === 0 ? "bless-plot__zero" : ""]
+              .filter(Boolean)
+              .join(" ")}
             x1={valueAt(t)}
             x2={valueAt(t)}
             y1={frame.y0}
@@ -180,7 +187,9 @@
           />
         {:else}
           <line
-            class={["bless-plot__grid", t === 0 ? "bless-plot__zero" : ""].filter(Boolean).join(" ")}
+            class={["bless-plot__grid", t === 0 ? "bless-plot__zero" : ""]
+              .filter(Boolean)
+              .join(" ")}
             x1={frame.x0}
             x2={frame.x1}
             y1={valueAt(t)}

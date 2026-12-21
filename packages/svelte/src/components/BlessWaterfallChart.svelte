@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessWaterfallStep {
     label: string;
     /** the change in this step; leave it out on a total */
@@ -13,7 +14,7 @@
     total: string;
   }
 
-  export interface BlessWaterfallChartProps {
+  export interface BlessWaterfallChartProps extends BlessExpressionOptions {
     steps: BlessWaterfallStep[];
     height?: number;
     /** text for one value, for example `(v) => "$" + v` */
@@ -27,6 +28,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -38,6 +41,8 @@
   const BOTTOM = 22;
 
   let {
+    expression,
+    expressionMotion,
     steps,
     height = 280,
     format,
@@ -46,6 +51,9 @@
     class: className = "",
     ...rest
   }: BlessWaterfallChartProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessWaterfallChart");
   const text = $derived<BlessWaterfallChartLabels>({
@@ -101,6 +109,8 @@
   bind:this={box}
   class={["bless-plot", "bless-waterfall", className].filter(Boolean).join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <svg viewBox={`0 0 ${width.value} ${height}`} {height} class="bless-plot__svg" aria-hidden="true">
     {#each ticks as t (t)}

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessTimelineItem {
@@ -11,7 +12,7 @@
     color?: "text" | "accent" | "danger" | "success" | "warning" | "info";
   }
 
-  export interface BlessTimelineProps {
+  export interface BlessTimelineProps extends BlessExpressionOptions {
     items: BlessTimelineItem[];
     label?: string;
     class?: string;
@@ -22,9 +23,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import "@blessing-ui/core/styles/components/BlessTimeline.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     label = "Timeline",
     class: className = "",
@@ -32,6 +37,9 @@
     children,
     ...rest
   }: BlessTimelineProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 </script>
 
 <ol
@@ -39,6 +47,8 @@
   class={["bless-stagger", "bless-timeline", className].filter(Boolean).join(" ")}
   aria-label={label}
   {...rest}
+  {...appearance}
+  data-bless-view="list"
 >
   {#each items as it, i (i)}
     <li class={`bless-timeline__item bless-timeline__item--${it.color ?? "text"}`}>

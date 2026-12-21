@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessChartProps {
+  export interface BlessChartProps extends BlessExpressionOptions {
     title?: string;
     description?: string;
     height?: string;
@@ -17,9 +18,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import "@blessing-ui/core/styles/components/BlessChart.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     description,
     height = "240px",
@@ -32,6 +37,9 @@
     ...rest
   }: BlessChartProps = $props();
 
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
+
   const mergedStyle = $derived(style ? `--_h:${height};${style}` : `--_h:${height}`);
 </script>
 
@@ -39,6 +47,8 @@
   class={["bless-chart", className].filter(Boolean).join(" ")}
   style={mergedStyle}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   {#if title || description || header}
     <figcaption class="bless-chart__header">

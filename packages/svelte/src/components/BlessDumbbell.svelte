@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessDumbbellRow {
     label: string;
     /** the first value, for example before or the plan */
@@ -14,7 +15,7 @@
     change: string;
   }
 
-  export interface BlessDumbbellProps {
+  export interface BlessDumbbellProps extends BlessExpressionOptions {
     data: BlessDumbbellRow[];
     /** the color of the end dot; the start dot is gray and hollow */
     color?: string;
@@ -29,6 +30,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -37,6 +40,8 @@
   import "@blessing-ui/core/styles/components/BlessDumbbell.css";
 
   let {
+    expression,
+    expressionMotion,
     data,
     color = "chart-1",
     format,
@@ -45,6 +50,9 @@
     class: className = "",
     ...rest
   }: BlessDumbbellProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessDumbbell");
   const ROW = 32;
@@ -68,9 +76,7 @@
   });
 
   // the names sit in a column at the start; about 7 pixels for each letter, at most 160
-  const labelW = $derived(
-    Math.min(160, 12 + 7 * Math.max(0, ...data.map((r) => r.label.length))),
-  );
+  const labelW = $derived(Math.min(160, 12 + 7 * Math.max(0, ...data.map((r) => r.label.length))));
   const height = $derived(data.length * ROW + 24);
   const px = $derived(scale([xt[0]!, xt.at(-1)!], [labelW + 8, width.value - 12]));
 
@@ -90,6 +96,8 @@
   class={["bless-plot", "bless-dumbbell", className].filter(Boolean).join(" ")}
   style:--_c={chartColor(color, 0)}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <div class="bless-dumbbell__legend" aria-hidden="true">
     <span><i class="bless-dumbbell__dot is-start"></i>{text.start}</span>
@@ -107,7 +115,9 @@
     {#each data as r, i (r.label)}
       <g class="bless-dumbbell__row">
         <title>
-          {r.label}: {text.start} {fmt(r.start)}, {text.end} {fmt(r.end)}
+          {r.label}: {text.start}
+          {fmt(r.start)}, {text.end}
+          {fmt(r.end)}
         </title>
         <text
           class="bless-plot__cat"

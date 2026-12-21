@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessGanttTask {
     id: string | number;
     label: string;
@@ -17,7 +18,7 @@
     after: (names: string[]) => string;
   }
 
-  export interface BlessGanttProps {
+  export interface BlessGanttProps extends BlessExpressionOptions {
     /** the schedule; with `editable`, moves and resizes come back through here */
     tasks: BlessGanttTask[];
     selected?: BlessGanttTask["id"] | null;
@@ -43,6 +44,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { isoToday } from "@blessing-ui/core/utils/date";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -57,6 +60,8 @@
   const iso = (n: number) => date(n).toISOString().slice(0, 10);
 
   let {
+    expression,
+    expressionMotion,
     tasks = $bindable<BlessGanttTask[]>(),
     selected = $bindable<BlessGanttTask["id"] | null>(null),
     dayWidth = 28,
@@ -73,6 +78,9 @@
     class: className = "",
     ...rest
   }: BlessGanttProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const uid = $props.id();
   const markerId = `${uid}-head`;
@@ -116,9 +124,7 @@
   const first = $derived(
     from ? num(from) : Math.min(...tasks.map((t) => span(t).s), num(isoToday())),
   );
-  const last = $derived(
-    to ? num(to) : Math.max(...tasks.map((t) => span(t).e), first),
-  );
+  const last = $derived(to ? num(to) : Math.max(...tasks.map((t) => span(t).e), first));
   const days = $derived(Math.max(1, last - first + 1));
   const width = $derived(days * dayWidth);
 
@@ -299,6 +305,8 @@
   role="group"
   aria-label={label}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <div class="bless-gantt__scroll">
     <div class="bless-gantt__body" style={`--bless-gantt-label:${labelWidth}px`}>
@@ -317,8 +325,10 @@
               <span
                 class="bless-gantt__month"
                 style:left={`${m.left}px`}
-                style:width={`${m.width}px`}>{m.text}</span
+                style:width={`${m.width}px`}
               >
+                {m.text}
+              </span>
             {/each}
           </div>
           {#if ticks.length}
@@ -328,8 +338,10 @@
                   class={["bless-gantt__day", d.weekend ? "bless-gantt__day--weekend" : ""]
                     .filter(Boolean)
                     .join(" ")}
-                  style:width={`${dayWidth}px`}>{d.n}</span
+                  style:width={`${dayWidth}px`}
                 >
+                  {d.n}
+                </span>
               {/each}
             </div>
           {/if}

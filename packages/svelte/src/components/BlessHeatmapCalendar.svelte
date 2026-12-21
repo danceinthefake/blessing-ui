@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessHeatmapCalendarLabels {
     less: string;
     more: string;
@@ -7,7 +8,7 @@
     day: (count: string, date: string) => string;
   }
 
-  export interface BlessHeatmapCalendarProps {
+  export interface BlessHeatmapCalendarProps extends BlessExpressionOptions {
     /** the picked day */
     value?: string | null;
     /** counts by ISO date: `{ "2026-09-27": 4 }`; missing days are 0 */
@@ -35,6 +36,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { onMount, tick } from "svelte";
   import { addDays, fromISO, isoToday, toISO } from "@blessing-ui/core/utils/date";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
@@ -42,6 +45,8 @@
   import "@blessing-ui/core/styles/components/BlessHeatmapCalendar.css";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable<string | null>(null),
     data = {},
     end,
@@ -58,6 +63,9 @@
     onchange,
     ...rest
   }: BlessHeatmapCalendarProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessHeatmapCalendar");
   const text = $derived<BlessHeatmapCalendarLabels>({
@@ -183,6 +191,8 @@
   role="group"
   aria-label={label}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <div bind:this={scroller} class="bless-heat__scroll">
     <div
@@ -242,10 +252,7 @@
       <span class="bless-heat__legend" aria-hidden="true">
         {text.less}
         {#each swatches as l (l)}
-          <i
-            class="bless-heat__cell bless-heat__swatch"
-            style={`--bless-heat-l:${l / levels}`}
-          ></i>
+          <i class="bless-heat__cell bless-heat__swatch" style={`--bless-heat-l:${l / levels}`}></i>
         {/each}
         {text.more}
       </span>

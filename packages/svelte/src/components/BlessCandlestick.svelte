@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCandle {
     /** the day or period, as text on the axis */
     label: string;
@@ -16,7 +17,7 @@
     close: string;
   }
 
-  export interface BlessCandlestickProps {
+  export interface BlessCandlestickProps extends BlessExpressionOptions {
     data: BlessCandle[];
     height?: number;
     /** the color of a period that closes at or above its open; drawn hollow */
@@ -34,6 +35,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -42,6 +45,8 @@
   import "@blessing-ui/core/styles/components/BlessCandlestick.css";
 
   let {
+    expression,
+    expressionMotion,
     data,
     height = 260,
     up = "success",
@@ -52,6 +57,9 @@
     class: className = "",
     ...rest
   }: BlessCandlestickProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessCandlestick");
   const text = $derived<BlessCandlestickLabels>({
@@ -108,13 +116,10 @@
   bind:this={box}
   class={["bless-plot", "bless-candles", className].filter(Boolean).join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
-  <svg
-    viewBox={`0 0 ${width.value} ${height}`}
-    {height}
-    class="bless-plot__svg"
-    aria-hidden="true"
-  >
+  <svg viewBox={`0 0 ${width.value} ${height}`} {height} class="bless-plot__svg" aria-hidden="true">
     {#each yt as t (t)}
       <g>
         <line class="bless-plot__grid" x1={frame.x0} x2={frame.x1} y1={py(t)} y2={py(t)} />
@@ -146,7 +151,11 @@
         style={`--_c: ${c.color}`}
       >
         <title>
-          {c.label}: {text.open} {fmt(c.open)}, {text.high} {fmt(c.high)}, {text.low} {fmt(c.low)}, {text.close} {fmt(c.close)}
+          {c.label}: {text.open}
+          {fmt(c.open)}, {text.high}
+          {fmt(c.high)}, {text.low}
+          {fmt(c.low)}, {text.close}
+          {fmt(c.close)}
         </title>
         <line x1={c.x} x2={c.x} y1={py(c.high)} y2={py(c.low)} />
         <rect x={c.x - bodyW / 2} y={c.top} width={bodyW} height={c.h} />

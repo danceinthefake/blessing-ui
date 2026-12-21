@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessComparePlan {
     key: string;
     label: string;
@@ -23,7 +24,7 @@
     title: string;
   }
 
-  export interface BlessComparisonTableProps {
+  export interface BlessComparisonTableProps extends BlessExpressionOptions {
     plans: BlessComparePlan[];
     rows: BlessCompareRow[];
     /** names the table */
@@ -35,11 +36,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessComparisonTable.css";
 
   let {
+    expression,
+    expressionMotion,
     plans,
     rows,
     label,
@@ -47,6 +52,9 @@
     class: className = "",
     ...rest
   }: BlessComparisonTableProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessComparisonTable");
   const text = $derived<BlessComparisonTableLabels>({
@@ -59,7 +67,12 @@
   });
 </script>
 
-<div class={["bless-cmptable", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-cmptable", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...appearance}
+  data-bless-view="table"
+>
   <table class="bless-cmptable__table">
     <caption class="bless-sr">{label ?? text.title}</caption>
     <thead>

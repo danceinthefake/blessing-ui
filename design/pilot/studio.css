@@ -20,15 +20,15 @@ h2 {
   margin: 0;
 }
 button,
-select:where(:not(.correction *)),
-input:where(:not(.correction *)) {
+select:where(:not(.correction *, .records *)),
+input:where(:not(.correction *, .records *)) {
   font: inherit;
   color: inherit;
   cursor: pointer;
   accent-color: var(--accent);
 }
 button,
-select:where(:not(.correction *)) {
+select:where(:not(.correction *, .records *)) {
   border: none;
   background: none;
   min-height: 38px;
@@ -37,8 +37,8 @@ select:where(:not(.correction *)) {
   font-weight: 600;
 }
 button:focus-visible,
-select:where(:not(.correction *)):focus-visible,
-input:where(:not(.correction *)):focus-visible,
+select:where(:not(.correction *, .records *)):focus-visible,
+input:where(:not(.correction *, .records *)):focus-visible,
 .actions .bless-button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -61,7 +61,7 @@ button:not(.bless-button, .handoff *):hover {
 .intro,
 .choices button,
 .row,
-label:where(:not(.correction *)),
+label:where(:not(.correction *, .records *)),
 .simulation,
 .actions {
   display: flex;
@@ -71,7 +71,7 @@ label:where(:not(.correction *)),
 .bar,
 .intro,
 .row,
-label:where(:not(.correction *)) {
+label:where(:not(.correction *, .records *)) {
   justify-content: space-between;
 }
 .bar {
@@ -193,19 +193,19 @@ aside h2,
   letter-spacing: -0.4px;
 }
 .row,
-label:where(:not(.correction *)) {
+label:where(:not(.correction *, .records *)) {
   font-size: 14px;
   min-height: 48px;
 }
 .row b,
-select:where(:not(.correction *)) {
+select:where(:not(.correction *, .records *)) {
   text-transform: capitalize;
 }
 .row b {
   color: var(--accent);
   padding-right: 10px;
 }
-select:where(:not(.correction *)) {
+select:where(:not(.correction *, .records *)) {
   border: 1px solid var(--muted);
   border-radius: 9px;
   padding: 6px;
@@ -215,7 +215,7 @@ select:where(:not(.correction *)) {
 aside select {
   width: 136px;
 }
-input:where(:not(.correction *)) {
+input:where(:not(.correction *, .records *)) {
   width: 22px;
   height: 22px;
 }
@@ -556,10 +556,10 @@ article[data-bless-expression="narration"] .compare > div + div {
   aside {
     padding: 16px;
   }
-  label:where(:not(.correction *)) {
+  label:where(:not(.correction *, .records *)) {
     flex-wrap: wrap;
   }
-  select:where(:not(.correction *)),
+  select:where(:not(.correction *, .records *)),
   button {
     min-height: 44px;
   }
@@ -583,11 +583,11 @@ article[data-bless-expression="narration"] .compare > div + div {
 }
 @media (any-pointer: coarse) {
   button,
-  select:where(:not(.correction *)),
+  select:where(:not(.correction *, .records *)),
   .switch button {
     min-height: 44px;
   }
-  label:where(:not(.correction *)):has(input) {
+  label:where(:not(.correction *, .records *)):has(input) {
     min-height: 44px;
     cursor: pointer;
   }
@@ -746,5 +746,34 @@ article[data-bless-expression="dialogue"] .hours {
   }
   .switch button {
     flex: auto;
+  }
+}
+.records .editor,
+.records .bless-datatable {
+  grid-template-columns: minmax(0, 1fr);
+}
+.records .bless-datatable__toolbar:empty {
+  display: none;
+}
+.records h3 {
+  font-size: 1rem;
+  margin: 0 0 12px;
+}
+@media (max-width: 460px) {
+  .records .bless-table {
+    table-layout: fixed;
+  }
+  .records :is(.bless-table__th, .bless-table__cell) {
+    padding-inline: 2px;
+    white-space: normal;
+  }
+  .records .bless-datatable__check {
+    width: 48px;
+  }
+  .records .bless-datatable__sort {
+    flex-direction: column;
+    inline-size: 100%;
+    align-items: start;
+    text-align: start;
   }
 }

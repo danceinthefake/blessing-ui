@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { TreemapNode } from "@blessing-ui/core/utils/treemap";
 
   export interface BlessSunburstLabels {
@@ -8,7 +9,7 @@
     total: string;
   }
 
-  export interface BlessSunburstProps {
+  export interface BlessSunburstProps extends BlessExpressionOptions {
     data: TreemapNode[];
     size?: number;
     format?: (v: number) => string;
@@ -20,6 +21,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { totalOf } from "@blessing-ui/core/utils/treemap";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -27,6 +30,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     data,
     size = 280,
     format,
@@ -35,6 +40,9 @@
     class: className = "",
     ...rest
   }: BlessSunburstProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessSunburst");
   const pct = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
@@ -117,6 +125,8 @@
   class={["bless-sunburst", className].filter(Boolean).join(" ")}
   style:inline-size={`${size}px`}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <svg viewBox="0 0 200 200" class="bless-sunburst__svg" aria-hidden="true">
     {#each segs as s (s.key)}

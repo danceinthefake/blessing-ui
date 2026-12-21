@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessSankeyLink, BlessSankeyNode } from "@blessing-ui/core/helpers/sankey";
 
   export type { BlessSankeyLink, BlessSankeyNode };
@@ -9,7 +10,7 @@
     value: string;
   }
 
-  export interface BlessSankeyProps {
+  export interface BlessSankeyProps extends BlessExpressionOptions {
     /** the flows; a node is any id that a link names */
     links: BlessSankeyLink[];
     /** labels, colors, and order for the nodes; optional */
@@ -26,6 +27,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { layoutSankey } from "@blessing-ui/core/helpers/sankey";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -38,6 +41,8 @@
   const PAD = 8;
 
   let {
+    expression,
+    expressionMotion,
     links,
     nodes = [],
     height = 320,
@@ -47,6 +52,9 @@
     class: className = "",
     ...rest
   }: BlessSankeyProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessSankey");
   const text = $derived<BlessSankeyLabels>({
@@ -61,13 +69,17 @@
   let box = $state<HTMLElement | undefined>();
   const width = useWidth(() => box);
 
-  const laid = $derived(
-    layoutSankey(links, nodes, width.value - 2 * PAD, height, NODE),
-  );
+  const laid = $derived(layoutSankey(links, nodes, width.value - 2 * PAD, height, NODE));
   const last = $derived(Math.max(0, ...laid.nodes.map((n) => n.col)));
 </script>
 
-<figure bind:this={box} class={["bless-sankey", className].filter(Boolean).join(" ")} {...rest}>
+<figure
+  bind:this={box}
+  class={["bless-sankey", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...appearance}
+  data-bless-view="chart"
+>
   <svg
     viewBox="{-PAD} 0 {width.value} {height}"
     {height}
@@ -75,11 +87,7 @@
     aria-hidden="true"
   >
     {#each laid.links as l, i (i)}
-      <path
-        class="bless-sankey__link"
-        d={l.d}
-        style:--_c={chartColor(l.from.color, l.from.index)}
-      >
+      <path class="bless-sankey__link" d={l.d} style:--_c={chartColor(l.from.color, l.from.index)}>
         <title>{l.from.label} → {l.to.label}: {fmt(l.value)}</title>
       </path>
     {/each}

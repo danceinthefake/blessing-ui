@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessGaugeZone {
     /** the zone runs up to this value; zones are sorted by it */
     to: number;
@@ -8,7 +9,7 @@
     label?: string;
   }
 
-  export interface BlessGaugeProps {
+  export interface BlessGaugeProps extends BlessExpressionOptions {
     value: number;
     min?: number;
     max?: number;
@@ -24,6 +25,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import "@blessing-ui/core/styles/components/BlessGauge.css";
 
   // arc geometry: a half circle, left (0) over the top to right (1)
@@ -43,6 +46,8 @@
     !c ? "currentColor" : /^[a-z0-9-]+$/i.test(c) ? `var(--bless-color-${c})` : c;
 
   let {
+    expression,
+    expressionMotion,
     value,
     min = 0,
     max = 100,
@@ -53,6 +58,9 @@
     class: className = "",
     ...rest
   }: BlessGaugeProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const span = $derived(max - min || 1);
   /** 0..1 along the scale */
@@ -88,6 +96,8 @@
   aria-valuenow={Math.min(max, Math.max(min, value))}
   aria-valuetext={zone?.label ? `${text}, ${zone.label}` : text}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   {#if variant === "arc"}
     <svg class="bless-gauge__svg" viewBox="0 0 200 118" aria-hidden="true">

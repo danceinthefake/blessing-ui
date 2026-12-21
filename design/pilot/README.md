@@ -4,7 +4,7 @@
 
 Maya asks for one word. A writer adds it, saves the sentence, and loses the connection. The writer needs to know which part of the work to repeat.
 
-The [Phase 7 migration](../migration.md) connects this pilot to BlessCard, BlessButton, and BlessAlert in the Svelte package source. The pilot holds the examples in memory. Refreshing the page clears all four scenarios. No message or payroll request leaves the browser.
+The [Phase 7 migration](../migration.md) connects this pilot to BlessCard, BlessButton, and BlessAlert in the Svelte package source. The pilot holds the examples in memory. Refreshing the page clears all five scenarios. No message or payroll request leaves the browser.
 
 ## Follow the reply
 
@@ -41,6 +41,15 @@ The [form exercise](forms.mjs) switches Expressions programmatically to isolate 
 
 The [navigation exercise](navigation.mjs) changes the Expression programmatically while a menu or dialog holds focus. This isolates the effect of a style change. In normal use, close the dialog before using the studio controls.
 
+## Find the extra hour
+
+1. Open **Records**. Activate **Logged (h)** twice to bring the longest shift to the top.
+2. Select **17 May**. Read the difference of **+1 h** and the request to check with Rina.
+3. Change **Section** to Composition and **Chart** to Dialogue. The selected day stays first in the table and second in the chart.
+4. Select **18 May** too. That shift matches its schedule, so the difference stays at one hour. Clear both days to return to the unanswered question.
+
+The [records exercise](records.mjs) checks keyboard selection, sort direction, chart units, independent motion and the narrow layout in English and Indonesian.
+
 ## What leads the interaction?
 
 **Manuscript** leads while the writer compares the sentences. In payroll, a row keeps June 16 beside the original and proposed hours. **Threshold** leads before the choice because the audience matters. Maya receives only the decision. The manager receives a correction for approval.
@@ -60,7 +69,7 @@ Under **Appearance**, hide artwork and try flat, square panels. Switch off appli
 | Dialogue | The request and reply sit on opposite sides. The action and answer receive emphasis in sequence. | Use for handoffs. Keep numeric columns aligned inside the exchange. |
 | Narration | The two sentences run together in reading order. A line traces the response. | Use for reading. Preserve the payroll table so people can compare the figures. |
 
-The component override changes the reply area alone. Select **Inherit** to restore the section choice. The motion override affects the Expression cue. A pending button still identifies work in progress.
+The component override targets the control named in the sidebar for the active scenario. Select **Inherit** to restore the section choice. The motion override affects the Expression cue. A pending button still identifies work in progress.
 
 The [scene](Scene.svelte) owns the simulated request. The [reply control](Reply.svelte) presents the result. The [application](App.svelte) supplies the initial context and the two dialogs. The released version 0.16.0 stays unchanged.
 
@@ -74,6 +83,7 @@ packages/svelte/node_modules/.bin/svelte-check --tsconfig design/pilot/tsconfig.
 node design/pilot/interaction.mjs
 node design/pilot/forms.mjs
 node design/pilot/navigation.mjs
+node design/pilot/records.mjs
 ```
 
 The [browser exercise](interaction.mjs) covers server HTML, hydration, focus return, keyboard activation, recovery, scope changes, and motion. It tests English and Indonesian scene content at 260 and 460 px. The studio controls stay in English.

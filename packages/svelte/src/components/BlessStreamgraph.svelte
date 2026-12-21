@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessChartRow, BlessChartSeries } from "@blessing-ui/core/helpers/chart";
 
   export interface BlessStreamgraphLabels {
     step: string;
   }
 
-  export interface BlessStreamgraphProps {
+  export interface BlessStreamgraphProps extends BlessExpressionOptions {
     data: BlessChartRow[];
     x: string;
     series: BlessChartSeries[];
@@ -19,6 +20,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -29,6 +32,8 @@
   const BOTTOM = 22;
 
   let {
+    expression,
+    expressionMotion,
     data,
     x,
     series,
@@ -39,6 +44,9 @@
     class: className = "",
     ...rest
   }: BlessStreamgraphProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessStreamgraph");
   const text = $derived<BlessStreamgraphLabels>({
@@ -67,9 +75,7 @@
       const lo = base.slice();
       const hi = data.map((r, k) => (base[k]! += num(r, s.key)));
       const top = hi.map((v, k) => `${px(k).toFixed(1)},${py(v).toFixed(1)}`);
-      const bottom = lo
-        .map((v, k) => `${px(k).toFixed(1)},${py(v).toFixed(1)}`)
-        .reverse();
+      const bottom = lo.map((v, k) => `${px(k).toFixed(1)},${py(v).toFixed(1)}`).reverse();
       return {
         key: s.key,
         name: s.label ?? s.key,
@@ -88,6 +94,8 @@
   bind:this={box}
   class={["bless-plot", "bless-stream", className].filter(Boolean).join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <ul class="bless-stream__legend" aria-hidden="true">
     {#each streams as s (s.key)}

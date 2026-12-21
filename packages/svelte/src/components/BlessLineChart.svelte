@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessChartRow, BlessChartSeries } from "@blessing-ui/core/helpers/chart";
 
-  export interface BlessLineChartProps {
+  export interface BlessLineChartProps extends BlessExpressionOptions {
     /** one row for each point on the x axis */
     data: BlessChartRow[];
     /** the field of a row with its x value: a number, a `Date`, or a date text */
@@ -25,12 +26,9 @@
 </script>
 
 <script lang="ts">
-  import {
-    chartColor,
-    niceTicks,
-    numberText,
-    scale,
-  } from "@blessing-ui/core/helpers/chart";
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
+  import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useWidth } from "../runes/useWidth.svelte";
   import "@blessing-ui/core/styles/chart.css";
   import "@blessing-ui/core/styles/sr.css";
@@ -40,6 +38,8 @@
   const BOTTOM = 22;
 
   let {
+    expression,
+    expressionMotion,
     data,
     x,
     series,
@@ -52,6 +52,9 @@
     class: className = "",
     ...rest
   }: BlessLineChartProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const fmt = $derived(format ?? numberText);
   let box = $state<HTMLElement | undefined>();
@@ -110,10 +113,7 @@
     if (!isTime) {
       return niceTicks(xs[0]!, xs.at(-1)!).filter((t) => t >= xs[0]! && t <= xs.at(-1)!);
     }
-    const every = Math.max(
-      1,
-      Math.ceil(xs.length / Math.max(2, (frame.x1 - frame.x0) / 90)),
-    );
+    const every = Math.max(1, Math.ceil(xs.length / Math.max(2, (frame.x1 - frame.x0) / 90)));
     return xs.filter((_, i) => i % every === 0);
   });
 
@@ -141,9 +141,7 @@
         line: segs.map(path).join(""),
         area: segs
           .filter((p) => p.length > 1)
-          .map(
-            (p) => `${path(p)}L${p.at(-1)!.x.toFixed(1)} ${base}L${p[0]!.x.toFixed(1)} ${base}Z`,
-          )
+          .map((p) => `${path(p)}L${p.at(-1)!.x.toFixed(1)} ${base}L${p[0]!.x.toFixed(1)} ${base}Z`)
           .join(""),
         // a lone point between gaps has no line, so it gets a dot
         dots: segs.filter((p) => p.length === 1).map((p) => p[0]!),
@@ -189,6 +187,8 @@
   bind:this={box}
   class={["bless-plot", "bless-linechart", className].filter(Boolean).join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <svg
     viewBox={`0 0 ${width.value} ${height}`}
@@ -244,13 +244,7 @@
     {/each}
     {#if tip}
       <g>
-        <line
-          class="bless-linechart__cross"
-          x1={tip.x}
-          x2={tip.x}
-          y1={frame.y0}
-          y2={frame.y1}
-        />
+        <line class="bless-linechart__cross" x1={tip.x} x2={tip.x} y1={frame.y0} y2={frame.y1} />
         {#each tip.items as it (it.key)}
           {#if it.value !== undefined}
             <circle
