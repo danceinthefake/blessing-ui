@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { Placement } from "../runes/useFloating.svelte";
 
@@ -6,7 +7,7 @@
 
   export type BlessPopoverTriggerMode = "click" | "hover" | "manual";
 
-  export interface BlessPopoverProps {
+  export interface BlessPopoverProps extends BlessExpressionOptions {
     open?: boolean;
     placement?: Placement;
     offset?: number;
@@ -32,12 +33,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/navigation-expressions.css";
   import { tick } from "svelte";
   import { adoptCss } from "@blessing-ui/core/utils/adoptCss";
   import { useFloating } from "../runes/useFloating.svelte";
   import "@blessing-ui/core/styles/components/BlessPopover.css";
 
   let {
+    expression,
+    expressionMotion,
     open = $bindable(false),
     placement = "bottom",
     offset,
@@ -55,6 +60,9 @@
     children,
     ...rest
   }: BlessPopoverProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const id = $props.id();
   let anchorEl = $state<HTMLElement | undefined>();
@@ -216,6 +224,7 @@
   role="dialog"
   aria-label={title}
   {...rest}
+  {...appearance}
   onmouseenter={onMouseenter}
   onmouseleave={onMouseleave}
   onfocusin={onFocusin}

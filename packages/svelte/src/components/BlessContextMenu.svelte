@@ -1,8 +1,9 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { BlessMenuItem } from "./menu";
 
-  export interface BlessContextMenuProps {
+  export interface BlessContextMenuProps extends BlessExpressionOptions {
     items: BlessMenuItem[];
     checked?: Record<string, boolean>;
     radios?: Record<string, string>;
@@ -17,6 +18,8 @@
   import BlessDropdownMenu from "./BlessDropdownMenu.svelte";
 
   let {
+    expression,
+    expressionMotion,
     items,
     checked,
     radios,
@@ -28,6 +31,8 @@
 </script>
 
 <BlessDropdownMenu
+  {expression}
+  {expressionMotion}
   {items}
   {checked}
   {radios}

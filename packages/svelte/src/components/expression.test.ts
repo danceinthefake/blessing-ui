@@ -12,6 +12,22 @@ import BlessCheckbox from "./BlessCheckbox.svelte";
 import BlessRadio from "./BlessRadio.svelte";
 import BlessRadioGroup from "./BlessRadioGroup.svelte";
 import BlessSwitch from "./BlessSwitch.svelte";
+import BlessModal from "./BlessModal.svelte";
+import BlessSheet from "./BlessSheet.svelte";
+import BlessDrawer from "./BlessDrawer.svelte";
+import BlessAlertDialog from "./BlessAlertDialog.svelte";
+import BlessActionSheet from "./BlessActionSheet.svelte";
+import BlessPopover from "./BlessPopover.svelte";
+import BlessTooltip from "./BlessTooltip.svelte";
+import BlessDropdownMenu from "./BlessDropdownMenu.svelte";
+import BlessContextMenu from "./BlessContextMenu.svelte";
+import BlessMenubar from "./BlessMenubar.svelte";
+import BlessNavigationMenu from "./BlessNavigationMenu.svelte";
+import BlessTabs from "./BlessTabs.svelte";
+import BlessBreadcrumb from "./BlessBreadcrumb.svelte";
+import BlessPageNav from "./BlessPageNav.svelte";
+import BlessBottomTabs from "./BlessBottomTabs.svelte";
+import BlessSidebarNav from "./BlessSidebarNav.svelte";
 import BlessCard from "./BlessCard.svelte";
 
 describe("Expression choices", () => {
@@ -41,6 +57,24 @@ describe("Expression choices", () => {
     BlessRadio: () => render(BlessRadio, { props: { ...props, value: "choice" } }),
     BlessRadioGroup: () => render(BlessRadioGroup, { props }),
     BlessSwitch: () => render(BlessSwitch, { props }),
+    BlessModal: () => render(BlessModal, { props }),
+    BlessSheet: () => render(BlessSheet, { props }),
+    BlessDrawer: () => render(BlessDrawer, { props }),
+    BlessAlertDialog: () => render(BlessAlertDialog, { props: { ...props, title: "Send?" } }),
+    BlessActionSheet: () => render(BlessActionSheet, { props: { ...props, actions: [] } }),
+    BlessPopover: () => render(BlessPopover, { props }),
+    BlessTooltip: () => render(BlessTooltip, { props }),
+    BlessDropdownMenu: () => render(BlessDropdownMenu, { props: { ...props, items: [] } }),
+    BlessContextMenu: () => render(BlessContextMenu, { props: { ...props, items: [] } }),
+    BlessMenubar: () => render(BlessMenubar, { props }),
+    BlessNavigationMenu: () => render(BlessNavigationMenu, { props: { ...props, items: [] } }),
+    BlessTabs: () =>
+      render(BlessTabs, { props: { ...props, tabs: [{ value: "one", label: "One" }] } }),
+    BlessBreadcrumb: () => render(BlessBreadcrumb, { props: { ...props, items: [] } }),
+    BlessPageNav: () =>
+      render(BlessPageNav, { props: { ...props, next: { label: "Next", href: "/next" } } }),
+    BlessBottomTabs: () => render(BlessBottomTabs, { props: { ...props, items: [] } }),
+    BlessSidebarNav: () => render(BlessSidebarNav, { props: { ...props, items: [] } }),
     BlessCard: () => render(BlessCard, { props }),
     BlessButton: () => render(BlessButton, { props }),
     BlessAlert: () => render(BlessAlert, { props }),
@@ -48,12 +82,13 @@ describe("Expression choices", () => {
   for (const [name, mount] of Object.entries(cases)) {
     it(`updates ${name} in place and consumes both Expression props`, async () => {
       const { container, rerender } = mount();
-      const root = container.firstElementChild!;
+      const selector = "[data-bless-expression]";
+      const root = container.querySelector(selector)!;
       expect(root.getAttribute("data-bless-expression")).toBe("continuity");
       expect(root.getAttribute("data-expression-motion")).toBe("off");
       for (const expression of blessExpressions) {
         await rerender({ expression, expressionMotion: true });
-        expect(container.firstElementChild).toBe(root);
+        expect(container.querySelector(selector)).toBe(root);
         expect(root.getAttribute("data-bless-expression")).toBe(expression);
         expect(root.getAttribute("data-expression-motion")).toBe("on");
         expect(root.hasAttribute("expression")).toBe(false);

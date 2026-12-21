@@ -43,14 +43,14 @@ input:where(:not(.correction *)):focus-visible,
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
-button:not(.bless-button):hover {
+button:not(.bless-button, .handoff *):hover {
   color: var(--accent);
 }
 .wrap {
   width: min(1112px, 94%);
   margin: auto;
 }
-header {
+#app > header {
   border-bottom: 1px solid var(--line);
   background: var(--card);
 }
@@ -169,7 +169,7 @@ h1 span {
 }
 article,
 aside,
-dialog {
+#app > dialog {
   border-radius: 20px;
   background: var(--card);
   box-shadow: var(--bless-shadow-plate);
@@ -183,11 +183,11 @@ dialog {
   border: 1px solid var(--line);
 }
 aside,
-dialog {
+#app > dialog {
   padding: 24px;
 }
 aside h2,
-dialog h2 {
+#app > dialog h2 {
   font-size: 18px;
   margin-bottom: 16px;
   letter-spacing: -0.4px;
@@ -241,11 +241,11 @@ hr {
     display: block;
   }
 }
-dialog {
+#app > dialog {
   width: min(94%, 380px);
   color: var(--bless-color-text);
 }
-dialog::backdrop {
+#app > dialog::backdrop {
   background: var(--bless-color-backdrop);
 }
 .done {
@@ -709,5 +709,42 @@ article[data-bless-expression="dialogue"] .hours {
   .switch button {
     padding: 4px 6px;
     font-size: 13px;
+  }
+}
+
+.handoff-copy {
+  display: grid;
+  gap: 16px;
+}
+.handoff .bless-tabs__panel {
+  padding-block: 16px;
+}
+.handoff .bless-dropdown__anchor,
+.handoff .bless-tooltip__anchor,
+.handoff .bless-popover__anchor {
+  max-inline-size: 100%;
+}
+.handoff .bless-tabs__tab {
+  line-height: 1.4;
+}
+.handoff .bless-modal__body p + p,
+.handoff .bless-sheet__body p + p {
+  margin-top: 16px;
+}
+.handoff .bless-popover {
+  box-sizing: border-box;
+}
+@media (max-width: 860px) {
+  .bar {
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+  .switch {
+    width: 100%;
+    order: 3;
+    flex-wrap: wrap;
+  }
+  .switch button {
+    flex: auto;
   }
 }

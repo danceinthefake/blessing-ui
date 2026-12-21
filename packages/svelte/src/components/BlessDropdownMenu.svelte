@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { BlessMenuItem } from "./menu";
   import type { Placement } from "../runes/useFloating.svelte";
 
   export type { BlessMenuItem };
 
-  export interface BlessDropdownMenuProps {
+  export interface BlessDropdownMenuProps extends BlessExpressionOptions {
     items: BlessMenuItem[];
     placement?: Placement;
     checked?: Record<string, boolean>;
@@ -24,6 +25,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/navigation-expressions.css";
   import { getContext, onMount, tick } from "svelte";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useFloating } from "../runes/useFloating.svelte";
@@ -32,6 +35,8 @@
   import "@blessing-ui/core/styles/components/BlessDropdownMenu.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     placement = "bottom-start",
     checked = $bindable<Record<string, boolean>>({}),
@@ -45,6 +50,9 @@
     trigger,
     ...rest
   }: BlessDropdownMenuProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const id = $props.id();
   let anchor = $state<HTMLElement | undefined>();
@@ -79,9 +87,10 @@
 
   function focusMenu(which: "first" | "last") {
     const root = panel?.querySelector<HTMLElement>(":scope > .bless-menu");
-    const items = [...(root?.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])') ?? [])].filter(
-      (el) => el.closest(".bless-menu") === root,
-    );
+    const items = [
+      ...(root?.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])') ??
+        []),
+    ].filter((el) => el.closest(".bless-menu") === root);
     (which === "last" ? items.at(-1) : items[0])?.focus();
   }
 
@@ -150,8 +159,7 @@
   }
 
   function onSelect(item: BlessMenuItem) {
-    if (item.type === "checkbox")
-      checked = { ...checked, [item.value]: !checked?.[item.value] };
+    if (item.type === "checkbox") checked = { ...checked, [item.value]: !checked?.[item.value] };
     else if (item.type === "radio") radios = { ...radios, [item.group]: item.value };
     onselect?.(item);
   }
@@ -193,12 +201,9 @@
 
 <span
   {...rest}
+  {...appearance}
   bind:this={anchor}
-  class={[
-    "bless-dropdown__anchor",
-    block ? "bless-dropdown__anchor--block" : "",
-    className,
-  ]
+  class={["bless-dropdown__anchor", block ? "bless-dropdown__anchor--block" : "", className]
     .filter(Boolean)
     .join(" ")}
   onclick={onTrigger}
@@ -208,12 +213,12 @@
 >
   {@render trigger?.({ open })}
 </span>
-<!-- svelte-ignore a11y_no_static_element_interactions (the menu container handles the keys of the focused item inside it) -->
 <div
   bind:this={panel}
   {id}
   popover="auto"
   class="bless-dropdown"
+  {...appearance}
   style={panelStyle}
   ontoggle={(e) => (open = (e as ToggleEvent).newState === "open")}
   onkeydown={onListKey}

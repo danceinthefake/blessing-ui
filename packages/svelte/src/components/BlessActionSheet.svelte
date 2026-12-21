@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessAction {
     label: string;
     value: string;
@@ -12,7 +13,7 @@
     cancel: string;
   }
 
-  export interface BlessActionSheetProps {
+  export interface BlessActionSheetProps extends BlessExpressionOptions {
     actions: BlessAction[];
     title?: string;
     /** icon grid instead of a list */
@@ -34,6 +35,8 @@
   import "@blessing-ui/core/styles/components/BlessActionSheet.css";
 
   let {
+    expression,
+    expressionMotion,
     actions,
     title,
     grid = false,
@@ -83,7 +86,16 @@
   </button>
 {/snippet}
 
-<BlessDrawer bind:open {title} footer={cancel ? cancelButton : undefined} class={className} onclose={onClose} {...rest}>
+<BlessDrawer
+  {expression}
+  {expressionMotion}
+  bind:open
+  {title}
+  footer={cancel ? cancelButton : undefined}
+  class={className}
+  onclose={onClose}
+  {...rest}
+>
   <div
     class={["bless-actionsheet__list", grid ? "bless-actionsheet__list--grid" : ""]
       .filter(Boolean)
@@ -94,10 +106,7 @@
     {#each actions as a (a.value)}
       <button
         type="button"
-        class={[
-          "bless-actionsheet__item",
-          a.danger ? "bless-actionsheet__item--danger" : "",
-        ]
+        class={["bless-actionsheet__item", a.danger ? "bless-actionsheet__item--danger" : ""]
           .filter(Boolean)
           .join(" ")}
         disabled={a.disabled}

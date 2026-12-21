@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessNavMenuItem {
@@ -8,7 +9,7 @@
     active?: boolean;
   }
 
-  export interface BlessNavigationMenuProps {
+  export interface BlessNavigationMenuProps extends BlessExpressionOptions {
     items: BlessNavMenuItem[];
     label?: string;
     panel?: Snippet<[{ item: BlessNavMenuItem }]>;
@@ -19,6 +20,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/navigation-expressions.css";
   import { tick } from "svelte";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useFloating } from "../runes/useFloating.svelte";
@@ -26,6 +29,8 @@
   import "@blessing-ui/core/styles/components/BlessNavigationMenu.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     label = "Main",
     panel: panelSnippet,
@@ -33,6 +38,9 @@
     onselect,
     ...rest
   }: BlessNavigationMenuProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const id = $props.id();
   const link = useLink();
@@ -52,7 +60,11 @@
 
   function anchorAt(node: HTMLElement, i: number) {
     anchors[i] = node;
-    return { update(ni: number) { anchors[ni] = node; } };
+    return {
+      update(ni: number) {
+        anchors[ni] = node;
+      },
+    };
   }
 
   function openMenu(i: number) {
@@ -113,11 +125,15 @@
   });
 </script>
 
-<nav class={["bless-navmenu", className].filter(Boolean).join(" ")} aria-label={label} {...rest}>
+<nav
+  class={["bless-navmenu", className].filter(Boolean).join(" ")}
+  aria-label={label}
+  {...rest}
+  {...appearance}
+>
   <ul role="list" class="bless-navmenu__list">
     {#each items as item, i (item.label)}
       {@const t = link(item.items ? undefined : item.href, undefined, "button")}
-      <!-- svelte-ignore a11y_no_static_element_interactions -->
       <li
         class="bless-navmenu__item"
         onpointerenter={(e) => e.pointerType === "mouse" && (item.items ? openMenu(i) : close(0))}
@@ -148,36 +164,36 @@
         {:else}
           {@const Tag = t.is}
           <span use:anchorAt={i}>
-          <Tag
-            {...t.attrs}
-            class={[
-              "bless-navmenu__trigger",
-              item.active ? "bless-navmenu__trigger--active" : "",
-              openIdx === i ? "bless-navmenu__trigger--open" : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
-            aria-expanded={item.items ? openIdx === i : undefined}
-            aria-controls={item.items ? `${id}-panel` : undefined}
-            aria-current={item.active ? "page" : undefined}
-            onclick={() => (item.items ? (openIdx === i ? close(0) : openMenu(i)) : undefined)}
-            onkeydown={(e: KeyboardEvent) => onKey(e, i, item)}
-            onfocusout={(e: FocusEvent) => isOpen && onFocusOut(e)}
-          >
-            {item.label}
-            {#if item.items}<span class="bless-navmenu__chevron" aria-hidden="true"></span>{/if}
-          </Tag>
+            <Tag
+              {...t.attrs}
+              class={[
+                "bless-navmenu__trigger",
+                item.active ? "bless-navmenu__trigger--active" : "",
+                openIdx === i ? "bless-navmenu__trigger--open" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              aria-expanded={item.items ? openIdx === i : undefined}
+              aria-controls={item.items ? `${id}-panel` : undefined}
+              aria-current={item.active ? "page" : undefined}
+              onclick={() => (item.items ? (openIdx === i ? close(0) : openMenu(i)) : undefined)}
+              onkeydown={(e: KeyboardEvent) => onKey(e, i, item)}
+              onfocusout={(e: FocusEvent) => isOpen && onFocusOut(e)}
+            >
+              {item.label}
+              {#if item.items}<span class="bless-navmenu__chevron" aria-hidden="true"></span>{/if}
+            </Tag>
           </span>
         {/if}
       </li>
     {/each}
   </ul>
-  <!-- svelte-ignore a11y_no_static_element_interactions (hover keeps the panel open; Escape comes from the focused link inside it) -->
   <div
     bind:this={panel}
     id={`${id}-panel`}
     popover="manual"
     class="bless-navmenu__panel"
+    {...appearance}
     style={floating.styleText}
     onpointerenter={hold}
     onpointerleave={(e) => e.pointerType === "mouse" && close()}
@@ -204,7 +220,9 @@
                   }}
                 >
                   <span class="bless-navmenu__link-label">{sub.label}</span>
-                  {#if sub.description}<span class="bless-navmenu__link-desc">{sub.description}</span>{/if}
+                  {#if sub.description}<span class="bless-navmenu__link-desc">
+                      {sub.description}
+                    </span>{/if}
                 </svelte:element>
               </li>
             {:else}
@@ -219,7 +237,9 @@
                   }}
                 >
                   <span class="bless-navmenu__link-label">{sub.label}</span>
-                  {#if sub.description}<span class="bless-navmenu__link-desc">{sub.description}</span>{/if}
+                  {#if sub.description}<span class="bless-navmenu__link-desc">
+                      {sub.description}
+                    </span>{/if}
                 </LTag>
               </li>
             {/if}

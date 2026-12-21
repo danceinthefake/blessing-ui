@@ -28,7 +28,7 @@ rewriteCoreImports(dist);
 
 // 5. Assemble dist/blessing-ui.css for no-bundler / import-everything consumers
 const cssParts = [readFileSync(join(dist, "tokens.css"), "utf8")];
-for (const shared of ["sr.css", "chart.css", "form-expressions.css"]) {
+for (const shared of ["sr.css", "chart.css", "form-expressions.css", "navigation-expressions.css"]) {
   const p = join(coreDist, "styles", shared);
   if (existsSync(p)) cssParts.push(readFileSync(p, "utf8"));
 }

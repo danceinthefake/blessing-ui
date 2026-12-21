@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPageNavItem {
     label: string;
     href: string;
@@ -12,7 +13,7 @@
     next: string;
   }
 
-  export interface BlessPageNavProps {
+  export interface BlessPageNavProps extends BlessExpressionOptions {
     prev?: BlessPageNavItem;
     next?: BlessPageNavItem;
     labels?: Partial<BlessPageNavLabels>;
@@ -22,10 +23,23 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/navigation-expressions.css";
   import { useLink } from "../runes/useLink.svelte";
   import "@blessing-ui/core/styles/components/BlessPageNav.css";
 
-  let { prev, next, labels = {}, class: className = "", ...rest }: BlessPageNavProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    prev,
+    next,
+    labels = {},
+    class: className = "",
+    ...rest
+  }: BlessPageNavProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const link = useLink();
   const navLabel = $derived(labels.nav ?? "Page navigation");
@@ -38,6 +52,7 @@
     class={["bless-pagenav", className].filter(Boolean).join(" ")}
     aria-label={navLabel}
     {...rest}
+    {...appearance}
   >
     {#if prev}
       {@const tag = link(prev.href)}

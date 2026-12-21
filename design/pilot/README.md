@@ -4,7 +4,7 @@
 
 Maya asks for one word. A writer adds it, saves the sentence, and loses the connection. The writer needs to know which part of the work to repeat.
 
-The [Phase 7 migration](../migration.md) connects this pilot to BlessCard, BlessButton, and BlessAlert in the Svelte package source. The pilot holds the examples in memory. Refreshing the page clears all three scenarios. No message or payroll request leaves the browser.
+The [Phase 7 migration](../migration.md) connects this pilot to BlessCard, BlessButton, and BlessAlert in the Svelte package source. The pilot holds the examples in memory. Refreshing the page clears all four scenarios. No message or payroll request leaves the browser.
 
 ## Follow the reply
 
@@ -28,6 +28,18 @@ Use **Reset** to try another interruption. **Receipt lost** simulates a successf
 5. Turn on **Include note in preview**. Preview again to read the note with the corrected hours.
 
 The [form exercise](forms.mjs) switches Expressions programmatically to isolate the effect on focus and text selection. Clicking an Expression button in the studio gives that button focus. The exercise also tests keyboard selection and both languages at 260, 460, and 1280 px.
+
+## Hand off a revision
+
+1. Select **Handoff**. Focus **Choose editor** and press Down Arrow to open the menu.
+2. Move to Rani. Press Escape. Maya remains the recipient until you select another editor.
+3. Select Rani. Set **Section** to Composition and **Preview dialog** to Dialogue.
+4. Open **Preview copy**. The footer button keeps Composition. Press Escape to return to the trigger.
+5. Open **Version history**. Compare revision 4 with private draft 5. Close the drawer.
+6. Select **Send revision 4**. Cancel once. Then repeat and select **Send copy**.
+7. Read the simulated receipt. Rani received revision 4. Approval remains open.
+
+The [navigation exercise](navigation.mjs) changes the Expression programmatically while a menu or dialog holds focus. This isolates the effect of a style change. In normal use, close the dialog before using the studio controls.
 
 ## What leads the interaction?
 
@@ -61,6 +73,7 @@ node design/pilot/check.mjs
 packages/svelte/node_modules/.bin/svelte-check --tsconfig design/pilot/tsconfig.json
 node design/pilot/interaction.mjs
 node design/pilot/forms.mjs
+node design/pilot/navigation.mjs
 ```
 
 The [browser exercise](interaction.mjs) covers server HTML, hydration, focus return, keyboard activation, recovery, scope changes, and motion. It tests English and Indonesian scene content at 260 and 460 px. The studio controls stay in English.

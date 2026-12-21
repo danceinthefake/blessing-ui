@@ -2,7 +2,7 @@
 
 A writer presses **Apply and reply**. The chapter saves before the reply fails. If the card loses the chapter, the writer loses context. If the button repeats the save, it can apply the edit twice. If the alert says only “Failed,” the writer cannot tell which action remains.
 
-The first batch moves these three responsibilities into the same [working example](pilot/README.md). The [Svelte package source](../packages/svelte/src/index.ts) supports Expressions in **BlessCard**, **BlessButton**, **BlessAlert**, and the nine form components below. This work is unreleased. Version 0.16.0 has no Expression props.
+The first batch moves these three responsibilities into the same [working example](pilot/README.md). The [Svelte package source](../packages/svelte/src/index.ts) supports Expressions in 28 components across the first three batches. This work is unreleased. Version 0.16.0 has no Expression props.
 
 ## Follow the decision
 
@@ -37,6 +37,26 @@ The time sheet says 25 hours. Rani worked nine. The [correction example](pilot/C
 | Narration | Constrain the reading width and use the reading face. | Keep the indicator and its explanation in reading order. |
 
 Each control applies its [Expression styles](../packages/core/src/styles/form-expressions.css) to its wrapper. The native element keeps its value, selection, and accessibility attributes. A local choice on BlessForm or BlessField applies only to that component. Use a section provider to change the whole form.
+
+## Batch 3 · Hand off a revision
+
+The writer opens the editor menu, selects Rani, and checks revision 4. A different choice of Expression must never change the recipient. The [handoff example](pilot/Handoff.svelte) keeps draft 5 and the notes private.
+
+**Belonging and voice** gives the writer control of the audience. **Possibility and commitment** makes the last reversible step explicit. The confirmation names the recipient and the revision. A canceled send returns focus to the trigger. After delivery, that trigger becomes unavailable. Focus moves to the receipt.
+
+| Components | Lead and reason | How the other principles help |
+| --- | --- | --- |
+| BlessTabs, BlessBottomTabs, BlessSidebarNav, BlessBreadcrumb, BlessPageNav, BlessNavigationMenu | Manuscript keeps the current destination visible. | Threshold identifies the next destination. Exchange shows which view opened. |
+| BlessDropdownMenu, BlessContextMenu, BlessMenubar | Threshold separates the highlighted choice from a committed selection. | Manuscript keeps the choices together. Exchange returns focus when the menu closes. |
+| BlessPopover, BlessTooltip | Manuscript explains a nearby action without moving the person away. | Threshold keeps the decision on the original control. Exchange keeps the explanation available from the keyboard. |
+| BlessModal, BlessSheet, BlessDrawer | Manuscript keeps the relevant copy in view. | Threshold gives the person a way back. Exchange restores focus on dismissal. |
+| BlessAlertDialog, BlessActionSheet | Threshold names the consequence before commitment. | Manuscript identifies the affected work. Exchange reports what happened after the choice. |
+
+Continuity keeps the existing panel shape and follows its edge. Composition separates the header and content with a rule. Dialogue marks the leading edge of a response. Narration uses the reading face and limits the width of long dialog text.
+
+Use the [shared styles](../packages/core/src/styles/navigation-expressions.css) on the visible panel. The browser can place that panel above the page. The Svelte context still comes from the opening section. A local override changes the panel alone. Independent buttons inside it keep their own choices.
+
+The [component tests](../packages/svelte/src/components/expression.test.ts) cover all 16 additions. The [Chromium exercise](pilot/navigation.mjs) covers tabs, dropdown, tooltip, popover, drawer, modal, and confirmation. Separate browser trials remain open for the other navigation layouts and menu variants.
 
 ## Set the Expression
 
@@ -114,7 +134,7 @@ The studio also arranges the surrounding comparison and animates the change in s
 
 ## Review progress
 
-Run `node design/migration.mjs --remaining` to list the component sources. The inventory counts direct use of the shared resolver and props. Review the design separately for each component. Four internal files have no root export.
+Run `node design/migration.mjs --remaining` to list the component sources. The inventory counts direct use of the resolver and explicit forwarding to a migrated panel. Review the design separately for each component. Four internal files have no root export.
 
 | Batch | Scope | Evidence to collect |
 | --- | --- | --- |
@@ -124,7 +144,7 @@ Run `node design/migration.mjs --remaining` to list the component sources. The i
 | 4 · Compare records | Tables, lists, charts, and other data views | Keep units, labels, selection, and reading order at narrow widths. |
 | 5 · Complete the inventory | Remaining components, internal helpers, and blocks | Record direct support or the parent that supplies context. Document any remaining gaps. |
 
-Batches 3 through 5 are proposals. Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
+Batches 4 and 5 are proposals. Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
 
 ## Reproduce the package checks
 
@@ -136,6 +156,7 @@ pnpm lint:package
 node design/pilot/check.mjs
 node design/pilot/interaction.mjs
 node design/pilot/forms.mjs
+node design/pilot/navigation.mjs
 ```
 
 The Chromium exercise covers the chapter and payroll in different viewport sizes. It includes the Eriri hover regression in Night. It does not establish screen reader behavior or participant preference.

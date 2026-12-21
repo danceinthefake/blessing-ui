@@ -1,0 +1,132 @@
+/* Keep positioning, dismissal and tab order independent of the frame. */
+:is(
+  .bless-modal__panel,
+  .bless-sheet__panel,
+  .bless-dropdown,
+  .bless-navmenu__panel,
+  .bless-popover,
+  .bless-tooltip
+)[data-bless-expression] {
+  &[data-bless-expression="composition"] {
+    border-radius: var(--bless-space-1);
+    outline: var(--bless-border-width) solid var(--bless-color-field-edge);
+  }
+  &[data-bless-expression="dialogue"] {
+    border-end-start-radius: 0;
+    border-inline-start: var(--bless-space-1) solid var(--bless-color-accent-text);
+  }
+  &[data-bless-expression="narration"] {
+    font-family: var(--bless-font-serif);
+    line-height: var(--bless-leading-normal);
+  }
+}
+.bless-dropdown[data-bless-expression="composition"] > .bless-menu {
+  border-radius: var(--bless-space-1);
+}
+.bless-dropdown[data-bless-expression="dialogue"] > .bless-menu {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.bless-dropdown[data-bless-expression="narration"] > .bless-menu {
+  font-family: var(--bless-font-serif);
+}
+:is(.bless-modal__panel, .bless-sheet__panel)[data-bless-expression="composition"]
+  > :is(.bless-modal__header, .bless-sheet__header) {
+  border-block-end: var(--bless-border-width) solid var(--bless-color-field-edge);
+}
+:is(.bless-modal__panel, .bless-sheet__panel)[data-bless-expression="narration"]
+  > :is(.bless-modal__body, .bless-sheet__body) {
+  max-inline-size: 68ch;
+  align-self: center;
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+:is(
+  .bless-navmenu,
+  .bless-menubar,
+  .bless-tabs,
+  .bless-breadcrumb,
+  .bless-sidebar-nav,
+  .bless-pagenav,
+  .bless-bottom-tabs
+)[data-bless-expression] {
+  &[data-bless-expression="composition"] {
+    outline: var(--bless-border-width) solid var(--bless-color-field-edge);
+    outline-offset: var(--bless-space-1);
+  }
+  &[data-bless-expression="dialogue"] {
+    border-inline-start: var(--bless-space-1) solid var(--bless-color-accent-text);
+    padding-inline-start: var(--bless-space-2);
+  }
+  &[data-bless-expression="narration"] {
+    font-family: var(--bless-font-serif);
+    line-height: var(--bless-leading-normal);
+  }
+}
+.bless-tabs[data-bless-expression="composition"] > .bless-tabs__list > .bless-tabs__tab {
+  border-radius: var(--bless-space-1);
+}
+.bless-tabs[data-bless-expression="dialogue"] > .bless-tabs__list > .bless-tabs__tab {
+  border-end-end-radius: 0;
+}
+.bless-sidebar-nav[data-bless-expression="narration"]
+  > .bless-sidebar-nav__list
+  .bless-sidebar-nav__link,
+.bless-breadcrumb[data-bless-expression="narration"] > .bless-breadcrumb__list,
+.bless-tabs[data-bless-expression="narration"] > .bless-tabs__list > .bless-tabs__tab,
+.bless-navmenu[data-bless-expression="narration"] > .bless-navmenu__list .bless-navmenu__trigger,
+.bless-bottom-tabs[data-bless-expression="narration"] > .bless-bottom-tabs__item {
+  font-family: var(--bless-font-serif);
+}
+:is(
+  .bless-navmenu,
+  .bless-menubar,
+  .bless-tabs,
+  .bless-breadcrumb,
+  .bless-sidebar-nav,
+  .bless-pagenav,
+  .bless-bottom-tabs--inline
+)[data-bless-expression] {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+      .bless-modal__panel,
+      .bless-sheet__panel,
+      .bless-dropdown,
+      .bless-navmenu__panel,
+      .bless-popover,
+      .bless-tooltip,
+      :is(
+        .bless-navmenu,
+        .bless-menubar,
+        .bless-tabs,
+        .bless-breadcrumb,
+        .bless-sidebar-nav,
+        .bless-pagenav,
+        .bless-bottom-tabs
+      ):focus-within
+    )[data-expression-motion="on"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    animation-duration: var(--bless-expression-emphasis);
+    animation-timing-function: ease-out;
+  }
+}
+
+/* Keep text fully visible while the edge cue plays. */
+:is(
+    .bless-modal__panel,
+    .bless-sheet__panel,
+    .bless-dropdown,
+    .bless-popover,
+    .bless-tooltip,
+    .bless-navmenu__panel
+  )[data-bless-expression][data-expression-motion],
+.bless-tabs[data-bless-expression] > .bless-tabs__panel {
+  animation: none;
+}

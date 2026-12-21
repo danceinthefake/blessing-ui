@@ -567,7 +567,9 @@
   .bless-button[data-expression-motion="on"]:is(:focus-visible, :active, [aria-busy="true"])::after {
     animation-duration: var(--bless-expression-feedback);
   }
-  :where(.bless-card, .bless-alert, .bless-button, .bless-form, .bless-field, .bless-radio-group, .bless-input, .bless-textarea, .bless-select, .bless-checkbox, .bless-radio, .bless-switch)[data-expression-motion="on"] {
+  :where(.bless-card, .bless-alert, .bless-button, .bless-form, .bless-field, .bless-radio-group, .bless-input, .bless-textarea, .bless-select, .bless-checkbox, .bless-radio, .bless-switch,
+    .bless-modal__panel, .bless-sheet__panel, .bless-popover, .bless-tooltip, .bless-dropdown, .bless-navmenu__panel,
+    .bless-navmenu, .bless-menubar, .bless-tabs, .bless-breadcrumb, .bless-pagenav, .bless-sidebar-nav, .bless-bottom-tabs)[data-expression-motion="on"] {
     &[data-bless-expression="continuity"]::after {
       background: radial-gradient(circle, currentColor 2px, transparent 3px) no-repeat;
       background-size: 8px 8px;

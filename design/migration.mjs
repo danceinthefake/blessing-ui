@@ -18,7 +18,12 @@ for (const file of readdirSync(directory)
     source.includes("BlessExpressionOptions") &&
     source.includes("useExpression(") &&
     source.includes("expressionAttributes(");
-  groups[wired ? "wired" : "remaining"].push(name);
+  const forwarded =
+    source.includes("BlessExpressionOptions") &&
+    /<Bless(?:Modal|Sheet|Drawer|DropdownMenu)\s+\{expression\}\s+\{expressionMotion\}/.test(
+      source,
+    );
+  groups[wired || forwarded ? "wired" : "remaining"].push(name);
 }
 
 for (const [label, names] of Object.entries(groups)) {

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessBottomTab {
@@ -10,7 +11,7 @@
     disabled?: boolean;
   }
 
-  export interface BlessBottomTabsProps {
+  export interface BlessBottomTabsProps extends BlessExpressionOptions {
     items: BlessBottomTab[];
     value?: string;
     /** bar = full-width fixed bottom nav; dock = floating icon strip */
@@ -27,12 +28,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/navigation-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useLink } from "../runes/useLink.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessBottomTabs.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     value = $bindable<string | undefined>(undefined),
     variant = "bar",
@@ -44,6 +49,9 @@
     icon,
     ...rest
   }: BlessBottomTabsProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const link = useLink();
   const pack = useLabelPack("BlessBottomTabs");
@@ -92,16 +100,16 @@
     <span class="bless-bottom-tabs__label">{it.label}</span>
   {/if}
   {#if it.badge}
-    <span class="bless-bottom-tabs__badge" aria-hidden="true"
-      >{it.badge === true ? "" : it.badge}</span
-    >
+    <span class="bless-bottom-tabs__badge" aria-hidden="true">
+      {it.badge === true ? "" : it.badge}
+    </span>
   {/if}
   {#if it.badge && variant === "bar"}
     <span class="bless-bottom-tabs__sr bless-sr">{badgeText(it)}</span>
   {/if}
 {/snippet}
 
-<nav class={navClasses} aria-label={label} {...rest}>
+<nav class={navClasses} aria-label={label} {...rest} {...appearance}>
   {#each items as it (it.value)}
     {@const tag = link(it.href, undefined, "button")}
     {@const itemClass = [

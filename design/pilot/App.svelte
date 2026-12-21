@@ -2,6 +2,7 @@
   import logo from "../../apps/docs/public/logo.svg";
   import { expressions, type Expression } from "./expression.ts";
   import { provideExpression } from "./context.ts";
+  import Handoff from "./Handoff.svelte";
   import Correction from "./Correction.svelte";
   import Scene from "./Scene.svelte";
   let app = $state<Expression>("continuity");
@@ -47,6 +48,9 @@
       <button aria-pressed={scenario === "correction"} onclick={() => (scenario = "correction")}>
         Correction
       </button>
+      <button aria-pressed={scenario === "handoff"} onclick={() => (scenario = "handoff")}>
+        Handoff
+      </button>
     </div>
     <button class="appearance" onclick={() => dialog.showModal()} aria-haspopup="dialog">
       <i></i>Appearance
@@ -80,6 +84,9 @@
       <div hidden={scenario !== "correction"}>
         <Correction {section} {component} {override} {indonesian} {art} />
       </div>
+      <div hidden={scenario !== "handoff"}>
+        <Handoff {section} {component} {override} {art} {indonesian} />
+      </div>
     </div>
     <aside>
       <h2>Expression</h2>
@@ -91,10 +98,11 @@
         </select>
       </label>
       <label>
-        {scenario === "correction" ? "Hours input" : "Reply control"}<select
-          id="component"
-          bind:value={component}
-        >
+        {scenario === "handoff"
+          ? "Preview dialog"
+          : scenario === "correction"
+            ? "Hours input"
+            : "Reply control"}<select id="component" bind:value={component}>
           <option value={undefined}>Inherit</option>
           {#each expressions as name}<option value={name}>{name}</option>{/each}
         </select>
@@ -113,7 +121,9 @@
       </label>
       <p class="reduced">System reduced motion is active.</p>
       <p class="tip">
-        {#if scenario === "correction"}Try previewing 25 hours. Change the Expression while the
+        {#if scenario === "handoff"}Open the editor menu with the arrow keys. Press Escape to
+          return. Try a different Expression for the preview dialog.
+        {:else if scenario === "correction"}Try previewing 25 hours. Change the Expression while the
           error is visible. Then enter 9 and review the private preview.
         {:else}Try switching Expressions after the first delivery fails. Your decision stays in
           place.{/if}
@@ -156,7 +166,16 @@
   <form method="dialog">
     <h2 id="reference">Pilot API reference</h2>
     <p>
-      What changes when a reply fails? The block supplies a new action. The button keeps its place.
+      {#if scenario === "handoff"}
+        Where does focus go? Escape returns to the trigger. After delivery, focus moves to the
+        receipt.
+      {:else if scenario === "correction"}
+        What happens to an invalid entry? The field keeps its value and error across Expression
+        changes.
+      {:else}
+        What changes when a reply fails? The block supplies a new action. The button keeps its
+        place.
+      {/if}
     </p>
     <dl>
       <dt>expression</dt>
@@ -166,16 +185,26 @@
       </dd>
       <dt>expressionMotion</dt>
       <dd>Set true or false, or omit to inherit. System reduced motion always wins.</dd>
-      <dt>BlessButton</dt>
-      <dd>
-        The pilot passes <code>loading</code> while it waits. <code>onclick</code> retries only a failed
-        delivery. Use Tab to focus the button and Enter or Space to activate it.
-      </dd>
+      {#if scenario === "handoff"}
+        <dt>BlessModal</dt>
+        <dd>
+          Use <code>bind:open</code> for visibility. A local Expression changes the panel. Its footer
+          button still inherits the section choice.
+        </dd>
+      {:else if scenario === "correction"}
+        <dt>BlessField</dt>
+        <dd>
+          Use <code>label</code> and <code>error</code> to connect the input to its instructions.
+        </dd>
+      {:else}
+        <dt>BlessButton</dt>
+        <dd>
+          The pilot passes <code>loading</code> while it waits. <code>onclick</code> retries only a failed
+          delivery. Use Tab to focus the button and Enter or Space to activate it.
+        </dd>
+      {/if}
     </dl>
-    <p>
-      The studio uses the development versions of BlessCard, BlessButton, and BlessAlert. Version
-      0.16.0 has no Expression props.
-    </p>
+    <p>The studio uses the development build. Version 0.16.0 has no Expression props.</p>
     <button class="done">Back to example</button>
   </form>
 </dialog>
