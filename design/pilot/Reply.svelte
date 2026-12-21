@@ -1,0 +1,118 @@
+<script lang="ts">
+  import { tick } from "svelte";
+  import BlessButton from "../../packages/svelte/src/components/BlessButton.svelte";
+  import { useExpression, expressionAttributes } from "./context.ts";
+  import type { ExpressionOptions } from "./expression.ts";
+  import type { Stage } from "./copy.ts";
+  let {
+    expression,
+    expressionMotion,
+    stage,
+    status,
+    action,
+    context,
+    reference,
+    act,
+    pending,
+    id,
+    decline,
+    defer,
+  }: ExpressionOptions & {
+    stage: Stage;
+    status: string;
+    action: string;
+    context: string;
+    reference: string;
+    act: () => void;
+    pending: boolean;
+    id: boolean;
+    decline?: () => void;
+    defer: () => void;
+  } = $props();
+  const read = useExpression(() => ({ expression, expressionMotion }));
+  const scope = $derived(read());
+  const description = $props.id();
+  let root: HTMLDivElement;
+  let cue: HTMLSpanElement;
+  let previous: Stage = "review";
+  $effect(() => {
+    const next = stage;
+    const mode = scope.expression;
+    const enabled = scope.expressionMotion;
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    if (next === previous) return;
+    previous = next;
+    if (!enabled || media.matches) return;
+    const duration = parseFloat(
+      getComputedStyle(root).getPropertyValue(pending ? "--pilot-feedback" : "--pilot-emphasis"),
+    );
+    if (!duration) return;
+    const frames = {
+      continuity: [{ transform: "translateY(-20px)" }, { transform: "none" }],
+      composition: [{ transform: "scaleX(1.12)" }, { transform: "none" }],
+      dialogue: [
+        { transform: "scaleX(0)" },
+        { transform: "scaleX(0)", offset: 0.5 },
+        { transform: "none" },
+      ],
+      narration: [{ transform: "scaleX(0)" }, { transform: "none" }],
+    };
+    const animation = cue.animate(frames[mode], { duration, easing: "ease-out" });
+    const beat =
+      mode === "dialogue"
+        ? root
+            .querySelector(".primary")
+            ?.animate(
+              [
+                { boxShadow: "none" },
+                { boxShadow: "0 0 0 4px var(--line)" },
+                { boxShadow: "none" },
+              ],
+              duration / 2,
+            )
+        : undefined;
+    const cancel = () => {
+      animation.cancel();
+      beat?.cancel();
+    };
+    media.addEventListener("change", cancel);
+    return () => {
+      cancel();
+      media.removeEventListener("change", cancel);
+    };
+  });
+  async function choose(callback: () => void) {
+    callback();
+    await tick();
+    root.querySelector("button")?.focus();
+  }
+</script>
+
+<div bind:this={root} class="reply" {...expressionAttributes(scope)}>
+  <div class="result">
+    <span class="cue" aria-hidden="true" bind:this={cue}></span>
+    <div role="status" aria-atomic="true" id={description}>
+      {#if context || reference}<p>{context} {reference}</p>{/if}
+      <p class:error={stage === "failed" || stage === "saveError"}>{status}</p>
+    </div>
+  </div>
+  <div class="actions">
+    <BlessButton
+      class="primary"
+      color="accent"
+      loading={pending}
+      aria-describedby={description}
+      onclick={act}
+    >
+      {action}
+    </BlessButton>
+    {#if stage === "review"}
+      {#if decline}<BlessButton variant="outline" onclick={() => decline && choose(decline)}>
+          {id ? "Tolak dan balas" : "Decline and reply"}
+        </BlessButton>{/if}
+      <BlessButton variant="ghost" onclick={() => choose(defer)}>
+        {id ? "Nanti" : "Later"}
+      </BlessButton>
+    {/if}
+  </div>
+</div>

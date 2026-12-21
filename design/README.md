@@ -1,6 +1,6 @@
 # Blessing UI design specification
 
-**Phase 4 draft for the Svelte pilot.** Version 0.16.0 has no Expression setting. See the [experiment report](../experiments/philosophy/REPORT.md) for the evidence behind this proposal.
+**Phase 4 specification.** Try the [Phase 6 Svelte pilot](pilot/README.md). Version 0.16.0 has no Expression setting. See the [experiment report](../experiments/philosophy/REPORT.md) for the evidence behind this proposal.
 
 Maya suggests one word. The writer accepts it. The draft saves, but Maya gets no reply. The writer sees “Retry reply.”
 
@@ -100,4 +100,4 @@ Use the [token and Expression architecture](architecture.md) for the Svelte pilo
 5. Include people who use a keyboard or assistive technology. Record unexpected answers and any unintended disclosures or duplicate actions.
 6. Record the lead, supporting principles, observations, and gaps in the [pull request](../.github/pull_request_template.md).
 
-The [prototype tests](../experiments/philosophy/atlas/README.md) cover the studies. The Svelte pilot still needs implementation, accessibility review, and participant trials.
+The [prototype tests](../experiments/philosophy/atlas/README.md) cover the studies. The [Svelte pilot](pilot/README.md#reproduce-the-review) adds browser tests. Manual accessibility review and participant trials remain open.

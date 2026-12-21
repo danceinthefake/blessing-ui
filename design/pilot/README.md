@@ -1,0 +1,59 @@
+# Expression studio
+
+**Phase 6 · Svelte pilot** · [Open the studio](http://127.0.0.1:4290/) · [Design specification](../README.md) · [Architecture](../architecture.md)
+
+Maya asks for one word. A writer adds it, saves the sentence, and loses the connection. The writer needs to know which part of the work to repeat.
+
+This pilot puts the [four Expressions](../expressions.md) around a real [BlessButton](../../packages/svelte/src/components/BlessButton.svelte). The pilot holds the examples in memory. Refreshing the page clears both scenarios. No message or payroll request leaves the browser.
+
+## Follow the reply
+
+From the repository root, run `node design/pilot/serve.mjs`. Open the [local preview](http://127.0.0.1:4290/).
+
+1. In **Chapter review**, select **Apply and reply**. Wait for the failed delivery.
+2. Select **Narration** at the top. Set **Section** to Composition and **Reply control** to Dialogue.
+3. Open **Pilot API reference**. Return to the same failure.
+4. Select **Retry reply**. Look for one save and two delivery attempts. Maya still has revision 4.
+5. Switch to **Payroll**. Save and submit the correction. Retry the request. The manager still needs to approve it.
+6. Return to **Chapter review**. The earlier receipt remains in place.
+
+Use **Reset** to try another interruption. **Receipt lost** simulates a successful delivery with a missing response. **Check delivery** reads the original result without a second attempt. **Save fails** stops the first local save. Declining an edit skips that save.
+
+## What leads the interaction?
+
+**Manuscript** leads while the writer compares the sentences. In payroll, a row keeps June 16 beside the original and proposed hours. **Threshold** leads before the choice because the audience matters. Maya receives only the decision. The manager receives a correction for approval.
+
+After delivery fails, **Exchange** leads. A receipt must distinguish the saved work from the message. Manuscript keeps the original reference visible. Threshold limits the retry to the message.
+
+These decisions follow two of the [six threads](../../DESIGN-LANGUAGE.md#the-six-threads) in particular. Belonging and voice gives the writer the final say. Possibility and commitment requires evidence before the interface reports delivery.
+
+## Compare the treatments
+
+Under **Appearance**, hide artwork and try flat, square panels. Switch off application animation. The Expression must still be visible in the layout.
+
+| Expression | What to look for | Judgment |
+| --- | --- | --- |
+| Continuity | A line connects the request, comparison, and result. A point moves on each change. | Keep as the pilot default. It keeps one reading path through both tasks. |
+| Composition | Frames separate the two sentences. A divider separates the hours. Edges close around the result. | Use when the difference matters most. Stack the panels on a narrow screen. |
+| Dialogue | The request and reply sit on opposite sides. The action and answer receive emphasis in sequence. | Use for handoffs. Keep numeric columns aligned inside the exchange. |
+| Narration | The two sentences run together in reading order. A line traces the response. | Use for reading. Preserve the payroll table so people can compare the figures. |
+
+The component override changes the reply area alone. Select **Inherit** to restore the section choice. The motion override affects the Expression cue. A pending button still identifies work in progress.
+
+The [scene](Scene.svelte) owns the simulated request. The [reply control](Reply.svelte) presents the result. The [application](App.svelte) supplies the initial context and the two dialogs. The existing package API stays intact.
+
+## Reproduce the review
+
+Run these commands from the repository root after installing workspace dependencies and Playwright Chromium.
+
+```sh
+node design/pilot/check.mjs
+packages/svelte/node_modules/.bin/svelte-check --tsconfig design/pilot/tsconfig.json
+node design/pilot/interaction.mjs
+```
+
+The [browser exercise](interaction.mjs) covers server HTML, hydration, focus return, keyboard activation, recovery, scope changes, and motion. It tests English and Indonesian scene content at 260 and 460 px. The studio controls stay in English.
+
+One rendered test caught a problem that isolated token tests missed. The Eriri action label reached only 3.78:1 on hover in Night. The pilot now keeps the original foreground and fill together during hover and pending feedback. The published button still needs a separate review.
+
+Automated scans cover the review state across palettes, moods, and Expressions. They cannot establish how a screen reader announces each update. Test with participants before adopting a default across the library. Ask which version Maya has, what the manager approved, and what a retry changes.

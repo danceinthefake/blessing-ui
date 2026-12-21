@@ -108,4 +108,4 @@ pnpm exec tsc --ignoreConfig --strict --noEmit --allowImportingTsExtensions --mo
 - Chromium reads four contrast pairs across 72 combinations of Expression, palette, and mood. The pairs cover content, error, and focus against the surface, plus the action label against its fill.
 - Eight cases combine local motion, calm, and system reduced motion. They measure CSS durations.
 
-These tests cover the resolver and computed tokens. The next phase must exercise live Svelte context, hydration, focus, overlays, and animation interruption. It must also measure rendered states on real backgrounds. Use the [acceptance tests](expressions.md#acceptance-tests) for both review and payroll.
+These tests cover the resolver and computed tokens. The [Phase 6 pilot](pilot/README.md) exercises live Svelte context, hydration, focus, dialogs, and animation interruption. It also tests rendered contrast. Use the [acceptance tests](expressions.md#acceptance-tests) for both review and payroll.

@@ -1,0 +1,161 @@
+<script lang="ts">
+  import logo from "../../apps/docs/public/logo.svg";
+  import { expressions, type Expression } from "./expression.ts";
+  import { provideExpression } from "./context.ts";
+  import Scene from "./Scene.svelte";
+  let app = $state<Expression>("continuity");
+  let section = $state<Expression>();
+  let component = $state<Expression>();
+  let motion = $state(true);
+  let override = $state<boolean>();
+  let payroll = $state(false);
+  let mood = $state("light");
+  let palette = $state("megumi");
+  let art = $state(true);
+  let calm = $state(false);
+  let compact = $state(false);
+  let indonesian = $state(false);
+  let dialog: HTMLDialogElement;
+  let reference: HTMLDialogElement;
+  const palettes = ["megumi", "utaha", "izumi", "michiru", "eriri", "tomoya"];
+  const icons = [
+    "M2 16Q7 16 10 10T22 4M16 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
+    "M2 3H22V21H2ZM10 3L7 21M9 12H22",
+    "M3 3H21V16H13L7 21V16H3ZM7 8H17M7 12H14",
+    "M3 5H21M3 10H21M3 15H15M3 20H10",
+  ];
+  provideExpression(() => ({ expression: app, expressionMotion: motion }));
+  $effect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = mood;
+    if (palette === "megumi") delete root.dataset.palette;
+    else root.dataset.palette = palette;
+  });
+</script>
+
+<header>
+  <div class="wrap bar">
+    <strong><img src={logo} alt="" width="32" height="32" />Blessing UI</strong>
+    <div class="switch" role="group" aria-label="Scenario">
+      <button aria-pressed={!payroll} onclick={() => (payroll = false)}>Chapter review</button>
+      <button aria-pressed={payroll} onclick={() => (payroll = true)}>Payroll</button>
+    </div>
+    <button class="appearance" onclick={() => dialog.showModal()} aria-haspopup="dialog">
+      <i></i>Appearance
+    </button>
+  </div>
+</header>
+<main class="wrap" data-motion={calm ? "calm" : undefined} class:compact>
+  <div class="intro">
+    <div>
+      <p class="kicker">Expression studio</p>
+      <h1>Told like a Story<span>.</span></h1>
+    </div>
+    <p>For Everyone</p>
+  </div>
+  <div class="choices" role="group" aria-label="Application Expression">
+    {#each expressions as name, i}
+      <button data-choice={name} aria-pressed={app === name} onclick={() => (app = name)}>
+        <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true">
+          <path d={icons[i]} />
+        </svg>{name}
+      </button>
+    {/each}
+  </div>
+  <div class="workspace">
+    <div class="stage">
+      {#each [false, true] as business}
+        <div hidden={business !== payroll}>
+          <Scene payroll={business} {section} {component} {override} {art} {indonesian} />
+        </div>
+      {/each}
+    </div>
+    <aside>
+      <h2>Expression</h2>
+      <div class="row">Application <b>{app}</b></div>
+      <label>
+        Section<select id="section" bind:value={section}>
+          <option value={undefined}>Inherit</option>
+          {#each expressions as name}<option value={name}>{name}</option>{/each}
+        </select>
+      </label>
+      <label>
+        Reply control<select id="component" bind:value={component}>
+          <option value={undefined}>Inherit</option>
+          {#each expressions as name}<option value={name}>{name}</option>{/each}
+        </select>
+      </label>
+      <hr />
+      <h2>Animation</h2>
+      <label>Application<input type="checkbox" role="switch" bind:checked={motion} /></label>
+      <label>
+        Motion override<select id="override" bind:value={override}>
+          <option value={undefined}>Inherit</option><option value={true}>On</option><option
+            value={false}
+          >
+            Off
+          </option>
+        </select>
+      </label>
+      <p class="reduced">System reduced motion is active.</p>
+      <p class="tip">
+        Try switching Expressions after the first delivery fails. Your decision stays in place.
+      </p>
+      <button class="reference" aria-haspopup="dialog" onclick={() => reference.showModal()}>
+        Pilot API reference
+      </button>
+    </aside>
+  </div>
+</main>
+<dialog bind:this={dialog} aria-labelledby="appearance">
+  <form method="dialog">
+    <h2 id="appearance">Appearance</h2>
+    <label>
+      Palette<select id="palette" bind:value={palette}>
+        {#each palettes as name}<option value={name}>{name}</option>{/each}
+      </select>
+    </label>
+    <label>
+      Mood<select id="mood" bind:value={mood}>
+        <option value="light">Daylight</option><option value="golden">Golden hour</option><option
+          value="dark"
+        >
+          Night
+        </option>
+      </select>
+    </label>
+    <label>
+      Scene language<select bind:value={indonesian}>
+        <option value={false}>English</option><option value={true}>Indonesia</option>
+      </select>
+    </label>
+    <label>Artwork<input type="checkbox" bind:checked={art} /></label>
+    <label>Calm motion<input type="checkbox" bind:checked={calm} /></label>
+    <label>Flat, square panels<input type="checkbox" bind:checked={compact} /></label>
+    <button class="done">Done</button>
+  </form>
+</dialog>
+<dialog bind:this={reference} aria-labelledby="reference">
+  <form method="dialog">
+    <h2 id="reference">Pilot API reference</h2>
+    <p>
+      What changes when a reply fails? The block supplies a new action. The button keeps its place.
+    </p>
+    <dl>
+      <dt>expression</dt>
+      <dd>
+        Choose Continuity, Composition, Dialogue, or Narration. Omit the value to inherit. The pilot
+        starts with Continuity.
+      </dd>
+      <dt>expressionMotion</dt>
+      <dd>Set true or false, or omit to inherit. System reduced motion always wins.</dd>
+      <dt>BlessButton</dt>
+      <dd>
+        The pilot passes <code>loading</code> while it waits. <code>onclick</code> retries only a failed
+        delivery. Use Tab to focus the button and Enter or Space to activate it.
+      </dd>
+    </dl>
+    <p>The pilot wraps the existing button. Version 0.16.0 has no Expression props.</p>
+    <button class="done">Back to example</button>
+  </form>
+</dialog>
