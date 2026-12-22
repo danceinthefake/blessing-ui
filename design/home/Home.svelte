@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Catalog from "./Catalog.svelte";
+  import type { Section } from "./catalog";
   import Coast from "./Coast.svelte";
   import logo from "../../apps/docs/public/logo.svg";
   import BlessButton from "../../packages/svelte/src/components/BlessButton.svelte";
@@ -16,6 +18,16 @@
     const index = ["#a", "#b", "#c"].indexOf(location.hash);
     return index < 0 ? 1 : index;
   }
+  function currentSection(): Section | undefined {
+    const hash = location.hash.slice(1);
+    if (hash === "explore" || hash === "components" || hash === "blocks") return hash;
+  }
+  let section = $state(currentSection());
+  function navigate() {
+    section = currentSection();
+    if (!section) direction = currentDirection();
+    window.scrollTo(0, 0);
+  }
   let direction = $state(currentDirection());
   let palette = $state("Megumi");
   let expression = $state<BlessExpression>("continuity");
@@ -29,6 +41,7 @@
     document.documentElement.dataset.palette = palette.toLowerCase();
   });
   function choose(i: number) {
+    section = undefined;
     direction = i;
     history.replaceState(null, "", "#" + "abc"[i]);
     window.scrollTo(0, 0);
@@ -43,21 +56,26 @@
   }
 </script>
 
-<svelte:window onhashchange={() => choose(currentDirection())} />
+<svelte:window onhashchange={navigate} />
 <div class="page" data-study={direction}>
-  <div class="compare" role="region" aria-label="Homepage direction">
-    {#each studies as name, i}
-      <button aria-pressed={direction === i} onclick={() => choose(i)}>{"ABC"[i]} · {name}</button>
-    {/each}
-  </div>
+  {#if !section}
+    <div class="compare" role="region" aria-label="Homepage direction">
+      {#each studies as name, i}
+        <button aria-pressed={direction === i} onclick={() => choose(i)}>
+          {"ABC"[i]} · {name}
+        </button>
+      {/each}
+    </div>
+  {/if}
   <header>
-    <div class="brand"><img src={logo} width="36" height="36" alt="" />Blessing UI</div>
-    <nav>
-      <a href={docs + "guide/"}>Guide</a><a href={docs + "components/"}>Components</a><a
-        href={docs + "blocks/"}
-      >
-        Blocks
-      </a>
+    <a href="#b" class="brand"><img src={logo} width="36" height="36" alt="" />Blessing UI</a>
+    <nav aria-label="Documentation">
+      <a href={docs + "guide/"}>Guide</a>
+      {#each ["explore", "components", "blocks"] as route}
+        <a href={"#" + route} aria-current={section === route ? "page" : undefined}>
+          {route[0].toUpperCase() + route.slice(1)}
+        </a>
+      {/each}
     </nav>
     <label>
       <span class="dot"></span><select aria-label="Palette" bind:value={palette}>
@@ -65,7 +83,8 @@
       </select>
     </label>
   </header>
-  <main>
+  {#if section}<Catalog {section} {docs} />{/if}
+  <main hidden={!!section}>
     <div class="opening">
       <div class="art"><Coast /></div>
       <section class="intro" aria-label="Introduction">

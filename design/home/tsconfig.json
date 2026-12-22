@@ -1,5 +1,5 @@
 {
   "extends": "../../packages/svelte/tsconfig.json",
   "compilerOptions": { "allowImportingTsExtensions": true, "types": ["node"] },
-  "include": ["*.ts", "*.svelte", "../pilot/env.d.ts"]
+  "include": ["*.ts", "*.svelte"]
 }

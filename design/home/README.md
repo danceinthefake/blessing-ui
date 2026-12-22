@@ -4,7 +4,7 @@
 
 A developer arrives with a problem. A request failed after the work was saved. What should the button do now? Each homepage lets the visitor experience the answer as a writer and a payroll clerk.
 
-Run `node design/home/serve.mjs` from the repository root. The preview uses local Svelte sources. Guide, catalog and installation links lead to published documentation. The installation command installs the published package. Expression controls demonstrate unreleased work.
+Run `node design/home/serve.mjs` from the repository root. The preview uses local Svelte sources. [Experiment 8.2](discover.md) adds local Explore, Components and Blocks routes. Guide and installation links lead to published documentation. The installation command installs the published package. Expression controls demonstrate unreleased work.
 
 | Opening | What leads | Judgment |
 | --- | --- | --- |
