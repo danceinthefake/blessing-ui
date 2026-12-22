@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Playground from "./Playground.svelte";
   import ExcerptGuide from "./ExcerptGuide.svelte";
   import Catalog from "./Catalog.svelte";
   import type { Section } from "./catalog";
@@ -19,9 +20,15 @@
     const index = ["#a", "#b", "#c"].indexOf(location.hash);
     return index < 0 ? 1 : index;
   }
-  function currentSection(): Section | "excerpt" | undefined {
+  function currentSection(): Section | "excerpt" | "playground" | undefined {
     const hash = location.hash.slice(1);
-    if (hash === "excerpt" || hash === "explore" || hash === "components" || hash === "blocks")
+    if (
+      hash === "playground" ||
+      hash === "excerpt" ||
+      hash === "explore" ||
+      hash === "components" ||
+      hash === "blocks"
+    )
       return hash;
   }
   let section = $state(currentSection());
@@ -31,6 +38,12 @@
     window.scrollTo(0, 0);
   }
   let direction = $state(currentDirection());
+  let motion = $state(true);
+  let height = $state("9rem");
+  let reader = $state(true);
+  let passage = $state(0);
+  let expanded = $state([false, false]);
+  let reading = $state<BlessExpression>("continuity");
   let palette = $state("Megumi");
   let expression = $state<BlessExpression>("continuity");
   let topic = $state(0);
@@ -73,7 +86,7 @@
     <a href="#b" class="brand"><img src={logo} width="36" height="36" alt="" />Blessing UI</a>
     <nav aria-label="Documentation">
       <a href={docs + "guide/"}>Guide</a>
-      {#each ["explore", "components", "blocks"] as route}
+      {#each ["explore", "components", "blocks", "playground"] as route}
         <a
           href={"#" + route}
           aria-current={section === route || (section === "excerpt" && route === "components")
@@ -90,7 +103,19 @@
       </select>
     </label>
   </header>
-  {#if section === "excerpt"}<ExcerptGuide />{:else if section}<Catalog {section} {docs} />{/if}
+  {#if section === "excerpt"}<ExcerptGuide
+      bind:topic={passage}
+      bind:expanded
+      bind:expression={reading}
+    />{:else if section === "playground"}<Playground
+      bind:motion
+      bind:height
+      bind:reader
+      bind:topic={passage}
+      bind:expanded
+      bind:expression={reading}
+      bind:palette
+    />{:else if section}<Catalog {section} {docs} />{/if}
   <main hidden={!!section}>
     <div class="opening">
       <div class="art"><Coast /></div>
