@@ -1,0 +1,186 @@
+.guide-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--pink);
+  font-weight: 650;
+}
+.lesson {
+  margin: 0 var(--edge) 80px;
+  overflow-wrap: anywhere;
+}
+.lesson-head,
+.workshop,
+.lesson-step {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 48px;
+  align-items: center;
+  padding: 24px 0 48px;
+}
+.lesson-head {
+  grid-template-columns: 1fr 1fr;
+}
+.lesson-head .scene {
+  height: 212px;
+  overflow: hidden;
+  border-radius: 16px;
+  position: relative;
+}
+.scene svg {
+  height: 100%;
+  width: 100%;
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 72%, white 72% 74%, transparent 74%);
+}
+.lesson h1 {
+  font:
+    800 clamp(3.25rem, 6vw, 6rem)/1.1 Inter,
+    sans-serif;
+  letter-spacing: -0.075em;
+  margin: 12px 0;
+}
+.lesson h1:focus {
+  outline: none;
+}
+.lesson em {
+  color: var(--pink);
+}
+.lesson :is(.brief, .lesson-step, .reference) h2 {
+  font: normal clamp(2rem, 3vw, 3rem)/1.12 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 12px 0 20px;
+}
+.lesson p {
+  max-width: 60ch;
+  line-height: 1.55;
+}
+.lesson p + p {
+  margin-top: 16px;
+}
+.workshop,
+.lesson-step,
+.reference {
+  border-top: 1px solid var(--line);
+  padding-top: 40px;
+}
+.lesson-step {
+  align-items: start;
+}
+.choices,
+.brief label,
+.source > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.choices {
+  margin-bottom: 20px;
+}
+.choices button,
+.brief select {
+  padding: 8px 16px;
+  min-height: 44px;
+  border-radius: 24px;
+  background: #f4f4fa;
+}
+.choices [aria-pressed="true"] {
+  background: #202133;
+  color: white;
+}
+.brief label {
+  margin-top: 24px;
+  gap: 16px;
+}
+.brief select {
+  border: 1px solid #838295;
+  text-transform: capitalize;
+}
+.paper {
+  border-radius: 24px;
+  background: linear-gradient(140deg, #f5f5fb, color-mix(in srgb, var(--pink) 9%, white));
+  padding: 32px;
+  min-width: 0;
+}
+.passage {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.passage p + p {
+  margin-top: 16px;
+}
+.paper [role="status"],
+.lesson .note {
+  font-size: 0.875rem;
+  color: #484755;
+  margin-top: 20px;
+}
+.paper code {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 4px;
+}
+.source {
+  background: #191b30;
+  color: #faf9ff;
+  border-radius: 16px;
+}
+.source > div {
+  justify-content: space-between;
+  border-bottom: 1px solid #56576b;
+  padding: 4px 20px;
+}
+.source button {
+  min-height: 44px;
+}
+.source pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  margin: 0;
+  padding: 20px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.source pre:focus {
+  outline-offset: -4px;
+}
+.reference dl > div {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.reference dd {
+  margin: 0;
+  max-width: 70ch;
+}
+.reference strong {
+  display: block;
+  font-size: 0.875rem;
+}
+@media (max-width: 840px) {
+  .lesson-head,
+  .workshop,
+  .lesson-step,
+  .reference dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .lesson-head .scene {
+    height: 144px;
+  }
+  .paper {
+    padding: 16px;
+  }
+  .reference dl > div {
+    gap: 8px;
+  }
+}

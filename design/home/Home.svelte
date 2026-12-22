@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExcerptGuide from "./ExcerptGuide.svelte";
   import Catalog from "./Catalog.svelte";
   import type { Section } from "./catalog";
   import Coast from "./Coast.svelte";
@@ -18,9 +19,10 @@
     const index = ["#a", "#b", "#c"].indexOf(location.hash);
     return index < 0 ? 1 : index;
   }
-  function currentSection(): Section | undefined {
+  function currentSection(): Section | "excerpt" | undefined {
     const hash = location.hash.slice(1);
-    if (hash === "explore" || hash === "components" || hash === "blocks") return hash;
+    if (hash === "excerpt" || hash === "explore" || hash === "components" || hash === "blocks")
+      return hash;
   }
   let section = $state(currentSection());
   function navigate() {
@@ -72,7 +74,12 @@
     <nav aria-label="Documentation">
       <a href={docs + "guide/"}>Guide</a>
       {#each ["explore", "components", "blocks"] as route}
-        <a href={"#" + route} aria-current={section === route ? "page" : undefined}>
+        <a
+          href={"#" + route}
+          aria-current={section === route || (section === "excerpt" && route === "components")
+            ? "page"
+            : undefined}
+        >
           {route[0].toUpperCase() + route.slice(1)}
         </a>
       {/each}
@@ -83,7 +90,7 @@
       </select>
     </label>
   </header>
-  {#if section}<Catalog {section} {docs} />{/if}
+  {#if section === "excerpt"}<ExcerptGuide />{:else if section}<Catalog {section} {docs} />{/if}
   <main hidden={!!section}>
     <div class="opening">
       <div class="art"><Coast /></div>

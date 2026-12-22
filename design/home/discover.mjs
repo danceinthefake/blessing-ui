@@ -98,7 +98,7 @@ try {
   await page.keyboard.press("Escape");
   await field.fill("Excerpt");
   await first.click();
-  await dialog.getByText(/Guide pending/).waitFor();
+  assert.equal(await dialog.getByRole("link").getAttribute("href"), "#excerpt");
   await page.keyboard.press("Escape");
   await nav("Blocks");
   await button("Next →").click();

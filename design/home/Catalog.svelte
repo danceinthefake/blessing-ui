@@ -87,6 +87,9 @@
             ? "See how components work together in a complete page."
             : count + " components. Find a control and see where it’s used."}
       </p>
+      {#if section === "components"}<a class="guide-link" href="#excerpt">
+          Try the Excerpt guide →
+        </a>{/if}
     </div>
     <div class="landscape"><Coast /></div>
   </div>
@@ -198,7 +201,7 @@
       >
         Open {selected.type === "blocks" ? "block" : "guide"} ↗
       </a>
-    {:else}<p>Guide pending. This component is available in the package source.</p>{/if}
+    {:else}<a class="primary" href="#excerpt">Try the Excerpt guide →</a>{/if}
     {@const connections = related(selected)}
     {#if current && connections.length}
       <h3>{selected.preview ? "Components used" : "Used in these blocks"}</h3>

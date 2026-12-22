@@ -24,6 +24,6 @@ Navigation stays consistent across Expressions. The homepage demo retains Contin
 
 ## Evidence and limits
 
-The [catalog](catalog.ts) reads the documentation groups and each block's metadata. Multiple exports can share one result. The 446 public names map to 440 component entries, including a temporary entry for BlessExcerpt while its guide is pending. There are 48 blocks. The guide links open the published site in a separate tab.
+The [catalog](catalog.ts) reads the documentation groups and each block's metadata. Multiple exports can share one result. The 446 public names map to 440 component entries, including the local [BlessExcerpt guide](learning.md) from Experiment 8.3. There are 48 blocks. The other guide links open the published site in a separate tab.
 
 Run `node design/home/discover.mjs` for export lookup, local file checks, task connections, keyboard navigation, dialog return, pagination and 24 accessibility scans. Run `node design/home/check.mjs` for the 36 homepage cases. These checks do not validate the deployed links or establish how quickly people can find an answer.
