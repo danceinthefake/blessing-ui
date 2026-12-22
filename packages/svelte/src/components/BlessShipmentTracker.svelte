@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessShipmentEvent {
     time: string;
     text: string;
@@ -8,7 +9,7 @@
   const STAGES = ["ordered", "packed", "shipped", "out", "delivered"] as const;
   type Stage = (typeof STAGES)[number];
 
-  export interface BlessShipmentTrackerProps {
+  export interface BlessShipmentTrackerProps extends BlessExpressionOptions {
     stage: number;
     dates?: (string | undefined)[];
     events?: BlessShipmentEvent[];
@@ -32,11 +33,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessShipmentTracker.css";
 
   let {
+    expression,
+    expressionMotion,
     stage,
     dates = [],
     events = [],
@@ -48,6 +53,8 @@
     class: className = "",
     ...rest
   }: BlessShipmentTrackerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessShipmentTracker");
   const text = $derived({
@@ -73,11 +80,9 @@
   class={["bless-ship", problem ? "has-problem" : "", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
-  <ol
-    class="bless-stagger bless-ship__stages"
-    style:--_done={at / (STAGES.length - 1)}
-  >
+  <ol class="bless-stagger bless-ship__stages" style:--_done={at / (STAGES.length - 1)}>
     {#each STAGES as s, i (s)}
       <li
         class={[
@@ -129,7 +134,9 @@
         {#each events as e, i (i)}
           <li>
             <span class="bless-ship__meta">{e.time}</span>
-            <span>{e.text}{#if e.place}{" · "}{e.place}{/if}</span>
+            <span>
+              {e.text}{#if e.place}{" · "}{e.place}{/if}
+            </span>
           </li>
         {/each}
       </ol>

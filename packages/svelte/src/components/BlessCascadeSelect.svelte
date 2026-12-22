@@ -1,9 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessCascadeOption } from "@blessing-ui/core/helpers/cascade";
 
   export type { BlessCascadeOption };
 
-  export interface BlessCascadeSelectProps<T extends string | number = string | number> {
+  export interface BlessCascadeSelectProps<
+    T extends string | number = string | number,
+  > extends BlessExpressionOptions {
     options: BlessCascadeOption<T>[];
     value?: T | undefined;
     placeholder?: string;
@@ -30,6 +33,8 @@
   import "@blessing-ui/core/styles/components/BlessCascadeSelect.css";
 
   let {
+    expression,
+    expressionMotion,
     options,
     value = $bindable<T | undefined>(),
     placeholder = "Select…",
@@ -171,7 +176,14 @@
   });
 </script>
 
-<BlessPopover bind:open placement="bottom-start" class={className} {...rest}>
+<BlessPopover
+  bind:open
+  placement="bottom-start"
+  class={className}
+  {...rest}
+  {expression}
+  {expressionMotion}
+>
   {#snippet anchor()}
     <button
       type="button"

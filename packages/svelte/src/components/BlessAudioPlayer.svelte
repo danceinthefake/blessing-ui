@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessTrack {
     src: string;
     title: string;
@@ -10,7 +11,7 @@
     seek: string;
   }
 
-  export interface BlessAudioPlayerProps {
+  export interface BlessAudioPlayerProps extends BlessExpressionOptions {
     tracks: BlessTrack[];
     color?: "text" | "accent" | "danger";
     /** index of the current track */
@@ -29,6 +30,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
@@ -36,6 +39,8 @@
   import "@blessing-ui/core/styles/components/BlessAudioPlayer.css";
 
   let {
+    expression,
+    expressionMotion,
     tracks,
     color = "accent",
     value = $bindable(0),
@@ -48,6 +53,8 @@
     onended,
     ...rest
   }: BlessAudioPlayerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAudioPlayer");
   const text = $derived<BlessAudioPlayerLabels>({
@@ -172,7 +179,11 @@
   });
 </script>
 
-<div class={["bless-audio", `bless-audio--${color}`, className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-audio", `bless-audio--${color}`, className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <audio
     bind:this={audio}
     src={current?.src}

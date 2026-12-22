@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessResizableProps {
+  export interface BlessResizableProps extends BlessExpressionOptions {
     direction?: "horizontal" | "vertical";
     /** first pane size in % */
     min?: number;
@@ -20,10 +21,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import "@blessing-ui/core/styles/components/BlessResizable.css";
 
   let {
+    expression,
+    expressionMotion,
     direction = "horizontal",
     min = 10,
     max = 90,
@@ -37,6 +42,8 @@
     b,
     ...rest
   }: BlessResizableProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   let root = $state<HTMLElement | undefined>();
   let dragging = $state(false);
@@ -99,6 +106,7 @@
     .join(" ")}
   style={mergedStyle}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-resizable__pane bless-resizable__pane--a">{@render a?.()}</div>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (a focusable separator is a widget in ARIA; arrow keys resize the panes) -->

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCoupon {
     code: string;
     saving?: string;
@@ -11,7 +12,7 @@
     applied: (code: string) => string;
   }
 
-  export interface BlessCouponInputProps {
+  export interface BlessCouponInputProps extends BlessExpressionOptions {
     applied?: BlessCoupon;
     error?: string;
     loading?: boolean;
@@ -25,6 +26,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -33,6 +36,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     applied,
     error,
     loading = false,
@@ -43,6 +48,8 @@
     onremove,
     ...rest
   }: BlessCouponInputProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCouponInput");
   const text = $derived<BlessCouponInputLabels>({
@@ -74,7 +81,7 @@
   }
 </script>
 
-<div class={["bless-coupon", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-coupon", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   {#if applied}
     <div class="bless-coupon__chip">
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">

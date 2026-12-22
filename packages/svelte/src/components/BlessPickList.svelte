@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessOption } from "@blessing-ui/core/helpers/select";
 
   export interface BlessPickListLabels {
@@ -9,7 +10,9 @@
     moved: (count: number, to: string) => string;
   }
 
-  export interface BlessPickListProps<T extends string | number = string | number> {
+  export interface BlessPickListProps<
+    T extends string | number = string | number,
+  > extends BlessExpressionOptions {
     rows?: number;
     labels?: Partial<BlessPickListLabels>;
     source?: BlessOption<T>[];
@@ -20,6 +23,8 @@
 </script>
 
 <script lang="ts" generics="T extends string | number = string | number">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -28,6 +33,8 @@
   import "@blessing-ui/core/styles/components/BlessPickList.css";
 
   let {
+    expression,
+    expressionMotion,
     rows = 6,
     labels,
     source = $bindable<BlessOption<T>[]>([]),
@@ -35,6 +42,8 @@
     class: className = "",
     ...rest
   }: BlessPickListProps<T> = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPickList");
   const text = $derived<BlessPickListLabels>({
@@ -73,22 +82,59 @@
   }
 </script>
 
-<div bind:this={root} class={["bless-picklist", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  bind:this={root}
+  class={["bless-picklist", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-picklist__col">
     <span class="bless-picklist__title">{text.source} · {source.length}</span>
     <BlessListbox bind:value={pickS} options={source} multiple {rows} label={text.source} />
   </div>
   <div class="bless-picklist__btns">
-    <BlessButton size="sm" variant="outline" disabled={!pickS.length} aria-label={text.moveSelected(text.target)} onclick={() => transfer("source", pickS)}>
+    <BlessButton
+      size="sm"
+      variant="outline"
+      disabled={!pickS.length}
+      aria-label={text.moveSelected(text.target)}
+      onclick={() => transfer("source", pickS)}
+    >
       <span class="bless-picklist__arrow" aria-hidden="true">›</span>
     </BlessButton>
-    <BlessButton size="sm" variant="outline" disabled={!source.length} aria-label={text.moveAll(text.target)} onclick={() => transfer("source", source.map((o) => o.value))}>
+    <BlessButton
+      size="sm"
+      variant="outline"
+      disabled={!source.length}
+      aria-label={text.moveAll(text.target)}
+      onclick={() =>
+        transfer(
+          "source",
+          source.map((o) => o.value),
+        )}
+    >
       <span class="bless-picklist__arrow" aria-hidden="true">»</span>
     </BlessButton>
-    <BlessButton size="sm" variant="outline" disabled={!pickT.length} aria-label={text.moveSelected(text.source)} onclick={() => transfer("target", pickT)}>
+    <BlessButton
+      size="sm"
+      variant="outline"
+      disabled={!pickT.length}
+      aria-label={text.moveSelected(text.source)}
+      onclick={() => transfer("target", pickT)}
+    >
       <span class="bless-picklist__arrow" aria-hidden="true">‹</span>
     </BlessButton>
-    <BlessButton size="sm" variant="outline" disabled={!target.length} aria-label={text.moveAll(text.source)} onclick={() => transfer("target", target.map((o) => o.value))}>
+    <BlessButton
+      size="sm"
+      variant="outline"
+      disabled={!target.length}
+      aria-label={text.moveAll(text.source)}
+      onclick={() =>
+        transfer(
+          "target",
+          target.map((o) => o.value),
+        )}
+    >
       <span class="bless-picklist__arrow" aria-hidden="true">«</span>
     </BlessButton>
   </div>

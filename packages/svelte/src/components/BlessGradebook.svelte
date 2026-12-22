@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessGradeTask {
     id: string;
     title: string;
@@ -20,7 +21,7 @@
     outOf: (max: number) => string;
   }
 
-  export interface BlessGradebookProps {
+  export interface BlessGradebookProps extends BlessExpressionOptions {
     students: { id: string; name: string }[];
     assignments: BlessGradeTask[];
     value?: BlessScores;
@@ -37,11 +38,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessGradebook.css";
 
   let {
+    expression,
+    expressionMotion,
     students,
     assignments,
     value = $bindable<BlessScores>({}),
@@ -53,6 +58,8 @@
     class: className = "",
     ...rest
   }: BlessGradebookProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessGradebook");
   const text = $derived<BlessGradebookLabels>({
@@ -88,9 +95,7 @@
 
   const columns = $derived(
     assignments.map((t) => {
-      const got = students
-        .map((s) => get(s.id, t.id))
-        .filter((v): v is number => v != null);
+      const got = students.map((s) => get(s.id, t.id)).filter((v): v is number => v != null);
       return got.length ? got.reduce((a, b) => a + b, 0) / got.length / max(t) : undefined;
     }),
   );
@@ -110,6 +115,7 @@
   role="group"
   aria-label={text.caption}
   {...rest}
+  {...expressionFrame()}
 >
   <table>
     <caption class="bless-sr">
@@ -150,10 +156,12 @@
               {/if}
             </td>
           {/each}
-          <td class={["is-num", "bless-grades__avg", r.low ? "is-low" : ""].filter(Boolean).join(" ")}>
-            {#if r.low}<span aria-hidden="true">{"▼ "}</span>{/if}{pctFmt.format(r.avg)}{#if r.low}<span
-                class="bless-sr">, {text.low}</span
-              >{/if}
+          <td
+            class={["is-num", "bless-grades__avg", r.low ? "is-low" : ""].filter(Boolean).join(" ")}
+          >
+            {#if r.low}<span aria-hidden="true">{"▼ "}</span>{/if}{pctFmt.format(
+              r.avg,
+            )}{#if r.low}<span class="bless-sr">, {text.low}</span>{/if}
           </td>
         </tr>
       {/each}

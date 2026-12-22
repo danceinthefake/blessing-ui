@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessClockZone {
     /** the IANA name, for example `Asia/Jakarta` */
     zone: string;
@@ -6,7 +7,7 @@
     label?: string;
   }
 
-  export interface BlessWorldClockProps {
+  export interface BlessWorldClockProps extends BlessExpressionOptions {
     zones: (BlessClockZone | string)[];
     /** language of the times and the day words, for example `id`. Default: English. */
     locale?: string;
@@ -22,9 +23,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessWorldClock.css";
 
   let {
+    expression,
+    expressionMotion,
     zones,
     locale = "en",
     hour12,
@@ -33,6 +38,8 @@
     class: className = "",
     ...rest
   }: BlessWorldClockProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   // the server and the browser disagree on "now", so the clocks start after mount, or at once with a fixed `now`
   let ms = $state<number | undefined>(undefined);
@@ -103,7 +110,11 @@
   });
 </script>
 
-<ul class={["bless-stagger", "bless-clock", className].filter(Boolean).join(" ")} {...rest}>
+<ul
+  class={["bless-stagger", "bless-clock", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#each clocks as c (c.zone)}
     <li class={["bless-clock__zone", c.night ? "is-night" : ""].filter(Boolean).join(" ")}>
       <span class="bless-clock__name">{c.name}</span>

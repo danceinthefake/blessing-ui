@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { FormulaError, FormulaFns } from "@blessing-ui/core/utils/formula";
 
   export interface BlessFormulaVariable {
@@ -8,7 +9,10 @@
     value: number;
   }
 
-  export type { FormulaError as BlessFormulaError, FormulaFns } from "@blessing-ui/core/utils/formula";
+  export type {
+    FormulaError as BlessFormulaError,
+    FormulaFns,
+  } from "@blessing-ui/core/utils/formula";
 
   export interface BlessFormulaLabels {
     insert: string;
@@ -17,7 +21,7 @@
     use: (name: string) => string;
   }
 
-  export interface BlessFormulaProps {
+  export interface BlessFormulaProps extends BlessExpressionOptions {
     value?: string;
     variables?: BlessFormulaVariable[];
     /** extra functions: `{ vat: (x) => x * 0.11 }` */
@@ -34,12 +38,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { evaluate, usedNames } from "@blessing-ui/core/utils/formula";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessFormula.css";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable(""),
     variables = [],
     functions,
@@ -52,6 +60,8 @@
     class: className = "",
     ...rest
   }: BlessFormulaProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessFormula");
   const text = $derived<BlessFormulaLabels>({
@@ -128,6 +138,7 @@
 <div
   class={["bless-formula", error ? "bless-formula--bad" : "", className].filter(Boolean).join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <label class="bless-formula__label" for={`${id}-in`}>{label}</label>
   <input
@@ -164,11 +175,7 @@
     {#if error}
       <span class="bless-formula__error">{text.error(error)}</span>
       {#if error.suggestion}
-        <button
-          type="button"
-          class="bless-formula__fix"
-          onclick={() => applySuggestion(error)}
-        >
+        <button type="button" class="bless-formula__fix" onclick={() => applySuggestion(error)}>
           {text.use(error.suggestion)}
         </button>
       {/if}

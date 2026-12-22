@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAlert,
     BlessButton,
@@ -22,6 +23,9 @@
   import { mockCalendarApi } from "./api";
   import { describe, hhmm, type CalEvent } from "./domain";
   import { useCalendar } from "./useCalendar.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const today = "2026-11-22";
   const calendar = useCalendar(mockCalendarApi, today, "Asia/Jakarta");

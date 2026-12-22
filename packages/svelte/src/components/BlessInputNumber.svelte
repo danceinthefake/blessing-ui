@@ -1,10 +1,11 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessInputNumberLabels {
     decrease: string;
     increase: string;
   }
 
-  export interface BlessInputNumberProps {
+  export interface BlessInputNumberProps extends BlessExpressionOptions {
     id?: string;
     /** submitted with the form as the plain number, not the formatted text */
     name?: string;
@@ -32,11 +33,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessInputNumber.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     name,
     value = $bindable<number | null>(null),
@@ -59,6 +64,8 @@
     ...rest
   }: BlessInputNumberProps = $props();
 
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
+
   const pack = useLabelPack("BlessInputNumber");
   const text = $derived<BlessInputNumberLabels>({
     decrease: "Decrease",
@@ -79,9 +86,7 @@
       ".",
   );
   const plain = (v: number | null) => (v == null ? "" : String(v).replace(".", dec));
-  const shown = $derived(
-    value == null ? "" : format ? fmt.format(value) : plain(value),
-  );
+  const shown = $derived(value == null ? "" : format ? fmt.format(value) : plain(value));
   const valuetext = $derived(
     value == null
       ? undefined
@@ -95,9 +100,7 @@
 
   function clamp(v: number) {
     const base = min ?? 0;
-    const snapped = Number(
-      (base + Math.round((v - base) / step) * step).toFixed(decimals),
-    );
+    const snapped = Number((base + Math.round((v - base) / step) * step).toFixed(decimals));
     return Math.min(max ?? Infinity, Math.max(min ?? -Infinity, snapped));
   }
 
@@ -136,10 +139,9 @@
   }
 
   function onKey(e: KeyboardEvent) {
-    const by = ({ ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 } as Record<
-      string,
-      number
-    >)[e.key];
+    const by = ({ ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 } as Record<string, number>)[
+      e.key
+    ];
     const to = e.key === "Home" ? min : e.key === "End" ? max : undefined;
     if (by) nudge(by);
     else if (to != null) {
@@ -161,6 +163,7 @@
   ]
     .filter(Boolean)
     .join(" ")}
+  {...expressionFrame()}
 >
   {#if buttons}
     <button

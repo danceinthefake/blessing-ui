@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessSeat {
     id: string;
     /** the number on the seat; default: its place in the row, from 1 */
@@ -30,7 +31,7 @@
     summary: (count: number, total: string) => string;
   }
 
-  export interface BlessSeatPickerProps {
+  export interface BlessSeatPickerProps extends BlessExpressionOptions {
     rows: BlessSeatRow[];
     zones?: BlessSeatZone[];
     /** the most seats in one order; 0 has no limit */
@@ -47,6 +48,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { chartColor } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -54,6 +57,8 @@
   import "@blessing-ui/core/styles/components/BlessSeatPicker.css";
 
   let {
+    expression,
+    expressionMotion,
     rows,
     zones = [],
     max = 0,
@@ -65,6 +70,8 @@
     class: className = "",
     ...rest
   }: BlessSeatPickerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSeatPicker");
   const text = $derived<BlessSeatPickerLabels>({
@@ -175,7 +182,7 @@
   }
 </script>
 
-<div class={["bless-seats", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-seats", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <div class="bless-seats__stage" aria-hidden="true">{text.stage}</div>
   <div bind:this={map} class="bless-seats__map" role="group" aria-label={text.stage}>
     {#each rows as r, ri (r.label)}
@@ -187,11 +194,7 @@
             {@const textLabel = seatLabel(r, s, ci)}
             <button
               type="button"
-              class={[
-                "bless-seats__seat",
-                s.taken ? "is-taken" : "",
-                chosen ? "is-chosen" : "",
-              ]
+              class={["bless-seats__seat", s.taken ? "is-taken" : "", chosen ? "is-chosen" : ""]
                 .filter(Boolean)
                 .join(" ")}
               style={`--_c:${color(s)}`}

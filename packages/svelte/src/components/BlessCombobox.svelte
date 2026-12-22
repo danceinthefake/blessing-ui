@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { BlessOption } from "@blessing-ui/core/helpers/select";
 
@@ -9,7 +10,9 @@
     create: (name: string) => string;
   }
 
-  export interface BlessComboboxProps<T extends string | number = string | number> {
+  export interface BlessComboboxProps<
+    T extends string | number = string | number,
+  > extends BlessExpressionOptions {
     id?: string;
     options: BlessOption<T>[];
     value?: T | T[] | undefined;
@@ -35,6 +38,8 @@
 </script>
 
 <script lang="ts" generics="T extends string | number = string | number">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
@@ -45,6 +50,8 @@
   import "@blessing-ui/core/styles/components/BlessCombobox.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     options,
     value = $bindable<T | T[] | undefined>(),
@@ -64,6 +71,8 @@
     option,
     ...rest
   }: BlessComboboxProps<T> = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCombobox");
   const text = $derived<BlessComboboxLabels>({
@@ -92,9 +101,7 @@
     { placement: "bottom-start", offset: 4 },
   );
 
-  const selected = $derived<T[]>(
-    Array.isArray(value) ? value : value === undefined ? [] : [value],
-  );
+  const selected = $derived<T[]>(Array.isArray(value) ? value : value === undefined ? [] : [value]);
   const labelOf = (v: T) => options.find((o) => o.value === v)?.label ?? String(v);
   const filtered = $derived.by(() => {
     const q = query.trim().toLowerCase();
@@ -103,8 +110,8 @@
   const canCreate = $derived(
     Boolean(
       creatable &&
-        query.trim() &&
-        !options.some((o) => o.label.toLowerCase() === query.trim().toLowerCase()),
+      query.trim() &&
+      !options.some((o) => o.label.toLowerCase() === query.trim().toLowerCase()),
     ),
   );
   const activeId = $derived(
@@ -231,6 +238,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   <div bind:this={anchor} class="bless-combobox__field bless-lean--field" onclick={onFieldClick}>

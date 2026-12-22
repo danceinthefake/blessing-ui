@@ -71,6 +71,17 @@ import BlessFunnel from "./BlessFunnel.svelte";
 import BlessGantt from "./BlessGantt.svelte";
 import BlessGauge from "./BlessGauge.svelte";
 import BlessMeterGroup from "./BlessMeterGroup.svelte";
+import BlessEmpty from "./BlessEmpty.svelte";
+import BlessToggle from "./BlessToggle.svelte";
+import BlessStack from "./BlessStack.svelte";
+import BlessBanner from "./BlessBanner.svelte";
+import BlessAccordion from "./BlessAccordion.svelte";
+import BlessAccordionItem from "./BlessAccordionItem.svelte";
+import BlessSkeleton from "./BlessSkeleton.svelte";
+import BlessText from "./BlessText.svelte";
+import BlessBadge from "./BlessBadge.svelte";
+import BlessSkew from "./BlessSkew.svelte";
+import BlessPasswordInput from "./BlessPasswordInput.svelte";
 import BlessCard from "./BlessCard.svelte";
 
 describe("Expression choices", () => {
@@ -176,6 +187,17 @@ describe("Expression choices", () => {
     BlessGantt: () => render(BlessGantt, { props: { ...props, tasks: [] } }),
     BlessGauge: () => render(BlessGauge, { props: { ...props, value: 5 } }),
     BlessMeterGroup: () => render(BlessMeterGroup, { props: { ...props, segments: [] } }),
+    BlessEmpty: () => render(BlessEmpty, { props }),
+    BlessToggle: () => render(BlessToggle, { props }),
+    BlessStack: () => render(BlessStack, { props }),
+    BlessBanner: () => render(BlessBanner, { props }),
+    BlessAccordion: () => render(BlessAccordion, { props }),
+    BlessAccordionItem: () => render(BlessAccordionItem, { props }),
+    BlessSkeleton: () => render(BlessSkeleton, { props }),
+    BlessText: () => render(BlessText, { props }),
+    BlessBadge: () => render(BlessBadge, { props }),
+    BlessSkew: () => render(BlessSkew, { props }),
+    BlessPasswordInput: () => render(BlessPasswordInput, { props }),
     BlessCard: () => render(BlessCard, { props }),
     BlessButton: () => render(BlessButton, { props }),
     BlessAlert: () => render(BlessAlert, { props }),

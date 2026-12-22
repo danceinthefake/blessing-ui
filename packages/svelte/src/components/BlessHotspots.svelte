@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessHotspot {
@@ -8,7 +9,9 @@
     label: string;
   }
 
-  export interface BlessHotspotsProps<S extends BlessHotspot = BlessHotspot> {
+  export interface BlessHotspotsProps<
+    S extends BlessHotspot = BlessHotspot,
+  > extends BlessExpressionOptions {
     src?: string;
     alt?: string;
     editable?: boolean;
@@ -25,10 +28,14 @@
 </script>
 
 <script lang="ts" generics="S extends BlessHotspot = BlessHotspot">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import BlessPopover from "./BlessPopover.svelte";
   import "@blessing-ui/core/styles/components/BlessHotspots.css";
 
   let {
+    expression,
+    expressionMotion,
     src,
     alt = "",
     editable = false,
@@ -42,6 +49,8 @@
     spot: spotSnippet,
     ...rest
   }: BlessHotspotsProps<S> = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   let stage = $state<HTMLElement | undefined>();
   let swallow = false;
@@ -125,15 +134,12 @@
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
   bind:this={stage}
-  class={[
-    "bless-hotspots",
-    editable ? "bless-hotspots--edit" : "",
-    className,
-  ]
+  class={["bless-hotspots", editable ? "bless-hotspots--edit" : "", className]
     .filter(Boolean)
     .join(" ")}
   onclick={addAt}
   {...rest}
+  {...expressionFrame()}
 >
   {#if children}
     {@render children()}
@@ -141,12 +147,7 @@
     <img {src} {alt} class="bless-hotspots__img" draggable="false" />
   {/if}
   {#each spots as s, i (s.id)}
-    <span
-      class="bless-hotspots__spot"
-      style:left={`${s.x}%`}
-      style:top={`${s.y}%`}
-      onclick={eat}
-    >
+    <span class="bless-hotspots__spot" style:left={`${s.x}%`} style:top={`${s.y}%`} onclick={eat}>
       <BlessPopover
         arrow
         {placement}
@@ -156,10 +157,7 @@
         {#snippet anchor()}
           <button
             type="button"
-            class={[
-              "bless-hotspots__pin",
-              active === s.id ? "bless-hotspots__pin--on" : "",
-            ]
+            class={["bless-hotspots__pin", active === s.id ? "bless-hotspots__pin--on" : ""]
               .filter(Boolean)
               .join(" ")}
             aria-label={`${i + 1}. ${s.label}`}

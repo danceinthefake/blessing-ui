@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessRelativeTimeProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessRelativeTimeProps extends BlessExpressionOptions {
     /** a Date, a timestamp in ms, or a date string */
     value: Date | number | string;
     /** language of the words, for example `de`. Default: English until you choose. */
@@ -18,9 +19,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { refreshEvery, relativeParts, toDate } from "@blessing-ui/core/helpers/relativeTime";
 
   let {
+    expression,
+    expressionMotion,
     value,
     locale,
     numeric = "auto",
@@ -30,6 +35,8 @@
     class: className = "",
     ...rest
   }: BlessRelativeTimeProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   let tick = $state(0);
   let mounted = $state(false);
@@ -94,5 +101,8 @@
     datetime={date.toISOString()}
     title={mounted ? full : undefined}
     {...rest}
-  >{mounted || now !== undefined ? relative : absolute}</time>
+    {...expressionFrame()}
+  >
+    {mounted || now !== undefined ? relative : absolute}
+  </time>
 {/if}

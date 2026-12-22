@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessContact {
     id: string;
     name: string;
@@ -16,7 +17,7 @@
     remove: string;
   }
 
-  export interface BlessContactPickerProps {
+  export interface BlessContactPickerProps extends BlessExpressionOptions {
     contacts: BlessContact[];
     recent?: string[];
     multiple?: boolean;
@@ -28,12 +29,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessChip from "./BlessChip.svelte";
   import "@blessing-ui/core/styles/components/BlessContactPicker.css";
 
   let {
+    expression,
+    expressionMotion,
     contacts,
     recent = [],
     multiple = true,
@@ -42,6 +47,8 @@
     class: className = "",
     ...rest
   }: BlessContactPickerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessContactPicker");
   const text = $derived<BlessContactPickerLabels>({
@@ -66,9 +73,7 @@
       const hits = contacts.filter((c) => `${c.name} ${c.detail ?? ""}`.toLowerCase().includes(q));
       return [{ key: "hits", title: "", list: hits }];
     }
-    const recentList = recent
-      .map((id) => byId.get(id))
-      .filter((c): c is BlessContact => !!c);
+    const recentList = recent.map((id) => byId.get(id)).filter((c): c is BlessContact => !!c);
     const restList = [...contacts].sort((a, b) => a.name.localeCompare(b.name));
     return [
       ...(recentList.length ? [{ key: "recent", title: text.recent, list: recentList }] : []),
@@ -87,7 +92,13 @@
   }
 </script>
 
-<div class={["bless-contacts", className].filter(Boolean).join(" ")} role="group" aria-label={text.title} {...rest}>
+<div
+  class={["bless-contacts", className].filter(Boolean).join(" ")}
+  role="group"
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if chosen.length}
     <div class="bless-contacts__chosen" aria-label={text.chosen} role="group">
       {#each chosen as id (id)}

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCommit {
     sha: string;
     /** the first line of the message */
@@ -18,7 +19,7 @@
     copied: string;
   }
 
-  export interface BlessCommitListProps {
+  export interface BlessCommitListProps extends BlessExpressionOptions {
     commits: BlessCommit[];
     locale?: string;
     /** an IANA time zone for the days; set it when you render on a server */
@@ -30,6 +31,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessCopyButton from "./BlessCopyButton.svelte";
@@ -37,6 +40,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     commits,
     locale = "en",
     timeZone,
@@ -44,6 +49,8 @@
     class: className = "",
     ...rest
   }: BlessCommitListProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCommitList");
   const text = $derived<BlessCommitListLabels>({
@@ -70,7 +77,11 @@
   const num = $derived(new Intl.NumberFormat(locale));
 </script>
 
-<div class={["bless-commits", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-commits", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#each days as [day, list] (day)}
     <section aria-label={text.day(day)}>
       <div class="bless-commits__day" aria-hidden="true">{text.day(day)}</div>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessArticleSection {
     title: string;
     body: string;
@@ -15,7 +16,7 @@
     related: string;
   }
 
-  export interface BlessKnowledgeArticleProps {
+  export interface BlessKnowledgeArticleProps extends BlessExpressionOptions {
     title: string;
     updated?: string;
     sections: BlessArticleSection[];
@@ -28,11 +29,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessToc from "./BlessToc.svelte";
   import "@blessing-ui/core/styles/components/BlessKnowledgeArticle.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     updated,
     sections,
@@ -42,6 +47,8 @@
     class: className = "",
     ...rest
   }: BlessKnowledgeArticleProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessKnowledgeArticle");
   const text = $derived<BlessKnowledgeArticleLabels>({
@@ -77,7 +84,7 @@
   }
 </script>
 
-<article class={["bless-kb", className].filter(Boolean).join(" ")} {...rest}>
+<article class={["bless-kb", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <header class="bless-kb__head">
     <h2 class="bless-kb__title">{title}</h2>
     <div class="bless-kb__meta">

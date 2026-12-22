@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessResumeItem {
     id: string;
     title: string;
@@ -19,7 +20,7 @@
     remove: (title: string) => string;
   }
 
-  export interface BlessContinueWatchingProps {
+  export interface BlessContinueWatchingProps extends BlessExpressionOptions {
     items: BlessResumeItem[];
     labels?: Partial<BlessContinueWatchingLabels>;
     class?: string;
@@ -29,16 +30,22 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessContinueWatching.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     labels,
     class: className = "",
     onremove,
     ...rest
   }: BlessContinueWatchingProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessContinueWatching");
   const text = $derived<BlessContinueWatchingLabels>({
@@ -64,6 +71,7 @@
     class={["bless-resume", className].filter(Boolean).join(" ")}
     aria-labelledby="{uid}-title"
     {...rest}
+    {...expressionFrame()}
   >
     <h3 id="{uid}-title" class="bless-resume__title">{text.title}</h3>
     <ul class="bless-stagger bless-resume__list">
@@ -77,8 +85,10 @@
               </span>
             </span>
             <span class="bless-resume__name">{i.title}</span>{" "}{#if i.subtitle}<span
-                class="bless-resume__sub">{i.subtitle}</span
-              >{" "}{/if}<span class="bless-resume__left">{where(i)}</span>
+                class="bless-resume__sub"
+              >
+                {i.subtitle}
+              </span>{" "}{/if}<span class="bless-resume__left">{where(i)}</span>
           </a>
           <button
             type="button"

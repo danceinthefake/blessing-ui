@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessKbdProps {
+  export interface BlessKbdProps extends BlessExpressionOptions {
     /** keys joined with + ; children wins if present */
     keys?: string[];
     class?: string;
@@ -11,12 +12,23 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessKbd.css";
 
-  let { keys, class: className = "", children, ...rest }: BlessKbdProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    keys,
+    class: className = "",
+    children,
+    ...rest
+  }: BlessKbdProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 </script>
 
-<kbd class={["bless-kbd", className].filter(Boolean).join(" ")} {...rest}>
+<kbd class={["bless-kbd", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   {#if keys?.length}
     {#each keys as k, i (k)}
       <kbd class="bless-kbd__key"><span>{k}</span></kbd>

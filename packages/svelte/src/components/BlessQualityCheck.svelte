@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessQualityItem {
     id: string;
     label: string;
@@ -23,7 +24,7 @@
     submit: string;
   }
 
-  export interface BlessQualityCheckProps {
+  export interface BlessQualityCheckProps extends BlessExpressionOptions {
     items: BlessQualityItem[];
     value?: BlessQualityResult;
     locale?: string;
@@ -51,11 +52,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessQualityCheck.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     value = $bindable<BlessQualityResult>({}),
     locale = "en",
@@ -65,6 +70,8 @@
     class: className = "",
     ...rest
   }: BlessQualityCheckProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessQualityCheck");
   const text = $derived<BlessQualityCheckLabels>({
@@ -124,6 +131,7 @@
   aria-label={text.title}
   onsubmit={handleSubmit}
   {...rest}
+  {...expressionFrame()}
 >
   <p class="bless-quality__summary" role="status">
     {text.summary(passed, done, items.length)}{#if complete}
@@ -160,18 +168,15 @@
               </span>
             {/if}
           {:else}
-            <div
-              class="bless-quality__toggle"
-              role="radiogroup"
-              aria-labelledby={`${uid}-${i.id}`}
-            >
+            <div class="bless-quality__toggle" role="radiogroup" aria-labelledby={`${uid}-${i.id}`}>
               <label class="is-pass">
                 <input
                   type="radio"
                   name={`${uid}-${i.id}-r`}
                   checked={value[i.id]?.pass === true}
                   onchange={() => set(i.id, { pass: true })}
-                /><span aria-hidden="true">✓</span> {text.pass}
+                /><span aria-hidden="true">✓</span>
+                {text.pass}
               </label>
               <label class="is-fail">
                 <input
@@ -179,7 +184,8 @@
                   name={`${uid}-${i.id}-r`}
                   checked={value[i.id]?.pass === false}
                   onchange={() => set(i.id, { pass: false })}
-                /><span aria-hidden="true">✕</span> {text.fail}
+                /><span aria-hidden="true">✕</span>
+                {text.fail}
               </label>
             </div>
           {/if}

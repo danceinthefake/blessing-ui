@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessDowntimeReason {
     id: string;
     label: string;
@@ -16,7 +17,7 @@
     save: string;
   }
 
-  export interface BlessDowntimePickerProps {
+  export interface BlessDowntimePickerProps extends BlessExpressionOptions {
     reasons: BlessDowntimeReason[];
     /** the selected reason id */
     value?: string;
@@ -30,11 +31,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessDowntimePicker.css";
 
   let {
+    expression,
+    expressionMotion,
     reasons,
     value = $bindable<string | undefined>(undefined),
     machine,
@@ -43,6 +48,8 @@
     onsave,
     ...rest
   }: BlessDowntimePickerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessDowntimePicker");
   const uid = $props.id();
@@ -88,6 +95,7 @@
   aria-labelledby={`${uid}-title`}
   onsubmit={save}
   {...rest}
+  {...expressionFrame()}
 >
   <p id={`${uid}-title`} class="bless-downtime__title">{text.title(machine ?? "")}</p>
   {#each groups as g (g.key)}

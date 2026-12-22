@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessRangePreset {
     label: string;
     range: [string, string];
@@ -36,7 +37,7 @@
     none: string;
   }
 
-  export interface BlessPresetRangeProps {
+  export interface BlessPresetRangeProps extends BlessExpressionOptions {
     presets?: BlessRangePreset[];
     today?: string;
     locale?: string;
@@ -50,11 +51,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessCalendar from "./BlessCalendar.svelte";
   import "@blessing-ui/core/styles/components/BlessPresetRange.css";
 
   let {
+    expression,
+    expressionMotion,
     presets: presetsProp,
     today: todayProp,
     locale = "en",
@@ -65,6 +70,8 @@
     class: className = "",
     ...rest
   }: BlessPresetRangeProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPresetRange");
   const text = $derived<BlessPresetRangeLabels & Record<string, string>>({
@@ -118,7 +125,11 @@
   }
 </script>
 
-<div class={["bless-presetrange", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-presetrange", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-presetrange__presets" role="group" aria-label={text.presets}>
     {#each list as p (p.label)}
       <button
@@ -134,7 +145,14 @@
   <div class="bless-presetrange__main">
     <p class="bless-presetrange__summary" role="status">{summary}</p>
     {#key month}
-      <BlessCalendar bind:value range {month} {locale} {weekStart} onchange={() => onchange?.(value)} />
+      <BlessCalendar
+        bind:value
+        range
+        {month}
+        {locale}
+        {weekStart}
+        onchange={() => onchange?.(value)}
+      />
     {/key}
   </div>
 </div>

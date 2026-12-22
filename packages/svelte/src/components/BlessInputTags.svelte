@@ -1,10 +1,11 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessInputTagsLabels {
     added: (tags: string) => string;
     removed: (tag: string) => string;
   }
 
-  export interface BlessInputTagsProps {
+  export interface BlessInputTagsProps extends BlessExpressionOptions {
     id?: string;
     value?: string[];
     placeholder?: string;
@@ -27,6 +28,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -35,6 +38,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     value = $bindable<string[]>([]),
     placeholder,
@@ -51,6 +56,8 @@
     onchange,
     ...rest
   }: BlessInputTagsProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessInputTags");
   const labelText = $derived<BlessInputTagsLabels>({
@@ -72,9 +79,7 @@
   const isInvalid = $derived(Boolean(invalid || fs.invalid));
 
   const split = (v: string) =>
-    chars.length
-      ? v.split(new RegExp(`[${chars.join("").replace(/[\]\\^-]/g, "\\$&")}]`))
-      : [v];
+    chars.length ? v.split(new RegExp(`[${chars.join("").replace(/[\]\\^-]/g, "\\$&")}]`)) : [v];
 
   function add(text = draft) {
     const next = [...value];
@@ -116,7 +121,6 @@
   }
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
   class={[
     "bless-tags",
@@ -128,6 +132,7 @@
     .filter(Boolean)
     .join(" ")}
   onclick={() => inputEl?.focus()}
+  {...expressionFrame()}
 >
   {#if value.length}
     <ul class="bless-tags__list" role="list">

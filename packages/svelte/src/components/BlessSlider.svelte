@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessSliderProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessSliderProps extends BlessExpressionOptions {
     id?: string;
     min?: number;
     max?: number;
@@ -18,10 +19,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessSlider.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     min = 0,
     max = 100,
@@ -37,20 +42,23 @@
     ...rest
   }: BlessSliderProps = $props();
 
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
+
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
   const fs = useFieldState();
   const invalidNow = $derived(invalid || fs.invalid);
-  const describedby = $derived(
-    joinIds(fs.describedby, ariaDescribedby),
-  );
+  const describedby = $derived(joinIds(fs.describedby, ariaDescribedby));
   const pct = $derived(((value - min) / (max - min || 1)) * 100);
   const display = $derived((format ?? String)(value));
 </script>
 
 <div
-  class={["bless-slider", disabled ? "bless-slider--disabled" : "", className].filter(Boolean).join(" ")}
+  class={["bless-slider", disabled ? "bless-slider--disabled" : "", className]
+    .filter(Boolean)
+    .join(" ")}
   style:--_p="{pct}%"
+  {...expressionFrame()}
 >
   {#if label || showValue}
     <div class="bless-slider__head">

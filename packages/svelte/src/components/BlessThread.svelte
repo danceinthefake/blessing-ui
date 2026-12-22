@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessThreadComment {
@@ -12,7 +13,7 @@
     collapsed?: boolean;
   }
 
-  export interface BlessThreadProps {
+  export interface BlessThreadProps extends BlessExpressionOptions {
     comments: BlessThreadComment[];
     maxDepth?: number;
     depth?: number;
@@ -26,12 +27,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessMessage from "./BlessMessage.svelte";
   import BlessThread from "./BlessThread.svelte";
   import "@blessing-ui/core/styles/components/BlessThread.css";
 
   let {
+    expression,
+    expressionMotion,
     comments,
     maxDepth = 3,
     depth = 0,
@@ -42,6 +47,8 @@
     actions,
     ...rest
   }: BlessThreadProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessThread");
 
@@ -63,6 +70,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   {#each comments as c (c.id)}
     <li class="bless-thread__item">

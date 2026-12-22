@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessWorkoutSet {
     weight: number;
     reps: number;
@@ -17,7 +18,7 @@
     field: (what: string, n: number) => string;
   }
 
-  export interface BlessWorkoutLogProps {
+  export interface BlessWorkoutLogProps extends BlessExpressionOptions {
     exercise: string;
     /** the sets of the last session, for each row */
     previous?: { weight: number; reps: number }[];
@@ -33,10 +34,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessWorkoutLog.css";
 
   let {
+    expression,
+    expressionMotion,
     exercise,
     previous = [],
     unit = "kg",
@@ -47,6 +52,8 @@
     class: className = "",
     ...rest
   }: BlessWorkoutLogProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessWorkoutLog");
   const text = $derived<BlessWorkoutLogLabels>({
@@ -65,9 +72,7 @@
 
   const num = $derived(new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }));
   /** weight × reps of the done sets */
-  const volume = $derived(
-    value.filter((s) => s.done).reduce((n, s) => n + s.weight * s.reps, 0),
-  );
+  const volume = $derived(value.filter((s) => s.done).reduce((n, s) => n + s.weight * s.reps, 0));
 
   function patch(i: number, p: Partial<BlessWorkoutSet>) {
     const next = value.map((s, k) => (k === i ? { ...s, ...p } : s));
@@ -98,6 +103,7 @@
   class={["bless-workout", className].filter(Boolean).join(" ")}
   aria-label={exercise}
   {...rest}
+  {...expressionFrame()}
 >
   <h3 class="bless-workout__name">{exercise}</h3>
   <table class="bless-workout__table">

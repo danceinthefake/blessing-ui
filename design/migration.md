@@ -2,7 +2,7 @@
 
 A writer presses **Apply and reply**. The chapter saves before the reply fails. If the card loses the chapter, the writer loses context. If the button repeats the save, it can apply the edit twice. If the alert says only “Failed,” the writer cannot tell which action remains.
 
-The first batch moves these three responsibilities into the same [working example](pilot/README.md). The [Svelte package source](../packages/svelte/src/index.ts) supports Expressions in 71 components across the first four batches. This work is unreleased. Version 0.16.0 has no Expression props.
+The first batch moves these three responsibilities into the same [working example](pilot/README.md). The [Svelte package source](../packages/svelte/src/index.ts) accepts Expression choices on all 446 public components and 48 copyable blocks. This work is unreleased. Version 0.16.0 has no Expression props.
 
 ## Follow the decision
 
@@ -73,6 +73,33 @@ Rina logged 23 hours against a 22-hour schedule. The [Records scenario](pilot/Re
 **Judgment.** Keep the Expression at the edges of the comparison. Continuity preserves the familiar grid. Composition frames groups. Dialogue marks the leading edge and emphasizes prompts. Narration uses the reading face and a closing rule. The [shared styles](../packages/core/src/styles/data-expressions.css) give each view its own optional cue. The cues leave the scale, series colors, and row order alone.
 
 The first 260 px preview hid the logged value behind horizontal scrolling. The studio now wraps the headers and reserves space for selection. The [browser exercise](pilot/records.mjs) checks the table fits, the focused day survives a style change, and the chart retains the original dates and units. It covers DataTable, Stat, List, ListItem and BarChart together. Component tests check the Expression props on all 43 additions. Other chart geometries and assistive technology still need individual review.
+
+## Batch 5 · Recover a project list
+
+A timeout leaves a team staring at an empty space. Did they lose their work? The [States block](../apps/docs/blocks/states/index.svelte) separates a failed load from an empty account. A retry keeps the same project region on screen. If the reader switches to another example while waiting, the earlier response can no longer replace that choice.
+
+| Moment | Lead and reason | Supporting decisions |
+| --- | --- | --- |
+| The list fails | Manuscript keeps the subject and the cause together. | Exchange explains that the work is safe. Threshold offers a retry. |
+| The reader retries | Threshold limits the request to loading projects. | Manuscript retains the region. Exchange announces loading and moves focus to the result. |
+| A newer choice interrupts | Exchange respects the latest request. | Threshold invalidates the outstanding attempt. Manuscript keeps the selected example visible. |
+
+**Belonging and voice** gives the reader the last word when the earlier response arrives late. **Possibility and commitment** asks for evidence before calling the account empty.
+
+**Judgment.** Give each copied block a section boundary. A team can choose Dialogue for the projects inside a Composition card. The card's local choice must leave the projects alone. The two props resolve independently through the existing context.
+
+| Source path | Count | Responsibility |
+| --- | ---: | --- |
+| Direct | 415 | Resolve the choice at the existing root. Panels frame the subject, controls emphasize focus and reading components change type or emphasis. |
+| Forwarded | 30 | Pass both choices to the visible component. Button uses Skew as its root and retains its activation cue. |
+| Boundary | 1 | ClientOnly has no element. Provide the choice to its content and fallback. |
+| Copyable blocks | 48 | Provide a section choice. Omitted values inherit the surrounding context. |
+
+The [shared styles](../packages/core/src/styles/component-expressions.css) keep layout helpers and individual marks visually neutral. Adding a separate frame or cue to every grid, icon, spinner and sparkline would compete with the decision. Their roots still expose the resolved choice. InputGroup keeps its existing focus line. System reduced motion suppresses Expression cues.
+
+MenuList belongs to DropdownMenu, OrgChartNode to OrgChart, QueryGroup to QueryBuilder and TreeItem to Tree. These four internal helpers use the enclosing presentation. The two private block parts in Course and Dashboard inherit their block context.
+
+The [block check](pilot/block-ssr.mjs) uses the built package to check initial rendering with each Expression and motion disabled. Health, Product, Profile and Station wait for client data. Check them after mounting in Chromium. The [interaction exercise](pilot/blocks.mjs) covers the States interruption and focus path. Individual visual review, screen reader testing and task testing across the rest of the library remain open.
 
 ## Set the Expression
 
@@ -150,7 +177,7 @@ The studio also arranges the surrounding comparison and animates the change in s
 
 ## Review progress
 
-Run `node design/migration.mjs --remaining` to list the component sources. The inventory counts direct use of the resolver and explicit forwarding to a migrated component. Review the design separately for each component. Four internal files have no root export.
+Run `node design/migration.mjs --all` to list the sources by role. Use `--remaining` to identify missing wiring. Review the design separately for each component. Four internal files have no root export.
 
 | Batch | Scope | Evidence to collect |
 | --- | --- | --- |
@@ -160,7 +187,7 @@ Run `node design/migration.mjs --remaining` to list the component sources. The i
 | 4 · Compare records | Tables, lists, charts, and other data views | Keep units, labels, selection, and reading order at narrow widths. |
 | 5 · Complete the inventory | Remaining components, internal helpers, and blocks | Record direct support or the parent that supplies context. Document any remaining gaps. |
 
-Batch 5 is proposed. Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
+Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
 
 ## Reproduce the package checks
 
@@ -174,6 +201,9 @@ node design/pilot/interaction.mjs
 node design/pilot/forms.mjs
 node design/pilot/navigation.mjs
 node design/pilot/records.mjs
+node design/migration.mjs --remaining
+node design/pilot/blocks.mjs
+node design/pilot/block-ssr.mjs
 ```
 
 The Chromium exercise covers the chapter and payroll in different viewport sizes. It includes the Eriri hover regression in Night. It does not establish screen reader behavior or participant preference.

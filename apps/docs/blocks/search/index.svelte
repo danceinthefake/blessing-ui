@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessButton,
     BlessInput,
@@ -8,6 +9,9 @@
   } from "blessing-ui";
   import { mockSearchApi } from "./api";
   import { useSearch } from "./useSearch.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const search = useSearch(mockSearchApi);
   const date = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });

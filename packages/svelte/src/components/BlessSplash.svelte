@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessSplashLabels {
     skip: string;
   }
 
-  export interface BlessSplashProps {
+  export interface BlessSplashProps extends BlessExpressionOptions {
     /** localStorage key; splash shows once per key. Omit to show every load */
     once?: string;
     /** auto-dismiss after ms; 0 = manual only */
@@ -21,6 +22,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { onMount, tick } from "svelte";
   import { fade } from "svelte/transition";
   import { readStore, writeStore } from "@blessing-ui/core/utils/storage";
@@ -29,6 +32,8 @@
   import "@blessing-ui/core/styles/components/BlessSplash.css";
 
   let {
+    expression,
+    expressionMotion,
     once,
     duration = 2500,
     label = "Welcome",
@@ -38,6 +43,8 @@
     class: className = "",
     ...rest
   }: BlessSplashProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSplash");
   const text = $derived<BlessSplashLabels>({
@@ -56,7 +63,12 @@
     clearTimeout(timer);
     show = false;
     // Skip goes with the splash: hand focus back to where it was, if anywhere
-    if (typeof document !== "undefined" && before && before !== document.body && before.isConnected) {
+    if (
+      typeof document !== "undefined" &&
+      before &&
+      before !== document.body &&
+      before.isConnected
+    ) {
       before.focus();
     }
     if (once) {
@@ -100,6 +112,7 @@
     onkeydown={onKeyDown}
     out:fade={{ duration: reducedMotion() ? 0 : 400 }}
     {...rest}
+    {...expressionFrame()}
   >
     <div class="bless-splash__content">{@render children?.({ dismiss })}</div>
     <button bind:this={skip} type="button" class="bless-splash__skip" onclick={dismiss}>

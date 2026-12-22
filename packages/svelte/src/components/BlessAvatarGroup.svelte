@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessAvatarGroupItem {
     src?: string;
     name?: string;
@@ -9,7 +10,7 @@
     more: (n: number) => string;
   }
 
-  export interface BlessAvatarGroupProps {
+  export interface BlessAvatarGroupProps extends BlessExpressionOptions {
     items: BlessAvatarGroupItem[];
     /** how many avatars show; the rest become one "+N" plate */
     max?: number;
@@ -22,11 +23,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessAvatarGroup.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     max = 5,
     size = "md",
@@ -35,6 +40,8 @@
     class: className = "",
     ...rest
   }: BlessAvatarGroupProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAvatarGroup");
   const text = $derived<BlessAvatarGroupLabels>({
@@ -53,7 +60,12 @@
   );
 </script>
 
-<span class={["bless-avatar-group", className].filter(Boolean).join(" ")} role="group" {...rest}>
+<span
+  class={["bless-avatar-group", className].filter(Boolean).join(" ")}
+  role="group"
+  {...rest}
+  {...expressionFrame()}
+>
   {#each shown as item, i (i)}
     <BlessAvatar src={item.src} name={item.name} alt={item.alt} {size} {color} />
   {/each}

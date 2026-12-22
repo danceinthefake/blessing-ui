@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { onMount, onDestroy, tick } from "svelte";
 
   import {
@@ -12,6 +13,9 @@
   } from "blessing-ui";
   import { mockHelpApi } from "./api";
   import { facets, search, toHit, type Article, type BlessFaq } from "./domain";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let articles = $state<Article[]>([]);
   let faq = $state<BlessFaq[]>([]);

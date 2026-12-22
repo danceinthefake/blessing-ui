@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessCountry } from "@blessing-ui/core/helpers/phone";
 
   export interface BlessPhoneInputLabels {
@@ -6,7 +7,7 @@
     number: string;
   }
 
-  export interface BlessPhoneInputProps {
+  export interface BlessPhoneInputProps extends BlessExpressionOptions {
     countries?: BlessCountry[];
     defaultCountry?: string;
     locale?: string;
@@ -35,6 +36,8 @@
   import BlessSelect from "./BlessSelect.svelte";
 
   let {
+    expression,
+    expressionMotion,
     countries = COUNTRIES,
     defaultCountry = "US",
     locale,
@@ -117,7 +120,13 @@
   }
 </script>
 
-<BlessInputGroup class={["bless-phone", className].filter(Boolean).join(" ")} {size} {disabled}>
+<BlessInputGroup
+  class={["bless-phone", className].filter(Boolean).join(" ")}
+  {size}
+  {disabled}
+  {expression}
+  {expressionMotion}
+>
   {#snippet prefix()}
     <BlessSelect
       value={current.code}

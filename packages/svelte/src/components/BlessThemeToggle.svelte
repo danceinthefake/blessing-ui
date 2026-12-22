@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessThemeToggleLabels {
     theme: string;
     light: string;
@@ -8,7 +9,7 @@
     darkTheme: string;
   }
 
-  export interface BlessThemeToggleProps {
+  export interface BlessThemeToggleProps extends BlessExpressionOptions {
     /** a group of the moods (light/system/golden/dark) or a single light-dark button */
     mode?: "switch" | "group";
     /** the group name; wins over `labels.theme` */
@@ -20,6 +21,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useTheme, type BlessTheme } from "../runes/useTheme.svelte";
   import BlessIcon from "./BlessIcon.svelte";
@@ -28,12 +31,16 @@
   import "@blessing-ui/core/styles/components/BlessThemeToggle.css";
 
   let {
+    expression,
+    expressionMotion,
     mode = "switch",
     label,
     labels,
     class: className = "",
     ...rest
   }: BlessThemeToggleProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessThemeToggle");
   const text = $derived<BlessThemeToggleLabels>({
@@ -67,6 +74,8 @@
     class={className}
     onchange={onGroupChange}
     {...rest}
+    {expression}
+    {expressionMotion}
   >
     <BlessToggle value="light" size="sm" label={text.light}>
       <BlessIcon name="sun" size="sm" />
@@ -89,6 +98,7 @@
     aria-pressed={mounted ? themeCtrl.isDark : false}
     onclick={() => themeCtrl.toggle()}
     {...rest}
+    {...expressionFrame()}
   >
     <BlessIcon name={mounted && themeCtrl.isDark ? "moon" : "sun"} size="sm" />
   </button>

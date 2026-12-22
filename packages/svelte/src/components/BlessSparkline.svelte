@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessSparklineProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessSparklineProps extends BlessExpressionOptions {
     data: number[];
     /** `line`, `bar`, or `winloss` (every value drawn as a same-height win above or loss below the middle) */
     type?: "line" | "bar" | "winloss";
@@ -27,9 +28,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessSparkline.css";
 
   let {
+    expression,
+    expressionMotion,
     data,
     type = "line",
     width = 120,
@@ -47,14 +52,15 @@
     ...rest
   }: BlessSparklineProps = $props();
 
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
+
   const PAD = 2;
   const values = $derived(data.filter((v) => Number.isFinite(v)));
   const lo = $derived(min ?? Math.min(...values, type === "line" ? Infinity : 0));
   const hi = $derived(max ?? Math.max(...values, type === "line" ? -Infinity : 0));
   const span = $derived(hi - lo || 1);
 
-  const y = (v: number) =>
-    +(height - PAD - ((v - lo) / span) * (height - PAD * 2)).toFixed(2);
+  const y = (v: number) => +(height - PAD - ((v - lo) / span) * (height - PAD * 2)).toFixed(2);
   const colour = (c: string) => (/^[a-z0-9-]+$/i.test(c) ? `var(--bless-color-${c})` : c);
 
   const points = $derived.by(() => {
@@ -85,11 +91,7 @@
       const top =
         type === "winloss" ? (v > 0 ? PAD : v < 0 ? mid : mid - 0.5) : Math.min(y(v), mid);
       const h =
-        type === "winloss"
-          ? v === 0
-            ? 1
-            : height / 2 - PAD
-          : Math.max(1, Math.abs(y(v) - mid));
+        type === "winloss" ? (v === 0 ? 1 : height / 2 - PAD) : Math.max(1, Math.abs(y(v) - mid));
       return {
         x: +(PAD + i * slot + (slot - w) / 2).toFixed(2),
         y: +top.toFixed(2),
@@ -127,6 +129,7 @@
   viewBox={`0 0 ${width} ${height}`}
   style={mergedStyle}
   {...rest}
+  {...expressionFrame()}
 >
   {#if type === "line"}
     {#if fill && area}

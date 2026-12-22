@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAlert,
     BlessAvailabilityGrid,
@@ -12,6 +13,9 @@
   import { mockMeetApi } from "./api";
   import { hhmm, type Slot } from "./domain";
   import { useMeet } from "./useMeet.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const HOURS = { from: 9, to: 17, step: 30 };
   const meet = useMeet(mockMeetApi, "sari", HOURS);

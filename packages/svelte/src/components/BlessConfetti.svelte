@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessConfettiProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessConfettiProps extends BlessExpressionOptions {
     /** pieces per burst */
     count?: number;
     /** token names (`chart-2`, `accent`…) or CSS colours */
@@ -18,6 +19,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { burst, step, type Particle } from "@blessing-ui/core/utils/confetti";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import "@blessing-ui/core/styles/components/BlessConfetti.css";
@@ -25,6 +28,8 @@
   const DEFAULT_COLORS = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "warning"];
 
   let {
+    expression,
+    expressionMotion,
     count = 90,
     colors = DEFAULT_COLORS,
     duration = 2200,
@@ -35,6 +40,8 @@
     onfinish,
     ...rest
   }: BlessConfettiProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   let canvas = $state<HTMLCanvasElement | undefined>();
   let pieces: Particle[] = [];
@@ -137,4 +144,5 @@
   class={["bless-confetti", className].filter(Boolean).join(" ")}
   aria-hidden="true"
   {...rest}
+  {...expressionFrame()}
 ></canvas>

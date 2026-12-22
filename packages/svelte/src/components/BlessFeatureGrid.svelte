@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessFeature {
@@ -8,7 +9,7 @@
     href?: string;
   }
 
-  export interface BlessFeatureGridProps {
+  export interface BlessFeatureGridProps extends BlessExpressionOptions {
     features: BlessFeature[];
     /** the most columns on a wide screen */
     columns?: 2 | 3 | 4;
@@ -20,15 +21,21 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessFeatureGrid.css";
 
   let {
+    expression,
+    expressionMotion,
     features,
     columns = 3,
     class: className = "",
     icon,
     ...rest
   }: BlessFeatureGridProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 </script>
 
 <ul
@@ -36,6 +43,7 @@
   role="list"
   style:--_cols={columns}
   {...rest}
+  {...expressionFrame()}
 >
   {#each features as f, i (f.title)}
     <li class="bless-features__item">

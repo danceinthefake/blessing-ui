@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessLoadingBarProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessLoadingBarProps extends BlessExpressionOptions {
     height?: string;
     position?: "top" | "bottom";
     color?: "accent" | "text";
@@ -10,10 +11,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { loadingBarState, useLoadingBar } from "../runes/useLoadingBar.svelte";
   import "@blessing-ui/core/styles/components/BlessLoadingBar.css";
 
   let {
+    expression,
+    expressionMotion,
     height = "3px",
     position = "top",
     color = "accent",
@@ -21,6 +26,8 @@
     class: className = "",
     ...rest
   }: BlessLoadingBarProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   useLoadingBar(); // ensures the state exists
 </script>
@@ -43,6 +50,7 @@
   aria-label={label}
   aria-hidden={loadingBarState.active ? undefined : "true"}
   {...rest}
+  {...expressionFrame()}
 >
   <span class="bless-loadingbar__bar"></span>
 </div>

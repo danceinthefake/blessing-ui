@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessFaq {
     question: string;
     answer: string;
@@ -21,7 +22,7 @@
     count: (shown: number, total: number) => string;
   }
 
-  export interface BlessFaqSearchProps {
+  export interface BlessFaqSearchProps extends BlessExpressionOptions {
     items: BlessFaq[];
     labels?: Partial<BlessFaqSearchLabels>;
     class?: string;
@@ -30,11 +31,22 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessInput from "./BlessInput.svelte";
   import "@blessing-ui/core/styles/components/BlessFaqSearch.css";
 
-  let { items, labels, class: className = "", ...rest }: BlessFaqSearchProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    items,
+    labels,
+    class: className = "",
+    ...rest
+  }: BlessFaqSearchProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessFaqSearch");
   const text = $derived<BlessFaqSearchLabels>({
@@ -71,7 +83,7 @@
   }
 </script>
 
-<div class={["bless-faq", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-faq", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <BlessInput
     bind:value={query}
     class="bless-faq__search"
@@ -80,18 +92,10 @@
     placeholder={text.search}
   />
   <p class="bless-faq__count" role="status">
-    {query.trim()
-      ? shown.length
-        ? text.count(shown.length, items.length)
-        : text.none
-      : ""}
+    {query.trim() ? (shown.length ? text.count(shown.length, items.length) : text.none) : ""}
   </p>
   {#each shown as f (f.i)}
-    <details
-      class="bless-faq__item"
-      open={isOpen(f.i)}
-      ontoggle={(e) => toggle(f.i, e)}
-    >
+    <details class="bless-faq__item" open={isOpen(f.i)} ontoggle={(e) => toggle(f.i, e)}>
       <summary class="bless-faq__question">
         {#each markParts(f.question, query) as p, k (k)}
           {#if p.hit}

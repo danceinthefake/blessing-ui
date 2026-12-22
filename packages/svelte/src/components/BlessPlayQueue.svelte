@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessQueueTrack {
@@ -19,7 +20,7 @@
     total: (count: number, time: string) => string;
   }
 
-  export interface BlessPlayQueueProps {
+  export interface BlessPlayQueueProps extends BlessExpressionOptions {
     current?: BlessQueueTrack;
     labels?: Partial<BlessPlayQueueLabels>;
     queue?: BlessQueueTrack[];
@@ -30,11 +31,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSortable from "./BlessSortable.svelte";
   import "@blessing-ui/core/styles/components/BlessPlayQueue.css";
 
   let {
+    expression,
+    expressionMotion,
     current,
     labels,
     queue = $bindable<BlessQueueTrack[]>([]),
@@ -42,6 +47,8 @@
     class: className = "",
     ...rest
   }: BlessPlayQueueProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPlayQueue");
   const text = $derived<BlessPlayQueueLabels>({
@@ -66,12 +73,19 @@
   const remove = (id: string) => (queue = queue.filter((t) => t.id !== id));
 </script>
 
-<section class={["bless-queue", className].filter(Boolean).join(" ")} aria-label={text.next} {...rest}>
+<section
+  class={["bless-queue", className].filter(Boolean).join(" ")}
+  aria-label={text.next}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if current}
     <div class="bless-queue__now">
       <span class="bless-queue__label">{text.now}</span>
       <div class="bless-queue__track is-now">
-        <span class="bless-queue__art">{#if current.image}<img src={current.image} alt="" />{/if}</span>
+        <span class="bless-queue__art">
+          {#if current.image}<img src={current.image} alt="" />{/if}
+        </span>
         <span class="bless-queue__text">
           <span class="bless-queue__title">{current.title}</span>
           {#if current.artist}<span class="bless-queue__artist">{current.artist}</span>{/if}
@@ -84,7 +98,9 @@
     <span class="bless-queue__label">{text.next}</span>
     <span class="bless-queue__total">{text.total(queue.length, total)}</span>
     {#if queue.length}
-      <button type="button" class="bless-queue__clear" onclick={() => (queue = [])}>{text.clear}</button>
+      <button type="button" class="bless-queue__clear" onclick={() => (queue = [])}>
+        {text.clear}
+      </button>
     {/if}
   </div>
   {#if !queue.length}
@@ -93,7 +109,12 @@
     <BlessSortable bind:value={queue} rowKey={(t: BlessQueueTrack) => t.id} label={text.next}>
       {#snippet item({ item })}
         <span class="bless-queue__track">
-          <button type="button" class="bless-queue__art" aria-label={text.play(item.title)} onclick={() => onplay?.(item.id)}>
+          <button
+            type="button"
+            class="bless-queue__art"
+            aria-label={text.play(item.title)}
+            onclick={() => onplay?.(item.id)}
+          >
             {#if item.image}<img src={item.image} alt="" />{/if}
             <span class="bless-queue__playmark" aria-hidden="true">▶</span>
           </button>
@@ -102,7 +123,14 @@
             {#if item.artist}<span class="bless-queue__artist">{item.artist}</span>{/if}
           </span>
           <span class="bless-queue__time">{clock(item.seconds)}</span>
-          <button type="button" class="bless-queue__x" aria-label={text.remove(item.title)} onclick={() => remove(item.id)}>✕</button>
+          <button
+            type="button"
+            class="bless-queue__x"
+            aria-label={text.remove(item.title)}
+            onclick={() => remove(item.id)}
+          >
+            ✕
+          </button>
         </span>
       {/snippet}
     </BlessSortable>

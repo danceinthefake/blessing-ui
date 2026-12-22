@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessMessageProps {
+  export interface BlessMessageProps extends BlessExpressionOptions {
     /** sender name, shown in header and used for avatar initials */
     name?: string;
     /** timestamp / meta text in header */
@@ -24,11 +25,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessMessage.css";
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     name,
     time,
     datetime,
@@ -43,13 +48,21 @@
     children,
     ...rest
   }: BlessMessageProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 </script>
 
 <article
-  class={["bless-message", `bless-message--${align}`, compact ? "bless-message--compact" : "", className]
+  class={[
+    "bless-message",
+    `bless-message--${align}`,
+    compact ? "bless-message--compact" : "",
+    className,
+  ]
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   {#if !compact}
     <span class="bless-message__avatar">

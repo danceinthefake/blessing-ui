@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessDecision = "approved" | "rejected" | "pending";
   export interface BlessApprover {
     name: string;
@@ -20,7 +21,9 @@
     const ds = s.approvers.map((a) => a.decision ?? "pending");
     if (ds.includes("rejected")) return "rejected";
     const ok =
-      s.rule === "any" ? ds.includes("approved") : ds.length > 0 && ds.every((d) => d === "approved");
+      s.rule === "any"
+        ? ds.includes("approved")
+        : ds.length > 0 && ds.every((d) => d === "approved");
     return ok ? "approved" : "pending";
   }
 
@@ -36,7 +39,7 @@
     waiting: (step: string) => string;
   }
 
-  export interface BlessApprovalFlowProps {
+  export interface BlessApprovalFlowProps extends BlessExpressionOptions {
     steps: BlessApprovalStep[];
     /** the name of the reader: if they are a waiting approver of the current step, they get the buttons */
     me?: string;
@@ -48,12 +51,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessApprovalFlow.css";
 
   let {
+    expression,
+    expressionMotion,
     steps,
     me,
     labels,
@@ -61,6 +68,8 @@
     ondecide,
     ...rest
   }: BlessApprovalFlowProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessApprovalFlow");
   const text = $derived<BlessApprovalFlowLabels>({
@@ -109,17 +118,18 @@
   const MARK: Record<BlessDecision, string> = { approved: "✓", rejected: "✕", pending: "…" };
 </script>
 
-<section class={["bless-approval", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-approval", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <p class="bless-approval__summary" role="status">{summary}</p>
   <ol class="bless-stagger bless-approval__steps">
     {#each steps as s, i (s.id)}
       {@const state = states[i]!}
       <li
-        class={[
-          "bless-approval__step",
-          `is-${state}`,
-          i === current ? "is-current" : "",
-        ]
+        class={["bless-approval__step", `is-${state}`, i === current ? "is-current" : ""]
           .filter(Boolean)
           .join(" ")}
         aria-current={i === current ? "step" : undefined}
@@ -153,11 +163,17 @@
                 class="bless-approval__field"
                 rows="2"
                 aria-label={text.note}
-                placeholder={text.note}
-              ></textarea>
+                placeholder={text.note}></textarea>
               <div class="bless-approval__buttons">
-                <BlessButton size="sm" onclick={() => decide("approved")}>{text.approve}</BlessButton>
-                <BlessButton size="sm" variant="outline" color="danger" onclick={() => decide("rejected")}>
+                <BlessButton size="sm" onclick={() => decide("approved")}>
+                  {text.approve}
+                </BlessButton>
+                <BlessButton
+                  size="sm"
+                  variant="outline"
+                  color="danger"
+                  onclick={() => decide("rejected")}
+                >
                   {text.reject}
                 </BlessButton>
               </div>

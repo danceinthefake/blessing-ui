@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { Placement } from "../runes/useFloating.svelte";
 
@@ -7,7 +8,7 @@
     cancel: string;
   }
 
-  export interface BlessConfirmPopupProps {
+  export interface BlessConfirmPopupProps extends BlessExpressionOptions {
     message: string;
     title?: string;
     color?: "accent" | "danger" | "text";
@@ -30,6 +31,8 @@
   import "@blessing-ui/core/styles/components/BlessConfirmPopup.css";
 
   let {
+    expression,
+    expressionMotion,
     message,
     title,
     color = "text",
@@ -58,9 +61,7 @@
     if (open) {
       triggerEl = document.activeElement as HTMLElement | null;
       tick().then(() =>
-        tick().then(() =>
-          rootEl?.querySelector<HTMLElement>(".bless-confirm__cancel")?.focus(),
-        ),
+        tick().then(() => rootEl?.querySelector<HTMLElement>(".bless-confirm__cancel")?.focus()),
       );
     } else {
       tick().then(() => triggerEl?.focus?.());
@@ -75,13 +76,26 @@
 </script>
 
 <div bind:this={rootEl}>
-  <BlessPopover bind:open {placement} {title} class={className} {...rest}>
+  <BlessPopover
+    {expression}
+    {expressionMotion}
+    bind:open
+    {placement}
+    {title}
+    class={className}
+    {...rest}
+  >
     {#snippet anchor({ open: isOpen })}
       {@render trigger?.({ open: isOpen })}
     {/snippet}
     <p class="bless-confirm__msg">{message}</p>
     <div class="bless-confirm__actions">
-      <BlessButton class="bless-confirm__cancel" size="sm" variant="outline" onclick={() => done(false)}>
+      <BlessButton
+        class="bless-confirm__cancel"
+        size="sm"
+        variant="outline"
+        onclick={() => done(false)}
+      >
         {text.cancel}
       </BlessButton>
       <BlessButton size="sm" {color} onclick={() => done(true)}>{text.confirm}</BlessButton>

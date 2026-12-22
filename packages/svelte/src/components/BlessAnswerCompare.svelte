@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessAnswerVote = "a" | "b" | "tie" | "bad";
 
   export interface BlessComparedAnswer {
@@ -14,7 +15,7 @@
     thanks: string;
   };
 
-  export interface BlessAnswerCompareProps {
+  export interface BlessAnswerCompareProps extends BlessExpressionOptions {
     prompt?: string;
     answers: [BlessComparedAnswer, BlessComparedAnswer];
     /** hide the sources until the person votes, so the names do not sway the vote */
@@ -28,12 +29,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessAnswerCompare.css";
 
   const VOTES: readonly BlessAnswerVote[] = ["a", "b", "tie", "bad"];
 
   let {
+    expression,
+    expressionMotion,
     prompt,
     answers,
     blind = true,
@@ -43,6 +48,8 @@
     onchange,
     ...rest
   }: BlessAnswerCompareProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAnswerCompare");
   const text = $derived<BlessAnswerCompareLabels>({
@@ -70,7 +77,7 @@
   }
 </script>
 
-<div class={["bless-ab", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-ab", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   {#if prompt}
     <div class="bless-ab__prompt">
       <span class="bless-ab__label">{text.prompt}</span>

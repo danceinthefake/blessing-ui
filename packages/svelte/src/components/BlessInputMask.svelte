@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessInputMaskProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessInputMaskProps extends BlessExpressionOptions {
     /** # digit · A letter · * letter or digit · anything else is a literal */
     mask: string;
     /** placeholder shown when empty; defaults to the mask with tokens as _ */
@@ -14,7 +15,15 @@
   import { applyMask, unmask } from "@blessing-ui/core/helpers/mask";
   import BlessInput from "./BlessInput.svelte";
 
-  let { mask, placeholder, value = $bindable(""), onraw, ...rest }: BlessInputMaskProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    mask,
+    placeholder,
+    value = $bindable(""),
+    onraw,
+    ...rest
+  }: BlessInputMaskProps = $props();
 
   const ph = $derived(placeholder ?? mask.replace(/[#A*]/g, "_"));
   const numeric = $derived(!/[A*]/.test(mask));
@@ -42,4 +51,6 @@
   placeholder={ph}
   onchange={onInput}
   oninputcapture={fix}
+  {expression}
+  {expressionMotion}
 />

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessTreeNode } from "@blessing-ui/core/helpers/tree";
 
   export type { BlessTreeNode };
@@ -43,7 +44,7 @@
     return walk(root, "");
   }
 
-  export interface BlessFileTreeProps {
+  export interface BlessFileTreeProps extends BlessExpressionOptions {
     paths: string[];
     expanded?: boolean;
     label?: string;
@@ -58,6 +59,8 @@
   import BlessTree from "./BlessTree.svelte";
 
   let {
+    expression,
+    expressionMotion,
     paths,
     expanded = false,
     label = "Files",
@@ -67,9 +70,7 @@
     ...rest
   }: BlessFileTreeProps = $props();
 
-  const nodes = $derived(
-    filesToTree(paths, (p) => expanded || !!selected?.startsWith(`${p}/`)),
-  );
+  const nodes = $derived(filesToTree(paths, (p) => expanded || !!selected?.startsWith(`${p}/`)));
 
   function onSelect(n: BlessTreeNode, p: string) {
     const next = n.id ?? p;
@@ -85,4 +86,6 @@
   {selected}
   onselect={onSelect}
   {...rest}
+  {expression}
+  {expressionMotion}
 />

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessServicePart {
     name: string;
     status: BlessServiceState;
@@ -15,7 +16,7 @@
       "operational",
     );
 
-  export interface BlessSystemStatusProps {
+  export interface BlessSystemStatusProps extends BlessExpressionOptions {
     parts: BlessServicePart[];
     updated?: string;
     labels?: Partial<
@@ -32,10 +33,22 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessSystemStatus.css";
 
-  let { parts, updated, labels, class: className = "", ...rest }: BlessSystemStatusProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    parts,
+    updated,
+    labels,
+    class: className = "",
+    ...rest
+  }: BlessSystemStatusProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSystemStatus");
   const text = $derived({
@@ -70,7 +83,12 @@
   );
 </script>
 
-<section class={["bless-status", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-status", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <p class={["bless-status__overall", `is-${overall}`].join(" ")} role="status">
     <span class="bless-status__icon" aria-hidden="true">
       <svg viewBox="0 0 16 16" width="16" height="16"><path d={ICONS[overall]} /></svg>

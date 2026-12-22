@@ -1,9 +1,10 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessDurationInputLabels {
     invalid: string;
   }
 
-  export interface BlessDurationInputProps {
+  export interface BlessDurationInputProps extends BlessExpressionOptions {
     /** show and read seconds (`h:mm:ss`). Off gives `h:mm`. */
     seconds?: boolean;
     /** the smallest value, in seconds */
@@ -24,6 +25,8 @@
   import BlessInput from "./BlessInput.svelte";
 
   let {
+    expression,
+    expressionMotion,
     seconds = true,
     min,
     max,
@@ -44,8 +47,7 @@
 
   $effect(() => {
     const v = value;
-    if (v !== parseDuration(shown, seconds))
-      shown = v == null ? "" : formatDuration(v, seconds);
+    if (v !== parseDuration(shown, seconds)) shown = v == null ? "" : formatDuration(v, seconds);
   });
 
   function onInput(v: string | number) {
@@ -75,4 +77,6 @@
   error={bad ? text.invalid : undefined}
   onchange={onInput}
   onblur={onBlur}
+  {expression}
+  {expressionMotion}
 />

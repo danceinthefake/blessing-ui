@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessColorSwatch {
     /** any CSS color */
     value: string;
@@ -10,7 +11,7 @@
     label: string;
   }
 
-  export interface BlessColorSwatchesProps {
+  export interface BlessColorSwatchesProps extends BlessExpressionOptions {
     /** the colors: a CSS color, or `{ value, label }` so a screen reader says a name, not a code */
     swatches: (string | BlessColorSwatch)[];
     size?: "sm" | "md";
@@ -24,10 +25,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessColorSwatches.css";
 
   let {
+    expression,
+    expressionMotion,
     swatches,
     size = "md",
     disabled = false,
@@ -37,6 +42,8 @@
     onchange,
     ...rest
   }: BlessColorSwatchesProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessColorSwatches");
   const text = $derived<BlessColorSwatchesLabels>({
@@ -65,6 +72,7 @@
   role="radiogroup"
   aria-label={text.label}
   {...rest}
+  {...expressionFrame()}
 >
   {#each list as s (s.value)}
     <label

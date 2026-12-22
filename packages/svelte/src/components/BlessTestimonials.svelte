@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessTestimonial {
     quote: string;
     name: string;
@@ -7,7 +8,7 @@
     rating?: number;
   }
 
-  export interface BlessTestimonialsProps {
+  export interface BlessTestimonialsProps extends BlessExpressionOptions {
     items: BlessTestimonial[];
     layout?: "grid" | "single";
     labels?: Partial<{
@@ -23,18 +24,24 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessTestimonials.css";
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     layout = "grid",
     labels,
     class: className = "",
     ...rest
   }: BlessTestimonialsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTestimonials");
   const text = $derived({
@@ -60,6 +67,7 @@
   aria-label={text.title}
   aria-roledescription={layout === "single" ? "carousel" : undefined}
   {...rest}
+  {...expressionFrame()}
 >
   {#each shown as t, i (t.name + i)}
     <figure
@@ -69,9 +77,9 @@
     >
       {#if t.rating}
         <p class="bless-quotes__stars">
-          <span aria-hidden="true"
-            >{"★".repeat(Math.round(t.rating))}{"☆".repeat(5 - Math.round(t.rating))}</span
-          >
+          <span aria-hidden="true">
+            {"★".repeat(Math.round(t.rating))}{"☆".repeat(5 - Math.round(t.rating))}
+          </span>
           <span class="bless-sr">{text.rating(t.rating)}</span>
         </p>
       {/if}
@@ -89,13 +97,25 @@
   {/each}
   {#if layout === "single" && items.length > 1}
     <div class="bless-quotes__nav">
-      <button type="button" class="bless-quotes__btn" aria-label={text.prev} onclick={() => step(-1)}
-        >‹</button
+      <button
+        type="button"
+        class="bless-quotes__btn"
+        aria-label={text.prev}
+        onclick={() => step(-1)}
       >
-      <span class="bless-quotes__pos" aria-live="polite">{text.position(at + 1, items.length)}</span>
-      <button type="button" class="bless-quotes__btn" aria-label={text.next} onclick={() => step(1)}
-        >›</button
+        ‹
+      </button>
+      <span class="bless-quotes__pos" aria-live="polite">
+        {text.position(at + 1, items.length)}
+      </span>
+      <button
+        type="button"
+        class="bless-quotes__btn"
+        aria-label={text.next}
+        onclick={() => step(1)}
       >
+        ›
+      </button>
     </div>
   {/if}
 </section>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import type { Snippet } from "svelte";
   import {
     BlessSidebarNav,
@@ -15,6 +16,13 @@
   import Release from "../release/index.svelte";
   import Story from "../story/index.svelte";
 
+  let {
+    sidebarAfter,
+    expression,
+    expressionMotion,
+  }: BlessExpressionOptions & { sidebarAfter?: Snippet } = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
+
   const sections = [
     { id: "news", label: "News", c: News, badge: true },
     { id: "onair", label: "On Air", c: OnAir },
@@ -28,7 +36,7 @@
     { label: "Shop", href: "https://example.com", external: true },
   ];
   // the docs pass a link back to the blocks list after the navigation
-  let { sidebarAfter }: { sidebarAfter?: Snippet } = $props();
+
   let open = $state(false);
   const scrollSpy = useScrollSpy(sections.map((s) => s.id));
 </script>

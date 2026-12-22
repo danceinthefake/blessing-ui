@@ -1,8 +1,9 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { Placement } from "../runes/useFloating.svelte";
 
-  export interface BlessGlossaryProps {
+  export interface BlessGlossaryProps extends BlessExpressionOptions {
     /** what the term means, in a sentence or two */
     definition: string;
     /** the word to define in the tip, if it differs from the text in the line */
@@ -19,6 +20,8 @@
   import "@blessing-ui/core/styles/components/BlessGlossary.css";
 
   let {
+    expression,
+    expressionMotion,
     definition,
     term,
     placement = "top",
@@ -28,7 +31,7 @@
   }: BlessGlossaryProps = $props();
 </script>
 
-<BlessTooltip {placement} delay={200}>
+<BlessTooltip {placement} delay={200} {expression} {expressionMotion}>
   {#snippet children()}
     <button type="button" class={["bless-glossary", className].filter(Boolean).join(" ")} {...rest}>
       {@render label?.()}

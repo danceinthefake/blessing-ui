@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessStickyNote {
     id: string;
     text: string;
@@ -17,7 +18,7 @@
     remove: string;
   }
 
-  export interface BlessStickyBoardProps {
+  export interface BlessStickyBoardProps extends BlessExpressionOptions {
     /** the height of the board in pixels */
     height?: number;
     labels?: Partial<BlessStickyBoardLabels>;
@@ -29,11 +30,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessStickyBoard.css";
 
   let {
+    expression,
+    expressionMotion,
     height = 360,
     labels,
     value = $bindable<BlessStickyNote[]>([]),
@@ -41,6 +46,8 @@
     class: className = "",
     ...rest
   }: BlessStickyBoardProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessStickyBoard");
   const text = $derived<BlessStickyBoardLabels>({
@@ -133,7 +140,7 @@
   }
 </script>
 
-<div class={["bless-sticky", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-sticky", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <button type="button" class="bless-sticky__add" onclick={add}>+ {text.add}</button>
   <div
     bind:this={board}
@@ -186,8 +193,7 @@
           class="bless-sticky__text"
           value={n.text}
           aria-label={text.note(i + 1)}
-          oninput={(e) => patch(n.id, { text: e.currentTarget.value })}
-        ></textarea>
+          oninput={(e) => patch(n.id, { text: e.currentTarget.value })}></textarea>
       </article>
     {/each}
   </div>

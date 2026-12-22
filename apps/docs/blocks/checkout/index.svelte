@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { tick, untrack } from "svelte";
 
   import {
@@ -17,6 +18,9 @@
   } from "blessing-ui";
   import { mockCheckoutApi } from "./api";
   import { steps, useCheckout } from "./useCheckout.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const checkout = useCheckout(mockCheckoutApi, "2026-11-22");
 
@@ -44,7 +48,7 @@
       <BlessText id="checkout-done" as="h1" size="lg" weight="light">Thank you</BlessText>
       <BlessText as="p">
         Order <strong>{checkout.orderId}</strong>
-         is placed. A confirmation is on its way to your email.
+        is placed. A confirmation is on its way to your email.
       </BlessText>
       <BlessButton href="#" variant="outline">Keep shopping</BlessButton>
     </section>

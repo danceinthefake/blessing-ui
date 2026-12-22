@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAlert,
     BlessButton,
@@ -17,6 +18,9 @@
   import { mockStatusApi } from "./api";
   import type { Update } from "./domain";
   import { useStatus } from "./useStatus.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const DAYS = 30;
   const ZONE = "WIB";

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessContactMessage {
     name: string;
     email: string;
@@ -20,7 +21,7 @@
     needMessage: string;
   }
 
-  export interface BlessContactFormProps {
+  export interface BlessContactFormProps extends BlessExpressionOptions {
     /** the topics of the menu; without them, the form has no topic */
     topics?: string[];
     /** your part after the submit event: sending, sent, or error */
@@ -33,12 +34,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessContactForm.css";
 
   const EMPTY_TOPICS: string[] = [];
 
   let {
+    expression,
+    expressionMotion,
     topics = EMPTY_TOPICS,
     state: formState = "idle",
     labels,
@@ -46,6 +51,8 @@
     onsubmit,
     ...rest
   }: BlessContactFormProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessContactForm");
   const text = $derived<BlessContactFormLabels>({
@@ -108,7 +115,11 @@
   }
 </script>
 
-<div class={["bless-contact", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-contact", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if formState === "sent"}
     <p class="bless-contact__sent" role="status">✓ {text.sent}</p>
   {:else}
@@ -162,8 +173,7 @@
           name="message"
           rows={5}
           aria-invalid={!!errors.message || undefined}
-          aria-describedby={err("message")}
-        ></textarea>
+          aria-describedby={err("message")}></textarea>
         {#if errors.message}
           <div id={err("message")} class="bless-contact__error">{errors.message}</div>
         {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessBadge,
     BlessButton,
@@ -16,6 +17,9 @@
   import { mockSupportApi } from "./api";
   import { nextDeadline, type Hours, type Ticket } from "./domain";
   import { useSupport } from "./useSupport.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   // the team works Monday to Friday, 09:00 to 17:00 in Jakarta; "now" is Monday morning
   const HOURS: Hours = { days: [0, 1, 2, 3, 4], open: 9 * 60, close: 17 * 60, offset: 7 * 60 };

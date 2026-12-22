@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessReaction } from "./BlessBubble.svelte";
   import type { BlessEmoji } from "@blessing-ui/core/helpers/emoji";
 
@@ -10,7 +11,7 @@
     reaction: (emoji: string, count: number) => string;
   }
 
-  export interface BlessReactionsProps {
+  export interface BlessReactionsProps extends BlessExpressionOptions {
     addable?: boolean;
     max?: number;
     reactions?: BlessReaction[];
@@ -22,12 +23,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessEmojiPicker from "./BlessEmojiPicker.svelte";
   import BlessPopover from "./BlessPopover.svelte";
   import "@blessing-ui/core/styles/components/BlessReactions.css";
 
   let {
+    expression,
+    expressionMotion,
     addable = true,
     max = 0,
     reactions = $bindable<BlessReaction[]>([]),
@@ -36,6 +41,8 @@
     class: className = "",
     ...rest
   }: BlessReactionsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessReactions");
   const text = $derived<BlessReactionsLabels>({
@@ -68,7 +75,13 @@
   }
 </script>
 
-<div class={["bless-reactions", className].filter(Boolean).join(" ")} role="group" aria-label={text.group} {...rest}>
+<div
+  class={["bless-reactions", className].filter(Boolean).join(" ")}
+  role="group"
+  aria-label={text.group}
+  {...rest}
+  {...expressionFrame()}
+>
   {#each reactions as r (r.emoji)}
     <button
       type="button"

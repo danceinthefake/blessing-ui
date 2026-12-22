@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessDocBlock {
     id: string;
     text: string;
@@ -21,7 +22,7 @@
     on: (index: number) => string;
   }
 
-  export interface BlessMarginCommentsProps {
+  export interface BlessMarginCommentsProps extends BlessExpressionOptions {
     blocks: BlessDocBlock[];
     comments?: BlessMarginComment[];
     labels?: Partial<BlessMarginCommentsLabels>;
@@ -32,11 +33,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessMarginComments.css";
 
   let {
+    expression,
+    expressionMotion,
     blocks,
     comments = [],
     labels,
@@ -44,6 +49,8 @@
     class: className = "",
     ...rest
   }: BlessMarginCommentsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessMarginComments");
   const text = $derived<BlessMarginCommentsLabels>({
@@ -90,7 +97,7 @@
   }
 </script>
 
-<div class={["bless-margin", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-margin", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   {#each blocks as b, i (b.id)}
     {@const notes = byBlock.get(b.id) ?? []}
     <div
@@ -119,8 +126,7 @@
               rows="3"
               aria-label={text.placeholder}
               placeholder={text.placeholder}
-              onkeydown={onTextareaKeydown}
-            ></textarea>
+              onkeydown={onTextareaKeydown}></textarea>
             <div class="bless-margin__actions">
               <button type="submit" class="is-main">{text.send}</button>
               <button type="button" onclick={() => (open = undefined)}>{text.cancel}</button>

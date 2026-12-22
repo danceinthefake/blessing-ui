@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessSavedPrompt {
     id: string;
     title: string;
@@ -18,7 +19,7 @@
     pick: string;
   }
 
-  export interface BlessPromptLibraryProps {
+  export interface BlessPromptLibraryProps extends BlessExpressionOptions {
     prompts: BlessSavedPrompt[];
     labels?: Partial<BlessPromptLibraryLabels>;
     onuse?: (text: string, prompt: BlessSavedPrompt) => void;
@@ -38,16 +39,22 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessPromptLibrary.css";
 
   let {
+    expression,
+    expressionMotion,
     prompts,
     labels,
     onuse,
     class: className = "",
     ...rest
   }: BlessPromptLibraryProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPromptLibrary");
   const text = $derived<BlessPromptLibraryLabels>({
@@ -93,7 +100,11 @@
   }
 </script>
 
-<div class={["bless-prompts", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-prompts", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-prompts__side">
     <input bind:value={query} type="search" aria-label={text.search} placeholder={text.search} />
     {#if tags.length}
@@ -102,11 +113,7 @@
           {text.all}
         </button>
         {#each tags as t (t)}
-          <button
-            type="button"
-            aria-pressed={tag === t}
-            onclick={() => (tag = tag === t ? "" : t)}
-          >
+          <button type="button" aria-pressed={tag === t} onclick={() => (tag = tag === t ? "" : t)}>
             {t}
           </button>
         {/each}

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessAccessRole = "view" | "comment" | "edit";
 
   export interface BlessSharePerson {
@@ -9,7 +10,7 @@
     role: BlessAccessRole | "owner";
   }
 
-  export interface BlessShareAccessProps {
+  export interface BlessShareAccessProps extends BlessExpressionOptions {
     /** the link to the file, for the copy button */
     link?: string;
     labels?: Partial<
@@ -40,6 +41,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessShareAccess.css";
@@ -47,6 +50,8 @@
   const ROLES: BlessAccessRole[] = ["view", "comment", "edit"];
 
   let {
+    expression,
+    expressionMotion,
     link,
     labels,
     people = $bindable<BlessSharePerson[]>([]),
@@ -55,6 +60,8 @@
     oninvite,
     ...rest
   }: BlessShareAccessProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessShareAccess");
   const text = $derived({
@@ -112,7 +119,7 @@
   }
 </script>
 
-<div class={["bless-access", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-access", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <form class="bless-access__invite" onsubmit={(e) => (e.preventDefault(), invite(e))}>
     <input
       bind:value={email}
@@ -155,7 +162,11 @@
                   <option value={r}>{text[r]}</option>
                 {/each}
               </select>
-              <button type="button" aria-label={text.removeFor(p.name)} onclick={() => remove(p.id)}>
+              <button
+                type="button"
+                aria-label={text.removeFor(p.name)}
+                onclick={() => remove(p.id)}
+              >
                 ✕
               </button>
             {/if}

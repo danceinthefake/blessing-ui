@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessApplicationState = "progress" | "action" | "approved" | "rejected";
 
   export interface BlessApplicationStep {
@@ -17,7 +18,7 @@
     next: string;
   };
 
-  export interface BlessApplicationStatusProps {
+  export interface BlessApplicationStatusProps extends BlessExpressionOptions {
     /** the name of the service, for example "Business permit" */
     title: string;
     reference: string;
@@ -38,6 +39,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessApplicationStatus.css";
@@ -50,6 +53,8 @@
   };
 
   let {
+    expression,
+    expressionMotion,
     title,
     reference,
     steps,
@@ -63,6 +68,8 @@
     class: className = "",
     ...rest
   }: BlessApplicationStatusProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessApplicationStatus");
   const text = $derived<BlessApplicationStatusLabels>({
@@ -92,6 +99,7 @@
   class={["bless-appstatus", className].filter(Boolean).join(" ")}
   aria-label={`${title}, ${reference}`}
   {...rest}
+  {...expressionFrame()}
 >
   <header class="bless-appstatus__head">
     <div class="bless-appstatus__title">{title}</div>

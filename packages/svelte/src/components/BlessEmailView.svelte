@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessMailbox {
@@ -19,7 +20,7 @@
     attachments: (count: number) => string;
   }
 
-  export interface BlessEmailViewProps {
+  export interface BlessEmailViewProps extends BlessExpressionOptions {
     subject: string;
     from: BlessMailbox & { avatar?: string };
     to: BlessMailbox[];
@@ -36,12 +37,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAttachment from "./BlessAttachment.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessEmailView.css";
 
   let {
+    expression,
+    expressionMotion,
     subject,
     from,
     to,
@@ -55,6 +60,8 @@
     actions,
     ...rest
   }: BlessEmailViewProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessEmailView");
   const text = $derived<BlessEmailViewLabels>({
@@ -91,7 +98,11 @@
   );
 </script>
 
-<article class={["bless-email", className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-email", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <h2 bind:this={subjectEl} class="bless-email__subject">{subject}</h2>
   <header class="bless-email__head">
     <BlessAvatar name={from.name} src={from.avatar} alt="" size="md" />
@@ -130,12 +141,7 @@
       <p class="bless-email__count">{text.attachments(attachments.length)}</p>
       <div class="bless-email__grid">
         {#each attachments as a (a.name)}
-          <BlessAttachment
-            name={a.name}
-            description={a.description}
-            href={a.href}
-            size="sm"
-          />
+          <BlessAttachment name={a.name} description={a.description} href={a.href} size="sm" />
         {/each}
       </div>
     </section>

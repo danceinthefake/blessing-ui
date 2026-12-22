@@ -1,9 +1,10 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessLabelsFull } from "@blessing-ui/core/locales/types";
   import type { BlessMarkdownProps } from "./BlessMarkdown.svelte";
 
   export type BlessMarkdownPreviewLabels = BlessLabelsFull["BlessMarkdownPreview"];
-  export interface BlessMarkdownPreviewProps {
+  export interface BlessMarkdownPreviewProps extends BlessExpressionOptions {
     /** Bind the draft to retain edits outside the preview. */
     source?: string;
     /** Supply the lexer from marked. */
@@ -29,6 +30,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import {
     estimateMarkdownStats,
     extractMarkdownHeadings,
@@ -45,6 +48,8 @@
   import "@blessing-ui/core/styles/components/BlessMarkdownPreview.css";
 
   let {
+    expression,
+    expressionMotion,
     source = $bindable(""),
     lexer,
     variant = "editorial",
@@ -62,6 +67,8 @@
     class: className = "",
     ...rest
   }: BlessMarkdownPreviewProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessMarkdownPreview");
   const text = $derived<BlessMarkdownPreviewLabels>({
@@ -125,24 +132,41 @@
 </script>
 
 {#snippet editor()}
-  <textarea class="bless-markdown-preview__editor" aria-label={text.editor} bind:value={source}></textarea>
+  <textarea class="bless-markdown-preview__editor" aria-label={text.editor} bind:value={source}
+  ></textarea>
 {/snippet}
 
-{#snippet block({code, lang}: {code:string; lang?:string})}
+{#snippet block({ code, lang }: { code: string; lang?: string })}
   <BlessCodeBlock {code} {lang} />
 {/snippet}
 
-{#snippet photo({src, alt, title}: {src:string; alt:string; title?:string})}
-  <button type="button" class="bless-markdown-preview__image" aria-label={text.enlarge(alt)}
-    onclick={() => {photos = [{src, alt, caption:title}]; index = 0;}}>
+{#snippet photo({ src, alt, title }: { src: string; alt: string; title?: string })}
+  <button
+    type="button"
+    class="bless-markdown-preview__image"
+    aria-label={text.enlarge(alt)}
+    onclick={() => {
+      photos = [{ src, alt, caption: title }];
+      index = 0;
+    }}
+  >
     <img {src} {alt} {title} loading="lazy" />
   </button>
 {/snippet}
 
-{#snippet manuscript(parts: typeof tokens, prefix:string)}
-  <BlessMarkdown {source} lexer={() => parts} {level} idPrefix={prefix} anchors measure
-    variant={variant === "studio" ? "default" : "editorial"} labels={text}
-    code={code ?? (codeCopy ? block : undefined)} image={image ?? (lightbox ? photo : undefined)} />
+{#snippet manuscript(parts: typeof tokens, prefix: string)}
+  <BlessMarkdown
+    {source}
+    lexer={() => parts}
+    {level}
+    idPrefix={prefix}
+    anchors
+    measure
+    variant={variant === "studio" ? "default" : "editorial"}
+    labels={text}
+    code={code ?? (codeCopy ? block : undefined)}
+    image={image ?? (lightbox ? photo : undefined)}
+  />
 {/snippet}
 
 {#snippet sheet()}
@@ -155,12 +179,18 @@
   </div>
 {/snippet}
 
-<div class={`bless-markdown-preview bless-markdown-preview--${variant} ${className}`} {...rest}>
+<div
+  class={`bless-markdown-preview bless-markdown-preview--${variant} ${className}`}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if variant === "studio"}
     <div class="bless-markdown-preview__bar">
       <div class="bless-markdown-preview__modes" role="group" aria-label={text.modes}>
         {#each modes as mode}
-          <button type="button" aria-pressed={view === mode} onclick={() => view = mode}>{text[mode]}</button>
+          <button type="button" aria-pressed={view === mode} onclick={() => (view = mode)}>
+            {text[mode]}
+          </button>
         {/each}
       </div>
       <span>{text.stats(stats.words, stats.minutes)}</span>
@@ -171,7 +201,7 @@
       {@render sheet()}
     {:else}
       <BlessSplitView breakpoint={721} size={48} max={80} label={text.resize}>
-        {#snippet master({stacked})}
+        {#snippet master({ stacked })}
           {@render editor()}
           {#if stacked}{@render sheet()}{/if}
         {/snippet}
@@ -184,7 +214,9 @@
       {@const intro = hasIntro && chapter.index === 0}
       <article {id} class="bless-markdown-preview__chapter">
         <div class="bless-markdown-preview__bar">
-          <span class="bless-markdown-preview__chapter-tag"><span>{intro ? text.intro : text.chapter(chapter.index + (hasIntro ? 0 : 1))}</span></span>
+          <span class="bless-markdown-preview__chapter-tag">
+            <span>{intro ? text.intro : text.chapter(chapter.index + (hasIntro ? 0 : 1))}</span>
+          </span>
           <button type="button" onclick={() => copyChapter(id)} aria-live="polite">
             {feedback?.id === id ? feedback.message : text.copyLink}
           </button>
@@ -195,7 +227,9 @@
   {:else if variant === "editorial"}
     {#if editable}
       <div class="bless-markdown-preview__bar">
-        <button type="button" onclick={() => editing = !editing}>{editing ? text.done : text.edit}</button>
+        <button type="button" onclick={() => (editing = !editing)}>
+          {editing ? text.done : text.edit}
+        </button>
       </div>
     {/if}
     {#if editable && editing}

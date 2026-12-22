@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessDeviceTileLabels {
     on: string;
     off: string;
@@ -6,7 +7,7 @@
     power: (name: string) => string;
   }
 
-  export interface BlessDeviceTileProps {
+  export interface BlessDeviceTileProps extends BlessExpressionOptions {
     name: string;
     room?: string;
     icon?: string;
@@ -21,11 +22,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSwitch from "./BlessSwitch.svelte";
   import "@blessing-ui/core/styles/components/BlessDeviceTile.css";
 
   let {
+    expression,
+    expressionMotion,
     name,
     room,
     icon,
@@ -38,6 +43,8 @@
     ...rest
   }: BlessDeviceTileProps = $props();
 
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
+
   const pack = useLabelPack("BlessDeviceTile");
   const text = $derived<BlessDeviceTileLabels>({
     on: "On",
@@ -48,9 +55,7 @@
     ...labels,
   });
 
-  const state = $derived(
-    offline ? text.offline : sensor ? "" : on ? text.on : text.off,
-  );
+  const state = $derived(offline ? text.offline : sensor ? "" : on ? text.on : text.off);
 </script>
 
 <article
@@ -63,6 +68,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-device__top">
     {#if icon}

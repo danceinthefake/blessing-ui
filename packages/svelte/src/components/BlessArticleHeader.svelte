@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessArticleHeaderLabels {
     by: (name: string) => string;
     read: (minutes: number) => string;
     updated: (date: string) => string;
   }
 
-  export interface BlessArticleHeaderProps {
+  export interface BlessArticleHeaderProps extends BlessExpressionOptions {
     title: string;
     /** the topic above the title, for example "Gear" */
     topic?: string;
@@ -29,11 +30,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessArticleHeader.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     topic,
     topicHref,
@@ -48,6 +53,8 @@
     class: className = "",
     ...rest
   }: BlessArticleHeaderProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessArticleHeader");
   const text = $derived<BlessArticleHeaderLabels>({
@@ -70,7 +77,11 @@
   const heading = $derived(`h${level}`);
 </script>
 
-<header class={["bless-article", className].filter(Boolean).join(" ")} {...rest}>
+<header
+  class={["bless-article", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if topic}
     <p class="bless-article__topic">
       {#if topicHref}

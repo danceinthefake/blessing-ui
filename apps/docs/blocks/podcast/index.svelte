@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAudioPlayer,
     BlessChapterList,
@@ -10,6 +11,9 @@
   } from "blessing-ui";
   import { mockPodcastApi } from "./api";
   import { usePodcast } from "./usePodcast.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const podcast = usePodcast(mockPodcastApi);
 

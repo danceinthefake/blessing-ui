@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessSleepStage = "awake" | "rem" | "light" | "deep";
 
   export interface BlessSleepSpan {
@@ -32,7 +33,7 @@
     hours: (h: number, m: number) => string;
   }
 
-  export interface BlessSleepChartProps {
+  export interface BlessSleepChartProps extends BlessExpressionOptions {
     spans: BlessSleepSpan[];
     height?: number;
     labels?: Partial<BlessSleepChartLabels>;
@@ -42,6 +43,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { chartColor, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -57,12 +60,16 @@
   const PAD = { l: 56, r: 8, t: 8, b: 22 };
 
   let {
+    expression,
+    expressionMotion,
     spans,
     height = 180,
     labels,
     class: className = "",
     ...rest
   }: BlessSleepChartProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSleepChart");
   const text = $derived<BlessSleepChartLabels>({
@@ -94,9 +101,7 @@
     })),
   );
 
-  const asleep = $derived(
-    totals.filter((t) => t.stage !== "awake").reduce((n, t) => n + t.min, 0),
-  );
+  const asleep = $derived(totals.filter((t) => t.stage !== "awake").reduce((n, t) => n + t.min, 0));
 
   const ticks = $derived.by(() => {
     const [h, m] = (spans[0]?.start ?? "00:00").split(":").map(Number) as [number, number];
@@ -115,7 +120,11 @@
   );
 </script>
 
-<figure class={["bless-sleep", className].filter(Boolean).join(" ")} {...rest}>
+<figure
+  class={["bless-sleep", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div bind:this={box} class="bless-sleep__box">
     <svg width={width.value} {height} role="img" aria-label="{text.title}: {summary}">
       {#each ROWS as s (s)}
@@ -153,7 +162,8 @@
           style:background={chartColor(COLOR[t.stage], 0)}
           aria-hidden="true"
         ></span>
-        {text[t.stage]} {dur(t.min)}
+        {text[t.stage]}
+        {dur(t.min)}
       </span>
     {/each}
   </figcaption>

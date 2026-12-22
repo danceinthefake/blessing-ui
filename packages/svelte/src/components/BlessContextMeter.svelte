@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessContextPart {
     label: string;
     tokens: number;
@@ -11,7 +12,7 @@
     used: (used: string, max: string, share: string) => string;
   }
 
-  export interface BlessContextMeterProps {
+  export interface BlessContextMeterProps extends BlessExpressionOptions {
     parts: BlessContextPart[];
     max: number;
     warn?: number;
@@ -28,6 +29,8 @@
   import "@blessing-ui/core/styles/components/BlessContextMeter.css";
 
   let {
+    expression,
+    expressionMotion,
     parts,
     max,
     warn = 0.8,
@@ -45,14 +48,15 @@
     ...labels,
   });
 
-  const tokens = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
+  const tokens = new Intl.NumberFormat(undefined, {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  });
   const pct = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 0 });
 
   const used = $derived(parts.reduce((n, p) => n + Math.max(0, p.tokens), 0));
   const share = $derived(max > 0 ? Math.min(1, used / max) : 0);
-  const level = $derived(
-    share >= 0.95 ? "danger" : share >= warn ? "warning" : "ok",
-  );
+  const level = $derived(share >= 0.95 ? "danger" : share >= warn ? "warning" : "ok");
   const rows = $derived(
     parts.map((p, i) => ({
       ...p,
@@ -66,7 +70,15 @@
   const C = 2 * Math.PI * R;
 </script>
 
-<BlessPopover bind:open placement="top" title={text.title} class={className} {...rest}>
+<BlessPopover
+  bind:open
+  placement="top"
+  title={text.title}
+  class={className}
+  {...rest}
+  {expression}
+  {expressionMotion}
+>
   {#snippet anchor()}
     <button
       type="button"

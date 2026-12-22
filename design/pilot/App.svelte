@@ -2,6 +2,8 @@
   import logo from "../../apps/docs/public/logo.svg";
   import { expressions, type Expression } from "./expression.ts";
   import { provideExpression } from "./context.ts";
+  import States from "../../apps/docs/blocks/states/index.svelte";
+  import BlessCard from "../../packages/svelte/src/components/BlessCard.svelte";
   import Records from "./Records.svelte";
   import Handoff from "./Handoff.svelte";
   import Correction from "./Correction.svelte";
@@ -55,6 +57,9 @@
       <button aria-pressed={scenario === "records"} onclick={() => (scenario = "records")}>
         Records
       </button>
+      <button aria-pressed={scenario === "block"} onclick={() => (scenario = "block")}>
+        Block
+      </button>
     </div>
     <button class="appearance" onclick={() => dialog.showModal()} aria-haspopup="dialog">
       <i></i>Appearance
@@ -88,6 +93,24 @@
       <div hidden={scenario !== "correction"}>
         <Correction {section} {component} {override} {indonesian} {art} />
       </div>
+      <div hidden={scenario !== "block"}>
+        <BlessCard
+          as="article"
+          class="block-demo"
+          expression={component}
+          expressionMotion={override}
+        >
+          <div class="editor">
+            <h2>{indonesian ? "Proyek yang hilang" : "Where did the projects go?"}</h2>
+            <p>
+              {indonesian
+                ? "Contoh dalam bahasa Inggris. Pilih Error, lalu Retry. Proyek Anda masih tersimpan."
+                : "The project list timed out. Choose Error, then Retry to check what survived."}
+            </p>
+          </div>
+          <States expression={section} />
+        </BlessCard>
+      </div>
       <div hidden={scenario !== "records"}>
         <Records {section} {component} {override} {art} {indonesian} />
       </div>
@@ -105,13 +128,15 @@
         </select>
       </label>
       <label>
-        {scenario === "records"
-          ? "Chart"
-          : scenario === "handoff"
-            ? "Preview dialog"
-            : scenario === "correction"
-              ? "Hours input"
-              : "Reply control"}<select id="component" bind:value={component}>
+        {scenario === "block"
+          ? "Outer card"
+          : scenario === "records"
+            ? "Chart"
+            : scenario === "handoff"
+              ? "Preview dialog"
+              : scenario === "correction"
+                ? "Hours input"
+                : "Reply control"}<select id="component" bind:value={component}>
           <option value={undefined}>Inherit</option>
           {#each expressions as name}<option value={name}>{name}</option>{/each}
         </select>
@@ -130,8 +155,10 @@
       </label>
       <p class="reduced">System reduced motion is active.</p>
       <p class="tip">
-        {#if scenario === "records"}Sort the logged hours and select the longest shift. Change the
-          chart Expression. The days stay in date order.
+        {#if scenario === "block"}Set Section to Dialogue and Outer card to Composition. The
+          projects block keeps Dialogue through a retry.
+        {:else if scenario === "records"}Sort the logged hours and select the longest shift. Change
+          the chart Expression. The days stay in date order.
         {:else if scenario === "handoff"}Open the editor menu with the arrow keys. Press Escape to
           return. Try a different Expression for the preview dialog.
         {:else if scenario === "correction"}Try previewing 25 hours. Change the Expression while the
@@ -177,8 +204,10 @@
   <form method="dialog">
     <h2 id="reference">Pilot API reference</h2>
     <p>
-      {#if scenario === "records"}Which day changed? Sort the table while keeping the chart in date
-        order.
+      {#if scenario === "block"}The block owns the loading state. Changing the outer card leaves the
+        request alone.
+      {:else if scenario === "records"}Which day changed? Sort the table while keeping the chart in
+        date order.
       {:else if scenario === "handoff"}
         Where does focus go? Escape returns to the trigger. After delivery, focus moves to the
         receipt.
@@ -198,7 +227,13 @@
       </dd>
       <dt>expressionMotion</dt>
       <dd>Set true or false, or omit to inherit. System reduced motion always wins.</dd>
-      {#if scenario === "records"}
+      {#if scenario === "block"}
+        <dt>States</dt>
+        <dd>
+          The copied block provides its section choice to its descendants. The card override affects
+          only its own frame.
+        </dd>
+      {:else if scenario === "records"}
         <dt>BlessDataTable</dt>
         <dd>
           Use a stable <code>rowKey</code> for selection. The chart reads the original rows and formats

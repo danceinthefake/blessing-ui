@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessBannerLabels {
     close: string;
   }
 
-  export interface BlessBannerProps {
+  export interface BlessBannerProps extends BlessExpressionOptions {
     color?: "text" | "danger" | "info" | "warning";
     dismissible?: boolean;
     /** a `localStorage` key. A dismissed banner stays gone on the next visit. */
@@ -23,12 +24,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { readStore, writeStore } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
   import "@blessing-ui/core/styles/components/BlessBanner.css";
 
   let {
+    expression,
+    expressionMotion,
     color = "text",
     dismissible = true,
     persist,
@@ -41,6 +46,8 @@
     action,
     ...rest
   }: BlessBannerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessBanner");
   const text = $derived<BlessBannerLabels>({
@@ -70,6 +77,7 @@
     class={["bless-banner", `bless-banner--${color}`, className].filter(Boolean).join(" ")}
     aria-label={label}
     {...rest}
+    {...expressionFrame()}
   >
     <div class="bless-banner__body">{@render children?.()}</div>
     {#if action}

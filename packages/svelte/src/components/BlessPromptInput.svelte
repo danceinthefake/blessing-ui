@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessPromptInputLabels {
@@ -10,7 +11,7 @@
     remove: string;
   }
 
-  export interface BlessPromptInputProps {
+  export interface BlessPromptInputProps extends BlessExpressionOptions {
     busy?: boolean;
     disabled?: boolean;
     attach?: boolean | string;
@@ -27,6 +28,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { fileSize } from "@blessing-ui/core/utils/fileSize";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -35,6 +38,8 @@
   import "@blessing-ui/core/styles/components/BlessPromptInput.css";
 
   let {
+    expression,
+    expressionMotion,
     busy = false,
     disabled = false,
     attach = false,
@@ -48,6 +53,8 @@
     class: className = "",
     ...rest
   }: BlessPromptInputProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPromptInput");
   const text = $derived<BlessPromptInputLabels>({
@@ -90,7 +97,9 @@
 </script>
 
 <div
-  class={["bless-prompt", disabled ? "bless-prompt--disabled" : "", className].filter(Boolean).join(" ")}
+  class={["bless-prompt", disabled ? "bless-prompt--disabled" : "", className]
+    .filter(Boolean)
+    .join(" ")}
   ondragover={(e) => attach && e.preventDefault()}
   ondrop={(e) => {
     if (!attach) return;
@@ -98,6 +107,7 @@
     add(e.dataTransfer?.files);
   }}
   {...rest}
+  {...expressionFrame()}
 >
   {#if files.length}
     <ul role="list" class="bless-prompt__files">
@@ -124,11 +134,17 @@
     {disabled}
     aria-label={text.label}
     placeholder={text.placeholder}
-    onkeydown={onKey}
-  ></textarea>
+    onkeydown={onKey}></textarea>
   <div class="bless-prompt__bar">
     {#if attach}
-      <BlessButton variant="ghost" size="sm" icon {disabled} aria-label={text.attach} onclick={() => picker?.click()}>
+      <BlessButton
+        variant="ghost"
+        size="sm"
+        icon
+        {disabled}
+        aria-label={text.attach}
+        onclick={() => picker?.click()}
+      >
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
           <path
             d="M11 4.5 5.8 9.7a1.2 1.2 0 0 0 1.7 1.7l5.2-5.2a2.6 2.6 0 0 0-3.6-3.6L3.8 7.9a4 4 0 0 0 5.6 5.6L13.5 9.5"
@@ -143,13 +159,27 @@
     {/if}
     {@render actions?.()}
     {#if busy}
-      <BlessButton class="bless-prompt__go" size="sm" icon aria-label={text.stop} onclick={() => onstop?.()}>
+      <BlessButton
+        class="bless-prompt__go"
+        size="sm"
+        icon
+        aria-label={text.stop}
+        onclick={() => onstop?.()}
+      >
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
           <rect x="4" y="4" width="8" height="8" fill="currentColor" />
         </svg>
       </BlessButton>
     {:else}
-      <BlessButton class="bless-prompt__go" size="sm" icon color="accent" disabled={!canSend} aria-label={text.send} onclick={send}>
+      <BlessButton
+        class="bless-prompt__go"
+        size="sm"
+        icon
+        color="accent"
+        disabled={!canSend}
+        aria-label={text.send}
+        onclick={send}
+      >
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
           <path
             d="M8 13V3M3.5 7.5 8 3l4.5 4.5"

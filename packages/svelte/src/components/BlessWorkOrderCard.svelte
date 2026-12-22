@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessWorkOrderState = "queued" | "running" | "paused" | "blocked" | "done";
 
   export interface BlessWorkOrderCardLabels {
@@ -15,7 +16,7 @@
     progress: (done: string, target: string) => string;
   }
 
-  export interface BlessWorkOrderCardProps {
+  export interface BlessWorkOrderCardProps extends BlessExpressionOptions {
     number: string;
     product: string;
     /** how many to make */
@@ -39,6 +40,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessWorkOrderCard.css";
@@ -52,6 +55,8 @@
   };
 
   let {
+    expression,
+    expressionMotion,
     number,
     product,
     target,
@@ -68,6 +73,8 @@
     class: className = "",
     ...rest
   }: BlessWorkOrderCardProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessWorkOrderCard");
   const text = $derived<BlessWorkOrderCardLabels>({
@@ -94,15 +101,19 @@
 <article
   class={["bless-workorder", `is-${state}`, className].filter(Boolean).join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-workorder__top">
     <span class="bless-workorder__number">{number}</span>
     <span class="bless-workorder__state">
-      <span aria-hidden="true">{MARK[state]}</span> {text[state]}
+      <span aria-hidden="true">{MARK[state]}</span>
+      {text[state]}
     </span>
   </div>
   <h3 class="bless-workorder__product">{product}</h3>
-  <p class="bless-workorder__meta">{#if station}{station}{/if}{#if station && due}{" · "}{/if}{#if due}{text.due(due)}{/if}</p>
+  <p class="bless-workorder__meta">
+    {#if station}{station}{/if}{#if station && due}{" · "}{/if}{#if due}{text.due(due)}{/if}
+  </p>
   <div class="bless-workorder__progress">
     <span class="bless-workorder__count">{progressLabel}</span>
     <progress value={done} max={target} aria-label={progressLabel}></progress>

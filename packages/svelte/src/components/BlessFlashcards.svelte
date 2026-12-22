@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessFlashcard {
     front: string;
     back: string;
@@ -13,7 +14,7 @@
     done: (known: number, total: number) => string;
   }
 
-  export interface BlessFlashcardsProps {
+  export interface BlessFlashcardsProps extends BlessExpressionOptions {
     cards: BlessFlashcard[];
     labels?: Partial<BlessFlashcardsLabels>;
     class?: string;
@@ -25,6 +26,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -32,6 +35,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     cards,
     labels,
     class: className = "",
@@ -39,6 +44,8 @@
     onfinish,
     ...rest
   }: BlessFlashcardsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessFlashcards");
   const text = $derived<BlessFlashcardsLabels>({
@@ -115,7 +122,12 @@
   }
 </script>
 
-<div bind:this={root} class={["bless-flash", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  bind:this={root}
+  class={["bless-flash", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if card}
     <p class="bless-flash__progress">{text.progress(seen + 1, cards.length)}</p>
     <button

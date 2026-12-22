@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   /** Whole days, hours, minutes, and seconds in a span of milliseconds; a span in the past is all zero. */
@@ -22,7 +23,7 @@
     seconds: string;
   }
 
-  export interface BlessCountdownBannerProps {
+  export interface BlessCountdownBannerProps extends BlessExpressionOptions {
     to: Date | number | string;
     title: string;
     locale?: string;
@@ -42,6 +43,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     to,
     title,
     locale = "en",
@@ -97,7 +100,7 @@
   );
 </script>
 
-<BlessBanner class={className} {action} {...rest}>
+<BlessBanner class={className} {action} {...rest} {expression} {expressionMotion}>
   <span class="bless-countdown__title">{title}</span>
   {#if live}
     <span class="bless-countdown__live">{text.live}</span>

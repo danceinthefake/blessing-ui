@@ -34,6 +34,7 @@ for (const shared of [
   "form-expressions.css",
   "navigation-expressions.css",
   "data-expressions.css",
+  "component-expressions.css",
 ]) {
   const p = join(coreDist, "styles", shared);
   if (existsSync(p)) cssParts.push(readFileSync(p, "utf8"));

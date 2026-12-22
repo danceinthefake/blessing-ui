@@ -1,12 +1,7 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessWeather =
-    | "clear"
-    | "partly-cloudy"
-    | "cloudy"
-    | "rain"
-    | "storm"
-    | "snow"
-    | "fog";
+    "clear" | "partly-cloudy" | "cloudy" | "rain" | "storm" | "snow" | "fog";
 
   export interface BlessWeatherDay {
     /** the day as YYYY-MM-DD */
@@ -27,7 +22,7 @@
     range: (low: string, high: string) => string;
   };
 
-  export interface BlessWeatherForecastProps {
+  export interface BlessWeatherForecastProps extends BlessExpressionOptions {
     place: string;
     /** the temperature now, in the unit of `unit` */
     temp: number;
@@ -46,6 +41,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessWeatherForecast.css";
@@ -58,6 +55,8 @@
   };
 
   let {
+    expression,
+    expressionMotion,
     place,
     temp,
     weather,
@@ -71,6 +70,8 @@
     class: className = "",
     ...rest
   }: BlessWeatherForecastProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessWeatherForecast");
   const text = $derived<BlessWeatherForecastLabels>({
@@ -104,9 +105,7 @@
   const kmh = $derived(
     new Intl.NumberFormat(locale, { style: "unit", unit: "kilometer-per-hour" }),
   );
-  const day = $derived(
-    new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }),
-  );
+  const day = $derived(new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }));
   const lo = $derived(days.length ? Math.min(...days.map((d) => d.low)) : 0);
   const hi = $derived(days.length ? Math.max(...days.map((d) => d.high)) : 0);
   const at = (v: number) => ((v - lo) / (hi - lo || 1)) * 100;
@@ -149,6 +148,7 @@
   class={["bless-weather", className].filter(Boolean).join(" ")}
   aria-label={place}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-weather__now">
     {@render weatherIcon(weather, "bless-weather__icon is-big")}
@@ -191,8 +191,7 @@
             </span>
             <span class="bless-weather__low" aria-hidden="true">{deg.format(d.low)}</span>
             <span class="bless-weather__bar" aria-hidden="true">
-              <span
-                style={`inset-inline-start:${at(d.low)}%;inset-inline-end:${100 - at(d.high)}%`}
+              <span style={`inset-inline-start:${at(d.low)}%;inset-inline-end:${100 - at(d.high)}%`}
               ></span>
             </span>
             <span class="bless-weather__high" aria-hidden="true">{deg.format(d.high)}</span>

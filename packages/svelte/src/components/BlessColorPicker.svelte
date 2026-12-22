@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessColorPickerProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessColorPickerProps extends BlessExpressionOptions {
     id?: string;
     /** preset swatches: hex, or { value, label } */
     swatches?: (string | { value: string; label: string })[];
@@ -15,11 +16,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useFieldId } from "../runes/useFieldId.svelte";
   import BlessColorSwatches from "./BlessColorSwatches.svelte";
   import "@blessing-ui/core/styles/components/BlessColorPicker.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     swatches = [],
     disabled = false,
@@ -30,12 +35,17 @@
     ...rest
   }: BlessColorPickerProps = $props();
 
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
+
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
 </script>
 
 <div
-  class={["bless-color", disabled ? "bless-color--disabled" : "", className].filter(Boolean).join(" ")}
+  class={["bless-color", disabled ? "bless-color--disabled" : "", className]
+    .filter(Boolean)
+    .join(" ")}
+  {...expressionFrame()}
 >
   <label for={fieldId()} class="bless-color__well" style={`--_c: ${value}`}>
     <input

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   // Structural stand-in for a Tiptap Editor so the shipped d.ts does not depend on @tiptap/*.
@@ -42,7 +43,7 @@
     | "redo"
     | "|";
 
-  export interface BlessEditorProps {
+  export interface BlessEditorProps extends BlessExpressionOptions {
     /** the Tiptap editor instance; the content goes in the default children snippet */
     editor: BlessEditorLike | null | undefined;
     tools?: BlessEditorTool[];
@@ -61,6 +62,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useRovingFocus } from "../runes/useRovingFocus.svelte";
   import "@blessing-ui/core/styles/components/BlessEditor.css";
@@ -85,6 +88,8 @@
   ];
 
   let {
+    expression,
+    expressionMotion,
     editor,
     tools = DEFAULT_TOOLS,
     label = "Formatting",
@@ -97,6 +102,8 @@
     footer,
     ...rest
   }: BlessEditorProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessEditor");
   let toolbarEl = $state<HTMLElement | undefined>(undefined);
@@ -231,6 +238,7 @@
     .join(" ")}
   style:--_min={minHeight}
   {...rest}
+  {...expressionFrame()}
 >
   <div bind:this={toolbarEl} class="bless-editor__toolbar" role="toolbar" aria-label={label}>
     {#if toolbarSnippet}

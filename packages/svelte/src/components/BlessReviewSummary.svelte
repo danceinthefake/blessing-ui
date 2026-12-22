@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessReviewSummaryLabels {
     average: (score: string) => string;
     reviews: (count: number) => string;
     level: (stars: number, count: number) => string;
   }
 
-  export interface BlessReviewSummaryProps {
+  export interface BlessReviewSummaryProps extends BlessExpressionOptions {
     /** the number of reviews with 5, 4, 3, 2, and 1 star, in that order */
     counts: number[];
     /** the bars are buttons that set `filter` */
@@ -22,11 +23,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessReviewSummary.css";
 
   let {
+    expression,
+    expressionMotion,
     counts,
     filterable = true,
     locale = "en",
@@ -36,6 +41,8 @@
     class: className = "",
     ...rest
   }: BlessReviewSummaryProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessReviewSummary");
   const text = $derived<BlessReviewSummaryLabels>({
@@ -51,9 +58,7 @@
     [5, 4, 3, 2, 1].map((stars, i) => ({ stars, count: Math.max(0, counts[i] ?? 0) })),
   );
   const total = $derived(rows.reduce((n, r) => n + r.count, 0));
-  const avg = $derived(
-    total ? rows.reduce((n, r) => n + r.stars * r.count, 0) / total : 0,
-  );
+  const avg = $derived(total ? rows.reduce((n, r) => n + r.stars * r.count, 0) / total : 0);
   const one = $derived(
     new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   );
@@ -75,7 +80,11 @@
   <span class="bless-sr">{text.level(r.stars, r.count)}</span>
 {/snippet}
 
-<div class={["bless-reviews", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-reviews", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-reviews__score">
     <strong class="bless-reviews__avg" aria-hidden="true">{one.format(avg)}</strong>
     <span

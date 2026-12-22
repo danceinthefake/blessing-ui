@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCurrencyConverterLabels {
     amount: string;
     from: string;
@@ -8,7 +9,7 @@
     updated: (when: string) => string;
   }
 
-  export interface BlessCurrencyConverterProps {
+  export interface BlessCurrencyConverterProps extends BlessExpressionOptions {
     /** units of each currency for one unit of a common base, for example `{ USD: 1, IDR: 16250 }` */
     rates: Record<string, number>;
     locale?: string;
@@ -24,11 +25,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessCurrencyConverter.css";
 
   let {
+    expression,
+    expressionMotion,
     rates,
     locale = "en",
     updated,
@@ -39,6 +44,8 @@
     class: className = "",
     ...rest
   }: BlessCurrencyConverterProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCurrencyConverter");
   const text = $derived<BlessCurrencyConverterLabels>({
@@ -69,7 +76,7 @@
   }
 </script>
 
-<div class={["bless-fx", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-fx", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <div class="bless-fx__row">
     <label class="bless-fx__field">
       <span class="bless-fx__label">{text.amount}</span>

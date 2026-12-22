@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessStory {
     id: string;
     image: string;
@@ -26,7 +27,7 @@
     progress: (n: number, total: number) => string;
   }
 
-  export interface BlessStoriesProps {
+  export interface BlessStoriesProps extends BlessExpressionOptions {
     people: BlessStoryPerson[];
     duration?: number;
     labels?: Partial<BlessStoriesLabels>;
@@ -37,6 +38,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
@@ -45,6 +48,8 @@
   import "@blessing-ui/core/styles/components/BlessStories.css";
 
   let {
+    expression,
+    expressionMotion,
     people,
     duration = 5,
     labels,
@@ -52,6 +57,8 @@
     onseen,
     ...rest
   }: BlessStoriesProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessStories");
   const text = $derived<BlessStoriesLabels>({
@@ -138,11 +145,19 @@
   }
 </script>
 
-<div class={["bless-stories", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-stories", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <ul class="bless-stagger bless-stories__rings" aria-label={text.title}>
     {#each people as p, i (p.id)}
       <li>
-        <button type="button" class={["bless-stories__ring", p.seen ? "is-seen" : ""].filter(Boolean).join(" ")} onclick={() => show(i)}>
+        <button
+          type="button"
+          class={["bless-stories__ring", p.seen ? "is-seen" : ""].filter(Boolean).join(" ")}
+          onclick={() => show(i)}
+        >
           <span class="bless-stories__avatar">
             <BlessAvatar name={p.name} src={p.avatar} alt="" size="lg" />
           </span>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPayLine {
     label: string;
     amount: number;
@@ -16,7 +17,7 @@
     net: string;
   }
 
-  export interface BlessPayslipProps {
+  export interface BlessPayslipProps extends BlessExpressionOptions {
     employee: { name: string; id?: string; role?: string };
     company?: string;
     /** the pay period, as text, for example "November 2026" */
@@ -34,11 +35,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessPayslip.css";
 
   let {
+    expression,
+    expressionMotion,
     employee,
     company,
     period,
@@ -51,6 +56,8 @@
     class: className = "",
     ...rest
   }: BlessPayslipProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPayslip");
   const text = $derived<BlessPayslipLabels>({
@@ -73,7 +80,11 @@
   const deducted = $derived(sum(deductions));
 </script>
 
-<article class={["bless-payslip", className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-payslip", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <header class="bless-payslip__head">
     <div>
       <h2 class="bless-payslip__title">{text.title}</h2>
@@ -85,7 +96,8 @@
       <div>
         <dt>{text.employee}</dt>
         <dd>
-          {employee.name}{#if employee.id}{" "}· {employee.id}{/if}{#if employee.role}<br />{employee.role}{/if}
+          {employee.name}{#if employee.id}{" "}· {employee.id}{/if}{#if employee.role}<br
+            />{employee.role}{/if}
         </dd>
       </div>
       <div>

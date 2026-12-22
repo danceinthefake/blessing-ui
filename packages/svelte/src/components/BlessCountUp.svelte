@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessCountUpProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessCountUpProps extends BlessExpressionOptions {
     value: number;
     /** milliseconds to travel from the shown number to `value` */
     duration?: number;
@@ -16,6 +17,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import "@blessing-ui/core/styles/components/BlessCountUp.css";
@@ -24,6 +27,8 @@
   const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
   let {
+    expression,
+    expressionMotion,
     value,
     duration = 800,
     locale,
@@ -33,6 +38,8 @@
     class: className = "",
     ...rest
   }: BlessCountUpProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   let animated = $state<number | null>(null);
   const shown = $derived(animated ?? (appear ? 0 : value));
@@ -65,12 +72,7 @@
     const from = untrack(() => (initialized ? shown : shouldAppear ? 0 : target));
     initialized = true;
 
-    if (
-      typeof requestAnimationFrame !== "function" ||
-      reducedMotion() ||
-      !dur ||
-      from === target
-    ) {
+    if (typeof requestAnimationFrame !== "function" || reducedMotion() || !dur || from === target) {
       animated = target;
       return;
     }
@@ -94,6 +96,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <span class="bless-countup__visual" aria-hidden="true">
     {#if odometer}

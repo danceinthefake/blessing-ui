@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessMessageFeedbackEvent {
     rating: "good" | "bad";
     reason?: string;
@@ -18,7 +19,7 @@
     thanks: string;
   }
 
-  export interface BlessMessageFeedbackProps {
+  export interface BlessMessageFeedbackProps extends BlessExpressionOptions {
     copy?: string;
     retry?: boolean;
     reasons?: string[];
@@ -32,6 +33,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { copyText } from "@blessing-ui/core/utils/copyText";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -40,6 +43,8 @@
   import "@blessing-ui/core/styles/components/BlessMessageFeedback.css";
 
   let {
+    expression,
+    expressionMotion,
     copy,
     retry = false,
     reasons,
@@ -50,6 +55,8 @@
     onretry,
     ...rest
   }: BlessMessageFeedbackProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessMessageFeedback");
   const text = $derived<BlessMessageFeedbackLabels>({
@@ -116,7 +123,11 @@
   $effect(() => () => clearTimeout(timer));
 </script>
 
-<div class={["bless-feedback", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-feedback", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-feedback__bar">
     {#if copy !== undefined}
       <BlessButton
@@ -158,7 +169,13 @@
       </svg>
     </BlessButton>
     {#if retry}
-      <BlessButton variant="ghost" size="sm" aria-label={text.retry} title={text.retry} onclick={() => onretry?.()}>
+      <BlessButton
+        variant="ghost"
+        size="sm"
+        aria-label={text.retry}
+        title={text.retry}
+        onclick={() => onretry?.()}
+      >
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
           <path d={ICON.retry} />
         </svg>

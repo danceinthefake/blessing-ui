@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessVersion {
     id: string;
     label?: string;
@@ -10,7 +11,7 @@
     removed?: number;
   }
 
-  export interface BlessVersionHistoryProps {
+  export interface BlessVersionHistoryProps extends BlessExpressionOptions {
     versions: BlessVersion[];
     selected?: string;
     labels?: Partial<{
@@ -26,12 +27,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessVersionHistory.css";
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     versions,
     selected = $bindable<string | undefined>(),
     labels,
@@ -39,6 +44,8 @@
     onrestore,
     ...rest
   }: BlessVersionHistoryProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessVersionHistory");
   const text = $derived({
@@ -53,7 +60,12 @@
   const activeId = $derived(selected ?? versions[0]?.id);
 </script>
 
-<section class={["bless-versions", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-versions", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <ol class="bless-stagger bless-versions__list">
     {#each versions as v, i (v.id)}
       <li
@@ -84,9 +96,9 @@
           {/if}
           {#if v.added !== undefined || v.removed !== undefined}
             <span class="bless-versions__diff">
-              <span aria-hidden="true"
-                ><b class="is-add">+{v.added ?? 0}</b> <b class="is-del">−{v.removed ?? 0}</b></span
-              >
+              <span aria-hidden="true">
+                <b class="is-add">+{v.added ?? 0}</b> <b class="is-del">−{v.removed ?? 0}</b>
+              </span>
               <span class="bless-sr">{text.changes(v.added ?? 0, v.removed ?? 0)}</span>
             </span>
           {/if}

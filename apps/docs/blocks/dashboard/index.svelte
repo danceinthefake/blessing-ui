@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { untrack } from "svelte";
   import {
     BlessAvatar,
@@ -20,6 +21,9 @@
   import StatCard from "./parts/StatCard.svelte";
   import { mockDashboardApi } from "./api";
   import { statusColor, type Order, type Overview, type Period, type Point } from "./domain";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const nav: BlessNavItem[] = [
     { label: "Overview", href: "#overview" },

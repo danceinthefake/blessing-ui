@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCloudTag {
     label: string;
     weight: number;
     href?: string;
   }
 
-  export interface BlessTagCloudProps {
+  export interface BlessTagCloudProps extends BlessExpressionOptions {
     tags: BlessCloudTag[];
     min?: number;
     max?: number;
@@ -18,10 +19,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLink } from "../runes/useLink.svelte";
   import "@blessing-ui/core/styles/components/BlessTagCloud.css";
 
   let {
+    expression,
+    expressionMotion,
     tags,
     min = 0.75,
     max = 2,
@@ -31,6 +36,8 @@
     onselect,
     ...rest
   }: BlessTagCloudProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const link = useLink();
   const list = $derived.by(() => {
@@ -57,6 +64,7 @@
   class={["bless-stagger", "bless-cloud", className].filter(Boolean).join(" ")}
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   {#each list as t (t.label)}
     {@const tag = link(t.href, undefined, "button")}

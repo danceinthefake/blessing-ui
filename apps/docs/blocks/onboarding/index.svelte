@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { tick } from "svelte";
 
   import {
@@ -15,6 +16,9 @@
     type BlessPalette,
   } from "blessing-ui";
   import { mockOnboardingApi } from "./api";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const steps = [
     { label: "Workspace", description: "Name it" },

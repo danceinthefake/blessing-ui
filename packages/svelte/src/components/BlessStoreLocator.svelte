@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessStore {
     id: string;
     name: string;
@@ -10,7 +11,7 @@
     directions?: string;
   }
 
-  export interface BlessStoreLocatorProps {
+  export interface BlessStoreLocatorProps extends BlessExpressionOptions {
     stores: BlessStore[];
     locale?: string;
     labels?: Partial<{
@@ -30,11 +31,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessStoreLocator.css";
 
   let {
+    expression,
+    expressionMotion,
     stores,
     locale = "en",
     labels,
@@ -42,6 +47,8 @@
     class: className = "",
     ...rest
   }: BlessStoreLocatorProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessStoreLocator");
   const text = $derived({
@@ -76,7 +83,12 @@
   });
 </script>
 
-<section class={["bless-stores", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-stores", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <input
     bind:value={query}
     class="bless-stores__search"
@@ -87,7 +99,11 @@
   <p class="bless-stores__none" role="status">{shown.length ? "" : text.none}</p>
   <ul class="bless-stores__list">
     {#each shown as s (s.id)}
-      <li class={["bless-stores__store", value === s.id ? "is-selected" : ""].filter(Boolean).join(" ")}>
+      <li
+        class={["bless-stores__store", value === s.id ? "is-selected" : ""]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <label class="bless-stores__pick">
           <input bind:group={value} type="radio" name="{id}-store" value={s.id} />
           <span class="bless-stores__main">
@@ -101,9 +117,7 @@
                 ·
               {/if}
               {#if s.open !== undefined}
-                <span
-                  class={["bless-stores__state", s.open ? "is-open" : "is-closed"].join(" ")}
-                >
+                <span class={["bless-stores__state", s.open ? "is-open" : "is-closed"].join(" ")}>
                   {s.open ? text.open : text.closed}
                 </span>
               {/if}
@@ -116,14 +130,14 @@
         {#if s.directions || s.phone}
           <span class="bless-stores__links">
             {#if s.directions}
-              <a href={s.directions} target="_blank" rel="noopener"
-                >{text.directions}<span class="bless-sr">: {s.name}</span></a
-              >
+              <a href={s.directions} target="_blank" rel="noopener">
+                {text.directions}<span class="bless-sr">: {s.name}</span>
+              </a>
             {/if}
             {#if s.phone}
-              <a href="tel:{s.phone.replace(/[^\d+]/g, '')}"
-                >{text.call}<span class="bless-sr">: {s.name}</span></a
-              >
+              <a href="tel:{s.phone.replace(/[^\d+]/g, '')}">
+                {text.call}<span class="bless-sr">: {s.name}</span>
+              </a>
             {/if}
           </span>
         {/if}

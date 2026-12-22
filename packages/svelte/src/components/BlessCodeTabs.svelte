@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessCodeFile } from "./BlessCodeBlock.svelte";
 
   export type BlessPackageManager = "pnpm" | "npm" | "yarn" | "bun";
@@ -21,7 +22,7 @@
 
   const chosen: Record<string, string> = {};
 
-  export interface BlessCodeTabsProps {
+  export interface BlessCodeTabsProps extends BlessExpressionOptions {
     /** packages to add, for example `blessing-ui marked` */
     install?: string;
     /** add them as dev dependencies */
@@ -47,6 +48,8 @@
   import BlessCodeBlock from "./BlessCodeBlock.svelte";
 
   let {
+    expression,
+    expressionMotion,
     install,
     dev = false,
     run,
@@ -86,7 +89,10 @@
   $effect(() => {
     const name = chosen[group];
     if (name === undefined) return;
-    active = Math.max(0, files.findIndex((f) => f.name === name));
+    active = Math.max(
+      0,
+      files.findIndex((f) => f.name === name),
+    );
   });
 
   // Only a tab change records a choice. The first render does not, so nothing is saved until a person picks.
@@ -108,4 +114,12 @@
   });
 </script>
 
-<BlessCodeBlock bind:active class={className} {files} {label} {...rest} />
+<BlessCodeBlock
+  bind:active
+  class={className}
+  {files}
+  {label}
+  {...rest}
+  {expression}
+  {expressionMotion}
+/>

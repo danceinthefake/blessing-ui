@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessMarqueeLabels {
@@ -6,7 +7,7 @@
     pause: string;
   }
 
-  export interface BlessMarqueeProps {
+  export interface BlessMarqueeProps extends BlessExpressionOptions {
     /** px per second */
     speed?: number;
     /** run the other way (toward the start of the line) */
@@ -27,11 +28,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import "@blessing-ui/core/styles/components/BlessMarquee.css";
 
   let {
+    expression,
+    expressionMotion,
     speed = 40,
     reverse = false,
     pauseOnHover = true,
@@ -44,6 +49,8 @@
     children,
     ...rest
   }: BlessMarqueeProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessMarquee");
   const text = $derived<BlessMarqueeLabels>({
@@ -98,6 +105,7 @@
   aria-label={label}
   style={`--bless-marquee-time: ${seconds}s`}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-marquee__viewport">
     <div class="bless-marquee__track">
@@ -106,12 +114,7 @@
     </div>
   </div>
   {#if controls && !still}
-    <button
-      type="button"
-      class="bless-marquee__btn"
-      aria-pressed={paused}
-      onclick={togglePause}
-    >
+    <button type="button" class="bless-marquee__btn" aria-pressed={paused} onclick={togglePause}>
       {paused ? text.play : text.pause}
     </button>
   {/if}

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCourseCardLabels {
     by: (name: string) => string;
     lessons: (n: number) => string;
@@ -7,7 +8,7 @@
     finished: string;
   }
 
-  export interface BlessCourseCardProps {
+  export interface BlessCourseCardProps extends BlessExpressionOptions {
     title: string;
     href?: string;
     image?: string;
@@ -27,10 +28,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessCourseCard.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     href,
     image,
@@ -44,6 +49,8 @@
     class: className = "",
     ...rest
   }: BlessCourseCardProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCourseCard");
   const text = $derived<BlessCourseCardLabels>({
@@ -61,7 +68,11 @@
   );
 </script>
 
-<article class={["bless-course", className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-course", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if image}
     <img src={image} alt={imageAlt} class="bless-course__image" />
   {/if}

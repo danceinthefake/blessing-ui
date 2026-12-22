@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessKanbanColumn<T = unknown> {
@@ -20,7 +21,7 @@
     roleDescription: string;
   }
 
-  export interface BlessKanbanProps<T = unknown> {
+  export interface BlessKanbanProps<T = unknown> extends BlessExpressionOptions {
     columns?: BlessKanbanColumn<T>[];
     rowKey?: (item: T) => string | number;
     label?: string;
@@ -38,6 +39,8 @@
 </script>
 
 <script lang="ts" generics="T">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { onMount, tick } from "svelte";
   import { flip } from "svelte/animate";
   import { useAutoScroll } from "@blessing-ui/core/utils/useAutoScroll";
@@ -48,6 +51,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     columns = $bindable<BlessKanbanColumn<T>[]>([]),
     rowKey,
     label,
@@ -58,6 +63,8 @@
     card,
     ...rest
   }: BlessKanbanProps<T> = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessKanban");
   const text = $derived({
@@ -107,11 +114,7 @@
     const [item] = next[from]!.items.splice(index, 1);
     next[to]!.items.splice(atIndex, 0, item!);
     columns = next;
-    onmove?.(
-      item!,
-      { column: fromId, index },
-      { column: columns[to]!.id, index: atIndex },
-    );
+    onmove?.(item!, { column: fromId, index }, { column: columns[to]!.id, index: atIndex });
   }
 
   function colAt(x: number, y: number) {
@@ -248,7 +251,14 @@
   }
 </script>
 
-<div bind:this={root} class={["bless-kanban", className].filter(Boolean).join(" ")} role="group" aria-label={label ?? "Board"} {...rest}>
+<div
+  bind:this={root}
+  class={["bless-kanban", className].filter(Boolean).join(" ")}
+  role="group"
+  aria-label={label ?? "Board"}
+  {...rest}
+  {...expressionFrame()}
+>
   {#each columns as col, c (col.id)}
     <section
       class={[
@@ -271,10 +281,7 @@
         </span>
       </header>
       <ul
-        class={[
-          "bless-kanban__list",
-          endMark(c) ? "bless-kanban__list--end" : "",
-        ]
+        class={["bless-kanban__list", endMark(c) ? "bless-kanban__list--end" : ""]
           .filter(Boolean)
           .join(" ")}
         role="list"

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessCodeFile {
@@ -19,7 +20,7 @@
     copiedLive: string;
   }
 
-  export interface BlessCodeBlockProps {
+  export interface BlessCodeBlockProps extends BlessExpressionOptions {
     code?: string;
     lang?: string;
     filename?: string;
@@ -44,6 +45,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { copyText } from "@blessing-ui/core/utils/copyText";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
@@ -52,6 +55,8 @@
   import "@blessing-ui/core/styles/components/BlessCodeBlock.css";
 
   let {
+    expression,
+    expressionMotion,
     code,
     lang: langProp,
     filename,
@@ -69,6 +74,8 @@
     children,
     ...rest
   }: BlessCodeBlockProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCodeBlock");
   const text = $derived<BlessCodeBlockLabels>({
@@ -150,7 +157,11 @@
   $effect(() => () => clearTimeout(timer));
 </script>
 
-<figure class={["bless-code", className].filter(Boolean).join(" ")} {...rest}>
+<figure
+  class={["bless-code", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if files?.length || filename || lang || copy}
     <figcaption class="bless-code__head">
       {#if files?.length}
@@ -199,7 +210,18 @@
     {#if customCode}
       {@render customCode({ code: file.code, lang, lines: rows })}
     {:else}
-      <pre class={["bless-code__pre", wrap ? "bless-code__pre--wrap" : ""].filter(Boolean).join(" ")}><code>{#each rows as r (r.n)}<span class={["bless-code__line", r.hl ? "bless-code__line--hl" : ""].filter(Boolean).join(" ")}>{#if lineNumbers}<span class="bless-code__no" aria-hidden="true">{r.n}</span>{/if}{r.text}{"\n"}</span>{/each}</code></pre>
+      <pre
+        class={["bless-code__pre", wrap ? "bless-code__pre--wrap" : ""]
+          .filter(Boolean)
+          .join(" ")}><code
+          >{#each rows as r (r.n)}<span
+              class={["bless-code__line", r.hl ? "bless-code__line--hl" : ""]
+                .filter(Boolean)
+                .join(" ")}
+              >{#if lineNumbers}<span class="bless-code__no" aria-hidden="true">{r.n}</span
+                >{/if}{r.text}{"\n"}</span
+            >{/each}</code
+        ></pre>
     {/if}
   </div>
   <span class="bless-code__live bless-sr" aria-live="polite">{copied ? text.copiedLive : ""}</span>

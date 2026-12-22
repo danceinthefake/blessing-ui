@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessUpload {
@@ -10,7 +11,7 @@
     xhr?: XMLHttpRequest;
   }
 
-  export interface BlessUploaderProps {
+  export interface BlessUploaderProps extends BlessExpressionOptions {
     url?: string;
     field?: string;
     headers?: Record<string, string>;
@@ -45,6 +46,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { fileSize } from "@blessing-ui/core/utils/fileSize";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -55,6 +58,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     url,
     field = "file",
     headers,
@@ -72,6 +77,8 @@
     actions,
     ...rest
   }: BlessUploaderProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessUploader");
   const text = $derived({
@@ -185,7 +192,12 @@
   });
 </script>
 
-<div bind:this={root} class={["bless-uploader", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  bind:this={root}
+  class={["bless-uploader", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <BlessFileInput
     bind:value={picked}
     {accept}
@@ -233,9 +245,13 @@
       {:else}
         <BlessButton size="sm" variant="outline" onclick={clear}>{text.clear}</BlessButton>
         {#if !auto}
-          <BlessButton size="sm" disabled={!queue.some((i) => i.status === "queued")} onclick={start}
-            >{text.upload}</BlessButton
+          <BlessButton
+            size="sm"
+            disabled={!queue.some((i) => i.status === "queued")}
+            onclick={start}
           >
+            {text.upload}
+          </BlessButton>
         {/if}
       {/if}
     </div>

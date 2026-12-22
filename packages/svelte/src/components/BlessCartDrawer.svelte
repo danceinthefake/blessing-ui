@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCartLine {
     id: string;
     name: string;
@@ -22,7 +23,7 @@
     quantity: (name: string) => string;
   }
 
-  export interface BlessCartDrawerProps {
+  export interface BlessCartDrawerProps extends BlessExpressionOptions {
     currency?: string;
     locale?: string;
     /** the most of one line a buyer can take */
@@ -44,6 +45,8 @@
   import "@blessing-ui/core/styles/components/BlessCartDrawer.css";
 
   let {
+    expression,
+    expressionMotion,
     currency = "USD",
     locale = "en",
     max = 99,
@@ -75,9 +78,7 @@
   const subtotal = $derived(lines.reduce((n, l) => n + l.price * l.quantity, 0));
 
   function setQty(id: string, q: number) {
-    lines = lines.map((l) =>
-      l.id === id ? { ...l, quantity: Math.min(max, Math.max(1, q)) } : l,
-    );
+    lines = lines.map((l) => (l.id === id ? { ...l, quantity: Math.min(max, Math.max(1, q)) } : l));
   }
 
   function remove(id: string) {
@@ -85,7 +86,15 @@
   }
 </script>
 
-<BlessSheet bind:open side="right" class={className} title={text.title(count)} {...rest}>
+<BlessSheet
+  bind:open
+  side="right"
+  class={className}
+  title={text.title(count)}
+  {...rest}
+  {expression}
+  {expressionMotion}
+>
   {#if !lines.length}
     <p class="bless-cart__empty">{text.empty}</p>
   {:else}
@@ -152,7 +161,9 @@
         <strong>{money.format(subtotal)}</strong>
       </div>
       <p class="bless-cart__note">{text.note}</p>
-      <BlessButton block disabled={!lines.length} onclick={() => oncheckout?.()}>{text.checkout}</BlessButton>
+      <BlessButton block disabled={!lines.length} onclick={() => oncheckout?.()}>
+        {text.checkout}
+      </BlessButton>
     </div>
   {/snippet}
 </BlessSheet>

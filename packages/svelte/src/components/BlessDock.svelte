@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessDockItem {
@@ -17,7 +18,7 @@
     return d >= radius ? 1 : 1 + (max - 1) * (0.5 + 0.5 * Math.cos((Math.PI * d) / radius));
   }
 
-  export interface BlessDockProps {
+  export interface BlessDockProps extends BlessExpressionOptions {
     items: BlessDockItem[];
     /** the screen edge it sits on: sets the direction it lays out, grows and is navigated in */
     position?: "bottom" | "left" | "right";
@@ -36,10 +37,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import "@blessing-ui/core/styles/components/BlessDock.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     position = "bottom",
     size = 44,
@@ -51,6 +56,8 @@
     item,
     ...rest
   }: BlessDockProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const vertical = $derived(position !== "bottom");
   let root = $state<HTMLElement | undefined>(undefined);
@@ -144,6 +151,7 @@
   onfocusout={calm}
   onkeydown={onKey}
   {...rest}
+  {...expressionFrame()}
 >
   {#each items as it, i (it.id)}
     {#if it.href}

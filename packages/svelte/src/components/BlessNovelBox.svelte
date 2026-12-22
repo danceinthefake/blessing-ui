@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessNovelBoxLabels {
@@ -6,7 +7,7 @@
     skip: string;
   }
 
-  export interface BlessNovelBoxProps {
+  export interface BlessNovelBoxProps extends BlessExpressionOptions {
     name?: string;
     avatar?: string;
     emblem?: boolean;
@@ -27,6 +28,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
@@ -34,6 +37,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     name,
     avatar,
     emblem = false,
@@ -51,6 +56,8 @@
     onnext,
     ...rest
   }: BlessNovelBoxProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessNovelBox");
   const words = $derived<BlessNovelBoxLabels>({
@@ -140,6 +147,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   {#if hasPortrait}
     <div class="bless-novel__portrait" aria-hidden="true">

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessReasoningLabels {
@@ -7,7 +8,7 @@
     done: string;
   }
 
-  export interface BlessReasoningProps {
+  export interface BlessReasoningProps extends BlessExpressionOptions {
     text?: string;
     streaming?: boolean;
     duration?: number;
@@ -21,11 +22,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessReasoning.css";
 
   let {
+    expression,
+    expressionMotion,
     text: textProp,
     streaming = false,
     duration,
@@ -36,6 +41,8 @@
     class: className = "",
     ...rest
   }: BlessReasoningProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessReasoning");
   const text = $derived<BlessReasoningLabels>({
@@ -68,11 +75,7 @@
 
   const seconds = $derived(duration ?? measured);
   const head = $derived(
-    streaming
-      ? text.thinking
-      : seconds !== undefined
-        ? text.thought(seconds)
-        : text.done,
+    streaming ? text.thinking : seconds !== undefined ? text.thought(seconds) : text.done,
   );
 
   function toggle(e: Event) {
@@ -90,9 +93,16 @@
   open={shown}
   ontoggle={toggle}
   {...rest}
+  {...expressionFrame()}
 >
   <summary class="bless-reasoning__head">
-    <svg class="bless-reasoning__icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+    <svg
+      class="bless-reasoning__icon"
+      viewBox="0 0 16 16"
+      width="14"
+      height="14"
+      aria-hidden="true"
+    >
       <path
         d="M8 1.5a4.5 4.5 0 0 0-2.6 8.2V12h5.2V9.7A4.5 4.5 0 0 0 8 1.5ZM6 14h4"
         fill="none"

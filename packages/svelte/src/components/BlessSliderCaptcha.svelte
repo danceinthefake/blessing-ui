@@ -1,10 +1,11 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessSliderCaptchaLabels {
     verified: string;
     failed: string;
   }
 
-  export interface BlessSliderCaptchaProps {
+  export interface BlessSliderCaptchaProps extends BlessExpressionOptions {
     /** background picture; without it a checker pattern is drawn */
     src?: string;
     /** how close counts, as a fraction of the track (0.03 = 3%) */
@@ -21,11 +22,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessSliderCaptcha.css";
 
   let {
+    expression,
+    expressionMotion,
     src,
     tolerance = 0.03,
     label = "Slide the piece into the gap",
@@ -36,6 +41,8 @@
     onfail,
     ...rest
   }: BlessSliderCaptchaProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSliderCaptcha");
   const text = $derived<BlessSliderCaptchaLabels>({
@@ -83,10 +90,7 @@
     src ? `background-image: url(${src}); background-size: ${W}px ${H()}px` : "",
   );
   const pieceStyle = $derived(
-    [
-      stageBg,
-      src ? `background-position: -${gapX()}px -${gapY()}px` : "",
-    ]
+    [stageBg, src ? `background-position: -${gapX()}px -${gapY()}px` : ""]
       .filter(Boolean)
       .join("; "),
   );
@@ -162,6 +166,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <div
     bind:this={stage}

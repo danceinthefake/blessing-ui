@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessBadge,
     BlessSection,
@@ -7,6 +8,9 @@
     BlessText,
     type BlessColumn,
   } from "blessing-ui";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   type Station = { station: string; day: string; time: string; note?: string };
   const columns: BlessColumn<Station>[] = [

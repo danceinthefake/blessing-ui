@@ -1,10 +1,14 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { onMount } from "svelte";
 
   import { BlessLessonPath, BlessText, type BlessVideoNote } from "blessing-ui";
   import { mockCourseApi } from "./api";
   import { canOpen, current, type Lesson } from "./domain";
   import LessonPane from "./parts/LessonPane.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let lessons = $state<Lesson[]>([]);
   let openId = $state<string>();

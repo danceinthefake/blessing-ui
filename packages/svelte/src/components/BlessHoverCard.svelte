@@ -1,8 +1,9 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { Placement } from "../runes/useFloating.svelte";
 
-  export interface BlessHoverCardProps {
+  export interface BlessHoverCardProps extends BlessExpressionOptions {
     placement?: Placement;
     openDelay?: number;
     closeDelay?: number;
@@ -19,6 +20,8 @@
   import "@blessing-ui/core/styles/components/BlessHoverCard.css";
 
   let {
+    expression,
+    expressionMotion,
     placement = "bottom",
     openDelay = 400,
     closeDelay = 200,
@@ -39,6 +42,8 @@
   class={["bless-hover-card", className].filter(Boolean).join(" ")}
   anchor={trigger}
   {...rest}
+  {expression}
+  {expressionMotion}
 >
   {@render children?.()}
 </BlessPopover>

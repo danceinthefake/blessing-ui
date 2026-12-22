@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessKeyValue {
     key: string;
     value: string;
@@ -13,7 +14,7 @@
     duplicate: string;
   }
 
-  export interface BlessKeyValueEditorProps {
+  export interface BlessKeyValueEditorProps extends BlessExpressionOptions {
     toggle?: boolean;
     secret?: boolean;
     disabled?: boolean;
@@ -25,12 +26,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useFieldState } from "../runes/useFieldId.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessKeyValueEditor.css";
 
   let {
+    expression,
+    expressionMotion,
     toggle = false,
     secret = false,
     disabled = false,
@@ -39,6 +44,8 @@
     class: className = "",
     ...rest
   }: BlessKeyValueEditorProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessKeyValueEditor");
   const text = $derived<BlessKeyValueEditorLabels>({
@@ -75,16 +82,11 @@
 
 <div
   bind:this={root}
-  class={[
-    "bless-kv",
-    toggle ? "bless-kv--toggle" : "",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ")}
+  class={["bless-kv", toggle ? "bless-kv--toggle" : "", className].filter(Boolean).join(" ")}
   role="group"
   aria-labelledby={fs.labelledby}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-kv__head" aria-hidden="true">
     {#if toggle}
@@ -96,10 +98,7 @@
   </div>
   {#each shown as r, i (i)}
     <div
-      class={[
-        "bless-kv__row",
-        toggle && r.enabled === false ? "bless-kv__row--off" : "",
-      ]
+      class={["bless-kv__row", toggle && r.enabled === false ? "bless-kv__row--off" : ""]
         .filter(Boolean)
         .join(" ")}
     >
@@ -110,8 +109,7 @@
           checked={r.enabled !== false}
           disabled={disabled || i === rows.length}
           aria-label={`${text.enabled} ${i + 1}`}
-          onchange={(e) =>
-            edit(i, { enabled: (e.currentTarget as HTMLInputElement).checked })}
+          onchange={(e) => edit(i, { enabled: (e.currentTarget as HTMLInputElement).checked })}
         />
       {/if}
       <input

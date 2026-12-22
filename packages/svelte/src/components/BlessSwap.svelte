@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessSwapProps {
+  export interface BlessSwapProps extends BlessExpressionOptions {
     id?: string;
     label: string;
     checked?: boolean;
@@ -15,10 +16,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useFieldId } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessSwap.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     label,
     checked = $bindable(false),
@@ -29,6 +34,8 @@
     off,
     ...rest
   }: BlessSwapProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
@@ -45,6 +52,7 @@
   ]
     .filter(Boolean)
     .join(" ")}
+  {...expressionFrame()}
 >
   <input
     {...rest}

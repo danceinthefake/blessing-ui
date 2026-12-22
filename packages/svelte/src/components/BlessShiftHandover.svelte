@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessIssueLevel = "info" | "watch" | "stop";
 
   export interface BlessHandoverIssue {
@@ -9,7 +10,7 @@
     owner?: string;
   }
 
-  export interface BlessShiftHandoverProps {
+  export interface BlessShiftHandoverProps extends BlessExpressionOptions {
     title: string;
     by: string;
     notes?: string;
@@ -33,6 +34,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessShiftHandover.css";
@@ -41,6 +44,8 @@
   const MARK: Record<BlessIssueLevel, string> = { stop: "✕", watch: "!", info: "i" };
 
   let {
+    expression,
+    expressionMotion,
     title,
     by,
     notes,
@@ -52,6 +57,8 @@
     onacknowledge,
     ...rest
   }: BlessShiftHandoverProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessShiftHandover");
   const text = $derived({
@@ -82,7 +89,11 @@
   }
 </script>
 
-<article class={["bless-handover", className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-handover", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <header class="bless-handover__head">
     <h3 class="bless-handover__title">{title}</h3>
     <span class="bless-handover__by">{by}</span>
@@ -111,16 +122,15 @@
                 type="checkbox"
                 checked={!!i.closed}
                 aria-label={text.close(i.text)}
-                onchange={(e) =>
-                  flip(i.id, (e.currentTarget as HTMLInputElement).checked)}
+                onchange={(e) => flip(i.id, (e.currentTarget as HTMLInputElement).checked)}
               />
               <span class="bless-handover__level">
                 <span aria-hidden="true">{MARK[i.level]}</span>
                 {text[i.level]}
               </span>
-              <span class="bless-handover__text"
-                >{i.text}{#if i.owner}{" · "}{text.owner(i.owner)}{/if}</span
-              >
+              <span class="bless-handover__text">
+                {i.text}{#if i.owner}{" · "}{text.owner(i.owner)}{/if}
+              </span>
             </label>
           </li>
         {/each}

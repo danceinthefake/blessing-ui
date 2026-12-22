@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessTransaction {
     id: string;
     title: string;
@@ -18,7 +19,7 @@
     total: (sum: string) => string;
   }
 
-  export interface BlessTransactionListProps {
+  export interface BlessTransactionListProps extends BlessExpressionOptions {
     transactions: BlessTransaction[];
     currency?: string;
     locale?: string;
@@ -29,11 +30,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessTransactionList.css";
 
   let {
+    expression,
+    expressionMotion,
     transactions,
     currency = "USD",
     locale = "en",
@@ -41,6 +46,8 @@
     class: className = "",
     ...rest
   }: BlessTransactionListProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTransactionList");
   const text = $derived<BlessTransactionListLabels>({
@@ -82,6 +89,7 @@
   class={["bless-txns", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   {#each days as d (d.date)}
     <div class="bless-txns__day">
@@ -98,12 +106,16 @@
               {#if t.category || t.pending}
                 <span class="bless-txns__meta">
                   {t.category ?? ""}{#if t.category && t.pending}{" · "}{/if}{#if t.pending}<span
-                      class="bless-txns__pending">{text.pending}</span
-                    >{/if}
+                      class="bless-txns__pending"
+                    >
+                      {text.pending}
+                    </span>{/if}
                 </span>
               {/if}
             </span>
-            <span class={["bless-txns__amount", t.amount > 0 ? "is-in" : ""].filter(Boolean).join(" ")}>
+            <span
+              class={["bless-txns__amount", t.amount > 0 ? "is-in" : ""].filter(Boolean).join(" ")}
+            >
               {signed(t.amount)}
             </span>
           </li>

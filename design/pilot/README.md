@@ -4,7 +4,7 @@
 
 Maya asks for one word. A writer adds it, saves the sentence, and loses the connection. The writer needs to know which part of the work to repeat.
 
-The [Phase 7 migration](../migration.md) connects this pilot to BlessCard, BlessButton, and BlessAlert in the Svelte package source. The pilot holds the examples in memory. Refreshing the page clears all five scenarios. No message or payroll request leaves the browser.
+The [Phase 7 migration](../migration.md) connects this pilot to BlessCard, BlessButton, and BlessAlert in the Svelte package source. The pilot holds the examples in memory. Refreshing the page clears all six scenarios. No message or payroll request leaves the browser.
 
 ## Follow the reply
 
@@ -50,6 +50,15 @@ The [navigation exercise](navigation.mjs) changes the Expression programmaticall
 
 The [records exercise](records.mjs) checks keyboard selection, sort direction, chart units, independent motion and the narrow layout in English and Indonesian.
 
+## Recover a project list
+
+1. Select **Block**, then **Error**. The English States example explains why the list is missing.
+2. Set **Section** to Dialogue and **Outer card** to Composition. Turn off the card cue.
+3. Select **Retry**. The list returns with three projects. Its controls retain Dialogue.
+4. Choose **Error** again. Select **Retry** and immediately choose **Empty**. The delayed response leaves the new choice alone.
+
+The studio uses the [copyable block](../../apps/docs/blocks/states/index.svelte) with a [source entry](block-api.ts) so it shares the pilot's context. The separate [package check](block-ssr.mjs) runs against the built distribution after `pnpm --filter blessing-ui build`.
+
 ## What leads the interaction?
 
 **Manuscript** leads while the writer compares the sentences. In payroll, a row keeps June 16 beside the original and proposed hours. **Threshold** leads before the choice because the audience matters. Maya receives only the decision. The manager receives a correction for approval.
@@ -84,6 +93,7 @@ node design/pilot/interaction.mjs
 node design/pilot/forms.mjs
 node design/pilot/navigation.mjs
 node design/pilot/records.mjs
+node design/pilot/blocks.mjs
 ```
 
 The [browser exercise](interaction.mjs) covers server HTML, hydration, focus return, keyboard activation, recovery, scope changes, and motion. It tests English and Indonesian scene content at 260 and 460 px. The studio controls stay in English.

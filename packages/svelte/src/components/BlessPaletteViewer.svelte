@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessColorPalette {
     name: string;
     /** the shades, light to dark, each with a label such as `500` and a hex value */
@@ -12,7 +13,7 @@
     onBlack: string;
   }
 
-  export interface BlessPaletteViewerProps {
+  export interface BlessPaletteViewerProps extends BlessExpressionOptions {
     palettes: BlessColorPalette[];
     labels?: Partial<BlessPaletteViewerLabels>;
     class?: string;
@@ -21,6 +22,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { contrastRatio } from "@blessing-ui/core/utils/contrast";
   import { copyText } from "@blessing-ui/core/utils/copyText";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -28,11 +31,15 @@
   import "@blessing-ui/core/styles/components/BlessPaletteViewer.css";
 
   let {
+    expression,
+    expressionMotion,
     palettes,
     labels,
     class: className = "",
     ...rest
   }: BlessPaletteViewerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPaletteViewer");
   const text = $derived<BlessPaletteViewerLabels>({
@@ -66,7 +73,11 @@
   $effect(() => () => clearTimeout(timer));
 </script>
 
-<div class={["bless-palettes", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-palettes", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#each palettes as p (p.name)}
     <section class="bless-palettes__palette" aria-label={p.name}>
       <p class="bless-palettes__name">{p.name}</p>
@@ -87,14 +98,12 @@
             </button>
             <code class="bless-palettes__value">{s.value}</code>
             <span class="bless-palettes__ratio">
-              {cut(ratio(s.value, "#fff"))} {text.onWhite}{#if ratio(s.value, "#fff") >= 4.5}<b>
-                  {" "}AA</b
-                >{/if}
+              {cut(ratio(s.value, "#fff"))}
+              {text.onWhite}{#if ratio(s.value, "#fff") >= 4.5}<b> {" "}AA</b>{/if}
             </span>
             <span class="bless-palettes__ratio">
-              {cut(ratio(s.value, "#000"))} {text.onBlack}{#if ratio(s.value, "#000") >= 4.5}<b>
-                  {" "}AA</b
-                >{/if}
+              {cut(ratio(s.value, "#000"))}
+              {text.onBlack}{#if ratio(s.value, "#000") >= 4.5}<b> {" "}AA</b>{/if}
             </span>
           </li>
         {/each}

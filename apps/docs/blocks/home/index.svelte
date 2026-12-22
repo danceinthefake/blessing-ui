@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { onMount } from "svelte";
 
   import {
@@ -12,6 +13,9 @@
   } from "blessing-ui";
   import { mockHomeApi } from "./api";
   import { apply, matching, type BlessRoom, type Device, type Scene } from "./domain";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let rooms = $state<BlessRoom[]>([]);
   let devices = $state<Device[]>([]);

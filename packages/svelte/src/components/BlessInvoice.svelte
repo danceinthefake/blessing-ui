@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessInvoiceLine {
     description: string;
     quantity: number;
@@ -19,10 +20,14 @@
     for (const l of lines)
       if (l.tax) taxes.set(l.tax, (taxes.get(l.tax) ?? 0) + (l.quantity * l.price * l.tax) / 100);
     const tax = [...taxes.values()].reduce((n, t) => n + t, 0);
-    return { subtotal, taxes: [...taxes.entries()].sort(([a], [b]) => a - b), total: subtotal + tax };
+    return {
+      subtotal,
+      taxes: [...taxes.entries()].sort(([a], [b]) => a - b),
+      total: subtotal + tax,
+    };
   }
 
-  export interface BlessInvoiceProps {
+  export interface BlessInvoiceProps extends BlessExpressionOptions {
     number: string;
     issued: string;
     due?: string;
@@ -58,11 +63,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessInvoice.css";
 
   let {
+    expression,
+    expressionMotion,
     number,
     issued,
     due,
@@ -78,6 +87,8 @@
     class: className = "",
     ...rest
   }: BlessInvoiceProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessInvoice");
   const text = $derived({
@@ -121,7 +132,11 @@
   };
 </script>
 
-<article class={["bless-invoice", `is-${status}`, className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-invoice", `is-${status}`, className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <header class="bless-invoice__head">
     <div>
       <h2 class="bless-invoice__title">{text.invoice}</h2>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   /** The name of a column as in a spreadsheet app: A … Z, AA, AB … */
   export function columnName(i: number): string {
     let s = "";
@@ -13,7 +14,7 @@
     return rows.map((r) => r.split("\t"));
   }
 
-  export interface BlessSpreadsheetProps {
+  export interface BlessSpreadsheetProps extends BlessExpressionOptions {
     /** the names over the columns; default: A, B, C … */
     columns?: string[];
     /** at least this many columns, for an empty sheet */
@@ -30,11 +31,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import "@blessing-ui/core/styles/components/BlessSpreadsheet.css";
 
   let {
+    expression,
+    expressionMotion,
     columns,
     minColumns = 0,
     readonly = false,
@@ -45,12 +50,12 @@
     ...rest
   }: BlessSpreadsheetProps = $props();
 
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
+
   const colCount = $derived(
     Math.max(minColumns, columns?.length ?? 0, ...value.map((r) => r.length), 1),
   );
-  const heads = $derived(
-    Array.from({ length: colCount }, (_, i) => columns?.[i] ?? columnName(i)),
-  );
+  const heads = $derived(Array.from({ length: colCount }, (_, i) => columns?.[i] ?? columnName(i)));
   const cellValue = (r: number, c: number) => value[r]?.[c] ?? "";
   const numeric = (v: string) => v.trim() !== "" && !Number.isNaN(Number(v.replace(/,/g, "")));
 
@@ -111,9 +116,7 @@
     if (readonly) return;
     editing = true;
     draft = start ?? cellValue(at.r, at.c);
-    tick().then(() =>
-      table?.querySelector<HTMLInputElement>(".bless-spreadsheet__input")?.focus(),
-    );
+    tick().then(() => table?.querySelector<HTMLInputElement>(".bless-spreadsheet__input")?.focus());
   }
 
   // `refocus` is false on blur: the person already went to another field
@@ -233,7 +236,11 @@
   }
 </script>
 
-<div class={["bless-spreadsheet", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-spreadsheet", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <table
     bind:this={table}
     class="bless-spreadsheet__table"

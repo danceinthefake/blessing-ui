@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessNewsletterSignupLabels {
     label: string;
     button: string;
@@ -8,7 +9,7 @@
     policy: string;
   }
 
-  export interface BlessNewsletterSignupProps {
+  export interface BlessNewsletterSignupProps extends BlessExpressionOptions {
     status?: "idle" | "loading" | "done";
     error?: string;
     privacyHref?: string;
@@ -21,12 +22,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessInput from "./BlessInput.svelte";
   import "@blessing-ui/core/styles/components/BlessNewsletterSignup.css";
 
   let {
+    expression,
+    expressionMotion,
     status = "idle",
     error,
     privacyHref,
@@ -36,6 +41,8 @@
     onsubscribe,
     ...rest
   }: BlessNewsletterSignupProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessNewsletterSignup");
   const text = $derived<BlessNewsletterSignupLabels>({
@@ -63,11 +70,22 @@
   }
 </script>
 
-<div class={["bless-newsletter", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-newsletter", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if status === "done"}
     <p class="bless-newsletter__done" role="status">{text.done}</p>
   {:else}
-    <form class="bless-newsletter__form" novalidate onsubmit={(e) => { e.preventDefault(); submit(e); }}>
+    <form
+      class="bless-newsletter__form"
+      novalidate
+      onsubmit={(e) => {
+        e.preventDefault();
+        submit(e);
+      }}
+    >
       <BlessInput
         bind:value={email}
         class="bless-newsletter__field"

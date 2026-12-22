@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessInfiniteScrollProps {
+  export interface BlessInfiniteScrollProps extends BlessExpressionOptions {
     disabled?: boolean;
     offset?: number;
     root?: HTMLElement | null;
@@ -18,6 +19,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { onMount, untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -26,6 +29,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     disabled = false,
     offset = 200,
     root = null,
@@ -39,6 +44,8 @@
     done: doneSlot,
     ...rest
   }: BlessInfiniteScrollProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessInfiniteScroll");
   const text = $derived({
@@ -97,7 +104,11 @@
   }
 </script>
 
-<div class={["bless-infinite", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-infinite", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {@render children?.()}
   <div bind:this={sentinel} class="bless-infinite__sentinel" aria-hidden="true"></div>
   <div class="bless-infinite__status" role="status" aria-live="polite">

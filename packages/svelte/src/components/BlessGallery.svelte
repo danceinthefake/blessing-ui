@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessGalleryItem {
@@ -8,7 +9,7 @@
     caption?: string;
   }
 
-  export interface BlessGalleryProps {
+  export interface BlessGalleryProps extends BlessExpressionOptions {
     items: BlessGalleryItem[];
     columns?: string;
     loop?: boolean;
@@ -21,11 +22,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessLightbox from "./BlessLightbox.svelte";
   import "@blessing-ui/core/styles/components/BlessGallery.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     columns = "160px",
     loop = true,
@@ -35,6 +40,8 @@
     thumb,
     ...rest
   }: BlessGalleryProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessGallery");
   const text = $derived({
@@ -50,7 +57,11 @@
     item.alt || item.caption || `Image ${i + 1} of ${items.length}`;
 </script>
 
-<div class={["bless-gallery", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-gallery", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <ul role="list" class="bless-stagger bless-gallery__grid" style:--_col={columns}>
     {#each items as item, i (item.src)}
       <li class="bless-gallery__cell">

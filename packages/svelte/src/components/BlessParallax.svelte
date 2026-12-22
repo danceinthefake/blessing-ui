@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessParallaxProps {
+  export interface BlessParallaxProps extends BlessExpressionOptions {
     src?: string;
     height?: string;
     /** 0 = fixed, 1 = scrolls with page */
@@ -16,9 +17,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessParallax.css";
 
   let {
+    expression,
+    expressionMotion,
     src,
     height = "320px",
     speed = 0.5,
@@ -29,6 +34,8 @@
     style = "",
     ...rest
   }: BlessParallaxProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   let root = $state<HTMLElement | undefined>();
   let y = $state(0);
@@ -70,6 +77,7 @@
   class={["bless-parallax", className].filter(Boolean).join(" ")}
   style={mergedStyle}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-parallax__media">
     {#if media}

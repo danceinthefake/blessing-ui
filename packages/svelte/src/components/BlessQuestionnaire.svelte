@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { BlessAnswers, BlessQuestion } from "@blessing-ui/core/helpers/questionnaire";
 
@@ -12,7 +13,7 @@
     required: string;
   }
 
-  export interface BlessQuestionnaireProps {
+  export interface BlessQuestionnaireProps extends BlessExpressionOptions {
     questions: BlessQuestion[];
     shortcuts?: boolean;
     labels?: Partial<BlessQuestionnaireLabels>;
@@ -26,6 +27,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -37,6 +40,8 @@
   import "@blessing-ui/core/styles/components/BlessQuestionnaire.css";
 
   let {
+    expression,
+    expressionMotion,
     questions,
     shortcuts = true,
     labels,
@@ -47,6 +52,8 @@
     class: className = "",
     ...rest
   }: BlessQuestionnaireProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessQuestionnaire");
   const L = $derived<BlessQuestionnaireLabels>({
@@ -128,8 +135,15 @@
     }}
     onkeydown={onKey}
     {...rest}
+    {...expressionFrame()}
   >
-    <BlessProgress value={step + 1} max={questions.length} size="sm" label={`${step + 1} / ${questions.length}`} class="bless-questionnaire__progress" />
+    <BlessProgress
+      value={step + 1}
+      max={questions.length}
+      size="sm"
+      label={`${step + 1} / ${questions.length}`}
+      class="bless-questionnaire__progress"
+    />
 
     <fieldset bind:this={item} class="bless-questionnaire__item" tabindex="-1">
       <legend id={legendId} class="bless-questionnaire__title">{q.title}</legend>
@@ -177,9 +191,13 @@
     </fieldset>
 
     <div class="bless-questionnaire__actions">
-      <BlessButton variant="ghost" size="sm" disabled={step === 0} onclick={() => (step -= 1)}>{L.previous}</BlessButton>
+      <BlessButton variant="ghost" size="sm" disabled={step === 0} onclick={() => (step -= 1)}>
+        {L.previous}
+      </BlessButton>
       <span class="bless-questionnaire__spacer"></span>
-      {#if q.skippable}<BlessButton variant="outline" size="sm" onclick={skip}>{L.skip}</BlessButton>{/if}
+      {#if q.skippable}<BlessButton variant="outline" size="sm" onclick={skip}>
+          {L.skip}
+        </BlessButton>{/if}
       <BlessButton type="submit" size="sm">{last ? L.submit : L.next}</BlessButton>
     </div>
   </form>

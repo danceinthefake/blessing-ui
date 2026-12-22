@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessIndicatorProps {
+  export interface BlessIndicatorProps extends BlessExpressionOptions {
     /** number -> count badge, true -> dot, falsy -> hidden */
     value?: number | boolean;
     max?: number;
@@ -17,10 +18,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessIndicator.css";
 
   let {
+    expression,
+    expressionMotion,
     value,
     max = 99,
     color = "text",
@@ -32,9 +37,9 @@
     ...rest
   }: BlessIndicatorProps = $props();
 
-  const text = $derived(
-    typeof value === "number" ? (value > max ? `${max}+` : String(value)) : "",
-  );
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
+
+  const text = $derived(typeof value === "number" ? (value > max ? `${max}+` : String(value)) : "");
   const show = $derived(value === true || (typeof value === "number" && value > 0));
 </script>
 
@@ -43,6 +48,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   {@render children?.()}
   {#if show}
@@ -56,8 +62,9 @@
         .filter(Boolean)
         .join(" ")}
       aria-hidden="true"
-      ><span class="bless-indicator__text">{text}</span></span
     >
+      <span class="bless-indicator__text">{text}</span>
+    </span>
   {/if}
   <!-- the label is the text of an always-present status region, so a change is read in full
        ("4 unread", not "4") and one that appears from zero is not missed -->

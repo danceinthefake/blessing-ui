@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const workspace = createRequire(new URL("../../packages/svelte/package.json", import.meta.url));
 const { createServer } = await import(pathToFileURL(workspace.resolve("vite")).href);
@@ -11,7 +11,15 @@ export async function start(port = 0) {
   const server = await createServer({
     configFile: false,
     root: import.meta.dirname,
-    resolve: { dedupe: ["svelte"] },
+    resolve: {
+      dedupe: ["svelte"],
+      alias: [
+        {
+          find: /^blessing-ui$/,
+          replacement: fileURLToPath(new URL("./block-api.ts", import.meta.url)),
+        },
+      ],
+    },
     plugins: [
       svelte(),
       {

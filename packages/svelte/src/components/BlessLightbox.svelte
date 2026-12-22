@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessLightboxItem {
     src: string;
     thumb?: string;
@@ -14,7 +15,7 @@
     image: (n: number, of: number) => string;
   }
 
-  export interface BlessLightboxProps {
+  export interface BlessLightboxProps extends BlessExpressionOptions {
     items: BlessLightboxItem[];
     index?: number;
     loop?: boolean;
@@ -26,6 +27,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
@@ -33,6 +36,8 @@
   import "@blessing-ui/core/styles/components/BlessLightbox.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     index = $bindable(-1),
     loop = true,
@@ -41,6 +46,8 @@
     class: className = "",
     ...rest
   }: BlessLightboxProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessLightbox");
   const text = $derived<BlessLightboxLabels>({
@@ -126,7 +133,7 @@
   }
 </script>
 
-<div class="bless-lightbox__root" onkeydown={onKey} {...rest}>
+<div class="bless-lightbox__root" onkeydown={onKey} {...rest} {...expressionFrame()}>
   <BlessModal
     bind:open
     size="lg"

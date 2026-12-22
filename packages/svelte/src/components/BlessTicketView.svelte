@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessTicketStatus = "open" | "pending" | "solved";
   export type BlessTicketPriority = "low" | "normal" | "high" | "urgent";
 
@@ -10,7 +11,7 @@
     body: string;
   }
 
-  export interface BlessTicketViewProps {
+  export interface BlessTicketViewProps extends BlessExpressionOptions {
     subject: string;
     number: string;
     customer: { name: string; email?: string };
@@ -38,12 +39,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessTicketView.css";
 
   let {
+    expression,
+    expressionMotion,
     subject,
     number,
     customer,
@@ -56,6 +61,8 @@
     onstatus,
     ...rest
   }: BlessTicketViewProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTicketView");
   const text = $derived({
@@ -92,14 +99,18 @@
   }
 </script>
 
-<article class={["bless-tkview", className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-tkview", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <header class="bless-tkview__head">
     <span class="bless-tkview__number">{number}</span>
     <h2 class="bless-tkview__subject">{subject}</h2>
     <div class="bless-tkview__meta">
-      <span
-        >{customer.name}{#if customer.email}{" · "}{customer.email}{/if}</span
-      >
+      <span>
+        {customer.name}{#if customer.email}{" · "}{customer.email}{/if}
+      </span>
       <span class={["bless-tkview__prio", `is-${priority}`].join(" ")}>
         <span aria-hidden="true">{PRIO[priority]}</span>
         {text.priority}: {text[priority]}
@@ -108,7 +119,8 @@
         <span>{text.status}</span>
         <select
           bind:value={status}
-          onchange={(e) => onstatus?.((e.currentTarget as HTMLSelectElement).value as BlessTicketStatus)}
+          onchange={(e) =>
+            onstatus?.((e.currentTarget as HTMLSelectElement).value as BlessTicketStatus)}
         >
           <option value="open">{text.open}</option>
           <option value="pending">{text.pending}</option>
@@ -134,7 +146,10 @@
       </li>
     {/each}
   </ol>
-  <form class={["bless-tkview__reply", `is-${mode}`].join(" ")} onsubmit={(e) => (e.preventDefault(), send())}>
+  <form
+    class={["bless-tkview__reply", `is-${mode}`].join(" ")}
+    onsubmit={(e) => (e.preventDefault(), send())}
+  >
     <div class="bless-tkview__modes" role="radiogroup" aria-label={text.reply}>
       <label>
         <input type="radio" name={`${uid}-mode`} value="reply" bind:group={mode} />
@@ -150,13 +165,12 @@
       rows="4"
       aria-label={mode === "note" ? text.note : text.reply}
       placeholder={text.placeholder}
-      aria-describedby={mode === "note" ? `${uid}-internal` : undefined}
-    ></textarea>
+      aria-describedby={mode === "note" ? `${uid}-internal` : undefined}></textarea>
     {#if mode === "note"}
       <p id={`${uid}-internal`} class="bless-tkview__hint">{text.internal}</p>
     {/if}
-    <BlessButton type="submit" size="sm" disabled={!body.trim()}
-      >{mode === "note" ? text.addNote : text.send}</BlessButton
-    >
+    <BlessButton type="submit" size="sm" disabled={!body.trim()}>
+      {mode === "note" ? text.addNote : text.send}
+    </BlessButton>
   </form>
 </article>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPollOption {
     value: string;
     label: string;
@@ -11,7 +12,7 @@
     votes: (n: number) => string;
   }
 
-  export interface BlessPollProps {
+  export interface BlessPollProps extends BlessExpressionOptions {
     question: string;
     options: BlessPollOption[];
     closed?: boolean;
@@ -24,6 +25,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -32,6 +35,8 @@
   import "@blessing-ui/core/styles/components/BlessPoll.css";
 
   let {
+    expression,
+    expressionMotion,
     question,
     options,
     closed = false,
@@ -41,6 +46,8 @@
     class: className = "",
     ...rest
   }: BlessPollProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPoll");
   const text = $derived<BlessPollLabels>({
@@ -67,7 +74,7 @@
   }
 </script>
 
-<div class={["bless-poll", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-poll", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   {#if !results}
     <form
       onsubmit={(e) => {
@@ -88,19 +95,19 @@
       <ul class="bless-stagger bless-poll__list">
         {#each options as o (o.value)}
           <li class="bless-poll__row">
-            <span class="bless-poll__label"
-              >{o.label}{#if o.value === voted}<span class="bless-poll__yours">
-                  ({text.yours})</span
-                >{/if}</span
-            >
-            <span class="bless-poll__bar" aria-hidden="true"
-              ><span
+            <span class="bless-poll__label">
+              {o.label}{#if o.value === voted}<span class="bless-poll__yours">
+                  ({text.yours})
+                </span>{/if}
+            </span>
+            <span class="bless-poll__bar" aria-hidden="true">
+              <span
                 class={["bless-poll__fill", o.value === voted ? "bless-poll__fill--yours" : ""]
                   .filter(Boolean)
                   .join(" ")}
                 style={`inline-size: ${pct(o)}%; transition-duration: ${barDur}`}
-              ></span></span
-            >
+              ></span>
+            </span>
             <span class="bless-poll__num">{pct(o)}% · {text.votes(o.votes)}</span>
           </li>
         {/each}

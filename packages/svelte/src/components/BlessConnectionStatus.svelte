@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessConnectionStatusLabels {
     online: string;
     back: string;
@@ -6,7 +7,7 @@
     offline: string;
   }
 
-  export interface BlessConnectionStatusProps {
+  export interface BlessConnectionStatusProps extends BlessExpressionOptions {
     /** your socket's state; the browser's own offline state wins over it */
     state?: "online" | "connecting" | "offline";
     /** show the online state too, not only a problem and the recovery */
@@ -18,16 +19,22 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessConnectionStatus.css";
 
   let {
+    expression,
+    expressionMotion,
     state: connectionState,
     always = false,
     labels,
     class: className = "",
     ...rest
   }: BlessConnectionStatusProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessConnectionStatus");
   const text = $derived<BlessConnectionStatusLabels>({
@@ -90,6 +97,7 @@
   class={["bless-conn", `bless-conn--${now}`, className].filter(Boolean).join(" ")}
   role="status"
   {...rest}
+  {...expressionFrame()}
 >
   {#if line}
     <span class="bless-conn__dot" aria-hidden="true"></span>

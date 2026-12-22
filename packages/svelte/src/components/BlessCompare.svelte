@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessCompareProps {
+  export interface BlessCompareProps extends BlessExpressionOptions {
     label?: string;
     orientation?: "horizontal" | "vertical";
     /** 0–100, how much of the "after" side is revealed */
@@ -16,9 +17,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessCompare.css";
 
   let {
+    expression,
+    expressionMotion,
     label = "Compare",
     orientation = "horizontal",
     value = $bindable(50),
@@ -29,6 +34,8 @@
     after,
     ...rest
   }: BlessCompareProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const mergedStyle = $derived(style ? `--_p:${value}%;${style}` : `--_p:${value}%`);
 
@@ -43,6 +50,7 @@
   class={["bless-compare", `bless-compare--${orientation}`, className].filter(Boolean).join(" ")}
   style={mergedStyle}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-compare__before">{@render before?.()}</div>
   <div class="bless-compare__after">{@render after?.()}</div>

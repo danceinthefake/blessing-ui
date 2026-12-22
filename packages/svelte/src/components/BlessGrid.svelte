@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessGridProps {
+  export interface BlessGridProps extends BlessExpressionOptions {
     as?: string;
     /** the most columns. Alone, it is a fixed count */
     columns?: number;
@@ -20,9 +21,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessGrid.css";
 
   let {
+    expression,
+    expressionMotion,
     as = "div",
     columns,
     min,
@@ -34,6 +39,8 @@
     children,
     ...rest
   }: BlessGridProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   const space = $derived(`var(--bless-space-${gap})`);
 
@@ -47,9 +54,7 @@
     return `repeat(${repeat}, minmax(max(${narrowest}, calc((100% - ${columns - 1} * ${space}) / ${columns})), 1fr))`;
   });
 
-  const gridStyle = $derived(
-    `grid-template-columns:${template};gap:${space};align-items:${align}`,
-  );
+  const gridStyle = $derived(`grid-template-columns:${template};gap:${space};align-items:${align}`);
   const mergedStyle = $derived(style ? `${gridStyle};${style}` : gridStyle);
 </script>
 
@@ -58,6 +63,7 @@
   class={["bless-grid", className].filter(Boolean).join(" ")}
   style={mergedStyle}
   {...rest}
+  {...expressionFrame()}
 >
   {@render children?.()}
 </svelte:element>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessEligibilityQuestion {
     id: string;
     text: string;
@@ -26,7 +27,7 @@
     no: string;
   }
 
-  export interface BlessEligibilityCheckProps {
+  export interface BlessEligibilityCheckProps extends BlessExpressionOptions {
     /** the first question in the list is the start */
     questions: BlessEligibilityQuestion[];
     outcomes: BlessEligibilityOutcome[];
@@ -38,11 +39,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessEligibilityCheck.css";
 
   let {
+    expression,
+    expressionMotion,
     questions,
     outcomes,
     labels,
@@ -50,6 +55,8 @@
     onresult,
     ...rest
   }: BlessEligibilityCheckProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessEligibilityCheck");
   const id = $props.id();
@@ -129,7 +136,7 @@
   }
 </script>
 
-<div class={["bless-elig", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-elig", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   {#if question}
     <form class="bless-elig__form" novalidate onsubmit={next}>
       <fieldset

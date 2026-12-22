@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessButton,
     BlessEmpty,
@@ -10,6 +11,9 @@
   } from "blessing-ui";
   import { fmtDate, isNew } from "./domain";
   import { useNews } from "./useNews.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const news = useNews();
   const tabs = [

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessActivity {
@@ -15,7 +16,7 @@
     time: Date | number | string;
   }
 
-  export interface BlessActivityFeedProps {
+  export interface BlessActivityFeedProps extends BlessExpressionOptions {
     events: BlessActivity[];
     /** language of the day names and the times, for example `id`. Default: English. */
     locale?: string;
@@ -28,12 +29,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { toDate } from "@blessing-ui/core/helpers/relativeTime";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessRelativeTime from "./BlessRelativeTime.svelte";
   import "@blessing-ui/core/styles/components/BlessActivityFeed.css";
 
   let {
+    expression,
+    expressionMotion,
     events,
     locale = "en",
     now,
@@ -41,6 +46,8 @@
     event: eventSnippet,
     ...rest
   }: BlessActivityFeedProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   let mounted = $state(false);
   $effect(() => {
@@ -81,7 +88,11 @@
   });
 </script>
 
-<div class={["bless-activity", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-activity", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#each groups as g (g.key)}
     <section class="bless-activity__day" aria-label={g.title}>
       <p class="bless-activity__date" aria-hidden="true">{g.title}</p>

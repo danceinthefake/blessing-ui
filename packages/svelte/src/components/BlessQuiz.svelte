@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessQuizQuestion {
@@ -26,7 +27,7 @@
     index: number;
   }
 
-  export interface BlessQuizProps {
+  export interface BlessQuizProps extends BlessExpressionOptions {
     questions: BlessQuizQuestion[];
     labels?: Partial<BlessQuizLabels>;
     onfinish?: (right: number, total: number) => void;
@@ -41,12 +42,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessQuiz.css";
 
   let {
+    expression,
+    expressionMotion,
     questions,
     labels,
     onfinish,
@@ -56,6 +61,8 @@
     class: className = "",
     ...rest
   }: BlessQuizProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessQuiz");
   const text = $derived<BlessQuizLabels>({
@@ -125,7 +132,12 @@
   }
 </script>
 
-<div bind:this={root} class={["bless-quiz", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  bind:this={root}
+  class={["bless-quiz", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if done}
     <div class="bless-quiz__end">
       <p class="bless-quiz__score bless-quiz__focus" tabindex="-1">

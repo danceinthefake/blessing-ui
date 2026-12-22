@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { onMount } from "svelte";
 
   import {
@@ -20,6 +21,9 @@
   } from "blessing-ui";
   import { mockProjectApi } from "./api";
   import { done, type Board, type Task } from "./domain";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let board = $state<Board>([]);
   let plan = $state<BlessGanttTask[]>([]);

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessLineItem {
     id: string;
     product: string;
@@ -42,7 +43,7 @@
     total: string;
   }
 
-  export interface BlessLineItemEditorProps {
+  export interface BlessLineItemEditorProps extends BlessExpressionOptions {
     value?: BlessLineItem[];
     currency?: string;
     locale?: string;
@@ -56,12 +57,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessLineItemEditor.css";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable<BlessLineItem[]>([]),
     currency = "USD",
     locale = "en",
@@ -71,6 +76,8 @@
     onchange,
     ...rest
   }: BlessLineItemEditorProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessLineItemEditor");
   const text = $derived<BlessLineItemEditorLabels>({
@@ -129,7 +136,12 @@
   }
 </script>
 
-<div bind:this={box} class={["bless-lines", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  bind:this={box}
+  class={["bless-lines", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="bless-lines__scroll" role="region" aria-label={text.title} tabindex={0}>
     <table class="bless-lines__table">

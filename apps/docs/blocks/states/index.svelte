@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { tick } from "svelte";
 
   import {
@@ -12,14 +13,20 @@
     BlessToggleGroup,
   } from "blessing-ui";
 
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
+
   type State = "loading" | "empty" | "error" | "ready";
   let shown = $state<State>("loading");
   let region = $state<HTMLElement>();
+  let attempt = 0;
   // Retry removes its own button: load, then put focus on what arrived
   async function retry() {
+    const request = ++attempt;
     shown = "loading";
     region?.focus();
     await new Promise((r) => setTimeout(r, 900));
+    if (request !== attempt) return;
     shown = "ready";
     await tick();
     region?.focus();
@@ -28,7 +35,15 @@
 
 <div class="states">
   <BlessToggleGroup
-    bind:value={() => shown, (v) => (shown = (v as State | undefined) ?? shown)}
+    bind:value={
+      () => shown,
+      (v) => {
+        if (v) {
+          attempt++;
+          shown = v as State;
+        }
+      }
+    }
     label="Preview state"
     class="states__pick"
   >
@@ -82,6 +97,7 @@
   }
   .states {
     max-width: 560px;
+    overflow-wrap: anywhere;
     margin: 0 auto;
     padding: var(--bless-space-8) var(--bless-space-6);
   }
@@ -93,6 +109,7 @@
   }
   .states__actions {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--bless-space-2);
     margin-top: var(--bless-space-3);
   }

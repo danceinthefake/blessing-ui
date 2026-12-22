@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessReaction {
@@ -13,7 +14,7 @@
     less: string;
   }
 
-  export interface BlessBubbleProps {
+  export interface BlessBubbleProps extends BlessExpressionOptions {
     variant?: "surface" | "accent" | "outline" | "plain";
     align?: "start" | "end";
     /** clamp to n lines with a show-more toggle */
@@ -29,10 +30,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessBubble.css";
 
   let {
+    expression,
+    expressionMotion,
     variant = "surface",
     align = "start",
     collapsible = false,
@@ -44,6 +49,8 @@
     children,
     ...rest
   }: BlessBubbleProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessBubble");
   const text = $derived<BlessBubbleLabels>({
@@ -68,7 +75,12 @@
   );
 </script>
 
-<div class={classes} style:--_lines={collapsible ? lines : undefined} {...rest}>
+<div
+  class={classes}
+  style:--_lines={collapsible ? lines : undefined}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-bubble__content">{@render children?.()}</div>
   {#if collapsible}
     <button

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessCircularProgressSlotProps {
@@ -6,7 +7,7 @@
     percent: number;
   }
 
-  export interface BlessCircularProgressProps {
+  export interface BlessCircularProgressProps extends BlessExpressionOptions {
     /** omit for indeterminate */
     value?: number;
     max?: number;
@@ -24,9 +25,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessCircularProgress.css";
 
   let {
+    expression,
+    expressionMotion,
     value,
     max = 100,
     size = 48,
@@ -41,12 +46,12 @@
     ...rest
   }: BlessCircularProgressProps = $props();
 
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
+
   const r = $derived((size - thickness) / 2);
   const c = $derived(2 * Math.PI * r);
   const pct = $derived(value == null ? 0 : Math.min(1, Math.max(0, value / max)));
-  const text = $derived(
-    (format ?? ((v: number) => `${Math.round((v / max) * 100)}%`))(value ?? 0),
-  );
+  const text = $derived((format ?? ((v: number) => `${Math.round((v / max) * 100)}%`))(value ?? 0));
   const mergedStyle = $derived(style ? `--_s:${size}px;${style}` : `--_s:${size}px`);
 </script>
 
@@ -67,6 +72,7 @@
   aria-valuemin={0}
   aria-valuemax={max}
   {...rest}
+  {...expressionFrame()}
 >
   <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden="true">
     <circle

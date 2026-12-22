@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessVirtualScrollerProps<T = unknown> {
+  export interface BlessVirtualScrollerProps<T = unknown> extends BlessExpressionOptions {
     items: T[];
     /** row height in px: exact when `dynamic` is off, an estimate for unmeasured rows when it is on */
     itemHeight: number;
@@ -20,9 +21,13 @@
 </script>
 
 <script lang="ts" generics="T = unknown">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessVirtualScroller.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     itemHeight,
     dynamic = false,
@@ -35,6 +40,8 @@
     children,
     ...rest
   }: BlessVirtualScrollerProps<T> = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   let top = $state(0);
   let vh = $state(0);
@@ -150,6 +157,7 @@ readers the real length and position ("12 of 10,000"), not the 20 rendered. -->
   tabindex="0"
   onscroll={onScroll}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-virtual__spacer" style={`height:${total}px`}>
     <div class="bless-virtual__window" style={`transform:translateY(${offsetTop}px)`}>

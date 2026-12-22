@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessChat {
     id: string | number;
     title: string;
@@ -19,7 +20,7 @@
     remove: string;
   }
 
-  export interface BlessChatHistoryProps {
+  export interface BlessChatHistoryProps extends BlessExpressionOptions {
     chats: BlessChat[];
     /** show a search box over the list */
     search?: boolean;
@@ -36,6 +37,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { toDate } from "@blessing-ui/core/helpers/relativeTime";
@@ -44,6 +47,8 @@
   import "@blessing-ui/core/styles/components/BlessChatHistory.css";
 
   let {
+    expression,
+    expressionMotion,
     chats,
     search = true,
     now,
@@ -55,6 +60,8 @@
     onremove,
     ...rest
   }: BlessChatHistoryProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessChatHistory");
   const text = $derived<BlessChatHistoryLabels>({
@@ -129,7 +136,13 @@
   }
 </script>
 
-<nav bind:this={root} class={["bless-chats", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<nav
+  bind:this={root}
+  class={["bless-chats", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if search}
     <BlessInput
       class="bless-chats__search"
@@ -150,7 +163,11 @@
       {/if}
       <ul class="bless-stagger bless-chats__list">
         {#each g.chats as c (c.id)}
-          <li class={["bless-chats__item", selected === c.id ? "is-selected" : ""].filter(Boolean).join(" ")}>
+          <li
+            class={["bless-chats__item", selected === c.id ? "is-selected" : ""]
+              .filter(Boolean)
+              .join(" ")}
+          >
             {#if editing === c.id}
               <input
                 bind:value={draft}

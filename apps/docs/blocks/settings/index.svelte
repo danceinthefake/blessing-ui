@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { onMount } from "svelte";
 
   import { mockSettingsApi, type Profile } from "./api";
@@ -17,6 +18,9 @@
     BlessTextarea,
     useToast,
   } from "blessing-ui";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   // the last saved profile; the form edits a copy, so Discard can bring it back
   let saved: Profile = {

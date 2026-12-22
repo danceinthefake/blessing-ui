@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessRepeatFreq = "daily" | "weekly" | "monthly" | "yearly";
 
   export interface BlessRecurrence {
@@ -40,7 +41,7 @@
     endUntil: (date: string) => string;
   }
 
-  export interface BlessRecurrencePickerProps {
+  export interface BlessRecurrencePickerProps extends BlessExpressionOptions {
     locale?: string;
     labels?: Partial<BlessRecurrencePickerLabels>;
     value?: BlessRecurrence;
@@ -51,6 +52,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { isoToday } from "@blessing-ui/core/utils/date";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -59,6 +62,8 @@
   const FREQS: BlessRepeatFreq[] = ["daily", "weekly", "monthly", "yearly"];
 
   let {
+    expression,
+    expressionMotion,
     locale = "en",
     labels,
     value = $bindable<BlessRecurrence>({
@@ -72,11 +77,14 @@
     ...rest
   }: BlessRecurrencePickerProps = $props();
 
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
+
   const pack = useLabelPack("BlessRecurrencePicker");
   const text = $derived<BlessRecurrencePickerLabels>({
     every: "Repeat every",
     unit: (f: BlessRepeatFreq, n: number) =>
-      ({ daily: "day", weekly: "week", monthly: "month", yearly: "year" })[f] + (n === 1 ? "" : "s"),
+      ({ daily: "day", weekly: "week", monthly: "month", yearly: "year" })[f] +
+      (n === 1 ? "" : "s"),
     on: "On",
     ends: "Ends",
     never: "Never",
@@ -137,7 +145,11 @@
   });
 </script>
 
-<fieldset class={["bless-repeat", className].filter(Boolean).join(" ")} {...rest}>
+<fieldset
+  class={["bless-repeat", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-repeat__row">
     <label for={`${uid}-n`}>{text.every}</label>
     <input
@@ -153,16 +165,14 @@
             99,
             Math.max(1, Math.round(+(e.currentTarget as HTMLInputElement).value) || 1),
           ),
-        })
-      }
+        })}
     />
     <select
       class="bless-repeat__field"
       aria-label={text.every}
       value={value.freq}
       onchange={(e) =>
-        set({ freq: (e.currentTarget as HTMLSelectElement).value as BlessRepeatFreq })
-      }
+        set({ freq: (e.currentTarget as HTMLSelectElement).value as BlessRepeatFreq })}
     >
       {#each FREQS as f (f)}
         <option value={f}>{text.unit(f, value.interval)}</option>
@@ -221,8 +231,7 @@
                 type: "count",
                 count: Math.max(1, Math.round(+(e.currentTarget as HTMLInputElement).value) || 1),
               },
-            })
-          }
+            })}
         />
         {text.times}
       </label>

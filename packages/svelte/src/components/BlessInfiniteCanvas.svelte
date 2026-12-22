@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { CanvasView } from "@blessing-ui/core/utils/canvasView";
   export type { CanvasView } from "@blessing-ui/core/utils/canvasView";
@@ -12,7 +13,7 @@
     hint: string;
   }
 
-  export interface BlessInfiniteCanvasProps {
+  export interface BlessInfiniteCanvasProps extends BlessExpressionOptions {
     view?: CanvasView;
     minZoom?: number;
     maxZoom?: number;
@@ -33,8 +34,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { setContext } from "svelte";
-  import { clampZoom, fitRect, toWorld as worldAt, zoomAt } from "@blessing-ui/core/utils/canvasView";
+  import {
+    clampZoom,
+    fitRect,
+    toWorld as worldAt,
+    zoomAt,
+  } from "@blessing-ui/core/utils/canvasView";
   import { blessCanvasKey, type BlessCanvasContext } from "./canvas";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -42,6 +50,8 @@
   import "@blessing-ui/core/styles/components/BlessInfiniteCanvas.css";
 
   let {
+    expression,
+    expressionMotion,
     view = $bindable<CanvasView>({ x: 0, y: 0, zoom: 1 }),
     minZoom = 0.25,
     maxZoom = 4,
@@ -56,6 +66,8 @@
     children,
     ...rest
   }: BlessInfiniteCanvasProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessInfiniteCanvas");
   const text = $derived<BlessInfiniteCanvasLabels>({
@@ -205,7 +217,10 @@
     const parts: string[] = [];
     if (grid) {
       const size = 24 * view.zoom;
-      parts.push(`background-size:${size}px ${size}px`, `background-position:${view.x}px ${view.y}px`);
+      parts.push(
+        `background-size:${size}px ${size}px`,
+        `background-position:${view.x}px ${view.y}px`,
+      );
     }
     if (styleAttr) parts.push(styleAttr);
     return parts.join(";") || undefined;
@@ -236,29 +251,38 @@
   onwheel={wheel}
   onkeydown={key}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-canvas__layer" style={layerStyle}>
     {@render children?.({ view, zoom: view.zoom })}
   </div>
   {#if controls}
     <!-- svelte-ignore a11y_no_static_element_interactions (it only stops a pan from starting under the zoom buttons) -->
-    <div
-      class="bless-canvas__controls"
-      onpointerdown={(e) => e.stopPropagation()}
-    >
-      <BlessButton size="sm" variant="outline" aria-label={text.zoomOut} onclick={() => zoomBy(0.8)}
-        >−</BlessButton
+    <div class="bless-canvas__controls" onpointerdown={(e) => e.stopPropagation()}>
+      <BlessButton
+        size="sm"
+        variant="outline"
+        aria-label={text.zoomOut}
+        onclick={() => zoomBy(0.8)}
       >
+        −
+      </BlessButton>
       <BlessButton
         size="sm"
         variant="outline"
         aria-label={`${percent}%, ${text.reset}`}
         onclick={reset}
-        >{percent}%</BlessButton
       >
-      <BlessButton size="sm" variant="outline" aria-label={text.zoomIn} onclick={() => zoomBy(1.25)}
-        >+</BlessButton
+        {percent}%
+      </BlessButton>
+      <BlessButton
+        size="sm"
+        variant="outline"
+        aria-label={text.zoomIn}
+        onclick={() => zoomBy(1.25)}
       >
+        +
+      </BlessButton>
     </div>
   {/if}
   <span id={hint} hidden>{text.hint}</span>

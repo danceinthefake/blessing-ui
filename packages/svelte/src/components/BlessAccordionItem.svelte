@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessAccordionItemProps {
+  export interface BlessAccordionItemProps extends BlessExpressionOptions {
     title?: string | Snippet;
     disabled?: boolean;
     open?: boolean;
@@ -17,6 +18,8 @@
   import BlessCollapsible from "./BlessCollapsible.svelte";
 
   let {
+    expression,
+    expressionMotion,
     title,
     disabled = false,
     open = $bindable(false),
@@ -35,6 +38,8 @@
   name={acc?.name}
   class={className}
   {...rest}
+  {expression}
+  {expressionMotion}
 >
   {@render children?.()}
 </BlessCollapsible>

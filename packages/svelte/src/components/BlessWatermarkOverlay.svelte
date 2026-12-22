@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessWatermarkOverlayProps {
+  export interface BlessWatermarkOverlayProps extends BlessExpressionOptions {
     text: string;
     /** tile size in px */
     gap?: number;
@@ -17,9 +18,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessWatermarkOverlay.css";
 
   let {
+    expression,
+    expressionMotion,
     text,
     gap = 180,
     angle = -22,
@@ -30,6 +35,8 @@
     children,
     ...rest
   }: BlessWatermarkOverlayProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   const esc = (s: string) =>
     s.replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]!);
@@ -42,12 +49,14 @@
     )}`,
   );
 
-  const layerStyle = $derived(
-    `--_tile:url('${svg}');background-color:${color};opacity:${opacity}`,
-  );
+  const layerStyle = $derived(`--_tile:url('${svg}');background-color:${color};opacity:${opacity}`);
 </script>
 
-<div class={["bless-wm-overlay", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-wm-overlay", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {@render children?.()}
   <div class="bless-wm-overlay__layer" style={layerStyle} aria-hidden="true"></div>
 </div>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessUnit {
     id: string;
     name: string;
@@ -18,7 +19,7 @@
     return { parts, rest: Math.round(rest * 1e6) / 1e6 };
   }
 
-  export interface BlessUnitConverterProps {
+  export interface BlessUnitConverterProps extends BlessExpressionOptions {
     units: BlessUnit[];
     amount?: number;
     from?: string;
@@ -38,10 +39,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessUnitConverter.css";
 
   let {
+    expression,
+    expressionMotion,
     units,
     amount = $bindable(1),
     from = $bindable<string | undefined>(),
@@ -51,6 +56,8 @@
     class: className = "",
     ...rest
   }: BlessUnitConverterProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessUnitConverter");
   const text = $derived({
@@ -88,7 +95,7 @@
   }
 </script>
 
-<div class={["bless-units", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-units", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <div class="bless-units__row">
     <label class="bless-units__field">
       <span>{text.amount}</span>
@@ -115,9 +122,15 @@
         {/each}
       </select>
     </label>
-    <button type="button" class="bless-units__swap" aria-label={text.swap} title={text.swap} onclick={swap}
-      >⇄</button
+    <button
+      type="button"
+      class="bless-units__swap"
+      aria-label={text.swap}
+      title={text.swap}
+      onclick={swap}
     >
+      ⇄
+    </button>
     <label class="bless-units__field">
       <span>{text.to}</span>
       <select
@@ -133,7 +146,8 @@
     </label>
   </div>
   <output class="bless-units__result" aria-label={text.result} aria-live="polite">
-    {num.format(amount)} {fromUnit?.name} =
+    {num.format(amount)}
+    {fromUnit?.name} =
     <strong>{num.format(result)} {toUnit?.name}</strong>
   </output>
   <p class="bless-units__split"><span>{text.split}:</span> {splitText}</p>

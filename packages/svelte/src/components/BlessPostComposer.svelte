@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessNewPost {
     text: string;
     images: File[];
@@ -17,7 +18,7 @@
     post: string;
   }
 
-  export interface BlessPostComposerProps {
+  export interface BlessPostComposerProps extends BlessExpressionOptions {
     author?: { name: string; avatar?: string };
     max?: number;
     maxImages?: number;
@@ -30,6 +31,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { onDestroy } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
@@ -38,6 +41,8 @@
   import "@blessing-ui/core/styles/components/BlessPostComposer.css";
 
   let {
+    expression,
+    expressionMotion,
     author,
     max = 280,
     maxImages = 4,
@@ -47,6 +52,8 @@
     class: className = "",
     ...rest
   }: BlessPostComposerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPostComposer");
   const t = $derived<BlessPostComposerLabels>({
@@ -105,6 +112,7 @@
     post();
   }}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-post__main">
     {#if author}<BlessAvatar name={author.name} src={author.avatar} alt="" size="md" />{/if}
@@ -115,15 +123,21 @@
       aria-label={t.placeholder}
       placeholder={t.placeholder}
       aria-describedby={`${uid}-count`}
-      aria-invalid={left < 0 || undefined}
-    ></textarea>
+      aria-invalid={left < 0 || undefined}></textarea>
   </div>
   {#if images.length}
     <ul class="bless-post__images">
       {#each images as im, i (im.url)}
         <li class="bless-post__image">
           <img src={im.url} alt="" />
-          <button type="button" class="bless-post__x" aria-label={t.removeImage(i + 1)} onclick={() => removeImage(i)}>✕</button>
+          <button
+            type="button"
+            class="bless-post__x"
+            aria-label={t.removeImage(i + 1)}
+            onclick={() => removeImage(i)}
+          >
+            ✕
+          </button>
         </li>
       {/each}
     </ul>
@@ -145,12 +159,19 @@
         />
       {/each}
       {#if poll.length < 4}
-        <button type="button" class="bless-post__link" onclick={() => (poll = [...poll!, ""])}>+ {t.addChoice}</button>
+        <button type="button" class="bless-post__link" onclick={() => (poll = [...poll!, ""])}>
+          + {t.addChoice}
+        </button>
       {/if}
     </fieldset>
   {/if}
   <div class="bless-post__bar">
-    <label class={["bless-post__tool", images.length >= maxImages ? "is-off" : ""].filter(Boolean).join(" ")} title={t.image}>
+    <label
+      class={["bless-post__tool", images.length >= maxImages ? "is-off" : ""]
+        .filter(Boolean)
+        .join(" ")}
+      title={t.image}
+    >
       <input
         bind:this={fileInput}
         type="file"
@@ -173,7 +194,11 @@
     </button>
     <span
       id={`${uid}-count`}
-      class={["bless-post__count", left < 0 ? "is-over" : "", left >= 0 && left <= 20 ? "is-near" : ""]
+      class={[
+        "bless-post__count",
+        left < 0 ? "is-over" : "",
+        left >= 0 && left <= 20 ? "is-near" : "",
+      ]
         .filter(Boolean)
         .join(" ")}
     >

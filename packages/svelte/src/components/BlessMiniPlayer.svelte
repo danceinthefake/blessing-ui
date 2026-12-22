@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessMiniPlayerLabels {
     title: string;
     play: string;
@@ -10,7 +11,7 @@
     time: (now: string, total: string) => string;
   }
 
-  export interface BlessMiniPlayerProps {
+  export interface BlessMiniPlayerProps extends BlessExpressionOptions {
     title: string;
     artist?: string;
     image?: string;
@@ -28,12 +29,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessMiniPlayer.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     artist,
     image,
@@ -48,6 +53,8 @@
     onopen,
     ...rest
   }: BlessMiniPlayerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessMiniPlayer");
   const text = $derived<BlessMiniPlayerLabels>({
@@ -75,6 +82,7 @@
   class={["bless-mini", docked ? "is-docked" : "", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <input
     class="bless-mini__seek"

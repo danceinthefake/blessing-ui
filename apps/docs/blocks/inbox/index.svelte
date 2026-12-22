@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { onMount, tick } from "svelte";
 
   import {
@@ -17,6 +18,9 @@
   } from "blessing-ui";
   import { replyDraft, type Mail } from "./domain";
   import { me, mockMailApi } from "./api";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let mails = $state<Mail[]>([]);
   let openId = $state<number | null>(null);

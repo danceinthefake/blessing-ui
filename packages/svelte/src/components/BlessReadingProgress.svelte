@@ -1,10 +1,11 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessReadingProgressLabels {
     label: string;
     left: (minutes: number) => string;
   }
 
-  export interface BlessReadingProgressProps {
+  export interface BlessReadingProgressProps extends BlessExpressionOptions {
     target?: HTMLElement | string;
     position?: "fixed" | "sticky";
     minutes?: boolean;
@@ -17,10 +18,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessReadingProgress.css";
 
   let {
+    expression,
+    expressionMotion,
     target,
     position = "fixed",
     minutes = false,
@@ -30,6 +35,8 @@
     class: className = "",
     ...rest
   }: BlessReadingProgressProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessReadingProgress");
   const text = $derived<BlessReadingProgressLabels>({
@@ -117,6 +124,7 @@
   bind:this={bar}
   class={["bless-reading", `bless-reading--${position}`, className].filter(Boolean).join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <div
     class="bless-reading__track"

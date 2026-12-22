@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessButton,
     BlessNavigationMenu,
@@ -6,6 +7,9 @@
     BlessThemeToggle,
     type BlessNavMenuItem,
   } from "blessing-ui";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let open = $state(false);
   const links: BlessNavMenuItem[] = [

@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessFileInputLabels {
     remove: (name: string) => string;
   }
 
-  export interface BlessFileInputProps {
+  export interface BlessFileInputProps extends BlessExpressionOptions {
     value?: File[];
     id?: string;
     accept?: string;
@@ -27,6 +28,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { fileSize } from "@blessing-ui/core/utils/fileSize";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
@@ -35,6 +38,8 @@
   import "@blessing-ui/core/styles/components/BlessFileInput.css";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable<File[]>([]),
     id,
     accept,
@@ -51,6 +56,8 @@
     children,
     ...rest
   }: BlessFileInputProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessFileInput");
   const text = $derived<BlessFileInputLabels>({
@@ -126,6 +133,7 @@
   ]
     .filter(Boolean)
     .join(" ")}
+  {...expressionFrame()}
 >
   <label
     for={fieldId()}

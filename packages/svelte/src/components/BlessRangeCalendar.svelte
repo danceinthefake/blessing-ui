@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { DayBlock } from "@blessing-ui/core/utils/dayBlocks";
 
@@ -14,7 +15,7 @@
     hint: string;
   }
 
-  export interface BlessRangeCalendarProps {
+  export interface BlessRangeCalendarProps extends BlessExpressionOptions {
     weekStart?: 0 | 1;
     locale?: string;
     min?: string;
@@ -32,12 +33,10 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { addDays, addMonths, fromISO, isoToday, toISO } from "@blessing-ui/core/utils/date";
-  import {
-    applyRange,
-    blocks as blocksOf,
-    rangeBetween,
-  } from "@blessing-ui/core/utils/dayBlocks";
+  import { applyRange, blocks as blocksOf, rangeBetween } from "@blessing-ui/core/utils/dayBlocks";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { tick, untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -47,6 +46,8 @@
   import "@blessing-ui/core/styles/components/BlessRangeCalendar.css";
 
   let {
+    expression,
+    expressionMotion,
     weekStart = 1,
     locale = "en",
     min,
@@ -61,6 +62,8 @@
     class: className = "",
     ...rest
   }: BlessRangeCalendarProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessRangeCalendar");
   const text = $derived<BlessRangeCalendarLabels>({
@@ -117,9 +120,7 @@
   );
 
   const off = (iso: string) =>
-    (min != null && iso < min) ||
-    (max != null && iso > max) ||
-    !!disabledDates?.(iso);
+    (min != null && iso < min) || (max != null && iso > max) || !!disabledDates?.(iso);
 
   const chosen = $derived(new Set(value));
 
@@ -175,7 +176,8 @@
   }
 
   let kbMode: "set" | "clear" | null = null;
-  const focusDay = (iso: string) => tick().then(() => document.getElementById(`${id}-${iso}`)?.focus());
+  const focusDay = (iso: string) =>
+    tick().then(() => document.getElementById(`${id}-${iso}`)?.focus());
   function goTo(iso: string) {
     const d = fromISO(iso);
     if (!shown || d.getMonth() !== shown.getMonth() || d.getFullYear() !== shown.getFullYear())
@@ -223,17 +225,23 @@
 
   const runs = $derived(blocksOf(value));
   const summary = $derived(text.summary(value.length, runs.length));
-  const stopDay = $derived(
-    weeks.flat().includes(cursor) ? cursor : firstOf(shown ?? new Date()),
-  );
+  const stopDay = $derived(weeks.flat().includes(cursor) ? cursor : firstOf(shown ?? new Date()));
 </script>
 
-<div class={["bless-rangecal", className].filter(Boolean).join(" ")} role="group" aria-label={label} {...rest}>
+<div
+  class={["bless-rangecal", className].filter(Boolean).join(" ")}
+  role="group"
+  aria-label={label}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-rangecal__bar">
     <BlessButton size="sm" variant="ghost" aria-label={text.prev} onclick={() => nav(-1)}>
       <BlessIcon name="chevron-left" size="sm" />
     </BlessButton>
-    <strong class="bless-rangecal__title" aria-live="polite">{shown ? monthFmt.format(shown) : ""}</strong>
+    <strong class="bless-rangecal__title" aria-live="polite">
+      {shown ? monthFmt.format(shown) : ""}
+    </strong>
     <BlessButton size="sm" variant="ghost" aria-label={text.next} onclick={() => nav(1)}>
       <BlessIcon name="chevron-right" size="sm" />
     </BlessButton>

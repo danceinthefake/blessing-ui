@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessMessageScrollerLabels {
     jump: string;
   }
 
-  export interface BlessMessageScrollerProps {
+  export interface BlessMessageScrollerProps extends BlessExpressionOptions {
     threshold?: number;
     topThreshold?: number;
     initial?: "bottom" | "top";
@@ -22,6 +23,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { fade } from "svelte/transition";
   import { scrollBehavior } from "../runes/useMedia.svelte";
@@ -30,6 +33,8 @@
   import "@blessing-ui/core/styles/components/BlessMessageScroller.css";
 
   let {
+    expression,
+    expressionMotion,
     threshold = 48,
     topThreshold = 80,
     initial = "bottom",
@@ -43,6 +48,8 @@
     onatBottom,
     ...rest
   }: BlessMessageScrollerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessMessageScroller");
   const text = $derived<BlessMessageScrollerLabels>({
@@ -113,7 +120,12 @@
   });
 </script>
 
-<div class={["bless-message-scroller", className].filter(Boolean).join(" ")} {...rest} style:--_h={height}>
+<div
+  class={["bless-message-scroller", className].filter(Boolean).join(" ")}
+  {...rest}
+  style:--_h={height}
+  {...expressionFrame()}
+>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll box takes focus, so that a keyboard can scroll it) -->
   <div
     bind:this={viewport}

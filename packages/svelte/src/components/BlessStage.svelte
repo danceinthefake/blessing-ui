@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessStageLabels {
     menu: string;
   }
 
-  export interface BlessStageProps {
+  export interface BlessStageProps extends BlessExpressionOptions {
     /** mobile drawer state */
     open?: boolean;
     labels?: Partial<BlessStageLabels>;
@@ -19,12 +20,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useMedia } from "../runes/useMedia.svelte";
   import "@blessing-ui/core/styles/components/BlessStage.css";
 
   let {
+    expression,
+    expressionMotion,
     open = $bindable(false),
     labels,
     background,
@@ -34,6 +39,8 @@
     class: className = "",
     ...rest
   }: BlessStageProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessStage");
   const text = $derived<BlessStageLabels>({
@@ -78,6 +85,7 @@
   class={["bless-stage", open ? "bless-stage--open" : "", className].filter(Boolean).join(" ")}
   onkeydown={onKey}
   {...rest}
+  {...expressionFrame()}
 >
   {#if background}
     <div class="bless-stage__bg" aria-hidden="true">

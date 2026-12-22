@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAlert,
     BlessButton,
@@ -16,6 +17,9 @@
   import { mockStudyApi } from "./api";
   import { dueCards } from "./domain";
   import { useStudy } from "./useStudy.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const today = "2026-11-22";
   const study = useStudy(mockStudyApi, today);
@@ -78,11 +82,7 @@
     <BlessText as="h1" size="lg" weight="light">Study</BlessText>
     <div class="study__tools">
       <BlessField label="Deck" class="study__deck">
-        <BlessSelect
-          value={study.deck}
-          options={decks}
-          onchange={(v) => v && onPick(String(v))}
-        />
+        <BlessSelect value={study.deck} options={decks} onchange={(v) => v && onPick(String(v))} />
       </BlessField>
       <BlessButton variant="outline" onclick={startAdd}>Add a card</BlessButton>
     </div>

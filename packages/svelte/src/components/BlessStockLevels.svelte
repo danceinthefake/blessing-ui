@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessStockItem {
     sku: string;
     name: string;
@@ -16,7 +17,7 @@
     return { available, state: available === 0 ? "out" : available <= i.reorderAt ? "low" : "ok" };
   }
 
-  export interface BlessStockLevelsProps {
+  export interface BlessStockLevelsProps extends BlessExpressionOptions {
     items: BlessStockItem[];
     locale?: string;
     labels?: Partial<
@@ -40,6 +41,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessStockLevels.css";
 
@@ -47,12 +50,16 @@
   const MARK: Record<BlessStockState, string> = { ok: "✓", low: "!", out: "✕" };
 
   let {
+    expression,
+    expressionMotion,
     items,
     locale = "en",
     labels,
     class: className = "",
     ...rest
   }: BlessStockLevelsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessStockLevels");
   const text = $derived({
@@ -87,7 +94,7 @@
   const lowCount = $derived(items.filter((i) => stockState(i).state !== "ok").length);
 </script>
 
-<div class={["bless-stock", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-stock", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <div class="bless-stock__bar">
     <p class="bless-stock__count" role="status">{text.count(lowCount, items.length)}</p>
     <label class="bless-stock__filter">

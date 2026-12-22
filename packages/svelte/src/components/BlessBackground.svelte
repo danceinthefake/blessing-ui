@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessBackgroundProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessBackgroundProps extends BlessExpressionOptions {
     /** tile image; omit for a built-in hairline pattern */
     src?: string;
     /** vertical tile offset (number = px) */
@@ -14,9 +15,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessBackground.css";
 
   let {
+    expression,
+    expressionMotion,
     src,
     offset = 0,
     mode = "absolute",
@@ -26,12 +31,12 @@
     ...rest
   }: BlessBackgroundProps = $props();
 
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
+
   const mergedStyle = $derived.by(() => {
     const parts: string[] = [];
     if (src) parts.push(`background-image:url(${JSON.stringify(src)})`);
-    parts.push(
-      `background-position:center ${typeof offset === "number" ? `${offset}px` : offset}`,
-    );
+    parts.push(`background-position:center ${typeof offset === "number" ? `${offset}px` : offset}`);
     parts.push(`opacity:${opacity}`);
     if (style) parts.push(style);
     return parts.join(";");
@@ -50,4 +55,5 @@
   style={mergedStyle}
   aria-hidden="true"
   {...rest}
+  {...expressionFrame()}
 ></div>

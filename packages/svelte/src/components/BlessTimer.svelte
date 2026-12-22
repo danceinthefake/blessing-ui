@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessTimerPhase {
     label: string;
     seconds: number;
@@ -13,7 +14,7 @@
     round: (round: number, rounds: number) => string;
   }
 
-  export interface BlessTimerProps {
+  export interface BlessTimerProps extends BlessExpressionOptions {
     /** `countdown` from `duration`, `stopwatch` up from 0, `interval` through `phases` */
     mode?: "countdown" | "stopwatch" | "interval";
     /** seconds, for a countdown */
@@ -37,6 +38,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -44,6 +47,8 @@
   import "@blessing-ui/core/styles/components/BlessTimer.css";
 
   let {
+    expression,
+    expressionMotion,
     mode = "countdown",
     duration = 60,
     phases,
@@ -58,6 +63,8 @@
     class: className = "",
     ...rest
   }: BlessTimerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTimer");
   const text = $derived<BlessTimerLabels>({
@@ -219,6 +226,7 @@
   role="timer"
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   {#if sub}
     <span class="bless-timer__phase">{sub}</span>

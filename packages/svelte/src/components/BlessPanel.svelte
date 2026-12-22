@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessPanelProps {
+  export interface BlessPanelProps extends BlessExpressionOptions {
     title?: string | Snippet;
     toggleable?: boolean;
     surface?: "bg" | "surface";
@@ -18,9 +19,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessPanel.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     toggleable = false,
     surface = "bg",
@@ -34,6 +39,8 @@
     ...rest
   }: BlessPanelProps = $props();
 
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
+
   const id = $props.id();
 
   function toggle() {
@@ -46,6 +53,7 @@
   class={["bless-panel", `bless-panel--${surface}`, className].filter(Boolean).join(" ")}
   aria-labelledby={`${id}-t`}
   {...rest}
+  {...expressionFrame()}
 >
   <header class="bless-panel__header">
     <svelte:element this={`h${level}`} id={`${id}-t`} class="bless-panel__title">

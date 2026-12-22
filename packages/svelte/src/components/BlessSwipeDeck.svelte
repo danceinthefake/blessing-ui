@@ -1,9 +1,10 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export type BlessSwipeDecision = "accept" | "reject" | "skip";
 
-  export interface BlessSwipeDeckProps<T = unknown> {
+  export interface BlessSwipeDeckProps<T = unknown> extends BlessExpressionOptions {
     value?: T[];
     rowKey?: (item: T) => string | number;
     label?: string;
@@ -20,6 +21,8 @@
 </script>
 
 <script lang="ts" generics="T">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { fly } from "svelte/transition";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { usePan } from "../runes/useGesture.svelte";
@@ -29,6 +32,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable<T[]>([]),
     rowKey,
     label = "Cards",
@@ -42,6 +47,8 @@
     empty,
     ...rest
   }: BlessSwipeDeckProps<T> = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSwipeDeck");
   const text = $derived({
@@ -151,6 +158,7 @@
   style:--bless-deck-x={dir[0]}
   style:--bless-deck-y={dir[1]}
   {...rest}
+  {...expressionFrame()}
 >
   <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (the deck takes focus; arrow keys decide and Backspace undoes) -->
   <div
@@ -164,7 +172,9 @@
   >
     {#each shown as item, i (cardKey(item, i))}
       <div
-        class={["bless-deck__card", i === 0 ? "bless-deck__card--top" : ""].filter(Boolean).join(" ")}
+        class={["bless-deck__card", i === 0 ? "bless-deck__card--top" : ""]
+          .filter(Boolean)
+          .join(" ")}
         style={i === 0 && drag
           ? `transform: translate(${drag.x}px, ${drag.y}px) rotate(${drag.x / 24}deg); transition: none`
           : i === 0
@@ -188,18 +198,24 @@
           <span
             class="bless-deck__stamp bless-deck__stamp--accept"
             aria-hidden="true"
-            style:opacity={lean.accept}>{text.accept}</span
+            style:opacity={lean.accept}
           >
+            {text.accept}
+          </span>
           <span
             class="bless-deck__stamp bless-deck__stamp--reject"
             aria-hidden="true"
-            style:opacity={lean.reject}>{text.reject}</span
+            style:opacity={lean.reject}
           >
+            {text.reject}
+          </span>
           <span
             class="bless-deck__stamp bless-deck__stamp--skip"
             aria-hidden="true"
-            style:opacity={lean.skip}>{text.skip}</span
+            style:opacity={lean.skip}
           >
+            {text.skip}
+          </span>
         {/if}
       </div>
     {/each}
@@ -216,13 +232,15 @@
   {#if controls}
     <div class="bless-deck__controls">
       <BlessButton variant="outline" disabled={!undoable} onclick={undo}>{text.undo}</BlessButton>
-      <BlessButton variant="outline" disabled={!value.length} onclick={() => decide("reject")}
-        >{text.reject}</BlessButton
-      >
-      <BlessButton variant="outline" disabled={!value.length} onclick={() => decide("skip")}
-        >{text.skip}</BlessButton
-      >
-      <BlessButton disabled={!value.length} onclick={() => decide("accept")}>{text.accept}</BlessButton>
+      <BlessButton variant="outline" disabled={!value.length} onclick={() => decide("reject")}>
+        {text.reject}
+      </BlessButton>
+      <BlessButton variant="outline" disabled={!value.length} onclick={() => decide("skip")}>
+        {text.skip}
+      </BlessButton>
+      <BlessButton disabled={!value.length} onclick={() => decide("accept")}>
+        {text.accept}
+      </BlessButton>
     </div>
   {/if}
   <span class="bless-deck__live bless-sr" aria-live="polite">{live}</span>

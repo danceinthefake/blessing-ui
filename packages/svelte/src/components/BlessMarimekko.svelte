@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessChartRow, BlessChartSeries } from "@blessing-ui/core/helpers/chart";
 
   export interface BlessMarimekkoLabels {
@@ -6,7 +7,7 @@
     share: string;
   }
 
-  export interface BlessMarimekkoProps {
+  export interface BlessMarimekkoProps extends BlessExpressionOptions {
     /** one column for each row, with a value for each series */
     data: BlessChartRow[];
     /** the field with the name of the column */
@@ -24,6 +25,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -33,6 +36,8 @@
   const num = (r: BlessChartRow, k: string) => Math.max(0, Number(r[k]) || 0);
 
   let {
+    expression,
+    expressionMotion,
     data,
     x,
     series,
@@ -43,6 +48,8 @@
     class: className = "",
     ...rest
   }: BlessMarimekkoProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessMarimekko");
   const text = $derived<BlessMarimekkoLabels>({
@@ -71,7 +78,11 @@
   });
 </script>
 
-<figure class={["bless-mekko", className].filter(Boolean).join(" ")} {...rest}>
+<figure
+  class={["bless-mekko", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <ul class="bless-mekko__legend" aria-hidden="true">
     {#each series as s, k (s.key)}
       <li>

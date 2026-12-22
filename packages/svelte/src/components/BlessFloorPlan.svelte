@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessRoom {
@@ -26,7 +27,7 @@
     devices: (count: number, on: number) => string;
   }
 
-  export interface BlessFloorPlanProps {
+  export interface BlessFloorPlanProps extends BlessExpressionOptions {
     rooms: BlessRoom[];
     devices?: BlessRoomDevice[];
     /** the number of grid columns of the plan */
@@ -42,10 +43,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessFloorPlan.css";
 
   let {
+    expression,
+    expressionMotion,
     rooms,
     devices = [],
     columns = 12,
@@ -56,6 +61,8 @@
     room,
     ...rest
   }: BlessFloorPlanProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessFloorPlan");
   const text = $derived<BlessFloorPlanLabels>({
@@ -83,6 +90,7 @@
   class={["bless-floorplan", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-floorplan__grid" style:--_cols={columns}>
     {#each rooms as r (r.id)}

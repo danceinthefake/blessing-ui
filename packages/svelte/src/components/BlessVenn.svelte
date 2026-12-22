@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessVennSet {
     key: string;
     label: string;
@@ -43,7 +44,7 @@
     ];
   }
 
-  export interface BlessVennProps {
+  export interface BlessVennProps extends BlessExpressionOptions {
     sets: BlessVennSet[];
     overlaps?: BlessVennOverlap[];
     format?: (v: number) => string;
@@ -60,6 +61,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessVenn.css";
@@ -91,6 +94,8 @@
   };
 
   let {
+    expression,
+    expressionMotion,
     sets,
     overlaps = [],
     format,
@@ -99,6 +104,8 @@
     class: className = "",
     ...rest
   }: BlessVennProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessVenn");
   const text = $derived({
@@ -113,7 +120,9 @@
 
   const fmt = $derived(format ?? numberText);
   const three = $derived(sets.length >= 3);
-  const vennSets = $derived(sets.slice(0, 3).map((s, i) => ({ ...s, color: chartColor(s.color, i) })));
+  const vennSets = $derived(
+    sets.slice(0, 3).map((s, i) => ({ ...s, color: chartColor(s.color, i) })),
+  );
   const R = $derived(three ? 68 : 78);
   const centers = $derived(three ? CIRCLES.three : CIRCLES.two);
 
@@ -134,7 +143,11 @@
   );
 </script>
 
-<figure class={["bless-venn", className].filter(Boolean).join(" ")} {...rest}>
+<figure
+  class={["bless-venn", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <svg viewBox={`0 0 320 ${three ? 240 : 220}`} class="bless-venn__svg" aria-hidden="true">
     {#each vennSets as s, i (s.key)}
       <circle
@@ -149,7 +162,9 @@
     {/each}
     {#each regions as r (r.keys.join())}
       <text
-        class={["bless-venn__count", r.keys.length > 1 ? "is-shared" : ""].filter(Boolean).join(" ")}
+        class={["bless-venn__count", r.keys.length > 1 ? "is-shared" : ""]
+          .filter(Boolean)
+          .join(" ")}
         x={r.at[0]}
         y={r.at[1]}
         text-anchor="middle"

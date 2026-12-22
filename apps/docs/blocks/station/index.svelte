@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { onMount, tick } from "svelte";
 
   import {
@@ -14,6 +15,9 @@
   } from "blessing-ui";
   import { mockStationApi } from "./api";
   import { count, type Job } from "./domain";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let job = $state<Job>();
   onMount(async () => (job = await mockStationApi.job()));

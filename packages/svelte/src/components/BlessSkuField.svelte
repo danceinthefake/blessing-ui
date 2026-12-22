@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   /** Checks a GS1 barcode number (EAN-8, UPC-A, EAN-13, or GTIN-14). */
   export function gs1Valid(code: string): boolean {
     if (!/^\d{8}$|^\d{12,14}$/.test(code)) return false;
@@ -15,7 +16,7 @@
     scanned: (code: string) => string;
   }
 
-  export interface BlessSkuFieldProps {
+  export interface BlessSkuFieldProps extends BlessExpressionOptions {
     kind?: "barcode" | "sku";
     label?: string;
     clearOnScan?: boolean;
@@ -28,11 +29,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessSkuField.css";
 
   let {
+    expression,
+    expressionMotion,
     kind = "barcode",
     label,
     clearOnScan = false,
@@ -42,6 +47,8 @@
     onscan,
     ...rest
   }: BlessSkuFieldProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSkuField");
   const text = $derived<BlessSkuFieldLabels>({
@@ -61,11 +68,7 @@
     kind === "barcode" ? v.replace(/\D/g, "") : v.toUpperCase().replace(/[^A-Z0-9._-]/g, "");
 
   const check = $derived(
-    kind !== "barcode" || !touched || !value
-      ? ""
-      : gs1Valid(value)
-        ? "valid"
-        : "invalid",
+    kind !== "barcode" || !touched || !value ? "" : gs1Valid(value) ? "valid" : "invalid",
   );
 
   function onInput(e: Event) {
@@ -89,10 +92,11 @@
   class={["bless-sku", check ? `is-${check}` : "", className].filter(Boolean).join(" ")}
   onsubmit={submit}
   {...rest}
+  {...expressionFrame()}
 >
-  <label class="bless-sku__label" for="{uid}-in"
-    >{label ?? (kind === "barcode" ? "Barcode" : "SKU")}</label
-  >
+  <label class="bless-sku__label" for="{uid}-in">
+    {label ?? (kind === "barcode" ? "Barcode" : "SKU")}
+  </label>
   <div class="bless-sku__box">
     <span class="bless-sku__icon" aria-hidden="true">|||</span>
     <input

@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessWishlistButtonLabels {
     save: (name: string) => string;
     added: (name: string) => string;
     removed: (name: string) => string;
   }
 
-  export interface BlessWishlistButtonProps {
+  export interface BlessWishlistButtonProps extends BlessExpressionOptions {
     /** the name of the product, for the name of the button */
     name: string;
     /** how many people saved it */
@@ -19,11 +20,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessWishlistButton.css";
 
   let {
+    expression,
+    expressionMotion,
     name,
     count,
     value = $bindable(false),
@@ -32,6 +37,8 @@
     onchange,
     ...rest
   }: BlessWishlistButtonProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessWishlistButton");
   const text = $derived<BlessWishlistButtonLabels>({
@@ -53,7 +60,7 @@
   }
 </script>
 
-<span class={["bless-wish", className].filter(Boolean).join(" ")} {...rest}>
+<span class={["bless-wish", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <button
     type="button"
     class={["bless-wish__button", value ? "is-saved" : ""].filter(Boolean).join(" ")}
@@ -67,8 +74,10 @@
       />
     </svg>
     <span class="bless-sr">{text.save(name)}</span>{#if count !== undefined}{" "}<span
-        class="bless-wish__count">{count}</span
-      >{/if}
+        class="bless-wish__count"
+      >
+        {count}
+      </span>{/if}
   </button>
   <span class="bless-sr" role="status">{said}</span>
 </span>

@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPriceLabels {
     off: (percent: string) => string;
     sale: (now: string, was: string) => string;
     per: (price: string, unit: string) => string;
   }
 
-  export interface BlessPriceProps {
+  export interface BlessPriceProps extends BlessExpressionOptions {
     amount: number;
     was?: number;
     unitPrice?: number;
@@ -20,12 +21,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessPrice.css";
 
   let {
+    expression,
+    expressionMotion,
     amount,
     was,
     unitPrice,
@@ -37,6 +42,8 @@
     class: className = "",
     ...rest
   }: BlessPriceProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPrice");
   const text = $derived<BlessPriceLabels>({
@@ -55,16 +62,20 @@
   );
 </script>
 
-<span class={["bless-price", `is-${size}`, className].filter(Boolean).join(" ")} {...rest}>
+<span
+  class={["bless-price", `is-${size}`, className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if onSale}
     <span aria-hidden="true">
       <strong class="bless-price__now">{money.format(amount)}</strong>
       <s class="bless-price__was">{money.format(was!)}</s>
       <span class="bless-price__off">{text.off(off)}</span>
     </span>
-    <span class="bless-sr"
-      >{text.sale(money.format(amount), money.format(was!))}, {text.off(off)}</span
-    >
+    <span class="bless-sr">
+      {text.sale(money.format(amount), money.format(was!))}, {text.off(off)}
+    </span>
   {:else}
     <strong class="bless-price__now">{money.format(amount)}</strong>
   {/if}

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessRadialItem {
@@ -14,7 +15,9 @@
     index: number;
   }
 
-  export interface BlessRadialMenuProps<T extends BlessRadialItem = BlessRadialItem> {
+  export interface BlessRadialMenuProps<
+    T extends BlessRadialItem = BlessRadialItem,
+  > extends BlessExpressionOptions {
     items: T[];
     open?: boolean;
     /** distance from the centre to the buttons, in px */
@@ -32,12 +35,16 @@
 </script>
 
 <script lang="ts" generics="T extends BlessRadialItem = BlessRadialItem">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { keepInside, polar, sectorAt } from "@blessing-ui/core/utils/radial";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import "@blessing-ui/core/styles/components/BlessRadialMenu.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     open = $bindable(false),
     radius = 84,
@@ -50,6 +57,8 @@
     class: className = "",
     ...rest
   }: BlessRadialMenuProps<T> = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const id = $props.id();
   let area = $state<HTMLElement | undefined>();
@@ -223,6 +232,7 @@
   onpointercancel={onUpArea}
   onkeydown={onKeyArea}
   {...rest}
+  {...expressionFrame()}
 >
   {@render children?.()}
 </div>

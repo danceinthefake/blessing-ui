@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessReportDialogLabels {
     title: (subject: string) => string;
     why: string;
@@ -11,7 +12,7 @@
     close: string;
   }
 
-  export interface BlessReportDialogProps {
+  export interface BlessReportDialogProps extends BlessExpressionOptions {
     subject?: string;
     reasons?: string[];
     open?: boolean;
@@ -29,6 +30,8 @@
   import "@blessing-ui/core/styles/components/BlessReportDialog.css";
 
   let {
+    expression,
+    expressionMotion,
     subject = "this post",
     reasons = [
       "Spam",
@@ -82,7 +85,15 @@
   }
 </script>
 
-<BlessModal bind:open size="sm" title={done ? text.thanks : text.title(subject)} class={className} {...rest}>
+<BlessModal
+  bind:open
+  size="sm"
+  title={done ? text.thanks : text.title(subject)}
+  class={className}
+  {...rest}
+  {expression}
+  {expressionMotion}
+>
   {#if done}
     <div class="bless-report__done" role="status">
       <p>{text.thanksBody}</p>

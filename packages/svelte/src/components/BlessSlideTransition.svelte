@@ -1,8 +1,9 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { TransitionConfig } from "svelte/transition";
 
-  export interface BlessSlideTransitionProps {
+  export interface BlessSlideTransitionProps extends BlessExpressionOptions {
     /** ms; 0 or reduced motion shows and hides at once */
     duration?: number;
     appear?: boolean;
@@ -17,7 +18,10 @@
     params: { duration?: number } = {},
   ): TransitionConfig {
     const d = params.duration ?? 300;
-    if (!d || (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    if (
+      !d ||
+      (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
       return { duration: 0 };
     }
     let h = node.scrollHeight;
@@ -32,15 +36,21 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   let {
+    expression,
+    expressionMotion,
     duration: _duration = 300,
     appear: _appear = false,
     children,
     class: className = "",
     ...rest
   }: BlessSlideTransitionProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 </script>
 
-<div class={className} {...rest}>
+<div class={className} {...rest} {...expressionFrame()}>
   {@render children?.()}
 </div>

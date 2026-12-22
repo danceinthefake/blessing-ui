@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessCarouselLabels {
@@ -8,7 +9,7 @@
     dots: string;
   }
 
-  export interface BlessCarouselProps {
+  export interface BlessCarouselProps extends BlessExpressionOptions {
     /** current slide index */
     value?: number;
     /** slides per view; fractional ok (1.2 = peek) */
@@ -29,6 +30,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { reducedMotion, scrollBehavior } from "../runes/useMedia.svelte";
@@ -37,6 +40,8 @@
   import "@blessing-ui/core/styles/components/BlessCarousel.css";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable(0),
     perView = 1,
     gap = "var(--bless-space-3)",
@@ -51,6 +56,8 @@
     children,
     ...rest
   }: BlessCarouselProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCarousel");
   const text = $derived<BlessCarouselLabels>({
@@ -189,6 +196,7 @@
   onfocusin={stop}
   onfocusout={play}
   {...rest}
+  {...expressionFrame()}
 >
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div
@@ -247,10 +255,7 @@
     </button>
   {/if}
   <!-- which slide is showing, read after a step; quiet while it turns by itself -->
-  <span
-    class="bless-carousel__sr bless-sr"
-    aria-live={autoplay > 0 && !paused ? "off" : "polite"}
-  >
+  <span class="bless-carousel__sr bless-sr" aria-live={autoplay > 0 && !paused ? "off" : "polite"}>
     {label}: {value + 1} / {pages}
   </span>
 </div>

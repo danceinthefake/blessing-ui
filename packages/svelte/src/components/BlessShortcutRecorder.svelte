@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessShortcutRecorderLabels {
     button: (label: string, combo: string) => string;
     pressKeys: string;
@@ -9,7 +10,7 @@
     taken: (combo: string) => string;
   }
 
-  export interface BlessShortcutRecorderProps {
+  export interface BlessShortcutRecorderProps extends BlessExpressionOptions {
     taken?: string[] | Record<string, string>;
     allowBare?: boolean;
     disabled?: boolean;
@@ -25,6 +26,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import {
     isModifierKey,
     shortcutFromEvent,
@@ -36,6 +39,8 @@
   import "@blessing-ui/core/styles/components/BlessShortcutRecorder.css";
 
   let {
+    expression,
+    expressionMotion,
     taken,
     allowBare = false,
     disabled = false,
@@ -48,6 +53,8 @@
     onconflict,
     ...rest
   }: BlessShortcutRecorderProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessShortcutRecorder");
   const text = $derived<BlessShortcutRecorderLabels>({
@@ -71,11 +78,7 @@
   let btn = $state<HTMLButtonElement | undefined>();
 
   const owner = (combo: string) =>
-    Array.isArray(taken)
-      ? taken.includes(combo)
-        ? ""
-        : undefined
-      : taken?.[combo];
+    Array.isArray(taken) ? (taken.includes(combo) ? "" : undefined) : taken?.[combo];
 
   const shown = $derived(recording ? held : value);
   const parts = $derived(shown ? splitShortcut(shown) : []);
@@ -166,6 +169,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <button
     {id}

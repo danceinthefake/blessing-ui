@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessReceiptStatus = "sending" | "sent" | "delivered" | "read" | "failed";
 
   export interface BlessReadReceiptLabels extends Partial<Record<BlessReceiptStatus, string>> {
@@ -6,7 +7,7 @@
     readBy?: (names: string) => string;
   }
 
-  export interface BlessReadReceiptProps {
+  export interface BlessReadReceiptProps extends BlessExpressionOptions {
     status: BlessReceiptStatus;
     readBy?: string[];
     time?: string;
@@ -19,6 +20,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessReadReceipt.css";
 
@@ -31,6 +34,8 @@
   };
 
   let {
+    expression,
+    expressionMotion,
     status,
     readBy,
     time,
@@ -40,6 +45,8 @@
     class: className = "",
     ...rest
   }: BlessReadReceiptProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessReadReceipt");
   const text = $derived({
@@ -61,11 +68,18 @@
   );
 </script>
 
-<span class={["bless-receipt", `is-${status}`, className].filter(Boolean).join(" ")} title={words} {...rest}>
+<span
+  class={["bless-receipt", `is-${status}`, className].filter(Boolean).join(" ")}
+  title={words}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if time}<span class="bless-receipt__time">{time}</span>{/if}
   <span class="bless-receipt__mark" aria-hidden="true">{MARK[status]}</span>
   <span class="bless-receipt__words">{words}</span>
   {#if status === "failed"}
-    <button type="button" class="bless-receipt__retry" onclick={() => onretry?.()}>{text.retry}</button>
+    <button type="button" class="bless-receipt__retry" onclick={() => onretry?.()}>
+      {text.retry}
+    </button>
   {/if}
 </span>

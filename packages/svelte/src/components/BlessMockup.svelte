@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessMockupProps {
+  export interface BlessMockupProps extends BlessExpressionOptions {
     type?: "browser" | "phone" | "window";
     /** address bar text (browser) or title (window) */
     title?: string;
@@ -14,9 +15,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessMockup.css";
 
   let {
+    expression,
+    expressionMotion,
     type = "browser",
     title = "",
     dark = false,
@@ -24,6 +29,8 @@
     children,
     ...rest
   }: BlessMockupProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 </script>
 
 <div
@@ -31,6 +38,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-mockup__chrome" aria-hidden="true">
     {#if type !== "phone"}

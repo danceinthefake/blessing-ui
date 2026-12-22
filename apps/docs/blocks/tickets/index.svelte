@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAlert,
     BlessButton,
@@ -12,6 +13,9 @@
   } from "blessing-ui";
   import { mockTicketsApi } from "./api";
   import { useTickets } from "./useTickets.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   // the demo stands on one moment, so the countdown is the same each time
   const NOW = Date.parse("2026-11-22T03:00:00Z");

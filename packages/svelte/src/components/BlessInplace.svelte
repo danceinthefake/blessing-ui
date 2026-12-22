@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessInplaceLabels {
     close: string;
   }
 
-  export interface BlessInplaceProps {
+  export interface BlessInplaceProps extends BlessExpressionOptions {
     dismissible?: boolean;
     disabled?: boolean;
     active?: boolean;
@@ -20,12 +21,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
   import "@blessing-ui/core/styles/components/BlessInplace.css";
 
   let {
+    expression,
+    expressionMotion,
     dismissible = false,
     disabled = false,
     active = $bindable(false),
@@ -37,6 +42,8 @@
     content,
     ...rest
   }: BlessInplaceProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessInplace");
   const text = $derived<BlessInplaceLabels>({
@@ -77,6 +84,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   {#if !active}
     <button type="button" class="bless-inplace__display" {disabled} onclick={open}>
@@ -97,12 +105,7 @@
     >
       {@render content?.({ close })}
       {#if dismissible}
-        <button
-          type="button"
-          class="bless-inplace__close"
-          aria-label={text.close}
-          onclick={close}
-        >
+        <button type="button" class="bless-inplace__close" aria-label={text.close} onclick={close}>
           <BlessIcon name="close" size="xs" />
         </button>
       {/if}

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessGherkinExample } from "@blessing-ui/core/helpers/gherkin";
 
   export type { BlessGherkinExample };
@@ -10,7 +11,7 @@
     examples: string;
   }
 
-  export interface BlessGherkinProps {
+  export interface BlessGherkinProps extends BlessExpressionOptions {
     code: string;
     title?: string;
     description?: string;
@@ -25,6 +26,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tokenizeGherkin } from "@blessing-ui/core/helpers/gherkin";
   import { copyText } from "@blessing-ui/core/utils/copyText";
   import BlessTable from "./BlessTable.svelte";
@@ -32,6 +35,8 @@
   import "@blessing-ui/core/styles/components/BlessGherkin.css";
 
   let {
+    expression,
+    expressionMotion,
     code,
     title,
     description,
@@ -43,6 +48,8 @@
     class: className = "",
     ...rest
   }: BlessGherkinProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   let copied = $state(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -78,7 +85,12 @@
   }
 </script>
 
-<figure class={["bless-gherkin", className].filter(Boolean).join(" ")} aria-label={label} {...rest}>
+<figure
+  class={["bless-gherkin", className].filter(Boolean).join(" ")}
+  aria-label={label}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if description}
     <p class="bless-gherkin__desc">{description}</p>
   {/if}

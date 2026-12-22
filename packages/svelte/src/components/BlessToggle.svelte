@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessToggleProps {
+  export interface BlessToggleProps extends BlessExpressionOptions {
     /** required inside a BlessToggleGroup */
     value?: string | number;
     pressed?: boolean;
@@ -23,6 +24,8 @@
   import "@blessing-ui/core/styles/components/BlessToggle.css";
 
   let {
+    expression,
+    expressionMotion,
     value,
     pressed = $bindable(false),
     size = "md",
@@ -74,6 +77,8 @@
   disabled={isDisabled}
   onclick={handleToggle}
   {...rest}
+  {expression}
+  {expressionMotion}
 >
   {@render children?.()}
 </BlessSkew>

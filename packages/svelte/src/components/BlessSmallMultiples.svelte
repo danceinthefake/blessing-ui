@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessMultiple {
     label: string;
     values: number[];
@@ -10,7 +11,7 @@
     scale: (lo: string, hi: string) => string;
   }
 
-  export interface BlessSmallMultiplesProps {
+  export interface BlessSmallMultiplesProps extends BlessExpressionOptions {
     series: BlessMultiple[];
     steps?: string[];
     height?: number;
@@ -23,6 +24,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { niceTicks, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSparkline from "./BlessSparkline.svelte";
@@ -30,6 +33,8 @@
   import "@blessing-ui/core/styles/components/BlessSmallMultiples.css";
 
   let {
+    expression,
+    expressionMotion,
     series,
     steps,
     height = 56,
@@ -39,6 +44,8 @@
     class: className = "",
     ...rest
   }: BlessSmallMultiplesProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSmallMultiples");
   const text = $derived<BlessSmallMultiplesLabels>({
@@ -58,14 +65,20 @@
   const cols = $derived(Math.max(0, ...series.map((s) => s.values.length)));
 </script>
 
-<figure class={["bless-multiples", className].filter(Boolean).join(" ")} {...rest}>
+<figure
+  class={["bless-multiples", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <p class="bless-multiples__scale">{text.scale(fmt(lo), fmt(hi))}</p>
   <ul class="bless-stagger bless-multiples__grid" aria-hidden="true">
     {#each series as s, i (s.label)}
       <li class="bless-multiples__cell">
         <span class="bless-multiples__head">
           <span class="bless-multiples__name">{s.label}</span>
-          <strong class="bless-multiples__last">{s.values.length ? fmt(s.values.at(-1)!) : "–"}</strong>
+          <strong class="bless-multiples__last">
+            {s.values.length ? fmt(s.values.at(-1)!) : "–"}
+          </strong>
         </span>
         <BlessSparkline
           data={s.values}

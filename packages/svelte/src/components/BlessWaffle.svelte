@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessWaffleSlice {
     label: string;
     value: number;
@@ -6,7 +7,7 @@
     color?: string;
   }
 
-  export interface BlessWaffleProps {
+  export interface BlessWaffleProps extends BlessExpressionOptions {
     data: BlessWaffleSlice[];
     /** text for one value, for example `(v) => v + " GB"` */
     format?: (v: number) => string;
@@ -31,16 +32,22 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import "@blessing-ui/core/styles/components/BlessWaffle.css";
 
   let {
+    expression,
+    expressionMotion,
     data,
     format,
     label = "Chart",
     class: className = "",
     ...rest
   }: BlessWaffleProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const fmt = $derived(format ?? numberText);
   const pct = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
@@ -58,9 +65,7 @@
 
   // the cells fill row by row from the top, one slice after the other
   const grid = $derived(slices.flatMap((s, i) => Array.from({ length: s.cells }, () => i)));
-  const emptyCells = $derived(
-    Array.from({ length: Math.max(0, 100 - grid.length) }, (_, k) => k),
-  );
+  const emptyCells = $derived(Array.from({ length: Math.max(0, 100 - grid.length) }, (_, k) => k));
 </script>
 
 <figure
@@ -68,6 +73,7 @@
   role="group"
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-waffle__grid" aria-hidden="true">
     {#each grid as s, k (k)}

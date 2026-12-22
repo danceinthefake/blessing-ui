@@ -50,3 +50,16 @@ export function expressionAttributes(scope: BlessExpressionScope) {
     "data-expression-motion": scope.expressionMotion ? "on" : "off",
   } as const;
 }
+
+/** Bind the treatment to an existing root without creating a new context boundary. */
+export function useExpressionFrame(
+  frame: "panel" | "control" | "text" | "layout" | "mark",
+  options: Source,
+) {
+  const read = useExpression(options);
+  const attributes = $derived({
+    ...expressionAttributes(read()),
+    "data-bless-frame": frame,
+  });
+  return () => attributes;
+}

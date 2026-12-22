@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessStreamingTextProps {
+  export interface BlessStreamingTextProps extends BlessExpressionOptions {
     /** all the text that has come in so far; it grows as parts arrive */
     text: string;
     /** the last part came in: the caret goes away and screen readers read the text */
@@ -15,11 +16,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import "@blessing-ui/core/styles/components/BlessStreamingText.css";
 
   let {
+    expression,
+    expressionMotion,
     text,
     done = false,
     pace = 0,
@@ -27,6 +32,8 @@
     children,
     ...rest
   }: BlessStreamingTextProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   // the first text only; the effect below follows text after that
   let shown = $state(untrack(() => text));
@@ -63,7 +70,13 @@
   });
 </script>
 
-<div class={["bless-streaming", className].filter(Boolean).join(" ")} aria-busy={!done} aria-live="polite" {...rest}>
+<div
+  class={["bless-streaming", className].filter(Boolean).join(" ")}
+  aria-busy={!done}
+  aria-live="polite"
+  {...rest}
+  {...expressionFrame()}
+>
   {#if children}
     {@render children({ text: shown })}
   {:else}

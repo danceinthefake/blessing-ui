@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { CanvasView } from "@blessing-ui/core/utils/canvasView";
   import type { GraphEdge } from "@blessing-ui/core/utils/graph";
@@ -24,7 +25,7 @@
     hint: string;
   }
 
-  export interface BlessNodeGraphProps {
+  export interface BlessNodeGraphProps extends BlessExpressionOptions {
     nodeWidth?: number;
     nodeHeight?: number;
     snap?: number;
@@ -51,6 +52,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import {
     edgeKey,
@@ -65,6 +68,8 @@
   import "@blessing-ui/core/styles/components/BlessNodeGraph.css";
 
   let {
+    expression,
+    expressionMotion,
     nodeWidth = 160,
     nodeHeight = 56,
     snap = 0,
@@ -89,12 +94,18 @@
     ...rest
   }: BlessNodeGraphProps = $props();
 
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
+
   const pack = useLabelPack("BlessNodeGraph");
   const text = $derived<BlessNodeGraphLabels>({
     node: (l, to, from) =>
-      l + (to.length ? `. Links to ${to.join(", ")}` : "") + (from.length ? `. Linked from ${from.join(", ")}` : ""),
-    linkFrom: (a) => `Linking from ${a}. Arrow keys choose the target, Enter links or unlinks, Escape cancels.`,
-    linkTo: (a, b, exists) => (a === b ? `${a}: choose another node` : `${exists ? "Unlink" : "Link"} ${a} to ${b}? Enter`),
+      l +
+      (to.length ? `. Links to ${to.join(", ")}` : "") +
+      (from.length ? `. Linked from ${from.join(", ")}` : ""),
+    linkFrom: (a) =>
+      `Linking from ${a}. Arrow keys choose the target, Enter links or unlinks, Escape cancels.`,
+    linkTo: (a, b, exists) =>
+      a === b ? `${a}: choose another node` : `${exists ? "Unlink" : "Link"} ${a} to ${b}? Enter`,
     linked: (a, b) => `Linked ${a} to ${b}`,
     unlinked: (a, b) => `Unlinked ${a} from ${b}`,
     refused: (a, b, why) =>
@@ -150,9 +161,7 @@
     const to = k && byId.get(k.target);
     return from && to && from !== to ? edgePath(out(from), inn(to)) : null;
   });
-  const tabId = $derived(
-    selected && byId.has(selected) ? selected : nodes[0]?.id,
-  );
+  const tabId = $derived(selected && byId.has(selected) ? selected : nodes[0]?.id);
 
   function nodeEl(id: string) {
     return root?.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(id)}"]`);
@@ -242,7 +251,11 @@
         e.preventDefault();
         const t = list[(at + step + list.length) % list.length]!;
         linking = { from: k.from, target: t.id };
-        live = text.linkTo(labelOf(k.from), t.label, edges.some((x) => x.from === k.from && x.to === t.id));
+        live = text.linkTo(
+          labelOf(k.from),
+          t.label,
+          edges.some((x) => x.from === k.from && x.to === t.id),
+        );
         focusNode(t.id);
       } else if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -264,7 +277,9 @@
     }
     if (!editable) return;
     const s = e.shiftKey ? 32 : 8;
-    const move = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+    const move = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[
+      e.key
+    ];
     if (move) {
       e.preventDefault();
       const x = n.x + move[0]!;
@@ -302,26 +317,34 @@
   }
 </script>
 
-<div bind:this={root} class={["bless-graph", className].filter(Boolean).join(" ")} onkeydown={canvasKey} {...rest}>
-  <BlessInfiniteCanvas
-    bind:this={canvas}
-    bind:view
-    {grid}
-    {controls}
-    {minZoom}
-    {maxZoom}
-    {label}
-  >
+<div
+  bind:this={root}
+  class={["bless-graph", className].filter(Boolean).join(" ")}
+  onkeydown={canvasKey}
+  {...rest}
+  {...expressionFrame()}
+>
+  <BlessInfiniteCanvas bind:this={canvas} bind:view {grid} {controls} {minZoom} {maxZoom} {label}>
     <svg class="bless-graph__edges" aria-hidden="true">
       <defs>
-        <marker id={markerId} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+        <marker
+          id={markerId}
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="8"
+          markerHeight="8"
+          orient="auto"
+        >
           <path d="M0 0L8 4L0 8z" class="bless-graph__arrow" />
         </marker>
       </defs>
       {#each drawn as d (d.key)}
         <g>
           <path
-            class={["bless-graph__edge", edgeSel === d.key ? "bless-graph__edge--sel" : ""].filter(Boolean).join(" ")}
+            class={["bless-graph__edge", edgeSel === d.key ? "bless-graph__edge--sel" : ""]
+              .filter(Boolean)
+              .join(" ")}
             d={d.d}
             marker-end={`url(#${markerId})`}
           />

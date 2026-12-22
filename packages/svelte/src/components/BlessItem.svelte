@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessItemProps {
+  export interface BlessItemProps extends BlessExpressionOptions {
     title?: string;
     description?: string;
     href?: string;
@@ -19,10 +20,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLink } from "../runes/useLink.svelte";
   import "@blessing-ui/core/styles/components/BlessItem.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     description,
     href,
@@ -37,6 +42,8 @@
     actions,
     ...rest
   }: BlessItemProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const link = useLink();
   const tag = $derived(link(href, undefined, button ? "button" : "div"));
@@ -54,12 +61,7 @@
 </script>
 
 {#if typeof tag.is === "string"}
-  <svelte:element
-    this={tag.is}
-    {...tag.attrs}
-    {...rest}
-    class={classes}
-  >
+  <svelte:element this={tag.is} {...tag.attrs} {...rest} class={classes} {...expressionFrame()}>
     {#if media}
       <span class="bless-item__media">{@render media()}</span>
     {/if}
@@ -90,7 +92,7 @@
   </svelte:element>
 {:else}
   {@const Tag = tag.is}
-  <Tag {...tag.attrs} {...rest} class={classes}>
+  <Tag {...tag.attrs} {...rest} class={classes} {...expressionFrame()}>
     {#if media}
       <span class="bless-item__media">{@render media()}</span>
     {/if}

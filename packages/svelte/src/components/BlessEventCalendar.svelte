@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   /** An event on one day. With no `start`, it is an event for the whole day. Fits `BlessScheduleEvent`. */
   export interface BlessCalendarEvent {
     id: string;
@@ -20,7 +21,7 @@
     less: string;
   }
 
-  export interface BlessEventCalendarProps {
+  export interface BlessEventCalendarProps extends BlessExpressionOptions {
     events: BlessCalendarEvent[];
     /** any day in the month shown */
     date?: string | null;
@@ -39,6 +40,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { addDays, addMonths, fromISO, isoToday, toISO } from "@blessing-ui/core/utils/date";
   import { fmtTime, weekOf } from "@blessing-ui/core/utils/schedule";
@@ -49,6 +52,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     events,
     date = $bindable<string | null>(null),
     weekStart = 1,
@@ -61,6 +66,8 @@
     onchange,
     ...rest
   }: BlessEventCalendarProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessEventCalendar");
   const text = $derived<BlessEventCalendarLabels>({
@@ -85,9 +92,7 @@
 
   const month = $derived(date ? fromISO(date) : undefined);
   const title = $derived(
-    month
-      ? new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(month)
-      : "",
+    month ? new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(month) : "",
   );
   const weekdays = $derived.by(() => {
     const shortFmt = new Intl.DateTimeFormat(locale, { weekday: "short" });
@@ -102,7 +107,9 @@
   // whole weeks from the week of the 1st to the week of the last day
   const weeks = $derived.by(() => {
     if (!month) return [];
-    const first = fromISO(weekOf(toISO(new Date(month.getFullYear(), month.getMonth(), 1)), weekStart));
+    const first = fromISO(
+      weekOf(toISO(new Date(month.getFullYear(), month.getMonth(), 1)), weekStart),
+    );
     const last = new Date(month.getFullYear(), month.getMonth() + 1, 0);
     const out: string[][] = [];
     for (let d = first; d <= last; d = addDays(d, 7)) {
@@ -161,6 +168,7 @@
   class={["bless-evcal", className].filter(Boolean).join(" ")}
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   <header class="bless-evcal__head">
     <div class="bless-evcal__title" aria-live="polite">{title}</div>

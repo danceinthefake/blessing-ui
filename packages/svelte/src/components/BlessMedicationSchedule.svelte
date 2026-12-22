@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessDose {
     id: string;
     medicine: string;
@@ -14,7 +15,7 @@
     mark: (medicine: string, time: string) => string;
   }
 
-  export interface BlessMedicationScheduleProps {
+  export interface BlessMedicationScheduleProps extends BlessExpressionOptions {
     doses: BlessDose[];
     now?: string;
     taken?: string[];
@@ -25,10 +26,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessMedicationSchedule.css";
 
   let {
+    expression,
+    expressionMotion,
     doses,
     now,
     taken = $bindable<string[]>([]),
@@ -36,6 +41,8 @@
     class: className = "",
     ...rest
   }: BlessMedicationScheduleProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessMedicationSchedule");
   const text = $derived<BlessMedicationScheduleLabels>({
@@ -70,7 +77,12 @@
   }
 </script>
 
-<section class={["bless-meds", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-meds", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <p class="bless-meds__summary" role="status">{text.taken(done, doses.length)}</p>
   <div class="bless-meds__track" aria-hidden="true">
     <span style:inline-size={`${doses.length ? (done / doses.length) * 100 : 0}%`}></span>

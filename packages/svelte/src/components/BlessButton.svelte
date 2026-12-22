@@ -25,7 +25,6 @@
 </script>
 
 <script lang="ts">
-  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
   import { useLink } from "../runes/useLink.svelte";
   import BlessSkew from "./BlessSkew.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
@@ -50,9 +49,6 @@
     suffix,
     ...rest
   }: BlessButtonProps = $props();
-
-  const readExpression = useExpression(() => ({ expression, expressionMotion }));
-  const appearance = $derived(expressionAttributes(readExpression()));
 
   const link = useLink();
   const tag = $derived(link(href, undefined, "button", rest.download));
@@ -83,7 +79,8 @@
   as={tag.is}
   {...tag.attrs}
   {...rest}
-  {...appearance}
+  {expression}
+  {expressionMotion}
   color={skewColor}
   class={classes}
   type={href ? undefined : type}

@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessProgressProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessProgressProps extends BlessExpressionOptions {
     value?: number;
     max?: number;
     label?: string;
@@ -13,9 +14,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessProgress.css";
 
   let {
+    expression,
+    expressionMotion,
     value,
     max = 100,
     label,
@@ -26,6 +31,8 @@
     class: className = "",
     ...rest
   }: BlessProgressProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   const pct = $derived(
     value === undefined ? undefined : Math.min(100, Math.max(0, (value / max) * 100)),
@@ -44,6 +51,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   {#if label || showValue}
     <div class="bless-progress__head">

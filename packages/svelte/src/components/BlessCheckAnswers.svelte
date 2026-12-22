@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessAnswer {
     key: string;
     label: string;
@@ -21,7 +22,7 @@
     mustAgree: string;
   }
 
-  export interface BlessCheckAnswersProps {
+  export interface BlessCheckAnswersProps extends BlessExpressionOptions {
     groups: BlessAnswerGroup[];
     /** what the person agrees to before they send, for example that the answers are true */
     declaration?: string;
@@ -34,11 +35,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessCheckAnswers.css";
 
   let {
+    expression,
+    expressionMotion,
     groups,
     declaration,
     labels,
@@ -47,6 +52,8 @@
     onsubmit,
     ...rest
   }: BlessCheckAnswersProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCheckAnswers");
   const text = $derived<BlessCheckAnswersLabels>({
@@ -82,6 +89,7 @@
   novalidate
   onsubmit={send}
   {...rest}
+  {...expressionFrame()}
 >
   {#each groups as g (g.title)}
     <section class="bless-answers__group">
@@ -102,9 +110,7 @@
             </dd>
             <dd class="bless-answers__action">
               {#if r.href}
-                <a href={r.href}
-                  >{text.change}<span class="bless-sr">{` ${r.label}`}</span></a
-                >
+                <a href={r.href}>{text.change}<span class="bless-sr">{` ${r.label}`}</span></a>
               {:else}
                 <button type="button" onclick={() => onchange?.(r.key)}>
                   {text.change}<span class="bless-sr">{` ${r.label}`}</span>

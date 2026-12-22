@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessMeetingRoom {
     id: string;
     name: string;
@@ -24,7 +25,7 @@
     book: string;
   }
 
-  export interface BlessRoomBookingProps {
+  export interface BlessRoomBookingProps extends BlessExpressionOptions {
     rooms: BlessMeetingRoom[];
     bookings?: BlessRoomSlot[];
     /** the first and the last hour of the day, as whole hours */
@@ -41,6 +42,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessRoomBooking.css";
@@ -49,6 +52,8 @@
   const STEP = 30;
 
   let {
+    expression,
+    expressionMotion,
     rooms,
     bookings = EMPTY_BOOKINGS,
     from = 8,
@@ -60,6 +65,8 @@
     class: className = "",
     ...rest
   }: BlessRoomBookingProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessRoomBooking");
   const text = $derived<BlessRoomBookingLabels>({
@@ -84,9 +91,7 @@
     return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
   }
 
-  const hours = $derived(
-    Array.from({ length: to - from }, (_, i) => hhmm((from + i) * 60)),
-  );
+  const hours = $derived(Array.from({ length: to - from }, (_, i) => hhmm((from + i) * 60)));
 
   const slots = $derived(
     Array.from({ length: ((to - from) * 60) / STEP }, (_, i) => from * 60 + i * STEP),
@@ -97,11 +102,9 @@
   const rows = $derived(
     rooms.map((room) => {
       const cells: Cell[] = [];
-      for (let i = 0; i < slots.length; ) {
+      for (let i = 0; i < slots.length;) {
         const at = slots[i]!;
-        const b = bookings.find(
-          (x) => x.room === room.id && min(x.start) <= at && min(x.end) > at,
-        );
+        const b = bookings.find((x) => x.room === room.id && min(x.start) <= at && min(x.end) > at);
         const span = b ? Math.max(1, Math.ceil((min(b.end) - at) / STEP)) : 1;
         cells.push({ at, span: Math.min(span, slots.length - i), booking: b });
         i += span;
@@ -115,12 +118,7 @@
   }
 
   function isPicked(room: string, at: number) {
-    return (
-      !!value &&
-      value.room === room &&
-      min(value.start) <= at &&
-      min(value.end) > at
-    );
+    return !!value && value.room === room && min(value.start) <= at && min(value.end) > at;
   }
 
   function pick(room: string, at: number) {
@@ -138,7 +136,7 @@
   }
 </script>
 
-<div class={["bless-rooms", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-rooms", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll box takes focus, so that a keyboard can scroll it) -->
   <div class="bless-rooms__scroll" tabindex="0" role="group" aria-label={text.caption}>
     <table class="bless-rooms__table">

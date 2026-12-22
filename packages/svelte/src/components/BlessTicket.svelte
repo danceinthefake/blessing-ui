@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessTicketProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessTicketProps extends BlessExpressionOptions {
     event: string;
     subtitle?: string;
     date?: string;
@@ -23,11 +24,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessQrCode from "./BlessQrCode.svelte";
   import "@blessing-ui/core/styles/components/BlessTicket.css";
 
   let {
+    expression,
+    expressionMotion,
     event,
     subtitle,
     date,
@@ -41,6 +46,8 @@
     class: className = "",
     ...rest
   }: BlessTicketProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTicket");
   const text = $derived({
@@ -68,7 +75,11 @@
   );
 </script>
 
-<article class={["bless-ticket", className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-ticket", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-ticket__main">
     <h3 class="bless-ticket__event">{event}</h3>
     {#if subtitle}

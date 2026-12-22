@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessChipLabels {
     remove: string;
   }
 
-  export interface BlessChipProps {
+  export interface BlessChipProps extends BlessExpressionOptions {
     label?: string;
     icon?: string;
     image?: string;
@@ -23,11 +24,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
   import "@blessing-ui/core/styles/components/BlessChip.css";
 
   let {
+    expression,
+    expressionMotion,
     label,
     icon,
     image,
@@ -41,6 +46,8 @@
     children,
     ...rest
   }: BlessChipProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessChip");
   const text = $derived<BlessChipLabels>({
@@ -61,6 +68,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   {#if image}
     <img src={image} alt="" class="bless-chip__img" />

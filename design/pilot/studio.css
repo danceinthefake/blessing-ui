@@ -734,7 +734,7 @@ article[data-bless-expression="dialogue"] .hours {
 .handoff .bless-popover {
   box-sizing: border-box;
 }
-@media (max-width: 860px) {
+@media (max-width: 980px) {
   .bar {
     flex-wrap: wrap;
     padding-block: 12px;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { untrack } from "svelte";
   import {
     BlessAlert,
@@ -21,6 +22,9 @@
   import { mockDevelopersApi } from "./api";
   import { EVENTS, SCOPES } from "./domain";
   import { useDevelopers } from "./useDevelopers.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const developers = useDevelopers(mockDevelopersApi, "You", () => new Date().toISOString());
   const toastApi = useToast();

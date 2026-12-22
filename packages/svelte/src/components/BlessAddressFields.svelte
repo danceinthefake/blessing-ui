@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessAddressField = "line1" | "line2" | "city" | "region" | "postal";
 
   export interface BlessAddress {
@@ -32,7 +33,7 @@
     postal: string;
   }
 
-  export interface BlessAddressFieldsProps {
+  export interface BlessAddressFieldsProps extends BlessExpressionOptions {
     value?: BlessAddress;
     /** the countries to offer, as ISO codes */
     countries?: string[];
@@ -82,6 +83,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessAddressFields.css";
 
@@ -97,6 +100,8 @@
   };
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable<BlessAddress>({ country: "ID" }),
     countries = ["ID", "US", "GB", "DE", "FR", "JP", "CA"],
     formats,
@@ -107,6 +112,8 @@
     onchange,
     ...rest
   }: BlessAddressFieldsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAddressFields");
   const text = $derived<BlessAddressFieldsLabels>({
@@ -144,7 +151,11 @@
   }
 </script>
 
-<fieldset class={["bless-address", className].filter(Boolean).join(" ")} {...rest}>
+<fieldset
+  class={["bless-address", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <legend class="bless-address__legend">{label}</legend>
   <div class="bless-address__row">
     <label class="bless-address__field">

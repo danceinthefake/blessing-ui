@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessTurn =
     | "start"
     | "straight"
@@ -27,7 +28,7 @@
     total: (distance: string, time: string) => string;
   }
 
-  export interface BlessRouteStepsProps {
+  export interface BlessRouteStepsProps extends BlessExpressionOptions {
     steps: BlessRouteStep[];
     /** the step that the traveler is on now */
     current?: number;
@@ -39,6 +40,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessRouteSteps.css";
 
@@ -54,6 +57,8 @@
   };
 
   let {
+    expression,
+    expressionMotion,
     steps,
     current,
     locale = "en",
@@ -61,6 +66,8 @@
     class: className = "",
     ...rest
   }: BlessRouteStepsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessRouteSteps");
   const text = $derived<BlessRouteStepsLabels>({
@@ -98,16 +105,13 @@
   );
 </script>
 
-<div class={["bless-route", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-route", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <div class="bless-route__total">{total}</div>
   <ol class="bless-stagger bless-route__list" aria-label={text.route}>
     {#each steps as s, i (i)}
       <li
         aria-current={current === i ? "step" : undefined}
-        class={[
-          current === i ? "is-now" : "",
-          current != null && i < current ? "is-past" : "",
-        ]
+        class={[current === i ? "is-now" : "", current != null && i < current ? "is-past" : ""]
           .filter(Boolean)
           .join(" ")}
       >
@@ -125,10 +129,7 @@
                 <path d="M12 22v-8m4-4h5m-3-3 3 3-3 3" />
               </g>
             {:else}
-              <path
-                d="M12 21V5m-6 6 6-6 6 6"
-                transform={`rotate(${ANGLE[s.turn] ?? 0} 12 12)`}
-              />
+              <path d="M12 21V5m-6 6 6-6 6 6" transform={`rotate(${ANGLE[s.turn] ?? 0} 12 12)`} />
             {/if}
           </svg>
           <span class="bless-route__text">{s.text}</span>

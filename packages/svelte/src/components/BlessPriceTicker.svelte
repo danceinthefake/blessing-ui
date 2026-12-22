@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessTick {
     symbol: string;
     price: number;
@@ -9,7 +10,7 @@
     title: string;
   }
 
-  export interface BlessPriceTickerProps {
+  export interface BlessPriceTickerProps extends BlessExpressionOptions {
     items: BlessTick[];
     currency?: string;
     locale?: string;
@@ -26,6 +27,8 @@
   import "@blessing-ui/core/styles/components/BlessPriceTicker.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     currency,
     locale = "en",
@@ -58,7 +61,14 @@
   );
 </script>
 
-<BlessMarquee class={["bless-ticker", className].filter(Boolean).join(" ")} {speed} label={text.title} {...rest}>
+<BlessMarquee
+  class={["bless-ticker", className].filter(Boolean).join(" ")}
+  {speed}
+  label={text.title}
+  {...rest}
+  {expression}
+  {expressionMotion}
+>
   {#each items as t (t.symbol)}
     <span class="bless-ticker__item">
       <strong class="bless-ticker__symbol">{t.symbol}</strong>
@@ -66,10 +76,7 @@
       <span class="bless-ticker__price">{price.format(t.price)}</span>
       {" "}
       <span
-        class={[
-          "bless-ticker__change",
-          t.change < 0 ? "is-down" : t.change > 0 ? "is-up" : "",
-        ]
+        class={["bless-ticker__change", t.change < 0 ? "is-down" : t.change > 0 ? "is-up" : ""]
           .filter(Boolean)
           .join(" ")}
       >

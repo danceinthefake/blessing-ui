@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessInputGroupProps {
+  export interface BlessInputGroupProps extends BlessExpressionOptions {
     size?: "sm" | "md" | "lg";
     disabled?: boolean;
     class?: string;
@@ -13,9 +14,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessInputGroup.css";
 
   let {
+    expression,
+    expressionMotion,
     size = "md",
     disabled = false,
     class: className = "",
@@ -24,6 +29,8 @@
     children,
     ...rest
   }: BlessInputGroupProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 </script>
 
 <fieldset
@@ -38,12 +45,17 @@
     .join(" ")}
   {disabled}
   {...rest}
+  {...expressionFrame()}
 >
   {#if prefix}
-    <span class="bless-input-group__addon bless-input-group__addon--prefix">{@render prefix()}</span>
+    <span class="bless-input-group__addon bless-input-group__addon--prefix">
+      {@render prefix()}
+    </span>
   {/if}
   <div class="bless-input-group__control">{@render children?.()}</div>
   {#if suffix}
-    <span class="bless-input-group__addon bless-input-group__addon--suffix">{@render suffix()}</span>
+    <span class="bless-input-group__addon bless-input-group__addon--suffix">
+      {@render suffix()}
+    </span>
   {/if}
 </fieldset>

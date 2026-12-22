@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessWebhookDelivery {
     id: string | number;
     /** the name of the event, for example `episode.published` */
@@ -26,7 +27,7 @@
     empty: string;
   }
 
-  export interface BlessWebhookLogProps {
+  export interface BlessWebhookLogProps extends BlessExpressionOptions {
     deliveries: BlessWebhookDelivery[];
     /** ids that are being sent again: their retry button spins */
     retrying?: (string | number)[];
@@ -38,11 +39,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessWebhookLog.css";
 
   let {
+    expression,
+    expressionMotion,
     deliveries,
     retrying,
     labels,
@@ -50,6 +55,8 @@
     onretry,
     ...rest
   }: BlessWebhookLogProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessWebhookLog");
   const text = $derived<BlessWebhookLogLabels>({
@@ -79,6 +86,7 @@
   class={["bless-hooks", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   {#if !deliveries.length}
     <p class="bless-hooks__empty">{text.empty}</p>

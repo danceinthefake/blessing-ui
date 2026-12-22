@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessRadialBarItem {
     label: string;
     value: number;
@@ -8,7 +9,7 @@
     color?: string;
   }
 
-  export interface BlessRadialBarProps {
+  export interface BlessRadialBarProps extends BlessExpressionOptions {
     /** one ring for each item, from the outside in */
     data: BlessRadialBarItem[];
     /** the width of the circle in pixels */
@@ -23,10 +24,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import "@blessing-ui/core/styles/components/BlessRadialBar.css";
 
   let {
+    expression,
+    expressionMotion,
     data,
     size = 180,
     format,
@@ -34,6 +39,8 @@
     class: className = "",
     ...rest
   }: BlessRadialBarProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const fmt = $derived(format ?? numberText);
   const pct = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 0 });
@@ -54,6 +61,7 @@
   role="group"
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   <svg
     viewBox="0 0 100 100"

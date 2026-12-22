@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessPullToRefreshLabels {
@@ -11,7 +12,7 @@
     pull: number;
   }
 
-  export interface BlessPullToRefreshProps {
+  export interface BlessPullToRefreshProps extends BlessExpressionOptions {
     /** px of pull that triggers a refresh */
     threshold?: number;
     /** max visual travel */
@@ -29,6 +30,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { usePan } from "../runes/useGesture.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
@@ -36,6 +39,8 @@
   import "@blessing-ui/core/styles/components/BlessPullToRefresh.css";
 
   let {
+    expression,
+    expressionMotion,
     threshold = 64,
     max = 96,
     disabled = false,
@@ -47,6 +52,8 @@
     class: className = "",
     ...rest
   }: BlessPullToRefreshProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPullToRefresh");
   const text = $derived<BlessPullToRefreshLabels>({
@@ -103,6 +110,7 @@
   class={["bless-ptr", busy ? "bless-ptr--busy" : "", className].filter(Boolean).join(" ")}
   style:--_p={`${pull}px`}
   {...rest}
+  {...expressionFrame()}
 >
   <div
     class={["bless-ptr__indicator", ready ? "bless-ptr__indicator--ready" : ""]

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessTypeStep {
     name: string;
     size: string;
@@ -6,18 +7,25 @@
     weight?: number | string;
   }
 
-  export const TOKENS: BlessTypeStep[] = ["2xs", "xs", "sm", "md", "lg", "xl", "headline", "display"].map(
-    (t) => ({
-      name: `--bless-text-${t}`,
-      size: `var(--bless-text-${t})`,
-      lineHeight:
-        t === "headline" || t === "display"
-          ? "var(--bless-leading-none)"
-          : "var(--bless-leading-tight)",
-    }),
-  );
+  export const TOKENS: BlessTypeStep[] = [
+    "2xs",
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "headline",
+    "display",
+  ].map((t) => ({
+    name: `--bless-text-${t}`,
+    size: `var(--bless-text-${t})`,
+    lineHeight:
+      t === "headline" || t === "display"
+        ? "var(--bless-leading-none)"
+        : "var(--bless-leading-tight)",
+  }));
 
-  export interface BlessTypeScaleProps {
+  export interface BlessTypeScaleProps extends BlessExpressionOptions {
     steps?: BlessTypeStep[];
     sample?: string;
     labels?: Partial<{ title: string; size: string; line: string }>;
@@ -27,16 +35,22 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessTypeScale.css";
 
   let {
+    expression,
+    expressionMotion,
     steps,
     sample = "Home Studio, real sound",
     labels,
     class: className = "",
     ...rest
   }: BlessTypeScaleProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTypeScale");
   const text = $derived({
@@ -52,15 +66,17 @@
   let measured = $state<{ px: string; lh: string }[]>([]);
 
   function measure() {
-    measured = [...(root?.querySelectorAll<HTMLElement>(".bless-typescale__sample") ?? [])].map((el) => {
-      const s = getComputedStyle(el);
-      const px = parseFloat(s.fontSize);
-      const lh = parseFloat(s.lineHeight);
-      return {
-        px: `${Math.round(px * 10) / 10}px`,
-        lh: Number.isFinite(lh) ? `${Math.round(lh * 10) / 10}px` : s.lineHeight,
-      };
-    });
+    measured = [...(root?.querySelectorAll<HTMLElement>(".bless-typescale__sample") ?? [])].map(
+      (el) => {
+        const s = getComputedStyle(el);
+        const px = parseFloat(s.fontSize);
+        const lh = parseFloat(s.lineHeight);
+        return {
+          px: `${Math.round(px * 10) / 10}px`,
+          lh: Number.isFinite(lh) ? `${Math.round(lh * 10) / 10}px` : s.lineHeight,
+        };
+      },
+    );
   }
 
   $effect(() => {
@@ -82,6 +98,7 @@
   class={["bless-typescale", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   {#each list as s, i (s.name)}
     <div class="bless-typescale__row">
@@ -89,7 +106,9 @@
         <code class="bless-typescale__name">{s.name}</code>
         {#if measured[i]}
           <span class="bless-typescale__px">
-            {text.size} {measured[i]!.px} · {text.line} {measured[i]!.lh}
+            {text.size}
+            {measured[i]!.px} · {text.line}
+            {measured[i]!.lh}
           </span>
         {/if}
       </div>

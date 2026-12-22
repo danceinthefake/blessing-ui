@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessOrderStatus = "processing" | "shipped" | "delivered" | "cancelled";
 
   export interface BlessPastOrder {
@@ -23,7 +24,7 @@
     more: (count: number) => string;
   }
 
-  export interface BlessOrderHistoryProps {
+  export interface BlessOrderHistoryProps extends BlessExpressionOptions {
     orders: BlessPastOrder[];
     currency?: string;
     locale?: string;
@@ -35,12 +36,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessOrderHistory.css";
 
   let {
+    expression,
+    expressionMotion,
     orders,
     currency = "USD",
     locale = "en",
@@ -49,6 +54,8 @@
     onagain,
     ...rest
   }: BlessOrderHistoryProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessOrderHistory");
   const text = $derived<BlessOrderHistoryLabels>({
@@ -76,14 +83,20 @@
   const count = (o: BlessPastOrder) => o.items.reduce((n, i) => n + i.quantity, 0);
 </script>
 
-<section class={["bless-orders", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-orders", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   {#each orders as o (o.id)}
     <article class={["bless-orders__order", `is-${o.status}`].join(" ")}>
       <header class="bless-orders__head">
         <h3 class="bless-orders__number">{o.number}</h3>
         <span class="bless-orders__date">{o.date}</span>
         <span class="bless-orders__status">
-          <span aria-hidden="true">{MARK[o.status]}</span> {text[o.status]}
+          <span aria-hidden="true">{MARK[o.status]}</span>
+          {text[o.status]}
         </span>
       </header>
       <div class="bless-orders__body">

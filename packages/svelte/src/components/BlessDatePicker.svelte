@@ -1,9 +1,10 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessDatePickerLabels {
     clear: string;
   }
 
-  export interface BlessDatePickerProps {
+  export interface BlessDatePickerProps extends BlessExpressionOptions {
     id?: string;
     range?: boolean;
     min?: string;
@@ -22,6 +23,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { fromISO } from "@blessing-ui/core/utils/date";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
@@ -32,6 +35,8 @@
   import "@blessing-ui/core/styles/components/BlessDatePicker.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     range = false,
     min,
@@ -47,6 +52,8 @@
     class: className = "",
     ...rest
   }: BlessDatePickerProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessDatePicker");
   const words = $derived({
@@ -129,6 +136,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   {#if useNative}
     <span class="bless-datepicker__field bless-lean--field">
@@ -164,10 +172,7 @@
     >
       <span class="bless-datepicker__icon" aria-hidden="true">▦</span>
       <span
-        class={[
-          "bless-datepicker__text",
-          !displayText ? "bless-datepicker__text--placeholder" : "",
-        ]
+        class={["bless-datepicker__text", !displayText ? "bless-datepicker__text--placeholder" : ""]
           .filter(Boolean)
           .join(" ")}
       >

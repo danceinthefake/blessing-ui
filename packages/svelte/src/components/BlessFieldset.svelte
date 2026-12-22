@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessFieldsetProps {
+  export interface BlessFieldsetProps extends BlessExpressionOptions {
     legend?: string | Snippet;
     toggleable?: boolean;
     disabled?: boolean;
@@ -14,9 +15,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessFieldset.css";
 
   let {
+    expression,
+    expressionMotion,
     legend,
     toggleable = false,
     disabled = false,
@@ -26,6 +31,8 @@
     children,
     ...rest
   }: BlessFieldsetProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const id = $props.id();
 
@@ -41,6 +48,7 @@
     .join(" ")}
   {disabled}
   {...rest}
+  {...expressionFrame()}
 >
   <legend class="bless-fieldset__legend">
     {#if toggleable}

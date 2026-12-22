@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessDescriptionItem {
@@ -7,7 +8,7 @@
     value?: string | number;
   }
 
-  export interface BlessDescriptionsProps {
+  export interface BlessDescriptionsProps extends BlessExpressionOptions {
     items: BlessDescriptionItem[];
     /** the most columns; a column is never narrower than `--bless-descriptions-min` (12rem) */
     columns?: number;
@@ -20,9 +21,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessDescriptions.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     columns = 1,
     bordered = false,
@@ -30,6 +35,8 @@
     value,
     ...rest
   }: BlessDescriptionsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 </script>
 
 <dl
@@ -38,6 +45,7 @@
     .join(" ")}
   style:--_cols={columns}
   {...rest}
+  {...expressionFrame()}
 >
   {#each items as item, index (index)}
     <div class="bless-desc__item">

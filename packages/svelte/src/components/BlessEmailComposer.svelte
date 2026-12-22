@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessEmailDraft {
     to: string[];
     cc: string[];
@@ -20,7 +21,7 @@
     bad: (addresses: string) => string;
   }
 
-  export interface BlessEmailComposerProps {
+  export interface BlessEmailComposerProps extends BlessExpressionOptions {
     value?: BlessEmailDraft;
     labels?: Partial<BlessEmailComposerLabels>;
     onsend?: (draft: BlessEmailDraft) => void;
@@ -31,12 +32,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessInputTags from "./BlessInputTags.svelte";
   import "@blessing-ui/core/styles/components/BlessEmailComposer.css";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable<BlessEmailDraft>({ to: [], cc: [], subject: "", body: "" }),
     labels,
     onsend,
@@ -44,6 +49,8 @@
     class: className = "",
     ...rest
   }: BlessEmailComposerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessEmailComposer");
   const text = $derived<BlessEmailComposerLabels>({
@@ -70,11 +77,7 @@
   const valid = (a: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a);
   const bad = $derived([...value.to, ...value.cc].filter((a) => !valid(a)));
   const error = $derived(
-    bad.length
-      ? text.bad(bad.join(", "))
-      : tried && !value.to.length
-        ? text.noRecipient
-        : "",
+    bad.length ? text.bad(bad.join(", ")) : tried && !value.to.length ? text.noRecipient : "",
   );
 
   function set(p: Partial<BlessEmailDraft>) {
@@ -96,6 +99,7 @@
     send();
   }}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-compose__row">
     <label class="bless-compose__label" for={`${uid}-to`}>{text.to}</label>
@@ -142,8 +146,7 @@
     rows={8}
     aria-label={text.body}
     value={value.body}
-    oninput={(e) => set({ body: (e.currentTarget as HTMLTextAreaElement).value })}
-  ></textarea>
+    oninput={(e) => set({ body: (e.currentTarget as HTMLTextAreaElement).value })}></textarea>
   <p id={`${uid}-err`} class="bless-compose__error" role="alert">{error}</p>
   <div class="bless-compose__actions">
     <BlessButton type="submit">{text.send}</BlessButton>

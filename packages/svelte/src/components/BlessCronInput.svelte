@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCronInputLabels {
     minute: string;
     hour: string;
@@ -9,7 +10,7 @@
     invalid: string;
   }
 
-  export interface BlessCronInputProps {
+  export interface BlessCronInputProps extends BlessExpressionOptions {
     /** five fields separated by spaces, for example `0 9 * * 1-5` */
     value?: string;
     id?: string;
@@ -26,6 +27,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { blessCronNext, cronField } from "@blessing-ui/core/helpers/cron";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -34,6 +37,8 @@
   const KEYS = ["minute", "hour", "day", "month", "weekday"] as const;
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable("* * * * *"),
     id,
     count = 3,
@@ -44,6 +49,8 @@
     class: className = "",
     ...rest
   }: BlessCronInputProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCronInput");
   const text = $derived<BlessCronInputLabels>({
@@ -97,7 +104,7 @@
   );
 </script>
 
-<div class={["bless-cron", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-cron", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <div class="bless-cron__fields" role="group" aria-labelledby={fs.labelledby}>
     {#each KEYS as k, i (k)}
       <label class="bless-cron__part">

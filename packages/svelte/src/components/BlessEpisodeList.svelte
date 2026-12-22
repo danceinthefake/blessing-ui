@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessEpisode {
     id: string;
     number: number;
@@ -20,7 +21,7 @@
     playing: string;
   }
 
-  export interface BlessEpisodeListProps {
+  export interface BlessEpisodeListProps extends BlessExpressionOptions {
     episodes: BlessEpisode[];
     /** the id of the episode that plays now */
     current?: string;
@@ -32,10 +33,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessEpisodeList.css";
 
   let {
+    expression,
+    expressionMotion,
     episodes,
     current,
     labels,
@@ -43,6 +48,8 @@
     onplay,
     ...rest
   }: BlessEpisodeListProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessEpisodeList");
   const text = $derived<BlessEpisodeListLabels>({
@@ -70,6 +77,7 @@
   class={["bless-episodes", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <ol class="bless-stagger bless-episodes__list" role="list">
     {#each episodes as e (e.id)}
