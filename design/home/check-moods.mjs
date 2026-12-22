@@ -126,7 +126,7 @@ function readColors(focus = false) {
     ".tabs [aria-pressed=false]",
     ".inside h3",
     ".inside p",
-    ".inside button:last-child:not([aria-pressed])",
+    ".inside .bless-button",
     "header label",
     ".settings select",
   ].map((selector) => {

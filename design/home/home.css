@@ -563,3 +563,26 @@ select option {
 [data-study="2"] .intro .primary:focus-visible {
   outline-color: white;
 }
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.demo-actions button,
+.tabs button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.inspect {
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.inspect span {
+  color: var(--pink);
+  font-family: monospace;
+  font-weight: 700;
+}

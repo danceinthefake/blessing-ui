@@ -10,6 +10,8 @@ Phase 8 uses **Story panels** for the documentation preview. Follow the experime
 
 Phase 9 begins with [checking Story panels across three moods](home/moods.md), from the homepage to the downloaded app.
 
+[Experiment 9.2](home/reference.md) tests whether readers can inspect the Button API and return to a pending retry.
+
 **Phase 4 specification.** Try the [Phase 6 Svelte pilot](pilot/README.md). Follow the [Phase 7 migration](migration.md) for current package support. Version 0.16.0 has no Expression setting. See the [experiment report](../experiments/philosophy/REPORT.md) for the evidence behind this proposal.
 
 Maya suggests one word. The writer accepts it. The draft saves, but Maya gets no reply. The writer sees “Retry reply.”

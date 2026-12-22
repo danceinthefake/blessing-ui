@@ -1,5 +1,6 @@
 <script lang="ts">
   import { moods, type Mood } from "./moods";
+  import ButtonReference from "./ButtonReference.svelte";
   import Project from "./Project.svelte";
   import Playground from "./Playground.svelte";
   import ExcerptGuide from "./ExcerptGuide.svelte";
@@ -36,6 +37,7 @@
   }
   let section = $state(currentSection());
   function navigate() {
+    referenceOpen = false;
     section = currentSection();
     if (!section) direction = currentDirection();
     window.scrollTo(0, 0);
@@ -53,6 +55,33 @@
   let topic = $state(0);
   let steps = $state([0, 0]);
   let step = $derived(steps[topic]);
+  let status = $derived(
+    step === 0
+      ? topic
+        ? "Send your hours to Bayu for approval."
+        : "Send revision 4 to Maya for review. Your notes stay private."
+      : step === 1
+        ? topic
+          ? "Hours saved. Bayu didn’t receive the request."
+          : "Revision 4 saved. Maya didn’t receive the request."
+        : topic
+          ? "Bayu received the request. Approval is pending."
+          : "Maya received revision 4. Your notes are still private.",
+  );
+  let action = $derived(
+    step === 0
+      ? topic
+        ? "Send for approval"
+        : "Send for review"
+      : step === 1
+        ? "Retry delivery"
+        : "Start again",
+  );
+  let referenceOpen = $state(false);
+  let actions: HTMLDivElement;
+  function advance() {
+    steps[topic] = (step + 1) % 3;
+  }
   let copied = $state("");
   let focusDemo: HTMLElement;
   provideExpression(() => ({ expression }));
@@ -181,27 +210,14 @@
             </div>
             <h3>{topic ? "Week of 16 May · 23 hours" : "Chapter 4 · The last train"}</h3>
             <p aria-live="polite">
-              {step === 0
-                ? topic
-                  ? "Send your hours to Bayu for approval."
-                  : "Send revision 4 to Maya for review. Your notes stay private."
-                : step === 1
-                  ? topic
-                    ? "Hours saved. Bayu didn’t receive the request."
-                    : "Revision 4 saved. Maya didn’t receive the request."
-                  : topic
-                    ? "Bayu received the request. Approval is pending."
-                    : "Maya received revision 4. Your notes are still private."}
+              {status}
             </p>
-            <BlessButton color="accent" onclick={() => (steps[topic] = (step + 1) % 3)}>
-              {step === 0
-                ? topic
-                  ? "Send for approval"
-                  : "Send for review"
-                : step === 1
-                  ? "Retry delivery"
-                  : "Start again"}
-            </BlessButton>
+            <div class="demo-actions" bind:this={actions}>
+              <BlessButton color="accent" onclick={advance}>{action}</BlessButton>
+              <button class="inspect" aria-haspopup="dialog" onclick={() => (referenceOpen = true)}>
+                <span aria-hidden="true">&lt;/&gt;</span> Inspect Button
+              </button>
+            </div>
           </div>
         </BlessCard>
       </section>
@@ -216,4 +232,12 @@
       </div>
     </section>
   </main>
+  <ButtonReference
+    bind:open={referenceOpen}
+    {step}
+    {action}
+    {status}
+    {expression}
+    resume={() => actions.querySelector<HTMLButtonElement>(".bless-button")?.focus()}
+  />
 </div>

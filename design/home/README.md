@@ -12,6 +12,8 @@ Run `node design/home/serve.mjs` from the repository root. The preview uses loca
 | [B · Story panels](http://127.0.0.1:4291/#b) | A cut through the scene draws the eye toward the title and two paths into the library. | The art stays visible without sitting behind the copy. The mobile opening spends its first panel on illustration. |
 | [C · Live studio](http://127.0.0.1:4291/#c) | A dark stage puts the working component beside the promise on desktop. | Best for evaluating behavior immediately on desktop. The image recedes and the advantage narrows when the columns stack. |
 
+[Inspect Button](reference.md) opens the API details for the current step and returns to the live example.
+
 These are layout studies. They share the same actions, content, palettes and example state. No new runtime Expression is introduced.
 
 ## Follow the decision
