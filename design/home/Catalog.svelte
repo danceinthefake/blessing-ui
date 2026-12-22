@@ -134,6 +134,9 @@
       <div class="story-copy">
         <h2>{stories[story].title}</h2>
         <p>{stories[story].text}</p>
+        {#if stories[story].slug === "timesheet"}<a class="guide-link" href="#timesheet">
+            Review the extra hour →
+          </a><br />{/if}
         <button class="primary" onclick={() => inspect(visible[0])}>
           Explore {visible[0].title} <span aria-hidden="true">→</span>
         </button>
@@ -195,6 +198,12 @@
         src={preview(selected)}
         alt="{selected.title} block preview"
       />{:else}<code>{selected.names.join(", ")}</code>{/if}
+    {#if selected.type === "blocks" && selected.slug === "timesheet"}<a
+        class="guide-link"
+        href="#timesheet"
+      >
+        Review the extra hour →
+      </a><br />{/if}
     {#if selected.slug}<a
         class="primary"
         href={docs + selected.type + "/" + selected.slug}
