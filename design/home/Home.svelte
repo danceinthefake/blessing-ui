@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Project from "./Project.svelte";
   import Playground from "./Playground.svelte";
   import ExcerptGuide from "./ExcerptGuide.svelte";
   import Catalog from "./Catalog.svelte";
@@ -20,9 +21,10 @@
     const index = ["#a", "#b", "#c"].indexOf(location.hash);
     return index < 0 ? 1 : index;
   }
-  function currentSection(): Section | "excerpt" | "playground" | undefined {
+  function currentSection(): Section | "excerpt" | "playground" | "project" | undefined {
     const hash = location.hash.slice(1);
     if (
+      hash === "project" ||
       hash === "playground" ||
       hash === "excerpt" ||
       hash === "explore" ||
@@ -115,6 +117,16 @@
       bind:expanded
       bind:expression={reading}
       bind:palette
+    />{:else if section === "project"}<Project
+      settings={{
+        topic: passage,
+        open: expanded[passage],
+        expression: reading,
+        palette,
+        reader,
+        motion,
+        height,
+      }}
     />{:else if section}<Catalog {section} {docs} />{/if}
   <main hidden={!!section}>
     <div class="opening">
@@ -125,7 +137,7 @@
         <h2>For Everyone</h2>
         <p>Build interfaces that show people what changed and what they can do next.</p>
         <div class="actions">
-          <a class="primary" href={docs + "guide/install"}>
+          <a class="primary" href="#components">
             Get started <span aria-hidden="true">→</span>
           </a>
           <button onclick={() => focusDemo.focus()}>

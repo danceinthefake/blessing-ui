@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { snippet } from "./snippet";
   import { onMount } from "svelte";
   import BlessExcerpt from "../../packages/svelte/src/components/BlessExcerpt.svelte";
   import {
@@ -48,27 +49,7 @@
   let title: HTMLHeadingElement;
   const example = $derived(examples[topic]);
   const code = $derived(
-    `<script lang="ts">
-  import { BlessExcerpt, provideExpression } from "blessing-ui";
-
-  provideExpression({
-    expression: "${expression}",
-    expressionMotion: ${motion}
-  });
-  let open = $state(${expanded[topic]});
-</` +
-      `script>
-
-<!-- Set data-palette="${palette.toLowerCase()}" on the document root. -->
-<BlessExcerpt
-  title="${example.title}"
-  subtitle="${example.subtitle}"
-  maxHeight="${height}"
-  reader={${reader}}
-  bind:open
->
-${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
-</BlessExcerpt>`,
+    snippet({ topic, palette, expression, height, reader, motion, open: expanded[topic] }),
   );
   provideExpression(() => ({ expression, expressionMotion: motion }));
   onMount(() => {
@@ -202,6 +183,7 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
         </p>
       </div>
       <button class="jump" onclick={() => controls.focus()}>↑ Back to settings</button>
+      <a href="#project" class="guide-link">Build this app →</a>
       <div class="source">
         <div>
           <span>Excerpt.svelte</span><button onclick={copy} aria-live="polite">

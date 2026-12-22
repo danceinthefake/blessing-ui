@@ -27,4 +27,4 @@ Continuity follows the lower edge with a point. Composition closes a frame. Dial
 
 Run `node design/home/playground.mjs`. The Chromium exercise checks all 24 Expression and palette pairs, one width per palette, with the same component mounted. It checks the cue names, generated Svelte syntax, clipboard text, system motion preference, reset and return from the guide. Run `learning.mjs`, `discover.mjs` and `check.mjs` from this folder for the earlier studies.
 
-This study covers Excerpt only. Compiling a snippet checks syntax. A fresh application integrating the development build is a separate test for the complete journey.
+This study covers Excerpt only. Compiling a snippet checks syntax. The [complete journey](journey.md) also tests the downloaded code in a fresh application.

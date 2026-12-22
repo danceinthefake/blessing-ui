@@ -1,6 +1,12 @@
 # Blessing UI design specification
 
-Phase 8 continues with [B · Story panels](home/README.md). Try [Experiment 8.2 · Finding the right part](home/discover.md). Continue to [Experiment 8.3 · Learning through a decision](home/learning.md). Try [Experiment 8.4 · Adjust a working example](home/playground.md). The preview retains A and C for comparison.
+Phase 8 uses **Story panels** for the documentation preview. Follow the experiments in order.
+
+1. [Choose the homepage](home/README.md) and revisit the two alternatives.
+2. [Find a component or block](home/discover.md) by name or task.
+3. [Learn through a decision](home/learning.md) with Excerpt.
+4. [Adjust a working example](home/playground.md) in the playground.
+5. [Build a reading list](home/journey.md) from the same example.
 
 **Phase 4 specification.** Try the [Phase 6 Svelte pilot](pilot/README.md). Follow the [Phase 7 migration](migration.md) for current package support. Version 0.16.0 has no Expression setting. See the [experiment report](../experiments/philosophy/REPORT.md) for the evidence behind this proposal.
 

@@ -1,3 +1,4 @@
+import { starterDownload } from "./download.mjs";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
@@ -10,8 +11,9 @@ export async function start(port = 0) {
   const server = await createServer({
     configFile: false,
     root: import.meta.dirname,
+    optimizeDeps: { entries: ["index.html"] },
     resolve: { dedupe: ["svelte"] },
-    plugins: [svelte()],
+    plugins: [svelte(), starterDownload()],
     server: { host: "127.0.0.1", port, strictPort: true, hmr: false },
   });
   return server.listen();
