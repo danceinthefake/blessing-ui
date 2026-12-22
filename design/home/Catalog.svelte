@@ -74,6 +74,14 @@
   }
 </script>
 
+{#snippet liveBlock(item: Item)}
+  {#if item.type === "blocks" && item.slug === "timesheet"}
+    <a class="guide-link" href="#timesheet">Review the extra hour →</a><br />
+  {:else if (item.type === "blocks" && item.slug === "article") || item.names.includes("BlessDiff")}
+    <a class="guide-link" href="#chapter">Review Maya’s edit →</a><br />
+  {/if}
+{/snippet}
+
 <svelte:window onkeydown={shortcut} />
 <main class="catalog">
   <div class="cover">
@@ -134,9 +142,7 @@
       <div class="story-copy">
         <h2>{stories[story].title}</h2>
         <p>{stories[story].text}</p>
-        {#if stories[story].slug === "timesheet"}<a class="guide-link" href="#timesheet">
-            Review the extra hour →
-          </a><br />{/if}
+        {@render liveBlock(visible[0])}
         <button class="primary" onclick={() => inspect(visible[0])}>
           Explore {visible[0].title} <span aria-hidden="true">→</span>
         </button>
@@ -198,12 +204,7 @@
         src={preview(selected)}
         alt="{selected.title} block preview"
       />{:else}<code>{selected.names.join(", ")}</code>{/if}
-    {#if selected.type === "blocks" && selected.slug === "timesheet"}<a
-        class="guide-link"
-        href="#timesheet"
-      >
-        Review the extra hour →
-      </a><br />{/if}
+    {@render liveBlock(selected)}
     {#if selected.slug}<a
         class="primary"
         href={docs + selected.type + "/" + selected.slug}

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { moods, type Mood } from "./moods";
   import ButtonReference from "./ButtonReference.svelte";
+  import Chapter from "./Chapter.svelte";
   import Timesheet from "./Timesheet.svelte";
   import Project from "./Project.svelte";
   import Playground from "./Playground.svelte";
@@ -25,9 +26,10 @@
     return index < 0 ? 1 : index;
   }
   function currentSection():
-    Section | "timesheet" | "excerpt" | "playground" | "project" | undefined {
+    Section | "chapter" | "timesheet" | "excerpt" | "playground" | "project" | undefined {
     const hash = location.hash.slice(1);
     if (
+      hash === "chapter" ||
       hash === "timesheet" ||
       hash === "project" ||
       hash === "playground" ||
@@ -127,7 +129,7 @@
         <a
           href={"#" + route}
           aria-current={section === route ||
-          (section === "timesheet" && route === "blocks") ||
+          ((section === "timesheet" || section === "chapter") && route === "blocks") ||
           (section === "excerpt" && route === "components")
             ? "page"
             : undefined}
@@ -150,7 +152,8 @@
       </label>
     </div>
   </header>
-  {#if section === "timesheet"}<Timesheet />{:else if section === "excerpt"}<ExcerptGuide
+  {#if section === "chapter"}<Chapter />{:else if section === "timesheet"}<Timesheet
+    />{:else if section === "excerpt"}<ExcerptGuide
       bind:topic={passage}
       bind:expanded
       bind:expression={reading}
