@@ -16,6 +16,7 @@
     topic = $bindable(),
     expanded = $bindable(),
     expression = $bindable(),
+    mood = $bindable(),
     palette = $bindable(),
     motion = $bindable(),
     height = $bindable(),
@@ -24,6 +25,7 @@
     topic: number;
     expanded: boolean[];
     expression: BlessExpression;
+    mood: import("./moods").Mood;
     palette: string;
     motion: boolean;
     height: string;
@@ -49,7 +51,7 @@
   let title: HTMLHeadingElement;
   const example = $derived(examples[topic]);
   const code = $derived(
-    snippet({ topic, palette, expression, height, reader, motion, open: expanded[topic] }),
+    snippet({ topic, mood, palette, expression, height, reader, motion, open: expanded[topic] }),
   );
   provideExpression(() => ({ expression, expressionMotion: motion }));
   onMount(() => {
@@ -66,6 +68,7 @@
   });
   function reset() {
     expression = "continuity";
+    mood = "light";
     palette = "Megumi";
     motion = true;
     height = "9rem";
@@ -194,7 +197,7 @@
       </div>
       <p class="hint">
         This snippet uses the development build of Blessing UI. The Expression provider sets the
-        choice for this section. The palette applies to the whole document.
+        choice for this section. The mood and palette apply to the whole document.
       </p>
     </section>
   </div>

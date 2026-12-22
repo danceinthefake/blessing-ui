@@ -30,6 +30,7 @@ try {
   await follow("Customize in playground");
   await page.locator(".modes button").nth(3).click();
   await button("Izumi").click();
+  await page.getByLabel("Mood").selectOption("dark");
   await page.getByRole("switch", { name: "Expression animation" }).click();
   await page.getByLabel("Preview height").selectOption("7rem");
   await button("Copy code").click();
@@ -69,6 +70,7 @@ async function checkProject(root) {
   const app = await preview({ root, configFile: false, preview: { host: "127.0.0.1", port: 0 } });
   try {
     await page.goto(app.resolvedUrls.local[0]);
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     const excerpt = page.locator(".bless-excerpt");
     assert.equal(await excerpt.getAttribute("data-bless-expression"), "narration");
     assert.equal(await excerpt.getAttribute("data-expression-motion"), "off");

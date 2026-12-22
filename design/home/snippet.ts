@@ -1,6 +1,7 @@
 import { examples } from "./passages.ts";
 export interface Settings {
   topic: number;
+  mood: import("./moods").Mood;
   palette: string;
   expression: string;
   height: string;
@@ -9,7 +10,16 @@ export interface Settings {
   open: boolean;
 }
 
-export function snippet({ topic, palette, expression, height, reader, motion, open }: Settings) {
+export function snippet({
+  topic,
+  mood,
+  palette,
+  expression,
+  height,
+  reader,
+  motion,
+  open,
+}: Settings) {
   const example = examples[topic];
   return `<script lang="ts">
   import { BlessExcerpt, provideExpression } from "blessing-ui";
@@ -21,7 +31,7 @@ export function snippet({ topic, palette, expression, height, reader, motion, op
   let open = $state(${open});
 </script>
 
-<!-- Set data-palette="${palette.toLowerCase()}" on the document root. -->
+<!-- Set data-theme="${mood}" and data-palette="${palette.toLowerCase()}" on the document root. -->
 <BlessExcerpt
   title="${example.title}"
   subtitle="${example.subtitle}"

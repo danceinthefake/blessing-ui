@@ -12,7 +12,9 @@
   } from "./catalog";
   import Coast from "./Coast.svelte";
   import "./catalog.css";
-  let { section, docs }: { section: Section; docs: string } = $props();
+  import type { Mood } from "./moods";
+  const preview = (item: Item) => (mood === "dark" ? item.nightPreview : item.preview);
+  let { mood, section, docs }: { mood: Mood; section: Section; docs: string } = $props();
   let query = $state("");
   let group = $state("");
   let page = $state(0);
@@ -141,7 +143,7 @@
         aria-label="Preview {visible[0].title}"
         onclick={() => inspect(visible[0])}
       >
-        <img src={visible[0].preview} alt="" />
+        <img src={preview(visible[0])} alt="" />
       </button>
     </div>
   {/if}
@@ -161,7 +163,7 @@
   <div class="tiles">
     {#each browsing ? visible.slice(1) : visible as item}
       <button class="tile" onclick={() => inspect(item)}>
-        {#if item.preview}<img src={item.preview} alt="" />{/if}
+        {#if item.preview}<img src={preview(item)} alt="" />{/if}
         <span class="kind">{item.type === "blocks" ? "Block" : "Component"} · {item.group}</span>
         <strong>{item.title} <span aria-hidden="true">↗</span></strong>
         <span class="description">{item.summary}</span>
@@ -190,7 +192,7 @@
     <h2 id="entry" bind:this={heading} tabindex="-1">{selected.title}</h2>
     <p>{selected.summary}</p>
     {#if selected.preview}<img
-        src={selected.preview}
+        src={preview(selected)}
         alt="{selected.title} block preview"
       />{:else}<code>{selected.names.join(", ")}</code>{/if}
     {#if selected.slug}<a

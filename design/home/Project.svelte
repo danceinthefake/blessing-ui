@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { moods } from "./moods";
   import { onMount } from "svelte";
   import type { Settings } from "./snippet";
   import { examples } from "./passages";
@@ -61,6 +62,10 @@
       <p>{example.paragraphs[0]}</p>
       <dl>
         <div>
+          <dt>Mood</dt>
+          <dd>{moods[settings.mood]}</dd>
+        </div>
+        <div>
           <dt>Palette</dt>
           <dd>{settings.palette}</dd>
         </div>
@@ -115,7 +120,7 @@ pnpm dev</code
       </p>
       <p>
         Change the passage in <code>Excerpt.svelte</code> or edit the reading list in
-        <code>App.svelte</code>. The document palette lives in <code>index.html</code>.
+        <code>App.svelte</code>. The mood and palette live in <code>index.html</code>.
       </p>
       <a href="#explore" class="guide-link">Explore another task →</a>
     </section>

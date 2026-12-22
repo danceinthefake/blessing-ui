@@ -10,6 +10,7 @@ export type Item = {
   names: string[];
   parts: string[];
   preview?: string;
+  nightPreview?: string;
 };
 type Block = Pick<Item, "title" | "group" | "summary"> & { components: string[] };
 
@@ -81,6 +82,7 @@ const blocks: Item[] = Object.entries(modules).map(([path, meta]) => {
     summary: meta.summary,
     parts: meta.components ?? [],
     names: [],
+    nightPreview: new URL(`../../apps/docs/public/preview-${slug}-dark.png`, import.meta.url).href,
     preview: new URL(`../../apps/docs/public/preview-${slug}.png`, import.meta.url).href,
   };
 });

@@ -47,7 +47,7 @@ header nav [aria-current] {
 .description,
 .kind,
 .story p {
-  color: #555569;
+  color: var(--secondary);
 }
 .landscape {
   width: 40%;
@@ -65,7 +65,7 @@ header nav [aria-current] {
 }
 .find,
 .tools select {
-  border: 1px solid #858399;
+  border: 1px solid var(--edge-color);
   border-radius: 12px;
   padding: 4px 16px;
 }
@@ -102,21 +102,25 @@ kbd {
 .paths button,
 .links button,
 .pager button {
-  background: #f5f5fa;
+  background: var(--panel);
   border-radius: 24px;
   padding: 8px 16px;
   font-size: 0.875rem;
   font-weight: 600;
 }
 .paths [aria-pressed="true"] {
-  background: #202133;
-  color: white;
+  background: var(--choice);
+  color: var(--choice-text);
 }
 .story {
   margin-top: 20px;
   padding: 32px 40px;
   gap: 32px;
-  background: linear-gradient(115deg, #f7f7fc, color-mix(in srgb, var(--pink) 9%, white));
+  background: linear-gradient(
+    115deg,
+    var(--panel),
+    color-mix(in srgb, var(--pink) 9%, var(--panel))
+  );
   border-radius: 24px;
 }
 .story-copy {
@@ -214,7 +218,8 @@ kbd {
   overscroll-behavior: contain;
   border: none;
   border-radius: 20px;
-  color: #202133;
+  color: var(--ink);
+  background: var(--panel);
   padding: 24px;
   overflow-wrap: anywhere;
 }

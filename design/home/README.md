@@ -35,4 +35,4 @@ These judgments come from design review. Test first impressions with readers bef
 
 With a dark system preference, B kept a light card while its component text switched to Night. Body contrast fell to 1.11:1 and the selected Megumi tab to 1.90:1. The original scans ran with a light preference only.
 
-All three studies now explicitly use Daylight component colors. C keeps its dark stage. Under either preference B reaches 15.26:1 for body text and 5.23:1 for the selected Megumi tab. A dedicated Night homepage still needs a coordinated set of surfaces and foregrounds.
+The initial fix gave all three studies explicit Daylight component colors. C keeps its dark stage. Under either preference B reaches 15.26:1 for body text and 5.23:1 for the selected Megumi tab. [Experiment 9.1](moods.md) adds coordinated Night and Golden Hour surfaces and foregrounds.

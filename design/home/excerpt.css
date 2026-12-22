@@ -35,7 +35,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 72%, white 72% 74%, transparent 74%);
+  background: linear-gradient(105deg, transparent 72%, var(--canvas) 72% 74%, transparent 74%);
 }
 .lesson h1 {
   font:
@@ -89,23 +89,27 @@
   padding: 8px 16px;
   min-height: 44px;
   border-radius: 24px;
-  background: #f4f4fa;
+  background: var(--panel);
 }
 .choices [aria-pressed="true"] {
-  background: #202133;
-  color: white;
+  background: var(--choice);
+  color: var(--choice-text);
 }
 .brief label {
   margin-top: 24px;
   gap: 16px;
 }
 .brief select {
-  border: 1px solid #838295;
+  border: 1px solid var(--edge-color);
   text-transform: capitalize;
 }
 .paper {
   border-radius: 24px;
-  background: linear-gradient(140deg, #f5f5fb, color-mix(in srgb, var(--pink) 9%, white));
+  background: linear-gradient(
+    140deg,
+    var(--panel),
+    color-mix(in srgb, var(--pink) 9%, var(--panel))
+  );
   padding: 32px;
   min-width: 0;
 }
@@ -119,7 +123,7 @@
 .paper [role="status"],
 .lesson .note {
   font-size: 0.875rem;
-  color: #484755;
+  color: var(--secondary);
   margin-top: 20px;
 }
 .paper code {

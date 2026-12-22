@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { snippet } from "./snippet.ts";
+import { moods } from "./moods.ts";
 import { examples } from "./passages.ts";
 
 const run = promisify(execFile);
@@ -41,7 +42,17 @@ export function starterDownload() {
   };
 }
 function parseSettings(params) {
-  const { topic, expression, palette, height, reader, motion, open } = Object.fromEntries(params);
+  const {
+    topic,
+    expression,
+    mood = "light",
+    palette,
+    height,
+    reader,
+    motion,
+    open,
+  } = Object.fromEntries(params);
+  if (!Object.hasOwn(moods, mood)) return;
   if (!examples.some((_, i) => String(i) === topic)) return;
   if (!["continuity", "composition", "dialogue", "narration"].includes(expression)) return;
   if (!["Megumi", "Utaha", "Izumi", "Michiru", "Eriri", "Tomoya"].includes(palette)) return;
@@ -49,6 +60,7 @@ function parseSettings(params) {
   if (![reader, motion, open].every((v) => v === "true" || v === "false")) return;
   return {
     topic: Number(topic),
+    mood,
     expression,
     palette,
     height,
@@ -84,10 +96,9 @@ async function pack(settings) {
     await rename(join(temp, archive), join(root, "blessing-ui-preview.tgz"));
     await writeFile(
       join(root, "index.html"),
-      html.replace(
-        'data-palette="megumi"',
-        'data-palette="' + settings.palette.toLowerCase() + '"',
-      ),
+      html
+        .replace('data-theme="light"', 'data-theme="' + settings.mood + '"')
+        .replace('data-palette="megumi"', 'data-palette="' + settings.palette.toLowerCase() + '"'),
     );
     await writeFile(join(root, "Excerpt.svelte"), snippet(settings));
     const { stdout } = await run("tar", ["-czf", "-", "reading-list"], {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { moods, type Mood } from "./moods";
   import Project from "./Project.svelte";
   import Playground from "./Playground.svelte";
   import ExcerptGuide from "./ExcerptGuide.svelte";
@@ -46,6 +47,7 @@
   let passage = $state(0);
   let expanded = $state([false, false]);
   let reading = $state<BlessExpression>("continuity");
+  let mood = $state<Mood>("light");
   let palette = $state("Megumi");
   let expression = $state<BlessExpression>("continuity");
   let topic = $state(0);
@@ -55,6 +57,7 @@
   let focusDemo: HTMLElement;
   provideExpression(() => ({ expression }));
   $effect(() => {
+    document.documentElement.dataset.theme = mood;
     document.documentElement.dataset.palette = palette.toLowerCase();
   });
   function choose(i: number) {
@@ -99,11 +102,19 @@
         </a>
       {/each}
     </nav>
-    <label>
-      <span class="dot"></span><select aria-label="Palette" bind:value={palette}>
-        {#each palettes as p}<option>{p}</option>{/each}
-      </select>
-    </label>
+    <div class="appearance">
+      <label class="mood" title={moods[mood]}>
+        <span aria-hidden="true">{mood === "dark" ? "☾" : mood === "golden" ? "◒" : "☀"}</span>
+        <select aria-label="Mood" bind:value={mood}>
+          {#each Object.entries(moods) as [value, name]}<option {value}>{name}</option>{/each}
+        </select>
+      </label>
+      <label>
+        <span class="dot"></span><select aria-label="Palette" bind:value={palette}>
+          {#each palettes as p}<option>{p}</option>{/each}
+        </select>
+      </label>
+    </div>
   </header>
   {#if section === "excerpt"}<ExcerptGuide
       bind:topic={passage}
@@ -116,18 +127,20 @@
       bind:topic={passage}
       bind:expanded
       bind:expression={reading}
+      bind:mood
       bind:palette
     />{:else if section === "project"}<Project
       settings={{
         topic: passage,
         open: expanded[passage],
         expression: reading,
+        mood,
         palette,
         reader,
         motion,
         height,
       }}
-    />{:else if section}<Catalog {section} {docs} />{/if}
+    />{:else if section}<Catalog {mood} {section} {docs} />{/if}
   <main hidden={!!section}>
     <div class="opening">
       <div class="art"><Coast /></div>
