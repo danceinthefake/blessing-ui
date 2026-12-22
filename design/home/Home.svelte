@@ -1,0 +1,143 @@
+<script lang="ts">
+  import Coast from "./Coast.svelte";
+  import logo from "../../apps/docs/public/logo.svg";
+  import BlessButton from "../../packages/svelte/src/components/BlessButton.svelte";
+  import BlessCard from "../../packages/svelte/src/components/BlessCard.svelte";
+  import {
+    provideExpression,
+    blessExpressions,
+    type BlessExpression,
+  } from "../../packages/svelte/src/runes/useExpression.svelte";
+  const studies = ["Opening credits", "Story panels", "Live studio"];
+  const palettes = ["Megumi", "Utaha", "Izumi", "Michiru", "Eriri", "Tomoya"];
+  const docs = "https://danceinthefake.github.io/blessing-ui/";
+  const choices = ["Chapter", "Timesheet"];
+  function currentDirection() {
+    const index = ["#a", "#b", "#c"].indexOf(location.hash);
+    return index < 0 ? 1 : index;
+  }
+  let direction = $state(currentDirection());
+  let palette = $state("Megumi");
+  let expression = $state<BlessExpression>("continuity");
+  let topic = $state(0);
+  let steps = $state([0, 0]);
+  let step = $derived(steps[topic]);
+  let copied = $state("");
+  let focusDemo: HTMLElement;
+  provideExpression(() => ({ expression }));
+  $effect(() => {
+    document.documentElement.dataset.palette = palette.toLowerCase();
+  });
+  function choose(i: number) {
+    direction = i;
+    history.replaceState(null, "", "#" + "abc"[i]);
+    window.scrollTo(0, 0);
+  }
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText("pnpm add blessing-ui");
+      copied = "Copied";
+    } catch {
+      copied = "Select command to copy";
+    }
+  }
+</script>
+
+<svelte:window onhashchange={() => choose(currentDirection())} />
+<div class="page" data-study={direction}>
+  <div class="compare" role="region" aria-label="Homepage direction">
+    {#each studies as name, i}
+      <button aria-pressed={direction === i} onclick={() => choose(i)}>{"ABC"[i]} · {name}</button>
+    {/each}
+  </div>
+  <header>
+    <div class="brand"><img src={logo} width="36" height="36" alt="" />Blessing UI</div>
+    <nav>
+      <a href={docs + "guide/"}>Guide</a><a href={docs + "components/"}>Components</a><a
+        href={docs + "blocks/"}
+      >
+        Blocks
+      </a>
+    </nav>
+    <label>
+      <span class="dot"></span><select aria-label="Palette" bind:value={palette}>
+        {#each palettes as p}<option>{p}</option>{/each}
+      </select>
+    </label>
+  </header>
+  <main>
+    <div class="opening">
+      <div class="art"><Coast /></div>
+      <section class="intro" aria-label="Introduction">
+        <div class="eyebrow"><i></i>Svelte 5 component library</div>
+        <h1>Told like<br />a <em>Story<span>.</span></em></h1>
+        <h2>For Everyone</h2>
+        <p>Build interfaces that show people what changed and what they can do next.</p>
+        <div class="actions">
+          <a class="primary" href={docs + "guide/install"}>
+            Get started <span aria-hidden="true">→</span>
+          </a>
+          <button onclick={() => focusDemo.focus()}>
+            Try a component <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </section>
+      <section class="demo" tabindex="-1" bind:this={focusDemo} aria-label="Try a component">
+        <div class="settings">
+          <div class="eyebrow"><i></i>Live example</div>
+          <h2>What happens <br />after Send?</h2>
+          <label>
+            Expression<select bind:value={expression}>
+              {#each blessExpressions as option}<option value={option}>{option}</option>{/each}
+            </select>
+          </label>
+          <small>Design preview · local simulation</small>
+        </div>
+        <BlessCard class="example">
+          <div class="inside">
+            <div class="tabs">
+              {#each choices as choice, i}<button
+                  aria-pressed={topic === i}
+                  onclick={() => (topic = i)}
+                >
+                  {choice}
+                </button>{/each}
+            </div>
+            <h3>{topic ? "Week of 16 May · 23 hours" : "Chapter 4 · The last train"}</h3>
+            <p aria-live="polite">
+              {step === 0
+                ? topic
+                  ? "Send your hours to Bayu for approval."
+                  : "Send revision 4 to Maya for review. Your notes stay private."
+                : step === 1
+                  ? topic
+                    ? "Hours saved. Bayu didn’t receive the request."
+                    : "Revision 4 saved. Maya didn’t receive the request."
+                  : topic
+                    ? "Bayu received the request. Approval is pending."
+                    : "Maya received revision 4. Your notes are still private."}
+            </p>
+            <BlessButton color="accent" onclick={() => (steps[topic] = (step + 1) % 3)}>
+              {step === 0
+                ? topic
+                  ? "Send for approval"
+                  : "Send for review"
+                : step === 1
+                  ? "Retry delivery"
+                  : "Start again"}
+            </BlessButton>
+          </div>
+        </BlessCard>
+      </section>
+    </div>
+    <section class="install">
+      <div>
+        <h2>Start with one button.</h2>
+        <a href={docs + "components/button"}>Read the Button guide ↗</a>
+      </div>
+      <div class="command">
+        <code>pnpm add blessing-ui</code><button onclick={copy}>{copied || "Copy"}</button>
+      </div>
+    </section>
+  </main>
+</div>

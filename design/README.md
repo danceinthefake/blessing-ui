@@ -1,5 +1,7 @@
 # Blessing UI design specification
 
+Phase 8 continues with [B · Story panels](home/README.md). The preview retains A and C for comparison.
+
 **Phase 4 specification.** Try the [Phase 6 Svelte pilot](pilot/README.md). Follow the [Phase 7 migration](migration.md) for current package support. Version 0.16.0 has no Expression setting. See the [experiment report](../experiments/philosophy/REPORT.md) for the evidence behind this proposal.
 
 Maya suggests one word. The writer accepts it. The draft saves, but Maya gets no reply. The writer sees “Retry reply.”
