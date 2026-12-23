@@ -2,6 +2,7 @@
   import { moods, type Mood } from "./moods";
   import ButtonReference from "./ButtonReference.svelte";
   import Chapter from "./Chapter.svelte";
+  import Surfaces from "./Surfaces.svelte";
   import Timesheet from "./Timesheet.svelte";
   import MotionStudy from "./MotionStudy.svelte";
   import Project from "./Project.svelte";
@@ -29,6 +30,7 @@
   function currentSection():
     | Section
     | "motion"
+    | "surfaces"
     | "chapter"
     | "correction"
     | "timesheet"
@@ -39,6 +41,7 @@
     const hash = location.hash.slice(1);
     if (
       hash === "motion" ||
+      hash === "surfaces" ||
       hash === "chapter" ||
       hash === "correction" ||
       hash === "timesheet" ||
@@ -140,7 +143,7 @@
         <a
           href={"#" + route}
           aria-current={section === route ||
-          (section === "motion" && route === "playground") ||
+          ((section === "motion" || section === "surfaces") && route === "playground") ||
           ((section === "correction" || section === "timesheet" || section === "chapter") &&
             route === "blocks") ||
           (section === "excerpt" && route === "components")
@@ -165,7 +168,7 @@
       </label>
     </div>
   </header>
-  {#if section === "motion"}<MotionStudy
+  {#if section === "surfaces"}<Surfaces />{:else if section === "motion"}<MotionStudy
       topic={passage}
       bind:motion
     />{:else if section === "chapter"}<Chapter

@@ -150,6 +150,7 @@
             : "The visual treatment stays in place without its cue."}
       </p>
       <a class="guide-link" href="#motion">Compare the four animations →</a>
+      <a class="guide-link" href="#surfaces">Compare card and table layouts →</a>
       <label>
         Preview height<select bind:value={height}>
           {#each ["7rem", "9rem", "11rem"] as value}<option>{value}</option>{/each}
