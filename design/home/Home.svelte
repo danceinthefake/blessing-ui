@@ -3,6 +3,7 @@
   import ButtonReference from "./ButtonReference.svelte";
   import Chapter from "./Chapter.svelte";
   import Timesheet from "./Timesheet.svelte";
+  import MotionStudy from "./MotionStudy.svelte";
   import Project from "./Project.svelte";
   import Playground from "./Playground.svelte";
   import ExcerptGuide from "./ExcerptGuide.svelte";
@@ -26,9 +27,17 @@
     return index < 0 ? 1 : index;
   }
   function currentSection():
-    Section | "chapter" | "timesheet" | "excerpt" | "playground" | "project" | undefined {
+    | Section
+    | "motion"
+    | "chapter"
+    | "timesheet"
+    | "excerpt"
+    | "playground"
+    | "project"
+    | undefined {
     const hash = location.hash.slice(1);
     if (
+      hash === "motion" ||
       hash === "chapter" ||
       hash === "timesheet" ||
       hash === "project" ||
@@ -129,6 +138,7 @@
         <a
           href={"#" + route}
           aria-current={section === route ||
+          (section === "motion" && route === "playground") ||
           ((section === "timesheet" || section === "chapter") && route === "blocks") ||
           (section === "excerpt" && route === "components")
             ? "page"
@@ -152,7 +162,10 @@
       </label>
     </div>
   </header>
-  {#if section === "chapter"}<Chapter
+  {#if section === "motion"}<MotionStudy
+      topic={passage}
+      bind:motion
+    />{:else if section === "chapter"}<Chapter
       bind:application={expression}
     />{:else if section === "timesheet"}<Timesheet
       bind:application={expression}
