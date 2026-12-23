@@ -3,20 +3,29 @@
     blessExpressions,
     type BlessExpression,
   } from "../../packages/svelte/src/runes/useExpression.svelte";
+  import "./structure.css";
   import type { Snippet } from "svelte";
   let {
     expression = $bindable(),
     motion = $bindable(),
+    structure = $bindable(),
     language = $bindable(),
     notice,
     children,
   }: {
     expression: BlessExpression;
     motion: boolean;
+    structure: boolean;
     language: "en" | "id";
     notice: string;
     children: Snippet;
   } = $props();
+  const guides = {
+    continuity: "Follow the marked line from the current status to the next action.",
+    composition: "Compare the two framed panels. Read the evidence first, then the decision.",
+    dialogue: "Follow the named request and the response beneath it.",
+    narration: "Read down the page from the opening passage to its consequence.",
+  };
   let width = $state("auto");
   let available = $state(0);
 </script>
@@ -40,9 +49,23 @@
       <option value="460px">460 px</option>
     </select>
   </label>
-  <label><input type="checkbox" bind:checked={motion} /> Expression animation</label>
+  <label>
+    <input
+      type="checkbox"
+      checked={motion && !structure}
+      disabled={structure}
+      onchange={(e) => (motion = e.currentTarget.checked)}
+    /> Expression animation
+  </label>
 </div>
 <div class="preview-info">
+  <button
+    aria-pressed={structure}
+    class="structure-toggle"
+    onclick={() => (structure = !structure)}
+  >
+    <span aria-hidden="true">{structure ? "✓" : "◐"}</span> Structure only
+  </button>
   <small>{notice}</small>
   {#if width !== "auto"}<small>
       {#if available < parseInt(width)}Panels fit the available {available} px.{:else}Each panel is {parseInt(
@@ -50,7 +73,14 @@
         )} px wide.{/if}
     </small>{/if}
 </div>
+{#if structure}
+  <p class="guide">
+    <strong>{expression}</strong>
+    {guides[expression]} Artwork, color and motion are off.
+  </p>
+{/if}
 <div
+  data-expression={expression}
   bind:clientWidth={available}
   class="panels"
   lang={language}
@@ -61,6 +91,33 @@
 </div>
 
 <style>
+  .structure-toggle {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid var(--edge-color);
+    padding: 8px 16px;
+    border-radius: 24px;
+  }
+  .structure-toggle[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--canvas);
+  }
+  .structure-toggle:focus-visible {
+    outline-color: var(--ink);
+  }
+  .guide {
+    margin: 0 0 24px;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .guide strong {
+    text-transform: capitalize;
+    margin-right: 8px;
+  }
   .toolbar,
   .preview-info,
   label {
@@ -113,7 +170,7 @@
     gap: clamp(32px, 5vw, 76px);
     margin-bottom: 24px;
   }
-  .panels:not([data-width="auto"]) {
+  .panels:not([data-width="auto"]):not([data-expression="narration"]) {
     grid-template-columns: repeat(auto-fit, min(100%, var(--panel-width)));
     justify-content: center;
     gap: 32px;

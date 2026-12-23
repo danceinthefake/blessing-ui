@@ -1,0 +1,90 @@
+/* Only the test switch removes cues. The layout stays the same on both sides of the comparison. */
+main.structure {
+  filter: grayscale(1);
+}
+main.structure .scene {
+  display: none;
+}
+main.structure .intro-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+main.structure .intro-row p {
+  max-width: 64ch;
+}
+main.structure *,
+main.structure *::before,
+main.structure *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* The status and its action stay on one line of sight. */
+.panels[data-expression="continuity"] :is(.status, .bless-approval__summary) {
+  border-inline-start: 4px solid currentColor;
+  padding-inline-start: 12px;
+}
+
+/* Composition puts the two sources of information in equal frames. */
+.panels[data-expression="composition"] > :is(section, article) {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px var(--ink);
+  background: var(--canvas);
+  padding: 16px;
+}
+.panels[data-expression="composition"][data-width] .manuscript {
+  padding: 20px 0 0;
+}
+.panels[data-expression="composition"] .scene::after {
+  display: none;
+}
+.panels[data-expression="composition"] :is(.byline, .review h2) {
+  padding-bottom: 12px;
+  border-bottom: 2px solid currentColor;
+}
+
+/* Dialogue separates the question from the reader's turn. */
+.panels[data-expression="dialogue"] :is(.review, .editor) {
+  background: var(--panel);
+  border-radius: 24px 24px 24px 0;
+  border-inline-start: 4px solid var(--ink);
+  padding: 16px;
+}
+.panels[data-expression="dialogue"] :is(.status, .bless-approval__summary) {
+  padding: 12px 16px;
+  background: var(--canvas);
+  border-radius: 16px 16px 0 16px;
+  font-weight: 600;
+}
+.panels[data-expression="dialogue"] .editor .byline {
+  border-bottom: 1px solid var(--edge-color);
+  padding-bottom: 12px;
+}
+.panels[data-expression="dialogue"] .decisions {
+  justify-content: flex-end;
+}
+
+/* Narration keeps figures aligned while putting the consequence after the passage. */
+.panels[data-expression="narration"][data-width] {
+  grid-template-columns: minmax(0, min(64ch, var(--reading-width, 64ch)));
+  justify-content: center;
+  gap: 32px;
+}
+.panels[data-expression="narration"]:not([data-width="auto"]) {
+  --reading-width: var(--panel-width);
+}
+.panels[data-expression="narration"] > :is(.review, article) {
+  background: var(--canvas);
+  border-radius: 0;
+  padding: 0;
+}
+.panels[data-expression="narration"][data-width] .manuscript {
+  padding: 20px 0 0;
+}
+.panels[data-expression="narration"] > section:last-child {
+  border-top: 1px solid var(--edge-color);
+  padding-top: 24px;
+}
+.panels[data-expression="narration"] :is(.editor p, .bless-approval__summary) {
+  font: 1.125rem/1.6 var(--serif);
+}

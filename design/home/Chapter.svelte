@@ -17,9 +17,11 @@
   const indonesian = $derived(language === "id");
   let expression = $state<BlessExpression>("continuity");
   let motion = $state(true);
+  let structure = $state(false);
   let open = $state(false);
   let title: HTMLHeadingElement;
   let actions: HTMLDivElement;
+  const statusId = $props.id();
   let scenario = $state<"failed" | "unknown">("failed");
   let decision = $state<Decision>();
   let draft = $state([original]);
@@ -67,7 +69,7 @@
         })[stage],
   );
 
-  provideExpression(() => ({ expression, expressionMotion: motion }));
+  provideExpression(() => ({ expression, expressionMotion: motion && !structure }));
   onMount(() => title.focus({ preventScroll: true }));
 
   function choose(choice: Decision) {
@@ -107,7 +109,7 @@
   }
 </script>
 
-<main class="chapter">
+<main class:structure class="chapter">
   <div class="eyebrow" lang={language}>
     <i></i>{indonesian ? "Ulasan bab · Blok interaktif" : "Chapter review · Interactive block"}
   </div>
@@ -118,6 +120,7 @@
     bind:language
     bind:expression
     bind:motion
+    bind:structure
     notice="Local simulation · No messages leave this page"
   >
     <article>
@@ -189,10 +192,12 @@
           </span>
         </div>
       {/if}
-      <p class="status" role="status">{status}</p>
+      <p id={statusId} class="status" role="status">{status}</p>
       <div class="decisions" bind:this={actions}>
-        <BlessButton color="accent" onclick={advance}>{next}</BlessButton>
-        {#if !decision}<BlessButton variant="outline" onclick={decline}>
+        <BlessButton color="accent" aria-describedby={statusId} onclick={advance}>
+          {next}
+        </BlessButton>
+        {#if !decision}<BlessButton variant="outline" aria-describedby={statusId} onclick={decline}>
             {indonesian ? "Tolak dan balas" : "Decline and reply"}
           </BlessButton>{/if}
       </div>

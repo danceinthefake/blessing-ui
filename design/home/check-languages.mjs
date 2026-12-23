@@ -33,7 +33,7 @@ try {
           assert.deepEqual(
             await frame
               .locator(":scope > *")
-              .evaluateAll((nodes) => nodes.map((x) => x.clientWidth)),
+              .evaluateAll((nodes) => nodes.map((x) => x.getBoundingClientRect().width)),
             [width, width],
           );
           const actions = frame.locator(".bless-button");

@@ -53,6 +53,7 @@
   );
   let expression = $state<BlessExpression>("continuity");
   let motion = $state(true);
+  let structure = $state(false);
   let decision = $state<BlessDecision>("pending");
   let note = $state("");
   let open = $state(false);
@@ -65,7 +66,7 @@
       approvers: [{ name: "Bayu", decision, note }],
     },
   ]);
-  provideExpression(() => ({ expression, expressionMotion: motion }));
+  provideExpression(() => ({ expression, expressionMotion: motion && !structure }));
   onMount(() => title.focus({ preventScroll: true }));
 
   async function decide(stepId: string, result: "approved" | "rejected", message: string) {
@@ -86,7 +87,7 @@
   }
 </script>
 
-<main class="sheet">
+<main class:structure class="sheet">
   <header class="intro-row" lang={language}>
     <div>
       <div class="eyebrow">
@@ -111,6 +112,7 @@
     bind:language
     bind:expression
     bind:motion
+    bind:structure
     notice="Local simulation · No payroll changes"
   >
     <section>
