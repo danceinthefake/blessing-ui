@@ -6,6 +6,8 @@
   } from "../../packages/svelte/src/runes/useExpression.svelte";
   import "./structure.css";
   import type { Snippet } from "svelte";
+  import Contrast from "./Contrast.svelte";
+  let panels = $state<HTMLDivElement>();
   let {
     application = $bindable(),
     sectionOverride = $bindable(),
@@ -112,6 +114,7 @@
       is pending.
     </p>{/if}
 </details>
+<Contrast {panels} {structure} />
 {#if structure}
   <p class="guide">
     <strong>{expression}</strong>
@@ -120,6 +123,7 @@
 {/if}
 <div
   data-expression={expression}
+  bind:this={panels}
   bind:clientWidth={available}
   class="panels"
   lang={language}
