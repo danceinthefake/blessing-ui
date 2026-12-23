@@ -51,7 +51,9 @@
           stopped: "Bayu returned the correction to Rina. She can revise and resubmit it.",
         },
   );
-  let expression = $state<BlessExpression>("continuity");
+  let { application = $bindable() }: { application: BlessExpression } = $props();
+  let sectionOverride = $state<BlessExpression>();
+  let componentOverride = $state<BlessExpression>();
   let motion = $state(true);
   let structure = $state(false);
   let decision = $state<BlessDecision>("pending");
@@ -66,7 +68,10 @@
       approvers: [{ name: "Bayu", decision, note }],
     },
   ]);
-  provideExpression(() => ({ expression, expressionMotion: motion && !structure }));
+  provideExpression(() => ({
+    expression: sectionOverride,
+    expressionMotion: motion && !structure,
+  }));
   onMount(() => title.focus({ preventScroll: true }));
 
   async function decide(stepId: string, result: "approved" | "rejected", message: string) {
@@ -110,7 +115,10 @@
 
   <BlockSettings
     bind:language
-    bind:expression
+    bind:application
+    bind:sectionOverride
+    bind:componentOverride
+    component="ApprovalFlow"
     bind:motion
     bind:structure
     notice="Local simulation · No payroll changes"
@@ -155,7 +163,13 @@
     </section>
     <section class="review" bind:this={review}>
       <h2>{indonesian ? "Keputusanmu" : "Your decision"}</h2>
-      <BlessApprovalFlow {steps} me="Bayu" {labels} ondecide={decide} />
+      <BlessApprovalFlow
+        expression={componentOverride}
+        {steps}
+        me="Bayu"
+        {labels}
+        ondecide={decide}
+      />
       {#if decision === "pending"}
         <p class="hint">
           {indonesian
@@ -196,7 +210,7 @@
         : "Rina can submit another correction. Returning this one ends the current review."}
   </p>
   <pre><code
-      >&lt;BlessApprovalFlow
+      >&lt;BlessApprovalFlow{componentOverride ? `\n  expression="${componentOverride}"` : ""}
   &#123;steps&#125;
   me="Bayu"
   &#123;labels&#125;

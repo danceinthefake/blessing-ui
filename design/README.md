@@ -20,6 +20,8 @@ Phase 9 begins with [checking Story panels across three moods](home/moods.md), f
 
 [Experiment 9.6](home/structure.md) compares the four Expressions without artwork, hue or movement.
 
+[Experiment 9.7](home/inheritance.md) follows a pending reply through application, section and component Expression changes.
+
 **Phase 4 specification.** Try the [Phase 6 Svelte pilot](pilot/README.md). Follow the [Phase 7 migration](migration.md) for current package support. Version 0.16.0 has no Expression setting. See the [experiment report](../experiments/philosophy/REPORT.md) for the evidence behind this proposal.
 
 Maya suggests one word. The writer accepts it. The draft saves, but Maya gets no reply. The writer sees “Retry reply.”

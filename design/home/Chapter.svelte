@@ -15,18 +15,21 @@
   const proposed = "The last train left at six.";
   let language = $state<"en" | "id">("en");
   const indonesian = $derived(language === "id");
-  let expression = $state<BlessExpression>("continuity");
+  let { application = $bindable() }: { application: BlessExpression } = $props();
+  let sectionOverride = $state<BlessExpression>();
+  let componentOverride = $state<BlessExpression>();
   let motion = $state(true);
   let structure = $state(false);
   let open = $state(false);
   let title: HTMLHeadingElement;
   let actions: HTMLDivElement;
   const statusId = $props.id();
-  let scenario = $state<"failed" | "unknown">("failed");
+  let scenario = $state<"failed" | "unknown" | "pending">("failed");
   let decision = $state<Decision>();
   let draft = $state([original]);
   let attempts = $state<Decision[]>([]);
   let receipt = $state<Decision>();
+  let finishDelivery: () => void;
   let confirmed = $state(false);
   const stage = $derived(!decision ? "review" : confirmed ? "received" : scenario);
   const saved = $derived(
@@ -42,12 +45,14 @@
     (indonesian
       ? {
           review: "Maya hanya akan menerima keputusanmu. Drafmu tetap pribadi.",
+          pending: saved + " Balasan sedang dikirim. Selesaikan simulasi untuk melihat hasilnya.",
           failed: saved + " Maya belum menerima balasanmu.",
           unknown: saved + " Status pengiriman belum diketahui. Periksa sebelum mengirim lagi.",
           received: "Maya sudah menerima keputusanmu. Ia masih memegang revisi 4.",
         }
       : {
           review: "Maya will receive only your decision. Your draft stays private.",
+          pending: saved + " Reply in progress. Finish the simulation to confirm delivery.",
           failed: saved + " Maya didn’t receive your reply.",
           unknown: saved + " Delivery is unconfirmed. Check before sending again.",
           received: "Maya received your decision. She still has revision 4.",
@@ -57,19 +62,24 @@
     (indonesian
       ? {
           review: "Terapkan dan balas",
+          pending: "Selesaikan simulasi",
           failed: "Kirim ulang balasan",
           unknown: "Periksa pengiriman",
           received: "Mulai lagi",
         }
       : {
           review: "Apply and reply",
+          pending: "Finish delivery",
           failed: "Retry reply",
           unknown: "Check delivery",
           received: "Start again",
         })[stage],
   );
 
-  provideExpression(() => ({ expression, expressionMotion: motion && !structure }));
+  provideExpression(() => ({
+    expression: sectionOverride,
+    expressionMotion: motion && !structure,
+  }));
   onMount(() => title.focus({ preventScroll: true }));
 
   function choose(choice: Decision) {
@@ -78,15 +88,25 @@
     if (choice === "accepted") draft.push(proposed);
     send(choice);
   }
-  function send(choice: Decision) {
+  async function send(choice: Decision) {
     // The simulated mailbox accepts a decision only. A lost receipt leaves the reply there.
     attempts.push(choice);
     if (attempts.length === 1 && scenario === "failed") return;
+    if (scenario === "pending") {
+      // Only the simulation control releases this attempt. Appearance changes never resend it.
+      await new Promise<void>((resolve) => {
+        finishDelivery = resolve;
+      });
+      receipt = choice;
+      confirmed = true;
+      return;
+    }
     receipt = choice;
     confirmed = attempts.length > 1;
   }
   async function advance() {
     if (!decision) choose("accepted");
+    else if (stage === "pending") finishDelivery();
     else if (stage === "failed") send(decision);
     else if (stage === "unknown") confirmed = receipt === decision;
     else {
@@ -118,7 +138,10 @@
   </h1>
   <BlockSettings
     bind:language
-    bind:expression
+    bind:application
+    bind:sectionOverride
+    bind:componentOverride
+    component="Diff"
     bind:motion
     bind:structure
     notice="Local simulation · No messages leave this page"
@@ -159,6 +182,7 @@
           for the next train.{/if}
       </p>
       <BlessDiff
+        expression={componentOverride}
         lang="en"
         a={original}
         b={proposed}
@@ -175,6 +199,7 @@
             <option value="unknown">
               {indonesian ? "Konfirmasi hilang" : "Confirmation lost"}
             </option>
+            <option value="pending">{indonesian ? "Tahan pengiriman" : "Hold reply"}</option>
           </select>
         </label>
       {:else}
@@ -218,7 +243,7 @@
   <h3>Does comparing text change it?</h3>
   <p>Diff only shows the two versions. The writer decides whether to apply the edit.</p>
   <pre><code
-      >&lt;BlessDiff
+      >&lt;BlessDiff{componentOverride ? `\n  expression="${componentOverride}"` : ""}
   a=&#123;original&#125;
   b=&#123;proposed&#125;
   mode="split"
@@ -249,6 +274,8 @@
     {{
       review:
         "Applying saves a new private draft. Declining keeps revision 4. Both send only the decision.",
+      pending:
+        "Finish delivery completes the original attempt. Changing Expression never sends a second reply.",
       failed: "Retry sends your decision again. It leaves the sentence alone.",
       unknown: "Check delivery looks up the original reply without resending it.",
       received: "Starting again clears the local simulation and restores revision 4.",

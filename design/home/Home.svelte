@@ -152,7 +152,10 @@
       </label>
     </div>
   </header>
-  {#if section === "chapter"}<Chapter />{:else if section === "timesheet"}<Timesheet
+  {#if section === "chapter"}<Chapter
+      bind:application={expression}
+    />{:else if section === "timesheet"}<Timesheet
+      bind:application={expression}
     />{:else if section === "excerpt"}<ExcerptGuide
       bind:topic={passage}
       bind:expanded

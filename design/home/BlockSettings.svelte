@@ -1,25 +1,35 @@
 <script lang="ts">
   import {
     blessExpressions,
+    useExpression,
     type BlessExpression,
   } from "../../packages/svelte/src/runes/useExpression.svelte";
   import "./structure.css";
   import type { Snippet } from "svelte";
   let {
-    expression = $bindable(),
+    application = $bindable(),
+    sectionOverride = $bindable(),
+    componentOverride = $bindable(),
+    component,
     motion = $bindable(),
     structure = $bindable(),
     language = $bindable(),
     notice,
     children,
   }: {
-    expression: BlessExpression;
+    application: BlessExpression;
+    sectionOverride: BlessExpression | undefined;
+    componentOverride: BlessExpression | undefined;
+    component: string;
     motion: boolean;
     structure: boolean;
     language: "en" | "id";
     notice: string;
     children: Snippet;
   } = $props();
+  const readSection = useExpression();
+  const readComponent = useExpression(() => ({ expression: componentOverride }));
+  const expression = $derived(readSection().expression);
   const guides = {
     continuity: "Follow the marked line from the current status to the next action.",
     composition: "Compare the two framed panels. Read the evidence first, then the decision.",
@@ -32,7 +42,7 @@
 
 <div class="toolbar">
   <label>
-    Expression<select bind:value={expression} class="expression">
+    Expression<select bind:value={application} class="expression">
       {#each blessExpressions as option}<option value={option}>{option}</option>{/each}
     </select>
   </label>
@@ -73,6 +83,35 @@
         )} px wide.{/if}
     </small>{/if}
 </div>
+<details class="inheritance">
+  <summary>
+    Expression inheritance
+    <span>{application} → {expression} → {readComponent().expression}</span>
+  </summary>
+  <div class="chain">
+    <div>Application<strong>{application}</strong></div>
+    <label>
+      Section<select bind:value={sectionOverride}>
+        <option value={undefined}>Inherit · {application}</option>
+        {#each blessExpressions as option}<option value={option}>{option}</option>{/each}
+      </select>
+    </label>
+    <label>
+      {component}<select bind:value={componentOverride}>
+        <option value={undefined}>Inherit · {expression}</option>
+        {#each blessExpressions as option}<option value={option}>{option}</option>{/each}
+      </select>
+    </label>
+  </div>
+  <p>
+    Expression above sets the application default. The section controls the panels. A local choice
+    affects only {component}.
+  </p>
+  {#if component === "Diff"}<p>
+      Choose <b>Hold reply</b> under Simulate and apply an edit. Change the overrides while the reply
+      is pending.
+    </p>{/if}
+</details>
 {#if structure}
   <p class="guide">
     <strong>{expression}</strong>
@@ -91,6 +130,62 @@
 </div>
 
 <style>
+  .inheritance {
+    margin: 0 0 24px;
+    padding: 4px 16px;
+    background: var(--panel);
+    border-radius: 12px;
+    font-size: 0.875rem;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 650;
+    min-height: 44px;
+    padding: 12px 0;
+  }
+  summary span {
+    display: inline-block;
+    margin-inline-start: 12px;
+    text-transform: capitalize;
+    color: var(--pink);
+  }
+  .chain {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 16px;
+    margin: 12px 0 16px;
+  }
+  .chain label,
+  .chain div {
+    display: grid;
+    gap: 4px;
+    font-weight: 600;
+  }
+  .chain strong,
+  .chain select {
+    text-transform: capitalize;
+    min-width: 0;
+    background: var(--canvas);
+  }
+  .chain strong {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+  .inheritance p {
+    margin: 8px 0 12px;
+  }
+  @media (max-width: 540px) {
+    summary span {
+      display: block;
+      margin: 4px 0 0;
+    }
+    .chain label:has(select) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .structure-toggle {
     display: inline-flex;
     gap: 8px;
