@@ -76,6 +76,7 @@
 
 {#snippet liveBlock(item: Item)}
   {#if item.type === "blocks" && item.slug === "timesheet"}
+    <a class="guide-link" href="#correction">Submit Rina’s correction →</a><br />
     <a class="guide-link" href="#timesheet">Review the extra hour →</a><br />
   {:else if (item.type === "blocks" && item.slug === "article") || item.names.includes("BlessDiff")}
     <a class="guide-link" href="#chapter">Review Maya’s edit →</a><br />

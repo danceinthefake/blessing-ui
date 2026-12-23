@@ -4,6 +4,7 @@
     type BlessApprovalStep,
     type BlessDecision,
   } from "../../packages/svelte/src/components/BlessApprovalFlow.svelte";
+  import Submission, { type Receipt } from "./Submission.svelte";
   import ApiReference from "./ApiReference.svelte";
   import {
     provideExpression,
@@ -13,6 +14,10 @@
   import BlockSettings from "./BlockSettings.svelte";
   import Coast from "./Coast.svelte";
 
+  let {
+    application = $bindable(),
+    startWithRina = false,
+  }: { application: BlessExpression; startWithRina?: boolean } = $props();
   let language = $state<"en" | "id">("en");
   const indonesian = $derived(language === "id");
   const formatHours = (value: number) => value + (indonesian ? " jam" : " h");
@@ -23,35 +28,44 @@
   ];
   const total = (column: "before" | "after") =>
     shifts.reduce((sum, shift) => sum + shift[column], 0);
+  const reason = {
+    id: "“Saya menunggu sampai pukul 18.00 untuk menyerahkan kunci kepada tim malam.”",
+    en: "“I stayed until 18:00 to hand the keys to the evening team.”",
+  };
   const hours = total("after");
+  let handoff = $state<Receipt>();
+  const submitting = $derived(startWithRina && !handoff);
+  const reviewedHours = $derived(handoff?.hours ?? hours);
   const labels = $derived(
     indonesian
       ? {
           ...labelsId.BlessApprovalFlow,
           title: "Keputusan jam kerja",
-          approve: "Setujui " + hours + " jam",
+          approve: "Setujui " + reviewedHours + " jam",
           reject: "Kembalikan ke Rina",
           rejected: "Dikembalikan",
           note: "Catatan untuk Rina (opsional)",
           all: "",
           waiting: (): string => "Bayu sudah menerima koreksi. Persetujuan masih tertunda.",
-          done: "Bayu menyetujui " + hours + " jam kerja. Tim penggajian masih perlu memprosesnya.",
+          done:
+            "Bayu menyetujui " +
+            reviewedHours +
+            " jam kerja. Tim penggajian masih perlu memprosesnya.",
           stopped:
             "Bayu mengembalikan laporan ke Rina. Rina bisa memperbaikinya dan mengajukan kembali.",
         }
       : {
           title: "Timesheet decision",
-          approve: "Approve " + hours + " h",
+          approve: "Approve " + reviewedHours + " h",
           reject: "Return to Rina",
           rejected: "Returned",
           note: "Note for Rina (optional)",
           all: "",
           waiting: (): string => "Bayu received the correction. Approval is pending.",
-          done: "Bayu approved " + hours + " hours. Payroll still needs to process them.",
+          done: "Bayu approved " + reviewedHours + " hours. Payroll still needs to process them.",
           stopped: "Bayu returned the correction to Rina. She can revise and resubmit it.",
         },
   );
-  let { application = $bindable() }: { application: BlessExpression } = $props();
   let sectionOverride = $state<BlessExpression>();
   let componentOverride = $state<BlessExpression>();
   let motion = $state(true);
@@ -81,14 +95,24 @@
     await tick();
     review.querySelector<HTMLButtonElement>(".restart")?.focus();
   }
+  async function reviewAsBayu(receipt: Receipt) {
+    handoff = receipt;
+    componentOverride = undefined;
+    await tick();
+    resume();
+  }
   async function reset() {
+    if (startWithRina) {
+      handoff = undefined;
+      componentOverride = undefined;
+    }
     note = "";
     decision = "pending";
     await tick();
     resume();
   }
   function resume() {
-    review.querySelector<HTMLElement>("textarea, .restart")?.focus();
+    review.querySelector<HTMLElement>("textarea, .restart, .submission select")?.focus();
   }
 </script>
 
@@ -104,10 +128,14 @@
         {#if indonesian}Satu jam <em>tambahan.</em>{:else}One extra <em>hour.</em>{/if}
       </h1>
       <p>
-        {#if indonesian}Hari Jumat, Rina pulang lebih lambat untuk menyelesaikan serah terima. Kamu
-          berperan sebagai Bayu, kepala regu Rina. Periksa perubahannya sebelum mengambil keputusan.{:else}Rina
-          stayed late on Friday to finish the handover. You’re Bayu, her shift lead. Check what
-          changed before you decide.{/if}
+        {#if submitting}
+          {indonesian
+            ? "Kamu berperan sebagai Rina. Jam kerja hari Jumat seharusnya 9 jam. Simpan koreksinya dan minta persetujuan Bayu."
+            : "You’re Rina. Friday’s handover took an extra hour. Save the correction and ask Bayu to approve it."}
+        {:else if indonesian}Hari Jumat, Rina pulang lebih lambat untuk menyelesaikan serah terima.
+          Kamu berperan sebagai Bayu, kepala regu Rina. Periksa perubahannya sebelum mengambil
+          keputusan.{:else}Rina stayed late on Friday to finish the handover. You’re Bayu, her shift
+          lead. Check what changed before you decide.{/if}
       </p>
     </div>
     <div class="scene"><Coast /></div>
@@ -118,7 +146,7 @@
     bind:application
     bind:sectionOverride
     bind:componentOverride
-    component="ApprovalFlow"
+    component={submitting ? "Button" : "ApprovalFlow"}
     bind:motion
     bind:structure
     notice="Local simulation · No payroll changes"
@@ -154,38 +182,60 @@
         </tfoot>
       </table>
       <blockquote>
-        {indonesian
-          ? "“Saya menunggu sampai pukul 18.00 untuk menyerahkan kunci kepada tim malam.”"
-          : "“I stayed until 18:00 to hand the keys to the evening team.”"}<cite>
+        {(handoff?.reason ?? reason)[language]}<cite>
           {indonesian ? "Rina · Koreksi hari Jumat" : "Rina · Friday’s correction"}
         </cite>
       </blockquote>
     </section>
     <section class="review" bind:this={review}>
-      <h2>{indonesian ? "Keputusanmu" : "Your decision"}</h2>
-      <BlessApprovalFlow
-        expression={componentOverride}
-        {steps}
-        me="Bayu"
-        {labels}
-        ondecide={decide}
-      />
-      {#if decision === "pending"}
-        <p class="hint">
-          {indonesian
-            ? "Rina akan melihat keputusanmu dan catatan yang kamu sertakan."
-            : "Rina will see your decision and any note you include."}
-        </p>
+      {#if submitting}
+        <Submission
+          {reason}
+          {indonesian}
+          {hours}
+          expression={componentOverride}
+          onreview={reviewAsBayu}
+        />
       {:else}
-        <button class="restart" onclick={reset}>
-          {indonesian ? "Tinjau lagi" : "Review again"}
+        {#if handoff}<p class="receipt">
+            {indonesian
+              ? `Bayu · ${handoff.saves} koreksi · Percobaan kirim`
+              : `Bayu · ${handoff.saves} correction · Submission attempts`}
+            {handoff.attempts}
+          </p>{/if}
+        <h2>{indonesian ? "Keputusanmu" : "Your decision"}</h2>
+        <BlessApprovalFlow
+          expression={componentOverride}
+          {steps}
+          me="Bayu"
+          {labels}
+          ondecide={decide}
+        />
+        {#if decision === "pending"}
+          <p class="hint">
+            {indonesian
+              ? "Rina akan melihat keputusanmu dan catatan yang kamu sertakan."
+              : "Rina will see your decision and any note you include."}
+          </p>
+        {:else}
+          <button class="restart" onclick={reset}>
+            {startWithRina
+              ? indonesian
+                ? "Mulai lagi sebagai Rina"
+                : "Start again as Rina"
+              : indonesian
+                ? "Tinjau lagi"
+                : "Review again"}
+          </button>
+        {/if}
+        <button class="inspect" lang="en" aria-haspopup="dialog" onclick={() => (open = true)}>
+          <span aria-hidden="true">&lt;/&gt;</span> Inspect ApprovalFlow
         </button>
       {/if}
-      <button class="inspect" lang="en" aria-haspopup="dialog" onclick={() => (open = true)}>
-        <span aria-hidden="true">&lt;/&gt;</span> Inspect ApprovalFlow
-      </button>
     </section>
   </BlockSettings>
+  {#if !startWithRina}<a class="guide-link" href="#correction">Start with Rina’s submission →</a><br
+    />{/if}
   <a class="guide-link" href="#explore">← Explore more tasks</a>
 </main>
 
@@ -352,6 +402,12 @@
   }
   .review :global(.bless-approval__note) {
     min-width: 0;
+  }
+  .receipt {
+    margin-bottom: 16px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--pink);
   }
   .hint {
     margin: 12px 0;

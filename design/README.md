@@ -26,6 +26,8 @@ Phase 9 begins with [checking Story panels across three moods](home/moods.md), f
 
 [Experiment 9.9](home/contrast.md) measures text, action boundaries and keyboard focus in both blocks.
 
+[Experiment 9.10](home/correction.md) follows a saved correction when submission fails or the receipt goes missing.
+
 **Phase 4 specification.** Try the [Phase 6 Svelte pilot](pilot/README.md). Follow the [Phase 7 migration](migration.md) for current package support. Version 0.16.0 has no Expression setting. See the [experiment report](../experiments/philosophy/REPORT.md) for the evidence behind this proposal.
 
 Maya suggests one word. The writer accepts it. The draft saves, but Maya gets no reply. The writer sees “Retry reply.”

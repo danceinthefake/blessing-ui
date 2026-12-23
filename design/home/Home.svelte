@@ -30,6 +30,7 @@
     | Section
     | "motion"
     | "chapter"
+    | "correction"
     | "timesheet"
     | "excerpt"
     | "playground"
@@ -39,6 +40,7 @@
     if (
       hash === "motion" ||
       hash === "chapter" ||
+      hash === "correction" ||
       hash === "timesheet" ||
       hash === "project" ||
       hash === "playground" ||
@@ -139,7 +141,8 @@
           href={"#" + route}
           aria-current={section === route ||
           (section === "motion" && route === "playground") ||
-          ((section === "timesheet" || section === "chapter") && route === "blocks") ||
+          ((section === "correction" || section === "timesheet" || section === "chapter") &&
+            route === "blocks") ||
           (section === "excerpt" && route === "components")
             ? "page"
             : undefined}
@@ -166,6 +169,9 @@
       topic={passage}
       bind:motion
     />{:else if section === "chapter"}<Chapter
+      bind:application={expression}
+    />{:else if section === "correction"}<Timesheet
+      startWithRina
       bind:application={expression}
     />{:else if section === "timesheet"}<Timesheet
       bind:application={expression}
