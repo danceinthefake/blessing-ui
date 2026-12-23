@@ -2,6 +2,7 @@
   import { moods, type Mood } from "./moods";
   import ButtonReference from "./ButtonReference.svelte";
   import Chapter from "./Chapter.svelte";
+  import Reconcile from "./Reconcile.svelte";
   import Surfaces from "./Surfaces.svelte";
   import Timesheet from "./Timesheet.svelte";
   import MotionStudy from "./MotionStudy.svelte";
@@ -31,6 +32,7 @@
     | Section
     | "motion"
     | "surfaces"
+    | "reconcile"
     | "chapter"
     | "correction"
     | "timesheet"
@@ -42,6 +44,7 @@
     if (
       hash === "motion" ||
       hash === "surfaces" ||
+      hash === "reconcile" ||
       hash === "chapter" ||
       hash === "correction" ||
       hash === "timesheet" ||
@@ -143,7 +146,8 @@
         <a
           href={"#" + route}
           aria-current={section === route ||
-          ((section === "motion" || section === "surfaces") && route === "playground") ||
+          ((section === "motion" || section === "surfaces" || section === "reconcile") &&
+            route === "playground") ||
           ((section === "correction" || section === "timesheet" || section === "chapter") &&
             route === "blocks") ||
           (section === "excerpt" && route === "components")
@@ -168,7 +172,8 @@
       </label>
     </div>
   </header>
-  {#if section === "surfaces"}<Surfaces />{:else if section === "motion"}<MotionStudy
+  {#if section === "reconcile"}<Reconcile />{:else if section === "surfaces"}<Surfaces
+    />{:else if section === "motion"}<MotionStudy
       topic={passage}
       bind:motion
     />{:else if section === "chapter"}<Chapter

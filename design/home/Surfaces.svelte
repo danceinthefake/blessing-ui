@@ -131,6 +131,7 @@
       </article>
     </section>
   </div>
+  <a class="guide-link" href="#reconcile">Compare two corrections with an unchanged total →</a>
 </main>
 
 <style>
