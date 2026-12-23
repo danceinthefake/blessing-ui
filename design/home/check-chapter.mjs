@@ -12,7 +12,7 @@ const inspect = button("Inspect Diff");
 const dialog = page.getByRole("dialog", { name: "Diff API" });
 const diff = page.locator(".bless-diff");
 const status = page.locator(".chapter [role=status]");
-const expression = page.locator(".toolbar select");
+const expression = page.getByRole("combobox", { name: "Expression", exact: true });
 const expressions = ["continuity", "composition", "dialogue", "narration"];
 const original = "The train left at six.";
 const proposed = "The last train left at six.";

@@ -13,6 +13,8 @@
   type Decision = "accepted" | "declined";
   const original = "The train left at six.";
   const proposed = "The last train left at six.";
+  let language = $state<"en" | "id">("en");
+  const indonesian = $derived(language === "id");
   let expression = $state<BlessExpression>("continuity");
   let motion = $state(true);
   let open = $state(false);
@@ -25,22 +27,44 @@
   let receipt = $state<Decision>();
   let confirmed = $state(false);
   const stage = $derived(!decision ? "review" : confirmed ? "received" : scenario);
-  const saved = $derived(draft.length === 2 ? "Private draft 5 saved." : "Revision 4 unchanged.");
+  const saved = $derived(
+    draft.length === 2
+      ? indonesian
+        ? "Draf pribadi 5 tersimpan."
+        : "Private draft 5 saved."
+      : indonesian
+        ? "Revisi 4 tetap sama."
+        : "Revision 4 unchanged.",
+  );
   const status = $derived(
-    {
-      review: "Maya will receive only your decision. Your draft stays private.",
-      failed: saved + " Maya didn’t receive your reply.",
-      unknown: saved + " Delivery is unconfirmed. Check before sending again.",
-      received: "Maya received your decision. She still has revision 4.",
-    }[stage],
+    (indonesian
+      ? {
+          review: "Maya hanya akan menerima keputusanmu. Drafmu tetap pribadi.",
+          failed: saved + " Maya belum menerima balasanmu.",
+          unknown: saved + " Status pengiriman belum diketahui. Periksa sebelum mengirim lagi.",
+          received: "Maya sudah menerima keputusanmu. Ia masih memegang revisi 4.",
+        }
+      : {
+          review: "Maya will receive only your decision. Your draft stays private.",
+          failed: saved + " Maya didn’t receive your reply.",
+          unknown: saved + " Delivery is unconfirmed. Check before sending again.",
+          received: "Maya received your decision. She still has revision 4.",
+        })[stage],
   );
   const next = $derived(
-    {
-      review: "Apply and reply",
-      failed: "Retry reply",
-      unknown: "Check delivery",
-      received: "Start again",
-    }[stage],
+    (indonesian
+      ? {
+          review: "Terapkan dan balas",
+          failed: "Kirim ulang balasan",
+          unknown: "Periksa pengiriman",
+          received: "Mulai lagi",
+        }
+      : {
+          review: "Apply and reply",
+          failed: "Retry reply",
+          unknown: "Check delivery",
+          received: "Start again",
+        })[stage],
   );
 
   provideExpression(() => ({ expression, expressionMotion: motion }));
@@ -84,35 +108,55 @@
 </script>
 
 <main class="chapter">
-  <div class="eyebrow"><i></i>Chapter review · Interactive block</div>
-  <h1 bind:this={title} tabindex="-1">One word <em>later.</em></h1>
+  <div class="eyebrow" lang={language}>
+    <i></i>{indonesian ? "Ulasan bab · Blok interaktif" : "Chapter review · Interactive block"}
+  </div>
+  <h1 bind:this={title} tabindex="-1" lang={language}>
+    {#if indonesian}Satu <em>kata.</em>{:else}One word <em>later.</em>{/if}
+  </h1>
   <BlockSettings
+    bind:language
     bind:expression
     bind:motion
     notice="Local simulation · No messages leave this page"
-  />
-  <div class="panels">
+  >
     <article>
       <div class="scene"><Coast /></div>
       <div class="manuscript">
         <div class="byline">
-          Chapter 4 <span>{draft.length === 2 ? "Private draft 5" : "Revision 4"}</span>
+          {indonesian ? "Bab 4" : "Chapter 4"}
+          <span>
+            {draft.length === 2
+              ? indonesian
+                ? "Draf pribadi 5"
+                : "Private draft 5"
+              : indonesian
+                ? "Revisi 4"
+                : "Revision 4"}
+          </span>
         </div>
-        <h2>Two tickets</h2>
-        <p>
+        <h2 lang="en">Two tickets</h2>
+        <p lang="en">
           {draft.at(-1)} At six minutes past, I reached the platform with two tickets in my hand.
         </p>
-        <p>
+        <p lang="en">
           On the other side of the tracks, the stationmaster was already turning out the lights.
         </p>
       </div>
     </article>
 
     <section class="editor">
-      <div class="byline">Maya · Editor <span>On revision 4</span></div>
-      <h2>“Can we tell she’s stranded?”</h2>
-      <p>Try adding “last”. Then we know why she can’t just wait for the next train.</p>
+      <div class="byline">
+        Maya · Editor <span>{indonesian ? "Mengulas revisi 4" : "On revision 4"}</span>
+      </div>
+      <h2>{indonesian ? "“Sudah jelas dia tak bisa pulang?”" : "“Can we tell she’s stranded?”"}</h2>
+      <p>
+        {#if indonesian}Coba tambahkan “<span lang="en">last</span>”. Jadi jelas kenapa dia tak bisa
+          menunggu kereta berikutnya.{:else}Try adding “last”. Then we know why she can’t just wait
+          for the next train.{/if}
+      </p>
       <BlessDiff
+        lang="en"
         a={original}
         b={proposed}
         mode="split"
@@ -123,15 +167,25 @@
       />
       {#if !decision}
         <label>
-          Simulate<select bind:value={scenario}>
-            <option value="failed">Reply fails</option>
-            <option value="unknown">Confirmation lost</option>
+          {indonesian ? "Simulasi" : "Simulate"}<select bind:value={scenario}>
+            <option value="failed">{indonesian ? "Balasan gagal terkirim" : "Reply fails"}</option>
+            <option value="unknown">
+              {indonesian ? "Konfirmasi hilang" : "Confirmation lost"}
+            </option>
           </select>
         </label>
       {:else}
         <div class="record">
-          <strong>Suggestion {decision}</strong><span>
-            Edits {draft.length - 1} · Reply attempts {attempts.length}
+          <strong>
+            {indonesian
+              ? decision === "accepted"
+                ? "Saran diterima"
+                : "Saran ditolak"
+              : "Suggestion " + decision}
+          </strong><span>
+            {indonesian ? "Suntingan" : "Edits"}
+            {draft.length - 1} · {indonesian ? "Percobaan kirim" : "Reply attempts"}
+            {attempts.length}
           </span>
         </div>
       {/if}
@@ -139,18 +193,23 @@
       <div class="decisions" bind:this={actions}>
         <BlessButton color="accent" onclick={advance}>{next}</BlessButton>
         {#if !decision}<BlessButton variant="outline" onclick={decline}>
-            Decline and reply
+            {indonesian ? "Tolak dan balas" : "Decline and reply"}
           </BlessButton>{/if}
       </div>
-      <button class="inspect" aria-haspopup="dialog" onclick={() => (open = true)}>
+      <button class="inspect" lang="en" aria-haspopup="dialog" onclick={() => (open = true)}>
         <span aria-hidden="true">&lt;/&gt;</span> Inspect Diff
       </button>
     </section>
-  </div>
+  </BlockSettings>
   <a class="guide-link" href="#explore">← Explore more tasks</a>
 </main>
 
-<ApiReference bind:open title="Diff API" returnLabel={"Return to “" + next + "”"} {resume}>
+<ApiReference
+  bind:open
+  title="Diff API"
+  returnLabel={indonesian ? "Return to chapter" : "Return to “" + next + "”"}
+  {resume}
+>
   <h3>Does comparing text change it?</h3>
   <p>Diff only shows the two versions. The writer decides whether to apply the edit.</p>
   <pre><code
@@ -212,13 +271,6 @@
     font-weight: 400;
     color: var(--pink);
   }
-  .panels {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(32px, 5vw, 76px);
-    align-items: start;
-    margin-bottom: 24px;
-  }
   article {
     overflow: hidden;
     background: var(--panel);
@@ -265,7 +317,7 @@
   h3 {
     font: normal clamp(2rem, 3vw, 3rem)/1.1 var(--serif);
     letter-spacing: -0.04em;
-    margin: 14px 0;
+    margin: 16px 0;
   }
   h3 {
     font-size: 2rem;
@@ -281,7 +333,7 @@
     padding: 12px;
   }
   .editor :global(.bless-diff .bless-diff__cols th) {
-    padding: 10px 12px;
+    padding: 12px;
   }
   .editor :global(.bless-diff__scroll:focus-visible) {
     outline-color: var(--ink);
@@ -295,7 +347,7 @@
   select {
     border: 1px solid var(--edge-color);
     padding: 8px 12px;
-    border-radius: 10px;
+    border-radius: 12px;
     max-width: 100%;
   }
   .status {
@@ -323,10 +375,16 @@
   dd {
     margin: 0 0 12px;
   }
+  :global([data-width="260px"]) .scene {
+    height: 160px;
+  }
+  :global([data-width="260px"]) .manuscript {
+    padding: 16px;
+  }
+  :global([data-width="260px"]) h2 {
+    font-size: 2rem;
+  }
   @media (max-width: 850px) {
-    .panels {
-      grid-template-columns: minmax(0, 1fr);
-    }
     .scene {
       height: clamp(140px, 42vw, 240px);
     }

@@ -9,28 +9,48 @@
     provideExpression,
     type BlessExpression,
   } from "../../packages/svelte/src/runes/useExpression.svelte";
+  import { labelsId } from "../../packages/core/src/locales/id";
   import BlockSettings from "./BlockSettings.svelte";
   import Coast from "./Coast.svelte";
 
+  let language = $state<"en" | "id">("en");
+  const indonesian = $derived(language === "id");
+  const formatHours = (value: number) => value + (indonesian ? " jam" : " h");
   const shifts = [
-    { day: "Mon 16", before: 7, after: 7 },
-    { day: "Wed 18", before: 7, after: 7 },
-    { day: "Fri 20", before: 8, after: 9 },
+    { dayId: "Sen 16", day: "Mon 16", before: 7, after: 7 },
+    { dayId: "Rab 18", day: "Wed 18", before: 7, after: 7 },
+    { dayId: "Jum 20", day: "Fri 20", before: 8, after: 9 },
   ];
   const total = (column: "before" | "after") =>
     shifts.reduce((sum, shift) => sum + shift[column], 0);
   const hours = total("after");
-  const labels = {
-    title: "Timesheet decision",
-    approve: "Approve " + hours + " h",
-    reject: "Return to Rina",
-    rejected: "Returned",
-    note: "Note for Rina (optional)",
-    all: "",
-    waiting: () => "Bayu received the correction. Approval is pending.",
-    done: "Bayu approved " + hours + " hours. Payroll still needs to process them.",
-    stopped: "Bayu returned the correction to Rina. She can revise and resubmit it.",
-  };
+  const labels = $derived(
+    indonesian
+      ? {
+          ...labelsId.BlessApprovalFlow,
+          title: "Keputusan jam kerja",
+          approve: "Setujui " + hours + " jam",
+          reject: "Kembalikan ke Rina",
+          rejected: "Dikembalikan",
+          note: "Catatan untuk Rina (opsional)",
+          all: "",
+          waiting: (): string => "Bayu sudah menerima koreksi. Persetujuan masih tertunda.",
+          done: "Bayu menyetujui " + hours + " jam kerja. Tim penggajian masih perlu memprosesnya.",
+          stopped:
+            "Bayu mengembalikan laporan ke Rina. Rina bisa memperbaikinya dan mengajukan kembali.",
+        }
+      : {
+          title: "Timesheet decision",
+          approve: "Approve " + hours + " h",
+          reject: "Return to Rina",
+          rejected: "Returned",
+          note: "Note for Rina (optional)",
+          all: "",
+          waiting: (): string => "Bayu received the correction. Approval is pending.",
+          done: "Bayu approved " + hours + " hours. Payroll still needs to process them.",
+          stopped: "Bayu returned the correction to Rina. She can revise and resubmit it.",
+        },
+  );
   let expression = $state<BlessExpression>("continuity");
   let motion = $state(true);
   let decision = $state<BlessDecision>("pending");
@@ -39,13 +59,17 @@
   let title: HTMLHeadingElement;
   let review: HTMLElement;
   const steps = $derived<BlessApprovalStep[]>([
-    { id: "week", title: "Shift review", approvers: [{ name: "Bayu", decision, note }] },
+    {
+      id: "week",
+      title: indonesian ? "Tinjauan jam kerja" : "Shift review",
+      approvers: [{ name: "Bayu", decision, note }],
+    },
   ]);
   provideExpression(() => ({ expression, expressionMotion: motion }));
   onMount(() => title.focus({ preventScroll: true }));
 
-  async function decide(id: string, result: "approved" | "rejected", message: string) {
-    if (id !== "week" || decision !== "pending") return;
+  async function decide(stepId: string, result: "approved" | "rejected", message: string) {
+    if (stepId !== "week" || decision !== "pending") return;
     note = message;
     decision = result;
     await tick();
@@ -63,59 +87,89 @@
 </script>
 
 <main class="sheet">
-  <header class="intro-row">
+  <header class="intro-row" lang={language}>
     <div>
-      <div class="eyebrow"><i></i>Timesheet · Interactive block</div>
-      <h1 tabindex="-1" bind:this={title}>One extra <em>hour.</em></h1>
+      <div class="eyebrow">
+        <i></i>{indonesian
+          ? "Laporan jam kerja · Blok interaktif"
+          : "Timesheet · Interactive block"}
+      </div>
+      <h1 tabindex="-1" bind:this={title}>
+        {#if indonesian}Satu jam <em>tambahan.</em>{:else}One extra <em>hour.</em>{/if}
+      </h1>
       <p>
-        Rina stayed late on Friday to finish the handover. You’re Bayu, her shift lead. Check what
-        changed before you decide.
+        {#if indonesian}Hari Jumat, Rina pulang lebih lambat untuk menyelesaikan serah terima. Kamu
+          berperan sebagai Bayu, kepala regu Rina. Periksa perubahannya sebelum mengambil keputusan.{:else}Rina
+          stayed late on Friday to finish the handover. You’re Bayu, her shift lead. Check what
+          changed before you decide.{/if}
       </p>
     </div>
     <div class="scene"><Coast /></div>
   </header>
 
-  <BlockSettings bind:expression bind:motion notice="Local simulation · No payroll changes" />
-  <div class="spread">
+  <BlockSettings
+    bind:language
+    bind:expression
+    bind:motion
+    notice="Local simulation · No payroll changes"
+  >
     <section>
-      <h2>Rina’s week</h2>
+      <h2>{indonesian ? "Pekan kerja Rina" : "Rina’s week"}</h2>
       <table>
-        <caption>16–22 May · Hours worked</caption>
+        <caption>{indonesian ? "16–22 Mei · Jam kerja" : "16–22 May · Hours worked"}</caption>
         <thead>
           <tr>
-            <th scope="col">Shift</th><th scope="col">Original</th><th scope="col">Revised</th>
+            <th scope="col">{indonesian ? "Hari" : "Shift"}</th><th scope="col">
+              {indonesian ? "Awal" : "Original"}
+            </th><th scope="col">{indonesian ? "Revisi" : "Revised"}</th>
           </tr>
         </thead>
         <tbody>
           {#each shifts as shift}
             <tr class:changed={shift.before !== shift.after}>
-              <th scope="row">{shift.day}</th><td>{shift.before} h</td><td>{shift.after} h</td>
+              <th scope="row">{indonesian ? shift.dayId : shift.day}</th><td>
+                {formatHours(shift.before)}
+              </td><td>
+                {formatHours(shift.after)}
+              </td>
             </tr>
           {/each}
         </tbody>
         <tfoot>
-          <tr><th scope="row">Total</th><td>{total("before")} h</td><td>{hours} h</td></tr>
+          <tr>
+            <th scope="row">Total</th><td>{formatHours(total("before"))}</td><td>
+              {formatHours(hours)}
+            </td>
+          </tr>
         </tfoot>
       </table>
       <blockquote>
-        “I stayed until 18:00 to hand the keys to the evening team.”<cite>
-          Rina · Friday’s correction
+        {indonesian
+          ? "“Saya menunggu sampai pukul 18.00 untuk menyerahkan kunci kepada tim malam.”"
+          : "“I stayed until 18:00 to hand the keys to the evening team.”"}<cite>
+          {indonesian ? "Rina · Koreksi hari Jumat" : "Rina · Friday’s correction"}
         </cite>
       </blockquote>
     </section>
     <section class="review" bind:this={review}>
-      <h2>Your decision</h2>
+      <h2>{indonesian ? "Keputusanmu" : "Your decision"}</h2>
       <BlessApprovalFlow {steps} me="Bayu" {labels} ondecide={decide} />
       {#if decision === "pending"}
-        <p class="hint">Rina will see your decision and any note you include.</p>
+        <p class="hint">
+          {indonesian
+            ? "Rina akan melihat keputusanmu dan catatan yang kamu sertakan."
+            : "Rina will see your decision and any note you include."}
+        </p>
       {:else}
-        <button class="restart" onclick={reset}>Review again</button>
+        <button class="restart" onclick={reset}>
+          {indonesian ? "Tinjau lagi" : "Review again"}
+        </button>
       {/if}
-      <button class="inspect" aria-haspopup="dialog" onclick={() => (open = true)}>
+      <button class="inspect" lang="en" aria-haspopup="dialog" onclick={() => (open = true)}>
         <span aria-hidden="true">&lt;/&gt;</span> Inspect ApprovalFlow
       </button>
     </section>
-  </div>
+  </BlockSettings>
   <a class="guide-link" href="#explore">← Explore more tasks</a>
 </main>
 
@@ -170,8 +224,7 @@
     margin: 28px var(--edge) 64px;
     overflow-wrap: anywhere;
   }
-  .intro-row,
-  .spread {
+  .intro-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
@@ -203,15 +256,12 @@
     min-height: 44px;
     min-width: 44px;
   }
-  .spread {
-    align-items: start;
-    margin-bottom: 24px;
-  }
+
   h2,
   h3 {
     font: normal clamp(2rem, 3vw, 3rem)/1.1 var(--serif);
     letter-spacing: -0.04em;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
   table {
     border-collapse: collapse;
@@ -220,13 +270,13 @@
   }
   caption {
     text-align: left;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     color: var(--secondary);
     font-size: 0.875rem;
   }
   th,
   td {
-    padding: 12px 10px;
+    padding: 12px 8px;
     text-align: right;
     border-bottom: 1px solid var(--line);
   }
@@ -261,12 +311,13 @@
   }
   .review {
     background: var(--panel);
-    padding: clamp(16px, 2.25vw, 36px);
-    border-radius: 20px;
+    --inset: clamp(16px, 2.25vw, 36px);
+    padding: var(--inset);
+    border-radius: calc(var(--inset) + 8px);
   }
   .review :global(.bless-approval__box) {
     background: var(--canvas);
-    border-radius: 10px;
+    border-radius: 8px;
   }
   .review :global(.bless-approval__buttons) {
     flex-wrap: wrap;
@@ -275,8 +326,9 @@
   .review :global(.bless-approval__field) {
     width: 100%;
     min-width: 0;
+    min-height: 80px;
     border-color: var(--edge-color);
-    border-radius: 6px;
+    border-radius: 8px;
   }
   .review :global(.bless-approval__field::placeholder) {
     opacity: 1;
@@ -320,9 +372,18 @@
   dd {
     margin: 0 0 12px;
   }
+  :global([data-width="260px"]) .review {
+    --inset: 16px;
+  }
+  :global([data-width="260px"]) h2 {
+    font-size: 2rem;
+  }
+  :global([data-width="260px"]) :is(td, th) {
+    padding: 12px 4px;
+  }
+
   @media (max-width: 850px) {
-    .intro-row,
-    .spread {
+    .intro-row {
       grid-template-columns: minmax(0, 1fr);
     }
     .scene {
@@ -330,7 +391,7 @@
     }
     th,
     td {
-      padding: 10px 6px;
+      padding: 12px 8px;
     }
   }
 </style>

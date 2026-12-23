@@ -35,7 +35,9 @@ try {
       await note.fill("  Confirmed with evening team.  ");
       await page.getByLabel("Mood").selectOption(mood);
       await page.getByLabel("Palette").selectOption({ index: (index * 3 + i) % 6 });
-      await page.locator(".sheet select").selectOption(expression);
+      await page
+        .getByRole("combobox", { name: "Expression", exact: true })
+        .selectOption(expression);
       await page.getByRole("checkbox").setChecked(i !== 1);
       assert.equal(await flow.getAttribute("data-bless-expression"), expression);
       assert.equal(await flow.getAttribute("data-expression-motion"), i === 1 ? "off" : "on");
