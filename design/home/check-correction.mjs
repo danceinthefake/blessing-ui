@@ -25,14 +25,14 @@ try {
     await page.setViewportSize({ width: [320, 390, 900, 1280][i], height: 800 });
     for (const lang of ["en", "id"]) {
       await page.getByLabel("Block language").selectOption(lang);
-      for (const scenario of ["failed", "unknown"]) {
+      for (const scenario of ["failed", "unknown", "pending"]) {
         await page.locator(".expression").selectOption(mode);
         await exercise(scenario, lang, modes[(i + 1) % 4]);
       }
     }
   }
   assert.deepEqual(errors, []);
-  console.log("16 keyboard handoffs, 32 axe scans and accessibility tree checks passed");
+  console.log("24 keyboard handoffs, 48 axe scans and accessibility tree checks passed");
 } finally {
   await browser.close();
   await server.close();
@@ -56,13 +56,19 @@ async function exercise(scenario, lang, next) {
   });
   await page.keyboard.press("Enter");
   await focused(action);
-  const label = failed
-    ? id
-      ? "Kirim ulang"
-      : "Retry submission"
-    : id
-      ? "Periksa pengiriman"
-      : "Check delivery";
+  assert.equal(await action.getAttribute("aria-describedby"), await status.getAttribute("id"));
+  const label =
+    scenario === "pending"
+      ? id
+        ? "Selesaikan simulasi"
+        : "Finish delivery"
+      : failed
+        ? id
+          ? "Kirim ulang"
+          : "Retry submission"
+        : id
+          ? "Periksa pengiriman"
+          : "Check delivery";
   assert.equal((await action.innerText()).trim(), label);
   await counts("1");
   await scan();

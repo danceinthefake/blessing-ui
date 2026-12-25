@@ -17,7 +17,7 @@ const frame = page.locator(".panels");
 try {
   page.setDefaultTimeout(4000);
   page.on("pageerror", (e) => errors.push(e.message));
-  for (const route of ["chapter", "timesheet"]) {
+  for (const route of ["chapter", "timesheet", "correction"]) {
     await page.goto(server.resolvedUrls.local[0] + "#" + route);
     await frame.waitFor();
     await page.addScriptTag({
@@ -36,6 +36,10 @@ try {
               .evaluateAll((nodes) => nodes.map((x) => x.getBoundingClientRect().width)),
             [width, width],
           );
+          if (route === "correction") {
+            await submit(mode, lang, width);
+            continue;
+          }
           const actions = frame.locator(".bless-button");
           const chapter = route === "chapter";
           const labels = chapter
@@ -69,7 +73,7 @@ try {
     await page.setViewportSize({ width: 1280, height: 900 });
   }
   assert.deepEqual(errors, []);
-  console.log("32 block, language, width and Expression combinations plus 2 mobile checks passed");
+  console.log("48 block, language, width and Expression combinations plus 3 mobile checks passed");
 } finally {
   await browser.close();
   await server.close();
@@ -77,6 +81,25 @@ try {
 async function switchPreview(lang, width) {
   await select("Block language", lang === "en" ? "id" : "en");
   await select("Panel width", width === 260 ? "460px" : "260px");
+}
+async function submit(mode, lang, width) {
+  const action = frame.locator(".submission button");
+  const context = ["correction", mode, width, lang];
+  await frame.locator(".submission select").selectOption("pending");
+  await scan([...context, "draft"]);
+  await action.press("Enter");
+  await scan([...context, "pending"]);
+  assert((await action.boundingBox()).height >= 44);
+  await switchPreview(lang, width);
+  const id = lang === "en";
+  assert.equal((await action.innerText()).trim(), id ? "Selesaikan simulasi" : "Finish delivery");
+  await action.press("Enter");
+  assert.deepEqual(await frame.locator(".submission dd").allInnerTexts(), ["1", "1"]);
+  await scan([...context, "received"]);
+  await action.press("Enter");
+  await frame.locator(".bless-approval__buttons button").first().press("Enter");
+  await frame.locator(".restart").press("Enter");
+  await frame.locator(".submission select").waitFor();
 }
 async function recover(lang, width) {
   const accepted = width === 260;

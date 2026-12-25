@@ -20,7 +20,8 @@
     expression: BlessExpression | undefined;
     onreview: (receipt: Receipt) => void;
   } = $props();
-  let scenario = $state<"failed" | "unknown">("failed");
+  const statusId = $props.id();
+  let scenario = $state<"failed" | "unknown" | "pending">("failed");
   let saved = $state<Correction[]>([]);
   let attempts = $state<Correction[]>([]);
   let inbox = $state<Correction>();
@@ -32,6 +33,10 @@
           draft: [
             "Simpan dan ajukan",
             "Bayu akan menerima laporan " + hours + " jam beserta alasan koreksi.",
+          ],
+          pending: [
+            "Selesaikan simulasi",
+            "Koreksi tersimpan. Pengajuan sedang dikirim. Selesaikan simulasi untuk memeriksa penerimaan.",
           ],
           failed: [
             "Kirim ulang",
@@ -50,6 +55,10 @@
           draft: [
             "Save and submit",
             "Bayu will receive your " + hours + " hours and the reason for the correction.",
+          ],
+          pending: [
+            "Finish delivery",
+            "Correction saved. Submission in progress. Finish the simulation to confirm delivery.",
           ],
           failed: [
             "Retry submission",
@@ -72,6 +81,7 @@
       return;
     }
     if (phase === "failed") return submit(saved[0]!);
+    if (phase === "pending") return deliver(attempts[0]!);
     if (phase === "unknown") {
       confirmed = inbox === saved[0];
       return;
@@ -81,6 +91,10 @@
   function submit(correction: Correction) {
     attempts.push(correction);
     if (scenario === "failed" && attempts.length === 1) return;
+    if (scenario === "pending") return;
+    deliver(correction);
+  }
+  function deliver(correction: Correction) {
     inbox = correction;
     confirmed = scenario !== "unknown";
   }
@@ -95,6 +109,7 @@
       <select bind:value={scenario}>
         <option value="failed">{indonesian ? "Pengajuan gagal" : "Submission fails"}</option>
         <option value="unknown">{indonesian ? "Konfirmasi hilang" : "Confirmation lost"}</option>
+        <option value="pending">{indonesian ? "Tahan pengiriman" : "Hold submission"}</option>
       </select>
     </label>
   {/if}
@@ -108,8 +123,10 @@
       <dd>{attempts.length}</dd>
     </div>
   </dl>
-  <p role="status" class="status">{copy[phase][1]}</p>
-  <BlessButton {expression} color="accent" onclick={advance}>{copy[phase][0]}</BlessButton>
+  <p id={statusId} role="status" class="status">{copy[phase][1]}</p>
+  <BlessButton {expression} aria-describedby={statusId} color="accent" onclick={advance}>
+    {copy[phase][0]}
+  </BlessButton>
 </div>
 
 <style>

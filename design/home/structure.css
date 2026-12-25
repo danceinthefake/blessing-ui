@@ -93,3 +93,7 @@ main.structure *::after {
 .panels .bless-button.bless-button--outline:not([aria-disabled]) {
   border-color: var(--edge-color);
 }
+
+.panels :focus-visible {
+  scroll-margin-block: 8px;
+}

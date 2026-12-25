@@ -12,13 +12,15 @@ Try **16 px corners and no shadow** for both panels. At 4 px the reading card fe
 
 Manuscript leads in the chapter. Keep the prose in one column and preserve the open ending. In the timesheet, Threshold leads because Bayu needs to compare the old hours with the new ones before deciding. Exchange keeps Rina’s explanation attached to Friday even when it moves below the total.
 
+Measurements updated in [9.13](expressions.md) after restoring Inter.
+
 | Panel limit | Table space | Friday row with inline reason | Friday row with note below | Horizontal travel in scroll mode |
 | --- | ---: | ---: | ---: | ---: |
-| 260 px | 218 px | 101 px | 38 px | 222 px |
+| 260 px | 218 px | 143 px | 38 px | 222 px |
 | 360 px | 318 px | 59 px | 38 px | 122 px |
 | 560 px | 509 px | 38 px | 38 px | 0 px |
 
-At the narrowest setting the separate note costs 16 px more overall, but keeps all three shifts equally tall. At the widest setting the inline reason saves 58 px and stays on Friday’s row. **Automatic** moves the note below when the table has less than 300 px available. This provisional cutoff fits the English sample with one changed shift. Test longer translations and several corrections before sharing it across components.
+At the narrowest setting the separate note saves 26 px overall and keeps all three shifts equally tall. At the widest setting the inline reason saves 58 px and stays on Friday’s row. **Automatic** moves the note below when the table has less than 300 px available. This provisional cutoff fits the English sample with one changed shift. Test longer translations and several corrections before sharing it across components.
 
 ## Evidence
 

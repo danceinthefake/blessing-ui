@@ -18,7 +18,7 @@ try {
   await page.addScriptTag({ path: createRequire(import.meta.url).resolve("axe-core/axe.min.js") });
   await page.locator(".editor select").selectOption("pending");
   await button("Apply and reply").press("Enter");
-  await exercise(true);
+  await exercise("chapter", ".bless-diff");
   await button("Finish delivery").press("Enter");
   assert.match(await page.locator(".editor .status").innerText(), /Maya received/);
   assert.match(await page.locator(".record").innerText(), /Edits 1 · Reply attempts 1/);
@@ -27,24 +27,33 @@ try {
   await button("Finish delivery").click();
   assert.match(await page.locator(".record").innerText(), /Edits 0 · Reply attempts 1/);
   const last = await app.inputValue();
-  await page.evaluate(() => (location.hash = "timesheet"));
+  await page.evaluate(() => (location.hash = "correction"));
+  await page.locator(".submission select").selectOption("pending");
+  await button("Save and submit").press("Enter");
+  assert.equal(await app.inputValue(), last);
+  await exercise("submission", ".submission button");
+  await button("Finish delivery").press("Enter");
+  assert.match(await page.locator(".submission .status").innerText(), /Approval is pending/);
+  await checkCounts();
+  await button("Review as Bayu").press("Enter");
   const field = page.getByRole("textbox");
   await field.fill("Check the handover.");
   assert.equal(await app.inputValue(), last);
-  await exercise(false);
+  await exercise("review", ".bless-approval");
   await button("Approve 23 h").press("Enter");
   assert.match(await page.locator(".bless-approval__note").innerText(), /Check the handover/);
   assert.deepEqual(errors, []);
   console.log(
-    "48 inheritance states and 8 axe scans passed with a held reply and an unfinished note",
+    "72 inheritance states and 12 axe scans passed with two held deliveries and a review note",
   );
 } finally {
   await browser.close();
   await server.close();
 }
-async function exercise(chapter) {
-  await page.locator(".inheritance summary").press("Enter");
-  const target = page.locator(chapter ? ".bless-diff" : ".bless-approval");
+async function exercise(stage, selector) {
+  if (await page.locator(".inheritance:not([open])").count())
+    await page.locator(".inheritance summary").press("Enter");
+  const target = page.locator(selector);
   const initial = await target.elementHandle();
   const status = page.locator(".panels [role=status]");
   const text = await status.innerText();
@@ -76,7 +85,7 @@ async function exercise(chapter) {
         v.nodes[0].failureSummary,
       ]),
     );
-    if (issues.length) errors.push([chapter, i, issues]);
+    if (issues.length) errors.push([stage, i, issues]);
     await component.selectOption({ index: 0 });
     await verify(changed, changed);
     await section.selectOption({ index: 0 });
@@ -88,13 +97,18 @@ async function exercise(chapter) {
     assert.equal(await target.getAttribute("data-bless-expression"), result);
     assert.equal(
       await page.locator(".panels .bless-button").first().getAttribute("data-bless-expression"),
-      scope,
+      stage === "submission" ? result : scope,
     );
     assert.equal(await status.innerText(), text);
     assert.equal(await page.evaluate(() => window.changes), 0);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    if (chapter)
+    if (stage === "submission") return checkCounts();
+    if (stage === "chapter")
       assert.match(await page.locator(".record").innerText(), /Edits 1 · Reply attempts 1/);
     else assert.equal(await page.getByRole("textbox").inputValue(), "Check the handover.");
   }
+}
+async function checkCounts() {
+  assert.deepEqual(await page.locator(".submission dd").allInnerTexts(), ["1", "1"]);
+  assert.equal(await page.locator("tfoot td").last().innerText(), "23 h");
 }

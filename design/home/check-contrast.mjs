@@ -17,7 +17,7 @@ let cases = 0;
 try {
   page.setDefaultTimeout(5000);
   page.on("pageerror", (e) => errors.push(e.message));
-  for (const route of ["chapter", "timesheet"]) {
+  for (const route of ["chapter", "timesheet", "correction"]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(server.resolvedUrls.local[0] + "#" + route);
     await page.locator(route === "chapter" ? ".chapter" : ".sheet").waitFor();
@@ -72,13 +72,13 @@ try {
         }
       }
     }
-    await inspect(route);
+    if (route !== "correction") await inspect(route);
   }
   if (process.env.SHOW_COLORS) console.log(JSON.stringify([...pairs.keys()]));
   for (const [key, s] of lowest)
     console.log(key, s.ratio.toFixed(3), s.ink, s.surface, s.context.slice(2).join(" "));
   const failures = [...lowest.values()].filter((s) => s.ratio < s.minimum);
-  assert.equal(cases, 288);
+  assert.equal(cases, 432);
   assert.deepEqual(errors, []);
   assert.deepEqual(failures, []);
   console.log(cases, "block layouts passed with", pairs.size, "distinct sampled pairs");

@@ -20,7 +20,9 @@ const fields = [
   [".bless-button--solid", "Primary action"],
   [".bless-button--outline", "Secondary action"],
   [".restart", "Review again"],
-  [".editor select", "Scenario"],
+  [".submission strong", "Sender"],
+  [".submission dd", "Submission count"],
+  [".editor select, .submission select", "Scenario"],
 ] as const;
 
 // These panels use solid fills. Composite translucent layers in paint order.

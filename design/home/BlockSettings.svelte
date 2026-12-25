@@ -40,6 +40,16 @@
   };
   let width = $state("auto");
   let available = $state(0);
+
+  // Narration stacks the panels. Keep a visible keyboard target in view through the reflow.
+  $effect(() => {
+    if (!panels || panels.dataset.expression !== expression) return;
+    const target = document.activeElement;
+    if (!(target instanceof HTMLElement) || !panels.contains(target)) return;
+    const bounds = target.getBoundingClientRect();
+    if (bounds.top < 8 || bounds.bottom > window.innerHeight - 8)
+      target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+  });
 </script>
 
 <div class="toolbar">
@@ -112,7 +122,13 @@
   {#if component === "Diff"}<p>
       Choose <b>Hold reply</b> under Simulate and apply an edit. Change the overrides while the reply
       is pending.
-    </p>{/if}
+    </p>
+  {:else if component === "Button"}
+    <p>
+      Choose <b>Hold submission</b> under Simulate and submit the hours. Change the overrides before finishing
+      delivery. The submission count should stay at one.
+    </p>
+  {/if}
 </details>
 <Contrast {panels} {structure} />
 {#if structure}

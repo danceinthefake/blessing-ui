@@ -17,7 +17,7 @@ const errors = [];
 try {
   page.setDefaultTimeout(5000);
   page.on("pageerror", (e) => errors.push(e.message));
-  for (const route of ["chapter", "timesheet"]) {
+  for (const route of ["chapter", "timesheet", "correction"]) {
     await page.goto(server.resolvedUrls.local[0] + "#" + route);
     await page.locator("." + (route === "chapter" ? "chapter" : "sheet")).waitFor();
     await page.addScriptTag({
@@ -27,7 +27,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "16 static block layouts passed with preserved drafts, actions and motion preferences",
+    "24 static block layouts passed with preserved drafts, actions and motion preferences",
   );
 } finally {
   await browser.close();
@@ -36,8 +36,11 @@ try {
 
 async function exercise(route) {
   const chapter = route === "chapter";
+  const correction = route === "correction";
+  const retry = button(chapter ? "Retry reply" : "Retry submission");
   const field = page.getByRole("textbox");
   if (chapter) await button("Apply and reply").click();
+  else if (correction) await button("Save and submit").press("Enter");
   else await field.fill("Late handover confirmed");
   const status = panels.getByRole("status");
   const message = await status.innerText();
@@ -55,19 +58,19 @@ async function exercise(route) {
       await page.locator(".expression").selectOption(mode);
       assert.equal(await status.innerText(), message);
       assert.equal(await panels.locator("[data-expression-motion=on]").count(), 0);
-      if (chapter) {
-        assert.equal(
-          await button("Retry reply").getAttribute("aria-describedby"),
-          await status.getAttribute("id"),
-        );
-        assert.match(await panels.locator(".record").innerText(), /Edits 1 · Reply attempts 1/);
+      if (chapter || correction) {
+        assert.equal(await retry.getAttribute("aria-describedby"), await status.getAttribute("id"));
+        if (correction)
+          assert.deepEqual(await panels.locator(".submission dd").allInnerTexts(), ["1", "1"]);
+        else
+          assert.match(await panels.locator(".record").innerText(), /Edits 1 · Reply attempts 1/);
       } else assert.equal(await field.inputValue(), "Late handover confirmed");
       await scan(route, width, mode);
     }
   }
-  if (chapter) {
-    await button("Retry reply").press("Enter");
-    assert.match(await status.innerText(), /Maya received/);
+  if (chapter || correction) {
+    await retry.press("Enter");
+    assert.match(await status.innerText(), chapter ? /Maya received/ : /Bayu received/);
   } else {
     await button("Approve 23 h").press("Enter");
     assert.match(await status.innerText(), /approved 23 hours/);
