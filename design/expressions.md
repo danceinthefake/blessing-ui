@@ -65,6 +65,12 @@ Remove the component override to restore Composition. Remove the section overrid
 
 Palette, mood, and animation have independent choices. A change to any of them must preserve the current Expression. A change of Expression must preserve the draft, selection, focus, active request, and result.
 
+### Give each decision one frame
+
+When a block already groups a decision, let the embedded component express its role through the status, spacing, type and actions. A second outline or accent strip around the same decision makes it look like another step. Keep the visible boundaries of inputs, focus indicators and separate decisions.
+
+In [Bayu’s review](home/accessibility.md#one-frame-for-one-decision), one reviewer has one decision. Show its status once. A multi-step workflow still needs its step history, and a group still needs individual decisions. Check both the standalone and embedded versions, including a local Expression override.
+
 ## Control the animation
 
 Give each component a choice to inherit, enable, or disable its Expression animation. Use the nearest explicit animation choice. If the system requests reduced motion, suppress the movement even when the component enables it.

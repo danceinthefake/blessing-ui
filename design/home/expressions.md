@@ -36,7 +36,7 @@ The [acceptance tests](../expressions.md#acceptance-tests) cover both stories. T
 | Inheritance | The nearest override wins. Clearing it restores inheritance. | 72 states across a held reply, a held submission and Bayu’s unfinished note. Status text stayed unchanged during switches. |
 | Direct switches | Keep the focused action visible and the request intact. | All 12 ordered pairs in both stories passed under both motion settings. No extra status mutation or attempt occurred during the 48 switches. |
 | Motion | System reduction and local disable both suppress movement. | Both settings kept the held actions static. The separate reversible reading example also passed mid-animation undo in all four Expressions. |
-| Keyboard and announcements | Focus follows the task and each result is announced once. | Focus and browser status checks passed. Actual spoken output remains unverified. |
+| Keyboard and announcements | Focus follows the task and each result is announced once. | Focus and browser status checks passed. See [9.14](accessibility.md) for the subsequent Orca trial. |
 | Language and width | English and Indonesian fit at 260 and 460 px. | 48 combinations passed across Chapter, submission and review, plus three mobile checks. |
 | Color and mood | Each width supports four Expressions, six palettes and three moods. | 432 opening layouts passed for the sampled text, controls and focus colors. |
 
@@ -49,4 +49,4 @@ do
 done
 ```
 
-The direct switch test changes application settings programmatically while the action has focus. The inheritance test uses the preview controls. The motion test reverses a reading preference. Neither story offers undo for a delivered request. Screen reader trials and reader comprehension remain open. These tests cannot establish production delivery guarantees.
+The direct switch test changes application settings programmatically while the action has focus. The inheritance test uses the preview controls. The motion test reverses a reading preference. Neither story offers undo for a delivered request. Listening trials and reader comprehension remain open. These tests cannot establish production delivery guarantees.

@@ -4,7 +4,7 @@ The writer accepts Maya’s edit. Draft 5 is saved and the reply is in flight. A
 
 ## Judgment
 
-Keep one chain. Show the three resolved values together and let the developer clear each override with **Inherit**. A person comparing two settings can see which choice won while the unfinished task stays on screen.
+Keep one chain. Show the three resolved values together when an override is active and let the developer clear each override with **Inherit**. A person comparing two settings can see which choice won while the unfinished task stays on screen.
 
 | Application | Section | Diff choice | Diff shows | Reply button shows |
 | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Manuscript keeps the draft and the comparison identifiable. Threshold separates 
 
 The homepage and both blocks share the application provider. Each block supplies its own section provider. A component override applies to Diff or ApprovalFlow alone. Buttons inside ApprovalFlow still read the section provider. The chain uses the package’s Expression resolver.
 
-The application choice survives navigation within the preview. Section and component overrides disappear on leaving the block. A reload restores Continuity. The held reply uses a local promise that waits for the simulation control. No request leaves the page.
+The application choice survives navigation within the preview. Section and component overrides disappear on leaving the block. As of [9.14](accessibility.md), the block URL keeps the application Expression on reload. A fresh link without an Expression starts in Continuity. The held reply uses a local promise that waits for the simulation control. No request leaves the page.
 
 ## Evidence
 

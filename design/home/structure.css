@@ -19,7 +19,8 @@ main.structure *::after {
 }
 
 /* The status and its action stay on one line of sight. */
-.panels[data-expression="continuity"] :is(.status, .bless-approval__summary) {
+.panels[data-expression="continuity"] .status,
+.bless-approval[data-bless-expression="continuity"] .bless-approval__summary {
   border-inline-start: 4px solid currentColor;
   padding-inline-start: 12px;
 }
@@ -50,7 +51,8 @@ main.structure *::after {
   border-inline-start: 4px solid var(--ink);
   padding: 16px;
 }
-.panels[data-expression="dialogue"] :is(.status, .bless-approval__summary) {
+.panels[data-expression="dialogue"] .status,
+.bless-approval[data-bless-expression="dialogue"] .bless-approval__summary {
   padding: 12px 16px;
   background: var(--canvas);
   border-radius: 16px 16px 0 16px;
@@ -85,7 +87,8 @@ main.structure *::after {
   border-top: 1px solid var(--edge-color);
   padding-top: 24px;
 }
-.panels[data-expression="narration"] :is(.editor p, .bless-approval__summary) {
+.panels[data-expression="narration"] .editor p,
+.bless-approval[data-bless-expression="narration"] .bless-approval__summary {
   font: 1.125rem/1.6 var(--serif);
 }
 

@@ -110,3 +110,36 @@
   display: flex;
   gap: var(--bless-space-2);
 }
+
+.bless-approval__label {
+  display: grid;
+  min-width: 0;
+  gap: var(--bless-space-2);
+}
+.bless-approval__label span {
+  font-weight: var(--bless-font-weight-bold);
+}
+/* A single review inside another panel borrows that panel’s frame. */
+.bless-approval.bless-approval--embedded[data-bless-frame] {
+  box-shadow: none;
+  gap: var(--bless-space-6);
+  font-size: var(--bless-text-md);
+  line-height: 1.5;
+}
+.bless-approval--embedded .bless-approval__label {
+  font-size: var(--bless-text-sm);
+}
+.bless-approval--embedded .bless-approval__act {
+  gap: var(--bless-space-4);
+}
+.bless-approval--embedded .bless-approval__buttons {
+  flex-wrap: wrap;
+}
+.bless-approval--embedded .bless-approval__note {
+  padding: 0;
+}
+.bless-approval--embedded .bless-approval__field {
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: normal;
+}

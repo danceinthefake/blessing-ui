@@ -82,6 +82,9 @@
     border-radius: 12px;
     font-size: 0.875rem;
   }
+  .contrast:not([open]) > :not(summary) {
+    display: none;
+  }
   summary {
     cursor: pointer;
     font-weight: 650;

@@ -97,7 +97,15 @@ async function inspect(route) {
   await page.getByLabel("Mood").selectOption("golden");
   await page.getByLabel("Palette").selectOption({ index: 0 });
   await page.locator(".expression").selectOption("continuity");
-  await inspector.getByText("3.59:1", { exact: true }).first().waitFor();
+  const edge = inspector.getByRole("listitem").filter({ hasText: "Secondary action edge" });
+  await edge.getByText("Meets 3:1").waitFor();
+  const ratio = await page.evaluate(
+    () =>
+      window
+        .sample(document.querySelector(".panels"))
+        .find((s) => s.label === "Secondary action edge").ratio,
+  );
+  await edge.getByText(ratio.toFixed(2) + ":1", { exact: true }).waitFor();
   await summary.press("Tab");
   await inspector.getByText("Keyboard focus", { exact: true }).waitFor();
   const issues = await page.evaluate(async () =>

@@ -3,8 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Blessing UI · Homepage studies</title>
+    <title>Blessing UI</title>
     <link rel="stylesheet" href="/home.css" />
+    <script>
+      // Load the registered face while the playground modules download.
+      document.fonts.load("1rem Inter").catch(() => {});
+    </script>
   </head>
   <body>
     <div id="app"></div>

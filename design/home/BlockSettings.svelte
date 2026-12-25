@@ -98,7 +98,13 @@
 <details class="inheritance">
   <summary>
     Expression inheritance
-    <span>{application} → {expression} → {readComponent().expression}</span>
+    <span>
+      {#if sectionOverride || componentOverride}
+        {application} → {expression} → {readComponent().expression}
+      {:else}
+        {application}
+      {/if}
+    </span>
   </summary>
   <div class="chain">
     <div>Application<strong>{application}</strong></div>
@@ -194,13 +200,16 @@
     padding: 8px 12px;
     border-radius: 12px;
   }
+  .inheritance:not([open]) > :not(summary) {
+    display: none;
+  }
   .inheritance p {
     margin: 8px 0 12px;
   }
   @media (max-width: 540px) {
     summary span {
       display: block;
-      margin: 4px 0 0;
+      margin: 0;
     }
     .chain label:has(select) {
       grid-template-columns: minmax(0, 1fr);

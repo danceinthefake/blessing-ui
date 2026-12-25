@@ -73,7 +73,17 @@
   let reading = $state<BlessExpression>("continuity");
   let mood = $state<Mood>("light");
   let palette = $state("Megumi");
-  let expression = $state<BlessExpression>("continuity");
+  const initialExpression = new URL(location.href).searchParams.get("expression");
+  let expression = $state<BlessExpression>(
+    blessExpressions.find((mode) => mode === initialExpression) ?? "continuity",
+  );
+  $effect(() => {
+    if (section !== "timesheet" && section !== "correction" && section !== "chapter") return;
+    const url = new URL(location.href);
+    if (expression === "continuity") url.searchParams.delete("expression");
+    else url.searchParams.set("expression", expression);
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+  });
   let topic = $state(0);
   let steps = $state([0, 0]);
   let step = $derived(steps[topic]);

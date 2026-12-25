@@ -26,6 +26,8 @@
   const statusId = $props.id();
   let scenario = $state<"failed" | "unknown" | "pending">("failed");
   let decision = $state<Decision>();
+  // Keep the chosen button mounted so focus and the live status do not both announce a failure.
+  const choices = $derived<Decision[]>(decision ? [decision] : ["accepted", "declined"]);
   let draft = $state([original]);
   let attempts = $state<Decision[]>([]);
   let receipt = $state<Decision>();
@@ -80,7 +82,13 @@
     expression: sectionOverride,
     expressionMotion: motion && !structure,
   }));
-  onMount(() => title.focus({ preventScroll: true }));
+  onMount(() => {
+    document.title = "Maya’s edit · Blessing UI";
+    title.focus({ preventScroll: true });
+    return () => {
+      document.title = "Blessing UI · Homepage studies";
+    };
+  });
 
   function choose(choice: Decision) {
     if (decision) return;
@@ -104,8 +112,8 @@
     receipt = choice;
     confirmed = attempts.length > 1;
   }
-  async function advance() {
-    if (!decision) choose("accepted");
+  async function advance(choice: Decision) {
+    if (!decision) choose(choice);
     else if (stage === "pending") finishDelivery();
     else if (stage === "failed") send(decision);
     else if (stage === "unknown") confirmed = receipt === decision;
@@ -116,11 +124,6 @@
       attempts = [];
       draft = [original];
     }
-    await tick();
-    resume();
-  }
-  async function decline() {
-    choose("declined");
     await tick();
     resume();
   }
@@ -219,12 +222,17 @@
       {/if}
       <p id={statusId} class="status" role="status">{status}</p>
       <div class="decisions" bind:this={actions}>
-        <BlessButton color="accent" aria-describedby={statusId} onclick={advance}>
-          {next}
-        </BlessButton>
-        {#if !decision}<BlessButton variant="outline" aria-describedby={statusId} onclick={decline}>
-            {indonesian ? "Tolak dan balas" : "Decline and reply"}
-          </BlessButton>{/if}
+        {#each choices as choice (choice)}
+          {@const declining = !decision && choice === "declined"}
+          <BlessButton
+            color={declining ? "text" : "accent"}
+            variant={declining ? "outline" : "solid"}
+            aria-describedby={statusId}
+            onclick={() => advance(choice)}
+          >
+            {declining ? (indonesian ? "Tolak dan balas" : "Decline and reply") : next}
+          </BlessButton>
+        {/each}
       </div>
       <button class="inspect" lang="en" aria-haspopup="dialog" onclick={() => (open = true)}>
         <span aria-hidden="true">&lt;/&gt;</span> Inspect Diff

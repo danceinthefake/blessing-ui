@@ -78,6 +78,8 @@
   }
 
   function onCloseEvent() {
+    // A queued close event can arrive after the same dialog has already reopened.
+    if (dialogEl?.open) return;
     open = false;
     onclose?.();
   }

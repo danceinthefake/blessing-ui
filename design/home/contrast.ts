@@ -13,7 +13,8 @@ const fields = [
   [".bless-diff__cell--del", "Original line"],
   [".bless-diff__cell--add", "Suggested line"],
   [".changed td:last-child", "Corrected hours"],
-  [".bless-approval__decision", "Reviewer decision"],
+  [".bless-approval__label span", "Note label"],
+  [".review .hint", "Recipient notice"],
   [".bless-approval__field", "Note"],
   [".bless-approval__note", "Submitted note"],
   ["[role=status]", "Status"],
@@ -62,7 +63,7 @@ export function sampleContrast(root: HTMLElement): Sample[] {
     const outer = backgrounds(el.parentElement);
     const base = [...outer, style.backgroundColor];
     record(label, style.color, base);
-    if (el.matches("textarea"))
+    if (el.matches("textarea[placeholder]"))
       record("Note prompt", getComputedStyle(el, "::placeholder").color, base);
     if (el.matches("textarea,select,.bless-button--outline"))
       record(label + " edge", style.borderTopColor, base, 3, outer);

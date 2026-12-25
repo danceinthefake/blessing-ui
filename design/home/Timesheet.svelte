@@ -46,7 +46,7 @@
           rejected: "Dikembalikan",
           note: "Catatan untuk Rina (opsional)",
           all: "",
-          waiting: (): string => "Bayu sudah menerima koreksi. Persetujuan masih tertunda.",
+          waiting: (): string => "Koreksi Rina menunggu persetujuanmu.",
           done:
             "Bayu menyetujui " +
             reviewedHours +
@@ -61,7 +61,7 @@
           rejected: "Returned",
           note: "Note for Rina (optional)",
           all: "",
-          waiting: (): string => "Bayu received the correction. Approval is pending.",
+          waiting: (): string => "Rina’s correction is pending your approval.",
           done: "Bayu approved " + reviewedHours + " hours. Payroll still needs to process them.",
           stopped: "Bayu returned the correction to Rina. She can revise and resubmit it.",
         },
@@ -75,6 +75,7 @@
   let open = $state(false);
   let title: HTMLHeadingElement;
   let review: HTMLElement;
+  const decisionId = $props.id();
   const steps = $derived<BlessApprovalStep[]>([
     {
       id: "week",
@@ -86,13 +87,22 @@
     expression: sectionOverride,
     expressionMotion: motion && !structure,
   }));
-  onMount(() => title.focus({ preventScroll: true }));
+  onMount(() => {
+    document.title = "Rina’s timesheet · Blessing UI";
+    title.focus({ preventScroll: true });
+    return () => {
+      document.title = "Blessing UI · Homepage studies";
+    };
+  });
 
   async function decide(stepId: string, result: "approved" | "rejected", message: string) {
     if (stepId !== "week" || decision !== "pending") return;
     note = message;
     decision = result;
     await tick();
+    // The decision controls disappear. Keep the outcome available on the new focus target.
+    const summary = review.querySelector<HTMLElement>('[role="status"]');
+    if (summary) summary.id = decisionId;
     review.querySelector<HTMLButtonElement>(".restart")?.focus();
   }
   async function reviewAsBayu(receipt: Receipt) {
@@ -120,9 +130,7 @@
   <header class="intro-row" lang={language}>
     <div>
       <div class="eyebrow">
-        <i></i>{indonesian
-          ? "Laporan jam kerja · Blok interaktif"
-          : "Timesheet · Interactive block"}
+        <i></i>{indonesian ? "Laporan jam kerja" : "Timesheet"}
       </div>
       <h1 tabindex="-1" bind:this={title}>
         {#if indonesian}Satu jam <em>tambahan.</em>{:else}One extra <em>hour.</em>{/if}
@@ -149,12 +157,12 @@
     component={submitting ? "Button" : "ApprovalFlow"}
     bind:motion
     bind:structure
-    notice="Local simulation · No payroll changes"
+    notice="This simulation leaves payroll unchanged."
   >
     <section>
       <h2>{indonesian ? "Pekan kerja Rina" : "Rina’s week"}</h2>
       <table>
-        <caption>{indonesian ? "16–22 Mei · Jam kerja" : "16–22 May · Hours worked"}</caption>
+        <caption>{indonesian ? "Jam kerja, 16–22 Mei" : "Hours worked, 16–22 May"}</caption>
         <thead>
           <tr>
             <th scope="col">{indonesian ? "Hari" : "Shift"}</th><th scope="col">
@@ -183,7 +191,7 @@
       </table>
       <blockquote>
         {(handoff?.reason ?? reason)[language]}<cite>
-          {indonesian ? "Rina · Koreksi hari Jumat" : "Rina · Friday’s correction"}
+          {indonesian ? "Rina tentang serah terima hari Jumat" : "Rina on Friday’s handover"}
         </cite>
       </blockquote>
     </section>
@@ -205,6 +213,7 @@
           </p>{/if}
         <h2>{indonesian ? "Keputusanmu" : "Your decision"}</h2>
         <BlessApprovalFlow
+          embedded
           expression={componentOverride}
           {steps}
           me="Bayu"
@@ -218,7 +227,7 @@
               : "Rina will see your decision and any note you include."}
           </p>
         {:else}
-          <button class="restart" onclick={reset}>
+          <button class="restart" aria-describedby={decisionId} onclick={reset}>
             {startWithRina
               ? indonesian
                 ? "Mulai lagi sebagai Rina"
@@ -261,6 +270,7 @@
   </p>
   <pre><code
       >&lt;BlessApprovalFlow{componentOverride ? `\n  expression="${componentOverride}"` : ""}
+  embedded
   &#123;steps&#125;
   me="Bayu"
   &#123;labels&#125;
@@ -270,9 +280,11 @@
   <dl>
     <dt>steps</dt>
     <dd>
-      One review step. Bayu’s decision is <code>{decision}</code>. The label “Returned” represents
+      One review step. Bayu’s decision is <code>{decision}</code>. Returning the correction sets
       <code>rejected</code>.
     </dd>
+    <dt>embedded</dt>
+    <dd>The block frames Bayu’s decision. Multiple steps or reviewers keep the full list.</dd>
     <dt>me</dt>
     <dd>
       Shows actions for the named approver while their step is pending. The application must check
@@ -354,7 +366,7 @@
   }
   .changed {
     background: var(--panel);
-    box-shadow: inset 3px 0 var(--pink);
+    font-weight: 600;
   }
   .changed td:last-child {
     color: var(--pink);
@@ -377,17 +389,21 @@
   }
   .review {
     background: var(--panel);
-    --inset: clamp(16px, 2.25vw, 36px);
+    --inset: 24px;
+    container-type: inline-size;
     padding: var(--inset);
     border-radius: calc(var(--inset) + 8px);
   }
-  .review :global(.bless-approval__box) {
-    background: var(--canvas);
-    border-radius: 8px;
+  .scene::after {
+    content: none;
   }
   .review :global(.bless-approval__buttons) {
-    flex-wrap: wrap;
     gap: 12px;
+  }
+  @container (width < 320px) {
+    .review :global(.bless-approval__buttons button) {
+      width: 100%;
+    }
   }
   .review :global(.bless-approval__field) {
     width: 100%;
@@ -395,10 +411,8 @@
     min-height: 80px;
     border-color: var(--edge-color);
     border-radius: 8px;
-  }
-  .review :global(.bless-approval__field::placeholder) {
-    opacity: 1;
-    color: var(--secondary);
+    background: var(--canvas);
+    padding: 12px;
   }
   .review :global(.bless-approval__note) {
     min-width: 0;
@@ -410,7 +424,8 @@
     color: var(--pink);
   }
   .hint {
-    margin: 12px 0;
+    margin: 12px 0 20px;
+    color: var(--secondary);
     font-size: 0.875rem;
   }
   .restart {

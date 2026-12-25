@@ -98,7 +98,23 @@ async function scan(...context) {
       v.nodes[0].failureSummary,
     ]);
     if (document.documentElement.scrollWidth > innerWidth) violations.push("page overflow");
-    for (const el of document.querySelectorAll(".review, .api-note, .bless-approval__box")) {
+    const flow = document.querySelector(".review .bless-approval");
+    const frame = getComputedStyle(flow);
+    if (
+      frame.boxShadow !== "none" ||
+      frame.borderLeftWidth !== "0px" ||
+      flow.querySelector(".bless-approval__box")
+    )
+      violations.push("Nested approval frame");
+    if (
+      flow.querySelectorAll("[role=status]").length !== 1 ||
+      flow.querySelector(".bless-approval__decision, .bless-approval__state")
+    )
+      violations.push("Repeated decision");
+    const field = flow.querySelector("textarea");
+    if (field && !field.labels[0]?.innerText.trim())
+      violations.push("Missing persistent note label");
+    for (const el of document.querySelectorAll(".review, .api-note, .bless-approval")) {
       if (el.scrollWidth > el.clientWidth) violations.push(el.className + " overflow");
     }
     return violations;
