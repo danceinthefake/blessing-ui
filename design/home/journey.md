@@ -19,7 +19,7 @@ node design/home/serve.mjs
 4. Follow **Build this app**. Compare the settings with the passage you just read. Download the starter, extract it and open the resulting reading-list directory.
 5. Run `pnpm install` followed by `pnpm dev`. Visit the address Vite prints. Collapse the handover, open its reader, press Escape and mark it as read.
 
-The [project page](http://127.0.0.1:4291/#project) also works directly. A fresh visit starts with the chapter and Megumi. As of [9.15](return.md), the link restores the selected passage and settings after reload. The downloaded project preserves the settings from the moment the download started.
+The [project page](http://127.0.0.1:4291/#project) also works directly. A fresh visit starts with the chapter and Megumi. As of [9.15](return.md), the link restores the selected passage and settings after reload. The downloaded project preserves the settings from the moment the download started. [Changing the example or leaving during preparation](../project-download.md) cancels the pending request. Download again to use the new settings.
 
 ## Judgment
 

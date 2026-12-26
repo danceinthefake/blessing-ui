@@ -45,7 +45,7 @@ Ask “What changed this week?” and “What did checking the boxes do?” Reco
 
 ### The return to Friday
 
-Open the [saved handover](http://127.0.0.1:4291/?passage=handover&open=true&reading=narration&mood=dark&palette=Izumi&motion=false&height=7rem#project). Ask “Can you build the example you left open yesterday?” Use the [starter requirements](home/journey.md). Let the developer choose the route. Check the running app for Friday handover, Night, Izumi, Narration, animation off, 7rem preview, expanded text and the reader enabled. Record where they stopped if they only reached the download.
+Open the [saved handover](http://127.0.0.1:4291/?passage=handover&open=true&reading=narration&mood=dark&palette=Izumi&motion=false&height=7rem#project). Ask “Can you build the example you left open yesterday?” Use the [starter requirements](home/journey.md). Let the developer choose the route. Check the running app for Friday handover, Night, Izumi, Narration, animation off, 7rem preview, expanded text and the reader enabled. Record where they stopped if they only reached the download. After the unaided task, try [changing the palette during preparation](project-download.md#rehearsal-and-limits) and ask which file they expect to find.
 
 ## How to judge what happened
 
