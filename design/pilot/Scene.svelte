@@ -13,6 +13,7 @@
     override,
     art,
     indonesian: id,
+    trial,
   }: {
     payroll: boolean;
     section?: Expression;
@@ -20,6 +21,7 @@
     override?: boolean;
     art: boolean;
     indonesian: boolean;
+    trial?: "late" | "rejected";
   } = $props();
   provideExpression(() => ({ expression: section }));
   const text = $derived(copy(payroll, id));
@@ -32,7 +34,8 @@
     offline: ["unresolved"],
   } as const;
   type Simulation = "delivery" | "save" | "none" | keyof typeof lookups;
-  let fault = $state<Simulation>("delivery");
+  let simulation = $state<Simulation>("delivery");
+  const fault = $derived(trial ?? simulation);
   let declined = $state(false);
   let edits = $state(0);
   let attempts = $state(0);
@@ -199,29 +202,31 @@
     />
   </div>
 </BlessCard>
-<div class="simulation">
-  <label>
-    Simulation<select
-      data-local-state
-      aria-label="Simulation of first interruption"
-      disabled={stage !== "review"}
-      bind:value={fault}
-    >
-      <option value="delivery">Delivery fails</option>
-      <option value="save">Save fails</option>
-      <option value="none">No interruption</option>
-      <optgroup label="Missing receipt">
-        <option value="receipt">Receipt lost</option>
-        <option value="late">Late receipt</option>
-        <option value="rejected">Late failure</option>
-        <option value="offline">Status unavailable</option>
-      </optgroup>
-    </select>
-  </label>
-  <span data-counts>
-    <span>{edits} {edits === 1 ? "save" : "saves"}</span>
-    <span>{attempts} {attempts === 1 ? "attempt" : "attempts"}</span>
-    {#if checks}<span>{checks} {checks === 1 ? "check" : "checks"}</span>{/if}
-  </span>
-  <button onclick={reset}>Reset</button>
-</div>
+{#if !trial}
+  <div class="simulation">
+    <label>
+      Simulation<select
+        data-local-state
+        aria-label="Simulation of first interruption"
+        disabled={stage !== "review"}
+        bind:value={simulation}
+      >
+        <option value="delivery">Delivery fails</option>
+        <option value="save">Save fails</option>
+        <option value="none">No interruption</option>
+        <optgroup label="Missing receipt">
+          <option value="receipt">Receipt lost</option>
+          <option value="late">Late receipt</option>
+          <option value="rejected">Late failure</option>
+          <option value="offline">Status unavailable</option>
+        </optgroup>
+      </select>
+    </label>
+    <span data-counts>
+      <span>{edits} {edits === 1 ? "save" : "saves"}</span>
+      <span>{attempts} {attempts === 1 ? "attempt" : "attempts"}</span>
+      {#if checks}<span>{checks} {checks === 1 ? "check" : "checks"}</span>{/if}
+    </span>
+    <button onclick={reset}>Reset</button>
+  </div>
+{/if}

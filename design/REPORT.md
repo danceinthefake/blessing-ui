@@ -81,6 +81,8 @@ To try the examples, run `pnpm --filter blessing-ui build` and `node design/home
 
 ## What to test with people next
 
+Open the [moderator setup](http://127.0.0.1:4291/session.html) and follow the [Phase 16 session guide](participant.md). Keep the comparison pages out of sight. They reveal the interruptions and the number of corrections.
+
 Use the local examples with writers, people who review hours and developers. Include Indonesian readers and people who use a keyboard or screen reader. Give each person the task before explaining the design. Record their first answer and first action.
 
 1. **The writer** accepts an edit and loses the receipt. Ask which version Maya has and what they would do next. Watch for an unnecessary second send.

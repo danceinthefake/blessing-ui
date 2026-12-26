@@ -2,11 +2,15 @@
   import { choice, updateView } from "./view";
   import { onMount } from "svelte";
   import Coast from "./Coast.svelte";
-  let title: HTMLHeadingElement;
+  let { layout }: { layout?: "a" | "b" } = $props();
+  const layouts = $derived(layout === "a" ? [0] : layout === "b" ? [1] : [0, 1]);
+  let title = $state<HTMLHeadingElement>();
   let language = $state(choice("lang", ["en", "id"], "en"));
   const limits = [260, 360, 560];
   let width = $state(choice("limit", limits, 360));
-  $effect(() => updateView({ lang: language !== "en" && language, limit: width !== 360 && width }));
+  $effect(() => {
+    if (!layout) updateView({ lang: language !== "en" && language, limit: width !== 360 && width });
+  });
   let reviewed = $state([false, false, false]);
   const id = $derived(language === "id");
   const unit = $derived(id ? "jam" : "h");
@@ -32,47 +36,59 @@
   const total = (key: "before" | "after") => shifts.reduce((sum, row) => sum + row[key], 0);
   const count = $derived(reviewed.filter(Boolean).length);
   onMount(() => {
+    if (layout) return;
     document.title = "Two corrections · Blessing UI";
-    title.focus({ preventScroll: true });
+    title?.focus({ preventScroll: true });
   });
 </script>
 
-<main class="playground">
-  <div class="play-head">
-    <div>
-      <a class="guide-link" href="#surfaces">← Back to the layout comparison</a>
-      <h1 bind:this={title} tabindex="-1">Still <em>22 hours.</em></h1>
-      <p>
-        Rina corrected two shifts. Bayu sees the same weekly total. Find the missing hour and the
-        extra hour, then check each reason. Both views track the same review.
-      </p>
-    </div>
-    <div class="scene"><Coast /></div>
-  </div>
-  <div class="review-tools">
-    <label>
-      Example language<select bind:value={language}>
-        <option value="en">English</option><option value="id">Bahasa Indonesia</option>
-      </select>
-    </label>
-    <label>
-      Panel limit<select bind:value={width}>
-        {#each limits as w}<option value={w}>{w} px</option>{/each}
-      </select>
-    </label>
-    <p role="status" lang={language}>
-      {id ? `${count} dari 2 alasan diperiksa` : `${count} of 2 reasons checked`}{#if count === 2}
-        <span>{id ? "Menunggu persetujuan" : "Approval pending"}</span>{/if}
+<main class="playground" class:trial={!!layout}>
+  {#if layout}
+    <h1>{id ? "Periksa jam kerja Rina" : "Review Rina’s hours"}</h1>
+    <p>
+      {id
+        ? "Anda berperan sebagai Bayu. Centang setiap alasan yang sudah Anda periksa. Apa yang akan Anda lakukan selanjutnya?"
+        : "You’re Bayu. Check off each reason you’ve reviewed. What would you do next?"}
     </p>
-    <button onclick={() => (reviewed = [false, false, false])}>Reset checks</button>
-  </div>
+  {:else}
+    <div class="play-head">
+      <div>
+        <a class="guide-link" href="#surfaces">← Back to the layout comparison</a>
+        <h1 bind:this={title} tabindex="-1">Still <em>22 hours.</em></h1>
+        <p>
+          Rina corrected two shifts. Bayu sees the same weekly total. Find the missing hour and the
+          extra hour, then check each reason. Both views track the same review.
+        </p>
+      </div>
+      <div class="scene"><Coast /></div>
+    </div>
+    <div class="review-tools">
+      <label>
+        Example language<select bind:value={language}>
+          <option value="en">English</option><option value="id">Bahasa Indonesia</option>
+        </select>
+      </label>
+      <label>
+        Panel limit<select bind:value={width}>
+          {#each limits as w}<option value={w}>{w} px</option>{/each}
+        </select>
+      </label>
+      <p role="status" lang={language}>
+        {id ? `${count} dari 2 alasan diperiksa` : `${count} of 2 reasons checked`}{#if count === 2}
+          <span>{id ? "Menunggu persetujuan" : "Approval pending"}</span>{/if}
+      </p>
+      <button onclick={() => (reviewed = [false, false, false])}>Reset checks</button>
+    </div>
+  {/if}
   <div class="panels" style:--limit={width + "px"}>
-    {#each ["Automatic layout", "Under each shift"] as label, i}
+    {#each layouts as i}
       <section>
-        <h2><span>{i ? "B" : "A"}</span>{label}</h2>
+        {#if !layout}<h2>
+            <span>{i ? "B" : "A"}</span>{i ? "Under each shift" : "Automatic layout"}
+          </h2>{/if}
         <article lang={language}>
           <strong>Rina, 16–22 {id ? "Mei" : "May"}</strong>
-          <h3>{id ? "Dua koreksi" : "Two corrections"}</h3>
+          {#if !layout}<h3>{id ? "Dua koreksi" : "Two corrections"}</h3>{/if}
           {#snippet note(index: number)}
             {@const row = shifts[index]!}
             <label class="note">
@@ -128,9 +144,34 @@
       </section>
     {/each}
   </div>
+  {#if layout}
+    <p role="status">
+      {#if count === 2}{id
+          ? "Semua alasan sudah diperiksa. Menunggu persetujuan."
+          : "All reasons checked. Approval pending."}{/if}
+    </p>
+  {/if}
 </main>
 
 <style>
+  .trial {
+    width: min(90%, 560px);
+    margin: 5vh auto;
+  }
+  .trial h1 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    letter-spacing: -0.04em;
+  }
+  .trial p {
+    margin: 12px 0 24px;
+  }
+  .trial .panels {
+    justify-content: start;
+  }
+  .trial strong {
+    display: block;
+    margin-bottom: 12px;
+  }
   .play-head p {
     max-width: 60ch;
   }

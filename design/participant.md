@@ -1,0 +1,71 @@
+# Phase 16 · Give Bayu the week
+
+Bayu opens Rina’s hours. Before he reaches Monday, the comparison page tells him to find two corrections. If he spots both, what did we learn about the table?
+
+Give him the week on its own. Keep the comparison page for designers. The [moderator setup](http://127.0.0.1:4291/session.html) opens one task at a time. Each tab starts fresh.
+
+## What the person needs
+
+**Belonging and voice** matters here. The moderator can easily supply the answer the person would otherwise have to discover. Give people a goal, leave the controls in their hands and listen before helping.
+
+| Person | Lead and reason | Other two questions |
+| --- | --- | --- |
+| Writer or payroll staff | Exchange leads when a receipt goes missing. What reached the other person? | Manuscript keeps the saved sentence or hours visible. Threshold distinguishes looking up the original attempt from sending another. |
+| Shift reviewer | Manuscript leads because the weekly sum hides a change in each direction. | Threshold lets Bayu mark and unmark reasons. Exchange tells him whether a decision is still due. |
+| Developer | Threshold leads because the developer chooses which example to build. | Manuscript keeps the handover and settings together. Exchange confirms the download request. |
+
+For the two delivery tasks, use the existing four treatments. **Continuity** keeps the suggestion and its result on one path. **Composition** places the versions in separate frames. **Dialogue** puts the response beside the speaker’s request. **Narration** lets the reader follow the change and its consequence in order. All four keep the same actions and results. Hold Expression fixed during a session. The table compares reason placement alone. The developer resumes an existing Narration example.
+
+## Run a session
+
+From the repository root, run `pnpm --filter blessing-ui build` for the downloadable example and `node design/home/serve.mjs`. Open [moderator setup](http://127.0.0.1:4291/session.html). The studio server is optional.
+
+1. Tell the person the work is simulated and they can stop at any time. Ask permission before taking notes. Include people who use keyboards or screen readers and let them use their usual setup.
+2. Pick English or Bahasa Indonesia for delivery and shift review. Start with Continuity and Megumi. The developer example is in English and uses its saved palette. Open just the task tab before sharing the screen. Keep this guide and the setup tab out of view.
+3. Let the person read the task. Wait for their first action and explanation before asking a follow-up. If you help, record what you said and which steps needed help. Use a fresh tab for each person. The setup URL remembers display choices. The exercises keep actions in memory and collect no answers.
+
+### The missing receipt
+
+[Writer](http://127.0.0.1:4291/session.html?task=writer) · [Payroll](http://127.0.0.1:4291/session.html?task=payroll)
+
+Let the person act on the suggestion. When delivery becomes uncertain, ask “What happened?” After the first check ask “What would pressing this do now?” Ask again after the next result. Give them room to stop. Record their expectation **before** they press. A button that prevents a duplicate send can still leave someone believing they sent twice.
+
+- For Maya, ask which version she can read. The edit is private in draft 5. The second check confirms the decision reached Maya. She still has revision 4.
+- For Rani, ask who acts next. The second check establishes failure. A deliberate retry sends the saved nine hours for approval. Pay stays unchanged.
+
+Use either story first and record the order. The stories have different outcomes, so a difference between them cannot tell us which audience understands delivery better. The [studio](delivery.md) also lets a lookup stay unresolved indefinitely.
+
+### The week that still adds up
+
+[Table B](http://127.0.0.1:4291/session.html?task=review&layout=b&lang=id&limit=360) · [Table A](http://127.0.0.1:4291/session.html?task=review&layout=a&lang=id&limit=360)
+
+Alternate the first table between people. Hold the language and available width constant across the pair. At the 360 px limit use a viewport at least 400 CSS px wide to see the full panel. If the panel gets too narrow, A moves both reasons below the table. B keeps each under its own shift.
+
+Ask “What changed this week?” and “What did checking the boxes do?” Wednesday goes from seven hours to six because of lunch. Friday goes from eight to nine because of the handover. Both weeks total 22 hours. Marking reasons neither approves the week nor changes pay.
+
+**Use only the first table to measure unaided discovery.** The second shows the same week. Someone who finds Friday faster the second time may simply remember it. Use the second view to hear how they connect each reason to its day.
+
+### The return to Friday
+
+Open the [saved handover](http://127.0.0.1:4291/?passage=handover&open=true&reading=narration&mood=dark&palette=Izumi&motion=false&height=7rem#project). Ask “Can you build the example you left open yesterday?” Use the [starter requirements](home/journey.md). Let the developer choose the route. Check the running app for Friday handover, Night, Izumi, Narration, animation off, 7rem preview, expanded text and the reader enabled. Record where they stopped if they only reached the download.
+
+## How to judge what happened
+
+Keep a private note per attempt with the task, order, language, viewport, Expression, input method, first action, first explanation, help given and eventual outcome. Leave personal details out of the repository.
+
+| What you hear or see | What to revisit first |
+| --- | --- |
+| “I sent it again” after a lookup, or a retry they did not intend | The action label and the transition from uncertain delivery to confirmed failure. |
+| A missed shift or the right hour paired with the wrong reason | Placement of the reason in the first layout. Keep B as the current choice while gathering evidence. |
+| “She’s been paid” after checking reasons | Who still needs to act and what a check means. |
+| A working app with a different passage or motion preference | The first place where the saved settings diverged, from project summary through the running example. |
+
+## Rehearsal results
+
+**Judgment.** Use these pages for the first moderated sessions. The launch page keeps the test instructions with the moderator, and the tasks retain the original controls. The results below establish that the rehearsal works. We still need people to tell us how they interpret the results.
+
+- Run `node design/home/check-session.mjs` after the package build. Chromium opened 12 single tables across both orders, three panel limits and two languages. The keyboard checks covered marking, unmarking and reopening. All 16 delivery journeys across the four Expressions reached their intended outcomes. The developer link restored Friday’s handover and its seven settings and downloaded the starter. The rehearsal stopped at download. The [earlier return study](home/return.md) covers installation.
+- All 42 axe scans passed across setup, the tables and the first inconclusive delivery results. The [original comparison](home/check-reconcile.mjs) still passed 36 scans. The [studio checks](pilot/delivery.mjs) still passed all 48 recovery paths.
+- Blessing Agent’s flow check reached all four combinations of marked reasons through eight toggles with no deadlock. The moderator’s four settings survived a reload. Its recorded states showed no faults. The touch check passed with a sampled 59 × 44 CSS px button and four grouped settings.
+
+The setup is a separate view on the same local server. Anyone with its URL can open it. No participant responses have been collected.
