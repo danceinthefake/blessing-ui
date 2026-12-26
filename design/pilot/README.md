@@ -19,6 +19,14 @@ From the repository root, run `node design/pilot/serve.mjs`. Open the [local pre
 
 Use **Reset** to try another interruption. **Receipt lost** simulates a successful delivery with a missing response. **Check delivery** reads the original result without a second attempt. **Save fails** stops the first local save. Declining an edit skips that save.
 
+## When a check leaves the question open
+
+1. Choose **Late receipt** under **Simulation**. Apply the edit and choose **Check delivery**. The first check finds no receipt. Change Expression or visit Payroll and return. Choose **Check delivery again**. Maya received the reply. The counters show one save, one attempt and two checks.
+2. In Payroll, choose **Late failure**. Submit the correction and check twice. The second check establishes that the manager never received it. Only **Retry request** sends a second time.
+3. Reset and try **Status unavailable**. Check as often as you like. The saved hours remain visible and the attempt count stays at one. Reset clears the local example.
+
+The [Phase 15 findings](../delivery.md) explain what the three outcomes tell us about retrying.
+
 ## Correct a time sheet
 
 1. Select **Correction**. Select **Preview correction** with the original 25 hours.
@@ -103,6 +111,7 @@ node design/pilot/check.mjs
 packages/svelte/node_modules/.bin/svelte-check --tsconfig design/pilot/tsconfig.json
 node design/pilot/interaction.mjs
 node design/pilot/review.mjs
+node design/pilot/delivery.mjs
 node design/pilot/forms.mjs
 node design/pilot/navigation.mjs
 node design/pilot/records.mjs
@@ -123,5 +132,7 @@ One rendered test caught a problem that isolated token tests missed. The Eriri a
 The [Phase 14 findings](../announcements.md) follow the six scenarios in English and Indonesian with each Expression. The [Orca exercise](announcements.mjs) needs a dedicated Linux desktop session with AT-SPI, a window manager and Orca running with debug logging. Keep other apps out of that session. The log can contain private text. Use the sample data and keep the file outside the repository.
 
 Start Orca with `orca --debug-file="$ORCA_DEBUG_LOG"` after setting `ORCA_DEBUG_LOG` to a new temporary file. From the same desktop session run `node design/pilot/announcements.mjs` with that variable exported. Set `CHROMIUM_PATH` if using a separate Chromium executable. Leave the test windows in the foreground. The script starts its own server, opens a fresh browser for each trial and reads new `SPEECH OUTPUT` entries. A reload in the same tab sometimes lost focus announcements during setup. Stop the test instance of Orca and remove its temporary log after the run.
+
+Run `node design/pilot/announcements.mjs --delivery` in the same setup for the separate late receipt and late failure exercise.
 
 Automated scans cover the review state across palettes, moods, and Expressions. The speech check measures generated phrases in one screen reader. Test with participants before adopting a default across the library. Ask which version Maya has, what the manager approved, and what a retry changes.

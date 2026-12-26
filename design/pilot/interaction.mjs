@@ -106,7 +106,7 @@ try {
   await stage("unknown");
   await primary.click();
   await stage("received");
-  assert.equal(await totals(), "1 save 1 attempt");
+  assert.equal(await totals(), "1 save 1 attempt 1 check");
   await reset();
   await fault("save");
   await primary.click();

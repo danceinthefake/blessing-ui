@@ -189,6 +189,8 @@ Run `node design/migration.mjs --all` to list the sources by role. Use `--remain
 
 The [Phase 14 review](announcements.md) checks selected Orca announcements across all five batches in the six studio scenarios. Participant testing, audio playback and other browser and screen reader combinations remain open.
 
+The [Phase 15 review](delivery.md) revisits Button, Alert and Card when a delivery check cannot establish whether the original request arrived. The studio owns the simulation.
+
 Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
 
 ## Reproduce the package checks
@@ -201,6 +203,7 @@ pnpm lint:package
 node design/pilot/check.mjs
 node design/pilot/interaction.mjs
 node design/pilot/review.mjs
+node design/pilot/delivery.mjs
 node design/pilot/forms.mjs
 node design/pilot/navigation.mjs
 node design/pilot/records.mjs

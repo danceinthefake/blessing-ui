@@ -41,11 +41,15 @@ try {
           await button("Done").click();
         }
         await page.click(`[data-choice="${expression}"]`);
-        await review(id, expression);
-        await correction(id);
-        await handoff(id);
-        await records(id);
-        await projects(id);
+        if (process.argv.includes("--delivery")) {
+          await delivery(id);
+        } else {
+          await review(id, expression);
+          await correction(id);
+          await handoff(id);
+          await records(id);
+          await projects(id);
+        }
       } finally {
         await browser.close();
       }
@@ -116,6 +120,35 @@ async function review(id, expression) {
       absent: [text.saved, text.failed, text.received],
     });
     await change(expression);
+  }
+}
+
+async function delivery(id) {
+  const primary = page.locator("article:visible .primary");
+  const unknown = id ? "Status pengiriman belum diketahui." : "Delivery unknown.";
+  const unresolved = id ? "Belum ada tanda terima." : "Still no receipt. Check later.";
+  for (const payroll of [false, true]) {
+    await button(payroll ? "Payroll" : "Chapter review").click();
+    await page.locator(".simulation select:visible").selectOption(payroll ? "rejected" : "late");
+    const text = copy(payroll, id);
+    await observe(primary, [text.saved, unknown], {
+      wait: 1750,
+      absent: [text.failed, text.received],
+    });
+    await observe(primary, [unresolved], {
+      wait: 1400,
+      absent: [text.saved, text.failed, text.received],
+    });
+    await observe(primary, [payroll ? text.failed : text.received], {
+      wait: 1400,
+      absent: [text.saved, unresolved, payroll ? text.received : text.failed],
+    });
+    if (payroll) {
+      await observe(primary, [text.received], {
+        wait: 1400,
+        absent: [text.saved, text.failed],
+      });
+    }
   }
 }
 

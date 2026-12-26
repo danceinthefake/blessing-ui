@@ -89,6 +89,13 @@
     await tick();
     root.querySelector("button")?.focus();
   }
+
+  // A held key must not activate the next action when a check becomes a retry.
+  function guardActivation(event: KeyboardEvent) {
+    if ((event.key === "Enter" || event.key === " ") && (event.repeat || pending)) {
+      event.preventDefault();
+    }
+  }
 </script>
 
 <div bind:this={root} class="reply" {...expressionAttributes(scope)}>
@@ -114,6 +121,7 @@
       color="accent"
       loading={pending}
       aria-describedby={description}
+      onkeydown={guardActivation}
       onclick={act}
     >
       {action}

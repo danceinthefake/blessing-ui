@@ -24,12 +24,21 @@
   provideExpression(() => ({ expression: section }));
   const text = $derived(copy(payroll, id));
   let stage = $state<Stage>("review");
-  let fault = $state("delivery");
+  // Simulate the evidence returned by each lookup. The last answer persists.
+  const lookups = {
+    receipt: ["received"],
+    late: ["unresolved", "received"],
+    rejected: ["unresolved", "failed"],
+    offline: ["unresolved"],
+  } as const;
+  type Simulation = "delivery" | "save" | "none" | keyof typeof lookups;
+  let fault = $state<Simulation>("delivery");
   let declined = $state(false);
   let edits = $state(0);
   let attempts = $state(0);
+  let checks = $state(0);
   let timer: ReturnType<typeof setTimeout>;
-  const pending = $derived(stage === "saving" || stage === "sending");
+  const pending = $derived(stage === "saving" || stage === "sending" || stage === "checking");
   const terminal = $derived(stage === "received" || stage === "deferred");
   const context = $derived(
     declined
@@ -47,6 +56,8 @@
       saving: text.initial,
       sending: firstSend ? context : (text.awaiting ?? text.initial),
       unknown: id ? "Status pengiriman belum diketahui." : "Delivery unknown.",
+      checking: id ? "Memeriksa status pengiriman…" : "Checking delivery…",
+      unresolved: id ? "Belum ada tanda terima." : "Still no receipt. Check later.",
       saveError: id ? "Gagal menyimpan. Belum ada yang dikirim." : "Save failed. Nothing was sent.",
       deferred: id ? "Ditunda. Belum ada yang dikirim." : "Deferred. Nothing was sent.",
     }[stage],
@@ -59,6 +70,8 @@
       failed: text.retry,
       saveError: id ? "Coba simpan lagi" : "Retry save",
       unknown: id ? "Lihat status" : "Check delivery",
+      checking: id ? "Memeriksa…" : "Checking…",
+      unresolved: id ? "Cek status lagi" : "Check delivery again",
       received: id ? "Mulai lagi" : "Start again",
       deferred: id ? "Lanjutkan" : "Resume",
     }[stage],
@@ -69,10 +82,7 @@
     if (pending) return;
     if (terminal) return reset();
     if (stage === "failed") return send();
-    if (stage === "unknown") {
-      stage = "received";
-      return;
-    }
+    if (stage === "unknown" || stage === "unresolved") return checkDelivery();
     const fail = stage === "review" && fault === "save";
     stage = "saving";
     timer = setTimeout(() => {
@@ -90,14 +100,23 @@
     stage = "sending";
     timer = setTimeout(() => {
       if (attempts === 1 && fault === "delivery") stage = "failed";
-      else if (attempts === 1 && fault === "receipt") stage = "unknown";
+      else if (attempts === 1 && fault in lookups) stage = "unknown";
       else stage = "received";
     }, 720);
   }
 
+  function checkDelivery() {
+    if (fault === "delivery" || fault === "save" || fault === "none") return;
+    const answers = lookups[fault];
+    const result = answers[Math.min(checks, answers.length - 1)];
+    stage = "checking";
+    checks++;
+    timer = setTimeout(() => (stage = result), 720);
+  }
+
   function reset() {
     clearTimeout(timer);
-    edits = attempts = 0;
+    edits = attempts = checks = 0;
     declined = false;
     stage = "review";
   }
@@ -167,7 +186,7 @@
       context={firstSend ? "" : context}
       reference={firstSend
         ? (text.awaiting ?? text.initial)
-        : !payroll && stage !== "received" && !pending
+        : !payroll && stage !== "received" && stage !== "saving" && stage !== "sending"
           ? text.initial
           : ""}
       decline={payroll
@@ -188,13 +207,21 @@
       disabled={stage !== "review"}
       bind:value={fault}
     >
-      <option value="delivery">Delivery fails</option><option value="receipt">Receipt lost</option>
-      <option value="save">Save fails</option><option value="none">No interruption</option>
+      <option value="delivery">Delivery fails</option>
+      <option value="save">Save fails</option>
+      <option value="none">No interruption</option>
+      <optgroup label="Missing receipt">
+        <option value="receipt">Receipt lost</option>
+        <option value="late">Late receipt</option>
+        <option value="rejected">Late failure</option>
+        <option value="offline">Status unavailable</option>
+      </optgroup>
     </select>
   </label>
   <span data-counts>
     <span>{edits} {edits === 1 ? "save" : "saves"}</span>
     <span>{attempts} {attempts === 1 ? "attempt" : "attempts"}</span>
+    {#if checks}<span>{checks} {checks === 1 ? "check" : "checks"}</span>{/if}
   </span>
   <button onclick={reset}>Reset</button>
 </div>

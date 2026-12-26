@@ -5,6 +5,8 @@ export type Stage =
   | "sending"
   | "failed"
   | "unknown"
+  | "checking"
+  | "unresolved"
   | "received"
   | "deferred";
 

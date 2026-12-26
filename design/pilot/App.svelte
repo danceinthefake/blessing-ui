@@ -196,8 +196,8 @@
           return. Try a different Expression for the preview dialog.
         {:else if scenario === "correction"}Try previewing 25 hours. Change the Expression while the
           error is visible. Then enter 9 and review the private preview.
-        {:else}Try switching Expressions after the first delivery fails. Your decision stays in
-          place.{/if}
+        {:else}Choose Late receipt in Simulation. Check delivery, switch Expressions and check
+          again. How many times did you send?{/if}
       </p>
       <button class="reference" aria-haspopup="dialog" onclick={() => reference.showModal()}>
         Pilot API reference
@@ -248,8 +248,8 @@
         What happens to an invalid entry? The field keeps its value and error across Expression
         changes.
       {:else}
-        What changes when a reply fails? The block supplies a new action. The button keeps its
-        place.
+        What happens if a receipt is missing? Check delivery reads the original attempt. Only
+        confirmed failure unlocks a retry.
       {/if}
     </p>
     <dl>

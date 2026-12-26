@@ -83,6 +83,7 @@ async function checkReview(page, story) {
     assert.deepEqual(await counts(), [
       "1 save",
       interruption === "delivery" ? "2 attempts" : "1 attempt",
+      ...(interruption === "receipt" ? ["1 check"] : []),
     ]);
     assert(await action.evaluate((node) => node === document.activeElement));
     await activate();
