@@ -1,10 +1,12 @@
 # Four Expressions for one story
 
-**Phase 4 draft for the Svelte pilot.** Read the [shared design rules](README.md) first.
+**Phase 11 · Part of the [design specification](README.md).** Use these rules for new components, blocks and documentation. The [Svelte examples](migration.md#set-the-expression) require the development build.
 
 The writer has saved draft 5. Maya still has revision 4. The reply failed. Where does the writer look next?
 
-An **Expression** determines how people follow the story through a component, a block, or a page. Each Expression must work at rest. Use the same facts, actions, permissions, reading order, keyboard behavior, and outcomes in all four.
+An **Expression** determines how people follow the story through a component, a block or a page. First [choose the leading principle](README.md#choose-the-lead-for-each-moment). Here Exchange leads because the writer needs to know what reached Maya. That answer stays the same in every Expression.
+
+Each Expression must work at rest. Preserve the facts, permissions, actions, reading order, keyboard behavior and outcomes. Use the creative references below to guide the design. Offer the four Expression names in the interface. A developer can choose Narration for a timesheet or Composition for a chapter.
 
 ## Continuity
 
@@ -52,7 +54,7 @@ In payroll, keep numbers in columns. Use the sentence “The correction awaits a
 
 ## Apply one Expression at a time
 
-Resolve the nearest explicit choice along **application → section → component**. Any level can select any Expression. If a level has no choice, inherit from its parent. Start the pilot with Continuity if all levels inherit. Its stable subject fits both a reading page and a compact row.
+Resolve the nearest explicit choice along **application → section → component**. Any level can select any Expression. An omitted value inherits. The default is **Continuity** because a stable subject works on a reading page and in a compact row.
 
 | Application | Section | Component | Result for this component |
 | --- | --- | --- | --- |
@@ -61,9 +63,11 @@ Resolve the nearest explicit choice along **application → section → componen
 | Narration | Composition | Dialogue | Dialogue |
 | Narration | Composition | Continuity | Continuity |
 
-Remove the component override to restore Composition. Remove the section override to restore Narration. A sibling outside the section keeps Narration throughout.
+In the [inheritance study](home/inheritance.md), give the Diff component Dialogue inside a Composition section. Its sibling reply button keeps Composition. Clear the Diff override to restore Composition. Clear the section override to restore Narration on both. A sibling outside the section keeps Narration throughout.
 
-Palette, mood, and animation have independent choices. A change to any of them must preserve the current Expression. A change of Expression must preserve the draft, selection, focus, active request, and result.
+Use `provideExpression` to set defaults for a subtree. A component’s `expression` input changes its own treatment. Only a provider changes what independent children inherit. A copyable block can supply that section boundary. See the [Svelte resolver](../packages/svelte/src/runes/useExpression.svelte.ts).
+
+Resolve palette, mood and animation independently. Keep the same interactive DOM nodes, draft, selection, focus, active request and result when any appearance choice changes. Preserve the originating scope on overlays. When a layout change pushes the focused element off screen, [bring it back into view](home/expressions.md#what-broke) without moving focus away from the person’s current control.
 
 ### Give each decision one frame
 
@@ -73,11 +77,11 @@ In [Bayu’s review](home/accessibility.md#one-frame-for-one-decision), one revi
 
 ## Control the animation
 
-Give each component a choice to inherit, enable, or disable its Expression animation. Use the nearest explicit animation choice. If the system requests reduced motion, suppress the movement even when the component enables it.
+Resolve `expressionMotion` along the same chain, independently of `expression`. Omit it to inherit. The default is enabled. A local `false` stops the cue. A local `true` can restore a cue disabled by the section. **System reduced motion always wins.** Keep essential feedback available in every case.
 
-Start with 140 ms for a frequent change. Try 240 ms for occasional emphasis. Count both beats of Dialogue within that time. These timings come from the study and remain open to testing.
+In the [reading study](home/motion.md), the Continuity marker takes 140 ms. Composition closes two edges in 240 ms. Dialogue gives the prompt and response 120 ms each. Narration traces the phrase in 240 ms. Treat these durations as starting points. Keep the cue specific to the Expression even when a component needs a shorter duration.
 
-Update the accessible state before movement starts. Cancel earlier movement when a new action arrives or the person disables motion. Never use animation completion to submit, announce success, or move focus. If the control has no room for a cue, keep the meaning in the surrounding block.
+Update the accessible state before movement starts. Interrupt earlier movement when the person reverses an action, changes Expression or disables motion. Never use animation completion to submit, announce success or move focus. If a small control relies on the surrounding block for the cue, identify the part that carries it in the review.
 
 ## Acceptance tests
 
@@ -90,6 +94,9 @@ Run each test in all four Expressions. Record the expected and observed results 
 | Decline the edit through the same interruption. | Zero local edits, two reply attempts. The draft stays private. |
 | Lose the receipt after delivery. | The person can look up the original request without sending it again when the service supports lookup. |
 | Change a section during a pending request. Clear each override. | Inheriting children follow the section. Explicit choices remain until cleared. No request restarts. |
+| Compare an embedded single-reviewer decision with standalone and multi-step uses. | The embedded decision has one frame and one pending status. Other uses retain the relevant reviewers and history. |
+| Inspect the API while recovery is pending. Try Escape and the explicit return action separately. | Escape focuses the inspector trigger. Return focuses the unfinished action. Neither sends another request. |
+| Turn motion off for the section and on for one component. Clear the local override. | With normal system motion, only that component moves. Clearing its choice stops the cue without changing its Expression. |
 | Enable animation locally with system reduced motion active. Then test local disable with normal system motion. | Both paths show the complete static state immediately. |
 | Undo a reversible action during movement. | Only the current result remains. No late announcement restores the previous result. |
 | Use a keyboard and a screen reader through a failure and recovery. | Focus stays visible and follows reading order. Each new result has one announcement. |

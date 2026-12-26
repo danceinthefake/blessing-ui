@@ -1,6 +1,6 @@
 # Blessing UI — design language
 
-For the next Svelte pilot, use the [design specification](design/README.md) and [four Expressions](design/expressions.md). These proposals do not change the version 0.16.0 API.
+For new components, blocks and documentation, follow the [Phase 11 design specification](design/README.md) and [four Expressions](design/expressions.md). The [development build](design/migration.md#set-the-expression) supports Expression. Version 0.16.0 has no Expression API.
 
 The [six threads](#the-six-threads) and [design review process](#design-review-process) guide new work. The [build record](#as-design-rules) below them includes earlier rules and the November 2026 revamp proposals.
 

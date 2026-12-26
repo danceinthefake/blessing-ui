@@ -6,14 +6,14 @@
 
 <!-- For components, blocks, and documentation examples, answer below or link a design note. Remove this section for unrelated changes. -->
 
-Follow the [design review process](https://github.com/danceinthefake/blessing-ui/blob/HEAD/DESIGN-LANGUAGE.md#design-review-process).
+Follow the [design review process](https://github.com/danceinthefake/blessing-ui/blob/HEAD/DESIGN-LANGUAGE.md#design-review-process) and [design specification](https://github.com/danceinthefake/blessing-ui/blob/HEAD/design/README.md).
 
 - **Told like a Story** — What happens before the action, after it, and on interruption?
 - **For Everyone** — Where else does this task occur? Which philosophical thread changed the design?
 - **Manuscript** — What must the person understand?
 - **Threshold** — What can they decide? What changes?
 - **Exchange** — What response do they need? Who acts next?
-- **Lead and support** — Which principle leads, why, and how do the other two support it?
+- **Lead and support** — Which principle leads each moment, why, and how do the other two support it?
 
 ### Reviewer checklist
 
