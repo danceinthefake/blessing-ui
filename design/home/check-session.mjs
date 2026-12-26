@@ -48,8 +48,8 @@ try {
     setup.getByRole("combobox", { name }).selectOption(value);
   await setup.locator("main").waitFor();
   assert.match(
-    await setup.getByRole("link", { name: /first table/ }).innerText(),
-    /B$/,
+    await setup.getByRole("link", { name: /first table/i }).innerText(),
+    /table B\s+16–22 May/,
   );
   for (const control of await setup.locator("select,a").all()) {
     await setup.keyboard.press("Tab");
@@ -60,14 +60,33 @@ try {
   await choose("Delivery Expression", "dialogue");
   await choose("Table limit", "560");
   await choose("First table", "a");
+  await choose("First week", "23");
   await setup.reload();
   await setup.locator("main").waitFor();
   assert.deepEqual(
     await setup
       .locator("select")
       .evaluateAll((fields) => fields.map((el) => el.value)),
-    ["id", "dialogue", "560", "a"],
+    ["id", "dialogue", "560", "a", "23"],
   );
+  for (const first of ["a", "b"]) {
+    await choose("First table", first);
+    for (const week of ["16", "23"]) {
+      await choose("First week", week);
+      const pair = await setup
+        .locator('a[href*="task=review"]')
+        .evaluateAll((links) =>
+          links.map((link) => {
+            const params = new URL(link.href).searchParams;
+            return [params.get("layout"), params.get("week")];
+          }),
+        );
+      assert.deepEqual(pair, [
+        [first, week],
+        [first === "a" ? "b" : "a", week === "16" ? "23" : "16"],
+      ]);
+    }
+  }
   await setup.setViewportSize({ width: 320, height: 900 });
   await audit(setup);
 
@@ -88,56 +107,100 @@ try {
       await choose("Table limit", limit);
       const order = id ? ["b", "a"] : ["a", "b"];
       await choose("First table", order[0]);
-      for (const [index, layout] of order.entries()) {
-        const page = await open(index ? /second table/ : /first table/);
-        const url = page.url();
-        assert.equal(new URL(url).searchParams.get("layout"), layout);
-        assert.equal(await page.locator("html").getAttribute("lang"), lang);
-        assert.equal(await page.getByRole("table").count(), 1);
-        assert.equal(
-          await page.locator("article").evaluate((el) => el.offsetWidth),
-          Number(limit),
-        );
-        assert.equal(
-          await page.locator("tbody td[colspan]").count(),
-          layout === "b" ? 2 : 0,
-        );
-        assert.equal(await page.locator("button,a,select,h2,h3").count(), 0);
-        assert.doesNotMatch(
-          (await page.title()) + (await page.locator("main").innerText()),
-          /two|dua |of 2|dari 2|still 22/i,
-        );
-        const checks = page.getByRole("checkbox");
-        const status = page.getByRole("status");
-        assert.equal(await checks.count(), 2);
-        assert.equal(await status.innerText(), "");
-        await audit(page);
-        await page.setViewportSize({ width: 320, height: 900 });
-        await audit(page);
-        for (const i of [0, 1]) {
-          await page.keyboard.press("Tab");
-          assert(
-            await checks
-              .nth(i)
-              .evaluate((el) => el === document.activeElement && !el.checked),
+      for (const start of [16, 23]) {
+        await choose("First week", String(start));
+        for (const [index, layout] of order.entries()) {
+          const week = index === 0 ? start : start === 16 ? 23 : 16;
+          const page = await open(index ? /second table/i : /first table/i);
+          const url = page.url();
+          assert.equal(new URL(url).searchParams.get("layout"), layout);
+          assert.equal(new URL(url).searchParams.get("week"), String(week));
+          assert.equal(
+            await page.locator("article strong").innerText(),
+            `Rina, ${week}–${week + 6} ${id ? "Mei" : "May"}`,
           );
-          await page.keyboard.press("Space");
-          assert.equal(!!(await status.innerText()), i === 1);
+          const totals = await page.locator("tfoot td").allInnerTexts();
+          assert.deepEqual(
+            totals.slice(0, 2),
+            Array(2).fill(id ? "22 jam" : "22 h"),
+          );
+          const expected =
+            week === 16
+              ? id
+                ? [/Rab −1 jam.*makan siang/s, /Jum \+1 jam.*kunci/s]
+                : [/Wed −1 h.*lunch/s, /Fri \+1 h.*keys/s]
+              : id
+                ? [/Sel \+1 jam.*kiriman/s, /Kam −1 jam.*tutup/s]
+                : [/Tue \+1 h.*delivery/s, /Thu −1 h.*closed/s];
+          assert.equal(await page.locator("html").getAttribute("lang"), lang);
+          assert.equal(await page.getByRole("table").count(), 1);
+          assert.equal(
+            await page.locator("article").evaluate((el) => el.offsetWidth),
+            Number(limit),
+          );
+          assert.equal(
+            await page.locator("tbody td[colspan]").count(),
+            layout === "b" ? 2 : 0,
+          );
+          assert.equal(await page.locator("button,a,select,h2,h3").count(), 0);
+          assert.doesNotMatch(
+            (await page.title()) + (await page.locator("main").innerText()),
+            /two|dua |of 2|dari 2|still 22/i,
+          );
+          const checks = page.getByRole("checkbox");
+          const status = page.getByRole("status");
+          assert.equal(await checks.count(), 2);
+          assert.equal(await status.innerText(), "");
+          await audit(page);
+
+          for (const i of [0, 1]) {
+            await page.keyboard.press("Tab");
+            assert(
+              await checks
+                .nth(i)
+                .evaluate((el) => el === document.activeElement && !el.checked),
+            );
+            assert.match(
+              await checks.nth(i).locator("..").innerText(),
+              expected[i],
+            );
+            await page.keyboard.press("Space");
+            assert.equal(!!(await status.innerText()), i === 1);
+            await page.setViewportSize({
+              width: i === 0 ? 320 : 1100,
+              height: 900,
+            });
+            if (layout === "a") {
+              await page.locator(".below").waitFor({
+                state: i === 0 || limit === "260" ? "visible" : "detached",
+              });
+            }
+            assert(
+              await checks
+                .nth(i)
+                .evaluate((el) => el === document.activeElement && el.checked),
+            );
+            assert.equal(
+              await page.getByRole("checkbox", { checked: true }).count(),
+              i + 1,
+            );
+            if (i === 0) await audit(page);
+          }
+          assert.match(
+            await status.innerText(),
+            id ? /Menunggu persetujuan/ : /Approval pending/,
+          );
+          await checks.first().press("Space");
+          assert.equal(await status.innerText(), "");
+          assert.equal(page.url(), url);
+          await page.reload();
+          await checks.first().waitFor();
+          assert.equal(
+            await page.getByRole("checkbox", { checked: true }).count(),
+            0,
+          );
+          await page.close();
         }
-        assert.match(
-          await status.innerText(),
-          id ? /Menunggu persetujuan/ : /Approval pending/,
-        );
-        await checks.first().press("Space");
-        assert.equal(await status.innerText(), "");
-        assert.equal(page.url(), url);
-        await page.reload();
-        await checks.first().waitFor();
-        assert.equal(
-          await page.getByRole("checkbox", { checked: true }).count(),
-          0,
-        );
-        await page.close();
       }
     }
     for (const expression of expressions) {
@@ -199,7 +262,7 @@ try {
   assert.equal(download.suggestedFilename(), "reading-list.tar.gz");
   assert.deepEqual(errors, []);
   console.log(
-    "12 table views, 16 delivery journeys, one handover download and",
+    "24 table views, 16 delivery journeys, one handover download and",
     scans,
     "axe scans passed",
   );

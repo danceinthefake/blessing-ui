@@ -37,13 +37,11 @@ Use either story first and record the order. The stories have different outcomes
 
 ### The week that still adds up
 
-[Table B](http://127.0.0.1:4291/session.html?task=review&layout=b&lang=id&limit=360) · [Table A](http://127.0.0.1:4291/session.html?task=review&layout=a&lang=id&limit=360)
+The [Phase 17 comparison](second-week.md#run-the-comparison) gives Bayu a different week in each layout. Choose the first table and first week independently. Rotate through the four assignments between people. Keep language and width constant across the pair. At the 360 px limit use a viewport at least 400 CSS px wide to see the full panel. If the panel gets too narrow, A moves both reasons below the table. B keeps each under its own shift.
 
-Alternate the first table between people. Hold the language and available width constant across the pair. At the 360 px limit use a viewport at least 400 CSS px wide to see the full panel. If the panel gets too narrow, A moves both reasons below the table. B keeps each under its own shift.
+Ask “What changed this week?” and “What did checking the boxes do?” Record the first answer before opening the second week. The [moderator notes](second-week.md#run-the-comparison) list each shift and reason. Both weeks total 22 hours. Marking reasons leaves approval pending and pay unchanged.
 
-Ask “What changed this week?” and “What did checking the boxes do?” Wednesday goes from seven hours to six because of lunch. Friday goes from eight to nine because of the handover. Both weeks total 22 hours. Marking reasons neither approves the week nor changes pay.
-
-**Use only the first table to measure unaided discovery.** The second shows the same week. Someone who finds Friday faster the second time may simply remember it. Use the second view to hear how they connect each reason to its day.
+**Use only the first table to measure unaided discovery.** The second week gives Bayu fresh reasons to read, but he may already expect two changes. Use the second view to hear how he matches each reason to its day.
 
 ### The return to Friday
 
@@ -60,7 +58,9 @@ Keep a private note per attempt with the task, order, language, viewport, Expres
 | “She’s been paid” after checking reasons | Who still needs to act and what a check means. |
 | A working app with a different passage or motion preference | The first place where the saved settings diverged, from project summary through the running example. |
 
-## Rehearsal results
+## Phase 16 rehearsal results
+
+The results below describe the original single week. See the [Phase 17 checks](second-week.md#checks-and-limits) for the current rehearsal.
 
 **Judgment.** Use these pages for the first moderated sessions. The launch page keeps the test instructions with the moderator, and the tasks retain the original controls. The results below establish that the rehearsal works. We still need people to tell us how they interpret the results.
 

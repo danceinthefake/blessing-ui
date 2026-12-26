@@ -1,5 +1,6 @@
 import { mount } from "svelte";
 import { choice } from "./view";
+import { weeks } from "./weeks";
 import { expressions } from "./settings";
 
 const target = document.getElementById("app")!;
@@ -33,7 +34,10 @@ if (task === "writer" || task === "payroll") {
   document.title = id ? "Jam kerja Rina" : "Rina’s hours";
   mount(Reconcile, {
     target,
-    props: { layout: choice("layout", ["a", "b"] as const, "b") },
+    props: {
+      layout: choice("layout", ["a", "b"] as const, "b"),
+      week: choice("week", weeks, 16),
+    },
   });
 } else if (!task) {
   await import("./home.css");

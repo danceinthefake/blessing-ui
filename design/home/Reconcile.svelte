@@ -1,8 +1,9 @@
 <script lang="ts">
   import { choice, updateView } from "./view";
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
+  import { shiftsFor, weekLabel, type Week } from "./weeks";
   import Coast from "./Coast.svelte";
-  let { layout }: { layout?: "a" | "b" } = $props();
+  let { layout, week = 16 }: { layout?: "a" | "b"; week?: Week } = $props();
   const layouts = $derived(layout === "a" ? [0] : layout === "b" ? [1] : [0, 1]);
   let title = $state<HTMLHeadingElement>();
   let language = $state(choice("lang", ["en", "id"], "en"));
@@ -14,25 +15,28 @@
   let reviewed = $state([false, false, false]);
   const id = $derived(language === "id");
   const unit = $derived(id ? "jam" : "h");
-  const shifts = $derived([
-    { day: id ? "Sen" : "Mon", before: 7, after: 7, reason: "" },
-    {
-      day: id ? "Rab" : "Wed",
-      before: 7,
-      after: 6,
-      reason: id
-        ? "Istirahat makan siang selama satu jam tercatat sebagai waktu kerja."
-        : "The lunch break was counted as an hour of work.",
-    },
-    {
-      day: id ? "Jum" : "Fri",
-      before: 8,
-      after: 9,
-      reason: id
-        ? "Saya menunggu sampai pukul 18.00 untuk menyerahkan kunci kepada tim malam."
-        : "I stayed until 18:00 to hand the keys to the evening team.",
-    },
-  ]);
+  const shifts = $derived(shiftsFor(week, id));
+  const reasons = $derived(shifts.filter((shift) => shift.reason).length);
+  let compact = $state(false);
+
+  // A moves the controls after the total. Return focus to the same shift when it moves.
+  function fitReasons(panel: HTMLElement, automatic: boolean) {
+    if (!automatic) return;
+    const observer = new ResizeObserver(async ([entry]) => {
+      if (!entry) return;
+      const below = entry.contentRect.width < 300;
+      if (below === compact) return;
+      const shift = panel.querySelector<HTMLInputElement>("input:focus")?.dataset.shift;
+      compact = below;
+      if (shift !== undefined) {
+        await tick();
+        panel.querySelector<HTMLInputElement>(`input[data-shift="${shift}"]`)?.focus();
+      }
+    });
+    // The date spans the content width. Moving the reasons changes only the panel height.
+    observer.observe(panel.querySelector("strong")!);
+    return { destroy: () => observer.disconnect() };
+  }
   const total = (key: "before" | "after") => shifts.reduce((sum, row) => sum + row[key], 0);
   const count = $derived(reviewed.filter(Boolean).length);
   onMount(() => {
@@ -74,7 +78,9 @@
         </select>
       </label>
       <p role="status" lang={language}>
-        {id ? `${count} dari 2 alasan diperiksa` : `${count} of 2 reasons checked`}{#if count === 2}
+        {id
+          ? `${count} dari ${reasons} alasan diperiksa`
+          : `${count} of ${reasons} reasons checked`}{#if count === reasons}
           <span>{id ? "Menunggu persetujuan" : "Approval pending"}</span>{/if}
       </p>
       <button onclick={() => (reviewed = [false, false, false])}>Reset checks</button>
@@ -86,13 +92,13 @@
         {#if !layout}<h2>
             <span>{i ? "B" : "A"}</span>{i ? "Under each shift" : "Automatic layout"}
           </h2>{/if}
-        <article lang={language}>
-          <strong>Rina, 16–22 {id ? "Mei" : "May"}</strong>
+        <article lang={language} use:fitReasons={!i}>
+          <strong>Rina, {weekLabel(week, id)}</strong>
           {#if !layout}<h3>{id ? "Dua koreksi" : "Two corrections"}</h3>{/if}
           {#snippet note(index: number)}
             {@const row = shifts[index]!}
             <label class="note">
-              <input type="checkbox" bind:checked={reviewed[index]} />
+              <input type="checkbox" data-shift={index} bind:checked={reviewed[index]} />
               <span>
                 <b>
                   {row.day}
@@ -107,8 +113,7 @@
               <tr>
                 <th scope="col">{id ? "Hari" : "Day"}</th><th scope="col">
                   {id ? "Sebelum" : "Before"}
-                </th><th scope="col">{id ? "Sesudah" : "After"}</th>{#if !i}<th
-                    class="inline"
+                </th><th scope="col">{id ? "Sesudah" : "After"}</th>{#if !i && !compact}<th
                     scope="col"
                   >
                     {id ? "Alasan" : "Reason"}
@@ -121,7 +126,7 @@
                   <th scope="row">{row.day}</th>
                   <td>{row.before} {unit}</td>
                   <td class:changed={!!row.reason}>{row.after} {unit}</td>
-                  {#if !i}<td class="inline">
+                  {#if !i && !compact}<td>
                       {#if row.reason}{@render note(index)}{:else}—{/if}
                     </td>{/if}
                 </tr>
@@ -133,11 +138,11 @@
                 <th scope="row">Total</th><td>{total("before")} {unit}</td><td>
                   {total("after")}
                   {unit}
-                </td>{#if !i}<td class="inline">0 {unit}</td>{/if}
+                </td>{#if !i && !compact}<td>0 {unit}</td>{/if}
               </tr>
             </tfoot>
           </table>
-          {#if !i}<div class="below">
+          {#if !i && compact}<div class="below">
               {#each shifts as row, index}{#if row.reason}{@render note(index)}{/if}{/each}
             </div>{/if}
         </article>
@@ -146,7 +151,7 @@
   </div>
   {#if layout}
     <p role="status">
-      {#if count === 2}{id
+      {#if count === reasons}{id
           ? "Semua alasan sudah diperiksa. Menunggu persetujuan."
           : "All reasons checked. Approval pending."}{/if}
     </p>
@@ -168,8 +173,10 @@
   .trial .panels {
     justify-content: start;
   }
-  .trial strong {
+  strong {
     display: block;
+  }
+  .trial strong {
     margin-bottom: 12px;
   }
   .play-head p {
@@ -215,7 +222,7 @@
     margin-left: auto;
     min-height: 44px;
     line-height: 1.5;
-    padding-block: 10px;
+    padding-block: 8px;
   }
   .review-tools p span {
     margin-inline-start: 8px;
@@ -253,7 +260,6 @@
     margin-bottom: 16px;
   }
   article {
-    container-type: inline-size;
     background: var(--panel);
     padding: 20px;
     border: 1px solid var(--line);
@@ -307,7 +313,9 @@
     line-height: 1.5;
   }
   .below {
-    display: none;
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
   }
   b {
     display: block;
@@ -317,15 +325,5 @@
     height: 20px;
     margin: 0;
     accent-color: var(--pink);
-  }
-  @container (width < 300px) {
-    .inline {
-      display: none;
-    }
-    .below {
-      display: grid;
-      gap: 16px;
-      margin-top: 16px;
-    }
   }
 </style>
