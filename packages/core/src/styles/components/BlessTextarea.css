@@ -50,10 +50,10 @@
   color: var(--bless-color-text-muted);
 }
 .bless-textarea--invalid .bless-textarea__field {
-  border-bottom-color: var(--bless-color-danger);
+  border-bottom-color: var(--bless-color-danger-text);
 }
 .bless-textarea--invalid .bless-textarea__field::after {
-  background: var(--bless-color-danger);
+  background: var(--bless-color-danger-text);
 }
 .bless-textarea--disabled {
   opacity: 0.4;

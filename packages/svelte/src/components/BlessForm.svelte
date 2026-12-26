@@ -116,6 +116,8 @@
     const f = e.currentTarget as HTMLFormElement;
     if (!f.checkValidity()) {
       oninvalid?.(f);
+      // Let the field attach its error before focus exposes the accessible description.
+      await tick();
       // a fieldset around an invalid control matches :invalid too, and comes first - skip it
       f.querySelector<HTMLElement>(":invalid:not(fieldset)")?.focus();
       return;

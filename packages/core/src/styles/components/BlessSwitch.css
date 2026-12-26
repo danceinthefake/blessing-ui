@@ -31,7 +31,7 @@
   width: var(--_w);
   height: var(--_h);
   background: var(--bless-color-surface-2);
-  border: var(--bless-border-width) solid var(--bless-color-border);
+  border: var(--bless-border-width) solid var(--bless-color-text-muted);
   box-sizing: border-box;
   transition:
     background var(--bless-duration-base) var(--bless-ease-out),
@@ -45,13 +45,13 @@
   inset-inline-start: 2px;
   width: calc(var(--_h) - 6px);
   height: calc(var(--_h) - 6px);
-  background: var(--bless-color-surface);
+  background: var(--bless-color-text-muted);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
   transition: transform var(--bless-duration-base) var(--bless-ease-spring);
 }
 .bless-switch__input:checked + .bless-switch__track {
   background: var(--bless-color-accent);
-  border-color: var(--bless-color-accent);
+  border-color: var(--bless-color-accent-text);
 }
 .bless-switch__input:checked + .bless-switch__track .bless-switch__thumb {
   background: var(--bless-color-on-accent);
@@ -69,7 +69,7 @@
   box-shadow: 0 0 0 3px var(--bless-color-hover);
 }
 .bless-switch--invalid .bless-switch__track {
-  outline: 2px solid var(--bless-color-danger);
+  outline: 2px solid var(--bless-color-danger-text);
   outline-offset: 2px;
 }
 .bless-switch--disabled {

@@ -595,12 +595,12 @@ article[data-bless-expression="narration"] .compare > div + div {
   margin-top: 12px;
   color: var(--accent);
 }
-dt {
+dialog dt {
   font-family: var(--bless-font-mono);
   font-weight: bold;
   color: var(--accent);
 }
-dd {
+dialog dd {
   margin: 4px 0 12px;
 }
 .hours table {
@@ -677,8 +677,21 @@ article[data-bless-expression="dialogue"] .hours {
   gap: 20px;
   overflow-wrap: anywhere;
 }
-.editor .bless-form {
-  gap: 16px;
+.correction-group,
+.note-choice {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.note-choice {
+  gap: 4px;
+}
+.correction-group + .correction-group {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.correction .editor {
+  gap: 36px;
 }
 .editor .pair {
   display: grid;
@@ -690,8 +703,26 @@ article[data-bless-expression="dialogue"] .hours {
   color: var(--muted);
   font-size: 14px;
 }
-.editor .bless-alert {
+.correction .bless-alert {
   background: var(--wash);
+  scroll-margin-block: 16px;
+}
+.correction .bless-alert:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.correction dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 8px 0 0;
+}
+.correction dt {
+  font-weight: 600;
+}
+.correction dd {
+  margin: 0;
+  white-space: pre-wrap;
 }
 @media (max-width: 670px) {
   .editor {

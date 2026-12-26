@@ -67,10 +67,10 @@
   pointer-events: none;
 }
 .bless-select--invalid .bless-select__field {
-  border-bottom-color: var(--bless-color-danger);
+  border-bottom-color: var(--bless-color-danger-text);
 }
 .bless-select--invalid .bless-select__field::after {
-  background: var(--bless-color-danger);
+  background: var(--bless-color-danger-text);
 }
 .bless-select--disabled {
   opacity: 0.4;

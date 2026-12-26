@@ -57,3 +57,5 @@ Run [the studio checks](pilot/README.md#reproduce-the-review) for keyboard recov
 The layout audit passed eight captures, including a failed Chapter reply and a failed Payroll request. Across 66 sampled text and background pairs in the six palettes and three moods, the smallest contrast was 4.51:1 on the Megumi primary action. The lowest failed-delivery text contrast was 4.79:1 on the Utaha Composition surface in Golden Hour. Both clear 4.5:1 with little room for lighter text or a stronger tint.
 
 **Judgment.** Keep the shared behavior and the two recovery actions. The saved fact and the action label together describe what a retry will repeat. Verify that interpretation with people before treating it as established. Ask which version Maya can read, whether Rani’s pay changed, and what the next click will do. Check spoken announcements with a screen reader. This batch covers Chromium and simulated requests held in memory. Reloading clears them.
+
+[Phase 13.2](forms.md) goes back to the moment before a request exists. Rani worked nine hours, so why does her time sheet say 25?

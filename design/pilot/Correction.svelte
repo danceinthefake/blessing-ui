@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from "svelte";
   import BlessCard from "../../packages/svelte/src/components/BlessCard.svelte";
   import BlessButton from "../../packages/svelte/src/components/BlessButton.svelte";
   import BlessAlert from "../../packages/svelte/src/components/BlessAlert.svelte";
@@ -31,22 +32,38 @@
   provideExpression(() => ({ expression: section }));
   let hours = $state<string | number>("25");
   let note = $state("");
-  let reason = $state("missing");
+  let reason = $state("total");
   let recipient = $state<string | number>("manager");
   let reviewed = $state<boolean | (string | number)[]>(false);
   let include = $state(false);
   let attempted = $state(false);
+  let hoursTouched = $state(false);
+  let reviewTouched = $state(false);
+  let result = $state<ReturnType<typeof BlessAlert>>();
+  const previewId = $props.id();
   const range = "(?:[1-9]|1[0-9]|2[0-4])";
   const valid = $derived(new RegExp("^" + range + "$").test(String(hours)));
   let preview = $state(false);
   const options = $derived([
-    { value: "missing", label: id ? "Jam belum tercatat" : "Missing hours" },
+    { value: "total", label: id ? "Total jam salah" : "Incorrect total" },
     { value: "duplicate", label: id ? "Entri ganda" : "Duplicate entry" },
   ]);
   const hoursLabel = $derived(id ? "Jam kerja" : "Hours worked");
   const audience = $derived(
     recipient === "manager" ? (id ? "Manajer" : "Manager") : id ? "Tim penggajian" : "Payroll team",
   );
+
+  const previewNote = $derived.by(() => {
+    if (!note.trim()) return id ? "Tidak ada catatan." : "No note added.";
+    if (include) return note;
+    return id ? "Catatan tetap pribadi." : "Note stays private.";
+  });
+
+  async function showPreview() {
+    preview = true;
+    await tick();
+    result?.focus();
+  }
 </script>
 
 <BlessCard as="article" class="correction" lang={id ? "id" : "en"}>
@@ -54,76 +71,86 @@
     <div class="cover">
       {#if art}<Skyline payroll />{/if}
       <div>
-        <p class="kicker">{id ? "Lembar waktu · 16 Juni" : "Timesheet · June 16"}</p>
+        <p class="kicker">{id ? "Lembar waktu Rani, 16 Juni" : "Rani’s timesheet for June 16"}</p>
         <h2>{id ? "Koreksi jam" : "Correct the hours"}</h2>
       </div>
     </div>
   {/snippet}
   <div class="editor">
-    <p>
-      {id
-        ? "Rani bekerja 9 jam. Entri mencatat 25 jam. Periksa koreksi sebelum membagikannya."
-        : "Rani worked 9 hours. The entry says 25. Review the correction before you share it."}
-    </p>
     <BlessForm
-      onsubmit={() => (preview = true)}
+      onsubmit={showPreview}
       oninvalid={() => {
         attempted = true;
         preview = false;
       }}
       oninput={() => (preview = false)}
     >
-      <div class="pair">
+      <div class="correction-group">
+        <div class="pair">
+          <BlessField
+            label={hoursLabel}
+            required
+            description={id
+              ? "Rani bekerja 9 jam. Tercatat 25 jam."
+              : "Rani worked 9 hours. The entry says 25."}
+            error={(attempted || hoursTouched) && !valid
+              ? id
+                ? "Masukkan jam bulat dari 1 sampai 24."
+                : "Enter 1 to 24 whole hours."
+              : undefined}
+          >
+            <BlessInput
+              name="hours"
+              bind:value={hours}
+              onchange={() => (reviewed = false)}
+              onblur={() => (hoursTouched = true)}
+              required
+              inputmode="numeric"
+              pattern={range}
+              expression={component}
+              expressionMotion={override}
+            />
+          </BlessField>
+          <BlessField label={id ? "Alasan" : "Reason"}>
+            <BlessSelect name="reason" {options} bind:value={reason} />
+          </BlessField>
+        </div>
         <BlessField
-          label={hoursLabel}
-          required
-          description={id ? "Catatan awal 25 jam." : "Original entry of 25 hours."}
-          error={attempted && !valid
+          error={(attempted || reviewTouched) && !reviewed
             ? id
-              ? "Masukkan 1 sampai 24 jam."
-              : "Enter 1 to 24 whole hours."
+              ? "Periksa jam kerja, lalu centang kotak ini."
+              : "Check the hours against the shift, then tick the box."
             : undefined}
         >
-          <BlessInput
-            name="hours"
-            bind:value={hours}
+          <BlessCheckbox
+            name="reviewed"
+            onblur={() => (reviewTouched = true)}
             required
-            inputmode="numeric"
-            pattern={range}
-            expression={component}
-            expressionMotion={override}
-          />
-        </BlessField>
-        <BlessField label={id ? "Alasan" : "Reason"}>
-          <BlessSelect name="reason" {options} bind:value={reason} />
+            bind:checked={reviewed}
+          >
+            {id ? "Saya sudah memeriksa jam kerja." : "I checked the hours against the shift."}
+          </BlessCheckbox>
         </BlessField>
       </div>
-      <BlessField label={id ? "Catatan" : "Note"}>
-        <BlessTextarea name="note" rows={2} bind:value={note} maxlength={180} counter />
-      </BlessField>
-      <BlessRadioGroup
-        label={id ? "Penerima" : "Recipient"}
-        orientation="horizontal"
-        name="recipient"
-        bind:value={recipient}
-      >
-        <BlessRadio value="manager">{id ? "Manajer" : "Manager"}</BlessRadio>
-        <BlessRadio value="payroll">{id ? "Tim penggajian" : "Payroll team"}</BlessRadio>
-      </BlessRadioGroup>
-      <BlessSwitch name="include" bind:checked={include}>
-        {id ? "Sertakan catatan" : "Include note in preview"}
-      </BlessSwitch>
-      <BlessField
-        error={attempted && !reviewed
-          ? id
-            ? "Periksa jam kerja dahulu."
-            : "Review the shift before previewing."
-          : undefined}
-      >
-        <BlessCheckbox name="reviewed" required bind:checked={reviewed}>
-          {id ? "Saya sudah memeriksa jam kerja." : "I checked the hours against the shift."}
-        </BlessCheckbox>
-      </BlessField>
+      <div class="correction-group">
+        <BlessRadioGroup
+          label={id ? "Penerima" : "Recipient"}
+          orientation="horizontal"
+          name="recipient"
+          bind:value={recipient}
+        >
+          <BlessRadio value="manager">{id ? "Manajer" : "Manager"}</BlessRadio>
+          <BlessRadio value="payroll">{id ? "Tim penggajian" : "Payroll team"}</BlessRadio>
+        </BlessRadioGroup>
+        <div class="note-choice">
+          <BlessField label={id ? "Catatan (opsional)" : "Note (optional)"}>
+            <BlessTextarea name="note" rows={2} bind:value={note} maxlength={180} counter />
+          </BlessField>
+          <BlessSwitch name="include" bind:checked={include}>
+            {id ? "Sertakan catatan dalam pratinjau" : "Include note in preview"}
+          </BlessSwitch>
+        </div>
+      </div>
       <div class="actions">
         <BlessButton color="accent" type="submit">
           {id ? "Pratinjau koreksi" : "Preview correction"}
@@ -132,9 +159,30 @@
       </div>
     </BlessForm>
     {#if preview}
-      <BlessAlert title={id ? "Pratinjau pribadi" : "Private preview"}>
-        {hoursLabel}: {hours} · {options.find((item) => item.value === reason)?.label} · {audience}
-        <p>{include ? note : id ? "Catatan tetap pribadi." : "Note stays private."}</p>
+      <BlessAlert
+        bind:this={result}
+        live="none"
+        tabindex={-1}
+        role="region"
+        aria-label={id ? "Pratinjau pribadi" : "Private preview"}
+        aria-describedby={previewId}
+        title={id ? "Pratinjau pribadi" : "Private preview"}
+      >
+        <div id={previewId}>
+          <p>
+            {id
+              ? `Jam kerja Rani akan berubah dari 25 menjadi ${hours} jam.`
+              : `Rani’s hours would change from 25 to ${hours}.`}
+          </p>
+          <dl>
+            <dt>{id ? "Alasan" : "Reason"}</dt>
+            <dd>{options.find((item) => item.value === reason)?.label}</dd>
+            <dt>{id ? "Penerima" : "Recipient"}</dt>
+            <dd>{audience}</dd>
+            <dt>{id ? "Catatan" : "Note"}</dt>
+            <dd>{previewNote}</dd>
+          </dl>
+        </div>
       </BlessAlert>
     {/if}
   </div>

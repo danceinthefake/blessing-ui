@@ -78,10 +78,10 @@
   padding-inline-start: 0;
 }
 .bless-input--invalid .bless-input__field {
-  border-bottom-color: var(--bless-color-danger);
+  border-bottom-color: var(--bless-color-danger-text);
 }
 .bless-input--invalid .bless-input__field::after {
-  background: var(--bless-color-danger);
+  background: var(--bless-color-danger-text);
 }
 .bless-input--disabled {
   opacity: 0.4;

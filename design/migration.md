@@ -32,8 +32,8 @@ The time sheet says 25 hours. Rani worked nine. The [correction example](pilot/C
 | Expression | Form and fields | Choices |
 | --- | --- | --- |
 | Continuity | Keep the label above the writing line. | Keep the indicator beside its text. |
-| Composition | Frame the form and separate the label from the control. | Give each option a separate boundary. |
-| Dialogue | Mark the prompt and give the reply a tinted surface. | Frame the choice as a response. |
+| Composition | Frame each answer once and align the caption with its text. | Give each option a separate boundary. |
+| Dialogue | Use the accent on the prompt and tint the reply. | Frame the choice as a response. |
 | Narration | Constrain the reading width and use the reading face. | Keep the indicator and its explanation in reading order. |
 
 Each control applies its [Expression styles](../packages/core/src/styles/form-expressions.css) to its wrapper. The native element keeps its value, selection, and accessibility attributes. A local choice on BlessForm or BlessField applies only to that component. Use a section provider to change the whole form.
@@ -182,7 +182,7 @@ Run `node design/migration.mjs --all` to list the sources by role. Use `--remain
 | Batch | Scope | Evidence to collect |
 | --- | --- | --- |
 | 1 · Review a change | Card, Button, Alert | [Phase 13.1 findings](review.md) cover saving, delivery and recovery in both stories. Spoken feedback and participant testing remain open. |
-| 2 · Correct a value | Field, Input, Textarea, Select, Checkbox, Radio, RadioGroup, Switch, Form | Change Expression during an invalid edit. Preserve the value, caret, label, error, and focus. |
+| 2 · Correct a value | Field, Input, Textarea, Select, Checkbox, Radio, RadioGroup, Switch, Form | [Phase 13.2 findings](forms.md) cover invalid edits, focus, selection, privacy and rechecking the hours. Spoken feedback and participant testing remain open. |
 | 3 · Work across boundaries | Dialogs, menus, navigation, and overlays | Preserve keyboard order, dismissal, and focus return across each boundary. |
 | 4 · Compare records | Tables, lists, charts, and other data views | Keep units, labels, selection, and reading order at narrow widths. |
 | 5 · Complete the inventory | Remaining components, internal helpers, and blocks | Record direct support or the parent that supplies context. Document any remaining gaps. |

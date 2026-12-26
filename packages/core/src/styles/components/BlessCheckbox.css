@@ -71,7 +71,7 @@
   border-color: var(--bless-color-text);
 }
 .bless-checkbox--invalid .bless-checkbox__box {
-  border-color: var(--bless-color-danger);
+  border-color: var(--bless-color-danger-text);
 }
 .bless-checkbox--disabled {
   opacity: 0.4;

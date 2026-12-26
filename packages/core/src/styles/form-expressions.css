@@ -1,31 +1,25 @@
 /* A form groups the decisions. Each control resolves its own Expression. */
 .bless-form[data-bless-expression="composition"] {
   gap: var(--bless-space-4);
-  padding: var(--bless-space-4);
-  border: var(--bless-border-width) solid var(--bless-color-field-edge);
 }
 .bless-form[data-bless-expression="dialogue"] {
-  border-inline-start: var(--bless-space-1) solid var(--bless-color-accent-text);
-  padding-inline-start: var(--bless-space-4);
+  gap: calc(var(--bless-space-4) + var(--bless-space-1));
 }
 .bless-form[data-bless-expression="narration"] {
   max-inline-size: 65ch;
   margin-inline: auto;
 }
-:is(.bless-field, .bless-radio-group)[data-bless-expression="composition"] {
-  gap: var(--bless-space-1);
-}
+/* Align the caption with the answer inside the panel. */
 :is(.bless-field, .bless-radio-group)[data-bless-expression="composition"]
   > :is(.bless-field__label, .bless-radio-group__label) {
-  border-block-end: var(--bless-border-width) solid var(--bless-color-field-edge);
-  padding-block-end: var(--bless-space-1);
+  padding-inline-start: var(--bless-space-2);
+  letter-spacing: var(--bless-tracking-wider);
 }
 :is(.bless-field, .bless-radio-group)[data-bless-expression="dialogue"]
   > :is(.bless-field__label, .bless-radio-group__label) {
   justify-self: start;
   color: var(--bless-color-accent-text);
-  padding-inline-start: var(--bless-space-2);
-  border-inline-start: var(--bless-space-1) solid currentColor;
+  text-decoration: none;
 }
 :is(.bless-field, .bless-radio-group)[data-bless-expression="narration"]
   > :is(.bless-field__label, .bless-field__description, .bless-radio-group__label) {
@@ -65,17 +59,36 @@
   line-height: var(--bless-leading-normal);
 }
 
-/* Keep cues on the wrapper. The native control owns focus, selection and error state. */
+/* Measure the native writing surface and the full clickable choice label. */
+:is(.bless-input, .bless-select)[data-bless-expression]
+  > :is(.bless-input__field, .bless-select__field) {
+  min-block-size: calc(var(--bless-target-min) + 2 * var(--bless-border-width));
+}
+.bless-textarea[data-bless-expression] .bless-textarea__control,
+.bless-select[data-bless-expression] option {
+  min-block-size: var(--bless-target-min);
+}
+:is(.bless-checkbox, .bless-radio, .bless-switch)[data-bless-expression] {
+  position: relative;
+  box-sizing: border-box;
+  min-block-size: var(--bless-target-min);
+  min-inline-size: var(--bless-target-min);
+  align-items: center;
+}
+[data-bless-expression]
+  > :is(.bless-input__field, .bless-select__field, .bless-textarea__field):has(:focus-visible) {
+  outline: 2px solid var(--bless-color-accent-text);
+  outline-offset: 2px;
+}
+
+/* The closest Expression wrapper owns the focus cue, even when it disables motion. */
 :is(
   .bless-form,
   .bless-field,
   .bless-radio-group,
   .bless-input,
   .bless-select,
-  .bless-textarea,
-  .bless-checkbox,
-  .bless-radio,
-  .bless-switch
+  .bless-textarea
 )[data-bless-expression] {
   position: relative;
   min-inline-size: 0;
@@ -91,7 +104,9 @@
       .bless-checkbox,
       .bless-radio,
       .bless-switch
-    )[data-expression-motion="on"]:focus-within::after {
+    )[data-expression-motion="on"]:focus-within:not(
+      :has([data-bless-expression]:focus-within)
+    )::after {
     content: "";
     pointer-events: none;
     position: absolute;

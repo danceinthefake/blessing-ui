@@ -51,7 +51,7 @@
   border-color: var(--bless-color-text);
 }
 .bless-radio--invalid .bless-radio__dot {
-  border-color: var(--bless-color-danger);
+  border-color: var(--bless-color-danger-text);
 }
 .bless-radio--disabled {
   opacity: 0.4;

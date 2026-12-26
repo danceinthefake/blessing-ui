@@ -23,9 +23,12 @@ Use **Reset** to try another interruption. **Receipt lost** simulates a successf
 
 1. Select **Correction**. Select **Preview correction** with the original 25 hours.
 2. Read the range error. Change the Expression. The control keeps the original value and the error.
-3. Enter **9**. Choose the recipient with the arrow keys. Write a note.
-4. Mark the shift as reviewed. Preview the correction. The note stays private.
+3. Enter **9**. Keep **Incorrect total** and check **I checked the hours against the shift.**
+4. Choose the recipient with the arrow keys. Write a note. Preview the correction. The preview names the recipient and keeps the note private.
 5. Turn on **Include note in preview**. Preview again to read the note with the corrected hours.
+6. Change **9** to **8**. The preview disappears and the check clears. Try to preview again. Focus returns to the checkbox. Restore **9** and check it again. Your recipient and note are still there.
+
+Read the [Phase 13.2 findings](../forms.md) for the reason behind the second check and the contrast measurements.
 
 The [form exercise](forms.mjs) switches Expressions programmatically to isolate the effect on focus and text selection. Clicking an Expression button in the studio gives that button focus. The exercise also tests keyboard selection and both languages at 260, 460, and 1280 px.
 
