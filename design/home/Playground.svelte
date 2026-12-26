@@ -126,7 +126,7 @@
         </div>
       </fieldset>
       <fieldset>
-        <legend>Palette · {palette}</legend>
+        <legend>Palette ({palette})</legend>
         <div class="swatches">
           {#each blessPalettes as swatch}
             {@const name = swatch.name[0].toUpperCase() + swatch.name.slice(1)}
@@ -183,7 +183,7 @@
           </div>
         </BlessExcerpt>
         <p role="status">
-          {expanded[topic] ? "Expanded inline" : "Collapsed preview"} · {reader
+          {expanded[topic] ? "Expanded inline" : "Collapsed preview"}. {reader
             ? "Reader enabled"
             : "Inline only"}
         </p>

@@ -127,11 +127,15 @@ function readColors(focus = false) {
     ".inside h3",
     ".inside p",
     ".inside .bless-button",
+    ".demo-actions .bless-button--outline",
     "header label",
     ".settings select",
   ].map((selector) => {
     const node = document.querySelector(selector);
-    const border = selector === "header label" || selector === ".settings select";
+    const border =
+      selector === "header label" ||
+      selector === ".settings select" ||
+      selector.endsWith("--outline");
     const style = getComputedStyle(node);
     let surface = node;
     while (getComputedStyle(surface).backgroundColor === "rgba(0, 0, 0, 0)")

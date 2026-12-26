@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { choice, updateView } from "./view";
   import {
     blessExpressions,
     useExpression,
@@ -38,7 +39,15 @@
     dialogue: "Follow the named request and the response beneath it.",
     narration: "Read down the page from the opening passage to its consequence.",
   };
-  let width = $state("auto");
+  let width = $state(choice("width", ["auto", "260px", "460px"], "auto"));
+  $effect(() =>
+    updateView({
+      lang: language !== "en" && language,
+      width: width !== "auto" && width,
+      cue: !motion && "off",
+      structure: structure && "1",
+    }),
+  );
   let available = $state(0);
 
   // Narration stacks the panels. Keep a visible keyboard target in view through the reflow.

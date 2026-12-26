@@ -1,4 +1,6 @@
 header nav a {
+  min-width: 44px;
+  justify-content: center;
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -67,12 +69,15 @@ header nav [aria-current] {
 .tools select {
   border: 1px solid var(--edge-color);
   border-radius: 12px;
-  padding: 4px 16px;
+  padding: 0 12px;
 }
 .find {
   flex: 1 1 50%;
+  height: 48px;
 }
-.find input {
+.catalog .find input {
+  height: 48px;
+  margin-block: -1px;
   min-width: 0;
   flex: 1;
   border: none;
@@ -85,8 +90,8 @@ header nav [aria-current] {
 .find input:focus {
   outline: none;
 }
-.tools select {
-  height: 56px;
+.catalog .tools select {
+  height: 48px;
   max-width: 100%;
 }
 kbd {
@@ -116,11 +121,7 @@ kbd {
   margin-top: 20px;
   padding: 32px 40px;
   gap: 32px;
-  background: linear-gradient(
-    115deg,
-    var(--panel),
-    color-mix(in srgb, var(--pink) 9%, var(--panel))
-  );
+  background: var(--panel);
   border-radius: 24px;
 }
 .story-copy {
@@ -287,8 +288,8 @@ body:has(.detail[open]) {
     flex-basis: 100%;
     min-width: 0;
   }
-  .tools select {
-    max-width: 75%;
+  .catalog .tools select {
+    max-width: calc(100% - 64px);
   }
 }
 @media (max-width: 540px) {
@@ -314,11 +315,10 @@ body:has(.detail[open]) {
   outline: none;
 }
 @media (max-width: 420px) {
-  header nav {
+  .page > header nav {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
     gap: 4px;
     font-size: 0.75rem;
-  }
-  .tools select {
-    max-width: 70%;
   }
 }

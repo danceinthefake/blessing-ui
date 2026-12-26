@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { tick } from "svelte";
+  import { choice, updateView } from "./view";
+  import { tick, untrack } from "svelte";
   import {
     stories,
     storyItems,
@@ -15,10 +16,16 @@
   import type { Mood } from "./moods";
   const preview = (item: Item) => (mood === "dark" ? item.nightPreview : item.preview);
   let { mood, section, docs }: { mood: Mood; section: Section; docs: string } = $props();
-  let query = $state("");
+  const initial = new URLSearchParams(location.search);
+  let query = $state(initial.get("q") ?? "");
   let group = $state("");
   let page = $state(0);
-  let story = $state(0);
+  let story = $state(
+    Math.max(
+      0,
+      stories.findIndex((item) => item.slug === initial.get("task")),
+    ),
+  );
   let dialog: HTMLDialogElement;
   let heading = $state<HTMLHeadingElement>();
   let input: HTMLInputElement;
@@ -36,16 +43,28 @@
   const matches = $derived(browsing ? storyItems(stories[story]) : search(section, group, query));
   const visible = $derived(matches.slice(page * 6, page * 6 + 6));
   const label = $derived(hub ? "Explore" : section === "blocks" ? "Blocks" : "Components");
+  // The parent keys the catalog by section. Restore only when that page opens.
+  untrack(() => {
+    group = choice("group", groups, "");
+    const requested = Number(initial.get("page")) - 1;
+    if (Number.isSafeInteger(requested) && requested > 0 && requested * 6 < matches.length)
+      page = requested;
+  });
   $effect(() => {
     document.title = label + " · Blessing UI";
-    query = "";
-    group = "";
-    page = 0;
     title.focus({ preventScroll: true });
     return () => {
       document.title = "Blessing UI · Homepage studies";
     };
   });
+  $effect(() =>
+    updateView({
+      task: hub && story > 0 && stories[story].slug,
+      group,
+      q: query,
+      page: page > 0 && page + 1,
+    }),
+  );
   async function inspect(item?: Item) {
     trail = item ? [...trail, { item, offset: 0 }] : trail.slice(0, -1);
     await tick();
@@ -174,7 +193,10 @@
     {#each browsing ? visible.slice(1) : visible as item}
       <button class="tile" onclick={() => inspect(item)}>
         {#if item.preview}<img src={preview(item)} alt="" />{/if}
-        <span class="kind">{item.type === "blocks" ? "Block" : "Component"} · {item.group}</span>
+        <span class="kind">
+          {#if hub && !browsing}{item.type === "blocks" ? "Block" : "Component"} in
+          {/if}{item.group}
+        </span>
         <strong>{item.title} <span aria-hidden="true">↗</span></strong>
         <span class="description">{item.summary}</span>
         {#if item.names.length > 1}<span class="kind">

@@ -2,6 +2,8 @@
 
 **Blessing UI · Design report · Phases 8 and 9**
 
+The [Phase 10 audit](home/audit.md) revisits these decisions with the updated Blessing Agent UX skills.
+
 Bayu opens Rina’s timesheet. The week of 16–22 May shows 22 hours before the correction and 22 hours after it. He could approve it without noticing that Wednesday’s lunch break counted as work and Friday’s late handover went unrecorded. One hour came off. One went back on.
 
 [Open the two corrections](http://127.0.0.1:4291/#reconcile) and switch to Bahasa Indonesia at 360 px. In A, Friday’s explanation takes seven lines in a narrow column. In B, it takes two lines under Friday. At 560 px, B costs 39 px of extra height. **Keep B for multiple corrections.** A reviewer should be able to follow each change back to its reason, even when the total tells them nothing changed.

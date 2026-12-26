@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { choice } from "./view";
   import { onMount, tick } from "svelte";
   import BlessDiff from "../../packages/svelte/src/components/BlessDiff.svelte";
   import BlessButton from "../../packages/svelte/src/components/BlessButton.svelte";
@@ -13,13 +14,13 @@
   type Decision = "accepted" | "declined";
   const original = "The train left at six.";
   const proposed = "The last train left at six.";
-  let language = $state<"en" | "id">("en");
+  let language = $state(choice("lang", ["en", "id"] as const, "en"));
   const indonesian = $derived(language === "id");
   let { application = $bindable() }: { application: BlessExpression } = $props();
   let sectionOverride = $state<BlessExpression>();
   let componentOverride = $state<BlessExpression>();
-  let motion = $state(true);
-  let structure = $state(false);
+  let motion = $state(choice("cue", ["off", "on"], "on") === "on");
+  let structure = $state(choice("structure", ["1", "0"], "0") === "1");
   let open = $state(false);
   let title: HTMLHeadingElement;
   let actions: HTMLDivElement;
@@ -134,7 +135,7 @@
 
 <main class:structure class="chapter">
   <div class="eyebrow" lang={language}>
-    <i></i>{indonesian ? "Ulasan bab · Blok interaktif" : "Chapter review · Interactive block"}
+    <i></i>{indonesian ? "Ulasan bab" : "Chapter review"}
   </div>
   <h1 bind:this={title} tabindex="-1" lang={language}>
     {#if indonesian}Satu <em>kata.</em>{:else}One word <em>later.</em>{/if}
@@ -147,7 +148,7 @@
     component="Diff"
     bind:motion
     bind:structure
-    notice="Local simulation · No messages leave this page"
+    notice="No messages leave this page."
   >
     <article>
       <div class="scene"><Coast /></div>
@@ -176,7 +177,7 @@
 
     <section class="editor">
       <div class="byline">
-        Maya · Editor <span>{indonesian ? "Mengulas revisi 4" : "On revision 4"}</span>
+        Maya, editor <span>{indonesian ? "Mengulas revisi 4" : "On revision 4"}</span>
       </div>
       <h2>{indonesian ? "“Sudah jelas dia tak bisa pulang?”" : "“Can we tell she’s stranded?”"}</h2>
       <p>
@@ -319,9 +320,6 @@
   .scene {
     position: relative;
     height: clamp(180px, 20vw, 300px);
-  }
-  .scene::after {
-    background: linear-gradient(105deg, transparent 72%, var(--panel) 72% 74%, transparent 74%);
   }
   .manuscript {
     padding: clamp(20px, 3vw, 44px);

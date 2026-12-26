@@ -1,6 +1,6 @@
 # Blessing UI design specification
 
-Start with [The week still says 22 hours](REPORT.md), the consolidated report for Phases 8 and 9. It explains the decisions, the tradeoffs and what to test with people next.
+Start with [the Phase 10 audit](home/audit.md) for the latest decisions and working previews. [The week still says 22 hours](REPORT.md) explains how Phases 8 and 9 led to those decisions and what to test with people next.
 
 ## Documentation and validation studies
 

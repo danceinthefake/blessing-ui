@@ -13,6 +13,7 @@ const browser = await chromium.launch();
 const temp = await mkdtemp(join(tmpdir(), "blessing-journey-"));
 const page = await browser.newPage({
   colorScheme: "dark",
+  hasTouch: true,
   permissions: ["clipboard-read", "clipboard-write"],
 });
 const errors = [];
@@ -141,6 +142,10 @@ async function checkProject(root, sample) {
       sample.palette.toLowerCase(),
     );
     await button(sample.open ? "Collapse" : "Expand full").waitFor();
+    for (const target of await excerpt.locator("footer button").all()) {
+      const box = await target.boundingBox();
+      assert(box.width >= 44 && box.height >= 44, await target.innerText());
+    }
     if (!sample.open) await button("Expand full").click();
     assert.match(await excerpt.innerText(), sample.text);
     await button("Collapse").click();

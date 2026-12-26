@@ -40,6 +40,7 @@
   </p>
   <pre><code
       >&lt;BlessButton
+  variant="outline"
   color="accent"
   onclick=&#123;advance&#125;
 &gt;

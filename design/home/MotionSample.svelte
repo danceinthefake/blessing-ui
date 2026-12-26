@@ -88,7 +88,7 @@
 >
   <header>
     <h2>{expression}</h2>
-    <select aria-label={expression + " animation"} bind:value={override}>
+    <select data-local-state aria-label={expression + " animation"} bind:value={override}>
       <option value={undefined}>Inherit</option>
       <option value={true}>On</option>
       <option value={false}>Off</option>

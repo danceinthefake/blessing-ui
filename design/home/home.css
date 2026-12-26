@@ -98,6 +98,16 @@ label,
   padding: 8px;
   font-size: 0.875rem;
 }
+.compare button,
+.actions button,
+.command button,
+.settings select,
+.brand {
+  min-height: 44px;
+}
+.command button {
+  min-width: 44px;
+}
 .compare button {
   padding: 8px 16px;
   border-radius: 24px;
@@ -164,6 +174,7 @@ i {
   transform: skew(-10deg);
 }
 h1 {
+  word-spacing: 0.06em;
   font: normal clamp(5rem, 8vw, 8rem)/0.92 var(--serif);
   letter-spacing: -0.065em;
   margin: 28px 0 12px;
@@ -268,6 +279,11 @@ h3 {
   gap: 24px;
   flex-wrap: wrap;
 }
+.install a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .install h2 {
   font-size: 2rem;
   margin: 0 0 8px;
@@ -334,7 +350,7 @@ h3 {
   font-family: Inter, sans-serif;
   font-weight: 800;
   font-size: clamp(4rem, 7vw, 7rem);
-  letter-spacing: -0.08em;
+  letter-spacing: -0.065em;
 }
 [data-study="1"] em {
   font-family: var(--serif);
@@ -475,6 +491,9 @@ h3 {
   h1 {
     font-size: 4.5rem;
   }
+  .actions {
+    gap: 8px 12px;
+  }
   .settings h2 br {
     display: none;
   }
@@ -568,6 +587,10 @@ select option {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 20px;
+}
+.demo-actions .bless-button--outline,
+.demo-actions .bless-button--outline:hover:not([aria-disabled]) {
+  border-color: var(--edge-color);
 }
 .demo-actions button,
 .tabs button {

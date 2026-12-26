@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { choice, updateView } from "./view";
   import { onMount } from "svelte";
   import {
     blessExpressions,
@@ -9,7 +10,8 @@
   import Coast from "./Coast.svelte";
   let { topic, motion = $bindable() }: { topic: number; motion: boolean } = $props();
   let read = $state(false);
-  let slow = $state(false);
+  let slow = $state(choice("slow", ["1", "0"], "0") === "1");
+  $effect(() => updateView({ slow: slow && "1" }));
   let reduced = $state(false);
   let sequence = $state(0);
   let title: HTMLHeadingElement;
@@ -62,7 +64,7 @@
     {/each}
   </div>
   <p class="note">
-    Local preview · Returning to the playground clears the reading status and individual overrides.
+    Returning to the playground clears the reading status and individual overrides.
   </p>
 </main>
 

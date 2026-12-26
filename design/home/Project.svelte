@@ -166,10 +166,6 @@ pnpm dev</code
   }
   .project .paper {
     padding: 28px;
-    background: var(--panel);
-  }
-  .scene::after {
-    content: none;
   }
   .project-actions {
     display: flex;

@@ -1,13 +1,24 @@
 <script lang="ts">
+  import { choice, updateView } from "./view";
   import { onMount } from "svelte";
   import Coast from "./Coast.svelte";
   import { examples } from "./passages";
   const chapter = examples[0]!;
   let title: HTMLHeadingElement;
-  let radius = $state(16);
-  let elevation = $state("flat");
-  let width = $state(560);
-  let overflow = $state("auto");
+  const radii = [4, 16, 32];
+  const limits = [260, 360, 560];
+  let radius = $state(choice("radius", radii, 16));
+  let elevation = $state(choice("shadow", ["flat", "soft", "deep"], "flat"));
+  let width = $state(choice("limit", limits, 560));
+  let overflow = $state(choice("overflow", ["auto", "below", "wrap", "scroll"], "auto"));
+  $effect(() =>
+    updateView({
+      radius: radius !== 16 && radius,
+      shadow: elevation !== "flat" && elevation,
+      limit: width !== 560 && width,
+      overflow: overflow !== "auto" && overflow,
+    }),
+  );
   const reason = "Handed the keys to the evening team at 18:00.";
   let viewport = $state(0);
   // Moving the note changes the observed height. Apply width changes on the next frame.
@@ -35,10 +46,10 @@
     </div>
     <div class="scene"><Coast /></div>
   </div>
-  <div class="settings">
+  <div class="surface-controls">
     <label>
       Corner radius<select bind:value={radius}>
-        {#each [4, 16, 32] as r}<option value={r}>{r} px</option>{/each}
+        {#each radii as r}<option value={r}>{r} px</option>{/each}
       </select>
     </label>
     <label>
@@ -50,7 +61,7 @@
     </label>
     <label>
       Panel limit<select bind:value={width}>
-        {#each [260, 360, 560] as w}<option value={w}>{w} px</option>{/each}
+        {#each limits as w}<option value={w}>{w} px</option>{/each}
       </select>
     </label>
     <label>
@@ -85,7 +96,7 @@
     <section>
       <h2>Which shift changed?</h2>
       <article>
-        <strong>16–22 May · Rina’s timesheet</strong>
+        <strong>Rina’s timesheet, 16–22 May</strong>
         <h3>23 hours</h3>
         <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users need arrow scrolling when columns overflow.) -->
         <div
@@ -123,7 +134,7 @@
             </tfoot>
           </table>
         </div>
-        {#if below}<p class="hint"><strong>Friday · +1 h</strong><br />{reason}</p>{/if}
+        {#if below}<p class="hint"><strong>Friday +1 h</strong><br />{reason}</p>{/if}
         {#if scrollable}<p class="hint">
             Scroll or use the arrow keys inside the table to see all columns.
           </p>{/if}
@@ -135,12 +146,12 @@
 </main>
 
 <style>
-  .settings,
+  .surface-controls,
   .samples {
     display: grid;
     gap: 24px;
   }
-  .settings {
+  .surface-controls {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
     border-block: 1px solid var(--line);
     padding: 20px 0;
@@ -161,6 +172,9 @@
   }
   .samples {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .samples + a {
+    margin-top: 24px;
   }
   section {
     width: min(100%, var(--limit));
@@ -209,6 +223,9 @@
   article a,
   .hint {
     margin-top: 16px;
+  }
+  details:not([open]) > p {
+    display: none;
   }
   summary,
   article a {

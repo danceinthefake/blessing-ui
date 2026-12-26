@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { choice } from "./view";
   import { onMount, tick } from "svelte";
   import BlessApprovalFlow, {
     type BlessApprovalStep,
@@ -18,7 +19,7 @@
     application = $bindable(),
     startWithRina = false,
   }: { application: BlessExpression; startWithRina?: boolean } = $props();
-  let language = $state<"en" | "id">("en");
+  let language = $state(choice("lang", ["en", "id"] as const, "en"));
   const indonesian = $derived(language === "id");
   const formatHours = (value: number) => value + (indonesian ? " jam" : " h");
   const shifts = [
@@ -68,8 +69,8 @@
   );
   let sectionOverride = $state<BlessExpression>();
   let componentOverride = $state<BlessExpression>();
-  let motion = $state(true);
-  let structure = $state(false);
+  let motion = $state(choice("cue", ["off", "on"], "on") === "on");
+  let structure = $state(choice("structure", ["1", "0"], "0") === "1");
   let decision = $state<BlessDecision>("pending");
   let note = $state("");
   let open = $state(false);
@@ -138,12 +139,11 @@
       <p>
         {#if submitting}
           {indonesian
-            ? "Kamu berperan sebagai Rina. Jam kerja hari Jumat seharusnya 9 jam. Simpan koreksinya dan minta persetujuan Bayu."
+            ? "Kamu Rina. Jumat lalu kamu bekerja 9 jam. Simpan koreksinya dan minta persetujuan Bayu."
             : "You’re Rina. Friday’s handover took an extra hour. Save the correction and ask Bayu to approve it."}
-        {:else if indonesian}Hari Jumat, Rina pulang lebih lambat untuk menyelesaikan serah terima.
-          Kamu berperan sebagai Bayu, kepala regu Rina. Periksa perubahannya sebelum mengambil
-          keputusan.{:else}Rina stayed late on Friday to finish the handover. You’re Bayu, her shift
-          lead. Check what changed before you decide.{/if}
+        {:else if indonesian}Jumat lalu, Rina pulang terlambat karena serah terima. Sebagai Bayu,
+          kepala regunya, periksa koreksi jam kerja Rina.{:else}Rina stayed late for Friday’s
+          handover. You’re Bayu, her shift lead. Check the hours before deciding.{/if}
       </p>
     </div>
     <div class="scene"><Coast /></div>
@@ -394,9 +394,6 @@
     padding: var(--inset);
     border-radius: calc(var(--inset) + 8px);
   }
-  .scene::after {
-    content: none;
-  }
   .review :global(.bless-approval__buttons) {
     gap: 12px;
   }
@@ -469,6 +466,15 @@
     padding: 12px 4px;
   }
 
+  @media (max-width: 480px) {
+    /* Keep the language control in place when the translation needs a third line. */
+    .intro-row p {
+      min-block-size: 3lh;
+    }
+    h1 {
+      font-size: clamp(2rem, 10vw, 3rem);
+    }
+  }
   @media (max-width: 850px) {
     .intro-row {
       grid-template-columns: minmax(0, 1fr);

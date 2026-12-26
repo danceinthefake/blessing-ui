@@ -31,12 +31,6 @@
   height: 100%;
   width: 100%;
 }
-.scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 72%, var(--canvas) 72% 74%, transparent 74%);
-}
 .lesson h1 {
   font:
     800 clamp(3.25rem, 6vw, 6rem)/1.1 Inter,
@@ -70,6 +64,8 @@
 }
 .lesson-step {
   align-items: start;
+  padding-bottom: 0;
+  margin-bottom: 48px;
 }
 .choices,
 .brief label,
@@ -105,11 +101,7 @@
 }
 .paper {
   border-radius: 24px;
-  background: linear-gradient(
-    140deg,
-    var(--panel),
-    color-mix(in srgb, var(--pink) 9%, var(--panel))
-  );
+  background: var(--panel);
   padding: 32px;
   min-width: 0;
 }
@@ -128,8 +120,7 @@
 }
 .paper code {
   font-weight: bold;
-  display: block;
-  margin-bottom: 4px;
+  margin-inline-end: 8px;
 }
 .source {
   background: #191b30;

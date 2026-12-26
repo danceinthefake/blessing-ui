@@ -2,7 +2,7 @@ export const examples = [
   {
     label: "Chapter",
     title: "The last train",
-    subtitle: "Chapter 4 · Maya’s draft",
+    subtitle: "Chapter 4 of Maya’s draft",
     prompt:
       "Maya sent a chapter for review. You have one stop left. Can you find out why the train waited?",
     paragraphs: [
@@ -15,7 +15,7 @@ export const examples = [
   {
     label: "Shift handover",
     title: "Friday handover",
-    subtitle: "Packing desk · Evening team",
+    subtitle: "Evening team at the packing desk",
     prompt:
       "The morning team has a long handover note. Find out who will call the courier before you release the shipment.",
     paragraphs: [

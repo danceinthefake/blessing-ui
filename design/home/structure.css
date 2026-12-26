@@ -36,9 +36,6 @@ main.structure *::after {
 .panels[data-expression="composition"][data-width] .manuscript {
   padding: 20px 0 0;
 }
-.panels[data-expression="composition"] .scene::after {
-  display: none;
-}
 .panels[data-expression="composition"] :is(.byline, .review h2) {
   padding-bottom: 12px;
   border-bottom: 2px solid currentColor;

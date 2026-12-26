@@ -1,9 +1,12 @@
 <script lang="ts">
+  import { choice, updateView } from "./view";
   import { onMount } from "svelte";
   import Coast from "./Coast.svelte";
   let title: HTMLHeadingElement;
-  let language = $state("en");
-  let width = $state(360);
+  let language = $state(choice("lang", ["en", "id"], "en"));
+  const limits = [260, 360, 560];
+  let width = $state(choice("limit", limits, 360));
+  $effect(() => updateView({ lang: language !== "en" && language, limit: width !== 360 && width }));
   let reviewed = $state([false, false, false]);
   const id = $derived(language === "id");
   const unit = $derived(id ? "jam" : "h");
@@ -46,7 +49,7 @@
     </div>
     <div class="scene"><Coast /></div>
   </div>
-  <div class="tools">
+  <div class="review-tools">
     <label>
       Example language<select bind:value={language}>
         <option value="en">English</option><option value="id">Bahasa Indonesia</option>
@@ -54,21 +57,21 @@
     </label>
     <label>
       Panel limit<select bind:value={width}>
-        {#each [260, 360, 560] as w}<option value={w}>{w} px</option>{/each}
+        {#each limits as w}<option value={w}>{w} px</option>{/each}
       </select>
     </label>
     <p role="status" lang={language}>
       {id ? `${count} dari 2 alasan diperiksa` : `${count} of 2 reasons checked`}{#if count === 2}
-        · {id ? "Menunggu persetujuan" : "Approval pending"}{/if}
+        <span>{id ? "Menunggu persetujuan" : "Approval pending"}</span>{/if}
     </p>
     <button onclick={() => (reviewed = [false, false, false])}>Reset checks</button>
   </div>
   <div class="panels" style:--limit={width + "px"}>
-    {#each ["A · Automatic from 9.11", "B · Under each shift"] as label, i}
+    {#each ["Automatic layout", "Under each shift"] as label, i}
       <section>
-        <h2>{label}</h2>
+        <h2><span>{i ? "B" : "A"}</span>{label}</h2>
         <article lang={language}>
-          <strong>Rina · 16–22 {id ? "Mei" : "May"}</strong>
+          <strong>Rina, 16–22 {id ? "Mei" : "May"}</strong>
           <h3>{id ? "Dua koreksi" : "Two corrections"}</h3>
           {#snippet note(index: number)}
             {@const row = shifts[index]!}
@@ -76,7 +79,8 @@
               <input type="checkbox" bind:checked={reviewed[index]} />
               <span>
                 <b>
-                  {row.day} · {row.after > row.before ? "+" : "−"}{Math.abs(row.after - row.before)}
+                  {row.day}
+                  {row.after > row.before ? "+" : "−"}{Math.abs(row.after - row.before)}
                   {unit}
                 </b>{row.reason}
               </span>
@@ -130,19 +134,19 @@
   .play-head p {
     max-width: 60ch;
   }
-  .tools,
+  .review-tools,
   .panels {
     display: flex;
     gap: 24px;
     flex-wrap: wrap;
   }
-  .tools {
-    align-items: center;
+  .review-tools {
+    align-items: end;
     border-block: 1px solid var(--line);
     padding: 16px 0;
     margin-bottom: 32px;
   }
-  .tools label {
+  .review-tools label {
     display: grid;
     gap: 8px;
     font-weight: 600;
@@ -166,8 +170,35 @@
     font-weight: 650;
     color: var(--pink);
   }
-  .tools p {
+  .review-tools p {
     margin-left: auto;
+    min-height: 44px;
+    line-height: 1.5;
+    padding-block: 10px;
+  }
+  .review-tools p span {
+    margin-inline-start: 8px;
+  }
+  h2 span {
+    margin-right: 12px;
+    color: var(--pink);
+  }
+  @media (max-width: 600px) {
+    .review-tools {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+    }
+    .review-tools label {
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr;
+    }
+    .review-tools p {
+      margin-left: 0;
+    }
+    select {
+      width: 100%;
+    }
   }
   .panels {
     justify-content: center;

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { moods, type Mood } from "./moods";
   import { palettes, readExample, writeExample } from "./settings";
+  import { leaveView } from "./view";
   import ButtonReference from "./ButtonReference.svelte";
   import Chapter from "./Chapter.svelte";
   import Reconcile from "./Reconcile.svelte";
@@ -59,7 +60,12 @@
       return hash;
   }
   let section = $state(currentSection());
+  // History traversal can fire only popstate when the query and hash both change.
+  let renderedHash = location.hash;
   function navigate() {
+    if (location.hash === renderedHash) return;
+    renderedHash = location.hash;
+    leaveView();
     referenceOpen = false;
     section = currentSection();
     if (!section) direction = currentDirection();
@@ -67,19 +73,18 @@
   }
   let direction = $state(currentDirection());
   const defaults = readExample(new URLSearchParams());
+  const appearance = readExample(new URL(location.href).searchParams);
   const inExample = (route: typeof section) =>
-    route === "excerpt" || route === "playground" || route === "project";
-  const initial = inExample(currentSection())
-    ? readExample(new URL(location.href).searchParams)
-    : defaults;
+    route === "motion" || route === "excerpt" || route === "playground" || route === "project";
+  const initial = inExample(currentSection()) ? appearance : defaults;
   let motion = $state(initial.motion);
   let height = $state(initial.height);
   let reader = $state(initial.reader);
   let passage = $state(initial.topic);
   let expanded = $state([initial.topic === 0 && initial.open, initial.topic === 1 && initial.open]);
   let reading = $state<BlessExpression>(initial.expression);
-  let mood = $state<Mood>(initial.mood);
-  let palette = $state(initial.palette);
+  let mood = $state<Mood>(appearance.mood);
+  let palette = $state(appearance.palette);
   const settings = $derived({
     topic: passage,
     open: expanded[passage],
@@ -96,12 +101,14 @@
   );
   $effect(() => {
     const url = new URL(location.href);
-    writeExample(url.searchParams, inExample(section) ? settings : defaults);
+    writeExample(url.searchParams, inExample(section) ? settings : { ...defaults, mood, palette });
+    if (!section && topic) url.searchParams.set("demo", "timesheet");
+    else url.searchParams.delete("demo");
     if (expression === "continuity") url.searchParams.delete("expression");
     else url.searchParams.set("expression", expression);
     if (url.href !== location.href) history.replaceState(history.state, "", url);
   });
-  let topic = $state(0);
+  let topic = $state(new URLSearchParams(location.search).get("demo") === "timesheet" ? 1 : 0);
   let steps = $state([0, 0]);
   let step = $derived(steps[topic]);
   let status = $derived(
@@ -141,7 +148,8 @@
   function choose(i: number) {
     section = undefined;
     direction = i;
-    history.replaceState(null, "", "#" + "abc"[i]);
+    renderedHash = "#" + "abc"[i];
+    history.replaceState(null, "", renderedHash);
     window.scrollTo(0, 0);
   }
   async function copy() {
@@ -154,8 +162,8 @@
   }
 </script>
 
-<svelte:window onhashchange={navigate} />
-<div class="page" data-study={direction}>
+<svelte:window onpopstate={navigate} onhashchange={navigate} />
+<div class="page" data-study={section ? undefined : direction}>
   {#if !section}
     <div class="compare" role="region" aria-label="Homepage direction">
       {#each studies as name, i}
@@ -226,11 +234,11 @@
       bind:expression={reading}
       bind:mood
       bind:palette
-    />{:else if section === "project"}<Project {settings} />{:else if section}<Catalog
-      {mood}
-      {section}
-      {docs}
-    />{/if}
+    />{:else if section === "project"}<Project {settings} />{:else if section}{#key section}<Catalog
+        {mood}
+        {section}
+        {docs}
+      />{/key}{/if}
   <main hidden={!!section}>
     <div class="opening">
       <div class="art"><Coast /></div>
@@ -257,7 +265,7 @@
               {#each blessExpressions as option}<option value={option}>{option}</option>{/each}
             </select>
           </label>
-          <small>Design preview · local simulation</small>
+          <small>Nothing leaves this preview.</small>
         </div>
         <BlessCard class="example">
           <div class="inside">
@@ -269,12 +277,12 @@
                   {choice}
                 </button>{/each}
             </div>
-            <h3>{topic ? "Week of 16 May · 23 hours" : "Chapter 4 · The last train"}</h3>
+            <h3>{topic ? "23 hours for the week of 16 May" : "Chapter 4, The last train"}</h3>
             <p aria-live="polite">
               {status}
             </p>
             <div class="demo-actions" bind:this={actions}>
-              <BlessButton color="accent" onclick={advance}>{action}</BlessButton>
+              <BlessButton variant="outline" color="accent" onclick={advance}>{action}</BlessButton>
               <button class="inspect" aria-haspopup="dialog" onclick={() => (referenceOpen = true)}>
                 <span aria-hidden="true">&lt;/&gt;</span> Inspect Button
               </button>

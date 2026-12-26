@@ -109,7 +109,7 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
   <a class="guide-link" href="#components">← Components</a>
   <div class="lesson-head">
     <div>
-      <div class="eyebrow"><i></i>Reading · BlessExcerpt</div>
+      <div class="eyebrow"><i></i>BlessExcerpt</div>
       <h1 tabindex="-1" bind:this={title}>Excerpt<em>.</em></h1>
       <p>Let readers sample a long passage, then choose how to finish it.</p>
     </div>
@@ -159,11 +159,11 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
           {#each example.paragraphs as paragraph}<p>{paragraph}</p>{/each}
         </div>
       </BlessExcerpt>
-      <p role="status">
+      <div role="status">
         <code>open = {expanded[topic]}</code>
         {expanded[topic] ? "The full passage stays on this page." : "The preview stays short."}
         {reader ? "The dialog has its own state." : "Reading stays on the page."}
-      </p>
+      </div>
     </section>
   </div>
   <section class="lesson-step">

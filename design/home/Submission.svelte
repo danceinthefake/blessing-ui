@@ -101,7 +101,7 @@
 </script>
 
 <div class="submission">
-  <strong>{indonesian ? "Rina · Pengajuan jam kerja" : "Rina · Timesheet submission"}</strong>
+  <strong>{indonesian ? "Pengajuan jam kerja Rina" : "Rina’s timesheet submission"}</strong>
   <h2>{indonesian ? "Apakah Bayu sudah menerimanya?" : "Did Bayu get it?"}</h2>
   {#if phase === "draft"}
     <label>
