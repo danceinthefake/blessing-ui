@@ -1,6 +1,6 @@
 // Run after the package build. Use the shipped barrel and copied blocks together.
 import { strict as assert } from "node:assert";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
@@ -47,7 +47,16 @@ try {
     existsSync(root + "../../apps/docs/blocks/" + slug + "/index.svelte"),
   );
   assert(blocks.length > 0);
+  for (const slug of deferred) assert(blocks.includes(slug), slug);
+  const registry = JSON.parse(readFileSync(root + "dist/blocks/blocks.json", "utf8"));
+  assert.deepEqual(registry.map(({ slug }) => slug).sort(), blocks.sort());
   for (const slug of blocks) {
+    const path = "blocks/" + slug + "/index.svelte";
+    assert.equal(
+      readFileSync(root + "dist/" + path, "utf8"),
+      readFileSync(root + "../../apps/docs/" + path, "utf8"),
+      "Rebuild " + slug,
+    );
     const { default: Block } = await server.ssrLoadModule("/dist/blocks/" + slug + "/index.svelte");
     for (const expression of expressions) {
       const { body } = render(Block, { props: { expression, expressionMotion: false } });
@@ -55,8 +64,12 @@ try {
         assert.equal(body.replace(/<!--.*?-->/gs, "").trim(), "", slug);
         continue;
       }
-      assert(body.includes('data-bless-expression="' + expression + '"'), slug);
-      assert(!body.includes('data-expression-motion="on"'), slug);
+      const tags = body.match(/<[^>]+ data-bless-expression="[^"]+"[^>]*>/g) ?? [];
+      assert(tags.length, slug);
+      for (const tag of tags) {
+        assert(tag.includes('data-bless-expression="' + expression + '"'), slug);
+        assert(tag.includes('data-expression-motion="off"'), slug);
+      }
       assert(!/\sexpression(motion)?=/i.test(body), slug);
     }
   }
@@ -93,7 +106,9 @@ async function checkDeferred(url) {
         });
         assert.equal(
           await page
-            .locator('[data-expression-motion="on"],[expression],[expressionmotion]')
+            .locator(
+              `[data-bless-expression]:not([data-bless-expression="${expression}"][data-expression-motion="off"]),[expression],[expressionmotion]`,
+            )
             .count(),
           0,
           slug,

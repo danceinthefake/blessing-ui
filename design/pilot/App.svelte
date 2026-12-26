@@ -4,6 +4,7 @@
   import { provideExpression } from "./context.ts";
   import States from "../../apps/docs/blocks/states/index.svelte";
   import BlessCard from "../../packages/svelte/src/components/BlessCard.svelte";
+  import Skyline from "./Skyline.svelte";
   import Records from "./Records.svelte";
   import Handoff from "./Handoff.svelte";
   import Correction from "./Correction.svelte";
@@ -40,6 +41,11 @@
   function returnToExample(event: SubmitEvent) {
     event.preventDefault();
     reference.close();
+    if (scenario === "block") {
+      const projects = document.querySelector<HTMLElement>(".block-demo .states__region");
+      (projects?.querySelector("button") ?? projects)?.focus();
+      return;
+    }
     if (scenario === "records") {
       const records = document.querySelector(".records");
       const target =
@@ -118,15 +124,16 @@
           expression={component}
           expressionMotion={override}
         >
-          <div class="editor">
-            <h2>{indonesian ? "Proyek yang hilang" : "Where did the projects go?"}</h2>
-            <p>
-              {indonesian
-                ? "Contoh dalam bahasa Inggris. Pilih Error, lalu Retry. Proyek Anda masih tersimpan."
-                : "The project list timed out. Choose Error, then Retry to check what survived."}
-            </p>
-          </div>
-          <States expression={section} />
+          {#snippet media()}
+            <div class="cover" lang={indonesian ? "id" : "en"}>
+              {#if art}<Skyline payroll={false} />{/if}
+              <div>
+                <p class="kicker">{indonesian ? "Simulasi" : "Simulation"}</p>
+                <h2>{indonesian ? "Proyek tim" : "Team projects"}</h2>
+              </div>
+            </div>
+          {/snippet}
+          <States expression={section} locale={indonesian ? "id" : "en"} />
         </BlessCard>
       </div>
       <div hidden={scenario !== "records"}>
@@ -172,8 +179,8 @@
       </label>
       <p class="reduced">System reduced motion is active.</p>
       <p class="tip">
-        {#if scenario === "block"}Set Section to Dialogue and Outer card to Composition. The
-          projects block keeps Dialogue through a retry.
+        {#if scenario === "block"}Reload the projects. Then choose Error and reload again. Switch to
+          Empty before the list returns. Which preview stays on screen?
         {:else if scenario === "records"}Sort by logged hours. Compare each shift with its plan,
           then select all three dates. Which day still needs a check?
         {:else if scenario === "handoff"}Open the editor menu with the arrow keys. Press Escape to

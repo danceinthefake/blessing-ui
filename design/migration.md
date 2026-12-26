@@ -80,8 +80,8 @@ A timeout leaves a team staring at an empty space. Did they lose their work? The
 
 | Moment | Lead and reason | Supporting decisions |
 | --- | --- | --- |
-| The list fails | Manuscript keeps the subject and the cause together. | Exchange explains that the work is safe. Threshold offers a retry. |
-| The reader retries | Threshold limits the request to loading projects. | Manuscript retains the region. Exchange announces loading and moves focus to the result. |
+| The list fails | Manuscript keeps the subject and the cause together. | Exchange reports the timeout and leaves the project count unknown. Threshold offers one reload. |
+| The reader retries | Threshold limits the request to loading projects. | Manuscript retains the region. Exchange announces the wait and the final count. Focus moves once when the retry begins. |
 | A newer choice interrupts | Exchange respects the latest request. | Threshold invalidates the outstanding attempt. Manuscript keeps the selected example visible. |
 
 **Belonging and voice** gives the reader the last word when the earlier response arrives late. **Possibility and commitment** asks for evidence before calling the account empty.
@@ -99,7 +99,7 @@ The [shared styles](../packages/core/src/styles/component-expressions.css) keep 
 
 MenuList belongs to DropdownMenu, OrgChartNode to OrgChart, QueryGroup to QueryBuilder and TreeItem to Tree. These four internal helpers use the enclosing presentation. The two private block parts in Course and Dashboard inherit their block context.
 
-The [block check](pilot/block-ssr.mjs) uses the built package to check initial rendering with each Expression and motion disabled. Health, Product, Profile and Station wait for client data. Check them after mounting in Chromium. The [interaction exercise](pilot/blocks.mjs) covers the States interruption and focus path. Individual visual review, screen reader testing and task testing across the rest of the library remain open.
+The [Phase 13.5 review](recovery.md) follows a project reload through all four Expressions. The [example check](pilot/inventory.mjs) exercises 439 documentation examples on the server and three in Chromium. The [block check](pilot/block-ssr.mjs) uses the built package to check initial rendering with each Expression and motion disabled. Health, Product, Profile and Station wait for client data. The check mounts those four in Chromium. The [interaction exercise](pilot/blocks.mjs) covers the States interruption and focus path. Individual visual review, screen reader testing and task testing across the rest of the library remain open.
 
 ## Set the Expression
 
@@ -185,7 +185,7 @@ Run `node design/migration.mjs --all` to list the sources by role. Use `--remain
 | 2 · Correct a value | Field, Input, Textarea, Select, Checkbox, Radio, RadioGroup, Switch, Form | [Phase 13.2 findings](forms.md) cover invalid edits, focus, selection, privacy and rechecking the hours. Spoken feedback and participant testing remain open. |
 | 3 · Work across boundaries | Dialogs, menus, navigation, and overlays | [Phase 13.3 findings](handoff.md) cover navigation, dismissal, focus return and the delivery receipt. Spoken feedback and participant testing remain open. |
 | 4 · Compare records | Tables, lists, charts, and other data views | [Phase 13.4 findings](records.md) cover five components in the browser and 43 through documentation renders. Other layouts and spoken feedback remain open. |
-| 5 · Complete the inventory | Remaining components, internal helpers, and blocks | Record direct support or the parent that supplies context. Document any remaining gaps. |
+| 5 · Complete the inventory | Remaining components, internal helpers, and blocks | [Phase 13.5 findings](recovery.md) trace six private helpers, check 442 examples and 48 built blocks, and follow one interrupted reload in the browser. Individual reviews remain open. |
 
 Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
 
@@ -198,11 +198,13 @@ pnpm --filter blessing-ui build
 pnpm lint:package
 node design/pilot/check.mjs
 node design/pilot/interaction.mjs
+node design/pilot/review.mjs
 node design/pilot/forms.mjs
 node design/pilot/navigation.mjs
 node design/pilot/records.mjs
 node design/pilot/records-ssr.mjs
 node design/migration.mjs --remaining
+node design/pilot/inventory.mjs
 node design/pilot/blocks.mjs
 node design/pilot/block-ssr.mjs
 ```

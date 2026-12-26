@@ -54,7 +54,7 @@ const examples = [
 const server = await start(0, "../../packages/svelte/src/index.ts");
 try {
   const { render } = await server.ssrLoadModule("svelte/server");
-  const { default: Fixture } = await server.ssrLoadModule("/RecordFixture.svelte");
+  const { default: Fixture } = await server.ssrLoadModule("/DemoFixture.svelte");
   for (const name of examples) {
     const demo = fileURLToPath(new URL(name + "Basic.svelte", demos));
     const { default: Demo } = await server.ssrLoadModule(demo);

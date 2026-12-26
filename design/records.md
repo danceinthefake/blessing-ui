@@ -61,3 +61,5 @@ Hover now outlines a bar at full opacity. Fading a fill that starts at 3.16:1 le
 Run `node design/pilot/records-ssr.mjs` for the [documentation check](pilot/records-ssr.mjs). All 42 examples inherited each Expression with motion off and kept the same text across 168 server renders. List and ListItem share an example, covering 43 components in [batch 4](migration.md#batch-4--find-the-extra-hour). Only the five in Records received this interactive review. Other chart layouts, spoken feedback, physical touch devices and other browser engines remain open.
 
 **Judgment.** Keep the table sortable, the chart chronological and the next question beside the selected total. Ask a reviewer to explain why the zero appeared and what still needs checking. Their answer will tell us whether the change of scope was clear.
+
+A zero can answer a question once the records arrive. In [the project list](recovery.md), the request times out. What can the team conclude while the list is missing?

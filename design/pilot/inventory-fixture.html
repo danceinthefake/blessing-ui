@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Browser examples · Blessing UI</title>
+  </head>
+  <body>
+    <main style="min-height: 200vh"></main>
+    <script type="module">
+      import { mount } from "svelte";
+      import Fixture from "./DemoFixture.svelte";
+      import AudioPlayer from "../../apps/docs/demos/AudioPlayerBasic.svelte";
+      import ReadingProgress from "../../apps/docs/demos/ReadingProgressBasic.svelte";
+      import ScrollTop from "../../apps/docs/demos/ScrollTopBasic.svelte";
+      import { expressions } from "./expression.ts";
+
+      for (const [name, Demo] of Object.entries({ AudioPlayer, ReadingProgress, ScrollTop })) {
+        for (const expression of expressions) {
+          const target = document.createElement("section");
+          target.dataset.example = name;
+          target.dataset.expected = expression;
+          document.querySelector("main").append(target);
+          mount(Fixture, { target, props: { Demo, expression } });
+        }
+      }
+      window.scrollTo(0, 400);
+    </script>
+  </body>
+</html>

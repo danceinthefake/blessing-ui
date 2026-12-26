@@ -61,10 +61,13 @@ The [records exercise](records.mjs) checks keyboard selection, sort direction, c
 
 ## Recover a project list
 
-1. Select **Block**, then **Error**. The English States example explains why the list is missing.
-2. Set **Section** to Dialogue and **Outer card** to Composition. Turn off the card cue.
-3. Select **Retry**. The list returns with three projects. Its controls retain Dialogue.
-4. Choose **Error** again. Select **Retry** and immediately choose **Empty**. The delayed response leaves the new choice alone.
+1. Select **Block**. The team’s project list timed out. How many projects are there? The message leaves that question open.
+2. Set **Section** to Dialogue and **Outer card** to Composition. Turn the card’s **Motion override** off.
+3. Activate **Reload projects** with Enter. The wait and the three project names share the same region. The block keeps Dialogue and its own motion setting.
+4. Choose **Error** and reload again. Move focus to a preview button while waiting. When the projects arrive, focus stays where you put it.
+5. Repeat the reload and choose **Empty** immediately. This time the empty preview stays on screen. Select **Loading** to inspect the placeholders for as long as you like.
+
+Under **Appearance**, switch the scene language to Indonesian and repeat with **Gagal**, **Muat ulang proyek** and **Kosong**. The [Phase 13.5 findings](../recovery.md) explain why the timeout and the empty result need separate messages.
 
 The studio uses the [copyable block](../../apps/docs/blocks/states/index.svelte) with a [source entry](block-api.ts) so it shares the pilot's context. The separate [package check](block-ssr.mjs) runs against the built distribution after `pnpm --filter blessing-ui build`.
 
@@ -105,6 +108,10 @@ node design/pilot/navigation.mjs
 node design/pilot/records.mjs
 node design/pilot/records-ssr.mjs
 node design/pilot/blocks.mjs
+node design/migration.mjs --remaining
+node design/pilot/inventory.mjs
+pnpm --filter blessing-ui build
+node design/pilot/block-ssr.mjs
 ```
 
 The [browser exercise](interaction.mjs) covers server HTML, hydration, focus return, keyboard activation, recovery, scope changes, and motion. It tests English and Indonesian scene content at 260 and 460 px. The studio controls stay in English.
