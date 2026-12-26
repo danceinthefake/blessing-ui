@@ -1,5 +1,6 @@
 <script lang="ts">
   import { moods, type Mood } from "./moods";
+  import { palettes, readExample, writeExample } from "./settings";
   import ButtonReference from "./ButtonReference.svelte";
   import Chapter from "./Chapter.svelte";
   import Reconcile from "./Reconcile.svelte";
@@ -21,7 +22,7 @@
     type BlessExpression,
   } from "../../packages/svelte/src/runes/useExpression.svelte";
   const studies = ["Opening credits", "Story panels", "Live studio"];
-  const palettes = ["Megumi", "Utaha", "Izumi", "Michiru", "Eriri", "Tomoya"];
+
   const docs = "https://danceinthefake.github.io/blessing-ui/";
   const choices = ["Chapter", "Timesheet"];
   function currentDirection() {
@@ -65,21 +66,37 @@
     window.scrollTo(0, 0);
   }
   let direction = $state(currentDirection());
-  let motion = $state(true);
-  let height = $state("9rem");
-  let reader = $state(true);
-  let passage = $state(0);
-  let expanded = $state([false, false]);
-  let reading = $state<BlessExpression>("continuity");
-  let mood = $state<Mood>("light");
-  let palette = $state("Megumi");
+  const defaults = readExample(new URLSearchParams());
+  const inExample = (route: typeof section) =>
+    route === "excerpt" || route === "playground" || route === "project";
+  const initial = inExample(currentSection())
+    ? readExample(new URL(location.href).searchParams)
+    : defaults;
+  let motion = $state(initial.motion);
+  let height = $state(initial.height);
+  let reader = $state(initial.reader);
+  let passage = $state(initial.topic);
+  let expanded = $state([initial.topic === 0 && initial.open, initial.topic === 1 && initial.open]);
+  let reading = $state<BlessExpression>(initial.expression);
+  let mood = $state<Mood>(initial.mood);
+  let palette = $state(initial.palette);
+  const settings = $derived({
+    topic: passage,
+    open: expanded[passage],
+    expression: reading,
+    mood,
+    palette,
+    reader,
+    motion,
+    height,
+  });
   const initialExpression = new URL(location.href).searchParams.get("expression");
   let expression = $state<BlessExpression>(
     blessExpressions.find((mode) => mode === initialExpression) ?? "continuity",
   );
   $effect(() => {
-    if (section !== "timesheet" && section !== "correction" && section !== "chapter") return;
     const url = new URL(location.href);
+    writeExample(url.searchParams, inExample(section) ? settings : defaults);
     if (expression === "continuity") url.searchParams.delete("expression");
     else url.searchParams.set("expression", expression);
     if (url.href !== location.href) history.replaceState(history.state, "", url);
@@ -194,6 +211,9 @@
     />{:else if section === "timesheet"}<Timesheet
       bind:application={expression}
     />{:else if section === "excerpt"}<ExcerptGuide
+      {motion}
+      {height}
+      {reader}
       bind:topic={passage}
       bind:expanded
       bind:expression={reading}
@@ -206,18 +226,11 @@
       bind:expression={reading}
       bind:mood
       bind:palette
-    />{:else if section === "project"}<Project
-      settings={{
-        topic: passage,
-        open: expanded[passage],
-        expression: reading,
-        mood,
-        palette,
-        reader,
-        motion,
-        height,
-      }}
-    />{:else if section}<Catalog {mood} {section} {docs} />{/if}
+    />{:else if section === "project"}<Project {settings} />{:else if section}<Catalog
+      {mood}
+      {section}
+      {docs}
+    />{/if}
   <main hidden={!!section}>
     <div class="opening">
       <div class="art"><Coast /></div>

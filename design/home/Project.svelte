@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { writeExample } from "./settings";
   import { moods } from "./moods";
   import { onMount } from "svelte";
   import type { Settings } from "./snippet";
@@ -8,6 +9,8 @@
   let title: HTMLHeadingElement;
   let busy = $state(false);
   let status = $state("");
+  let manualLink = $state("");
+  let copiedSettings = $state("");
   const example = $derived(examples[settings.topic]);
   const params = $derived(
     new URLSearchParams(
@@ -21,8 +24,25 @@
       document.title = "Blessing UI · Homepage studies";
     };
   });
+  async function copyLink() {
+    if (busy) return;
+    manualLink = "";
+    copiedSettings = params;
+    const url = new URL("#project", location.href);
+    url.search = "";
+    writeExample(url.searchParams, settings);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      status = "Link copied. Open it on this computer to return to these settings.";
+    } catch {
+      status = "Select and copy this local link manually.";
+      manualLink = url.href;
+    }
+  }
   async function download() {
     if (busy) return;
+    manualLink = "";
+    copiedSettings = "";
     const snapshot = params;
     busy = true;
     status = "Preparing your project…";
@@ -90,8 +110,21 @@
           <dd>{settings.reader ? "Enabled" : "Inline only"}</dd>
         </div>
       </dl>
-      <button class="primary" aria-disabled={busy} onclick={download}>Download starter ↓</button>
-      <p role="status">{status}</p>
+      <div class="project-actions">
+        <button class="primary" aria-disabled={busy} onclick={download}>Download starter ↓</button>
+        <button class="guide-link" aria-disabled={busy} onclick={copyLink}>
+          Copy example link
+        </button>
+      </div>
+      <p role="status">{!copiedSettings || copiedSettings === params ? status : ""}</p>
+      {#if manualLink && copiedSettings === params}
+        <input
+          aria-label="Local example link"
+          readonly
+          value={manualLink}
+          onclick={(event) => event.currentTarget.select()}
+        />
+      {/if}
     </section>
     <section class="run">
       <div class="eyebrow">01 / Unpack</div>
@@ -133,6 +166,27 @@ pnpm dev</code
   }
   .project .paper {
     padding: 28px;
+    background: var(--panel);
+  }
+  .scene::after {
+    content: none;
+  }
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    color: inherit;
+    background: var(--canvas);
+    border: 1px solid var(--secondary);
+    padding: 8px;
+  }
+  .paper [role="status"]:empty {
+    margin: 0;
   }
   h2 {
     font: normal clamp(2rem, 3vw, 3rem)/1.12 var(--serif);
@@ -150,7 +204,7 @@ pnpm dev</code
     margin: 12px 0;
   }
   dl {
-    margin: 24px 0;
+    margin: 16px 0;
   }
   dl div {
     display: flex;
@@ -178,6 +232,7 @@ pnpm dev</code
   @media (max-width: 800px) {
     .project .bench {
       grid-template-columns: 100%;
+      gap: 40px;
     }
     .project .paper {
       padding: 20px;

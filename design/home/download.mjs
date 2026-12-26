@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { expressions, heights, palettes } from "./settings.ts";
 import { snippet } from "./snippet.ts";
 import { moods } from "./moods.ts";
 import { examples } from "./passages.ts";
@@ -54,9 +55,9 @@ function parseSettings(params) {
   } = Object.fromEntries(params);
   if (!Object.hasOwn(moods, mood)) return;
   if (!examples.some((_, i) => String(i) === topic)) return;
-  if (!["continuity", "composition", "dialogue", "narration"].includes(expression)) return;
-  if (!["Megumi", "Utaha", "Izumi", "Michiru", "Eriri", "Tomoya"].includes(palette)) return;
-  if (!["7rem", "9rem", "11rem"].includes(height)) return;
+  if (!expressions.includes(expression)) return;
+  if (!palettes.includes(palette)) return;
+  if (!heights.includes(height)) return;
   if (![reader, motion, open].every((v) => v === "true" || v === "false")) return;
   return {
     topic: Number(topic),

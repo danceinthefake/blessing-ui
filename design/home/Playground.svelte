@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { heights } from "./settings";
   import { snippet } from "./snippet";
   import { onMount } from "svelte";
   import BlessExcerpt from "../../packages/svelte/src/components/BlessExcerpt.svelte";
@@ -153,7 +154,7 @@
       <a class="guide-link" href="#surfaces">Compare card and table layouts →</a>
       <label>
         Preview height<select bind:value={height}>
-          {#each ["7rem", "9rem", "11rem"] as value}<option>{value}</option>{/each}
+          {#each heights as value}<option>{value}</option>{/each}
         </select>
       </label>
       <label>

@@ -10,10 +10,20 @@
   import "./excerpt.css";
   import { examples } from "./passages";
   let {
+    motion,
+    height,
+    reader,
     topic = $bindable(),
     expanded = $bindable(),
     expression = $bindable(),
-  }: { topic: number; expanded: boolean[]; expression: BlessExpression } = $props();
+  }: {
+    motion: boolean;
+    height: string;
+    reader: boolean;
+    topic: number;
+    expanded: boolean[];
+    expression: BlessExpression;
+  } = $props();
   const fields = [
     [
       "maxHeight",
@@ -62,20 +72,21 @@
     `<script lang="ts">
   import { BlessExcerpt } from "blessing-ui";
 
-  let open = $state(false);
+  let open = $state(${expanded[topic]});
 </` +
       `script>
 
 <BlessExcerpt
   title="${example.title}"
   subtitle="${example.subtitle}"
-  maxHeight="9rem"
+  maxHeight="${height}"
+  reader={${reader}}
   bind:open
 >
 ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
 </BlessExcerpt>`,
   );
-  provideExpression(() => ({ expression }));
+  provideExpression(() => ({ expression, expressionMotion: motion }));
   onMount(() => {
     document.title = "Excerpt · Blessing UI";
     title.focus({ preventScroll: true });
@@ -84,11 +95,12 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
     };
   });
   async function copy() {
+    const snapshot = code;
     try {
-      await navigator.clipboard.writeText(code);
-      copied = "Copied";
+      await navigator.clipboard.writeText(snapshot);
+      copied = snapshot;
     } catch {
-      copied = "Select the code below to copy it.";
+      copied = "failed";
     }
   }
 </script>
@@ -120,7 +132,13 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
       </div>
       <p>{example.prompt}</p>
       <p>
-        Try <strong>Expand full</strong>, then <strong>Open reader</strong>. Press Escape to return.
+        {#if reader}
+          {#if !expanded[topic]}Choose <strong>Expand full</strong>.{/if}
+          Try <strong>Open reader</strong>. Press Escape to return.
+        {:else}
+          Choose <strong>{expanded[topic] ? "Collapse" : "Expand full"}</strong> to change how much you
+          see. Enable the focused reader in the playground to try the dialog.
+        {/if}
       </p>
       <label>
         Expression<select bind:value={expression}>
@@ -133,7 +151,8 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
       <BlessExcerpt
         title={example.title}
         subtitle={example.subtitle}
-        maxHeight="9rem"
+        maxHeight={height}
+        {reader}
         bind:open={expanded[topic]}
       >
         <div class="passage">
@@ -142,8 +161,8 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
       </BlessExcerpt>
       <p role="status">
         <code>open = {expanded[topic]}</code>
-        {expanded[topic] ? "The full passage stays on this page." : "The preview stays short."} The dialog
-        has its own state.
+        {expanded[topic] ? "The full passage stays on this page." : "The preview stays short."}
+        {reader ? "The dialog has its own state." : "Reading stays on the page."}
       </p>
     </section>
   </div>
@@ -160,14 +179,14 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
         second copy of the content, so avoid forms and duplicate IDs inside it.
       </p>
       <p class="note">
-        The example uses the default reader. Expression controls are part of the design preview and
-        are omitted from the snippet.
+        This snippet works with 0.16.0. For the Expression and animation settings, copy the
+        development example in the playground.
       </p>
     </div>
     <div class="source">
       <div>
         <span>Example.svelte</span><button onclick={copy} aria-live="polite">
-          {copied || "Copy code"}
+          {copied === code ? "Copied" : copied === "failed" ? "Copy manually" : "Copy code"}
         </button>
       </div>
       <pre><code>{code}</code></pre>

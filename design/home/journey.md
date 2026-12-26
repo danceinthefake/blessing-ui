@@ -19,7 +19,7 @@ node design/home/serve.mjs
 4. Follow **Build this app**. Compare the settings with the passage you just read. Download the starter, extract it and open the resulting reading-list directory.
 5. Run `pnpm install` followed by `pnpm dev`. Visit the address Vite prints. Collapse the handover, open its reader, press Escape and mark it as read.
 
-The [project page](http://127.0.0.1:4291/#project) also works directly. A fresh visit starts with the chapter and Megumi. Current choices live in the tab until reload. The downloaded project preserves the settings from the moment the download started.
+The [project page](http://127.0.0.1:4291/#project) also works directly. A fresh visit starts with the chapter and Megumi. As of [9.15](return.md), the link restores the selected passage and settings after reload. The downloaded project preserves the settings from the moment the download started.
 
 ## Judgment
 
@@ -33,6 +33,6 @@ All four Expressions use the same source generator. The palette belongs to the d
 
 ## Proof and limits
 
-Run `node design/home/journey.mjs` after the package build. The test interrupts one browser download, retries, extracts the actual archive into a temporary directory and compares Excerpt.svelte byte for byte with the clipboard. It installs the dependencies, builds the app, opens its production preview and checks the palette, Expression, motion, height, reader and reversible reading status. It scans the project page and the running application at 320, 820 and 1280 px.
+Run `node design/home/journey.mjs` after the package build. For each example the test interrupts a browser download, retries, extracts the actual archive into a temporary directory and compares Excerpt.svelte byte for byte with the clipboard. It installs the dependencies, builds the app, opens its production preview and checks the palette, Expression, motion, height, reader and reversible reading status. It scans the project page and the running application at 320, 820 and 1280 px.
 
-This is one end-to-end path with one component. The [playground checks](playground.md) cover the other palette and Expression combinations. Packaging runs on the local Vite server. It uses the most recent local Svelte build, so rebuild after package changes. No archive is checked into the repository.
+The original check covered the handover. [Experiment 9.15](return.md) adds the chapter and interruptions to both paths. The [playground checks](playground.md) cover the other palette and Expression combinations. Packaging runs on the local Vite server. It uses the most recent local Svelte build, so rebuild after package changes. No archive is checked into the repository.

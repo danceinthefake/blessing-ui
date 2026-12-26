@@ -11,7 +11,7 @@ Run `node design/home/serve.mjs`. Open the [Excerpt guide](http://127.0.0.1:4291
 3. Disable the focused reader. Inline expansion still works. Copy the example and check the initial value of `open`.
 4. Choose Chapter. The two passages remember their expansion states separately. Reset settings restores Continuity, Megumi, animation, 9rem and the reader.
 
-The guide and playground share the selected example, expansion states, palette and Expression in memory. The guide keeps the original lesson's height, motion and reader defaults. Playground settings survive a round trip to the guide. Reloading clears them.
+As of [9.15](return.md), the guide and playground share the active example and settings through the URL. Reloading restores the selected passage and its expansion. The other passage’s expansion stays in memory until reload.
 
 ## Design judgment
 

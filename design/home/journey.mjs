@@ -19,42 +19,40 @@ const errors = [];
 const button = (name) => page.getByRole("button", { name, exact: true });
 const follow = (name) => page.getByRole("link", { name }).click();
 
+const journeys = [
+  {
+    name: "Shift handover",
+    title: "Friday handover",
+    text: /Rina will call/,
+    expression: "narration",
+    mood: "dark",
+    palette: "Izumi",
+    height: "7rem",
+    open: true,
+    motion: false,
+    reader: true,
+  },
+  {
+    name: "Chapter",
+    title: "The last train",
+    text: /send him off/,
+    expression: "composition",
+    mood: "golden",
+    palette: "Megumi",
+    height: "9rem",
+    open: false,
+    motion: true,
+    reader: false,
+  },
+];
+
 try {
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(6000);
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(server.resolvedUrls.local[0]);
-  await follow("Get started");
-  await follow("Try the Excerpt guide");
-  await button("Shift handover").click();
-  await button("Expand full").click();
-  await follow("Customize in playground");
-  await page.locator(".modes button").nth(3).click();
-  await button("Izumi").click();
-  await page.getByLabel("Mood").selectOption("dark");
-  await page.getByRole("switch", { name: "Expression animation" }).click();
-  await page.getByLabel("Preview height").selectOption("7rem");
-  await button("Copy code").click();
-  await button("Copied").waitFor();
-  const copy = await page.evaluate(() => navigator.clipboard.readText());
-  await follow("Build this app");
-  await page.locator(".project").waitFor();
-  await checkLayouts();
-  const download = button("Download starter ↓");
-  await page.route("**/reading-list.tar.gz?*", (route) => route.abort(), { times: 1 });
-  await download.click();
-  await page.getByText(/Retry the download/).waitFor();
-  const pending = page.waitForEvent("download", { timeout: 15000 });
-  await download.press("Enter");
-  const file = await pending;
-  const archive = join(temp, "starter.tgz");
-  await file.saveAs(archive);
-  execFileSync("tar", ["xzf", archive, "-C", temp]);
-  const root = join(temp, "reading-list");
-  assert.equal(await readFile(join(root, "Excerpt.svelte"), "utf8"), copy);
-  await checkProject(root);
+  for (const sample of journeys) await runJourney(sample);
   assert.deepEqual(errors, []);
   console.log(
-    "Passed homepage to installed app, interrupted download, exact code, expansion, reader, read status and 6 axe scans",
+    "Both journeys passed reload, link, retry, exact code, installed app, read status and 12 axe scans",
   );
 } finally {
   await browser.close();
@@ -62,7 +60,68 @@ try {
   await rm(temp, { recursive: true, force: true });
 }
 
-async function checkProject(root) {
+async function runJourney(sample) {
+  await page.goto(server.resolvedUrls.local[0] + "#b");
+  await follow("Get started");
+  await follow("Try the Excerpt guide");
+  await button(sample.name).click();
+  if (sample.open) await button("Expand full").click();
+  await page.locator(".brief select").selectOption(sample.expression);
+  await page.reload();
+  await button(sample.open ? "Collapse" : "Expand full").waitFor();
+  assert.equal(await page.locator(".brief select").inputValue(), sample.expression);
+  assert.equal(await button(sample.name).getAttribute("aria-pressed"), "true");
+  await follow("Customize in playground");
+  assert.equal(await button(sample.expression).getAttribute("aria-pressed"), "true");
+  await button(sample.palette).click();
+  await page.getByLabel("Mood").selectOption(sample.mood);
+  if (!sample.motion) await page.getByRole("switch", { name: "Expression animation" }).click();
+  if (!sample.reader) await page.getByRole("switch", { name: "Offer focused reader" }).click();
+  await page.getByLabel("Preview height").selectOption(sample.height);
+  await button("Copy code").click();
+  await button("Copied").waitFor();
+  const copy = await page.evaluate(() => navigator.clipboard.readText());
+  await page.reload();
+  assert.equal(await page.locator(".output code").textContent(), copy);
+  await follow("Build this app");
+  await page.locator(".project").waitFor();
+  await page.goBack();
+  assert.equal(await page.locator(".output code").textContent(), copy);
+  await page.goForward();
+  const project = page.locator(".project .paper");
+  await project.waitFor();
+  const summary = await project.innerText();
+  await page.reload();
+  assert.equal(await project.innerText(), summary);
+  await button("Copy example link").press("Enter");
+  await page.getByText(/Link copied/).waitFor();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  await page.goto("about:blank");
+  await page.goto(link);
+  assert.equal(await project.innerText(), summary);
+  assert.equal(await project.locator("h2").innerText(), sample.title);
+  await checkLayouts();
+  const root = await downloadStarter();
+  assert.equal(await readFile(join(root, "Excerpt.svelte"), "utf8"), copy);
+  await checkProject(root, sample);
+}
+
+async function downloadStarter() {
+  const destination = await mkdtemp(join(temp, "example-"));
+  const download = button("Download starter ↓");
+  await page.route("**/reading-list.tar.gz?*", (route) => route.abort(), { times: 1 });
+  await download.click();
+  await page.getByText(/Retry the download/).waitFor();
+  const pending = page.waitForEvent("download", { timeout: 15000 });
+  await download.press("Enter");
+  const file = await pending;
+  const archive = join(destination, "starter.tgz");
+  await file.saveAs(archive);
+  execFileSync("tar", ["xzf", archive, "-C", destination]);
+  return join(destination, "reading-list");
+}
+
+async function checkProject(root, sample) {
   for (const command of ["install", "build"])
     execFileSync("pnpm", ["--dir", root, command], { stdio: "inherit" });
   const require = createRequire(join(root, "package.json"));
@@ -70,22 +129,33 @@ async function checkProject(root) {
   const app = await preview({ root, configFile: false, preview: { host: "127.0.0.1", port: 0 } });
   try {
     await page.goto(app.resolvedUrls.local[0]);
-    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    assert.equal(await page.locator("html").getAttribute("data-theme"), sample.mood);
     const excerpt = page.locator(".bless-excerpt");
-    assert.equal(await excerpt.getAttribute("data-bless-expression"), "narration");
-    assert.equal(await excerpt.getAttribute("data-expression-motion"), "off");
-    assert.equal(await page.locator("html").getAttribute("data-palette"), "izumi");
-    assert.match(await excerpt.innerText(), /Rina will call/);
+    assert.equal(await excerpt.getAttribute("data-bless-expression"), sample.expression);
+    assert.equal(
+      await excerpt.getAttribute("data-expression-motion"),
+      sample.motion ? "on" : "off",
+    );
+    assert.equal(
+      await page.locator("html").getAttribute("data-palette"),
+      sample.palette.toLowerCase(),
+    );
+    await button(sample.open ? "Collapse" : "Expand full").waitFor();
+    if (!sample.open) await button("Expand full").click();
+    assert.match(await excerpt.innerText(), sample.text);
     await button("Collapse").click();
     assert.equal(
       await page
         .locator(".bless-excerpt__viewport")
         .evaluate((el) => getComputedStyle(el).maxHeight),
-      "112px",
+      parseInt(sample.height, 10) * 16 + "px",
     );
-    await button("Open reader").click();
-    await page.getByRole("dialog").waitFor();
-    await page.keyboard.press("Escape");
+    assert.equal(await button("Open reader").count(), Number(sample.reader));
+    if (sample.reader) {
+      await button("Open reader").click();
+      await page.getByRole("dialog").waitFor();
+      await page.keyboard.press("Escape");
+    }
     await button("Mark as read").click();
     await page.getByText("Read this session").waitFor();
     await button("Mark as unread").click();
