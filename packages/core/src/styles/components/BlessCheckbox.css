@@ -86,3 +86,13 @@
   font-size: var(--bless-text-xs);
   color: var(--bless-color-text-muted);
 }
+
+@media (forced-colors: active) {
+  .bless-checkbox__check {
+    stroke: CanvasText;
+  }
+  .bless-checkbox__mixed {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

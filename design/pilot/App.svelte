@@ -40,6 +40,17 @@
   function returnToExample(event: SubmitEvent) {
     event.preventDefault();
     reference.close();
+    if (scenario === "records") {
+      const records = document.querySelector(".records");
+      const target =
+        records?.querySelector<HTMLInputElement>("tr[aria-selected=true] input") ??
+        records?.querySelector<HTMLButtonElement>(
+          "th:is([aria-sort=ascending], [aria-sort=descending]) button",
+        ) ??
+        records?.querySelector<HTMLButtonElement>("th[data-key=actual] button");
+      target?.focus();
+      return;
+    }
     document
       .querySelector<HTMLButtonElement>(
         ".stage > :not([hidden]) :is(.reply .primary, .handoff [role=tab][aria-selected=true])",
@@ -163,8 +174,8 @@
       <p class="tip">
         {#if scenario === "block"}Set Section to Dialogue and Outer card to Composition. The
           projects block keeps Dialogue through a retry.
-        {:else if scenario === "records"}Sort the logged hours and select the longest shift. Change
-          the chart Expression. The days stay in date order.
+        {:else if scenario === "records"}Sort by logged hours. Compare each shift with its plan,
+          then select all three dates. Which day still needs a check?
         {:else if scenario === "handoff"}Open the editor menu with the arrow keys. Press Escape to
           return. Try a different Expression for the preview dialog.
         {:else if scenario === "correction"}Try previewing 25 hours. Change the Expression while the

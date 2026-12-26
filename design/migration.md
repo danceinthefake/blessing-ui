@@ -72,7 +72,7 @@ Rina logged 23 hours against a 22-hour schedule. The [Records scenario](pilot/Re
 
 **Judgment.** Keep the Expression at the edges of the comparison. Continuity preserves the familiar grid. Composition frames groups. Dialogue marks the leading edge and emphasizes prompts. Narration uses the reading face and a closing rule. The [shared styles](../packages/core/src/styles/data-expressions.css) give each view its own optional cue. The cues leave the scale, series colors, and row order alone.
 
-The first 260 px preview hid the logged value behind horizontal scrolling. The studio now wraps the headers and reserves space for selection. The [browser exercise](pilot/records.mjs) checks the table fits, the focused day survives a style change, and the chart retains the original dates and units. It covers DataTable, Stat, List, ListItem and BarChart together. Component tests check the Expression props on all 43 additions. Other chart geometries and assistive technology still need individual review.
+The first 260 px preview hid the logged value behind horizontal scrolling. The studio now wraps the headers and reserves space for selection. The [browser exercise](pilot/records.mjs) checks the table fits, the focused day survives a style change, and the chart retains the original dates and units. It covers DataTable, Stat, List, ListItem and BarChart together. Component tests check the Expression props on all 43 additions. The [Phase 13.4 review](records.md) adds focus return, touch selection, contrast and a server render of 42 documentation examples. Other chart geometries and assistive technology still need individual review.
 
 ## Batch 5 · Recover a project list
 
@@ -184,7 +184,7 @@ Run `node design/migration.mjs --all` to list the sources by role. Use `--remain
 | 1 · Review a change | Card, Button, Alert | [Phase 13.1 findings](review.md) cover saving, delivery and recovery in both stories. Spoken feedback and participant testing remain open. |
 | 2 · Correct a value | Field, Input, Textarea, Select, Checkbox, Radio, RadioGroup, Switch, Form | [Phase 13.2 findings](forms.md) cover invalid edits, focus, selection, privacy and rechecking the hours. Spoken feedback and participant testing remain open. |
 | 3 · Work across boundaries | Dialogs, menus, navigation, and overlays | [Phase 13.3 findings](handoff.md) cover navigation, dismissal, focus return and the delivery receipt. Spoken feedback and participant testing remain open. |
-| 4 · Compare records | Tables, lists, charts, and other data views | Keep units, labels, selection, and reading order at narrow widths. |
+| 4 · Compare records | Tables, lists, charts, and other data views | [Phase 13.4 findings](records.md) cover five components in the browser and 43 through documentation renders. Other layouts and spoken feedback remain open. |
 | 5 · Complete the inventory | Remaining components, internal helpers, and blocks | Record direct support or the parent that supplies context. Document any remaining gaps. |
 
 Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
@@ -201,6 +201,7 @@ node design/pilot/interaction.mjs
 node design/pilot/forms.mjs
 node design/pilot/navigation.mjs
 node design/pilot/records.mjs
+node design/pilot/records-ssr.mjs
 node design/migration.mjs --remaining
 node design/pilot/blocks.mjs
 node design/pilot/block-ssr.mjs

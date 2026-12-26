@@ -796,8 +796,33 @@ article[data-bless-expression="dialogue"] .hours {
 .records .bless-datatable {
   grid-template-columns: minmax(0, 1fr);
 }
-.records .bless-datatable__toolbar:empty {
+.records .comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: center;
+  gap: var(--bless-space-6);
+}
+.records .bless-list {
+  display: grid;
+  gap: var(--bless-space-3);
+  padding-block: var(--bless-space-3);
+}
+.records .bless-list-item__row {
+  padding-block: 0;
+  display: grid;
+}
+.records .bless-dash {
   display: none;
+}
+.records .bless-list-item__meta {
+  white-space: normal;
+}
+.records .bless-datatable[data-bless-expression="composition"] .bless-table__caption,
+.records .bless-datatable[data-bless-expression="dialogue"] .bless-table__caption {
+  padding: var(--bless-space-2) var(--bless-space-3);
+}
+.records .bless-datatable__row > .bless-table__cell {
+  padding-block: var(--bless-space-1);
 }
 .records h3 {
   font-size: 1rem;

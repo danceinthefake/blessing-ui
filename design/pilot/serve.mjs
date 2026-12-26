@@ -7,7 +7,7 @@ const { svelte } = await import(
   pathToFileURL(workspace.resolve("@sveltejs/vite-plugin-svelte")).href
 );
 
-export async function start(port = 0) {
+export async function start(port = 0, api = "./block-api.ts") {
   const server = await createServer({
     configFile: false,
     root: import.meta.dirname,
@@ -16,7 +16,7 @@ export async function start(port = 0) {
       alias: [
         {
           find: /^blessing-ui$/,
-          replacement: fileURLToPath(new URL("./block-api.ts", import.meta.url)),
+          replacement: fileURLToPath(new URL(api, import.meta.url)),
         },
       ],
     },

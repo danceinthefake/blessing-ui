@@ -51,7 +51,11 @@ The [navigation exercise](navigation.mjs) changes the Expression programmaticall
 1. Open **Records**. Activate **Logged (h)** twice to bring the longest shift to the top.
 2. Select **17 May**. Read the difference of **+1 h** and the request to check with Rina.
 3. Change **Section** to Composition and **Chart** to Dialogue. The selected day stays first in the table and second in the chart.
-4. Select **18 May** too. That shift matches its schedule, so the difference stays at one hour. Clear both days to return to the unanswered question.
+4. Choose **Select all dates**. The total changes to 23 hours against 22 planned. The request to check 17 May stays first.
+5. Clear **17 May**. The two remaining shifts match their plan of 14 hours. The difference falls to **0 h**. The chart still shows all three shifts.
+6. Select all dates again, then clear all. The comparison prompt returns.
+
+Read the [Phase 13.4 findings](../records.md) for the contrast results and why selection changes only the comparison.
 
 The [records exercise](records.mjs) checks keyboard selection, sort direction, chart units, independent motion and the narrow layout in English and Indonesian.
 
@@ -99,6 +103,7 @@ node design/pilot/review.mjs
 node design/pilot/forms.mjs
 node design/pilot/navigation.mjs
 node design/pilot/records.mjs
+node design/pilot/records-ssr.mjs
 node design/pilot/blocks.mjs
 ```
 

@@ -32,7 +32,17 @@
   const unit = $derived(id ? "jam" : "h");
   const actual = $derived(id ? "Aktual" : "Logged");
   const date = $derived(id ? "Tgl" : "Day");
-  const extra = $derived(selected.reduce((sum, row) => sum + row.actual - row.plan, 0));
+  const planned = $derived(selected.reduce((sum, row) => sum + row.plan, 0));
+  const logged = $derived(selected.reduce((sum, row) => sum + row.actual, 0));
+  const extra = $derived(logged - planned);
+  const exceptions = $derived(selected.filter((row) => row.actual !== row.plan));
+  const matches = $derived(selected.filter((row) => row.actual === row.plan));
+  const month = $derived(id ? " Mei" : " May");
+  const count = $derived(
+    id
+      ? selected.length + " tanggal dipilih"
+      : selected.length + (selected.length === 1 ? " day selected" : " days selected"),
+  );
 </script>
 
 <BlessCard as="article" class="records" lang={id ? "id" : "en"}>
@@ -40,7 +50,7 @@
     <div class="cover">
       {#if art}<Skyline payroll />{/if}
       <div>
-        <p class="kicker">{id ? "16–18 Mei · Simulasi" : "16–18 May · Simulation"}</p>
+        <p class="kicker">{id ? "Simulasi" : "Simulation"}</p>
         <h2>{id ? "Satu jam tambahan" : "One extra hour"}</h2>
       </div>
     </div>
@@ -48,8 +58,8 @@
   <div class="editor">
     <p>
       {id
-        ? "Rina mencatat 23 jam untuk jadwal 22 jam. Pilih tanggal yang perlu diperiksa."
-        : "Rina logged 23 hours against a 22-hour schedule. Select the day that needs checking."}
+        ? "Rina mencatat 23 jam untuk jadwal 22 jam. Tanggal berapa yang perlu diperiksa?"
+        : "Rina logged 23 hours against a 22-hour schedule. Which day needs checking?"}
     </p>
     <BlessDataTable
       {rows}
@@ -62,32 +72,44 @@
       selectable
       columnMenu={false}
       footer={false}
-      caption={id ? "Jam kerja bulan Mei" : "May timesheet"}
+      caption={id ? "Jam kerja 16–18 Mei" : "Hours for 16–18 May"}
       labels={{
         selectRow: (day) => (id ? "Pilih " + day + " Mei" : "Select " + day + " May"),
         selectPage: id ? "Pilih semua tanggal" : "Select all dates",
       }}
       onselected={(selection) => (selected = selection)}
     />
-    <div role="status">
-      <BlessStat
-        label={id ? "Selisih untuk tanggal terpilih" : "Difference for selected days"}
-        value={selected.length ? (extra > 0 ? "+" : "") + extra + " " + unit : "—"}
-      />
+    <div class="comparison" role="status" aria-atomic="true">
       {#if selected.length}
-        <BlessList>
-          {#each selected as row (row.day)}
-            <BlessListItem meta={row.day + (id ? " Mei" : " May")}>
-              {row.actual === row.plan
-                ? id
-                  ? "Sesuai jadwal."
-                  : "Matches the schedule."
-                : id
-                  ? "Konfirmasikan satu jam tambahan dengan Rina sebelum menyetujui."
-                  : "Check the extra hour with Rina before approval."}
+        <BlessStat label={count} value={(extra > 0 ? "+" : "") + extra + " " + unit}>
+          {#snippet hint()}
+            {id
+              ? `${logged} jam tercatat dari ${planned} jam terjadwal.`
+              : `${logged} h logged against ${planned} h planned.`}
+          {/snippet}
+        </BlessStat>
+        <BlessList divided={false}>
+          {#each exceptions as row (row.day)}
+            <BlessListItem meta={row.day + month}>
+              {id
+                ? "Tanyakan jam tambahan kepada Rina sebelum menyetujui."
+                : "Check the extra hour with Rina before approval."}
             </BlessListItem>
           {/each}
+          {#if matches.length}
+            <BlessListItem
+              meta={matches.map((row) => row.day).join(id ? " dan " : " and ") + month}
+            >
+              {id ? "Sesuai jadwal." : "On schedule."}
+            </BlessListItem>
+          {/if}
         </BlessList>
+      {:else}
+        <p>
+          {id
+            ? "Pilih tanggal untuk membandingkan jam kerja dengan jadwal."
+            : "Select dates to compare logged hours with the schedule."}
+        </p>
       {/if}
     </div>
     <div>

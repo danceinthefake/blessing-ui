@@ -43,12 +43,34 @@ try {
   const chart = page.locator(".records .bless-barchart");
   const header = table.locator('th[data-key="actual"]');
   const day = page.getByRole("checkbox", { name: "Select 17 May" });
+  const all = table.getByRole("checkbox", { name: "Select all dates" });
+  const status = page.locator(".records [role=status]");
+  const sort = header.locator("button");
+  const back = async (target) => {
+    await button("Pilot API reference").click();
+    await button("Back to example").click();
+    await focused(target);
+  };
   const cue = () => chart.evaluate((el) => getComputedStyle(el, "::after").animationName);
-  await header.locator("button").focus();
+  await back(sort);
+  const columnPositions = () =>
+    table.locator("thead th").evaluateAll((cells) => cells.map((cell) => cell.offsetLeft));
+  const originalPositions = await columnPositions();
+  assert.match(await status.innerText(), /Select dates/);
+  assert.equal(await status.getByRole("list").count(), 0);
   await press("Enter");
+  assert.equal(await header.getAttribute("aria-sort"), "ascending");
+  assert.deepEqual(await table.locator("tbody th").allTextContents(), ["18", "16", "17"]);
+  const plan = table.locator('th[data-key="plan"] button');
+  await plan.press("Enter");
+  await back(plan);
+  await sort.press("Enter");
   await press("Enter");
+  assert.deepEqual(await columnPositions(), originalPositions);
   await day.focus();
   await press("Space");
+  await back(day);
+  assert(await all.evaluate((el) => el.indeterminate));
   const cues = ["bless-follow", "bless-frame", "bless-answer", "bless-read"];
   for (const [i, name] of expressions.entries()) {
     await choose(name);
@@ -58,9 +80,72 @@ try {
     assert.deepEqual(await table.locator("tbody th").allTextContents(), ["17", "16", "18"]);
     assert.deepEqual(await chart.locator("tbody th").allTextContents(), ["16", "17", "18"]);
     assert.deepEqual(await chart.locator("tbody td").allTextContents(), ["8 h", "9 h", "6 h"]);
-    assert.match(await page.locator(".records [role=status]").innerText(), /\+1 h/);
+    assert.match(
+      await status.innerText(),
+      /1 day selected[\s\S]*\+1 h[\s\S]*9 h logged against 8 h planned/,
+    );
+    assert.match(await status.innerText(), /17 May[\s\S]*Rina before approval/);
+    await checkTargets(table, 32);
+    await all.press("Space");
+    assert(await all.isChecked());
+    assert.match(
+      await status.innerText(),
+      /3 days selected[\s\S]*23 h logged against 22 h planned/,
+    );
+    assert.deepEqual(
+      await status
+        .locator(".bless-list-item__meta")
+        .allInnerTexts()
+        .then((labels) => labels.map((label) => label.trim())),
+      ["17 May", "16 and 18 May"],
+    );
+    await day.press("Space");
+    assert.match(
+      await status.innerText(),
+      /2 days selected[\s\S]*0 h[\s\S]*14 h logged against 14 h planned/,
+    );
+    assert.doesNotMatch(await status.innerText(), /Rina/);
+    await all.press("Space");
+    await all.press("Space");
+    assert.match(await status.innerText(), /Select dates/);
+    assert(!(await all.evaluate((el) => el.checked || el.indeterminate)));
+    await day.press("Space");
+    await sort.press("Enter");
+    assert(await day.isChecked());
+    assert.equal(await table.locator("tbody tr").last().getAttribute("aria-selected"), "true");
+    await sort.press("Enter");
+    await day.focus();
+    assert(
+      await chart
+        .locator(".bless-plot__mark")
+        .evaluateAll(
+          (marks) =>
+            marks.length === 3 &&
+            marks.every((mark) => getComputedStyle(mark).animationName === "none"),
+        ),
+    );
     assert.equal(await cue(), cues[i]);
   }
+  const bar = chart.locator(".bless-plot__mark").nth(1);
+  await bar.hover();
+  assert.equal(await bar.evaluate((el) => getComputedStyle(el).opacity), "1");
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.waitForFunction(() => matchMedia("(forced-colors: active)").matches);
+  for (const [scope, selector, paint] of [
+    ["thead", ".bless-checkbox__mixed", "backgroundColor"],
+    ["tr[aria-selected=true]", ".bless-checkbox__check", "stroke"],
+  ]) {
+    const box = table.locator(scope + " .bless-checkbox__box");
+    assert(
+      await box.evaluate(
+        (el, [selector, paint]) =>
+          getComputedStyle(el.querySelector(selector))[paint] !==
+          getComputedStyle(el).backgroundColor,
+        [selector, paint],
+      ),
+    );
+  }
+  await page.emulateMedia({ forcedColors: "none" });
   await page.selectOption("#section", { index: 2 });
   await page.selectOption("#component", { index: 3 });
   await page.selectOption("#override", { index: 2 });
@@ -94,13 +179,47 @@ try {
             .evaluate((el) => el.scrollWidth <= el.clientWidth),
           [width, lang, expression].join(" "),
         );
+        assert.match(await status.innerText(), lang ? /17 Mei[\s\S]*Rina/ : /17 May[\s\S]*Rina/);
+        assert.equal(await header.getAttribute("aria-sort"), "descending");
         await axe();
       }
     }
   }
+  const touch = await browser.newPage({ hasTouch: true, viewport: { width: 260, height: 850 } });
+  touch.setDefaultTimeout(4000);
+  touch.on("pageerror", (error) => errors.push(error.message));
+  await touch.goto(server.resolvedUrls.local[0]);
+  await touch.waitForSelector("html[data-ready]");
+  await touch.getByRole("button", { name: "Records", exact: true }).tap();
+  const grid = touch.locator(".records .bless-datatable");
+  for (const name of expressions) {
+    await touch.locator('[data-choice="' + name + '"]').tap();
+    await checkTargets(grid, 44);
+    await grid.locator('th[data-key="actual"] button').tap();
+    await grid.locator('th[data-key="day"] button').tap();
+    assert.deepEqual(await grid.locator("tbody th").allTextContents(), ["16", "17", "18"]);
+    await grid.locator("thead label").tap();
+    assert.equal(await grid.locator("tr[aria-selected=true]").count(), 3);
+    await grid.locator("tbody label").nth(1).tap();
+    assert.match(await touch.locator(".records [role=status]").innerText(), /14 h logged/);
+    await grid.locator("thead label").tap();
+    await grid.locator("thead label").tap();
+    assert.equal(await grid.locator("tr[aria-selected=true]").count(), 0);
+  }
+  await touch.close();
   assert.deepEqual(errors, []);
-  console.log("24 bilingual record layouts and axe cases passed");
+  console.log(
+    "24 bilingual record layouts and axe cases, keyboard, forced colors and four touch selections passed",
+  );
 } finally {
   await browser.close();
   await server.close();
+}
+
+async function checkTargets(table, min) {
+  const targets = await table
+    .locator("button, label")
+    .evaluateAll((els) => els.map((el) => [el.offsetWidth, el.offsetHeight]));
+  assert.equal(targets.length, 7);
+  for (const [w, h] of targets) assert(w >= min && h >= min, `Expected ${min}px, got ${w} × ${h}`);
 }

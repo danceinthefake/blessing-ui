@@ -29,6 +29,30 @@
   letter-spacing: normal;
 }
 
+/* A list and its rows can share one frame. Keep a distinct local treatment. */
+.bless-list[data-bless-expression="composition"] > .bless-list-item[data-bless-expression="composition"],
+.bless-list[data-bless-expression="dialogue"] > .bless-list-item[data-bless-expression="dialogue"],
+.bless-list[data-bless-expression="narration"] > .bless-list-item[data-bless-expression="narration"] {
+  box-shadow: none;
+}
+.bless-list[data-bless-expression="composition"] > .bless-list-item,
+.bless-list[data-bless-expression="dialogue"] > .bless-list-item {
+  padding-inline: var(--bless-space-3);
+}
+[data-bless-view] .bless-list-item__title {
+  line-height: var(--bless-leading-normal);
+}
+[data-bless-view] .bless-stat__value {
+  font-weight: var(--bless-font-weight-medium);
+}
+
+/* Compare final values immediately, even on first mount. */
+.bless-barchart[data-bless-view] .bless-plot__mark,
+.bless-stat[data-bless-view],
+.bless-list[data-bless-view] > .bless-list-item {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-bless-view][data-expression-motion="on"]::after {
     content: "";

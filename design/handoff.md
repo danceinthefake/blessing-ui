@@ -58,3 +58,5 @@ The token checks passed on eight changed stylesheets. The final interaction reco
 **Judgment.** Keep the review and receipt separate. The writer can change the audience right up to confirmation. Afterward the receipt gives a stable answer to “Which sentence did Rani get?” without offering another send.
 
 This is a local simulation. No copy leaves the browser. Before closing the human review, ask someone to identify the private word and who still needs to approve the revision. Check the focus announcement with a screen reader. Spoken output, physical touch devices and other browser engines remain unverified.
+
+In [Records](records.md), a reviewer faces the next question. Which shift accounts for the extra hour, and who can explain it?
