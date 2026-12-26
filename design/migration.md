@@ -181,11 +181,13 @@ Run `node design/migration.mjs --all` to list the sources by role. Use `--remain
 
 | Batch | Scope | Evidence to collect |
 | --- | --- | --- |
-| 1 · Review a change | Card, Button, Alert | [Phase 13.1 findings](review.md) cover saving, delivery and recovery in both stories. Spoken feedback and participant testing remain open. |
-| 2 · Correct a value | Field, Input, Textarea, Select, Checkbox, Radio, RadioGroup, Switch, Form | [Phase 13.2 findings](forms.md) cover invalid edits, focus, selection, privacy and rechecking the hours. Spoken feedback and participant testing remain open. |
-| 3 · Work across boundaries | Dialogs, menus, navigation, and overlays | [Phase 13.3 findings](handoff.md) cover navigation, dismissal, focus return and the delivery receipt. Spoken feedback and participant testing remain open. |
-| 4 · Compare records | Tables, lists, charts, and other data views | [Phase 13.4 findings](records.md) cover five components in the browser and 43 through documentation renders. Other layouts and spoken feedback remain open. |
+| 1 · Review a change | Card, Button, Alert | [Phase 13.1 findings](review.md) cover saving, delivery and recovery in both stories. |
+| 2 · Correct a value | Field, Input, Textarea, Select, Checkbox, Radio, RadioGroup, Switch, Form | [Phase 13.2 findings](forms.md) cover invalid edits, focus, selection, privacy and rechecking the hours. |
+| 3 · Work across boundaries | Dialogs, menus, navigation, and overlays | [Phase 13.3 findings](handoff.md) cover navigation, dismissal, focus return and the delivery receipt. |
+| 4 · Compare records | Tables, lists, charts, and other data views | [Phase 13.4 findings](records.md) cover five components in the browser and 43 through documentation renders. Other layouts remain open. |
 | 5 · Complete the inventory | Remaining components, internal helpers, and blocks | [Phase 13.5 findings](recovery.md) trace six private helpers, check 442 examples and 48 built blocks, and follow one interrupted reload in the browser. Individual reviews remain open. |
+
+The [Phase 14 review](announcements.md) checks selected Orca announcements across all five batches in the six studio scenarios. Participant testing, audio playback and other browser and screen reader combinations remain open.
 
 Use the [design review process](../DESIGN-LANGUAGE.md#design-review-process) for each change. Include the normal path and an interruption. A component that uses a migrated child still needs its own review.
 

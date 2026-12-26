@@ -45,6 +45,8 @@ try {
   const attr = async (el) => el.getAttribute("data-bless-expression");
   const retry = button("Reload projects");
   const status = region.locator(".states__status");
+  const announcement = region.getByRole("status");
+  const emptyTitle = region.locator(".bless-empty__title");
   const skeleton = region.locator(".bless-skeleton").first();
   const back = async (target) => {
     await button("Pilot API reference").click();
@@ -88,6 +90,7 @@ try {
     "cherry blessing",
     "Fields Chronicle",
   ]);
+  await announcement.filter({ hasText: "3 projects loaded" }).waitFor({ state: "attached" });
   await back(region);
 
   await button("Error").click();
@@ -100,7 +103,8 @@ try {
   await button("Empty").click();
   await page.waitForTimeout(1050);
   await focused(button("Empty"));
-  assert(await region.getByText("No projects yet").isVisible());
+  assert.equal((await announcement.textContent()).trim(), "No projects yet");
+  assert.equal(await emptyTitle.innerText(), "No projects yet");
   assert.equal(await region.locator(".bless-skeleton, li, button").count(), 0);
   for (const control of ["#section", "#component", "#override"])
     await page.selectOption(control, { index: 0 });
@@ -153,7 +157,9 @@ try {
             await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
             [width, name, state].join(" "),
           );
-          assert(await region.getByText(content[i], { exact: true }).isVisible(), state);
+          const visible = [status, emptyTitle, region.getByRole("button"), status][i];
+          assert(await visible.isVisible(), state);
+          assert.equal((await visible.innerText()).trim(), content[i]);
           assert.equal(await button(state).getAttribute("aria-pressed"), "true");
           await checkTargets(block, 32, i === 2 ? 5 : 4);
           await axe();
@@ -174,7 +180,7 @@ try {
     await checkTargets(touch.locator(".block-demo"), 44, 5);
     await tap("Reload projects");
     await tap("Empty");
-    assert(await touch.getByText("No projects yet").isVisible());
+    assert.equal(await touch.locator(".states .bless-empty__title").innerText(), "No projects yet");
   }
   await touch.close();
   assert.deepEqual(errors, []);

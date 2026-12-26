@@ -23,6 +23,11 @@ try {
   const note = form.locator("textarea");
   const submit = form.locator("button[type=submit]");
   const preview = page.locator(".correction .bless-alert");
+  const back = async (target) => {
+    await page.getByRole("button", { name: "Pilot API reference" }).click();
+    await page.getByRole("button", { name: "Back to example" }).click();
+    assert(await target.evaluate((el) => el.matches(":focus")));
+  };
   const choose = async (name) =>
     page.locator('[data-choice="' + name + '"]').evaluate((el) => el.click());
   await hours.evaluate((el) => {
@@ -40,6 +45,7 @@ try {
   });
   await submit.press("Enter");
   assert.match(await hours.getAttribute("data-at-focus"), /9 hours.*25.*1 to 24/);
+  await back(hours);
   await hours.evaluate((el) => el.setSelectionRange(1, 2));
   const snapshot = (el) => ({
     focused: el === document.activeElement,
@@ -127,6 +133,11 @@ try {
   assert(await submit.evaluate((el) => el.matches(":focus")));
   await submit.click();
   assert.equal(await page.evaluate(() => document.activeElement.name), "reviewed");
+  await back(reviewed);
+  assert.match(
+    (await reviewed.evaluate(snapshot)).messages.join(" "),
+    /Check the hours against the shift, then tick the box\./,
+  );
   await page.keyboard.press("Space");
   await form.locator("select").selectOption("duplicate");
   await form.locator("input[value=manager]").focus();
@@ -147,6 +158,7 @@ try {
   );
   await submit.click();
   assert(await preview.evaluate((el) => el.matches(":focus")));
+  await back(preview);
   assert.match(await preview.innerText(), /from 25 to 9/);
   assert.deepEqual(await preview.locator("dd").allInnerTexts(), [
     "Duplicate entry",

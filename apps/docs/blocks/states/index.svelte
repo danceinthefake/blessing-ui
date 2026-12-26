@@ -31,6 +31,14 @@
   );
   let shown = $state<State>("error");
   let region: HTMLElement;
+  const empty = $derived(id ? "Belum ada proyek" : "No projects yet");
+  const error = $derived(id ? "Proyek gagal dimuat" : "Couldn’t load projects");
+  const loading = $derived(id ? "Memuat proyek…" : "Loading projects…");
+  const ready = $derived(
+    id ? `${projects.length} proyek dimuat` : `${projects.length} projects loaded`,
+  );
+  let announce = $state(false);
+  let announcement: ReturnType<typeof setTimeout>;
   let skeleton = $state(false);
   let placeholder: ReturnType<typeof setTimeout>;
   let response: ReturnType<typeof setTimeout>;
@@ -40,18 +48,22 @@
   function retry() {
     preview("loading");
     region.focus();
-    // Simulate a read. Announce the wait immediately and delay the placeholder.
+    // Simulate a read. Show the wait immediately and delay the placeholder.
     response = setTimeout(() => preview("ready"), 900);
   }
 
   function preview(next: State) {
     cancelRetry();
     shown = next;
+    // Allow focus or the pressed toggle to speak first. Skip superseded previews.
+    announce = false;
+    announcement = setTimeout(() => (announce = true), 350);
     skeleton = false;
     if (next === "loading") placeholder = setTimeout(() => (skeleton = true), 200);
   }
 
   function cancelRetry() {
+    clearTimeout(announcement);
     clearTimeout(placeholder);
     clearTimeout(response);
   }
@@ -82,12 +94,11 @@
     role="region"
     class="states__region"
   >
-    <div role="status" aria-atomic="true" class="states__status">
-      {#if shown === "loading"}
-        {id ? "Memuat proyek…" : "Loading projects…"}
-      {:else if shown === "ready"}
-        {id ? `${projects.length} proyek dimuat` : `${projects.length} projects loaded`}
-      {/if}
+    <span class="states__announcement" role="status" aria-atomic="true">
+      {announce ? { loading, empty, error, ready }[shown] : ""}
+    </span>
+    <div class="states__status">
+      {shown === "loading" ? loading : shown === "ready" ? ready : ""}
     </div>
     <div aria-busy={shown === "loading"}>
       {#if shown === "loading"}
@@ -98,19 +109,14 @@
         {/if}
       {:else if shown === "empty"}
         <BlessEmpty
-          role="status"
           variant="plain"
-          title={id ? "Belum ada proyek" : "No projects yet"}
+          title={empty}
           description={id
             ? "Proyek pertama tim Anda akan muncul di sini."
             : "Your team’s first project will appear here."}
         />
       {:else if shown === "error"}
-        <BlessAlert
-          color="danger"
-          live="alert"
-          title={id ? "Proyek gagal dimuat" : "Couldn’t load projects"}
-        >
+        <BlessAlert color="danger" live="none" title={error}>
           <p>{id ? "Server terlalu lama merespons." : "The server took too long to respond."}</p>
           <div class="states__actions">
             <BlessButton onclick={retry}>
@@ -191,6 +197,14 @@
   .states__region:focus-visible {
     outline: 2px solid var(--bless-color-accent-text);
     outline-offset: var(--bless-space-1);
+  }
+  .states__announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .states__status {
     font-weight: var(--bless-font-weight-bold);

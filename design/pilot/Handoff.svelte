@@ -27,7 +27,8 @@
     art: boolean;
   } = $props();
   provideExpression(() => ({ expression: section }));
-  let receipt = $state<HTMLParagraphElement>();
+  let receipt = $state<HTMLDivElement>();
+  const receiptId = $props.id();
   let editor: HTMLDivElement;
   let recipient = $state("Maya");
   let sentTo = $state("");
@@ -143,7 +144,15 @@
           </div>
         {:else}
           <div class="handoff-copy">
-            <p bind:this={receipt} tabindex="-1">{message}</p>
+            <div
+              bind:this={receipt}
+              role="region"
+              aria-label={tabs[1].label}
+              aria-describedby={receiptId}
+              tabindex="-1"
+            >
+              <p id={receiptId}>{message}</p>
+            </div>
             {#if sentTo}
               <p>“{sentence}”</p>
               <p>{privacy}</p>
@@ -196,6 +205,7 @@
   </BlessDrawer>
   <BlessAlertDialog
     bind:open={confirm}
+    role="dialog"
     color="accent"
     title={id ? `Kirim revisi 4 ke ${recipient}?` : `Send revision 4 to ${recipient}?`}
     description={privacy}

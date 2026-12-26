@@ -46,6 +46,15 @@
       (projects?.querySelector("button") ?? projects)?.focus();
       return;
     }
+    if (scenario === "correction") {
+      const form = document.querySelector(".correction");
+      const target =
+        form?.querySelector<HTMLElement>('[role="region"]') ??
+        form?.querySelector<HTMLInputElement>('input[aria-invalid="true"]') ??
+        form?.querySelector<HTMLInputElement>('input[name="hours"]');
+      target?.focus();
+      return;
+    }
     if (scenario === "records") {
       const records = document.querySelector(".records");
       const target =

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onDestroy } from "svelte";
+  import "../../packages/core/src/styles/sr.css";
   import BlessCard from "../../packages/svelte/src/components/BlessCard.svelte";
   import BlessDataTable from "../../packages/svelte/src/components/BlessDataTable.svelte";
   import BlessBarChart from "../../packages/svelte/src/components/BlessBarChart.svelte";
@@ -43,6 +45,38 @@
       ? selected.length + " tanggal dipilih"
       : selected.length + (selected.length === 1 ? " day selected" : " days selected"),
   );
+  const prompt = $derived(
+    id
+      ? "Pilih tanggal untuk membandingkan jam kerja dengan jadwal."
+      : "Select dates to compare logged hours with the schedule.",
+  );
+  const totals = $derived(
+    id
+      ? `${logged} jam tercatat dari ${planned} jam terjadwal.`
+      : `${logged} h logged against ${planned} h planned.`,
+  );
+  const check = $derived(
+    id
+      ? "Tanyakan jam tambahan kepada Rina sebelum menyetujui."
+      : "Check the extra hour with Rina before approval.",
+  );
+  const match = $derived(id ? "Sesuai jadwal." : "On schedule.");
+  const followUp = $derived(
+    exceptions.length ? exceptions.map((row) => row.day + month + ". " + check).join(" ") : match,
+  );
+  const comparison = $derived(selected.length ? `${count}. ${totals} ${followUp}` : prompt);
+  let announce = $state(false);
+
+  let timer: ReturnType<typeof setTimeout>;
+  onDestroy(() => clearTimeout(timer));
+
+  // Let the checkbox report its own state before reading the latest comparison.
+  function compare(selection: typeof rows) {
+    selected = selection;
+    clearTimeout(timer);
+    announce = false;
+    timer = setTimeout(() => (announce = true), 350);
+  }
 </script>
 
 <BlessCard as="article" class="records" lang={id ? "id" : "en"}>
@@ -77,38 +111,33 @@
         selectRow: (day) => (id ? "Pilih " + day + " Mei" : "Select " + day + " May"),
         selectPage: id ? "Pilih semua tanggal" : "Select all dates",
       }}
-      onselected={(selection) => (selected = selection)}
+      onselected={compare}
     />
-    <div class="comparison" role="status" aria-atomic="true">
+    <span class="bless-sr" role="status" aria-atomic="true">{announce ? comparison : ""}</span>
+    <div class="comparison">
       {#if selected.length}
         <BlessStat label={count} value={(extra > 0 ? "+" : "") + extra + " " + unit}>
           {#snippet hint()}
-            {id
-              ? `${logged} jam tercatat dari ${planned} jam terjadwal.`
-              : `${logged} h logged against ${planned} h planned.`}
+            {totals}
           {/snippet}
         </BlessStat>
         <BlessList divided={false}>
           {#each exceptions as row (row.day)}
             <BlessListItem meta={row.day + month}>
-              {id
-                ? "Tanyakan jam tambahan kepada Rina sebelum menyetujui."
-                : "Check the extra hour with Rina before approval."}
+              {check}
             </BlessListItem>
           {/each}
           {#if matches.length}
             <BlessListItem
               meta={matches.map((row) => row.day).join(id ? " dan " : " and ") + month}
             >
-              {id ? "Sesuai jadwal." : "On schedule."}
+              {match}
             </BlessListItem>
           {/if}
         </BlessList>
       {:else}
         <p>
-          {id
-            ? "Pilih tanggal untuk membandingkan jam kerja dengan jadwal."
-            : "Select dates to compare logged hours with the schedule."}
+          {prompt}
         </p>
       {/if}
     </div>

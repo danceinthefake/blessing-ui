@@ -759,7 +759,7 @@ article[data-bless-expression="dialogue"] .hours {
   border-top: 1px solid var(--line);
   padding-top: 16px;
 }
-.handoff-copy > p:focus-visible {
+.handoff-copy > [role="region"]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }

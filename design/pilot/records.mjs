@@ -44,7 +44,9 @@ try {
   const header = table.locator('th[data-key="actual"]');
   const day = page.getByRole("checkbox", { name: "Select 17 May" });
   const all = table.getByRole("checkbox", { name: "Select all dates" });
-  const status = page.locator(".records [role=status]");
+  const comparison = page.locator(".records .comparison");
+  const status = page.locator(".records").getByRole("status");
+  assert.equal(await status.textContent(), "");
   const sort = header.locator("button");
   const back = async (target) => {
     await button("Pilot API reference").click();
@@ -56,8 +58,8 @@ try {
   const columnPositions = () =>
     table.locator("thead th").evaluateAll((cells) => cells.map((cell) => cell.offsetLeft));
   const originalPositions = await columnPositions();
-  assert.match(await status.innerText(), /Select dates/);
-  assert.equal(await status.getByRole("list").count(), 0);
+  assert.match(await comparison.innerText(), /Select dates/);
+  assert.equal(await comparison.getByRole("list").count(), 0);
   await press("Enter");
   assert.equal(await header.getAttribute("aria-sort"), "ascending");
   assert.deepEqual(await table.locator("tbody th").allTextContents(), ["18", "16", "17"]);
@@ -81,19 +83,19 @@ try {
     assert.deepEqual(await chart.locator("tbody th").allTextContents(), ["16", "17", "18"]);
     assert.deepEqual(await chart.locator("tbody td").allTextContents(), ["8 h", "9 h", "6 h"]);
     assert.match(
-      await status.innerText(),
+      await comparison.innerText(),
       /1 day selected[\s\S]*\+1 h[\s\S]*9 h logged against 8 h planned/,
     );
-    assert.match(await status.innerText(), /17 May[\s\S]*Rina before approval/);
+    assert.match(await comparison.innerText(), /17 May[\s\S]*Rina before approval/);
     await checkTargets(table, 32);
     await all.press("Space");
     assert(await all.isChecked());
     assert.match(
-      await status.innerText(),
+      await comparison.innerText(),
       /3 days selected[\s\S]*23 h logged against 22 h planned/,
     );
     assert.deepEqual(
-      await status
+      await comparison
         .locator(".bless-list-item__meta")
         .allInnerTexts()
         .then((labels) => labels.map((label) => label.trim())),
@@ -101,13 +103,15 @@ try {
     );
     await day.press("Space");
     assert.match(
-      await status.innerText(),
+      await comparison.innerText(),
       /2 days selected[\s\S]*0 h[\s\S]*14 h logged against 14 h planned/,
     );
-    assert.doesNotMatch(await status.innerText(), /Rina/);
+    assert.doesNotMatch(await comparison.innerText(), /Rina/);
     await all.press("Space");
     await all.press("Space");
-    assert.match(await status.innerText(), /Select dates/);
+    assert.match(await comparison.innerText(), /Select dates/);
+    await status.filter({ hasText: "Select dates" }).waitFor({ state: "attached" });
+    assert.equal(await status.textContent(), (await comparison.innerText()).trim());
     assert(!(await all.evaluate((el) => el.checked || el.indeterminate)));
     await day.press("Space");
     await sort.press("Enter");
@@ -179,7 +183,7 @@ try {
             .evaluate((el) => el.scrollWidth <= el.clientWidth),
           [width, lang, expression].join(" "),
         );
-        assert.match(await status.innerText(), lang ? /17 Mei[\s\S]*Rina/ : /17 May[\s\S]*Rina/);
+        assert.match(await comparison.innerText(), lang ? /17 Mei[\s\S]*Rina/ : /17 May[\s\S]*Rina/);
         assert.equal(await header.getAttribute("aria-sort"), "descending");
         await axe();
       }
@@ -201,7 +205,7 @@ try {
     await grid.locator("thead label").tap();
     assert.equal(await grid.locator("tr[aria-selected=true]").count(), 3);
     await grid.locator("tbody label").nth(1).tap();
-    assert.match(await touch.locator(".records [role=status]").innerText(), /14 h logged/);
+    assert.match(await touch.locator(".records .comparison").innerText(), /14 h logged/);
     await grid.locator("thead label").tap();
     await grid.locator("thead label").tap();
     assert.equal(await grid.locator("tr[aria-selected=true]").count(), 0);

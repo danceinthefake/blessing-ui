@@ -31,11 +31,21 @@
   let timer: ReturnType<typeof setTimeout>;
   const pending = $derived(stage === "saving" || stage === "sending");
   const terminal = $derived(stage === "received" || stage === "deferred");
+  const context = $derived(
+    declined
+      ? id
+        ? "Ditolak. Draf tetap sama."
+        : "Declined. Draft unchanged."
+      : edits
+        ? text.saved
+        : "",
+  );
+  const firstSend = $derived(stage === "sending" && attempts === 1);
   const status = $derived(
     {
       ...text,
       saving: text.initial,
-      sending: text.awaiting ?? text.initial,
+      sending: firstSend ? context : (text.awaiting ?? text.initial),
       unknown: id ? "Status pengiriman belum diketahui." : "Delivery unknown.",
       saveError: id ? "Gagal menyimpan. Belum ada yang dikirim." : "Save failed. Nothing was sent.",
       deferred: id ? "Ditunda. Belum ada yang dikirim." : "Deferred. Nothing was sent.",
@@ -154,14 +164,12 @@
       {act}
       {pending}
       {id}
-      context={declined
-        ? id
-          ? "Ditolak. Draf tetap sama."
-          : "Declined. Draft unchanged."
-        : edits
-          ? text.saved
+      context={firstSend ? "" : context}
+      reference={firstSend
+        ? (text.awaiting ?? text.initial)
+        : !payroll && stage !== "received" && !pending
+          ? text.initial
           : ""}
-      reference={!payroll && stage !== "received" && !pending ? text.initial : ""}
       decline={payroll
         ? undefined
         : () => {

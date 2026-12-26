@@ -118,4 +118,10 @@ The [browser exercise](interaction.mjs) covers server HTML, hydration, focus ret
 
 One rendered test caught a problem that isolated token tests missed. The Eriri action label reached only 3.78:1 on hover in Night. The development button now keeps the original fill on hover. The studio limits its own hover color to its controls.
 
-Automated scans cover the review state across palettes, moods, and Expressions. They cannot establish how a screen reader announces each update. Test with participants before adopting a default across the library. Ask which version Maya has, what the manager approved, and what a retry changes.
+## Check the announcements
+
+The [Phase 14 findings](../announcements.md) follow the six scenarios in English and Indonesian with each Expression. The [Orca exercise](announcements.mjs) needs a dedicated Linux desktop session with AT-SPI, a window manager and Orca running with debug logging. Keep other apps out of that session. The log can contain private text. Use the sample data and keep the file outside the repository.
+
+Start Orca with `orca --debug-file="$ORCA_DEBUG_LOG"` after setting `ORCA_DEBUG_LOG` to a new temporary file. From the same desktop session run `node design/pilot/announcements.mjs` with that variable exported. Set `CHROMIUM_PATH` if using a separate Chromium executable. Leave the test windows in the foreground. The script starts its own server, opens a fresh browser for each trial and reads new `SPEECH OUTPUT` entries. A reload in the same tab sometimes lost focus announcements during setup. Stop the test instance of Orca and remove its temporary log after the run.
+
+Automated scans cover the review state across palettes, moods, and Expressions. The speech check measures generated phrases in one screen reader. Test with participants before adopting a default across the library. Ask which version Maya has, what the manager approved, and what a retry changes.

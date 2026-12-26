@@ -21,7 +21,7 @@ try {
   const card = page.locator("article:visible");
   const reply = card.locator(".reply");
   const primary = reply.locator(".primary");
-  const alert = reply.getByRole("status");
+  const alert = reply.locator(".bless-alert");
   const counts = page.locator("[data-counts]:visible");
   const totals = () => counts.evaluate((el) => el.innerText.replace(/\s+/g, " "));
   const stage = (value) => page.waitForSelector('article[data-stage="' + value + '"]:visible');

@@ -28,7 +28,7 @@ try {
 async function checkReview(page, story) {
   const card = page.locator("article:visible");
   const action = card.locator(".primary");
-  const alert = card.getByRole("status");
+  const status = card.getByRole("status");
   const chapter = story === "Chapter review";
   const counts = () => page.locator("[data-counts]:visible span").allInnerTexts();
   const stage = () => card.getAttribute("data-stage");
@@ -48,19 +48,23 @@ async function checkReview(page, story) {
     await page.clock.fastForward(360);
     if (interruption === "save") {
       assert.equal(await stage(), "saveError");
-      assert.match(await alert.innerText(), /Nothing was sent/);
+      assert.match(await status.innerText(), /Nothing was sent/);
       assert.deepEqual(await counts(), ["0 saves", "0 attempts"]);
       await activate();
       await page.clock.fastForward(360);
     }
     assert.equal(await stage(), "sending");
     assert.match(await action.innerText(), chapter ? /Sending reply/ : /Submitting request/);
-    assert.match(await alert.innerText(), chapter ? /private draft 5/ : /9 hours saved locally/);
+    assert.match(await status.innerText(), chapter ? /private draft 5/ : /9 hours saved locally/);
     assert.equal(await top(), initialTop, "Keep the pending action in place");
     await page.keyboard.press("Enter");
     await page.clock.fastForward(720);
     if (interruption === "delivery" || interruption === "receipt") {
       assert.equal(await stage(), interruption === "delivery" ? "failed" : "unknown");
+      assert.match(
+        await status.innerText(),
+        interruption === "receipt" ? /Delivery unknown/ : chapter ? /did not receive/ : /didn’t receive/,
+      );
       assert.match(
         await action.innerText(),
         interruption === "delivery" ? /Retry/ : /Check delivery/,
@@ -73,7 +77,7 @@ async function checkReview(page, story) {
     assert.equal(await stage(), "received");
     assert.equal(await top(), initialTop, "Keep the final action in place");
     assert.match(
-      await alert.innerText(),
+      await status.innerText(),
       chapter ? /still has revision 4/ : /Awaiting manager approval/,
     );
     assert.deepEqual(await counts(), [
@@ -103,7 +107,7 @@ async function checkAlternatives(page, story) {
   await page.keyboard.press("Enter");
   await page.clock.fastForward(720);
   assert.equal(await card.getAttribute("data-stage"), "received");
-  assert.match(await card.getByRole("status").innerText(), /Draft unchanged/);
+  assert.match(await card.locator(".bless-alert").innerText(), /Draft unchanged/);
   assert.deepEqual(await counts.allInnerTexts(), ["0 saves", "2 attempts"]);
   await action.press("Enter");
 }

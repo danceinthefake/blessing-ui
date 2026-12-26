@@ -48,7 +48,7 @@ try {
   const modal = story.locator(".bless-modal[open]");
   const first = story.getByRole("tab", { name: "Review copy" });
   const receiptTab = story.getByRole("tab", { name: "Receipt" });
-  const receipt = story.getByRole("tabpanel").locator('p[tabindex="-1"]');
+  const receipt = story.getByRole("tabpanel").getByRole("region");
   const other = page.getByRole("menuitem", { name: "Rani" });
   const sharing = button("What gets shared?");
   const popover = story.locator(".bless-popover:popover-open");

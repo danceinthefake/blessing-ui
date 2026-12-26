@@ -94,9 +94,11 @@
 <div bind:this={root} class="reply" {...expressionAttributes(scope)}>
   <div class="result">
     <span class="cue" aria-hidden="true" bind:this={cue}></span>
-    <BlessAlert {expression} {expressionMotion} aria-atomic="true" id={description}>
+    <BlessAlert {expression} {expressionMotion} live="none" id={description}>
       {#if context || reference}<p>{context} {reference}</p>{/if}
       <p
+        role="status"
+        aria-atomic="true"
         class:outcome={!pending && stage !== "review"}
         class:error={stage === "failed" || stage === "saveError"}
       >
