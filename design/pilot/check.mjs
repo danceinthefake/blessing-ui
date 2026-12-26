@@ -27,11 +27,11 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
   await page.setContent(
-    '<section><button data-bless-expression="continuity">Retry reply</button></section>',
+    '<section data-bless-expression="dialogue" data-expression-motion="off"><button data-bless-expression="continuity">Retry reply</button></section>',
   );
-  for (const path of ["../../packages/core/tokens.css", "./tokens.css"]) {
-    await page.addStyleTag({ path: fileURLToPath(new URL(path, import.meta.url)) });
-  }
+  await page.addStyleTag({
+    path: fileURLToPath(new URL("../../packages/core/tokens.css", import.meta.url)),
+  });
   for (const expression of expressions) {
     for (const theme of ["light", "golden", "dark"]) {
       for (const palette of ["megumi", "utaha", "izumi", "michiru", "eriri", "tomoya"]) {
@@ -41,7 +41,9 @@ try {
   }
   console.log("72 Expression, mood and palette combinations passed");
   for (const reduced of [false, true]) {
-    await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
+    await page.emulateMedia({
+      reducedMotion: reduced ? "reduce" : "no-preference",
+    });
     for (const calm of [false, true]) {
       for (const enabled of [false, true]) {
         const durations = await page.evaluate(
@@ -50,16 +52,33 @@ try {
             const button = document.querySelector("button");
             for (const [key, value] of Object.entries(attributes)) button.setAttribute(key, value);
             const style = getComputedStyle(button);
-            return ["feedback", "emphasis"].map((key) =>
-              style.getPropertyValue("--pilot-" + key).trim(),
-            );
+            return {
+              cue: ["feedback", "emphasis"].map((key) =>
+                style.getPropertyValue("--bless-cue-" + key).trim(),
+              ),
+              parent: getComputedStyle(button.parentElement)
+                .getPropertyValue("--bless-cue-emphasis")
+                .trim(),
+              base: ["enter", "voice", "draw"].map((key) =>
+                style.getPropertyValue("--bless-duration-" + key).trim(),
+              ),
+            };
           },
-          { calm, attributes: expressionAttributes({ ...defaults, expressionMotion: enabled }) },
+          {
+            calm,
+            attributes: expressionAttributes({
+              ...defaults,
+              expressionMotion: enabled,
+            }),
+          },
         );
         assert.deepEqual(
-          durations,
+          durations.cue,
           reduced || !enabled ? ["0ms", "0ms"] : ["140ms", calm ? "140ms" : "240ms"],
         );
+        assert.equal(durations.parent, "0ms");
+        if (reduced) assert.deepEqual(durations.base, ["0s", "0s", "0s"]);
+        else if (calm) assert.deepEqual(durations.base, ["0.14s", "0.14s", "0.14s"]);
       }
     }
   }
@@ -83,16 +102,16 @@ async function checkColors(page, context) {
     const button = document.querySelector("button");
     button.dataset.blessExpression = expression;
     const style = getComputedStyle(button);
-    const keys = ["content", "surface", "action", "action-label", "focus", "error"];
+    const keys = ["text", "surface", "accent", "on-accent", "accent-text", "danger-text"];
     return Object.fromEntries(
-      keys.map((key) => [key, style.getPropertyValue("--pilot-" + key).trim()]),
+      keys.map((key) => [key, style.getPropertyValue("--bless-color-" + key).trim()]),
     );
   }, context);
   for (const [foreground, background, minimum] of [
-    ["content", "surface", 4.5],
-    ["error", "surface", 4.5],
-    ["action-label", "action", 4.5],
-    ["focus", "surface", 3],
+    ["text", "surface", 4.5],
+    ["danger-text", "surface", 4.5],
+    ["on-accent", "accent", 4.5],
+    ["accent-text", "surface", 3],
   ]) {
     const ratio = contrastRatio(colors[foreground], colors[background]);
     assert(ratio >= minimum, JSON.stringify({ context, foreground, background, ratio, colors }));

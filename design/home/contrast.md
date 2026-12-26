@@ -25,4 +25,4 @@ The original study covered Chapter and Timesheet review. Run `node design/home/c
 
 All 288 original combinations passed the sampled checks after the change. The smallest text margin was white on the Megumi primary action at 4.51:1. The lowest sampled keyboard outline was 3.47:1 in Chapter with Izumi, Night and Dialogue. Both opening status messages reached at least 13.07:1. The 114 distinct measured pairs also passed the color vision separation check.
 
-These checks cover selected solid surfaces and visible controls. They do not certify every state, browser, image, filter or accessibility feature. The outline change is scoped to the local examples. The published Button still needs a separate review before adopting the same treatment library-wide.
+These checks cover selected solid surfaces and visible controls. They do not certify every state, browser, image, filter or accessibility feature. The study originally fixed only the preview. [Phase 12](../architecture.md#what-changed-for-the-reader) moved the outline into the development Button after checking standalone and embedded use. Version 0.16.0 remains unchanged.

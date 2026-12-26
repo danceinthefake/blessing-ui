@@ -1,6 +1,7 @@
 .bless-button {
   --_c: var(--bless-color-text);
   --bless-radius-plate: var(--bless-radius-pill); /* unskewed tactile pill (revamp 2026-11 r2) */
+  min-width: var(--bless-target-min);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -24,30 +25,30 @@
 .bless-button--accent {
   --_c: var(
     --bless-color-accent-text
-  ); /* outline/ghost text + border; solid fills come from BlessSkew */
+  ); /* outline/ghost text; solid fills come from BlessSkew */
 }
 .bless-button--danger {
   --_c: var(--bless-color-danger-text); /* outline / ghost text; the solid fill is Skew's danger */
 }
 
 .bless-button--sm {
-  min-height: 32px; /* the pointer target floor */
+  min-height: var(--bless-target-min);
   padding: 0 var(--bless-space-3);
   font-size: var(--bless-text-xs);
 }
 .bless-button--md {
-  min-height: 36px;
+  min-height: max(36px, var(--bless-target-min));
   padding: 0 var(--bless-space-4);
   font-size: var(--bless-text-sm);
 }
 .bless-button--lg {
-  min-height: 44px;
+  min-height: max(44px, var(--bless-target-min));
   padding: 0 var(--bless-space-6);
   font-size: var(--bless-text-md);
 }
 
 .bless-button--outline {
-  border-color: color-mix(in srgb, var(--_c) 26%, transparent);
+  border-color: var(--bless-color-field-edge);
   color: var(--_c);
   background: var(--bless-color-surface);
 }
@@ -72,9 +73,9 @@
   background: color-mix(in srgb, var(--bless-color-danger) 88%, var(--bless-color-text));
   box-shadow: var(--bless-shadow-sm);
 }
+/* Keep the surface paired with accent and danger text while the edge strengthens. */
 .bless-button--outline:hover:not([aria-disabled]) {
-  background: var(--bless-color-surface-2);
-  border-color: color-mix(in srgb, var(--_c) 42%, transparent);
+  border-color: var(--_c);
 }
 .bless-button--ghost:hover:not([aria-disabled]) {
   background: var(--bless-color-hover);

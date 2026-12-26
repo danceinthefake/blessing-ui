@@ -89,11 +89,6 @@ main.structure *::after {
   font: 1.125rem/1.6 var(--serif);
 }
 
-/* Keep secondary actions visible against the surrounding panel, including on hover. */
-.panels .bless-button.bless-button--outline:not([aria-disabled]) {
-  border-color: var(--edge-color);
-}
-
 .panels :focus-visible {
   scroll-margin-block: 8px;
 }

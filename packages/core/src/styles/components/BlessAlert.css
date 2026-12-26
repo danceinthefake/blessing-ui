@@ -52,8 +52,8 @@
 }
 .bless-alert__close {
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: var(--bless-target-min);
+  height: var(--bless-target-min);
   margin-block: -4px;
   margin-inline-end: -8px;
   padding: 0;
@@ -100,10 +100,4 @@
 .bless-alert[data-bless-expression="narration"] > .bless-alert__body {
   font-family: var(--bless-font-serif);
   line-height: var(--bless-leading-normal);
-}
-@media (any-pointer: coarse) {
-  .bless-alert__close {
-    width: 44px;
-    height: 44px;
-  }
 }

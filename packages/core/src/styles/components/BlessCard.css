@@ -87,7 +87,7 @@
   border-end-end-radius: inherit;
 }
 .bless-card[data-bless-expression="narration"] > .bless-card__body {
-  max-inline-size: 68ch;
+  max-inline-size: var(--bless-reading-measure);
   margin-inline: auto;
   line-height: var(--bless-leading-normal);
 }

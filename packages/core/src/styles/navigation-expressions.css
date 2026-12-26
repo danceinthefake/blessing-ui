@@ -36,7 +36,7 @@
 }
 :is(.bless-modal__panel, .bless-sheet__panel)[data-bless-expression="narration"]
   > :is(.bless-modal__body, .bless-sheet__body) {
-  max-inline-size: 68ch;
+  max-inline-size: var(--bless-reading-measure);
   align-self: center;
   inline-size: 100%;
   box-sizing: border-box;
@@ -113,7 +113,8 @@
     pointer-events: none;
     border-radius: inherit;
     opacity: 0;
-    animation-duration: var(--bless-expression-emphasis);
+    animation-duration: var(--bless-cue-emphasis);
+    animation-name: var(--bless-cue-name);
     animation-timing-function: ease-out;
   }
 }

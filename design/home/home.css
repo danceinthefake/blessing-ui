@@ -588,10 +588,6 @@ select option {
   align-items: center;
   gap: 8px 20px;
 }
-.demo-actions .bless-button--outline,
-.demo-actions .bless-button--outline:hover:not([aria-disabled]) {
-  border-color: var(--edge-color);
-}
 .demo-actions button,
 .tabs button {
   min-height: 44px;

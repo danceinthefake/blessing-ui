@@ -151,7 +151,7 @@ These are two independent choices. Their letters belong to the studies. They add
 
 Start with the [core tokens](../packages/core/tokens.css). Keep the meaning of each token stable across Expressions. Use `--bless-color-accent` with `--bless-color-on-accent` for a filled action and `--bless-color-accent-text` for accent text. Check both actions together. A readable primary button can still leave the alternative hard to find.
 
-The timesheet study measured the outline of **Return to Rina** at 1.33:1. The [preview](home/contrast.md) used `--bless-color-field-edge` and reached 3.59:1. Before changing the shared Button, check the standalone and embedded variants across all six palettes and three moods. Keep local fixes in the example until the shared component passes those checks.
+The timesheet study measured the outline of **Return to Rina** at 1.33:1. The [preview](home/contrast.md) used `--bless-color-field-edge` and reached 3.59:1. The [Phase 12 checks](architecture.md#what-changed-for-the-reader) confirmed the shared Button in the blocks and on three standalone surfaces across all six palettes and three moods. The development component now owns the outline.
 
 ## Prove the design
 
@@ -167,7 +167,7 @@ Before implementation, record the person’s question, the relevant thread and t
 
 ## Documentation and validation studies
 
-Read [the rediscovery report](../experiments/philosophy/REPORT.md) for the principles, [the architecture record](architecture.md) for the pilot, and [the Svelte pilot](pilot/README.md) for interactive checks. [The week still says 22 hours](REPORT.md) explains the decisions from Phases 8 and 9. [The Phase 10 audit](home/audit.md) records the follow-up fixes.
+Read [the rediscovery report](../experiments/philosophy/REPORT.md) for the principles, [the shared architecture](architecture.md) for design tokens and Expression cues, and [the Svelte pilot](pilot/README.md) for interactive checks. [The week still says 22 hours](REPORT.md) explains the decisions from Phases 8 and 9. [The Phase 10 audit](home/audit.md) records the follow-up fixes.
 
 To compare the studies locally, run `pnpm --filter blessing-ui build` and then `node design/home/serve.mjs` from the repository root. Open [Story panels](http://127.0.0.1:4291/#b) or [multiple corrections](http://127.0.0.1:4291/#reconcile).
 

@@ -1,5 +1,4 @@
 @import "../../packages/core/tokens.css";
-@import "./tokens.css";
 * {
   box-sizing: border-box;
 }
@@ -301,11 +300,11 @@ hr {
 }
 .compare {
   display: grid;
-  gap: var(--pilot-within);
+  gap: var(--bless-space-2);
 }
 .compare > div {
   display: flex;
-  gap: var(--pilot-between);
+  gap: var(--bless-space-4);
   align-items: baseline;
 }
 .compare small {
@@ -313,10 +312,10 @@ hr {
   color: var(--muted);
 }
 .compare p {
-  font: 23px/1.45 var(--pilot-reading-font);
+  font: 23px/1.45 var(--bless-font-serif);
 }
 .hours p {
-  font: 600 20px/1.5 var(--pilot-label-font);
+  font: 600 20px/1.5 var(--bless-font-sans);
   font-variant-numeric: tabular-nums;
 }
 mark {
@@ -336,7 +335,7 @@ mark {
   margin-top: 4px;
 }
 .error {
-  color: var(--pilot-error);
+  color: var(--bless-color-danger-text);
   font-weight: bold;
 }
 .actions,
@@ -344,14 +343,11 @@ mark {
   flex-wrap: wrap;
 }
 .actions .bless-button {
-  min-height: max(42px, var(--pilot-target));
+  min-height: max(42px, var(--bless-target-min));
   line-height: 1.35;
   max-width: 100%;
   padding: 8px 16px;
   font-size: 14px;
-}
-.actions .bless-button--outline {
-  border-color: var(--muted);
 }
 .cue {
   position: absolute;
@@ -438,7 +434,7 @@ article[data-bless-expression="narration"] .body {
 }
 article[data-bless-expression="narration"] .question p,
 .reply[data-bless-expression="narration"] .result {
-  font: 19px/1.5 var(--pilot-reading-font);
+  font: 19px/1.5 var(--bless-font-serif);
 }
 article[data-bless-expression="narration"] .compare {
   display: block;
@@ -568,7 +564,7 @@ article[data-bless-expression="narration"] .compare > div + div {
   transition-property: box-shadow, transform;
 }
 .actions .bless-button:focus-visible {
-  outline-color: var(--pilot-focus);
+  outline-color: var(--bless-color-accent-text);
 }
 .actions .bless-button--loading .bless-spinner {
   animation-delay: 200ms;

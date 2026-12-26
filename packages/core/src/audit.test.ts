@@ -97,8 +97,12 @@ describe("audit: pointer targets are 32px or more", () => {
     Number(new RegExp(`${property}:\\s*(\\d+)px`).exec(block)?.[1] ?? 0);
 
   it("the small button, the tree row, and the code copy button", () => {
-    expect(px(rule("BlessButton.css", ".bless-button--sm"), "min-height")).toBeGreaterThanOrEqual(
-      32,
+    expect(px(css, "--bless-target-min")).toBeGreaterThanOrEqual(32);
+    expect(rule("BlessButton.css", ".bless-button--sm")).toContain(
+      "min-height: var(--bless-target-min)",
+    );
+    expect(rule("BlessButton.css", ".bless-button")).toContain(
+      "min-width: var(--bless-target-min)",
     );
     expect(
       px(rule("BlessButton.css", ".bless-button--icon.bless-button--sm"), "width"),

@@ -37,7 +37,9 @@ try {
     );
     assert.deepEqual(violations, []);
   };
-  await page.addScriptTag({ path: createRequire(import.meta.url).resolve("axe-core/axe.min.js") });
+  await page.addScriptTag({
+    path: createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
+  });
   await axe();
   assert(await card.evaluate((el) => el.classList.contains("bless-card")));
   for (const el of [card, alert, primary]) {
@@ -127,9 +129,16 @@ try {
   const cueName = (el) => el.evaluate((node) => getComputedStyle(node, "::after").animationName);
   for (const name of expressions) {
     await select(name);
+    assert.equal(await cueName(primary), "none");
+    await page.keyboard.press("Tab");
+    await primary.focus();
     for (const el of [card, alert, primary]) {
       assert.equal(await el.getAttribute("data-bless-expression"), name);
       assert.equal(await cueName(el), animations[name]);
+      const duration = await el.evaluate(
+        (node) => getComputedStyle(node, "::after").animationDuration,
+      );
+      assert.equal(duration, el === primary ? "0.14s" : "0.24s");
     }
     await reply.getByText("Later", { exact: true }).click();
     await primary.click();
@@ -141,6 +150,8 @@ try {
   await page.selectOption("#override", { index: 2 });
   assert.equal(await primary.getAttribute("data-expression-motion"), "off");
   assert.equal(await card.getAttribute("data-expression-motion"), "on");
+  await page.keyboard.press("Tab");
+  await primary.focus();
   assert.equal(await cueName(primary), "none");
   assert.equal(await cueName(alert), "none");
   await reply.getByText("Later", { exact: true }).click();

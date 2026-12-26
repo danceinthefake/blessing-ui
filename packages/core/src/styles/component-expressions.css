@@ -45,7 +45,8 @@
     box-sizing: border-box;
     pointer-events: none;
     opacity: 0;
-    animation-duration: var(--bless-expression-emphasis);
+    animation-duration: var(--bless-cue-emphasis);
+    animation-name: var(--bless-cue-name);
     animation-timing-function: ease-out;
   }
 }

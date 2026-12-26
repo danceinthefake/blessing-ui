@@ -45,7 +45,7 @@
     previous = next;
     if (!enabled || media.matches) return;
     const duration = parseFloat(
-      getComputedStyle(root).getPropertyValue(pending ? "--pilot-feedback" : "--pilot-emphasis"),
+      getComputedStyle(root).getPropertyValue(pending ? "--bless-cue-feedback" : "--bless-cue-emphasis"),
     );
     if (!duration) return;
     const frames = {
