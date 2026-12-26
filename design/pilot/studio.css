@@ -1,4 +1,9 @@
+/* Serve the first decision with its styles before Svelte hydrates. */
 @import "../../packages/core/tokens.css";
+@import "../../packages/core/src/styles/components/BlessSkew.css";
+@import "../../packages/core/src/styles/components/BlessCard.css";
+@import "../../packages/core/src/styles/components/BlessButton.css";
+@import "../../packages/core/src/styles/components/BlessAlert.css";
 * {
   box-sizing: border-box;
 }
@@ -31,7 +36,7 @@ select:where(:not(.correction *, .records *)) {
   border: none;
   background: none;
   min-height: 38px;
-  padding: 6px 14px;
+  padding: 8px 12px;
   font-size: 14px;
   font-weight: 600;
 }
@@ -59,17 +64,15 @@ button:not(.bless-button, .handoff *):hover {
 .appearance,
 .intro,
 .choices button,
-.row,
 label:where(:not(.correction *, .records *)),
 .simulation,
 .actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .bar,
 .intro,
-.row,
 label:where(:not(.correction *, .records *)) {
   justify-content: space-between;
 }
@@ -113,13 +116,11 @@ label:where(:not(.correction *, .records *)) {
 .intro > p {
   font: italic 20px var(--bless-font-serif);
   color: var(--muted);
-  padding-bottom: 5px;
+  padding-bottom: 4px;
 }
 .kicker,
 small {
-  font: 700 11px/1.5 var(--bless-font-sans);
-  text-transform: uppercase;
-  letter-spacing: 1.7px;
+  font: 600 14px/1.5 var(--bless-font-sans);
   color: var(--accent);
 }
 h1,
@@ -169,12 +170,19 @@ h1 span {
 article,
 aside,
 #app > dialog {
-  border-radius: 20px;
+  border-radius: 16px;
   background: var(--card);
-  box-shadow: var(--bless-shadow-plate);
   border: 0;
   color: inherit;
 }
+.stage article[data-stage] {
+  border-radius: 16px;
+  box-shadow: none;
+}
+.stage article[data-stage][data-bless-expression="dialogue"] {
+  border-end-end-radius: 4px;
+}
+.compact .stage article[data-stage],
 .compact article,
 .compact aside {
   border-radius: 0;
@@ -191,23 +199,15 @@ aside h2,
   margin-bottom: 16px;
   letter-spacing: -0.4px;
 }
-.row,
 label:where(:not(.correction *, .records *)) {
   font-size: 14px;
   min-height: 48px;
 }
-.row b,
 select:where(:not(.correction *, .records *)) {
   text-transform: capitalize;
-}
-.row b {
-  color: var(--accent);
-  padding-right: 10px;
-}
-select:where(:not(.correction *, .records *)) {
   border: 1px solid var(--muted);
   border-radius: 9px;
-  padding: 6px;
+  padding: 8px;
   background: var(--card);
   max-width: 100%;
 }
@@ -221,16 +221,16 @@ input:where(:not(.correction *, .records *)) {
 hr {
   border: 0;
   border-top: 1px solid var(--line);
-  margin: 18px 0;
+  margin: 16px 0;
 }
 .tip,
 .reduced {
-  margin-top: 18px;
+  margin-top: 16px;
   font-size: 14px;
   color: var(--muted);
   background: var(--wash);
   border-radius: 12px;
-  padding: 14px;
+  padding: 16px;
 }
 .reduced {
   display: none;
@@ -241,6 +241,7 @@ hr {
   }
 }
 #app > dialog {
+  box-shadow: var(--bless-shadow-plate);
   width: min(94%, 380px);
   color: var(--bless-color-text);
 }
@@ -269,7 +270,7 @@ hr {
 }
 .cover h2 {
   font-size: clamp(32px, 4vw, 44px);
-  margin-top: 6px;
+  margin-top: 4px;
 }
 .skyline {
   position: absolute;
@@ -277,13 +278,14 @@ hr {
   top: 0;
   width: 100%;
   height: 100%;
-  mask-image: linear-gradient(to right, transparent 19%, black 68%);
+  mask-image: linear-gradient(to right, transparent 32%, black 68%);
   z-index: -1;
 }
 .cover > div {
   width: fit-content;
-  background: radial-gradient(ellipse, var(--wash), transparent);
-  text-shadow: 0 0 12px var(--wash);
+  background: var(--wash);
+  padding-inline-end: 12px;
+  border-radius: 8px;
 }
 .body {
   padding: 24px 32px 28px;
@@ -314,9 +316,8 @@ hr {
 .compare p {
   font: 23px/1.45 var(--bless-font-serif);
 }
-.hours p {
-  font: 600 20px/1.5 var(--bless-font-sans);
-  font-variant-numeric: tabular-nums;
+.insertion {
+  white-space: nowrap;
 }
 mark {
   color: var(--accent);
@@ -334,16 +335,18 @@ mark {
 .result p + p {
   margin-top: 4px;
 }
+.outcome {
+  font-weight: bold;
+}
 .error {
   color: var(--bless-color-danger-text);
-  font-weight: bold;
 }
 .actions,
 .simulation {
   flex-wrap: wrap;
 }
 .actions .bless-button {
-  min-height: max(42px, var(--bless-target-min));
+  min-height: 44px;
   line-height: 1.35;
   max-width: 100%;
   padding: 8px 16px;
@@ -406,7 +409,7 @@ article[data-bless-expression="composition"] .compare > div + div {
 article[data-bless-expression="dialogue"] .question {
   justify-self: start;
   border-radius: 16px 16px 16px 0;
-  padding: 14px 18px;
+  padding: 12px 16px;
   background: var(--wash);
 }
 article[data-bless-expression="dialogue"] .compare {
@@ -454,6 +457,11 @@ article[data-bless-expression="narration"] .compare > div + div {
   width: 90px;
   bottom: -6px;
   transform-origin: left;
+}
+[data-counts] {
+  display: flex;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
 }
 .simulation {
   color: var(--muted);
@@ -510,7 +518,7 @@ article[data-bless-expression="narration"] .compare > div + div {
   }
   .choices button {
     height: 46px;
-    gap: 6px;
+    gap: 8px;
   }
   .workspace {
     margin-top: 16px;
@@ -519,7 +527,7 @@ article[data-bless-expression="narration"] .compare > div + div {
     padding: 28px 16px;
   }
   .skyline {
-    mask-image: linear-gradient(to right, transparent 38%, black 100%);
+    mask-image: linear-gradient(to right, transparent 54%, black 100%);
   }
   .body {
     padding: 20px 16px;
@@ -539,9 +547,6 @@ article[data-bless-expression="narration"] .compare > div + div {
   }
   .compare p {
     font-size: 20px;
-  }
-  .actions {
-    gap: 6px;
   }
   .actions .bless-button {
     padding: 8px 12px;
@@ -566,12 +571,8 @@ article[data-bless-expression="narration"] .compare > div + div {
 .actions .bless-button:focus-visible {
   outline-color: var(--bless-color-accent-text);
 }
-.actions .bless-button--loading .bless-spinner {
-  animation-delay: 200ms;
-}
 @media (prefers-reduced-motion: reduce) {
-  .actions .bless-button,
-  .actions .bless-spinner {
+  .actions .bless-button {
     animation: none;
     transition: none;
     transform: none;
@@ -610,21 +611,21 @@ dd {
   text-align: right;
   font-size: 14px;
 }
-.hours caption {
-  text-align: left;
-  color: var(--muted);
-  margin-bottom: 8px;
-}
 .hours th,
 .hours td {
-  padding: 5px 8px;
+  padding: 8px;
   border-bottom: 1px solid var(--line);
 }
 .hours th:first-child {
   text-align: left;
 }
-.change {
-  background: var(--wash);
+.hours td,
+.hours th[scope="row"] {
+  font-size: 1rem;
+}
+.hours th[scope="col"] {
+  font-weight: 500;
+  color: var(--muted);
 }
 article[data-bless-expression="composition"] .hours td + td {
   border-left: 1px solid var(--muted);
@@ -638,31 +639,32 @@ article[data-bless-expression="dialogue"] .hours {
   }
   .hours th,
   .hours td {
-    padding: 6px 2px;
+    padding: 8px 4px;
     overflow-wrap: anywhere;
   }
   .cover > div {
-    background: var(--wash);
-    width: fit-content;
     padding: 4px;
-    border-radius: 6px;
   }
 }
 
 .stage .bless-card > .bless-card__body {
   padding: 0;
 }
-.stage .bless-card__media {
-  border-radius: inherit;
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
-}
 .reply .bless-alert {
   background: transparent;
 }
 .reply .bless-alert__text {
+  min-block-size: calc(2lh + 4px);
   font-size: 15px;
   line-height: 1.5;
+}
+@media (max-width: 480px) {
+  .reply .bless-alert__text {
+    min-block-size: calc(3lh + 4px);
+  }
+  .reply .actions .primary {
+    width: 100%;
+  }
 }
 .reply[data-bless-expression="continuity"] .bless-alert {
   padding: 0;
@@ -703,7 +705,7 @@ article[data-bless-expression="dialogue"] .hours {
     border-radius: 16px;
   }
   .switch button {
-    padding: 4px 6px;
+    padding: 4px 8px;
     font-size: 13px;
   }
 }

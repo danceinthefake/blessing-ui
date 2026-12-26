@@ -4,7 +4,7 @@
 
 Maya asks for one word. A writer adds it, saves the sentence, and loses the connection. The writer needs to know which part of the work to repeat.
 
-The [Phase 7 migration](../migration.md) connects this pilot to BlessCard, BlessButton, and BlessAlert in the Svelte package source. The pilot holds the examples in memory. Refreshing the page clears all six scenarios. No message or payroll request leaves the browser.
+The [Phase 7 migration](../migration.md) connects this pilot to BlessCard, BlessButton, and BlessAlert in the Svelte package source. The [Phase 13 review](../review.md) follows these components through a failed save, a failed delivery and a lost receipt. The pilot holds the examples in memory. Refreshing the page clears all six scenarios. No message or payroll request leaves the browser.
 
 ## Follow the reply
 
@@ -12,7 +12,7 @@ From the repository root, run `node design/pilot/serve.mjs`. Open the [local pre
 
 1. In **Chapter review**, select **Apply and reply**. Wait for the failed delivery.
 2. Select **Narration** at the top. Set **Section** to Composition and **Reply control** to Dialogue.
-3. Open **Pilot API reference**. Return to the same failure.
+3. Open **Pilot API reference**. Escape returns to its trigger. Open it again and select **Back to example** to focus **Retry reply**.
 4. Select **Retry reply**. Look for one save and two delivery attempts. Maya still has revision 4.
 5. Switch to **Payroll**. Save and submit the correction. Retry the request. The manager still needs to approve it.
 6. Return to **Chapter review**. The earlier receipt remains in place.
@@ -90,6 +90,7 @@ Run these commands from the repository root after installing workspace dependenc
 node design/pilot/check.mjs
 packages/svelte/node_modules/.bin/svelte-check --tsconfig design/pilot/tsconfig.json
 node design/pilot/interaction.mjs
+node design/pilot/review.mjs
 node design/pilot/forms.mjs
 node design/pilot/navigation.mjs
 node design/pilot/records.mjs

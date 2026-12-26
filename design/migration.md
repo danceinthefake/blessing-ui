@@ -181,7 +181,7 @@ Run `node design/migration.mjs --all` to list the sources by role. Use `--remain
 
 | Batch | Scope | Evidence to collect |
 | --- | --- | --- |
-| 1 · Review a change | Card, Button, Alert | Run the [studio checks](pilot/README.md#reproduce-the-review). Compare the saved result and the delivery attempts. |
+| 1 · Review a change | Card, Button, Alert | [Phase 13.1 findings](review.md) cover saving, delivery and recovery in both stories. Spoken feedback and participant testing remain open. |
 | 2 · Correct a value | Field, Input, Textarea, Select, Checkbox, Radio, RadioGroup, Switch, Form | Change Expression during an invalid edit. Preserve the value, caret, label, error, and focus. |
 | 3 · Work across boundaries | Dialogs, menus, navigation, and overlays | Preserve keyboard order, dismissal, and focus return across each boundary. |
 | 4 · Compare records | Tables, lists, charts, and other data views | Keep units, labels, selection, and reading order at narrow widths. |

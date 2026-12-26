@@ -11,7 +11,7 @@
   font-family: var(--bless-font-sans);
   font-weight: var(--bless-font-weight-bold);
   letter-spacing: var(--bless-tracking-wide);
-  line-height: var(--bless-leading-none);
+  line-height: var(--bless-leading-tight);
   text-decoration: none;
   text-transform: var(--bless-label-case);
   transform: none;
@@ -23,9 +23,7 @@
     box-shadow var(--bless-duration-base) var(--bless-ease-out);
 }
 .bless-button--accent {
-  --_c: var(
-    --bless-color-accent-text
-  ); /* outline/ghost text; solid fills come from BlessSkew */
+  --_c: var(--bless-color-accent-text); /* outline/ghost text; solid fills come from BlessSkew */
 }
 .bless-button--danger {
   --_c: var(--bless-color-danger-text); /* outline / ghost text; the solid fill is Skew's danger */
@@ -103,6 +101,22 @@
   cursor: progress;
   opacity: 1;
 }
+/* Reserve the slot immediately. A quick request never flashes a spinner. */
+.bless-button--loading > .bless-skew__inner > .bless-spinner {
+  animation: bless-button-wait 200ms step-end;
+}
+@keyframes bless-button-wait {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bless-button--loading > .bless-skew__inner > .bless-spinner {
+    animation:
+      bless-button-wait 200ms step-end,
+      bless-spin 0.9s var(--bless-ease-linear) 200ms infinite;
+  }
+}
 .bless-button--block {
   display: flex;
   width: 100%;
@@ -123,7 +137,9 @@
   padding: 0;
 }
 
-.bless-button .bless-skew__inner {
+.bless-button > .bless-skew__inner {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   gap: var(--bless-space-2);

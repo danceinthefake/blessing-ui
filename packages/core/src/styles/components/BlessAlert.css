@@ -9,7 +9,7 @@
   background: var(--bless-color-surface);
   font-family: var(--bless-font-sans);
   font-size: var(--bless-text-md);
-  line-height: var(--bless-leading-tight);
+  line-height: var(--bless-leading-normal);
   color: var(--bless-color-text);
 }
 .bless-alert--accent {
@@ -37,14 +37,14 @@
 .bless-alert__body {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
   display: grid;
   gap: var(--bless-space-1);
 }
 .bless-alert__title {
   font-size: var(--bless-text-sm);
   font-weight: var(--bless-font-weight-bold);
-  letter-spacing: var(--bless-tracking-wide);
-  text-transform: var(--bless-label-case);
+  line-height: var(--bless-leading-tight);
   /* text colour, not --_c: warning/success/info are fills, never legible as small text */
 }
 .bless-alert__text {
@@ -99,5 +99,4 @@
 }
 .bless-alert[data-bless-expression="narration"] > .bless-alert__body {
   font-family: var(--bless-font-serif);
-  line-height: var(--bless-leading-normal);
 }

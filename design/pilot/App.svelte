@@ -36,6 +36,12 @@
     if (palette === "megumi") delete root.dataset.palette;
     else root.dataset.palette = palette;
   });
+
+  function returnToExample(event: SubmitEvent) {
+    event.preventDefault();
+    reference.close();
+    document.querySelector<HTMLButtonElement>(".stage > :not([hidden]) .reply .primary")?.focus();
+  }
 </script>
 
 <header>
@@ -68,10 +74,7 @@
 </header>
 <main class="wrap" data-motion={calm ? "calm" : undefined} class:compact>
   <div class="intro">
-    <div>
-      <p class="kicker">Expression studio</p>
-      <h1>Told like a Story<span>.</span></h1>
-    </div>
+    <h1>Told like a Story<span>.</span></h1>
     <p>For Everyone</p>
   </div>
   <div class="choices" role="group" aria-label="Application Expression">
@@ -120,7 +123,6 @@
     </div>
     <aside>
       <h2>Expression</h2>
-      <div class="row">Application <b>{app}</b></div>
       <label>
         Section<select id="section" bind:value={section}>
           <option value={undefined}>Inherit</option>
@@ -143,7 +145,7 @@
       </label>
       <hr />
       <h2>Animation</h2>
-      <label>Application<input type="checkbox" role="switch" bind:checked={motion} /></label>
+      <label>Application motion<input type="checkbox" role="switch" bind:checked={motion} /></label>
       <label>
         Motion override<select id="override" bind:value={override}>
           <option value={undefined}>Inherit</option><option value={true}>On</option><option
@@ -201,7 +203,7 @@
   </form>
 </dialog>
 <dialog bind:this={reference} aria-labelledby="reference">
-  <form method="dialog">
+  <form method="dialog" onsubmit={returnToExample}>
     <h2 id="reference">Pilot API reference</h2>
     <p>
       {#if scenario === "block"}The block owns the loading state. Changing the outer card leaves the

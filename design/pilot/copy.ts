@@ -12,15 +12,16 @@ export function copy(payroll: boolean, id: boolean) {
   if (id)
     return payroll
       ? {
-          chapter: "Lembar waktu  •  16 Juni",
+          chapter: "Lembar waktu",
           title: "Jam kerja tambahan",
-          source: "Rani · Staf operasional",
+          source: "Rani, staf operasional",
           prompt: "Saya bekerja sampai pukul 18.00. Bisa tambahkan satu jam?",
           before: "8 jam",
           after: "9 jam",
-          review: "Kirim koreksi ke manajer sebelum Jumat pukul 16.00. Gaji belum berubah.",
+          review: "Ajukan ke manajer sebelum Jumat pukul 16.00. Gaji belum berubah.",
           saved: "Koreksi 9 jam tersimpan.",
-          initial: "Catatan awal 8 jam.",
+          initial: "Koreksi belum diajukan.",
+          awaiting: "Persetujuan masih diperlukan.",
           apply: "Simpan dan ajukan",
           sending: "Mengirim pengajuan…",
           failed: "Manajer belum menerima pengajuan.",
@@ -28,9 +29,9 @@ export function copy(payroll: boolean, id: boolean) {
           received: "Menunggu persetujuan manajer. Gaji belum berubah.",
         }
       : {
-          chapter: "Bab 04  •  Draf 5",
+          chapter: "Bab 4, draf 5",
           title: "Kereta terakhir",
-          source: "Maya · Editor",
+          source: "Maya, editor",
           prompt: "Bagaimana kalau kita tambahkan satu kata agar pembaca tahu dia terjebak?",
           before: "Kereta berangkat pukul enam.",
           after: "Kereta terakhir berangkat pukul enam.",
@@ -45,26 +46,26 @@ export function copy(payroll: boolean, id: boolean) {
         };
   return payroll
     ? {
-        chapter: "Timesheet  •  June 16",
+        chapter: "Timesheet",
         title: "The extra hour",
-        source: "Rani · Operations",
+        source: "Rani, Operations",
         prompt: "I worked until 6 pm. Can you add the missing hour?",
         before: "8 hours",
         after: "9 hours",
-        review:
-          "Submit the correction to your manager by Friday at 4 pm. Pay stays the same until approval.",
+        review: "Submit to your manager by Friday at 4 pm. Pay stays unchanged.",
         saved: "9 hours saved locally.",
-        initial: "Original entry of 8 hours.",
+        initial: "Correction not yet submitted.",
+        awaiting: "Approval is still required.",
         apply: "Save and submit",
         sending: "Submitting request…",
-        failed: "Your manager did not receive the request.",
+        failed: "Your manager didn’t receive the request.",
         retry: "Retry request",
         received: "Awaiting manager approval. Pay has not changed.",
       }
     : {
-        chapter: "Chapter 04  •  Draft 5",
+        chapter: "Chapter 4, draft 5",
         title: "The last train",
-        source: "Maya · Editor",
+        source: "Maya, editor",
         prompt: "Could we add one word so the reader knows she’s stranded?",
         before: "The train left at six.",
         after: "The last train left at six.",

@@ -45,7 +45,9 @@
     previous = next;
     if (!enabled || media.matches) return;
     const duration = parseFloat(
-      getComputedStyle(root).getPropertyValue(pending ? "--bless-cue-feedback" : "--bless-cue-emphasis"),
+      getComputedStyle(root).getPropertyValue(
+        pending ? "--bless-cue-feedback" : "--bless-cue-emphasis",
+      ),
     );
     if (!duration) return;
     const frames = {
@@ -94,7 +96,12 @@
     <span class="cue" aria-hidden="true" bind:this={cue}></span>
     <BlessAlert {expression} {expressionMotion} aria-atomic="true" id={description}>
       {#if context || reference}<p>{context} {reference}</p>{/if}
-      <p class:error={stage === "failed" || stage === "saveError"}>{status}</p>
+      <p
+        class:outcome={!pending && stage !== "review"}
+        class:error={stage === "failed" || stage === "saveError"}
+      >
+        {status}
+      </p>
     </BlessAlert>
   </div>
   <div class="actions">

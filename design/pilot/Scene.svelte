@@ -34,10 +34,9 @@
   const status = $derived(
     {
       ...text,
-      saving: id ? "Menyimpan…" : "Saving…",
-      unknown: id
-        ? "Status pengiriman belum diketahui."
-        : "Delivery unknown. Look up the original request.",
+      saving: text.initial,
+      sending: text.awaiting ?? text.initial,
+      unknown: id ? "Status pengiriman belum diketahui." : "Delivery unknown.",
       saveError: id ? "Gagal menyimpan. Belum ada yang dikirim." : "Save failed. Nothing was sent.",
       deferred: id ? "Ditunda. Belum ada yang dikirim." : "Deferred. Nothing was sent.",
     }[stage],
@@ -45,8 +44,8 @@
   const action = $derived(
     {
       review: text.apply,
-      saving: status,
-      sending: status,
+      saving: id ? "Menyimpan…" : "Saving…",
+      sending: text.sending,
       failed: text.retry,
       saveError: id ? "Coba simpan lagi" : "Retry save",
       unknown: id ? "Lihat status" : "Check delivery",
@@ -111,8 +110,7 @@
     </div>
     {#if payroll}
       <div class="compare hours">
-        <table>
-          <caption>{id ? "Jam kerja · Juni" : "Hours worked · June"}</caption>
+        <table aria-label={id ? "Jam kerja" : "Hours worked"}>
           <thead>
             <tr>
               <th scope="col">{id ? "Tanggal" : "Date"}</th><th scope="col">
@@ -123,13 +121,11 @@
             </tr>
           </thead>
           <tbody>
-            {#each [15, 16, 17] as day}
-              <tr class:change={day === 16}>
-                <th scope="row">{day}</th><td>{text.before}</td><td>
-                  {#if day === 16}<mark>{text.after}</mark>{:else}{text.before}{/if}
-                </td>
-              </tr>
-            {/each}
+            <tr>
+              <th scope="row">{id ? "16 Juni" : "June 16"}</th>
+              <td>{text.before}</td>
+              <td><mark>{text.after}</mark></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -143,7 +139,7 @@
         <div>
           <small>{edits ? (id ? "Tersimpan" : "Saved") : id ? "Usulan" : "Proposed"}</small>
           <p>
-            {words[0]} <mark>{words[1]}</mark>
+            <span class="insertion">{words[0]} <mark>{words[1]}</mark></span>
             {words.slice(2).join(" ")}
           </p>
         </div>
@@ -165,7 +161,7 @@
         : edits
           ? text.saved
           : ""}
-      reference={stage === "received" && !payroll ? "" : text.initial}
+      reference={!payroll && stage !== "received" && !pending ? text.initial : ""}
       decline={payroll
         ? undefined
         : () => {
@@ -179,6 +175,7 @@
 <div class="simulation">
   <label>
     Simulation<select
+      data-local-state
       aria-label="Simulation of first interruption"
       disabled={stage !== "review"}
       bind:value={fault}
@@ -188,9 +185,8 @@
     </select>
   </label>
   <span data-counts>
-    {edits}
-    {edits === 1 ? "save" : "saves"} · {attempts}
-    {attempts === 1 ? "attempt" : "attempts"}
+    <span>{edits} {edits === 1 ? "save" : "saves"}</span>
+    <span>{attempts} {attempts === 1 ? "attempt" : "attempts"}</span>
   </span>
   <button onclick={reset}>Reset</button>
 </div>
