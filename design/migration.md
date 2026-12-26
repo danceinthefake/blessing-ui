@@ -42,7 +42,7 @@ Each control applies its [Expression styles](../packages/core/src/styles/form-ex
 
 The writer opens the editor menu, selects Rani, and checks revision 4. A different choice of Expression must never change the recipient. The [handoff example](pilot/Handoff.svelte) keeps draft 5 and the notes private.
 
-**Belonging and voice** gives the writer control of the audience. **Possibility and commitment** makes the last reversible step explicit. The confirmation names the recipient and the revision. A canceled send returns focus to the trigger. After delivery, that trigger becomes unavailable. Focus moves to the receipt.
+**Belonging and voice** gives the writer control of the audience. **Possibility and commitment** makes the last reversible step explicit. The confirmation names the recipient and the revision. A canceled send returns focus to the trigger. After delivery, the writer can inspect the sent copy. The editor choice and send action disappear. Focus moves to the single receipt.
 
 | Components | Lead and reason | How the other principles help |
 | --- | --- | --- |
@@ -52,11 +52,11 @@ The writer opens the editor menu, selects Rani, and checks revision 4. A differe
 | BlessModal, BlessSheet, BlessDrawer | Manuscript keeps the relevant copy in view. | Threshold gives the person a way back. Exchange restores focus on dismissal. |
 | BlessAlertDialog, BlessActionSheet | Threshold names the consequence before commitment. | Manuscript identifies the affected work. Exchange reports what happened after the choice. |
 
-Continuity keeps the existing panel shape and follows its edge. Composition separates the header and content with a rule. Dialogue marks the leading edge of a response. Narration uses the reading face and limits the width of long dialog text.
+Continuity keeps the existing panel shape and follows its edge. Composition separates the header and content with a rule. Dialogue gives the panel a reply corner and emphasizes its heading. Narration uses the reading face and limits the width of long dialog text.
 
 Use the [shared styles](../packages/core/src/styles/navigation-expressions.css) on the visible panel. The browser can place that panel above the page. The Svelte context still comes from the opening section. A local override changes the panel alone. Independent buttons inside it keep their own choices.
 
-The [component tests](../packages/svelte/src/components/expression.test.ts) cover all 16 additions. The [Chromium exercise](pilot/navigation.mjs) covers tabs, dropdown, tooltip, popover, drawer, modal, and confirmation. Separate browser trials remain open for the other navigation layouts and menu variants.
+The [component tests](../packages/svelte/src/components/expression.test.ts) cover all 16 additions. The [Chromium exercise](pilot/navigation.mjs) covers tabs, dropdown, tooltip, popover, drawer, modal, and confirmation. The [companion fixture](pilot/NavigationFixture.svelte) exercises the other navigation layouts and menu variants in all four Expressions.
 
 ## Batch 4 · Find the extra hour
 
@@ -183,7 +183,7 @@ Run `node design/migration.mjs --all` to list the sources by role. Use `--remain
 | --- | --- | --- |
 | 1 · Review a change | Card, Button, Alert | [Phase 13.1 findings](review.md) cover saving, delivery and recovery in both stories. Spoken feedback and participant testing remain open. |
 | 2 · Correct a value | Field, Input, Textarea, Select, Checkbox, Radio, RadioGroup, Switch, Form | [Phase 13.2 findings](forms.md) cover invalid edits, focus, selection, privacy and rechecking the hours. Spoken feedback and participant testing remain open. |
-| 3 · Work across boundaries | Dialogs, menus, navigation, and overlays | Preserve keyboard order, dismissal, and focus return across each boundary. |
+| 3 · Work across boundaries | Dialogs, menus, navigation, and overlays | [Phase 13.3 findings](handoff.md) cover navigation, dismissal, focus return and the delivery receipt. Spoken feedback and participant testing remain open. |
 | 4 · Compare records | Tables, lists, charts, and other data views | Keep units, labels, selection, and reading order at narrow widths. |
 | 5 · Complete the inventory | Remaining components, internal helpers, and blocks | Record direct support or the parent that supplies context. Document any remaining gaps. |
 

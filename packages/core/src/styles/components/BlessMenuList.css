@@ -16,6 +16,9 @@
   top: calc(-1 * var(--bless-space-1) - 1px);
 }
 .bless-menu__item {
+  min-block-size: var(--bless-target-min);
+  min-inline-size: var(--bless-target-min);
+  box-sizing: border-box;
   position: relative;
   display: flex;
   align-items: center;
@@ -34,7 +37,7 @@
   background: var(--bless-color-surface);
 }
 .bless-menu__item:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: -2px;
 }
 .bless-menu__item[aria-expanded="true"] {

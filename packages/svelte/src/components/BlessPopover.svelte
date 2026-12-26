@@ -116,8 +116,11 @@
     if (mode === "hover") later(true, 0);
   }
 
-  function onFocusout() {
-    if (mode === "hover") later(false, closeDelay);
+  function onFocusout(event: FocusEvent) {
+    if (mode === "hover") return later(false, closeDelay);
+    const next = event.relatedTarget as Node | null;
+    if (mode !== "click" || modal || !next) return;
+    if (!anchorEl?.contains(next) && !panelEl?.contains(next)) setOpen(false);
   }
 
   function onAnchorClick() {

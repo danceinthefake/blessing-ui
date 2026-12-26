@@ -13,7 +13,6 @@
   }
   &[data-bless-expression="dialogue"] {
     border-end-start-radius: 0;
-    border-inline-start: var(--bless-space-1) solid var(--bless-color-accent-text);
   }
   &[data-bless-expression="narration"] {
     font-family: var(--bless-font-serif);
@@ -24,7 +23,6 @@
   border-radius: var(--bless-space-1);
 }
 .bless-dropdown[data-bless-expression="dialogue"] > .bless-menu {
-  border-start-start-radius: 0;
   border-end-start-radius: 0;
 }
 .bless-dropdown[data-bless-expression="narration"] > .bless-menu {
@@ -32,6 +30,7 @@
 }
 :is(.bless-modal__panel, .bless-sheet__panel)[data-bless-expression="composition"]
   > :is(.bless-modal__header, .bless-sheet__header) {
+  padding-block-end: var(--bless-space-4);
   border-block-end: var(--bless-border-width) solid var(--bless-color-field-edge);
 }
 :is(.bless-modal__panel, .bless-sheet__panel)[data-bless-expression="narration"]
@@ -44,7 +43,6 @@
 :is(
   .bless-navmenu,
   .bless-menubar,
-  .bless-tabs,
   .bless-breadcrumb,
   .bless-sidebar-nav,
   .bless-pagenav,
@@ -63,10 +61,20 @@
     line-height: var(--bless-leading-normal);
   }
 }
+.bless-modal__panel[data-bless-expression="dialogue"] > .bless-modal__header > .bless-modal__title,
+.bless-sheet__panel[data-bless-expression="dialogue"] > .bless-sheet__header > .bless-sheet__title,
+.bless-popover[data-bless-expression="dialogue"] > .bless-popover__title {
+  color: var(--bless-color-accent-text);
+}
+/* The list shows the current destination. Leave the content free to own its cues. */
+.bless-tabs[data-bless-expression="composition"] > .bless-tabs__list {
+  border-block-end-color: var(--bless-color-field-edge);
+}
 .bless-tabs[data-bless-expression="composition"] > .bless-tabs__list > .bless-tabs__tab {
   border-radius: var(--bless-space-1);
 }
 .bless-tabs[data-bless-expression="dialogue"] > .bless-tabs__list > .bless-tabs__tab {
+  border-radius: var(--bless-space-3);
   border-end-end-radius: 0;
 }
 .bless-sidebar-nav[data-bless-expression="narration"]
@@ -95,12 +103,12 @@
       .bless-sheet__panel,
       .bless-dropdown,
       .bless-navmenu__panel,
+      .bless-tabs:has(> .bless-tabs__list:focus-within),
       .bless-popover,
       .bless-tooltip,
       :is(
         .bless-navmenu,
         .bless-menubar,
-        .bless-tabs,
         .bless-breadcrumb,
         .bless-sidebar-nav,
         .bless-pagenav,

@@ -54,3 +54,5 @@ The contrast check sampled 15 pairs on the invalid form in each of 72 combinatio
 **Judgment.** Keep the two groups and the check tied to the hours. The person can correct a slip without retyping a note or choosing the recipient again. Keep the shared focus fix for any form that supplies its own validation message. The Megumi action has little room for a lighter label background.
 
 Before closing the human review, ask someone which hours they checked after the accidental edit and who can read the note. Verify the first error and preview with a screen reader. These checks cover Chromium and emulated touch. Other engines, physical devices and spoken output remain untested in this batch.
+
+[Phase 13.3](handoff.md) follows a different private draft. Which words will the editor receive?

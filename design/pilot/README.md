@@ -34,13 +34,15 @@ The [form exercise](forms.mjs) switches Expressions programmatically to isolate 
 
 ## Hand off a revision
 
-1. Select **Handoff**. Focus **Choose editor** and press Down Arrow to open the menu.
-2. Move to Rani. Press Escape. Maya remains the recipient until you select another editor.
-3. Select Rani. Set **Section** to Composition and **Preview dialog** to Dialogue.
-4. Open **Preview copy**. The footer button keeps Composition. Press Escape to return to the trigger.
-5. Open **Version history**. Compare revision 4 with private draft 5. Close the drawer.
-6. Select **Send revision 4**. Cancel once. Then repeat and select **Send copy**.
-7. Read the simulated receipt. Rani received revision 4. Approval remains open.
+1. Select **Handoff**. Open **Receipt** before sending. Choose **Review the copy** to return.
+2. Focus **Choose editor**. Press Up Arrow to highlight Rani, then Escape. Maya remains the recipient.
+3. Choose Rani with Up Arrow and Enter. Set **Section** to Composition and **Preview dialog** to Dialogue.
+4. Open **Version history**. Find the word *last* in draft 5. Close the drawer and open **Preview copy**. Only the earlier sentence appears. The footer button keeps Composition.
+5. Press Escape. Open **What gets shared?** and press Shift+Tab. The explanation closes and focus returns to **Send revision 4**.
+6. Open the confirmation and cancel once. Repeat and select **Send copy**. The receipt names Rani and quotes the sentence. Approval is still pending.
+7. Choose **Review the copy**. You can inspect the copy again. To try another editor, open **Receipt** and choose **Reset simulation**.
+
+Read the [Phase 13.3 findings](../handoff.md) for the keyboard fixes and the contrast measurements.
 
 The [navigation exercise](navigation.mjs) changes the Expression programmatically while a menu or dialog holds focus. This isolates the effect of a style change. In normal use, close the dialog before using the studio controls.
 

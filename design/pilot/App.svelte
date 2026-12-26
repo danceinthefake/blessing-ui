@@ -40,7 +40,11 @@
   function returnToExample(event: SubmitEvent) {
     event.preventDefault();
     reference.close();
-    document.querySelector<HTMLButtonElement>(".stage > :not([hidden]) .reply .primary")?.focus();
+    document
+      .querySelector<HTMLButtonElement>(
+        ".stage > :not([hidden]) :is(.reply .primary, .handoff [role=tab][aria-selected=true])",
+      )
+      ?.focus();
   }
 </script>
 

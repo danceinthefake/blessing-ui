@@ -2,7 +2,6 @@
   import { tick } from "svelte";
   import BlessCard from "../../packages/svelte/src/components/BlessCard.svelte";
   import BlessButton from "../../packages/svelte/src/components/BlessButton.svelte";
-  import BlessAlert from "../../packages/svelte/src/components/BlessAlert.svelte";
   import BlessTabs from "../../packages/svelte/src/components/BlessTabs.svelte";
   import BlessModal from "../../packages/svelte/src/components/BlessModal.svelte";
   import BlessDrawer from "../../packages/svelte/src/components/BlessDrawer.svelte";
@@ -28,7 +27,8 @@
     art: boolean;
   } = $props();
   provideExpression(() => ({ expression: section }));
-  let receipt: ReturnType<typeof BlessAlert>;
+  let receipt = $state<HTMLParagraphElement>();
+  let editor: HTMLDivElement;
   let recipient = $state("Maya");
   let sentTo = $state("");
   let preview = $state(false);
@@ -39,6 +39,7 @@
     { value: "copy", label: id ? "Salinan" : "Review copy" },
     { value: "receipt", label: id ? "Tanda terima" : "Receipt" },
   ]);
+  const sentence = $derived(id ? "Kereta berangkat pukul enam." : "The train left at six.");
   const privacy = $derived(
     id ? "Draf 5 dan catatan Anda tetap pribadi." : "Draft 5 and your notes stay private.",
   );
@@ -52,11 +53,19 @@
         ? "Belum ada salinan yang dikirim."
         : "No copy sent yet.",
   );
+  async function reviewCopy() {
+    tab = "copy";
+    await tick();
+    editor.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')?.focus();
+  }
+
   async function deliver() {
+    if (sentTo) return;
     sentTo = recipient;
     confirm = false;
+    tab = "receipt";
     await tick();
-    receipt.focus();
+    receipt?.focus();
   }
 </script>
 
@@ -65,88 +74,110 @@
     <div class="cover">
       {#if art}<Skyline payroll={false} />{/if}
       <div>
-        <p class="kicker">{id ? "Bab 04 · Simulasi" : "Chapter 04 · Simulation"}</p>
+        <p class="kicker">{id ? "Simulasi bab 4" : "Chapter 4 simulation"}</p>
         <h2>{id ? "Salinan untuk editor" : "The editor’s copy"}</h2>
       </div>
     </div>
   {/snippet}
-  <div class="editor">
-    <p>
-      {id
-        ? "Editor Anda perlu membaca revisi 4. Pilih penerima dan periksa salinannya."
-        : "Your editor needs revision 4. Choose who gets it and check the copy before you send."}
-    </p>
-    <BlessTabs {tabs} bind:value={tab} label={id ? "Peninjauan" : "Chapter handoff"}>
+  <div class="editor" bind:this={editor}>
+    <BlessTabs
+      {tabs}
+      bind:value={tab}
+      data-local-state
+      label={id ? "Peninjauan" : "Chapter handoff"}
+    >
       {#snippet children({ tab: page })}
         {#if page.value === "copy"}
           <div class="handoff-copy">
-            <p>{id ? "Penerima" : "Recipient"} · <strong>{recipient}</strong></p>
             <div class="actions">
-              <BlessDropdownMenu
-                items={[{ label: "Maya" }, { label: "Rani" }]}
-                onselect={(item) => {
-                  if ("label" in item) recipient = item.label;
-                }}
-              >
-                {#snippet trigger()}
-                  <BlessButton variant="outline" disabled={!!sentTo}>
-                    {id ? "Pilih editor" : "Choose editor"}
-                  </BlessButton>
-                {/snippet}
-              </BlessDropdownMenu>
-              <BlessPopover title={id ? "Akses" : "Access"}>
-                {#snippet trigger()}
-                  <BlessButton variant="ghost">
-                    {id ? "Apa yang dibagikan?" : "What gets shared?"}
-                  </BlessButton>
-                {/snippet}
-                <p>{privacy}</p>
-              </BlessPopover>
+              <h3>{id ? `Revisi 4 untuk ${recipient}` : `Revision 4 for ${recipient}`}</h3>
+              {#if !sentTo}
+                <BlessDropdownMenu
+                  items={[{ label: "Maya" }, { label: "Rani" }]}
+                  onselect={(item) => {
+                    if ("label" in item) recipient = item.label;
+                  }}
+                >
+                  {#snippet trigger()}
+                    <BlessButton variant="outline">
+                      {id ? "Pilih editor" : "Choose editor"}
+                    </BlessButton>
+                  {/snippet}
+                </BlessDropdownMenu>
+              {/if}
             </div>
+            <p>
+              {id
+                ? "Kata “terakhir” hanya ada di draf 5. Periksa salinan untuk editor."
+                : "Only draft 5 calls it the last train. Check the editor’s copy."}
+            </p>
             <div class="actions">
-              <BlessButton onclick={() => (preview = true)}>
+              <BlessButton variant="outline" onclick={() => (preview = true)}>
                 {id ? "Pratinjau" : "Preview copy"}
               </BlessButton>
               <BlessTooltip
                 text={id ? "Bandingkan revisi 4 dan draf 5." : "Compare revision 4 with draft 5."}
               >
-                <BlessButton variant="outline" onclick={() => (historyOpen = true)}>
+                <BlessButton variant="ghost" onclick={() => (historyOpen = true)}>
                   {id ? "Riwayat" : "Version history"}
                 </BlessButton>
               </BlessTooltip>
             </div>
+            {#if !sentTo}
+              <div class="actions handoff-send">
+                <BlessButton color="accent" onclick={() => (confirm = true)}>
+                  {id ? "Kirim revisi 4" : "Send revision 4"}
+                </BlessButton>
+                <BlessPopover title={id ? "Akses" : "Access"}>
+                  {#snippet trigger()}
+                    <BlessButton variant="ghost">
+                      {id ? "Apa yang dibagikan?" : "What gets shared?"}
+                    </BlessButton>
+                  {/snippet}
+                  <p>{privacy}</p>
+                </BlessPopover>
+              </div>
+            {:else}
+              <p>{privacy}</p>
+            {/if}
           </div>
         {:else}
-          <p>{message}</p>
-          <p>{privacy}</p>
+          <div class="handoff-copy">
+            <p bind:this={receipt} tabindex="-1">{message}</p>
+            {#if sentTo}
+              <p>“{sentence}”</p>
+              <p>{privacy}</p>
+            {/if}
+            <div class="actions">
+              <BlessButton variant="outline" onclick={reviewCopy}>
+                {id ? "Lihat salinan" : "Review the copy"}
+              </BlessButton>
+              {#if sentTo}
+                <BlessButton
+                  variant="ghost"
+                  onclick={() => {
+                    recipient = "Maya";
+                    sentTo = "";
+                    reviewCopy();
+                  }}
+                >
+                  {id ? "Ulangi simulasi" : "Reset simulation"}
+                </BlessButton>
+              {/if}
+            </div>
+          </div>
         {/if}
       {/snippet}
     </BlessTabs>
-    <BlessAlert bind:this={receipt} tabindex="-1">{message}</BlessAlert>
-    <div class="actions">
-      <BlessButton color="accent" disabled={!!sentTo} onclick={() => (confirm = true)}>
-        {id ? "Kirim revisi 4" : "Send revision 4"}
-      </BlessButton>
-      <BlessButton
-        variant="ghost"
-        onclick={() => {
-          recipient = "Maya";
-          sentTo = "";
-          tab = "copy";
-        }}
-      >
-        {id ? "Ulangi" : "Reset simulation"}
-      </BlessButton>
-    </div>
   </div>
   <BlessModal
     bind:open={preview}
-    title={id ? "Revisi 4" : "Revision 4"}
+    title={id ? `Revisi 4 untuk ${recipient}` : `Revision 4 for ${recipient}`}
     labels={close}
     expression={component}
     expressionMotion={override}
   >
-    <p>{id ? "Kereta berangkat pukul enam." : "The train left at six."}</p>
+    <p>{sentence}</p>
     <p>{privacy}</p>
     {#snippet footer()}
       <BlessButton onclick={() => (preview = false)}>
@@ -155,11 +186,11 @@
     {/snippet}
   </BlessModal>
   <BlessDrawer bind:open={historyOpen} title={id ? "Riwayat" : "Version history"} labels={close}>
-    <p>{id ? "Revisi 4 · Kereta berangkat pukul enam." : "Revision 4 · The train left at six."}</p>
+    <h3>{id ? "Revisi 4" : "Revision 4"}</h3>
+    <p>{sentence}</p>
+    <h3>{id ? "Draf 5" : "Draft 5"}</h3>
     <p>
-      {id
-        ? "Draf 5 · Kereta terakhir berangkat pukul enam."
-        : "Draft 5 · The last train left at six."}
+      {id ? "Kereta terakhir berangkat pukul enam." : "The last train left at six."}
     </p>
     <p>{privacy}</p>
   </BlessDrawer>

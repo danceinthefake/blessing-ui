@@ -85,6 +85,8 @@
     userStyle ? `${floating.styleText};${userStyle}` : floating.styleText,
   );
 
+  let initialFocus: "first" | "last" = "first";
+
   function focusMenu(which: "first" | "last") {
     const root = panel?.querySelector<HTMLElement>(":scope > .bless-menu");
     const items = [
@@ -106,7 +108,8 @@
     tick().then(() => {
       sync(o);
       if (o) {
-        focusMenu("first");
+        focusMenu(initialFocus);
+        initialFocus = "first";
         if (bar) bar.active.value = id;
       } else {
         virtual = null;
@@ -139,14 +142,21 @@
   function onTriggerKey(e: KeyboardEvent) {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
+      const edge = e.key === "ArrowUp" ? "last" : "first";
+      if (open) return focusMenu(edge);
+      initialFocus = edge;
       open = true;
-      tick().then(() => focusMenu(e.key === "ArrowUp" ? "last" : "first"));
     }
     if (bar && (logicalKey(e) === "ArrowLeft" || logicalKey(e) === "ArrowRight"))
       bar.focusNext(id, logicalKey(e) === "ArrowRight" ? 1 : -1);
   }
 
   function onListKey(e: KeyboardEvent) {
+    if (e.key === "Tab" && e.shiftKey && !context) {
+      e.preventDefault();
+      close();
+      return;
+    }
     if (
       bar &&
       (logicalKey(e) === "ArrowLeft" || logicalKey(e) === "ArrowRight") &&

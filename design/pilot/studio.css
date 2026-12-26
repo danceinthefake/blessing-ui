@@ -746,7 +746,22 @@ article[data-bless-expression="dialogue"] .hours {
   gap: 16px;
 }
 .handoff .bless-tabs__panel {
-  padding-block: 16px;
+  padding-block: 16px 0;
+}
+.handoff h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.handoff .bless-sheet__body p + h3 {
+  margin-top: 16px;
+}
+.handoff .handoff-send {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.handoff-copy > p:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 .handoff .bless-dropdown__anchor,
 .handoff .bless-tooltip__anchor,
