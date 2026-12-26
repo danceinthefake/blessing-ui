@@ -85,8 +85,8 @@ Open the [moderator setup](http://127.0.0.1:4291/session.html) and follow the [P
 
 Use the local examples with writers, people who review hours and developers. Include Indonesian readers and people who use a keyboard or screen reader. Give each person the task before explaining the design. Record their first answer and first action.
 
-1. **The writer** accepts an edit and loses the receipt. Ask which version Maya has and what they would do next. Watch for an unnecessary second send.
+1. **The writer or payroll worker** loses a receipt. [Vary the opening story and both outcomes](receipt-order.md#run-the-comparison). Ask what the next press would do before and after the second check. Listen for a lookup mistaken for a second send.
 2. **The reviewer** sees [two different weeks](second-week.md), one table at a time. Vary the opening week and layout independently between people. Ask what changed and what checking a reason means. Record missed shifts, mismatched reasons and any assumption that payment has occurred. Use the first table for unaided discovery.
 3. **The developer** resumes yesterday’s handover. Ask them to build the example they left open. Check the passage, reader and animation settings in the running app.
 
-If someone misses Friday’s hour, revisit the placement of the reason before changing the styling. If someone resends a request, revisit the distinction between failure and uncertainty. The homepage study always finds the original request. The [Phase 15 studio exercise](delivery.md) lets the lookup stay unresolved. A production service still needs a way to reconcile the original attempt.
+If someone misses Friday’s hour, revisit the placement of the reason before changing the styling. If someone resends a request, revisit the distinction between failure and uncertainty. The homepage study always finds the original request. Both the [studio](delivery.md) and the [participant tasks](receipt-order.md) can leave delivery unresolved. A production service still needs a way to reconcile the original attempt.

@@ -43,7 +43,8 @@ try {
   const errors = [];
   context.on("weberror", (e) => errors.push(e.error().message));
   const setup = await context.newPage();
-  await setup.goto(server.resolvedUrls.local[0] + "session.html");
+  const session = server.resolvedUrls.local[0] + "session.html";
+  await setup.goto(session + "?start=other&writer=0&payroll=4");
   const choose = (name, value) =>
     setup.getByRole("combobox", { name }).selectOption(value);
   await setup.locator("main").waitFor();
@@ -56,6 +57,43 @@ try {
     assert(await control.evaluate((el) => el === document.activeElement));
   }
   await audit(setup);
+  const assignments = () =>
+    setup.locator('a[href*="case="]').evaluateAll((links) =>
+      links.map((link) => {
+        const params = new URL(link.href).searchParams;
+        return [params.get("task"), params.get("case")];
+      }),
+    );
+  assert.deepEqual(await assignments(), [
+    ["writer", "1"],
+    ["payroll", "2"],
+  ]);
+  await choose("First task", "payroll");
+  assert.deepEqual(await assignments(), [
+    ["payroll", "2"],
+    ["writer", "1"],
+  ]);
+  assert.equal(await setup.getByLabel("Payroll outcome").inputValue(), "2");
+  assert.equal(await setup.getByLabel("Writer outcome").inputValue(), "1");
+  const codes = ["1", "2", "3"];
+  for (const start of ["writer", "payroll"]) {
+    await choose("First task", start);
+    for (const writer of codes) {
+      await choose("Writer outcome", writer);
+      for (const payroll of codes) {
+        await choose("Payroll outcome", payroll);
+        const pair = [
+          ["writer", writer],
+          ["payroll", payroll],
+        ];
+        assert.deepEqual(
+          await assignments(),
+          start === "writer" ? pair : pair.reverse(),
+        );
+      }
+    }
+  }
+  await choose("Writer outcome", "2");
   await choose("Task language", "id");
   await choose("Delivery Expression", "dialogue");
   await choose("Table limit", "560");
@@ -67,7 +105,7 @@ try {
     await setup
       .locator("select")
       .evaluateAll((fields) => fields.map((el) => el.value)),
-    ["id", "dialogue", "560", "a", "23"],
+    ["id", "dialogue", "payroll", "3", "2", "560", "a", "23"],
   );
   for (const first of ["a", "b"]) {
     await choose("First table", first);
@@ -206,42 +244,103 @@ try {
     for (const expression of expressions) {
       await choose("Delivery Expression", expression);
       for (const payroll of [false, true]) {
-        const page = await open(payroll ? /payroll task/ : /writer task/);
-        const url = page.url();
+        const story = payroll ? "payroll" : "writer";
         const text = copy(payroll, id);
-        await page.setViewportSize({ width: 360, height: 900 });
-        assert.equal(await page.locator("html").getAttribute("lang"), lang);
-        assert.equal(
-          await page.locator("article").getAttribute("data-bless-expression"),
-          expression,
-        );
-        assert.equal(
-          await page.locator("select,.simulation,[data-counts],a").count(),
-          0,
-        );
-        assert.doesNotMatch(
-          url + (await page.title()),
-          /late|rejected|receipt|failure/i,
-        );
-        await page.keyboard.press("Tab");
-        const button = page.locator("button.primary");
-        assert.equal(await button.innerText(), text.apply);
-        for (const stage of [
-          "unknown",
-          "unresolved",
-          ...(payroll ? ["failed"] : []),
-          "received",
-        ]) {
-          assert(await button.evaluate((el) => document.activeElement === el));
+        let firstCheck;
+        for (const code of codes) {
+          await choose(payroll ? "Payroll outcome" : "Writer outcome", code);
+          const page = await open(payroll ? /payroll task/ : /writer task/);
+          const url = page.url();
+          assert.deepEqual(Object.fromEntries(new URL(url).searchParams), {
+            task: story,
+            lang,
+            expression,
+            case: code,
+          });
+          await page.setViewportSize({ width: 360, height: 900 });
+          assert.equal(await page.locator("html").getAttribute("lang"), lang);
+          const card = page.locator("article");
+          assert.equal(
+            await card.getAttribute("data-bless-expression"),
+            expression,
+          );
+          assert.equal(
+            await page.locator("select,.simulation,[data-counts],a").count(),
+            0,
+          );
+          assert.doesNotMatch(
+            url + (await page.title()),
+            /late|rejected|offline|receipt|failure/i,
+          );
+          await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+          await page.clock.pauseAt(new Date("2026-01-01T00:01:00Z"));
+          await page.keyboard.press("Tab");
+          const button = page.locator("button.primary");
+          const stage = async (expected) => {
+            assert.equal(await card.getAttribute("data-stage"), expected);
+            assert(
+              await button.evaluate((el) => document.activeElement === el),
+            );
+          };
+          await stage("review");
+          assert.equal(await button.innerText(), text.apply);
           await page.keyboard.press("Enter");
-          await page.locator('article[data-stage="' + stage + '"]').waitFor();
-          if (stage === "unresolved") await audit(page);
-          if (stage === "failed")
+          await page.clock.fastForward(360);
+          await page.clock.fastForward(720);
+          await stage("unknown");
+          const lookup = async () => {
+            await page.keyboard.down("Enter");
+            await stage("checking");
+            await page.clock.fastForward(720);
+            // Holding the key across a result must never activate the new action.
+            await page.keyboard.down("Enter");
+            await page.keyboard.up("Enter");
+          };
+          await lookup();
+          await stage("unresolved");
+          const screen = await page.locator("main").innerText();
+          firstCheck ??= screen;
+          assert.equal(screen, firstCheck);
+          if (code === "1") {
+            await page.clock.resume();
+            await audit(page);
+            await page.clock.pauseAt(
+              new Date((await page.evaluate(() => Date.now())) + 1000),
+            );
+          }
+          await lookup();
+          await stage({ 1: "received", 2: "failed", 3: "unresolved" }[code]);
+          const status = page.getByRole("status");
+          if (code === "3") {
+            await lookup();
+            await stage("unresolved");
+            assert.equal(await page.locator("main").innerText(), firstCheck);
+            assert.equal(await card.getByRole("button").count(), 1);
+            assert.equal(
+              await button.innerText(),
+              id ? "Cek status lagi" : "Check delivery again",
+            );
+            assert(
+              (await card.locator(".bless-alert").innerText()).includes(
+                text.saved,
+              ),
+            );
+          }
+          await page.clock.resume();
+          await audit(page);
+          if (code === "2") {
+            assert.equal(await status.innerText(), text.failed);
             assert.equal(await button.innerText(), text.retry);
+            await page.keyboard.press("Space");
+            await stage("sending");
+            await page.clock.fastForward(720);
+            await stage("received");
+          }
+          if (code !== "3")
+            assert.equal(await status.innerText(), text.received);
+          assert.equal(page.url(), url);
+          await page.close();
         }
-        assert.equal(await page.getByRole("status").innerText(), text.received);
-        assert.equal(page.url(), url);
-        await page.close();
       }
     }
   }
@@ -262,7 +361,7 @@ try {
   assert.equal(download.suggestedFilename(), "reading-list.tar.gz");
   assert.deepEqual(errors, []);
   console.log(
-    "24 table views, 16 delivery journeys, one handover download and",
+    "18 delivery assignments, 24 table views, 48 delivery journeys, one handover download and",
     scans,
     "axe scans passed",
   );

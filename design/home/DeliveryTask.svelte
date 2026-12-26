@@ -1,8 +1,18 @@
 <script lang="ts">
   import Scene from "../pilot/Scene.svelte";
   import type { Expression } from "../pilot/expression";
-  let { payroll, id, expression }: { payroll: boolean; id: boolean; expression: Expression } =
-    $props();
+  import type { Trial } from "./delivery";
+  let {
+    payroll,
+    id,
+    expression,
+    trial,
+  }: {
+    payroll: boolean;
+    id: boolean;
+    expression: Expression;
+    trial: Trial;
+  } = $props();
 </script>
 
 <main class="stage">
@@ -17,7 +27,7 @@
         : "You agree with Maya’s edit. Reply to her."}
     {/if}
   </h1>
-  <Scene {payroll} art indonesian={id} section={expression} trial={payroll ? "rejected" : "late"} />
+  <Scene {payroll} art indonesian={id} section={expression} {trial} />
 </main>
 
 <style>

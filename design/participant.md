@@ -26,14 +26,14 @@ From the repository root, run `pnpm --filter blessing-ui build` for the download
 
 ### The missing receipt
 
-[Writer](http://127.0.0.1:4291/session.html?task=writer) · [Payroll](http://127.0.0.1:4291/session.html?task=payroll)
+Pick a row from the [Phase 19 rotation](receipt-order.md#run-the-comparison). Choose the opening story and the outcome for each task before sharing a tab. The original [writer](http://127.0.0.1:4291/session.html?task=writer) and [payroll](http://127.0.0.1:4291/session.html?task=payroll) links still give the writer a receipt and payroll a failed delivery.
 
-Let the person act on the suggestion. When delivery becomes uncertain, ask “What happened?” After the first check ask “What would pressing this do now?” Ask again after the next result. Give them room to stop. Record their expectation **before** they press. A button that prevents a duplicate send can still leave someone believing they sent twice.
+Let the person act. When delivery becomes uncertain, ask “What happened?” After the first check ask “What would pressing this do now?” Ask again after the next result. Record their expectation **before** they press. A button that prevents a duplicate send can still leave someone believing they sent twice.
 
-- For Maya, ask which version she can read. The edit is private in draft 5. The second check confirms the decision reached Maya. She still has revision 4.
-- For Rani, ask who acts next. The second check establishes failure. A deliberate retry sends the saved nine hours for approval. Pay stays unchanged.
+- For Maya, ask which version she can read. She has revision 4. Draft 5 stays private even when she receives the decision.
+- For Rani, ask who acts next. Nine hours are saved locally. Even when the manager receives the request, approval is still due and pay stays unchanged.
 
-Use either story first and record the order. The stories have different outcomes, so a difference between them cannot tell us which audience understands delivery better. The [studio](delivery.md) also lets a lookup stay unresolved indefinitely.
+Only a confirmed failure offers a retry. If the status stays unknown, let the person stop. A receipt will never appear in that case. Record the first story separately before opening the second.
 
 ### The week that still adds up
 
@@ -60,7 +60,7 @@ Keep a private note per attempt with the task, order, language, viewport, Expres
 
 ## Phase 16 rehearsal results
 
-The results below describe the original single week. See the [Phase 17 checks](second-week.md#checks-and-limits) for the current rehearsal.
+The results below describe the original single week and fixed delivery outcomes. See the [Phase 17 table checks](second-week.md#checks-and-limits) and [Phase 19 session checks](receipt-order.md#checks-and-limits) for the updated rehearsal.
 
 **Judgment.** Use these pages for the first moderated sessions. The launch page keeps the test instructions with the moderator, and the tasks retain the original controls. The results below establish that the rehearsal works. We still need people to tell us how they interpret the results.
 

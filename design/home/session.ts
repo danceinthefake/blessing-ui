@@ -1,5 +1,6 @@
 import { mount } from "svelte";
 import { choice } from "./view";
+import { outcomes, resultFor } from "./delivery";
 import { weeks } from "./weeks";
 import { expressions } from "./settings";
 
@@ -23,6 +24,7 @@ if (task === "writer" || task === "payroll") {
     target,
     props: {
       payroll: task === "payroll",
+      trial: outcomes[resultFor(task, "case")].trial,
       id,
       expression: choice("expression", expressions, "continuity"),
     },

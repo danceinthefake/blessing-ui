@@ -21,7 +21,7 @@
     override?: boolean;
     art: boolean;
     indonesian: boolean;
-    trial?: "late" | "rejected";
+    trial?: "late" | "rejected" | "offline";
   } = $props();
   provideExpression(() => ({ expression: section }));
   const text = $derived(copy(payroll, id));
