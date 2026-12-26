@@ -21,6 +21,6 @@ Exchange leads because what Rina hears back determines her next action. Manuscri
 
 ## Evidence and limits
 
-Run `node design/home/check-correction.mjs`. Chromium completed 16 keyboard handoffs across two scenarios and two languages, pairing each of the four Expressions with one viewport width from 320 to 1280 px. All 32 axe scans passed. The accessibility tree exposed one polite status region. Changing Expression left its message untouched. Spoken announcements still need a screen reader trial.
+Run `node design/home/check-correction.mjs`. Chromium completed 16 keyboard handoffs across two scenarios and two languages, pairing each of the four Expressions with one viewport width from 320 to 1280 px. All 32 axe scans passed. The accessibility tree exposed one polite status region. Changing Expression left its message untouched. The [later validation](expressions.md) added held submissions. [Experiment 9.14](accessibility.md) checked Orca’s speech output. Human listening trials remain open.
 
 The preview simulates storage and delivery in memory. The missing receipt scenario always finds the original request. A production service still needs to handle an inconclusive lookup and prevent duplicate submissions across retries.

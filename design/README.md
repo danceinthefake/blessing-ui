@@ -1,5 +1,9 @@
 # Blessing UI design specification
 
+Start with [The week still says 22 hours](REPORT.md), the consolidated report for Phases 8 and 9. It explains the decisions, the tradeoffs and what to test with people next.
+
+## Documentation and validation studies
+
 Phase 8 uses **Story panels** for the documentation preview. Follow the experiments in order.
 
 1. [Choose the homepage](home/README.md) and revisit the two alternatives.
@@ -38,7 +42,9 @@ Phase 9 begins with [checking Story panels across three moods](home/moods.md), f
 
 [Experiment 9.15](home/return.md) reopens a chapter and a shift handover after an interruption, then checks the downloaded apps against the copied examples.
 
-**Phase 4 specification.** Try the [Phase 6 Svelte pilot](pilot/README.md). Follow the [Phase 7 migration](migration.md) for current package support. Version 0.16.0 has no Expression setting. See the [experiment report](../experiments/philosophy/REPORT.md) for the evidence behind this proposal.
+## Shared design rules
+
+The [rediscovery report](../experiments/philosophy/REPORT.md) explains the principles behind the Phase 4 specification below. Try the [Phase 6 Svelte pilot](pilot/README.md) and follow the [Phase 7 migration](migration.md) for current source support. Version 0.16.0 has no Expression setting.
 
 Maya suggests one word. The writer accepts it. The draft saves, but Maya gets no reply. The writer sees “Retry reply.”
 
@@ -125,7 +131,7 @@ Use these starting values for the pilot. Revisit them with real components befor
 - In a modal, keep keyboard focus inside. On dismissal, return focus to the trigger if it still exists.
 - Announce a changed result once. A change of appearance must never repeat the announcement.
 
-The pilot must compare corner radii, shadow strength, and overflow in a reading card and a dense table. The studies leave those decisions open.
+For a stationary reading card or timesheet, [start with 16 px corners and no shadow](home/surfaces.md). Treat these as provisional. When several shifts change, [put each reason under its shift](home/reconcile.md) even if the total stays the same.
 
 ## Prove the design
 
@@ -138,4 +144,4 @@ Use the [token and Expression architecture](architecture.md) for the Svelte pilo
 5. Include people who use a keyboard or assistive technology. Record unexpected answers and any unintended disclosures or duplicate actions.
 6. Record the lead, supporting principles, observations, and gaps in the [pull request](../.github/pull_request_template.md).
 
-The [prototype tests](../experiments/philosophy/atlas/README.md) cover the studies. The [Svelte pilot](pilot/README.md#reproduce-the-review) adds browser tests. Manual accessibility review and participant trials remain open.
+The [prototype tests](../experiments/philosophy/atlas/README.md) cover the studies. The [Svelte pilot](pilot/README.md#reproduce-the-review) adds browser tests. The [keyboard and Orca checks](home/accessibility.md) cover two stories. Human listening and [participant trials](REPORT.md#what-to-test-with-people-next) remain open.

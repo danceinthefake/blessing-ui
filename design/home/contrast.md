@@ -16,13 +16,13 @@ The inspector orders selected pairs by their ratio divided by the target. Tab in
 
 ## Evidence
 
-Run `node design/home/check-contrast.mjs` for both opening states × 260 and 460 px panels × four Expressions × six palettes × three moods. The test uses Chromium with reduced motion. It measures computed colors, composites solid background layers in sRGB and compares the resulting relative luminances. Text must reach 4.5:1. Control edges, filled button boundaries and keyboard outlines must reach 3:1.
+The original study covered Chapter and Timesheet review. Run `node design/home/check-contrast.mjs` for the [expanded check](expressions.md) including Rina’s submission. The three opening states at two panel widths (260 and 460 px), four Expressions, six palettes and three moods give 432 layouts. The test uses Chromium with reduced motion. It measures computed colors, composites solid background layers in sRGB and compares the resulting relative luminances. Text must reach 4.5:1. Control edges, filled button boundaries and keyboard outlines must reach 3:1.
 
 | Secondary outline | Before | After |
 | --- | ---: | ---: |
 | Chapter | 1.48:1 | 3.59:1 |
 | Timesheet | 1.33:1 | 3.59:1 |
 
-All 288 combinations passed the sampled checks after the change. The smallest text margin was white on the Megumi primary action at 4.51:1. The lowest sampled keyboard outline was 3.47:1 in Chapter with Izumi, Night and Dialogue. Both opening status messages reached at least 13.07:1. The 114 distinct measured pairs also passed the color vision separation check.
+All 288 original combinations passed the sampled checks after the change. The smallest text margin was white on the Megumi primary action at 4.51:1. The lowest sampled keyboard outline was 3.47:1 in Chapter with Izumi, Night and Dialogue. Both opening status messages reached at least 13.07:1. The 114 distinct measured pairs also passed the color vision separation check.
 
 These checks cover selected solid surfaces and visible controls. They do not certify every state, browser, image, filter or accessibility feature. The outline change is scoped to the local examples. The published Button still needs a separate review before adopting the same treatment library-wide.

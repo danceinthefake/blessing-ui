@@ -17,7 +17,7 @@ Run `node design/home/serve.mjs` after the [starter setup](journey.md). Open [St
 1. Select **Send for review**. Leave the failed delivery open.
 2. Choose **Golden Hour** and **Night** next to the palette. On small screens use the sun or moon control. Change Expression and palette. Check that revision 4 still awaits delivery.
 3. Retry, then switch to Timesheet. The approval request has its own history.
-4. Open the [playground](http://127.0.0.1:4291/#playground) in the same tab through the header. Follow **Build this app**. The selected mood and palette travel into the starter’s HTML. Reloading the preview or resetting the playground restores Daylight and Megumi.
+4. Open the [playground](http://127.0.0.1:4291/#playground) in the same tab through the header. Follow **Build this app**. The selected mood and palette travel into the starter’s HTML. As of [9.15](return.md), reloading the guide, playground or project restores the linked settings. **Reset settings** in the playground restores Daylight and Megumi.
 
 Mood sets the page and component surfaces together. Palette supplies the accent. Golden Hour deepens accent text against the warm canvas. Night uses dark lettering on the bright introductory action. The packaged Button keeps its own color pair. Night uses existing dark block screenshots. Golden Hour uses the existing light ones.
 
