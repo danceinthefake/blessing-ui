@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CopySource from "./CopySource.svelte";
   import { moods, type Mood } from "./moods";
   import { palettes, readExample, writeExample } from "./settings";
   import { leaveView } from "./view";
@@ -138,7 +139,6 @@
   function advance() {
     steps[topic] = (step + 1) % 3;
   }
-  let copied = $state("");
   let focusDemo: HTMLElement;
   provideExpression(() => ({ expression }));
   $effect(() => {
@@ -151,14 +151,6 @@
     renderedHash = "#" + "abc"[i];
     history.replaceState(null, "", renderedHash);
     window.scrollTo(0, 0);
-  }
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText("pnpm add blessing-ui");
-      copied = "Copied";
-    } catch {
-      copied = "Select command to copy";
-    }
   }
 </script>
 
@@ -296,9 +288,7 @@
         <h2>Start with one button.</h2>
         <a href={docs + "components/button"}>Read the Button guide ↗</a>
       </div>
-      <div class="command">
-        <code>pnpm add blessing-ui</code><button onclick={copy}>{copied || "Copy"}</button>
-      </div>
+      <CopySource text="pnpm add blessing-ui" active={!section} />
     </section>
   </main>
   <ButtonReference

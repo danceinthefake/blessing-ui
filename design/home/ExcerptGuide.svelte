@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CopySource from "./CopySource.svelte";
   import { onMount } from "svelte";
   import Coast from "./Coast.svelte";
   import BlessExcerpt from "../../packages/svelte/src/components/BlessExcerpt.svelte";
@@ -66,7 +67,6 @@
     ],
   ];
   let title: HTMLHeadingElement;
-  let copied = $state("");
   const example = $derived(examples[topic]);
   const code = $derived(
     `<script lang="ts">
@@ -94,15 +94,6 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
       document.title = "Blessing UI · Homepage studies";
     };
   });
-  async function copy() {
-    const snapshot = code;
-    try {
-      await navigator.clipboard.writeText(snapshot);
-      copied = snapshot;
-    } catch {
-      copied = "failed";
-    }
-  }
 </script>
 
 <main class="lesson">
@@ -122,10 +113,7 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
       <div class="choices" role="group" aria-label="Example">
         {#each examples as item, i}<button
             aria-pressed={topic === i}
-            onclick={() => {
-              topic = i;
-              copied = "";
-            }}
+            onclick={() => (topic = i)}
           >
             {item.label}
           </button>{/each}
@@ -183,14 +171,7 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
         development example in the playground.
       </p>
     </div>
-    <div class="source">
-      <div>
-        <span>Example.svelte</span><button onclick={copy} aria-live="polite">
-          {copied === code ? "Copied" : copied === "failed" ? "Copy manually" : "Copy code"}
-        </button>
-      </div>
-      <pre><code>{code}</code></pre>
-    </div>
+    <CopySource filename="Example.svelte" text={code} />
   </section>
   <section class="reference">
     <div class="eyebrow">03 / Reference</div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CopySource from "./CopySource.svelte";
   import { heights } from "./settings";
   import { snippet } from "./snippet";
   import { onMount } from "svelte";
@@ -48,7 +49,6 @@
   let output: HTMLElement;
   let reduced = $state(false);
 
-  let copied = $state("");
   let title: HTMLHeadingElement;
   const example = $derived(examples[topic]);
   const code = $derived(
@@ -74,15 +74,6 @@
     motion = true;
     height = "9rem";
     reader = true;
-  }
-  async function copy() {
-    const snapshot = code;
-    try {
-      await navigator.clipboard.writeText(snapshot);
-      copied = snapshot;
-    } catch {
-      copied = "failed";
-    }
   }
 </script>
 
@@ -190,14 +181,7 @@
       </div>
       <button class="jump" onclick={() => controls.focus()}>↑ Back to settings</button>
       <a href="#project" class="guide-link">Build this app →</a>
-      <div class="source">
-        <div>
-          <span>Excerpt.svelte</span><button onclick={copy} aria-live="polite">
-            {copied === code ? "Copied" : copied === "failed" ? "Copy manually" : "Copy code"}
-          </button>
-        </div>
-        <pre><code>{code}</code></pre>
-      </div>
+      <CopySource filename="Excerpt.svelte" text={code} />
       <p class="hint">
         This snippet uses the development build of Blessing UI. The Expression provider sets the
         choice for this section. The mood and palette apply to the whole document.
