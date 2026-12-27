@@ -11,6 +11,8 @@ export async function start(port = 0) {
   const server = await createServer({
     configFile: false,
     root: import.meta.dirname,
+    // Other open previews use different dependency aliases and optimizer settings.
+    cacheDir: "../../node_modules/.vite-blessing-home",
     // The guide quotes the package import in sample code. The preview runs local source.
     optimizeDeps: { entries: ["index.html"], exclude: ["blessing-ui"] },
     resolve: { dedupe: ["svelte"] },

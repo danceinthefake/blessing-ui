@@ -11,6 +11,11 @@ export async function start(port = 0, api = "./block-api.ts") {
   const server = await createServer({
     configFile: false,
     root: import.meta.dirname,
+    // Other open previews use different dependency aliases and optimizer settings.
+    cacheDir:
+      api === "./block-api.ts"
+        ? "../../node_modules/.vite-blessing-pilot"
+        : "../../node_modules/.vite-blessing-inventory",
     resolve: {
       dedupe: ["svelte"],
       alias: [

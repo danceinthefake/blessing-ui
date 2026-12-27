@@ -2,7 +2,7 @@
 
 **Blessing UI · Design report · Phases 8 and 9**
 
-The [Phase 10 audit](home/audit.md) revisits these decisions with the updated Blessing Agent UX skills.
+The [Phase 10 audit](home/audit.md) revisits these decisions with the updated Blessing Agent UX skills. The [Phase 25 report](validation-report.md) follows the decisions through the library, the guide and four installed apps.
 
 Bayu opens Rina’s timesheet. The week of 16–22 May shows 22 hours before the correction and 22 hours after it. He could approve it without noticing that Wednesday’s lunch break counted as work and Friday’s late handover went unrecorded. One hour came off. One went back on.
 
