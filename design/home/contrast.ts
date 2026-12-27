@@ -6,7 +6,7 @@ export type Sample = {
   minimum: number;
 };
 
-const fields = [
+const blockFields = [
   [".manuscript p", "Manuscript"],
   [".byline span", "Revision"],
   [".bless-diff__minus", "Removed count"],
@@ -27,8 +27,13 @@ const fields = [
 ] as const;
 
 // These panels use solid fills. Composite translucent layers in paint order.
-export function sampleContrast(root: HTMLElement): Sample[] {
-  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+export function sampleContrast(
+  root: HTMLElement,
+  fields: readonly (readonly [string, string])[] = blockFields,
+): Sample[] {
+  const ctx = document
+    .createElement("canvas")
+    .getContext("2d", { willReadFrequently: true })!;
   const samples: Sample[] = [];
   function color(layers: string[]) {
     ctx.clearRect(0, 0, 1, 1);
@@ -43,7 +48,13 @@ export function sampleContrast(root: HTMLElement): Sample[] {
       ).join("")
     );
   }
-  function record(label: string, paint: string, base: string[], minimum = 4.5, adjacent = base) {
+  function record(
+    label: string,
+    paint: string,
+    base: string[],
+    minimum = 4.5,
+    adjacent = base,
+  ) {
     const ink = color([...base, paint]);
     const surface = color(adjacent);
     const a = luminance(ink),
@@ -65,14 +76,17 @@ export function sampleContrast(root: HTMLElement): Sample[] {
     record(label, style.color, base);
     if (el.matches("textarea[placeholder]"))
       record("Note prompt", getComputedStyle(el, "::placeholder").color, base);
-    if (el.matches("textarea,select,.bless-button--outline"))
+    if (el.matches("textarea,select,.bless-button--outline,.modes button"))
       record(label + " edge", style.borderTopColor, base, 3, outer);
-    if (el.matches(".bless-button--solid")) record("Primary fill", style.backgroundColor, outer, 3);
+    if (el.matches(".bless-button--solid"))
+      record("Primary fill", style.backgroundColor, outer, 3);
   }
   const focus = root.querySelector(":focus-visible");
   if (focus) {
     const style = getComputedStyle(focus);
-    const base = backgrounds(style.outlineOffset.startsWith("-") ? focus : focus.parentElement);
+    const base = backgrounds(
+      style.outlineOffset.startsWith("-") ? focus : focus.parentElement,
+    );
     record(
       "Keyboard focus",
       style.outlineStyle === "none" ? "transparent" : style.outlineColor,

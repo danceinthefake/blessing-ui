@@ -42,7 +42,6 @@
 }
 .control-head,
 .controls label,
-.swatches,
 .modes button {
   display: flex;
   justify-content: space-between;
@@ -96,23 +95,42 @@
   background: color-mix(in srgb, var(--pink) 4%, var(--panel));
 }
 .swatches {
-  flex-wrap: wrap;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 8px;
 }
 .swatches button {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  padding: 8px;
-  background: var(--swatch) content-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 8px 0;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 550;
 }
+.swatches span {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+/* Selection stays on the color while keyboard focus follows the whole button. */
 .swatches [aria-pressed="true"] {
+  font-weight: 750;
+}
+.swatches [aria-pressed="true"] span {
   outline: 2px solid currentColor;
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 .swatches button:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 2px;
+  outline-offset: 0;
+}
+@media (forced-colors: active) {
+  .swatches span {
+    display: none;
+  }
 }
 .controls label {
   min-height: 48px;
@@ -163,8 +181,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .swatches {
-    justify-content: start;
-    gap: 8px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 @media (max-width: 700px) {
@@ -184,7 +201,7 @@
     padding: 8px;
   }
   .swatches {
-    gap: 4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .control-head h2 {
     font-size: 1.625rem;
@@ -203,5 +220,14 @@
 @media (max-width: 920px) {
   .jump {
     display: block;
+  }
+}
+@media (max-width: 359px) {
+  .swatches button {
+    font-size: 0.8125rem;
+  }
+  .swatches span {
+    width: 16px;
+    height: 16px;
   }
 }

@@ -128,17 +128,14 @@
             : "The visual treatment stays in place without its cue."}
       </p>
       <fieldset>
-        <legend>Palette ({palette})</legend>
+        <legend>Palette</legend>
         <div class="swatches">
           {#each blessPalettes as swatch}
             {@const name = swatch.name[0].toUpperCase() + swatch.name.slice(1)}
-            <button
-              title={name}
-              aria-label={name}
-              aria-pressed={name === palette}
-              onclick={() => (palette = name)}
-              style:--swatch={swatch.color}
-            ></button>
+            <button aria-pressed={name === palette} onclick={() => (palette = name)}>
+              <span aria-hidden="true" style:--swatch={swatch.color}></span>
+              {name}
+            </button>
           {/each}
         </div>
       </fieldset>

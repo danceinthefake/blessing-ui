@@ -77,6 +77,12 @@ button:hover {
   outline: 3px solid currentColor;
   outline-offset: 4px;
 }
+@media (forced-colors: active) {
+  .page button[aria-pressed="true"] {
+    text-decoration: underline double;
+    text-underline-offset: 3px;
+  }
+}
 .compare,
 .page > header,
 .brand,
