@@ -2,6 +2,7 @@
   import { writeExample } from "./settings";
   import { moods } from "./moods";
   import { onMount } from "svelte";
+  import { createPressGuard } from "../../packages/svelte/src/runes/press";
   import type { Settings } from "./snippet";
   import { examples } from "./passages";
   import Coast from "./Coast.svelte";
@@ -9,6 +10,10 @@
   let title: HTMLHeadingElement;
   type Action = "copy" | "download";
   let pending = $state.raw<{ action: Action; controller: AbortController }>();
+  const preparing = $derived(pending?.action === "download");
+  const presses = { download: createPressGuard(), copy: createPressGuard() };
+  let downloadButton: HTMLButtonElement;
+  let cancelButton = $state<HTMLButtonElement>();
   let status = $state("");
   let manualLink = $state("");
   const example = $derived(examples[settings.topic]);
@@ -47,8 +52,16 @@
       event.preventDefault();
   }
 
-  async function request(action: Action) {
-    if (pending) return;
+  function cancelDownload() {
+    if (pending?.action !== "download") return;
+    pending.controller.abort();
+    pending = undefined;
+    status = "Download canceled. Your settings are unchanged.";
+    downloadButton.focus();
+  }
+
+  async function request(action: Action, event: MouseEvent) {
+    if (pending || presses[action].blocked(event)) return;
     const controller = new AbortController();
     pending = { action, controller };
     manualLink = "";
@@ -56,7 +69,10 @@
       if (action === "copy") await copyLink(controller.signal);
       else await download(controller.signal);
     } finally {
-      if (!controller.signal.aborted) pending = undefined;
+      if (!controller.signal.aborted) {
+        pending = undefined;
+        if (document.activeElement === cancelButton) downloadButton.focus();
+      }
     }
   }
 
@@ -144,23 +160,38 @@
       </dl>
       <div class="project-actions">
         <button
+          bind:this={downloadButton}
           class="primary"
           aria-disabled={!!pending}
+          aria-busy={preparing || undefined}
+          onpointerdown={(e) => presses.download.begin(e, !!pending)}
           onkeydown={preventRepeat}
-          onclick={() => request("download")}
+          onclick={(e) => request("download", e)}
         >
           Download starter ↓
         </button>
         <button
           class="guide-link"
           aria-disabled={!!pending}
+          tabindex={preparing ? -1 : undefined}
+          onpointerdown={(e) => presses.copy.begin(e, !!pending)}
           onkeydown={preventRepeat}
-          onclick={() => request("copy")}
+          onclick={(e) => request("copy", e)}
         >
           Copy example link
         </button>
       </div>
-      <p role="status">{status}</p>
+      <div class="request-result">
+        <p role="status">{status}</p>
+        {#if preparing}
+          <button
+            bind:this={cancelButton}
+            class="guide-link"
+            aria-label="Cancel download"
+            onclick={cancelDownload}>Cancel</button
+          >
+        {/if}
+      </div>
       {#if manualLink}
         <input
           aria-label="Local example link"
@@ -222,9 +253,15 @@ pnpm dev</code
     border: 1px solid var(--secondary);
     padding: 8px;
   }
-  .paper [role="status"] {
+  .request-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     margin-top: 12px;
-    min-height: 2lh;
+    min-height: 52px;
+  }
+  .request-result [role="status"] {
+    margin: 0;
   }
   button[aria-disabled="true"] {
     cursor: progress;
@@ -274,7 +311,7 @@ pnpm dev</code
   @media (max-width: 920px) {
     .project .bench {
       grid-template-columns: 100%;
-      gap: 40px;
+      gap: 48px;
     }
     .project .paper {
       padding: 20px;

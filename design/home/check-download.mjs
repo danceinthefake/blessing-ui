@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { chromium } from "playwright";
+import { chromium, firefox } from "playwright";
 import { start } from "./serve.mjs";
 
 const server = await start();
-const browser = await chromium.launch();
+const engine = process.argv.includes("--firefox") ? firefox : chromium;
+const browser = await engine.launch();
 const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
 const downloads = [];
 const errors = [];
@@ -164,10 +165,56 @@ try {
   await mood.selectOption("dark");
   assert.equal(await field.count(), 0);
   assert.equal(await status.innerText(), "");
+  const cancel = page.getByRole("button", { name: "Cancel download" });
+  const summary = await page.locator(".project dl").innerText();
+  const url = page.url();
+  const stopped = await startAction(download);
+  await page.keyboard.press("Tab");
+  assert(await cancel.evaluate((el) => el === document.activeElement));
+  await audit();
+  await page.keyboard.press("Space");
+  assert(await stopped.aborted());
+  assert(await download.evaluate((el) => el === document.activeElement));
+  assert.equal(await cancel.count(), 0);
+  assert.match(await status.innerText(), /Download canceled/);
+  assert.equal(page.url(), url);
+  assert.equal(await page.locator(".project dl").innerText(), summary);
+  await audit();
+
+  // Even if the first server response arrives, the retry owns the screen.
+  const retry = await startAction(download);
+  await stopped.finish();
+  assert(await download.isDisabled());
+  assert.match(await status.innerText(), /Preparing/);
+  await cancel.click();
+  assert(await retry.aborted());
+  const link = await startAction(copy);
+  await retry.fail();
+  assert.match(await status.innerText(), /Copying/);
+  await link.finish();
+  assert.match(await status.innerText(), /Link copied/);
+
+  for (const target of [download, copy]) {
+    const waiting = await startAction(download);
+    await target.hover({ force: true });
+    const before = await count();
+    await page.mouse.down();
+    await waiting.fail();
+    await page.mouse.up();
+    assert.equal(await count(), before);
+    assert.match(await status.innerText(), /Retry the download/);
+  }
+  // If the server wins the race, don't leave focus on a removed action.
+  const final = await startAction(download);
+  await cancel.focus();
+  await final.fail();
+  assert(await download.evaluate((el) => el === document.activeElement));
+  assert.equal(await cancel.count(), 0);
+  assert.equal(await count(), 14);
   assert.equal(downloads.length, 1);
   assert.deepEqual(errors, []);
   console.log(
-    "Eight delayed actions, one matching download and four axe scans passed",
+    "14 delayed actions, one matching download and six axe scans passed",
   );
 } finally {
   await browser.close();

@@ -26,6 +26,7 @@
 </script>
 
 <script lang="ts">
+  import { createPressGuard } from "../runes/press";
   import { useLink } from "../runes/useLink.svelte";
   import BlessSkew from "./BlessSkew.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
@@ -71,25 +72,14 @@
       .join(" "),
   );
 
-  // A busy button can become a different action before the pointer lifts.
-  // Each new press supersedes a cancelled press from the same input device.
-  let blocked: Map<string, number> | undefined;
-  let lastPressInactive = false;
+  const press = createPressGuard();
   function handlePointerDown(e: PointerEvent) {
-    lastPressInactive = inactive;
-    if (inactive) (blocked ??= new Map()).set(e.pointerType, e.pointerId);
-    else blocked?.delete(e.pointerType);
+    press.begin(e, inactive);
     onpointerdown?.call(e.currentTarget, e);
   }
 
   function handleClick(e: MouseEvent) {
-    // Some browsers still dispatch clicks as MouseEvents. Keyboard clicks have zero detail.
-    const held =
-      e.detail > 0 &&
-      (e instanceof PointerEvent && e.pointerType
-        ? blocked?.get(e.pointerType) === e.pointerId
-        : lastPressInactive);
-    if (inactive || held) e.preventDefault();
+    if (inactive || press.blocked(e)) e.preventDefault();
     else onclick?.(e);
   }
 </script>
