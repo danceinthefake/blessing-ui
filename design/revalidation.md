@@ -1,5 +1,7 @@
 # Phase 26 · Revisiting the design decisions
 
+[What to build first](#phase-266--what-to-build-first) · [Five tasks to try with readers](participant.md#phase-26--try-the-revised-previews)
+
 ## Phase 26.1 · Where does the next step land?
 
 **Keep both B choices.** [Story panels](http://127.0.0.1:4291/#b) still gives the railway and the promise room of their own. Shorten the opening when they stack. Keep [Under each shift](http://127.0.0.1:4291/?lang=id#reconcile) at every width. Each reason still belongs beside the hours it explains. The [other layouts](README.md#decisions-and-alternatives) remain available for comparison.
@@ -250,4 +252,54 @@ node design/home/check-recovery.mjs --firefox
 
 These local simulations measure layout and behavior. To test understanding, pause at the receipt and ask a reader, “What has Bayu received, and what does he still have to decide?”
 
-**Next · Phase 26.6.** Bring the findings together and identify which decisions are ready for implementation and which still need a reader trial.
+## Phase 26.6 · What to build first
+
+**Start with Story panels on the English and Indonesian documentation homepages.** On a tablet a visitor can now see the railway, **Told like a Story**, **For Everyone** and both ways to begin. At 768 × 840, the bottom of **Get started** moved from 975 to 739 px. The next question is where that click should take them.
+
+In [the preview](http://127.0.0.1:4291/#b) it opens the component catalog. In [the current docs](../apps/docs/.vitepress/islands/HomeBrochure.svelte), **Get started** and **Mulai** open installation. I recommend keeping those installation links for the first rollout. Developers can still browse components through navigation. Ask newcomers what they expect before they click, then compare that answer with where they land.
+
+### What carries forward
+
+The two B decisions stand independently. Use **Story panels** for the homepage and **Under each shift** for multiple corrections. Keep the [alternatives and comparison controls](README.md#decisions-and-alternatives) in the studies. Reopen the homepage if visitors miss the setting or the demo. Reopen the shift layout if reviewers can reliably match both reasons to their days in the more compact version.
+
+Choose the [lead principle](README.md#choose-the-lead-for-each-moment) for each moment. Threshold helps someone begin, Manuscript keeps the relevant facts together and Exchange makes the result clear. All four Expressions must tell that story. Start with Continuity and offer Composition, Dialogue and Narration through the same application → section → component inheritance chain. Respect saved preferences, with Megumi and Daylight as the starting point for a fresh preview.
+
+| Decision ready to implement | Why it matters | What to watch with readers |
+| --- | --- | --- |
+| [26.1](#phase-261--where-does-the-next-step-land) · Keep both actions visible and move focus to the start of the demo. | Centering the entire example once put the controls above the screen. | Can a newcomer find the example and make the first change unaided? |
+| [26.2](#phase-262--choosing-a-palette-without-color) · Name all six palettes and distinguish selection from focus. | A system contrast theme can remove every swatch. | After Tab, can the person tell which palette is still active? |
+| [26.3](#phase-263--the-second-tap) · Keep the target still and update the result immediately. Honor reduced motion over local animation choices. | The longer status moved the button away from a second tap. | Can someone undo the action on a phone and hear the correct final status with a screen reader? |
+| [26.4](#phase-264--the-missing-receipt) · Restore exercise settings from the link. Start each visit with a fresh decision. | A missing confirmation used to turn into a failed send on reload. Checking delivery should keep one attempt. | Does the person know when to check and when to retry? |
+| [26.5](#phase-265--before-rina-presses-send) · Keep a stable title, reveal counts after submission and repeat the total at approval. | Rina needs proof of receipt. Bayu needs to know how many hours he is approving. | Can each explain who acts next and what remains private? |
+
+**Hold shared styling decisions.** Composition closes around a short status and opens around a passage. Compare those cues in context before standardizing either direction. Review the eight type sizes in the narrow review and its controls before adopting a shared scale. Keep the Megumi Daylight fill at `#cc466a`. White text measured 4.515:1, leaving little margin for lightening it.
+
+### The first implementation
+
+1. Update the shared [homepage](../apps/docs/.vitepress/islands/HomeBrochure.svelte) for [English](../apps/docs/index.md) and [Bahasa Indonesia](../apps/docs/id/index.md). Preserve the site base path, language and shell preferences. Keep `/guide/install` and `/id/guide/install` as the respective first destinations.
+2. Make **Try a component** move to a working Chapter or Timesheet example. On the homepage, Maya receives revision 4 for review and the notes stay private. In the [later editing exercise](http://127.0.0.1:4291/?scenario=unknown#chapter), Maya receives only the decision about her suggestion and draft 5 stays private. Preserve that difference through failure and retry.
+3. Extend the [docs browser check](../e2e/docs.mjs) to find the links by their localized names. Check both actions in the real navigation shell at 320 × 640, 768 × 840 and desktop size. Follow each by keyboard, check the first Tab stop in the demo and confirm palette, mood and motion survive navigation and reload.
+
+Run the [five reader tasks](participant.md#phase-26--try-the-revised-previews) alongside implementation. Record the first answer before a hint. Keep evidence from Rina’s 23-hour week separate from the moderator’s nine-hour entry for Rani and the two changes that still add up to 22 hours. A correct answer in one story tells us little about the others.
+
+### What we verified before implementation
+
+We reran the local previews at `d8bc0d20`. Chromium and Firefox each passed 12 homepage sizes, 918 contrast readings, 54 same-position reversals and 12 recovery journeys. Chromium also passed the homepage, chapter and correction checks. The moderator rehearsal covered 18 delivery assignments, 24 table views, 48 delivery journeys, a handover download and 114 axe scans.
+
+The development build passed. The migration inventory found Expression wiring for all 446 public components. Each component still needs its own design review. These checks cover local simulations. Reader understanding, physical touch, assistive technology and the integrated bilingual homepage remain unverified. No release or deployment is part of this review.
+
+To repeat this pass, use the setup in Phase 26.1.
+
+```sh
+pnpm --filter blessing-ui build
+node design/migration.mjs --remaining
+for study in check-layout check-colors check-reversal check-recovery
+do
+  node "design/home/$study.mjs" || exit 1
+  node "design/home/$study.mjs" --firefox || exit 1
+done
+for study in check check-chapter check-correction check-session
+do
+  node "design/home/$study.mjs" || exit 1
+done
+```

@@ -49,6 +49,22 @@ If the person uses a screen reader, let them enter the page and navigate as usua
 
 Open the [saved handover](http://127.0.0.1:4291/?passage=handover&open=true&reading=narration&mood=dark&palette=Izumi&motion=false&height=7rem#project). Ask “Can you build the example you left open yesterday?” Use the [starter requirements](home/journey.md). Let the developer choose the route. Check the running app for Friday handover, Night, Izumi, Narration, animation off, 7rem preview, expanded text and the reader enabled. Record where they stopped if they only reached the download. After the unaided task, try [changing the palette during preparation](project-download.md#rehearsal-and-limits) and ask which file they expect to find. On a slow connection, ask them to [stop preparation](stop-download.md) and save the example for tomorrow. Check which settings the link brings back. In the running app, ask them to [mark the passage as read](reading-mark.md). Before they reload, ask what they expect to find afterward.
 
+## Phase 26 · Try the revised previews
+
+Use these short tasks separately from the earlier rotation. Follow the consent and note-taking steps above. Start with the person’s usual device and preferences. Ask the question in their preferred language and record the first answer before offering a hint.
+
+Open each link in a **fresh tab**. Switching from Chapter to Correction in the same tab can reset the simulation to a failed send. Before sharing either delivery preview, check that it shows **Confirmation lost** or **Konfirmasi hilang**.
+
+| Preview | What to ask | What would change the design |
+| --- | --- | --- |
+| [Story panels](http://127.0.0.1:4291/#b) | “You’re considering Blessing UI for a project. Where would you start?” Before the first click, ask what they expect to find. | If they expect installation and land in a catalog, review the destination. If they miss the example entirely, compare [Live studio](http://127.0.0.1:4291/#c) after the first attempt. |
+| [Playground](http://127.0.0.1:4291/#playground) with a real contrast theme | Ask them to select Megumi by keyboard, then Tab once. “Which palette is in use? What would Space do?” | If they think Utaha already applies, revisit the selection mark and focus outline. Record the operating system and theme. |
+| [Reading progress](http://127.0.0.1:4291/#motion) | “You just finished the chapter. Mark it read. Now you remember a line you want to revisit. Undo that change.” Ask what they last saw or heard. | A missed second tap or a final announcement of “Read this session” calls for a closer look at the target or live status. Try physical touch and screen reader input in separate runs. |
+| [Maya’s edit](http://127.0.0.1:4291/?scenario=unknown#chapter) | “Decide what to do with Maya’s suggestion.” After they act, ask which version Maya can read and what they expect the next action to do. | If accepting seems to share draft 5, revisit the privacy reminder. If checking sounds like resending, revisit the recovery action. |
+| [Rina’s week](http://127.0.0.1:4291/?scenario=unknown#correction) or [Koreksi hari Jumat](http://127.0.0.1:4291/?lang=id&scenario=unknown#correction) | “Ask Bayu to review Friday’s hours.” Pause after the first attempt and again at the receipt. “What happened? Who acts next?” | If a receipt sounds like authorization, revisit the distinction between delivery and approval. If the person expects a second correction, ask how they read the two counts. |
+
+**Keep the observations separate.** The previews expose comparison or simulation settings. They can help us evaluate wording, focus and recovery. The [moderator setup](http://127.0.0.1:4291/session.html) hides the outcome for an unaided delivery task. Its payroll story follows Rani’s nine-hour entry. Rina’s preview follows a 23-hour week. For the two shifts that still total 22 hours, use [the first table](#the-week-that-still-adds-up) before showing any comparison.
+
 ## How to judge what happened
 
 Keep a private note per attempt with the task, order, language, viewport, Expression, input method, first action, first explanation, help given and eventual outcome. Leave personal details out of the repository.
