@@ -20,7 +20,7 @@ const errors = [];
 const button = (name) => page.getByRole("button", { name, exact: true });
 const follow = (name) => page.getByRole("link", { name }).click();
 
-const journeys = [
+const [handover, chapter] = [
   {
     name: "Shift handover",
     title: "Friday handover",
@@ -46,6 +46,12 @@ const journeys = [
     reader: false,
   },
 ];
+const journeys = [
+  handover,
+  chapter,
+  { ...chapter, expression: "continuity", mood: "light", reader: true },
+  { ...handover, expression: "dialogue", palette: "Utaha", height: "11rem", reader: false },
+];
 
 try {
   page.setDefaultTimeout(6000);
@@ -53,7 +59,7 @@ try {
   for (const sample of journeys) await runJourney(sample);
   assert.deepEqual(errors, []);
   console.log(
-    "Both journeys passed reload, link, retry, exact code, installed app, read status and 12 axe scans",
+    "Four journeys passed reload, link, retry, exact code, installed app, keyboard, reset and 36 axe scans",
   );
 } finally {
   await browser.close();
@@ -101,6 +107,7 @@ async function runJourney(sample) {
   await page.goto(link);
   assert.equal(await project.innerText(), summary);
   assert.equal(await project.locator("h2").innerText(), sample.title);
+  await page.getByText(/Reloading the app also clears the mark/).waitFor();
   await checkLayouts();
   const root = await downloadStarter();
   assert.equal(await readFile(join(root, "Excerpt.svelte"), "utf8"), copy);
@@ -157,19 +164,65 @@ async function checkProject(root, sample) {
     );
     assert.equal(await button("Open reader").count(), Number(sample.reader));
     if (sample.reader) {
-      await button("Open reader").click();
+      const reader = button("Open reader");
+      await reader.press("Enter");
       await page.getByRole("dialog").waitFor();
       await page.keyboard.press("Escape");
+      await page.getByRole("dialog").waitFor({ state: "hidden" });
+      assert(await reader.evaluate((el) => document.activeElement === el));
     }
-    await button("Mark as read").click();
-    await page.getByText("Read this session").waitFor();
-    await button("Mark as unread").click();
-    await page.getByText("Still to read").waitFor();
-    await checkLayouts();
+    await checkReadingMark(sample);
+    await checkDesktopMark(app.resolvedUrls.local[0]);
   } finally {
     await app.close();
   }
 }
+
+async function checkReadingMark(sample) {
+  const mark = button("Mark as read");
+  const undo = button("Mark as unread");
+  const status = page.locator("main > footer [role=status]");
+  assert.equal(await status.innerText(), "Still to read");
+  assert.equal(await page.locator("#reset").innerText(), "Reloading clears the mark.");
+  assert.equal(await mark.getAttribute("aria-describedby"), "reset");
+  await mark.press("Space");
+  assert.equal(await status.innerText(), "Marked as read");
+  assert(await undo.evaluate((el) => document.activeElement === el));
+  const box = await undo.boundingBox();
+  assert(box.width >= 44 && box.height >= 44);
+  await checkLayouts();
+  await undo.press("Enter");
+  assert.equal(await status.innerText(), "Still to read");
+  assert(await mark.evaluate((el) => document.activeElement === el));
+  await mark.tap();
+  assert.equal(await status.innerText(), "Marked as read");
+  await page.reload();
+  await mark.waitFor();
+  assert.equal(await status.innerText(), "Still to read");
+  await button(sample.open ? "Collapse" : "Expand full").waitFor();
+  const excerpt = page.locator(".bless-excerpt");
+  assert.match(await excerpt.innerText(), new RegExp(sample.title));
+  assert.equal(await excerpt.getAttribute("data-bless-expression"), sample.expression);
+  await checkLayouts();
+}
+
+// Touch emulation raises the minimum target size. Check the desktop default separately.
+async function checkDesktopMark(url) {
+  const desktop = await browser.newPage();
+  try {
+    await desktop.goto(url);
+    const action = desktop.locator("main > footer button");
+    for (const label of ["Mark as read", "Mark as unread"]) {
+      assert.equal(await action.innerText(), label);
+      const box = await action.boundingBox();
+      assert(box.width >= 44 && box.height >= 44);
+      await action.click();
+    }
+  } finally {
+    await desktop.close();
+  }
+}
+
 async function checkLayouts() {
   await page.addScriptTag({ path: createRequire(import.meta.url).resolve("axe-core/axe.min.js") });
   for (const width of [320, 820, 1280]) {

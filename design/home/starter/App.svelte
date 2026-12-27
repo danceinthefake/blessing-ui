@@ -10,8 +10,11 @@
   <h1>One more page.</h1>
   <Excerpt />
   <footer>
-    <span role="status">{read ? "Read this session" : "Still to read"}</span>
-    <BlessButton onclick={() => (read = !read)}>
+    <div>
+      <div role="status">{read ? "Marked as read" : "Still to read"}</div>
+      <small id="reset">Reloading clears the mark.</small>
+    </div>
+    <BlessButton size="lg" variant="outline" aria-describedby="reset" onclick={() => (read = !read)}>
       {read ? "Mark as unread" : "Mark as read"}
     </BlessButton>
   </footer>
@@ -29,7 +32,7 @@
     box-sizing: border-box;
   }
   main {
-    max-width: 44rem;
+    max-width: 40rem;
     margin: 8vh auto;
     padding: 1.25rem;
   }
@@ -40,6 +43,9 @@
   main > p {
     font-weight: bold;
     color: var(--bless-color-accent-text);
+  }
+  [role="status"] {
+    font-weight: bold;
   }
   footer {
     display: flex;

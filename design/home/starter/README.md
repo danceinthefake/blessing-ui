@@ -7,7 +7,7 @@ pnpm install
 pnpm dev
 ```
 
-Open the address Vite prints. Expand the passage or close it, then mark it as read. The reading status lasts until reload. Run `pnpm build` for a production build.
+Open the address Vite prints. Expand the passage or close it, then mark it as read. Choose **Mark as unread** to undo. Reloading clears the mark and restores the starting view of the passage. Run `pnpm build` for a production build.
 
 Edit the passage and Expression in `Excerpt.svelte`. Change the page and its local reading status in `App.svelte`. The mood and palette live in `index.html`.
 

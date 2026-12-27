@@ -221,7 +221,8 @@ pnpm dev</code
       <h3>Check your reading list</h3>
       <p>
         Open the local address Vite prints. Find <strong>{example.title}</strong> and choose
-        <strong>Mark as read</strong>. The status changes for this session. Mark it unread to undo.
+        <strong>Mark as read</strong>. Choose <strong>Mark as unread</strong> to undo.
+        Reloading the app also clears the mark.
       </p>
       <p>
         Change the passage in <code>Excerpt.svelte</code> or edit the reading list in
