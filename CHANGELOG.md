@@ -4,12 +4,15 @@
 
 ### Added
 
+- Choose Continuity, Composition, Dialogue or Narration with `provideExpression` and `useExpression`. Components and copyable blocks accept `expression` and `expressionMotion` independently. System reduced motion takes priority over Expression cues.
+- `BlessApprovalFlow` accepts `embedded` so a parent can present a single review for the current reviewer. Group reviews keep their history.
 - `--bless-color-field-edge`: the edge color of a field. It shows 3:1 or more on bg, surface, and surface-2 in every mood (WCAG 1.4.11).
 - `--bless-badge-ink`: the share of the text color in the text of a soft badge. It is 40%, and 55% in the golden hour mood.
 - `apcaContrast`: the APCA lightness contrast (Lc) of a text color on a background.
 
 ### Fixed
 
+- `BlessButton` ignores a press that began while the control was disabled or loading, even if it becomes available before release. A fresh press still works.
 - Night mood: muted text, danger text, info text, and the accent text of five palettes now reach APCA Lc 60 on the surface. Before, they reached Lc 39 to Lc 58, although they passed WCAG 4.5:1.
 - Soft `BlessBadge` text reaches APCA Lc 60 on its own wash over bg, surface, and surface-2 in every mood and palette.
 - `derivePalette`: accent text also reaches APCA Lc 60 in every mood, so a custom palette does not bring back faint text on Night.

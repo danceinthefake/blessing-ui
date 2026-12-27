@@ -34,8 +34,17 @@ function writeStableStyle() {
   const from = resolve(kit, "vendor/assets");
   const assets = join(stat, "assets");
   mkdirSync(assets, { recursive: true });
+  // The frozen shell starts with an older copy of the tokens. The live islands
+  // need the same target sizes, field edges and motion settings as the library.
+  const shell = readFileSync(join(from, "docs.css"), "utf8");
+  const firstComponent = shell.indexOf(".bless-accordion{");
+  if (!shell.startsWith(":root{--bless-color-text:") || firstComponent < 0) {
+    throw new Error("Check the token boundary in the updated docs stylesheet");
+  }
+  const tokens = readFileSync(resolve(kit, "../../packages/core/tokens.css"), "utf8");
+  writeFileSync(join(assets, "docs.css"), tokens + "\n" + shell.slice(firstComponent));
   for (const name of readdirSync(from)) {
-    if (name !== "docs.css" && !name.endsWith(".woff2")) continue;
+    if (!name.endsWith(".woff2")) continue;
     cpSync(join(from, name), join(assets, name));
   }
   cpSync(resolve(kit, "vendor/vp-icons.css"), join(stat, "vp-icons.css"));

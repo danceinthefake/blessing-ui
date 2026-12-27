@@ -4,11 +4,6 @@
       "count": 1
     }
   },
-  "apps/docs/blocks/states/index.svelte": {
-    "svelte/no-useless-mustaches": {
-      "count": 1
-    }
-  },
   "apps/docs/demos/ApiEndpointBasic.svelte": {
     "svelte/no-useless-mustaches": {
       "count": 1

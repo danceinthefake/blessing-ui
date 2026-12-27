@@ -951,6 +951,13 @@
     "description": "the name of the reader: if they are a waiting approver of the current step, they get the buttons"
    },
    {
+    "name": "embedded",
+    "type": "boolean",
+    "required": false,
+    "description": "Let the parent frame a single review for the current reader. Keeps full history for groups.",
+    "default": "false"
+   },
+   {
     "name": "labels",
     "type": "Partial<BlessApprovalFlowLabels>",
     "required": false,
@@ -2808,6 +2815,18 @@
    }
   ],
   "events": [
+   {
+    "name": "onpointerdown",
+    "type": "(e: PointerEvent) => void",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "onpointerdowncapture",
+    "type": "(e: PointerEvent) => void",
+    "required": false,
+    "description": ""
+   },
    {
     "name": "onclick",
     "type": "(e: MouseEvent) => void",
@@ -8009,6 +8028,13 @@
     "required": false,
     "description": "Enable the focused BlessModal reader button",
     "default": "true"
+   },
+   {
+    "name": "readerSize",
+    "type": "\"md\" | \"lg\" | \"full\"",
+    "required": false,
+    "description": "Reader modal width preset",
+    "default": "\"lg\""
    },
    {
     "name": "readerTitle",
@@ -14584,8 +14610,7 @@
     "name": "more",
     "type": "boolean",
     "required": false,
-    "description": "",
-    "default": "true"
+    "description": ""
    },
    {
     "name": "interactive",
@@ -22529,13 +22554,13 @@
   "slots": [
    {
     "name": "children",
-    "type": "Snippet< [{ step: BlessStep | undefined; index: number; next: () => void; prev: () => void; last: boolean }] >",
+    "type": "Snippet< [ { step: BlessStep | undefined; index: number; next: () => void; prev: () => void; last: boolean; }, ] >",
     "required": false,
     "description": ""
    },
    {
     "name": "actions",
-    "type": "Snippet< [{ next: () => void; prev: () => void; index: number; last: boolean }] >",
+    "type": "Snippet<[{ next: () => void; prev: () => void; index: number; last: boolean }]>",
     "required": false,
     "description": ""
    }
@@ -24467,7 +24492,7 @@
   "props": [
    {
     "name": "position",
-    "type": "| \"top-end\" | \"top-start\" | \"bottom-end\" | \"bottom-start\" | \"top-center\" | \"bottom-center\"",
+    "type": "\"top-end\" | \"top-start\" | \"bottom-end\" | \"bottom-start\" | \"top-center\" | \"bottom-center\"",
     "required": false,
     "description": "",
     "default": "\"bottom-end\""

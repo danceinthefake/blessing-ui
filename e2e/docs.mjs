@@ -21,6 +21,10 @@ try {
   await visit("/");
   const button = page.locator(".hb__row a.bless-button").first();
   assert.equal(await button.evaluate((el) => getComputedStyle(el).display), "flex");
+  assert.ok(
+    (await button.evaluate((el) => el.getBoundingClientRect().height)) >= 32,
+    "the homepage action needs a full pointer target",
+  );
   const nav = page.locator(".VPNavBar .nav-mood");
   const mood = nav.locator('[aria-pressed="true"]');
   assert.equal(await mood.getAttribute("aria-label"), "Light");
@@ -58,6 +62,11 @@ try {
     "none",
   );
   await visit("/components/button");
+  const small = page.locator(".demo__preview .bless-button--sm").first();
+  assert.ok(
+    (await small.evaluate((el) => el.getBoundingClientRect().height)) >= 32,
+    "the small button in the docs should use the library target size",
+  );
   await page.locator(".demo__toggle").first().click();
   assert.match(await page.locator(".demo__code").first().innerText(), /import .*BlessButton/);
   await visit("/components/data-view");

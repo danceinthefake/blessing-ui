@@ -17,6 +17,7 @@
     icon?: boolean;
     class?: string;
     onpointerdown?: (e: PointerEvent) => void;
+    onpointerdowncapture?: (e: PointerEvent) => void;
     onclick?: (e: MouseEvent) => void;
     prefix?: Snippet;
     children?: Snippet;
@@ -45,7 +46,7 @@
     block = false,
     icon = false,
     class: className = "",
-    onpointerdown,
+    onpointerdowncapture,
     onclick,
     prefix,
     children,
@@ -73,9 +74,10 @@
   );
 
   const press = createPressGuard();
-  function handlePointerDown(e: PointerEvent) {
+  // Svelte skips delegated events on disabled ancestors of the pressed label.
+  function capturePress(e: PointerEvent) {
     press.begin(e, inactive);
-    onpointerdown?.call(e.currentTarget, e);
+    onpointerdowncapture?.call(e.currentTarget, e);
   }
 
   function handleClick(e: MouseEvent) {
@@ -97,7 +99,7 @@
   aria-disabled={inactive || undefined}
   aria-busy={loading || undefined}
   tabindex={href && inactive ? -1 : undefined}
-  onpointerdown={handlePointerDown}
+  onpointerdowncapture={capturePress}
   onclick={handleClick}
 >
   {#if loading}

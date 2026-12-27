@@ -16,7 +16,8 @@ The [Story](../apps/docs/design/story.md) explains our anime roots. The [Brand](
 
 | When you need to… | Start here |
 | --- | --- |
-| Begin implementation after the experiments | [Phase 26.6 · What to build first](revalidation.md#phase-266--what-to-build-first) and [five reader tasks](participant.md#phase-26--try-the-revised-previews) |
+| Review the experiment branch before merging | [Pre-PR audit and draft description](pre-pr-audit.md) |
+| Begin implementation after the experiments | [Implementation handover](implementation-handover.md), [Phase 26.6 decision](revalidation.md#phase-266--what-to-build-first) and [five reader tasks](participant.md#phase-26--try-the-revised-previews) |
 | Explain why the design works this way | [Six threads](#from-six-threads-to-one-design-language) and [which principle leads](#choose-the-lead-for-each-moment) |
 | Design a control or assemble a block | [Results and recovery](#specify-the-result-before-the-appearance) and [component and block rules](#build-the-interaction) |
 | Choose a visual treatment | [Visual rules](#give-the-story-a-visual-form) and [Expression inheritance](expressions.md#apply-one-expression-at-a-time) |

@@ -108,6 +108,29 @@ describe("Svelte 5 foundational primitives (C4)", () => {
     },
   );
 
+  it("blocks a press on the label of a native disabled button even after it becomes enabled", async () => {
+    const onclick = vi.fn();
+    const onpointerdowncapture = vi.fn();
+    const props = {
+      disabled: true,
+      onclick,
+      onpointerdowncapture,
+      children: textSnippet("Retry reply"),
+    };
+    const { container, rerender } = render(BlessButton, { props });
+    const label = container.querySelector("button .bless-skew__inner")!;
+    const pointer = { pointerId: 1, pointerType: "mouse" };
+    await fireEvent.pointerDown(label, pointer);
+    expect(onpointerdowncapture).toHaveBeenCalledOnce();
+    await rerender({ ...props, disabled: false });
+    await fireEvent.click(label, { detail: 1 });
+    expect(onclick).not.toHaveBeenCalled();
+
+    await fireEvent.pointerDown(label, pointer);
+    await fireEvent.click(label, { detail: 1 });
+    expect(onclick).toHaveBeenCalledOnce();
+  });
+
   it("handles clicks without pointer IDs and recovers after cancellation", async () => {
     const onclick = vi.fn();
     const props = { href: "#receipt", disabled: true, onclick };
