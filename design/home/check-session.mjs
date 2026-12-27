@@ -187,8 +187,38 @@ try {
           );
           const checks = page.getByRole("checkbox");
           const status = page.getByRole("status");
+          const result = page.locator(".trial > p[aria-hidden=true]");
+          const pending = id ? /Menunggu persetujuan/ : /Approval pending/;
+          const hours =
+            week === 16
+              ? [
+                  [7, 6],
+                  [8, 9],
+                ]
+              : [
+                  [7, 8],
+                  [8, 7],
+                ];
           assert.equal(await checks.count(), 2);
           assert.equal(await status.innerText(), "");
+          async function verifyDays(separate) {
+            const visible = await page
+              .locator(".note b span")
+              .evaluateAll((days) =>
+                days.map((day) => day.offsetWidth > 1 && day.offsetHeight > 1),
+              );
+            assert.deepEqual(visible, [separate, separate]);
+            for (const [i, name] of expected.entries()) {
+              assert.equal(
+                await checks
+                  .nth(i)
+                  .and(page.getByRole("checkbox", { name }))
+                  .count(),
+                1,
+              );
+            }
+          }
+          await verifyDays(layout === "a" && limit === "260");
           await audit(page);
 
           for (const i of [0, 1]) {
@@ -198,12 +228,22 @@ try {
                 .nth(i)
                 .evaluate((el) => el === document.activeElement && !el.checked),
             );
-            assert.match(
-              await checks.nth(i).locator("..").innerText(),
-              expected[i],
+            const [before, after] = hours[i];
+            const phrase = id
+              ? `Dari ${before} menjadi ${after} jam.`
+              : `From ${before} to ${after} hours.`;
+            assert(
+              await checks
+                .nth(i)
+                .and(page.getByRole("checkbox", { name: phrase }))
+                .count(),
             );
             await page.keyboard.press("Space");
-            assert.equal(!!(await status.innerText()), i === 1);
+            if (i === 1) assert.match(await result.innerText(), pending);
+            else {
+              assert.equal(await result.innerText(), "");
+              assert.equal(await status.innerText(), "");
+            }
             await page.setViewportSize({
               width: i === 0 ? 320 : 1100,
               height: 900,
@@ -213,6 +253,7 @@ try {
                 state: i === 0 || limit === "260" ? "visible" : "detached",
               });
             }
+            await verifyDays(layout === "a" && (i === 0 || limit === "260"));
             assert(
               await checks
                 .nth(i)
@@ -224,12 +265,18 @@ try {
             );
             if (i === 0) await audit(page);
           }
-          assert.match(
-            await status.innerText(),
-            id ? /Menunggu persetujuan/ : /Approval pending/,
-          );
+          await status
+            .filter({ hasText: pending })
+            .waitFor({ state: "attached" });
+          assert.equal(await status.innerText(), await result.innerText());
           await checks.first().press("Space");
           assert.equal(await status.innerText(), "");
+          assert.equal(await result.innerText(), "");
+          await page.keyboard.press("Space");
+          await page.keyboard.press("Space");
+          await page.waitForTimeout(500);
+          assert.equal(await status.innerText(), "");
+          assert.equal(await result.innerText(), "");
           assert.equal(page.url(), url);
           await page.reload();
           await checks.first().waitFor();

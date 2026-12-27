@@ -43,6 +43,8 @@ Ask “What changed this week?” and “What did checking the boxes do?” Reco
 
 **Use only the first table to measure unaided discovery.** The second week gives Bayu fresh reasons to read, but he may already expect two changes. Use the second view to hear how he matches each reason to its day.
 
+If the person uses a screen reader, let them enter the page and navigate as usual. After their first answer, ask “Which hours did that explanation go with?” and “What did you hear after your last action?” With permission, note their answer, whether they revisited the table and any repeated or missing words. The [Phase 20 rehearsal](review-speech.md) gives the moderator a way to check the setup beforehand.
+
 ### The return to Friday
 
 Open the [saved handover](http://127.0.0.1:4291/?passage=handover&open=true&reading=narration&mood=dark&palette=Izumi&motion=false&height=7rem#project). Ask “Can you build the example you left open yesterday?” Use the [starter requirements](home/journey.md). Let the developer choose the route. Check the running app for Friday handover, Night, Izumi, Narration, animation off, 7rem preview, expanded text and the reader enabled. Record where they stopped if they only reached the download. After the unaided task, try [changing the palette during preparation](project-download.md#rehearsal-and-limits) and ask which file they expect to find.

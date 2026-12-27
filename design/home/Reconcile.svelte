@@ -1,4 +1,5 @@
 <script lang="ts">
+  import "../../packages/core/src/styles/sr.css";
   import { choice, updateView } from "./view";
   import { onMount, tick } from "svelte";
   import { shiftsFor, weekLabel, type Week } from "./weeks";
@@ -34,11 +35,28 @@
       }
     });
     // The date spans the content width. Moving the reasons changes only the panel height.
-    observer.observe(panel.querySelector("strong")!);
+    const date = panel.querySelector("strong")!;
+    compact = date.getBoundingClientRect().width < 300;
+    observer.observe(date);
     return { destroy: () => observer.disconnect() };
   }
   const total = (key: "before" | "after") => shifts.reduce((sum, row) => sum + row[key], 0);
   const count = $derived(reviewed.filter(Boolean).length);
+  const completion = $derived(
+    id
+      ? "Semua alasan sudah diperiksa. Menunggu persetujuan."
+      : "All reasons checked. Approval pending.",
+  );
+  let announcement = $state("");
+  // Give the native checkbox its turn. Undoing the last check cancels the result.
+  $effect(() => {
+    if (!layout || count !== reasons) {
+      announcement = "";
+      return;
+    }
+    const timer = setTimeout(() => (announcement = completion), 350);
+    return () => clearTimeout(timer);
+  });
   onMount(() => {
     if (layout) return;
     document.title = "Two corrections · Blessing UI";
@@ -95,16 +113,22 @@
         <article lang={language} use:fitReasons={!i}>
           <strong>Rina, {weekLabel(week, id)}</strong>
           {#if !layout}<h3>{id ? "Dua koreksi" : "Two corrections"}</h3>{/if}
-          {#snippet note(index: number)}
+          {#snippet note(index: number, separate = false)}
             {@const row = shifts[index]!}
             <label class="note">
               <input type="checkbox" data-shift={index} bind:checked={reviewed[index]} />
               <span>
                 <b>
-                  {row.day}
+                  <span class:bless-sr={!separate}>{row.day}</span>
                   {row.after > row.before ? "+" : "−"}{Math.abs(row.after - row.before)}
                   {unit}
-                </b>{row.reason}
+                </b>
+                <span class="bless-sr">
+                  {id
+                    ? `Dari ${row.before} menjadi ${row.after} jam.`
+                    : `From ${row.before} to ${row.after} hours.`}
+                </span>
+                {row.reason}
               </span>
             </label>
           {/snippet}
@@ -143,18 +167,15 @@
             </tfoot>
           </table>
           {#if !i && compact}<div class="below">
-              {#each shifts as row, index}{#if row.reason}{@render note(index)}{/if}{/each}
+              {#each shifts as row, index}{#if row.reason}{@render note(index, true)}{/if}{/each}
             </div>{/if}
         </article>
       </section>
     {/each}
   </div>
   {#if layout}
-    <p role="status">
-      {#if count === reasons}{id
-          ? "Semua alasan sudah diperiksa. Menunggu persetujuan."
-          : "All reasons checked. Approval pending."}{/if}
-    </p>
+    <p aria-hidden="true">{count === reasons ? completion : ""}</p>
+    <span class="bless-sr" role="status" aria-atomic="true">{announcement}</span>
   {/if}
 </main>
 

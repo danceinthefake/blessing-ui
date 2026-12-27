@@ -49,7 +49,7 @@ try {
         const panels = await page.locator("article").evaluateAll((articles) =>
           articles.map((el) => ({
             height: el.offsetHeight,
-            lines: [...el.querySelectorAll(".note span")]
+            lines: [...el.querySelectorAll(".note > span")]
               .filter((s) => s.offsetHeight)
               .map(
                 (s) =>
