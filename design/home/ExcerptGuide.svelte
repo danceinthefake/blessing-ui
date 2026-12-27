@@ -31,7 +31,7 @@
       "11rem",
       "Sets the collapsed height. Use a CSS length. Short passages normally need no controls.",
     ],
-    ["open", "false", "Bind this boolean to read or change the inline expansion state."],
+    ["open", "false (collapsed)", "Bind open to read or change the inline expansion state."],
     [
       "reader",
       "true",
@@ -41,14 +41,14 @@
     ["readerTitle", "title", "Names the dialog. Without either title the default is Full content."],
     [
       "title, subtitle, code",
-      "Unset",
+      "No header text",
       "Supply a nameplate, a metadata line and an optional reader code.",
     ],
     ["tone", "accent", "Choose accent or ink for the nameplate."],
     [
       "alwaysControls",
-      "false",
-      "Force the controls and collapsed fade even when the passage fits.",
+      "false (automatic controls)",
+      "Set true to show the controls and collapsed fade even when the passage fits.",
     ],
     [
       "labels",
@@ -57,7 +57,7 @@
     ],
     [
       "children, headerActions",
-      "Unset",
+      "No snippets",
       "Pass the passage and optional header actions as snippets.",
     ],
     [
@@ -111,10 +111,7 @@ ${example.paragraphs.map((p) => "  <p>" + p + "</p>").join("\n")}
       <div class="eyebrow">01 / Try it</div>
       <h2>One more paragraph?</h2>
       <div class="choices" role="group" aria-label="Example">
-        {#each examples as item, i}<button
-            aria-pressed={topic === i}
-            onclick={() => (topic = i)}
-          >
+        {#each examples as item, i}<button aria-pressed={topic === i} onclick={() => (topic = i)}>
             {item.label}
           </button>{/each}
       </div>

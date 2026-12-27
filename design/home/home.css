@@ -1,7 +1,8 @@
 @import "../../packages/core/tokens.css";
 @font-face {
   font-family: Inter;
-  src: url("../../apps/docs-kit/vendor/assets/inter-roman-latin.Di8DUHzh.woff2") format("woff2");
+  src: url("../../apps/docs-kit/vendor/assets/inter-roman-latin.Di8DUHzh.woff2")
+    format("woff2");
   font-weight: 100 900;
 }
 * {
@@ -237,6 +238,9 @@ em span,
   font-weight: 600;
   gap: 16px;
   flex-wrap: wrap;
+}
+.settings small {
+  font-size: 0.875rem;
 }
 .settings select {
   border: 1px solid var(--edge-color);
@@ -482,8 +486,29 @@ h3 {
   [data-study="0"] .demo {
     order: 2;
   }
-  [data-study="1"] .art {
+  [data-study="1"] .opening .art {
     margin: 0 var(--edge);
+    height: min(40vw, 232px);
+    aspect-ratio: auto;
+  }
+  /* Keep the train in the frame as the two panels stack. */
+  [data-study="1"] .art svg {
+    bottom: 0;
+    min-height: 46vw;
+  }
+  [data-study="1"] .opening .intro {
+    padding-block: 16px 32px;
+  }
+  [data-study="1"] .intro h1 {
+    font-size: clamp(3rem, 15vw, 4rem);
+    margin: 12px 0 4px;
+  }
+  [data-study="1"] .intro p {
+    margin: 12px 0 16px;
+  }
+  [data-study="1"] .actions .primary {
+    padding-inline: 12px;
+    gap: 8px;
   }
   [data-study="2"] .opening .art {
     height: 112px;

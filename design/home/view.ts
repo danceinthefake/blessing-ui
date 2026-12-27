@@ -10,11 +10,14 @@ export function choice<T extends string | number>(
 
 let localKeys: string[] = [];
 
-export function updateView(values: Record<string, string | number | false | undefined>) {
+export function updateView(
+  values: Record<string, string | number | false | undefined>,
+) {
   localKeys = Object.keys(values);
   const url = new URL(location.href);
   for (const [key, value] of Object.entries(values)) {
-    if (value === false || value === undefined || value === "") url.searchParams.delete(key);
+    if (value === false || value === undefined || value === "")
+      url.searchParams.delete(key);
     else url.searchParams.set(key, String(value));
   }
   if (url.href !== location.href || history.state?.view !== url.hash) {
@@ -27,7 +30,14 @@ export function leaveView() {
   if (history.state?.view !== location.hash) {
     const url = new URL(location.href);
     for (const key of localKeys) url.searchParams.delete(key);
-    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    if (url.href !== location.href)
+      history.replaceState(history.state, "", url);
   }
   localKeys = [];
+}
+
+// Focusing a tall section can leave the start of the example off screen.
+export function jumpTo(section: HTMLElement) {
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({ block: "start" });
 }

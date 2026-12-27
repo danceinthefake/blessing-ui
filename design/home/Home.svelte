@@ -2,7 +2,7 @@
   import CopySource from "./CopySource.svelte";
   import { moods, type Mood } from "./moods";
   import { palettes, readExample, writeExample } from "./settings";
-  import { leaveView } from "./view";
+  import { jumpTo, leaveView } from "./view";
   import ButtonReference from "./ButtonReference.svelte";
   import Chapter from "./Chapter.svelte";
   import Reconcile from "./Reconcile.svelte";
@@ -238,12 +238,12 @@
         <div class="eyebrow"><i></i>Svelte 5 component library</div>
         <h1>Told like<br />a <em>Story<span>.</span></em></h1>
         <h2>For Everyone</h2>
-        <p>Build interfaces that show people what changed and what they can do next.</p>
+        <p>Show people what changed and what they can do next.</p>
         <div class="actions">
           <a class="primary" href="#components">
             Get started <span aria-hidden="true">→</span>
           </a>
-          <button onclick={() => focusDemo.focus()}>
+          <button onclick={() => jumpTo(focusDemo)}>
             Try a component <span aria-hidden="true">↓</span>
           </button>
         </div>

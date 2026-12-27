@@ -1,5 +1,6 @@
 <script lang="ts">
   import CopySource from "./CopySource.svelte";
+  import { jumpTo } from "./view";
   import { heights } from "./settings";
   import { snippet } from "./snippet";
   import { onMount } from "svelte";
@@ -88,7 +89,7 @@
   </div>
   <div class="bench">
     <section class="controls" tabindex="-1" bind:this={controls} aria-label="Customize Excerpt">
-      <button class="jump" onclick={() => output.focus()}>Jump to preview ↓</button>
+      <button class="jump" onclick={() => jumpTo(output)}>Jump to preview ↓</button>
       <div class="control-head">
         <h2>Appearance</h2>
         <button onclick={reset}>Reset settings</button>
@@ -116,6 +117,16 @@
           {/each}
         </div>
       </fieldset>
+      <label>
+        Expression animation<input type="checkbox" role="switch" bind:checked={motion} />
+      </label>
+      <p class="hint" aria-live="polite">
+        {reduced
+          ? "Your system requests reduced motion. Animation stays off."
+          : motion
+            ? cues[expression]
+            : "The visual treatment stays in place without its cue."}
+      </p>
       <fieldset>
         <legend>Palette ({palette})</legend>
         <div class="swatches">
@@ -132,18 +143,6 @@
         </div>
       </fieldset>
       <label>
-        Expression animation<input type="checkbox" role="switch" bind:checked={motion} />
-      </label>
-      <p class="hint" aria-live="polite">
-        {reduced
-          ? "Your system requests reduced motion. Animation stays off."
-          : motion
-            ? cues[expression]
-            : "The visual treatment stays in place without its cue."}
-      </p>
-      <a class="guide-link" href="#motion">Compare the four animations →</a>
-      <a class="guide-link" href="#surfaces">Compare card and table layouts →</a>
-      <label>
         Preview height<select bind:value={height}>
           {#each heights as value}<option>{value}</option>{/each}
         </select>
@@ -154,6 +153,10 @@
       <p class="hint">
         Height applies when collapsed. Reset keeps your passage and expansion state.
       </p>
+      <div class="comparisons">
+        <a class="guide-link" href="#motion">Compare the four animations →</a>
+        <a class="guide-link" href="#surfaces">Compare card and table layouts →</a>
+      </div>
     </section>
     <section class="output" tabindex="-1" bind:this={output} aria-label="Result">
       <div class="paper">
@@ -179,7 +182,7 @@
             : "Inline only"}
         </p>
       </div>
-      <button class="jump" onclick={() => controls.focus()}>↑ Back to settings</button>
+      <button class="jump" onclick={() => jumpTo(controls)}>↑ Back to settings</button>
       <a href="#project" class="guide-link">Build this app →</a>
       <CopySource filename="Excerpt.svelte" text={code} />
       <p class="hint">
