@@ -43,6 +43,11 @@ async function exercise(scenario, lang, next) {
   const id = lang === "id";
   const reason = await page.locator("blockquote").innerText();
   await choice.selectOption(scenario);
+  const heading = page.locator(".submission h2");
+  const title = id ? "Koreksi hari Jumat" : "Friday’s correction";
+  assert.equal(await heading.innerText(), title);
+  assert.equal(await page.locator(".submission dl").count(), 0);
+  assert.match(await status.innerText(), id ? /23 jam.*Bayu.*Alasan/ : /Bayu.*23 hours.*reason/);
   await choice.focus();
   await page.keyboard.press("Tab");
   await focused(action);
@@ -57,19 +62,23 @@ async function exercise(scenario, lang, next) {
   await page.keyboard.press("Enter");
   await focused(action);
   assert.equal(await action.getAttribute("aria-describedby"), await status.getAttribute("id"));
-  const label =
-    scenario === "pending"
-      ? id
-        ? "Selesaikan simulasi"
-        : "Finish delivery"
-      : failed
-        ? id
-          ? "Kirim ulang"
-          : "Retry submission"
-        : id
-          ? "Periksa pengiriman"
-          : "Check delivery";
+  const recovery = id
+    ? {
+        pending: ["Selesaikan simulasi", /Pengajuan sedang dikirim/],
+        failed: ["Kirim ulang", /Bayu belum menerima/],
+        unknown: ["Periksa pengiriman", /Konfirmasi belum diterima/],
+      }
+    : {
+        pending: ["Finish delivery", /Submission in progress/],
+        failed: ["Retry submission", /Bayu didn’t receive/],
+        unknown: ["Check delivery", /receipt is missing/],
+      };
+  const [label, explanation] = recovery[scenario];
   assert.equal((await action.innerText()).trim(), label);
+  assert.equal(await heading.innerText(), title);
+  assert.match(await status.innerText(), explanation);
+  const receipt = id ? /Bayu sudah menerima/ : /Bayu received/;
+  assert.doesNotMatch(await status.innerText(), receipt);
   await counts("1");
   await scan();
   await page.locator(".expression").selectOption(next);
@@ -86,12 +95,21 @@ async function exercise(scenario, lang, next) {
   const attempts = failed ? "2" : "1";
   await counts(attempts);
   assert.equal(await page.evaluate(() => window.results.length), 2);
+  assert.equal(await heading.innerText(), title);
+  assert.match(await status.innerText(), receipt);
   assert.match(await status.innerText(), id ? /tertunda/ : /pending/);
   await scan();
   await page.keyboard.press("Enter");
   await focused(page.locator(".review textarea"));
   assert.equal(await page.locator("blockquote").innerText(), reason);
-  assert((await page.locator(".receipt").innerText()).endsWith(attempts));
+  assert.equal(
+    await page.locator(".review h2").innerText(),
+    id ? "Tinjauan Bayu" : "Bayu’s review",
+  );
+  assert.deepEqual(await page.locator(".receipt span").allInnerTexts(), [
+    id ? "1 koreksi" : "1 correction",
+    (id ? "Percobaan kirim " : "Submission attempts ") + attempts,
+  ]);
   await page.keyboard.press("Tab");
   const approve = page.locator(".bless-approval__buttons button").first();
   await focused(approve);
@@ -105,7 +123,7 @@ async function exercise(scenario, lang, next) {
   );
   await page.keyboard.press("Enter");
   await focused(choice);
-  assert.deepEqual(await page.locator(".submission dd").allInnerTexts(), ["0", "0"]);
+  assert.equal(await page.locator(".submission dl").count(), 0);
 }
 async function counts(attempts) {
   assert.deepEqual(await page.locator(".submission dd").allInnerTexts(), ["1", attempts]);

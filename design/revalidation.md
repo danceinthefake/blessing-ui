@@ -203,4 +203,51 @@ done
 
 These are local simulations. A useful reader trial would pause just before **Check delivery** and ask what the recipient already has and what pressing the button will do.
 
-**Next · Phase 26.5.** Review storytelling and restraint. What can we remove while keeping it clear who acted, what changed and what to do next?
+## Phase 26.5 · Before Rina presses send
+
+“Did Bayu get it?” appeared before Rina had sent anything. After Bayu received her correction, the page still asked the same question. The heading had turned a moment of suspense into a permanent doubt.
+
+**Give the task a stable name. Let the status tell us what changed.** Repeat a fact when someone needs it to make a decision.
+
+### One hour, two decisions
+
+**Threshold leads when Rina is ready to send.** Open [Friday’s correction](http://127.0.0.1:4291/?scenario=unknown#correction) or [Koreksi hari Jumat](http://127.0.0.1:4291/?lang=id&scenario=unknown#correction). The week went from 22 to 23 hours. Rina can see who will review the request and that her reason goes with it. Two counters showing zero used to stand between her and that explanation.
+
+**Exchange leads after she presses Save and submit.** Now the counters matter. If the confirmation goes missing, **Check delivery** finds one correction and one attempt. [Retrying a failed submission](http://127.0.0.1:4291/?scenario=failed#correction) leaves one correction and two attempts. The status confirms receipt and says approval is pending.
+
+Switch to **Bayu’s review**. The table may have scrolled out of sight on a phone. Keep **Approve 23 h** so Bayu can see how many hours he is authorizing. The introduction still explains his role and Friday’s late handover after he acts. It used to tell him to make a decision he had already made.
+
+### One word, one author
+
+**Manuscript leads in [Maya’s chapter](http://127.0.0.1:4291/#chapter).** Maya explains her reading of the line. “Without ‘last’, I’d expect another train.” The comparison shows the proposed edit. The writer decides whether to take it. Keep the privacy reminder beside those choices because accepting an edit changes the private draft. Only the decision goes to Maya.
+
+### What we checked
+
+In Chromium, we measured from the top of the two-panel example to the top of **Save and submit** in Continuity. The settings above the example still take space on a phone.
+
+| Viewport and block language | Before | After |
+| --- | ---: | ---: |
+| 1366 × 840, English | 345 px | 197 px |
+| 360 × 840, Bahasa Indonesia | 897 px | 714 px |
+
+The first revision left more space inside the mobile submission panel than between the two panels. Reducing the minimum height of the read-only counts from 44 to 32 px brought the inner gap down from 35.5 to 29.5 px. The panels sit 32 px apart. The Indonesian retry button remained 108 × 44 px.
+
+- **Layout and interaction.** Blessing Agent found no faults in 20 paired layout checks and six state recordings across the chapter, correction and standalone review. We started in Continuity, switched to Composition by keyboard, reloaded and opened and closed the API dialog. The 14 timesheet snapshots also matched the two totals and Rina’s attributed explanation in the example data.
+- **Judgment calls.** Keep the task labels because “One extra hour” and “One word later” leave the type of work open. The fluid gap aligns the introduction and panels. In Composition, the outer frame separates the editor from the writer and the inner border groups the two sentences. The dot joins two counts on one chapter record. The narrow review still uses eight type sizes across the preview and its controls. Revisit that range when reviewing shared typography.
+- **Behavior.** The checks cover all four Expressions and both block languages. They verify that counts appear only after submission, that the status explains each recovery action and that the handoff preserves one correction. Chromium and Firefox each ran 12 recovery journeys including reloads.
+
+#### Repeat the block checks
+
+Use the browser setup from Phase 26.1.
+
+```sh
+for study in check-correction check-chapter check-timesheet check-recovery check-structure check-languages check-keyboard check-inheritance check-expressions
+do
+  node "design/home/$study.mjs" || exit 1
+done
+node design/home/check-recovery.mjs --firefox
+```
+
+These local simulations measure layout and behavior. To test understanding, pause at the receipt and ask a reader, “What has Bayu received, and what does he still have to decide?”
+
+**Next · Phase 26.6.** Bring the findings together and identify which decisions are ready for implementation and which still need a reader trial.

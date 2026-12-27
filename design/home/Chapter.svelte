@@ -46,14 +46,14 @@
   const status = $derived(
     (indonesian
       ? {
-          review: "Maya hanya akan menerima keputusanmu. Drafmu tetap pribadi.",
+          review: "Balasan ke Maya hanya berisi keputusanmu. Drafmu tetap pribadi.",
           pending: saved + " Balasan sedang dikirim. Selesaikan simulasi untuk melihat hasilnya.",
           failed: saved + " Maya belum menerima balasanmu.",
           unknown: saved + " Status pengiriman belum diketahui. Periksa sebelum mengirim lagi.",
           received: "Maya sudah menerima keputusanmu. Ia masih memegang revisi 4.",
         }
       : {
-          review: "Maya will receive only your decision. Your draft stays private.",
+          review: "Only your decision goes to Maya. Your draft stays private.",
           pending: saved + " Reply in progress. Finish the simulation to confirm delivery.",
           failed: saved + " Maya didn’t receive your reply.",
           unknown: saved + " Delivery is unconfirmed. Check before sending again.",
@@ -179,9 +179,8 @@
       </div>
       <h2>{indonesian ? "“Sudah jelas dia tak bisa pulang?”" : "“Can we tell she’s stranded?”"}</h2>
       <p>
-        {#if indonesian}Coba tambahkan “<span lang="en">last</span>”. Jadi jelas kenapa dia tak bisa
-          menunggu kereta berikutnya.{:else}Try adding “last”. Then we know why she can’t just wait
-          for the next train.{/if}
+        {#if indonesian}Tanpa kata “<span lang="en">last</span>”, saya kira masih ada kereta
+          berikutnya.{:else}Without “last”, I’d expect another train.{/if}
       </p>
       <BlessDiff
         expression={view.Diff}

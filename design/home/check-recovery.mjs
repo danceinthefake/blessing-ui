@@ -111,10 +111,8 @@ async function verifyStart(chapter, scenario) {
     assert.match(await page.locator(".manuscript").innerText(), /Revision 4/);
     return;
   }
-  assert.deepEqual(await page.locator(".submission dd").allInnerTexts(), [
-    "0",
-    "0",
-  ]);
+  assert.equal(await page.locator(".submission dl").count(), 0);
+  assert.equal(await action.innerText(), "Save and submit");
 }
 
 async function verifyReview(mode) {

@@ -34,7 +34,7 @@
       ? {
           draft: [
             "Simpan dan ajukan",
-            "Bayu akan menerima laporan " + hours + " jam beserta alasan koreksi.",
+            "Ajukan " + hours + " jam kerja ke Bayu untuk disetujui. Alasan koreksi ikut terkirim.",
           ],
           pending: [
             "Selesaikan simulasi",
@@ -56,7 +56,7 @@
       : {
           draft: [
             "Save and submit",
-            "Bayu will receive your " + hours + " hours and the reason for the correction.",
+            "Ask Bayu to approve " + hours + " hours. Your reason goes with the request.",
           ],
           pending: [
             "Finish delivery",
@@ -103,8 +103,7 @@
 </script>
 
 <div class="submission">
-  <strong>{indonesian ? "Pengajuan jam kerja Rina" : "Rina’s timesheet submission"}</strong>
-  <h2>{indonesian ? "Apakah Bayu sudah menerimanya?" : "Did Bayu get it?"}</h2>
+  <h2>{indonesian ? "Koreksi hari Jumat" : "Friday’s correction"}</h2>
   {#if phase === "draft"}
     <label>
       {indonesian ? "Simulasi" : "Simulate"}
@@ -114,17 +113,18 @@
         <option value="pending">{indonesian ? "Tahan pengiriman" : "Hold submission"}</option>
       </select>
     </label>
+  {:else}
+    <dl>
+      <div>
+        <dt>{indonesian ? "Koreksi" : "Corrections"}</dt>
+        <dd>{saved.length}</dd>
+      </div>
+      <div>
+        <dt>{indonesian ? "Percobaan kirim" : "Submission attempts"}</dt>
+        <dd>{attempts.length}</dd>
+      </div>
+    </dl>
   {/if}
-  <dl>
-    <div>
-      <dt>{indonesian ? "Koreksi tersimpan" : "Saved corrections"}</dt>
-      <dd>{saved.length}</dd>
-    </div>
-    <div>
-      <dt>{indonesian ? "Percobaan kirim" : "Submission attempts"}</dt>
-      <dd>{attempts.length}</dd>
-    </div>
-  </dl>
   <p id={statusId} role="status" class="status">{copy[phase][1]}</p>
   <BlessButton {expression} aria-describedby={statusId} color="accent" onclick={advance}>
     {copy[phase][0]}
@@ -132,18 +132,14 @@
 </div>
 
 <style>
-  strong,
   label {
     font-size: 0.875rem;
     font-weight: 650;
   }
-  strong {
-    color: var(--pink);
-  }
   h2 {
     font: normal clamp(2rem, 3vw, 3rem)/1.1 var(--serif);
     letter-spacing: -0.04em;
-    margin: 12px 0 20px;
+    margin: 0 0 20px;
   }
   label,
   dl > div {
@@ -161,12 +157,13 @@
     padding: 8px;
   }
   dl {
-    margin: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 32px;
+    gap: 4px 24px;
+    margin: 0;
     font-size: 0.875rem;
-  }
-  dl > div {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
   }
   dd {
     margin: 0;
@@ -174,6 +171,6 @@
     font-variant-numeric: tabular-nums;
   }
   .status {
-    margin-bottom: 20px;
+    margin: 20px 0;
   }
 </style>

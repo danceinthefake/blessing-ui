@@ -135,11 +135,13 @@
       <p>
         {#if submitting}
           {indonesian
-            ? "Kamu Rina. Jumat lalu kamu bekerja 9 jam. Simpan koreksinya dan minta persetujuan Bayu."
-            : "You’re Rina. Friday’s handover took an extra hour. Save the correction and ask Bayu to approve it."}
-        {:else if indonesian}Jumat lalu, Rina pulang terlambat karena serah terima. Sebagai Bayu,
-          kepala regunya, periksa koreksi jam kerja Rina.{:else}Rina stayed late for Friday’s
-          handover. You’re Bayu, her shift lead. Check the hours before deciding.{/if}
+            ? "Kamu Rina. Jumat lalu kamu pulang terlambat karena serah terima."
+            : "You’re Rina. Friday’s handover ran late."}
+        {:else}
+          {indonesian
+            ? "Kamu Bayu, kepala regu Rina. Jumat lalu Rina pulang terlambat karena serah terima."
+            : "You’re Bayu, Rina’s shift lead. Friday’s handover ran late."}
+        {/if}
       </p>
     </div>
     <div class="scene"><Coast /></div>
@@ -201,13 +203,13 @@
           onreview={reviewAsBayu}
         />
       {:else}
-        {#if handoff}<p class="receipt">
-            {indonesian
-              ? `Bayu · ${handoff.saves} koreksi · Percobaan kirim`
-              : `Bayu · ${handoff.saves} correction · Submission attempts`}
-            {handoff.attempts}
-          </p>{/if}
-        <h2>{indonesian ? "Keputusanmu" : "Your decision"}</h2>
+        <h2>{indonesian ? "Tinjauan Bayu" : "Bayu’s review"}</h2>
+        {#if handoff}
+          <p class="receipt">
+            <span>{handoff.saves} {indonesian ? "koreksi" : "correction"}</span>
+            <span>{indonesian ? "Percobaan kirim" : "Submission attempts"} {handoff.attempts}</span>
+          </p>
+        {/if}
         <BlessApprovalFlow
           embedded
           expression={view.ApprovalFlow}
@@ -411,10 +413,13 @@
     min-width: 0;
   }
   .receipt {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
     margin-bottom: 16px;
     font-weight: 600;
     font-size: 0.875rem;
-    color: var(--pink);
+    color: var(--secondary);
   }
   .hint {
     margin: 12px 0 20px;
