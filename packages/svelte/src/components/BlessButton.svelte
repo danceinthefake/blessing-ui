@@ -16,6 +16,7 @@
     /** icon-only: equal padding all round */
     icon?: boolean;
     class?: string;
+    onpointerdown?: (e: PointerEvent) => void;
     onclick?: (e: MouseEvent) => void;
     prefix?: Snippet;
     children?: Snippet;
@@ -43,6 +44,7 @@
     block = false,
     icon = false,
     class: className = "",
+    onpointerdown,
     onclick,
     prefix,
     children,
@@ -69,8 +71,25 @@
       .join(" "),
   );
 
+  // A busy button can become a different action before the pointer lifts.
+  // Each new press supersedes a cancelled press from the same input device.
+  let blocked: Map<string, number> | undefined;
+  let lastPressInactive = false;
+  function handlePointerDown(e: PointerEvent) {
+    lastPressInactive = inactive;
+    if (inactive) (blocked ??= new Map()).set(e.pointerType, e.pointerId);
+    else blocked?.delete(e.pointerType);
+    onpointerdown?.call(e.currentTarget, e);
+  }
+
   function handleClick(e: MouseEvent) {
-    if (inactive) e.preventDefault();
+    // Some browsers still dispatch clicks as MouseEvents. Keyboard clicks have zero detail.
+    const held =
+      e.detail > 0 &&
+      (e instanceof PointerEvent && e.pointerType
+        ? blocked?.get(e.pointerType) === e.pointerId
+        : lastPressInactive);
+    if (inactive || held) e.preventDefault();
     else onclick?.(e);
   }
 </script>
@@ -88,6 +107,7 @@
   aria-disabled={inactive || undefined}
   aria-busy={loading || undefined}
   tabindex={href && inactive ? -1 : undefined}
+  onpointerdown={handlePointerDown}
   onclick={handleClick}
 >
   {#if loading}
