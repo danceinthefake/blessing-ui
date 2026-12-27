@@ -11,7 +11,7 @@ Run `node design/home/serve.mjs` and open [Rina’s correction](http://127.0.0.1
 | Submission fails | Retry submission | 1 | 2 |
 | Confirmation lost | Check delivery | 1 | 1 |
 
-Choose **Review as Bayu**. Check the hours and Rina’s reason before approving or returning the correction. Choose **Start again as Rina** to try the other path. The [original review](http://127.0.0.1:4291/#timesheet) still starts with Bayu.
+Choose **Review as Bayu**. Check the hours and Rina’s reason before approving or returning the correction. Choose **Start again as Rina** to try the other path. Restarting or reloading keeps the [selected scenario and Expressions](../revalidation.md#phase-264--the-missing-receipt) and clears the submission, note and decision. The [original review](http://127.0.0.1:4291/#timesheet) still starts with Bayu.
 
 ## Judgment
 

@@ -28,12 +28,12 @@ Manuscript keeps the draft and the comparison identifiable. Threshold separates 
 
 ## How it works
 
-The homepage and both blocks share the application provider. Each block supplies its own section provider. A component override applies to Diff or ApprovalFlow alone. Buttons inside ApprovalFlow still read the section provider. The chain uses the package’s Expression resolver.
+The homepage and the three block examples share the application provider. Each block supplies its own section provider. A component override applies only to the selected Diff, submission Button or ApprovalFlow. Rina’s Button and Bayu’s ApprovalFlow remember separate choices through the handoff. Buttons inside ApprovalFlow still read the section provider. The chain uses the package’s Expression resolver.
 
-The application choice survives navigation within the preview. Section and component overrides disappear on leaving the block. As of [9.14](accessibility.md), the block URL keeps the application Expression on reload. A fresh link without an Expression starts in Continuity. The held reply uses a local promise that waits for the simulation control. No request leaves the page.
+The application choice survives navigation within the preview. Since [Phase 26.4](../revalidation.md#phase-264--the-missing-receipt), a block link also remembers its section and component overrides. Opening another example leaves those overrides behind. Back or reload restores the settings and starts the exercise afresh. Choose **Inherit** to remove an override. A fresh link without an Expression starts in Continuity. The held reply uses a local promise that waits for the simulation control. No request leaves the page.
 
 ## Evidence
 
-Run `node design/home/check-inheritance.mjs`. Chromium checked 48 states across two blocks and all four application defaults, with eight axe scans. The component stayed mounted, the status text had no mutations, and the note survived. Accepting produced one edit and one attempt. Declining produced zero edits and one attempt. Both completed through the original held reply.
+Run `node design/home/check-inheritance.mjs`. Chromium checked 72 states across three blocks and all four application defaults, with 12 axe scans. The component stayed mounted, the status text had no mutations, and the note survived. Accepting produced one edit and one attempt. Declining produced zero edits and one attempt. Both completed through the original held reply.
 
 The checks exercise local state and rendered accessibility attributes. They cannot establish production delivery guarantees or what a screen reader announces.

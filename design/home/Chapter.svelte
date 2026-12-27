@@ -1,5 +1,6 @@
 <script lang="ts">
   import { choice } from "./view";
+  import { readBlockView } from "./block-view";
   import { onMount, tick } from "svelte";
   import BlessDiff from "../../packages/svelte/src/components/BlessDiff.svelte";
   import BlessButton from "../../packages/svelte/src/components/BlessButton.svelte";
@@ -17,15 +18,13 @@
   let language = $state(choice("lang", ["en", "id"] as const, "en"));
   const indonesian = $derived(language === "id");
   let { application = $bindable() }: { application: BlessExpression } = $props();
-  let sectionOverride = $state<BlessExpression>();
-  let componentOverride = $state<BlessExpression>();
+  let view = $state(readBlockView());
   let motion = $state(choice("cue", ["off", "on"], "on") === "on");
   let structure = $state(choice("structure", ["1", "0"], "0") === "1");
   let open = $state(false);
   let title: HTMLHeadingElement;
   let actions: HTMLDivElement;
   const statusId = $props.id();
-  let scenario = $state<"failed" | "unknown" | "pending">("failed");
   let decision = $state<Decision>();
   // Keep the chosen button mounted so focus and the live status do not both announce a failure.
   const choices = $derived<Decision[]>(decision ? [decision] : ["accepted", "declined"]);
@@ -34,7 +33,7 @@
   let receipt = $state<Decision>();
   let finishDelivery: () => void;
   let confirmed = $state(false);
-  const stage = $derived(!decision ? "review" : confirmed ? "received" : scenario);
+  const stage = $derived(!decision ? "review" : confirmed ? "received" : view.scenario);
   const saved = $derived(
     draft.length === 2
       ? indonesian
@@ -80,7 +79,7 @@
   );
 
   provideExpression(() => ({
-    expression: sectionOverride,
+    expression: view.section,
     expressionMotion: motion && !structure,
   }));
   onMount(() => {
@@ -100,8 +99,8 @@
   async function send(choice: Decision) {
     // The simulated mailbox accepts a decision only. A lost receipt leaves the reply there.
     attempts.push(choice);
-    if (attempts.length === 1 && scenario === "failed") return;
-    if (scenario === "pending") {
+    if (attempts.length === 1 && view.scenario === "failed") return;
+    if (view.scenario === "pending") {
       // Only the simulation control releases this attempt. Appearance changes never resend it.
       await new Promise<void>((resolve) => {
         finishDelivery = resolve;
@@ -143,12 +142,11 @@
   <BlockSettings
     bind:language
     bind:application
-    bind:sectionOverride
-    bind:componentOverride
+    bind:view
     component="Diff"
     bind:motion
     bind:structure
-    notice="No messages leave this page."
+    notice="No messages leave this page. Reload keeps settings and resets the draft and reply."
   >
     <article>
       <div class="scene"><Coast /></div>
@@ -186,7 +184,7 @@
           for the next train.{/if}
       </p>
       <BlessDiff
-        expression={componentOverride}
+        expression={view.Diff}
         lang="en"
         a={original}
         b={proposed}
@@ -198,7 +196,7 @@
       />
       {#if !decision}
         <label>
-          {indonesian ? "Simulasi" : "Simulate"}<select bind:value={scenario}>
+          {indonesian ? "Simulasi" : "Simulate"}<select bind:value={view.scenario}>
             <option value="failed">{indonesian ? "Balasan gagal terkirim" : "Reply fails"}</option>
             <option value="unknown">
               {indonesian ? "Konfirmasi hilang" : "Confirmation lost"}
@@ -252,7 +250,7 @@
   <h3>Does comparing text change it?</h3>
   <p>Diff only shows the two versions. The writer decides whether to apply the edit.</p>
   <pre><code
-      >&lt;BlessDiff{componentOverride ? `\n  expression="${componentOverride}"` : ""}
+      >&lt;BlessDiff{view.Diff ? `\n  expression="${view.Diff}"` : ""}
   a=&#123;original&#125;
   b=&#123;proposed&#125;
   mode="split"

@@ -35,4 +35,4 @@ Run `node design/home/check-chapter.mjs`. Chromium exercises each row in all fou
 | Accept | Confirmation lost | Check delivery | 1 | 1 |
 | Decline | Confirmation lost | Check delivery | 0 | 1 |
 
-All 16 recoveries matched the expected counts. The 52 axe and layout scans passed. The browser run pairs Expressions with widths from 320 to 1280 px, cycles moods and palettes, and uses reduced motion. This local simulation resets on navigation or reload. It has no delivery service or persistent draft. Reader trials should ask which revision Maya has and whether another click will send anything.
+All 16 recoveries matched the expected counts. The 52 axe and layout scans passed. The browser run pairs Expressions with widths from 320 to 1280 px, cycles moods and palettes, and uses reduced motion. Leaving or reloading resets the draft and reply. The [block link](../revalidation.md#phase-264--the-missing-receipt) keeps the chosen simulation and Expressions. It has no delivery service or persistent draft. Reader trials should ask which revision Maya has and whether another click will send anything.

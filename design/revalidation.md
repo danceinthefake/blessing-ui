@@ -161,4 +161,46 @@ done
 
 These checks observe emulated touch, browser layout and DOM updates. A useful human check is to ask a reader using a screen reader to reverse a decision mid-cue and tell us which status they heard last.
 
-**Next · Phase 26.4.** Test interaction and recovery. When something interrupts a task, can the person return to the right place and finish it?
+## Phase 26.4 · The missing receipt
+
+In the chapter rehearsal, we chose **Confirmation lost** and reopened the link. The preview had quietly switched to **Reply fails**. When we sent the edit, the example taught us to retry. In the exercise we chose, Maya already had the reply.
+
+**Keep the exercise in the link. Start each visit with a fresh decision.** That distinction matters just as much when Rina sends hours to her shift lead. Checking whether Bayu received them is a separate step from approving them.
+
+### What should happen next?
+
+**Exchange leads.** Give the person an action that matches what they know about the first attempt. Try [Maya’s chapter](http://127.0.0.1:4291/?scenario=unknown&expression=dialogue&section=composition&diff=narration#chapter) or [Rina’s correction](http://127.0.0.1:4291/?scenario=unknown&expression=dialogue&section=composition&button=narration&approval=continuity#correction). Reload, make the first decision and follow the next action.
+
+| What happened | Action | Total attempts after recovery |
+| --- | --- | --- |
+| The recipient never got it | Retry the saved reply or submission | 2 |
+| Only the confirmation went missing | Check delivery | 1 |
+| Delivery is still in progress | Finish the simulated delivery | 1 |
+
+**Manuscript keeps the context.** The link remembers the scenario and the Expression choices. In the correction link, Dialogue applies to the application and Composition to the section. Rina’s Button uses Narration. Bayu’s ApprovalFlow uses Continuity. Each component follows one inheritance chain. If Bayu chooses **Inherit**, his review takes Composition from the section. Rina keeps Narration.
+
+**Threshold marks the fresh start.** Open the API reference while writing a note in [Bayu’s review](http://127.0.0.1:4291/?approval=narration#timesheet). Closing it returns focus to the note with the text intact. Reloading starts a new exercise. Drafts, notes, attempts, receipts and decisions stay out of the link. Opening it cannot send a reply or approve hours.
+
+### What we checked
+
+- **Before and after.** The Blessing Agent UX state recorder found eight settings missing from the URL across the chapter, submission and review. Replaying the three journeys in Chromium with keyboard selection, a reload and two dialog visits each produced zero recorded faults. We used Indonesian, 260 px panels and 1366 × 780 or 360 × 780 viewports. Changing panel width deliberately moves the panels.
+- **Recovery.** Chromium and Firefox each ran 12 journeys across the two stories, three delivery outcomes and widths of 320 and 1280 px. The checks cover attempt counts, independent overrides on handoff, clearing a private note, Back, invalid choices and restoring defaults.
+- **Interaction.** The Indonesian delivery check measured 171 × 44 px. The four settings and three simulation choices passed the ergonomics check. The existing block checks passed 160 axe scans across inheritance, chapter, submission and review. Keyboard checks covered 16 journeys and 32 dialog round trips.
+- **Reachability.** A finite model covered scenario selection, the first attempt, retry, check or finish, then receipt. Maya’s receipt ends the chapter. Bayu can enter review after receipt or directly, add a note and approve or return the hours. The model also includes dialog returns and fresh starts on reload. It found no deadlocks in 40 reachable states and 103 transitions. This result applies to the model alone.
+
+#### Repeat the recovery checks
+
+Use the browser setup from Phase 26.1.
+
+```sh
+node design/home/check-recovery.mjs
+node design/home/check-recovery.mjs --firefox
+for study in check-views check-inheritance check-chapter check-correction check-timesheet check-languages check-expressions check-keyboard
+do
+  node "design/home/$study.mjs" || exit 1
+done
+```
+
+These are local simulations. A useful reader trial would pause just before **Check delivery** and ask what the recipient already has and what pressing the button will do.
+
+**Next · Phase 26.5.** Review storytelling and restraint. What can we remove while keeping it clear who acted, what changed and what to do next?

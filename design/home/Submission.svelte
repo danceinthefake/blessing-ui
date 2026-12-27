@@ -4,16 +4,19 @@
 </script>
 
 <script lang="ts">
+  import type { BlockView } from "./block-view";
   import BlessButton from "../../packages/svelte/src/components/BlessButton.svelte";
   import type { BlessExpression } from "../../packages/svelte/src/runes/useExpression.svelte";
 
   let {
+    scenario = $bindable(),
     indonesian,
     hours,
     reason,
     expression,
     onreview,
   }: {
+    scenario: BlockView["scenario"];
     indonesian: boolean;
     hours: number;
     reason: Correction["reason"];
@@ -21,7 +24,6 @@
     onreview: (receipt: Receipt) => void;
   } = $props();
   const statusId = $props.id();
-  let scenario = $state<"failed" | "unknown" | "pending">("failed");
   let saved = $state<Correction[]>([]);
   let attempts = $state<Correction[]>([]);
   let inbox = $state<Correction>();

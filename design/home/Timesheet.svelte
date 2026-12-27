@@ -1,5 +1,6 @@
 <script lang="ts">
   import { choice } from "./view";
+  import { readBlockView } from "./block-view";
   import { onMount, tick } from "svelte";
   import BlessApprovalFlow, {
     type BlessApprovalStep,
@@ -67,8 +68,7 @@
           stopped: "Bayu returned the correction to Rina. She can revise and resubmit it.",
         },
   );
-  let sectionOverride = $state<BlessExpression>();
-  let componentOverride = $state<BlessExpression>();
+  let view = $state(readBlockView());
   let motion = $state(choice("cue", ["off", "on"], "on") === "on");
   let structure = $state(choice("structure", ["1", "0"], "0") === "1");
   let decision = $state<BlessDecision>("pending");
@@ -85,7 +85,7 @@
     },
   ]);
   provideExpression(() => ({
-    expression: sectionOverride,
+    expression: view.section,
     expressionMotion: motion && !structure,
   }));
   onMount(() => {
@@ -108,15 +108,11 @@
   }
   async function reviewAsBayu(receipt: Receipt) {
     handoff = receipt;
-    componentOverride = undefined;
     await tick();
     resume();
   }
   async function reset() {
-    if (startWithRina) {
-      handoff = undefined;
-      componentOverride = undefined;
-    }
+    if (startWithRina) handoff = undefined;
     note = "";
     decision = "pending";
     await tick();
@@ -152,12 +148,11 @@
   <BlockSettings
     bind:language
     bind:application
-    bind:sectionOverride
-    bind:componentOverride
+    bind:view
     component={submitting ? "Button" : "ApprovalFlow"}
     bind:motion
     bind:structure
-    notice="This simulation leaves payroll unchanged."
+    notice="Payroll stays unchanged. Reload keeps settings and clears notes and decisions."
   >
     <section>
       <h2>{indonesian ? "Pekan kerja Rina" : "Rina’s week"}</h2>
@@ -201,7 +196,8 @@
           {reason}
           {indonesian}
           {hours}
-          expression={componentOverride}
+          bind:scenario={view.scenario}
+          expression={view.Button}
           onreview={reviewAsBayu}
         />
       {:else}
@@ -214,7 +210,7 @@
         <h2>{indonesian ? "Keputusanmu" : "Your decision"}</h2>
         <BlessApprovalFlow
           embedded
-          expression={componentOverride}
+          expression={view.ApprovalFlow}
           {steps}
           me="Bayu"
           {labels}
@@ -269,7 +265,7 @@
         : "Rina can submit another correction. Returning this one ends the current review."}
   </p>
   <pre><code
-      >&lt;BlessApprovalFlow{componentOverride ? `\n  expression="${componentOverride}"` : ""}
+      >&lt;BlessApprovalFlow{view.ApprovalFlow ? `\n  expression="${view.ApprovalFlow}"` : ""}
   embedded
   &#123;steps&#125;
   me="Bayu"

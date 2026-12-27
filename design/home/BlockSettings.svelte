@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { BlockView } from "./block-view";
   import { choice, updateView } from "./view";
   import {
     blessExpressions,
@@ -11,8 +12,7 @@
   let panels = $state<HTMLDivElement>();
   let {
     application = $bindable(),
-    sectionOverride = $bindable(),
-    componentOverride = $bindable(),
+    view = $bindable(),
     component,
     motion = $bindable(),
     structure = $bindable(),
@@ -21,9 +21,8 @@
     children,
   }: {
     application: BlessExpression;
-    sectionOverride: BlessExpression | undefined;
-    componentOverride: BlessExpression | undefined;
-    component: string;
+    view: BlockView;
+    component: "Button" | "ApprovalFlow" | "Diff";
     motion: boolean;
     structure: boolean;
     language: "en" | "id";
@@ -31,7 +30,7 @@
     children: Snippet;
   } = $props();
   const readSection = useExpression();
-  const readComponent = useExpression(() => ({ expression: componentOverride }));
+  const readComponent = useExpression(() => ({ expression: view[component] }));
   const expression = $derived(readSection().expression);
   const guides = {
     continuity: "Follow the marked line from the current status to the next action.",
@@ -46,6 +45,11 @@
       width: width !== "auto" && width,
       cue: !motion && "off",
       structure: structure && "1",
+      scenario: view.scenario !== "failed" && view.scenario,
+      section: view.section,
+      diff: view.Diff,
+      button: view.Button,
+      approval: view.ApprovalFlow,
     }),
   );
   let available = $state(0);
@@ -108,7 +112,7 @@
   <summary>
     Expression inheritance
     <span>
-      {#if sectionOverride || componentOverride}
+      {#if view.section || view[component]}
         {application} → {expression} → {readComponent().expression}
       {:else}
         {application}
@@ -118,13 +122,13 @@
   <div class="chain">
     <div>Application<strong>{application}</strong></div>
     <label>
-      Section<select bind:value={sectionOverride}>
+      Section<select bind:value={view.section}>
         <option value={undefined}>Inherit · {application}</option>
         {#each blessExpressions as option}<option value={option}>{option}</option>{/each}
       </select>
     </label>
     <label>
-      {component}<select bind:value={componentOverride}>
+      {component}<select bind:value={view[component]}>
         <option value={undefined}>Inherit · {expression}</option>
         {#each blessExpressions as option}<option value={option}>{option}</option>{/each}
       </select>
