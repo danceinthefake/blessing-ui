@@ -36,7 +36,7 @@
   } = $props();
   const cues = {
     continuity: "A point follows the passage along its lower edge.",
-    composition: "The edges close around the passage.",
+    composition: "The frame widens around the passage.",
     dialogue: "The two sides answer each other in turn.",
     narration: "A line traces the bottom of the passage.",
   };

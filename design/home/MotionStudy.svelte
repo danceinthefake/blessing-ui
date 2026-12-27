@@ -35,19 +35,11 @@
     <div>
       <a class="guide-link" href="#playground">← Back to playground</a>
       <h1 tabindex="-1" bind:this={title}>One more <em>page.</em></h1>
-      <p>
-        Mark the passage as read. Change your mind before the animation ends. Which cue makes the
-        result easiest to follow?
-      </p>
+      <p>Scroll to a sample. Mark it as read, then mark it as unread.</p>
     </div>
     <div class="scene"><Coast /></div>
   </div>
-  <div class="controls-row">
-    <div class="passage">
-      <strong>{examples[topic].title}</strong>
-      <span role="status">{read ? "Read this session" : "Still to read"}</span>
-    </div>
-    <button class="primary" onclick={toggle}>{read ? "Mark as unread" : "Mark as read"}</button>
+  <div class="preferences">
     <label><input type="checkbox" bind:checked={motion} />Expression animation</label>
     <label><input type="checkbox" bind:checked={slow} disabled={reduced} />Slow preview</label>
   </div>
@@ -55,9 +47,16 @@
     {reduced
       ? "Your system requests reduced motion. All four cues stay off."
       : slow
-        ? "Playing at one quarter speed. The reading status still changes immediately."
-        : "Each sample inherits the animation setting unless you choose On or Off."}
+        ? "Enabled cues play at quarter speed. The status changes immediately."
+        : "Choose On or Off to override a sample."}
   </p>
+  <div class="controls-row">
+    <div class="passage">
+      <strong>{examples[topic].title}</strong>
+      <span role="status">{read ? "Read this session" : "Still to read"}</span>
+    </div>
+    <button class="primary" onclick={toggle}>{read ? "Mark as unread" : "Mark as read"}</button>
+  </div>
   <div class="samples">
     {#each blessExpressions as expression}
       <MotionSample {expression} {sequence} {read} {reduced} {slow} />
@@ -69,27 +68,41 @@
 </main>
 
 <style>
+  .study {
+    /* Reserve the longer status in both the toolbar and the samples. */
+    --status-width: 9em;
+  }
   .controls-row,
+  .preferences,
   .passage,
   label {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
   }
+  .preferences {
+    font-size: 0.875rem;
+    gap: 0 24px;
+  }
+  .preferences + .note {
+    margin-top: 4px;
+  }
   .controls-row {
-    padding: 16px 0;
+    padding: 12px 0;
+    margin-bottom: 20px;
     border-block: 1px solid var(--line);
     gap: 12px 24px;
     font-size: 0.875rem;
   }
   .passage {
-    margin-right: auto;
     gap: 8px 16px;
   }
   .passage strong {
     font-size: 1rem;
   }
   .passage span {
+    width: var(--status-width);
+    max-width: 100%;
     color: var(--pink);
     font-weight: 650;
   }
@@ -121,7 +134,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
-  @media (min-height: 640px) {
+  @media (min-height: 360px) {
     .controls-row {
       position: sticky;
       top: 0;
@@ -129,7 +142,7 @@
       background: var(--canvas);
     }
     .samples :global(select) {
-      scroll-margin-top: 224px;
+      scroll-margin-top: 160px;
     }
   }
   @media (max-width: 760px) {
@@ -138,6 +151,12 @@
     }
     .controls-row {
       gap: 8px 16px;
+    }
+    .preferences {
+      gap: 0 12px;
+    }
+    .passage {
+      gap: 4px 8px;
     }
   }
 </style>

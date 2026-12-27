@@ -165,7 +165,7 @@ Before implementation, record the person’s question, the relevant thread and t
 
 **Final rehearsals.** [Phase 25 and the validation report](validation-report.md) trace what the writer, shift reviewer and developer can trust after an interruption. [Phase 22](stop-download.md) lets a developer stop a slow starter download and keep Friday’s settings. [Phase 23](copy-code.md) follows a blocked clipboard request through manual selection. [Phase 24](reading-mark.md) checks what the installed starter remembers after a reload.
 
-**Revalidation.** [Phase 26.1](revalidation.md) keeps both B choices, shortens the opening on small screens and follows the keyboard from settings to the first line of the preview. [Phase 26.2](revalidation.md#phase-262--choosing-a-palette-without-color) names all six palettes and separates the active choice from keyboard focus, including in forced colors.
+**Revalidation.** [Phase 26.1](revalidation.md) keeps both B choices, shortens the opening on small screens and follows the keyboard from settings to the first line of the preview. [Phase 26.2](revalidation.md#phase-262--choosing-a-palette-without-color) names all six palettes and separates the active choice from keyboard focus, including in forced colors. [Phase 26.3](revalidation.md#phase-263--the-second-tap) keeps the reading action in place so a second tap can undo the first across all four Expressions.
 
 **Open validation.** Run the [participant tasks](REPORT.md#what-to-test-with-people-next) with writers, reviewers and developers, including Indonesian readers and people who use assistive technology. Can they tell which draft Maya has, catch both shifts and resume the right project? Record their first answer and action before explaining the design.
 

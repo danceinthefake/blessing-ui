@@ -25,6 +25,12 @@
     dialogue: "The request speaks first, then the reply.",
     narration: "A line follows the changed phrase.",
   };
+  const stillCaptions = {
+    continuity: "The marker shows your place on the track.",
+    composition: "The frame holds the reading status.",
+    dialogue: "The reply sits beside the question.",
+    narration: "The line marks the current phrase.",
+  };
   let stage: HTMLDivElement;
   const duration = $derived((expression === "continuity" ? 140 : 240) * (slow ? 4 : 1));
   let last = 0;
@@ -94,6 +100,11 @@
       <option value={false}>Off</option>
     </select>
   </header>
+  <div class="caption">
+    <span>{enabled ? captions[expression] : stillCaptions[expression]}</span><strong>
+      {enabled ? duration + " ms" : "Off"}
+    </strong>
+  </div>
   <div class="stage" bind:this={stage} aria-hidden="true">
     {#if expression === "continuity"}
       <div class="track"><span class="dot-marker" class:read></span></div>
@@ -108,11 +119,6 @@
         ></span>{/if}
     </span>
   </div>
-  <footer>
-    <span>{captions[expression]}</span><strong>
-      {enabled ? duration + " ms" : "Off"}
-    </strong>
-  </footer>
 </section>
 
 <style>
@@ -122,14 +128,14 @@
     border-radius: 20px;
   }
   header,
-  footer,
+  .caption,
   .stage {
     display: flex;
     align-items: center;
     gap: 12px;
   }
   header,
-  footer {
+  .caption {
     justify-content: space-between;
     flex-wrap: wrap;
   }
@@ -152,16 +158,20 @@
     justify-content: center;
     flex-wrap: wrap;
     align-content: center;
-    margin: 12px 0;
+    margin-top: 8px;
     font-weight: 650;
   }
-  footer {
+  .caption {
+    margin-top: 8px;
     font-size: 0.8125rem;
     color: var(--secondary);
     gap: 4px 12px;
   }
   strong {
     color: var(--pink);
+  }
+  [data-mode="continuity"] .answer {
+    min-width: min(100%, var(--status-width));
   }
   .track {
     width: 96px;
@@ -221,6 +231,8 @@
     border-radius: 16px 16px 16px 0;
   }
   [data-mode="dialogue"] .answer {
+    min-width: min(100%, calc(var(--status-width) + 24px));
+    text-align: center;
     background: var(--pink);
     color: var(--action-label, white);
     border-radius: 16px 16px 0 16px;

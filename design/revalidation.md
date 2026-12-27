@@ -111,4 +111,54 @@ done
 
 Forced colors were emulated. On a device using a real contrast theme, ask someone to choose Megumi, move focus to Utaha and name the palette still in use before pressing Space.
 
-**Next · Phase 26.3.** Compare Continuity, Composition, Dialogue and Narration with their cues running, disabled and suppressed by reduced motion. Can a reader still tell what changed?
+## Phase 26.3 · The second tap
+
+**Keep all four Expressions. Choose Continuity for reading progress.** Its marker can reverse halfway along the track. The reader should be able to reverse the decision just as easily, even with every animation turned off.
+
+### The button moved away
+
+In [The last train](http://127.0.0.1:4291/?slow=1#motion), mark the chapter as read. A moment later you remember a line you meant to revisit. Tap the same spot again.
+
+At 500 px wide in Chromium, the second tap used to miss. “Read this session” took more room than “Still to read” and pushed **Mark as unread** 282 px left and 35 px down. Even in [Friday handover with animation off](http://127.0.0.1:4291/?passage=handover&motion=false#motion), the action dropped 33 px at 320 px wide. The track under the Continuity marker could move too.
+
+**Exchange leads.** The reader needs an immediate answer and a chance to change it. Reserve room for the longer status in the toolbar, beside the track and beside the Dialogue question. One live status and all four samples update together. An unfinished cue has no say in the outcome.
+
+**Threshold** keeps the next action under the reader’s finger. **Manuscript** keeps the passage title beside the result. From 360 px of viewport height, these three elements stay in view while the preferences scroll away. That leaves room to watch the last sample on a phone turned sideways.
+
+### What the reader can still see
+
+Each sample now describes the cue beside its selector. When animation is off, the caption describes what remains. A local **On** can override the shared switch. The system’s reduced motion preference takes precedence over both.
+
+| Expression | At normal speed | With motion off or reduced |
+| --- | --- | --- |
+| Continuity | The marker travels for 140 ms. | Its position shows which end of the track you reached. |
+| Composition | Two brackets close in over 240 ms. | The brackets frame the new status. |
+| Dialogue | The question lifts for 120 ms, then the answer for 120 ms. | “Read?” and its answer sit together. Both are readable from the first update in either mode. |
+| Narration | A line draws under the phrase over 240 ms. | The new phrase is already underlined. |
+
+Keep the distinction between the [motion study](home/motion.md) and the [Excerpt playground](http://127.0.0.1:4291/?reading=composition#playground) visible. The study brings the brackets inward to focus attention on a short answer. The [shared Composition animation](../packages/core/tokens.css#L604) widens the frame around a passage. The playground now describes that motion accurately. Before applying the study to components, decide whether these two tasks warrant different directions. This pass leaves the shared styles untouched.
+
+### How we checked the second tap
+
+The Blessing Agent UX 0.3.0 state check recorded two layout shifts at 500 px but reported no fault. A direct touch check now taps twice at identical coordinates and verifies the result after each tap. It also compares the layout of the button, four stages, track and question before and after each change.
+
+- Chromium and Firefox each passed 54 reversals across nine viewports, two passages and three motion settings. The checks include 844 × 390 landscape and both sides of the 760 px layout change.
+- Both browsers exposed the expected cue timings and updated the live status by the next microtask. With motion off or reduced, the samples had no active animations. Chromium also reversed the action during slow playback and checked all four local overrides.
+- Moving the captions beside their selectors cleared 14 proximity warnings across 320, 500, 880 and 1366 px layouts. The 500 px recording showed zero shifts after the change. Six layout and axe scans passed.
+
+#### Repeat the motion checks
+
+Use the browser setup from Phase 26.1.
+
+```sh
+node design/home/check-reversal.mjs
+node design/home/check-reversal.mjs --firefox
+for study in check-motion check-views check-expressions playground check-layout check-keyboard
+do
+  node "design/home/$study.mjs" || exit 1
+done
+```
+
+These checks observe emulated touch, browser layout and DOM updates. A useful human check is to ask a reader using a screen reader to reverse a decision mid-cue and tell us which status they heard last.
+
+**Next · Phase 26.4.** Test interaction and recovery. When something interrupts a task, can the person return to the right place and finish it?
