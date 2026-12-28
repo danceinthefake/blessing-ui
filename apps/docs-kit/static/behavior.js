@@ -28,7 +28,8 @@ document.addEventListener("click", (event) => {
   if (searchBox && !searchBox.hidden && !searchBox.contains(event.target) && !event.target.closest?.(".DocSearch-Button")) {
     closeSearch();
   }
-  const language = event.target.closest?.('[aria-label="Change language"]');
+  const language = event.target.closest?.(".VPNavBarTranslations button");
+  if (!language) closeLanguage();
   if (language) {
     const menu = language.closest(".VPNavBarTranslations")?.querySelector(".menu");
     if (menu) {
@@ -42,6 +43,11 @@ document.addEventListener("click", (event) => {
     const button = document.querySelector(".VPNavBarHamburger");
     button?.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
     document.querySelector(".VPNavBar")?.classList.toggle("screen-open");
+    if (button?.getAttribute("aria-expanded") === "true") {
+      document.querySelector("#VPNavScreen a")?.focus();
+    }
+  } else if (!event.target.closest?.("#VPNavScreen")) {
+    closeHomeMenu();
   }
   const copy = event.target.closest?.("button.copy");
   if (copy) navigator.clipboard.writeText(copy.parentElement?.querySelector("pre")?.innerText ?? "");
@@ -59,10 +65,34 @@ document.addEventListener("keydown", (event) => {
     openSearch();
   }
   if (event.key === "Escape") {
+    if (closeLanguage(true)) return;
+    closeHomeMenu(true);
     document.querySelector(".VPSidebar")?.classList.remove("open");
     closeSearch();
   }
 });
+
+document.addEventListener("focusin", (event) => {
+  if (!event.target.closest(".VPNavBarTranslations")) closeLanguage();
+  if (!event.target.closest("#VPNavScreen, .VPNavBarHamburger")) closeHomeMenu();
+});
+
+function closeLanguage(restoreFocus = false) {
+  const button = document.querySelector('.VPNavBarTranslations [aria-expanded="true"]');
+  if (!button) return false;
+  button.setAttribute("aria-expanded", "false");
+  button.nextElementSibling.style.display = "";
+  if (restoreFocus) button.focus();
+  return true;
+}
+
+function closeHomeMenu(restoreFocus = false) {
+  const button = document.querySelector('#VPNavScreen + .VPNavBarHamburger[aria-expanded="true"]');
+  if (!button) return;
+  button.setAttribute("aria-expanded", "false");
+  button.closest(".VPNavBar").classList.remove("screen-open");
+  if (restoreFocus) button.focus();
+}
 
 function editingField(event) {
   const element = event.target;

@@ -1,12 +1,14 @@
 // Verify the VitePress shell and the Svelte components together after a direct visit and SPA navigation.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { checkHome } from "./home.mjs";
 import { pageNoise, ready } from "./site.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4173";
 const browser = await chromium.launch();
 const errors = [];
 try {
+  await checkHome(browser, base);
   const page = await browser.newPage({
     viewport: { width: 1280, height: 900 },
     colorScheme: "dark",
@@ -19,7 +21,7 @@ try {
       errors.push(message.text());
   });
   await visit("/");
-  const button = page.locator(".hb__row a.bless-button").first();
+  const button = page.getByRole("link", { name: "Get started", exact: true });
   assert.equal(await button.evaluate((el) => getComputedStyle(el).display), "flex");
   assert.ok(
     (await button.evaluate((el) => el.getBoundingClientRect().height)) >= 32,
