@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPickLine {
     id: string;
     sku: string;
@@ -20,7 +21,7 @@
     remove: (name: string) => string;
   }
 
-  export interface BlessPickingListProps {
+  export interface BlessPickingListProps extends BlessExpressionOptions {
     order?: string;
     labels?: Partial<BlessPickingListLabels>;
     value?: BlessPickLine[];
@@ -31,12 +32,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSkuField from "./BlessSkuField.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessPickingList.css";
 
   let {
+    expression,
+    expressionMotion,
     order,
     labels,
     value = $bindable<BlessPickLine[]>([]),
@@ -44,6 +49,8 @@
     class: className = "",
     ...rest
   }: BlessPickingListProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPickingList");
   const text = $derived<BlessPickingListLabels>({
@@ -98,10 +105,13 @@
   class={["bless-picking", className].filter(Boolean).join(" ")}
   aria-label={order ? `${text.title}: ${order}` : text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-picking__head">
     {#if order}<strong class="bless-picking__order">{order}</strong>{/if}
-    <span class="bless-picking__progress" role="status">{complete ? text.done : text.progress(picked, total)}</span>
+    <span class="bless-picking__progress" role="status">
+      {complete ? text.done : text.progress(picked, total)}
+    </span>
   </div>
   <div class="bless-picking__bar" aria-hidden="true">
     <span style={`inline-size: ${total ? (picked / total) * 100 : 0}%`}></span>
@@ -110,7 +120,11 @@
   <p class="bless-picking__error" role="alert">{error}</p>
   <ol class="bless-stagger bless-picking__list" role="list">
     {#each ordered as l (l.id)}
-      <li class={["bless-picking__line", (l.picked ?? 0) >= l.quantity ? "is-done" : ""].filter(Boolean).join(" ")}>
+      <li
+        class={["bless-picking__line", (l.picked ?? 0) >= l.quantity ? "is-done" : ""]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <div class="bless-picking__box">
           <span class="bless-picking__loc">{l.location}</span>
           <span class="bless-picking__item">
@@ -118,12 +132,26 @@
             <span class="bless-picking__sku">{l.sku}</span>
           </span>
           <span class="bless-picking__count">
-            <button type="button" aria-label={text.remove(l.name)} disabled={!(l.picked ?? 0)} onclick={() => bump(l.id, -1)}>−</button>
+            <button
+              type="button"
+              aria-label={text.remove(l.name)}
+              disabled={!(l.picked ?? 0)}
+              onclick={() => bump(l.id, -1)}
+            >
+              −
+            </button>
             <span class="bless-picking__num">
               <span aria-hidden="true">{l.picked ?? 0} / {l.quantity}</span>
               <span class="bless-sr">{text.picked(l.name, l.picked ?? 0, l.quantity)}</span>
             </span>
-            <button type="button" aria-label={text.add(l.name)} disabled={(l.picked ?? 0) >= l.quantity} onclick={() => bump(l.id, 1)}>+</button>
+            <button
+              type="button"
+              aria-label={text.add(l.name)}
+              disabled={(l.picked ?? 0) >= l.quantity}
+              onclick={() => bump(l.id, 1)}
+            >
+              +
+            </button>
           </span>
         </div>
       </li>

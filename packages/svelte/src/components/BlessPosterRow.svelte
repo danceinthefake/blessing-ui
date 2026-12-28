@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPoster {
     id: string;
     title: string;
@@ -12,7 +13,7 @@
     next: string;
   }
 
-  export interface BlessPosterRowProps {
+  export interface BlessPosterRowProps extends BlessExpressionOptions {
     title: string;
     items: BlessPoster[];
     shape?: "tall" | "wide" | "square";
@@ -23,11 +24,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { scrollBehavior } from "../runes/useMedia.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessPosterRow.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     items,
     shape = "tall",
@@ -35,6 +40,8 @@
     class: className = "",
     ...rest
   }: BlessPosterRowProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPosterRow");
   const text = $derived<BlessPosterRowLabels>({
@@ -78,12 +85,17 @@
   class={["bless-posters", `is-${shape}`, className].filter(Boolean).join(" ")}
   aria-labelledby={`${uid}-title`}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-posters__head">
     <h3 id={`${uid}-title`} class="bless-posters__title">{title}</h3>
     <div class="bless-posters__nav">
-      <button type="button" aria-label={text.previous} disabled={atStart} onclick={() => page(-1)}>‹</button>
-      <button type="button" aria-label={text.next} disabled={atEnd} onclick={() => page(1)}>›</button>
+      <button type="button" aria-label={text.previous} disabled={atStart} onclick={() => page(-1)}>
+        ‹
+      </button>
+      <button type="button" aria-label={text.next} disabled={atEnd} onclick={() => page(1)}>
+        ›
+      </button>
     </div>
   </div>
   <ul bind:this={track} class="bless-stagger bless-posters__track" onscroll={measure}>

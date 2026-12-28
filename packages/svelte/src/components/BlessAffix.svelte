@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessAffixProps {
+  export interface BlessAffixProps extends BlessExpressionOptions {
     /** distance in px from the top edge where it sticks. The window scroll sets `stuck`. */
     offset?: number;
     stuck?: boolean;
@@ -14,9 +15,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessAffix.css";
 
   let {
+    expression,
+    expressionMotion,
     offset = 0,
     stuck = $bindable(false),
     class: className = "",
@@ -25,6 +30,8 @@
     children,
     ...rest
   }: BlessAffixProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   // a 1px probe sits where the box rests: once it scrolls above the offset, the box is stuck
   let probe = $state<HTMLDivElement | undefined>();
@@ -51,6 +58,7 @@
   {...rest}
   class={["bless-affix", stuck ? "bless-affix--stuck" : "", className].filter(Boolean).join(" ")}
   style={mergedStyle}
+  {...expressionFrame()}
 >
   {@render children?.({ stuck })}
 </div>

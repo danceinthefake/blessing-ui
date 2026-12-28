@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessCoachmarkLabels {
@@ -6,7 +7,7 @@
     ok: string;
   }
 
-  export interface BlessCoachmarkProps {
+  export interface BlessCoachmarkProps extends BlessExpressionOptions {
     /** what is new, said in the bubble and to screen readers */
     text: string;
     /** remembers a dismissal under this key (localStorage), so it shows once; omit to show until `dismissed` is set */
@@ -25,12 +26,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { readStore, writeStore } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessCoachmark.css";
 
   let {
+    expression,
+    expressionMotion,
     text,
     id,
     placement = "top-end",
@@ -42,6 +47,8 @@
     children,
     ...rest
   }: BlessCoachmarkProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCoachmark");
   const copy = $derived<BlessCoachmarkLabels>({
@@ -92,6 +99,7 @@
   onclickcapture={used}
   onkeydown={onKeydown}
   {...rest}
+  {...expressionFrame()}
 >
   {@render children?.()}
   {#if ready && !dismissed}

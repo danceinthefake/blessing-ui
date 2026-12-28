@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { onMount } from "svelte";
 
   import {
@@ -11,6 +12,9 @@
   } from "blessing-ui";
   import type { Character } from "./domain";
   import { mockCharacterApi } from "./api";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let chars = $state<Character[]>([]);
   onMount(async () => {

@@ -15,7 +15,7 @@
   display: inline-block;
   flex: none;
   min-width: 1.2em;
-  padding: 2px 5px;
+  padding: 2px var(--bless-space-1);
   border: var(--bless-border-width) solid var(--bless-color-text-muted);
   background: var(--bless-color-bg);
   font: inherit;

@@ -4,11 +4,6 @@
       "count": 1
     }
   },
-  "apps/docs/blocks/states/index.svelte": {
-    "svelte/no-useless-mustaches": {
-      "count": 1
-    }
-  },
   "apps/docs/demos/ApiEndpointBasic.svelte": {
     "svelte/no-useless-mustaches": {
       "count": 1
@@ -298,11 +293,6 @@
   },
   "packages/svelte/src/components/BlessMindMap.svelte": {
     "svelte/require-each-key": {
-      "count": 1
-    }
-  },
-  "packages/svelte/src/components/BlessNavigationMenu.svelte": {
-    "svelte/no-unused-svelte-ignore": {
       "count": 1
     }
   },

@@ -1,10 +1,13 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { BlessOption } from "@blessing-ui/core/helpers/select";
 
   export type { BlessOption };
 
-  export interface BlessListboxProps<T extends string | number = string | number> {
+  export interface BlessListboxProps<
+    T extends string | number = string | number,
+  > extends BlessExpressionOptions {
     id?: string;
     /** submitted with the form, one value per selected option */
     name?: string;
@@ -23,11 +26,15 @@
 </script>
 
 <script lang="ts" generics="T extends string | number = string | number">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessListbox.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     name,
     options,
@@ -42,15 +49,15 @@
     ...rest
   }: BlessListboxProps<T> = $props();
 
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
+
   const uid = $props.id();
   const getId = useFieldId(() => idProp, uid);
   const id = $derived(getId());
   const fs = useFieldState();
   let root = $state<HTMLElement | undefined>();
 
-  const enabled = $derived(
-    options.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0),
-  );
+  const enabled = $derived(options.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0));
 
   function isSelected(v: T) {
     return Array.isArray(value) ? value.includes(v) : value === v;
@@ -102,9 +109,7 @@
   }
 
   function reveal(index: number) {
-    root
-      ?.querySelector<HTMLElement>(`[data-i="${index}"]`)
-      ?.scrollIntoView?.({ block: "nearest" });
+    root?.querySelector<HTMLElement>(`[data-i="${index}"]`)?.scrollIntoView?.({ block: "nearest" });
   }
 
   function move(d: number) {
@@ -182,6 +187,7 @@
   style={rows ? `--_rows:${rows}` : undefined}
   onkeydown={onKey}
   {...rest}
+  {...expressionFrame()}
 >
   {#each options as o, i (String(o.value))}
     {@const sel = isSelected(o.value)}

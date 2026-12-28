@@ -3,12 +3,14 @@ export default {
   group: "Accounts and admin",
   order: 13,
   summary:
-    "The three non-happy paths that every list needs: loading skeleton, empty with a call to action, and error with retry. One `state` switch controls them.",
+    "A project list times out. Retry the request or preview an empty workspace to see how the two outcomes differ.",
   components: [
     "BlessEmpty",
     "BlessSkeleton",
     "BlessAlert",
     "BlessButton",
+    "BlessList",
+    "BlessListItem",
     "BlessToggleGroup",
     "BlessToggle",
   ],

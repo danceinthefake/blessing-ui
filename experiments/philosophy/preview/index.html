@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Expression studio · Blessing UI</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <img src="/logo.svg" alt="" width="36" height="36" /><strong
+          >Blessing <i>UI</i></strong
+        ><span class="crumb">Expression studio</span
+        ><span class="tag">Told like a Story <b>✦</b> For Everyone</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <aside>
+        <section>
+          <h2>Design language</h2>
+          <div id="directions"></div>
+        </section>
+        <section>
+          <h2>Expression</h2>
+          <div id="expressions"></div>
+        </section>
+        <section>
+          <h2>Palette <span id="name"></span></h2>
+          <div id="colors"></div>
+        </section>
+        <label
+          ><span>Expression motion</span
+          ><input type="checkbox" checked id="motion"
+        /></label>
+        <small id="reduced"></small>
+      </aside>
+      <div class="workspace">
+        <nav aria-label="Scenario" id="scenarios"></nav>
+        <article id="scene" aria-label="Interactive preview"></article>
+        <div class="bench">
+          <button id="reset">Reset scene</button
+          ><button id="challenge">Try an interruption</button
+          ><button id="guide">Read the guide</button>
+        </div>
+      </div>
+    </main>
+    <dialog aria-labelledby="heading">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <div id="detail"></div>
+    </dialog>
+    <div class="sr" id="announce" role="status"></div>
+  </body>
+</html>

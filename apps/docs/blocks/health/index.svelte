@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { onMount } from "svelte";
 
   import {
@@ -15,6 +16,9 @@
   } from "blessing-ui";
   import { mockHealthApi } from "./api";
   import { span, type BlessSlot, type Day } from "./domain";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let day = $state<Day>();
   onMount(async () => (day = await mockHealthApi.today()));

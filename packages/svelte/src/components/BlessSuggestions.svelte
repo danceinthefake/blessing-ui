@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessSuggestion {
     label: string;
     prompt?: string;
     icon?: string;
   }
 
-  export interface BlessSuggestionsProps {
+  export interface BlessSuggestionsProps extends BlessExpressionOptions {
     items: (string | BlessSuggestion)[];
     scroll?: boolean;
     disabled?: boolean;
@@ -17,10 +18,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessSuggestions.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     scroll = false,
     disabled = false,
@@ -29,6 +34,8 @@
     onselect,
     ...rest
   }: BlessSuggestionsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSuggestions");
   const text = $derived({
@@ -41,11 +48,17 @@
 
 <ul
   role="list"
-  class={["bless-stagger", "bless-suggestions", scroll ? "bless-suggestions--scroll" : "", className]
+  class={[
+    "bless-stagger",
+    "bless-suggestions",
+    scroll ? "bless-suggestions--scroll" : "",
+    className,
+  ]
     .filter(Boolean)
     .join(" ")}
   aria-label={text.label}
   {...rest}
+  {...expressionFrame()}
 >
   {#each list as it, i (i)}
     <li>

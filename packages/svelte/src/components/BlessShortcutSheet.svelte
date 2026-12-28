@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessShortcut {
     keys: string | string[];
     description: string;
@@ -15,7 +16,7 @@
     or: string;
   }
 
-  export interface BlessShortcutSheetProps {
+  export interface BlessShortcutSheetProps extends BlessExpressionOptions {
     groups: BlessShortcutGroup[];
     search?: boolean;
     labels?: Partial<BlessShortcutSheetLabels>;
@@ -25,6 +26,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { splitShortcut } from "@blessing-ui/core/utils/shortcut";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessInput from "./BlessInput.svelte";
@@ -32,12 +35,16 @@
   import "@blessing-ui/core/styles/components/BlessShortcutSheet.css";
 
   let {
+    expression,
+    expressionMotion,
     groups,
     search = true,
     labels,
     class: className = "",
     ...rest
   }: BlessShortcutSheetProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessShortcutSheet");
   const text = $derived<BlessShortcutSheetLabels>({
@@ -85,7 +92,11 @@
   });
 </script>
 
-<div class={["bless-shortcuts", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-shortcuts", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if search}
     <BlessInput
       bind:value={query}

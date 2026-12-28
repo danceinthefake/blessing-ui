@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessReturnItem {
     id: string;
     name: string;
@@ -26,7 +27,7 @@
     missing: string;
   }
 
-  export interface BlessReturnRequestProps {
+  export interface BlessReturnRequestProps extends BlessExpressionOptions {
     items: BlessReturnItem[];
     /** the reasons to choose from */
     reasons?: string[];
@@ -40,6 +41,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -53,6 +56,8 @@
   ];
 
   let {
+    expression,
+    expressionMotion,
     items,
     reasons = DEFAULT_REASONS,
     currency = "USD",
@@ -62,6 +67,8 @@
     class: className = "",
     ...rest
   }: BlessReturnRequestProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessReturnRequest");
   const text = $derived<BlessReturnRequestLabels>({
@@ -106,11 +113,16 @@
   novalidate
   onsubmit={handleSubmit}
   {...rest}
+  {...expressionFrame()}
 >
   <fieldset class="bless-return__set">
     <legend class="bless-return__legend">{text.items}</legend>
     {#each items as it (it.id)}
-      <div class={["bless-return__item", (back[it.id] ?? 0) > 0 ? "is-on" : ""].filter(Boolean).join(" ")}>
+      <div
+        class={["bless-return__item", (back[it.id] ?? 0) > 0 ? "is-on" : ""]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <label class="bless-return__check">
           <input
             type="checkbox"

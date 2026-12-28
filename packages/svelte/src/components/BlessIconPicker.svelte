@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPickIcon {
     name: string;
     path: string | string[];
@@ -12,7 +13,7 @@
     count: (n: number) => string;
   }
 
-  export interface BlessIconPickerProps {
+  export interface BlessIconPickerProps extends BlessExpressionOptions {
     icons: BlessPickIcon[];
     viewBox?: string;
     stroke?: boolean;
@@ -24,11 +25,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessInput from "./BlessInput.svelte";
   import "@blessing-ui/core/styles/components/BlessIconPicker.css";
 
   let {
+    expression,
+    expressionMotion,
     icons,
     viewBox = "0 0 24 24",
     stroke = false,
@@ -37,6 +42,8 @@
     class: className = "",
     ...rest
   }: BlessIconPickerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessIconPicker");
   const text = $derived<BlessIconPickerLabels>({
@@ -63,8 +70,18 @@
   const paths = (i: BlessPickIcon) => (Array.isArray(i.path) ? i.path : [i.path]);
 </script>
 
-<div class={["bless-iconpick", className].filter(Boolean).join(" ")} {...rest}>
-  <BlessInput bind:value={query} type="search" size="sm" aria-label={text.search} placeholder={text.search} />
+<div
+  class={["bless-iconpick", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
+  <BlessInput
+    bind:value={query}
+    type="search"
+    size="sm"
+    aria-label={text.search}
+    placeholder={text.search}
+  />
   <p class="bless-iconpick__count" role="status">
     {shown.length ? text.count(shown.length) : text.none}
   </p>
@@ -80,7 +97,11 @@
           aria-label={i.name}
           onchange={() => (value = i.name)}
         />
-        <svg viewBox={viewBox} class={["bless-iconpick__svg", stroke ? "is-stroke" : ""].filter(Boolean).join(" ")} aria-hidden="true">
+        <svg
+          {viewBox}
+          class={["bless-iconpick__svg", stroke ? "is-stroke" : ""].filter(Boolean).join(" ")}
+          aria-hidden="true"
+        >
           {#each paths(i) as d, k (k)}
             <path {d} />
           {/each}

@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessToolCallProps {
+  export interface BlessToolCallProps extends BlessExpressionOptions {
     name: string;
     status?: "running" | "done" | "error";
     summary?: string;
@@ -23,11 +24,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
   import "@blessing-ui/core/styles/components/BlessToolCall.css";
 
   let {
+    expression,
+    expressionMotion,
     name,
     status = "running",
     summary,
@@ -40,6 +45,8 @@
     outputContent,
     ...rest
   }: BlessToolCallProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessToolCall");
   const text = $derived({
@@ -64,6 +71,7 @@
     open = e.currentTarget.open;
   }}
   {...rest}
+  {...expressionFrame()}
 >
   <summary class="bless-toolcall__head">
     <span class="bless-toolcall__icon" aria-hidden="true">

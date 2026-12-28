@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessTraceStatus = "ok" | "error" | "running";
 
   export interface BlessTraceStep {
@@ -19,7 +20,7 @@
     output?: string;
   }
 
-  export interface BlessRunTraceProps {
+  export interface BlessRunTraceProps extends BlessExpressionOptions {
     steps: BlessTraceStep[];
     locale?: string;
     labels?: BlessRunTraceLabels;
@@ -29,18 +30,24 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessRunTrace.css";
 
   const MARK: Record<BlessTraceStatus, string> = { ok: "✓", error: "✕", running: "◐" };
 
   let {
+    expression,
+    expressionMotion,
     steps,
     locale = "en",
     labels,
     class: className = "",
     ...rest
   }: BlessRunTraceProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessRunTrace");
   const text = $derived({
@@ -83,7 +90,7 @@
   }
 </script>
 
-<div class={["bless-trace", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-trace", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <div class="bless-trace__summary">{text.summary(rows.length, time(total), errors)}</div>
   <ol class="bless-trace__list" role="list">
     {#each rows as r (r.id)}

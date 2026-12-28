@@ -4,6 +4,9 @@
 
 # Blessing UI
 
+**Told like a Story**<br>
+**For Everyone**
+
 [![npm](https://img.shields.io/npm/v/blessing-ui)](https://www.npmjs.com/package/blessing-ui) [![ci](https://github.com/danceinthefake/blessing-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/danceinthefake/blessing-ui/actions/workflows/ci.yml)
 
 Blessing UI is a Svelte 5 component library and a set of design tokens. Daylight, golden hour, and night are the three moods. Six palettes supply the accent, and the accent marks only a choice. The rules are in the [design language](https://ui.blessing.id/design/). The [story](https://ui.blessing.id/design/story/) tells where the look came from.
@@ -630,6 +633,8 @@ Durations collapse to `0s` under `prefers-reduced-motion`. Tailwind v4 users can
 
 ## Development
 
+Before changing a component, block, or documentation example, follow the [design review process](DESIGN-LANGUAGE.md#design-review-process). Record your answers in the [pull request checklist](.github/pull_request_template.md) or link a design note.
+
 ```sh
 mise install        # Node 26 and pnpm 12
 pnpm install
@@ -654,7 +659,7 @@ ESLint checks the library, demos, blocks, and docs islands. `eslint-suppressions
 
 Core tests use Node by default. Add `// @vitest-environment jsdom` to a test file if it needs browser APIs.
 
-Design principles and roadmap: [DESIGN.md](./DESIGN.md).
+Use the [design specification](design/README.md) for components, blocks and documentation. See [DESIGN.md](./DESIGN.md) for the earlier design principles and roadmap.
 
 ## Writing standard
 

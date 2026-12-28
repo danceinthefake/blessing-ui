@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessApprovalFlow,
     BlessBarChart,
@@ -10,6 +11,9 @@
   } from "blessing-ui";
   import { mockTimesheetApi } from "./api";
   import { useTimesheet } from "./useTimesheet.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const timesheet = useTimesheet(mockTimesheetApi, "2026-11-16", 7 * 60);
   const toastApi = useToast();

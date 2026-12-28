@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAccordion,
     BlessAccordionItem,
@@ -7,6 +8,9 @@
     BlessSection,
     BlessText,
   } from "blessing-ui";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const intro =
     "平凡な男子高校生・安芸倫也は、桜舞う坂道でひとりの少女と出会う。その出会いから、彼はゲーム制作サークルを立ち上げることを決意する——。";

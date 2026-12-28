@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessTypingIndicatorProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessTypingIndicatorProps extends BlessExpressionOptions {
     names: string[];
     labels?: Partial<{
       one: (name: string) => string;
@@ -12,10 +13,21 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessTypingIndicator.css";
 
-  let { names, labels, class: className = "", ...rest }: BlessTypingIndicatorProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    names,
+    labels,
+    class: className = "",
+    ...rest
+  }: BlessTypingIndicatorProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTypingIndicator");
   const text = $derived({
@@ -39,9 +51,16 @@
   });
 </script>
 
-<div class={["bless-typing", className].filter(Boolean).join(" ")} role="status" {...rest}>
+<div
+  class={["bless-typing", className].filter(Boolean).join(" ")}
+  role="status"
+  {...rest}
+  {...expressionFrame()}
+>
   {#if line}
-    <span class="bless-typing__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="bless-typing__dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
     <span>{line}</span>
   {/if}
 </div>

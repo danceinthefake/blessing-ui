@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPaymentRow {
     n: number;
     /** YYYY-MM */
@@ -49,7 +50,7 @@
     totals: (paid: string, interest: string) => string;
   }
 
-  export interface BlessPaymentScheduleProps {
+  export interface BlessPaymentScheduleProps extends BlessExpressionOptions {
     principal: number;
     /** the yearly interest rate in percent */
     rate: number;
@@ -67,11 +68,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessPaymentSchedule.css";
 
   let {
+    expression,
+    expressionMotion,
     principal,
     rate,
     months,
@@ -83,6 +88,8 @@
     class: className = "",
     ...rest
   }: BlessPaymentScheduleProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPaymentSchedule");
   const text = $derived<BlessPaymentScheduleLabels>({
@@ -108,7 +115,11 @@
   const interest = $derived(rows.reduce((n, r) => n + r.interest, 0));
 </script>
 
-<div class={["bless-payments", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-payments", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <p class="bless-payments__totals">
     {text.totals(money.format(total), money.format(interest))}
   </p>
@@ -129,7 +140,9 @@
         {#each rows as r (r.n)}
           <tr class={r.n <= paid ? "is-paid" : undefined}>
             <th scope="row">
-              {r.n}{#if r.n <= paid}<span class="bless-payments__paid">{" ✓ "}{text.paid}</span>{/if}
+              {r.n}{#if r.n <= paid}<span class="bless-payments__paid">
+                  {" ✓ "}{text.paid}
+                </span>{/if}
             </th>
             <td>{monthName.format(new Date(`${r.month}-01T00:00:00Z`))}</td>
             <td>{money.format(r.payment)}</td>

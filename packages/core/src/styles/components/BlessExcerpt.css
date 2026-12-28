@@ -81,11 +81,7 @@
   inset-block-end: 0;
   height: 4rem;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    var(--bless-color-surface) 88%
-  );
+  background: linear-gradient(to bottom, transparent, var(--bless-color-surface) 88%);
 }
 
 .bless-excerpt__footer {
@@ -99,6 +95,12 @@
   border-end-start-radius: var(--bless-radius);
   border-end-end-radius: var(--bless-radius);
   background: var(--bless-color-surface);
+}
+
+@media (any-pointer: coarse) {
+  .bless-excerpt__footer .bless-button {
+    min-height: 44px;
+  }
 }
 
 .bless-excerpt__footer--sticky {

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessQueryField, BlessQueryGroup } from "@blessing-ui/core/helpers/query";
 
   export type { BlessQueryField, BlessQueryGroup };
@@ -40,7 +41,7 @@
     onOrAfter: string;
   }
 
-  export interface BlessQueryBuilderProps {
+  export interface BlessQueryBuilderProps extends BlessExpressionOptions {
     fields: BlessQueryField[];
     maxDepth?: number;
     disabled?: boolean;
@@ -53,12 +54,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { setContext } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import QueryGroupView from "./BlessQueryGroup.svelte";
   import "@blessing-ui/core/styles/components/BlessQueryBuilder.css";
 
   let {
+    expression,
+    expressionMotion,
     fields,
     maxDepth = 2,
     disabled = false,
@@ -68,6 +73,8 @@
     class: className = "",
     ...rest
   }: BlessQueryBuilderProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessQueryBuilder");
   const text = $derived<Record<string, string>>({
@@ -117,10 +124,6 @@
   setContext(queryBuilderKey, ctx);
 </script>
 
-<div class={["bless-query", className].filter(Boolean).join(" ")} {...rest}>
-  <QueryGroupView
-    bind:group={value}
-    depth={1}
-    onchange={() => onchange?.(value)}
-  />
+<div class={["bless-query", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
+  <QueryGroupView bind:group={value} depth={1} onchange={() => onchange?.(value)} />
 </div>

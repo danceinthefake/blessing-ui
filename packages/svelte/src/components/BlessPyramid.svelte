@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPyramidRow {
     /** the name of the row, in the middle, for example "25–34" */
     label: string;
@@ -12,7 +13,7 @@
     row: string;
   }
 
-  export interface BlessPyramidProps {
+  export interface BlessPyramidProps extends BlessExpressionOptions {
     data: BlessPyramidRow[];
     /** the colors of the left and the right bars */
     colors?: [string, string];
@@ -27,12 +28,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessPyramid.css";
 
   let {
+    expression,
+    expressionMotion,
     data,
     colors = ["chart-1", "chart-2"],
     format,
@@ -41,6 +46,9 @@
     class: className = "",
     ...rest
   }: BlessPyramidProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessPyramid");
   const text = $derived<BlessPyramidLabels>({
@@ -65,6 +73,8 @@
   style:--_l={chartColor(colors[0], 0)}
   style:--_r={chartColor(colors[1], 1)}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <div class="bless-pyramid__legend" aria-hidden="true">
     <span><i class="is-left"></i>{text.left}</span>

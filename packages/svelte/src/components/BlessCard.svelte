@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessCardProps {
+  export interface BlessCardProps extends BlessExpressionOptions {
     as?: string;
     /** skewed header label or custom snippet */
     label?: string | Snippet;
@@ -19,11 +20,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
   import { useLink } from "../runes/useLink.svelte";
   import BlessSkew from "./BlessSkew.svelte";
   import "@blessing-ui/core/styles/components/BlessCard.css";
 
   let {
+    expression,
+    expressionMotion,
     as = "div",
     label,
     labelColor = "text",
@@ -36,6 +40,9 @@
     footer,
     ...rest
   }: BlessCardProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const link = useLink();
   const tag = $derived(link(href, undefined, as, rest.download));
@@ -72,12 +79,12 @@
 {/snippet}
 
 {#if typeof tag.is === "string"}
-  <svelte:element this={tag.is} {...tag.attrs} class={classes} {...rest}>
+  <svelte:element this={tag.is} {...tag.attrs} class={classes} {...rest} {...appearance}>
     {@render cardContent()}
   </svelte:element>
 {:else}
   {@const Tag = tag.is}
-  <Tag {...tag.attrs} class={classes} {...rest}>
+  <Tag {...tag.attrs} class={classes} {...rest} {...appearance}>
     {@render cardContent()}
   </Tag>
 {/if}

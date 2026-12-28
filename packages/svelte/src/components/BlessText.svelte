@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessTextProps {
+  export interface BlessTextProps extends BlessExpressionOptions {
     as?: string;
     size?: "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "headline" | "display";
     weight?: "thin" | "light" | "normal" | "bold";
@@ -19,9 +20,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessText.css";
 
   let {
+    expression,
+    expressionMotion,
     as = "span",
     size = "md",
     weight = "normal",
@@ -34,6 +39,8 @@
     children,
     ...rest
   }: BlessTextProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   let root = $state<HTMLElement>();
 
@@ -58,6 +65,6 @@
   );
 </script>
 
-<svelte:element this={as} bind:this={root} class={classes} {...rest}>
+<svelte:element this={as} bind:this={root} class={classes} {...rest} {...expressionFrame()}>
   {@render children?.()}
 </svelte:element>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessTerminalLine {
     /** "in" is a command that the person typed, "err" is an error, "out" is the rest */
     kind?: "in" | "out" | "err";
@@ -11,7 +12,7 @@
     error: string;
   }
 
-  export interface BlessTerminalProps {
+  export interface BlessTerminalProps extends BlessExpressionOptions {
     lines: BlessTerminalLine[];
     prompt?: string;
     title?: string;
@@ -25,12 +26,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessTerminal.css";
 
   let {
+    expression,
+    expressionMotion,
     lines,
     prompt = "$",
     title,
@@ -40,6 +45,8 @@
     onrun,
     ...rest
   }: BlessTerminalProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTerminal");
   const text = $derived<BlessTerminalLabels>({
@@ -102,7 +109,12 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class={["bless-term", className].filter(Boolean).join(" ")} onclick={focusInput} {...rest}>
+<div
+  class={["bless-term", className].filter(Boolean).join(" ")}
+  onclick={focusInput}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if title}
     <div class="bless-term__bar">{title}</div>
   {/if}
@@ -110,9 +122,11 @@
   <div bind:this={box} class="bless-term__screen" role="log" aria-label={text.output} tabindex="0">
     {#each lines as l, i (i)}
       <div class={`bless-term__line is-${l.kind ?? "out"}`}>
-        {#if l.kind === "in"}<span class="bless-term__prompt" aria-hidden="true"
-            >{`${prompt} `}</span
-          >{/if}{#if l.kind === "err"}<span class="bless-sr">{`${text.error} `}</span>{/if}{l.text}
+        {#if l.kind === "in"}<span class="bless-term__prompt" aria-hidden="true">
+            {`${prompt} `}
+          </span>{/if}{#if l.kind === "err"}<span class="bless-sr">
+            {`${text.error} `}
+          </span>{/if}{l.text}
       </div>
     {/each}
   </div>

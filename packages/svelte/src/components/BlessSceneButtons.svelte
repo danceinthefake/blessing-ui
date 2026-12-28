@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessScene {
     id: string;
     name: string;
@@ -13,7 +14,7 @@
     started: (name: string) => string;
   }
 
-  export interface BlessSceneButtonsProps {
+  export interface BlessSceneButtonsProps extends BlessExpressionOptions {
     scenes: BlessScene[];
     /** the id of the scene that runs now */
     value?: string;
@@ -25,11 +26,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessSceneButtons.css";
 
   let {
+    expression,
+    expressionMotion,
     scenes,
     value = $bindable<string | undefined>(undefined),
     labels,
@@ -37,6 +42,8 @@
     class: className = "",
     ...rest
   }: BlessSceneButtonsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSceneButtons");
   const text = $derived<BlessSceneButtonsLabels>({
@@ -60,6 +67,7 @@
   role="group"
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   {#each scenes as scene (scene.id)}
     <button

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessHttpMessage {
     headers?: Record<string, string>;
     body?: string;
@@ -17,7 +18,7 @@
     serverError: string;
   }
 
-  export interface BlessRequestInspectorProps {
+  export interface BlessRequestInspectorProps extends BlessExpressionOptions {
     method: string;
     url: string;
     status: number;
@@ -34,12 +35,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessCodeBlock from "./BlessCodeBlock.svelte";
   import BlessTabs from "./BlessTabs.svelte";
   import "@blessing-ui/core/styles/components/BlessRequestInspector.css";
 
   let {
+    expression,
+    expressionMotion,
     method,
     url,
     status,
@@ -53,6 +58,8 @@
     class: className = "",
     ...rest
   }: BlessRequestInspectorProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessRequestInspector");
   const text = $derived<BlessRequestInspectorLabels>({
@@ -71,7 +78,13 @@
   });
 
   const kind = $derived(
-    status >= 500 ? "serverError" : status >= 400 ? "clientError" : status >= 300 ? "redirect" : "ok",
+    status >= 500
+      ? "serverError"
+      : status >= 400
+        ? "clientError"
+        : status >= 300
+          ? "redirect"
+          : "ok",
   );
   const tabs = $derived([
     { value: "headers", label: text.headers },
@@ -95,14 +108,19 @@
   );
 </script>
 
-<div class={["bless-inspect", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-inspect", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-inspect__line">
     <span class="bless-inspect__method">{method.toUpperCase()}</span>
     <code class="bless-inspect__url">{url}</code>
   </div>
   <div class="bless-inspect__facts">
     <span class={["bless-inspect__status", `is-${kind}`].join(" ")}>
-      {status} {statusText} <span class="bless-inspect__kind">({text[kind]})</span>
+      {status}
+      {statusText} <span class="bless-inspect__kind">({text[kind]})</span>
     </span>
     {#if duration != null}<span>{ms.format(Math.round(duration))}</span>{/if}
     {#if size != null}<span>{kb.format(size / 1000)}</span>{/if}
@@ -111,10 +129,7 @@
     {#snippet children({ tab: t })}
       {#if t.value === "headers"}
         <div class="bless-inspect__headers">
-          {#each [
-            [text.requestHeaders, request?.headers],
-            [text.responseHeaders, response?.headers],
-          ] as pair (pair[0])}
+          {#each [[text.requestHeaders, request?.headers], [text.responseHeaders, response?.headers]] as pair (pair[0])}
             <div class="bless-inspect__label">{pair[0]}</div>
             <dl>
               {#each Object.entries(pair[1] ?? {}) as [k, v] (k)}

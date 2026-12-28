@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAgentPlan,
     BlessAlert,
@@ -20,6 +21,9 @@
   } from "blessing-ui";
   import { mockAssistantApi } from "./api";
   import { useAssistant } from "./useAssistant.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const today = "2026-11-22T10:00:00Z";
   const assistant = useAssistant(mockAssistantApi, () => new Date().toISOString());

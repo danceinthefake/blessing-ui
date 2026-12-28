@@ -1,12 +1,8 @@
 <script module lang="ts">
-  export interface BlessToasterProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessToasterProps extends BlessExpressionOptions {
     position?:
-      | "top-end"
-      | "top-start"
-      | "bottom-end"
-      | "bottom-start"
-      | "top-center"
-      | "bottom-center";
+      "top-end" | "top-start" | "bottom-end" | "bottom-start" | "top-center" | "bottom-center";
     label?: string;
     labels?: Partial<{ close: string }>;
     class?: string;
@@ -15,6 +11,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { fly } from "svelte/transition";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { pauseToasts, resumeToasts, toastState, useToast } from "../runes/useToast.svelte";
@@ -23,12 +21,16 @@
   import "@blessing-ui/core/styles/components/BlessToaster.css";
 
   let {
+    expression,
+    expressionMotion,
     position = "bottom-end",
     label = "Notifications",
     labels,
     class: className = "",
     ...rest
   }: BlessToasterProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessToaster");
   const text = $derived({
@@ -50,13 +52,9 @@
   onfocusin={pauseToasts}
   onfocusout={resumeToasts}
   {...rest}
+  {...expressionFrame()}
 >
-  <ol
-    class="bless-toaster__list"
-    role="list"
-    aria-live="polite"
-    aria-relevant="additions"
-  >
+  <ol class="bless-toaster__list" role="list" aria-live="polite" aria-relevant="additions">
     {#each toastState.items as t (t.id)}
       <li
         class={["bless-toast", `bless-toast--${t.color}`].join(" ")}

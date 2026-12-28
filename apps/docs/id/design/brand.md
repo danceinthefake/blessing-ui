@@ -1,13 +1,49 @@
 # Merek
 
-Identitas Blessing UI adalah sistem desain itu sendiri. Logonya tidak memerlukan apa pun yang belum dipakai sebuah komponen. [Cerita](./story) menjelaskan dari mana sistem ini berasal.
+**Told like a Story**<br>
+**For Everyone**
 
-<div style="display:flex;align-items:center;gap:24px;margin:16px 0 8px">
-  <img src="/logo.svg" width="96" height="96" alt="">
-  <img src="/logo.svg" width="48" height="48" alt="">
-  <img src="/logo.svg" width="24" height="24" alt="">
-  <img src="/logo.svg" width="16" height="16" alt="">
-</div>
+Dalam [cerita kami](./story), seorang penulis menemukan kesalahan sesaat setelah mengirim satu bab. Dalam beberapa detik berikutnya, ia akan tahu apakah aplikasi ini bisa membantunya. Masih bisakah ia memperbaikinya? Apakah editor akan membaca versi yang salah?
+
+## Told like a Story
+
+Semboyan utama kami berlaku sejak awal untuk **setiap komponen, blok, dan halaman dokumentasi**. Beri pengguna alasan untuk bertindak, tunjukkan apa yang berubah, lalu perjelas pilihan berikutnya. Satu interaksi kecil bisa menyampaikan cerita yang utuh.
+
+- **Komponen.** “Kirim untuk ditinjau” berubah menjadi “Mengirim…” Jika koneksi terputus, simpan draf dan beri tahu pengguna, “Draf tersimpan di perangkat ini. Coba kirim lagi.”
+- **Blok.** Tampilkan versi yang diterima editor. Sediakan “Tarik kembali draf” selama masih memungkinkan. Setelah editor mulai membaca, jelaskan cara mengirim koreksi.
+- **Dokumentasi.** Ajak pembaca mencoba menarik kembali draf. Lalu ajak mereka mencoba lagi setelah peninjauan dimulai. Perbedaan hasilnya menjelaskan kapan setiap tindakan bisa digunakan.
+
+### Enam pertanyaan sebelum desain selesai
+
+[Enam benang filosofis](./) membantu kita melihat satu momen dari berbagai sisi. Gunakan pertanyaan ini saat meninjau desain. Penulis cukup melihat jawaban yang ia perlukan saat itu.
+
+| Benang | Pertanyaan tentang peninjauan |
+| --- | --- |
+| Seni dan cinta | Bisakah editor mengkritik sebuah bagian sambil tetap menghargai penulisnya? |
+| Arketipe dan keaslian | Bisakah penulis satu bab menjadi peninjau bab lain? |
+| Kemungkinan dan komitmen | Sebelum mengirim, apakah penulis tahu kapan draf tidak bisa ditarik lagi? |
+| Penikmat yang menjadi pencipta | Bisakah pembaca mengubah komentar menjadi usulan suntingan yang bisa dicoba penulis? |
+| Rasa memiliki dan hak bersuara | Bisakah penulis menerima atau menolak suntingan itu serta menjaga kerahasiaan catatan pribadinya? |
+| Perbandingan dan harga diri | Bisakah penulis melihat kemajuan tulisannya tanpa harus masuk daftar peringkat penulis? |
+
+## For Everyone
+
+Semboyan kedua kami mengajak kita mencoba desain yang sama dalam keseharian orang lain. Di daftar penggajian, tempatkan koreksi jam kerja dan tenggat persetujuan agar mudah ditemukan manajer. Di kalender keluarga, tampilkan tanggal dan nama hari agar anak bisa mengetahui hari pilihan bersama meski warnanya tampak serupa.
+
+Gunakan istilah yang akrab bagi pengguna. Pastikan mereka bisa menyelesaikan tugas dengan papan ketik dan tetap memahami setiap perubahan saat gerakan dikurangi.
+
+## Satu identitas, empat Expression
+
+**Expression** menentukan cara menyajikan sebuah momen. Keempat nama ini membantu kami menjelajahi gaya anime untuk lingkungan profesional. Contoh berikut masih berupa studi desain. API komponen saat ini belum menyediakan pengaturan Expression.
+
+| Expression | Sumber inspirasi | Saat editor menanggapi |
+| --- | --- | --- |
+| Continuity | Anime | Pertahankan bab di layar saat status berubah dari “Sedang ditinjau” menjadi “Perlu revisi”. |
+| Composition | Manga | Tampilkan teks asli dan usulan suntingan berdampingan. |
+| Dialogue | Novel visual | Sandingkan pertanyaan editor dengan pilihan jawaban penulis. |
+| Narration | Novel ringan | Awali revisi dengan satu kalimat tentang perubahan sejak draf sebelumnya. |
+
+Setiap Expression membawa kedua semboyan dan keenam benang. Warna dipilih secara terpisah. **Merah muda Megumi adalah warna bawaan.** Enam [palet](../guide/palettes) kami adalah Megumi, Utaha, Izumi, Michiru, Eriri, dan Tomoya.
 
 ## Enam unsur
 
@@ -22,7 +58,14 @@ Identitas Blessing UI adalah sistem desain itu sendiri. Logonya tidak memerlukan
 
 ## Logo {#mark}
 
-Bunga yang miring. Lingkaran fiksi yang memberi nama Blessing memakai bunga lima kelopak sebagai logonya, satu kelopak untuk setiap anggota (lihat [cerita](./story)). Logo kami menggambarnya ulang dengan bahasa sistem. Ada lima kelopak berbentuk tetes di sekitar bagian tengah yang kosong. Kelopaknya tajam di tengah dan lembut di luar. Setiap kelopak punya kemiringan khas −10°. Bunganya berputar seolah baru tertiup angin. Lima kelopak itu adalah lima dari enam [palet](../guide/palettes). Yang keenam, Tomoya, adalah pendiri lingkaran itu. Tomoya berada di tengah yang dibiarkan kosong oleh logo.
+Lima kelopak berbentuk tetes mengelilingi ruang kosong di tengah. Ujung runcingnya mengarah ke dalam. Setiap kelopak miring −10° dan memakai satu warna palet. Warna keenam, nila Tomoya, mewakili pendiri kelompok yang [mengilhami nama kami](./story). Tempatnya di tengah kami biarkan kosong.
+
+<div style="display:flex;align-items:center;gap:24px;margin:16px 0 8px">
+  <img src="/logo.svg" width="96" height="96" alt="">
+  <img src="/logo.svg" width="48" height="48" alt="">
+  <img src="/logo.svg" width="24" height="24" alt="">
+  <img src="/logo.svg" width="16" height="16" alt="">
+</div>
 
 | File                              | Pemakaian                                                                                                                                         |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -44,7 +87,7 @@ Bunga yang miring. Lingkaran fiksi yang memberi nama Blessing memakai bunga lima
 
 ## Wordmark
 
-Wordmark-nya adalah `Blessing` dalam **Plus Jakarta Sans** tebal (`--bless-font-weight-bold`). `UI` (atau nama aplikasi seperti `ID`, `listen`, `watch`, `read`) mengikutinya dalam label persegi miring −10° berwarna tinta (`--bless-color-text` / `--bless-color-on-text`), agar warna aksen tetap khusus menandai pilihan aktif. Wordmark dibangun dari token—tidak dikirim sebagai gambar. Navigasi situs memakai `siteTitle` dan CSS dengan resep yang sama.
+Tulis `Blessing` dengan huruf sans yang tipis untuk tampilan besar. Tambahkan label `UI` berwarna tinta dengan kemiringan −10°. Huruf di dalam label tetap tegak.
 
 <p class="brand-wordmark">Blessing <span class="brand-wordmark__ui"><span>UI</span></span></p>
 

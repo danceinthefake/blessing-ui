@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessSlopeItem {
     label: string;
     start: number;
@@ -13,7 +14,7 @@
     change: string;
   }
 
-  export interface BlessSlopeChartProps {
+  export interface BlessSlopeChartProps extends BlessExpressionOptions {
     data: BlessSlopeItem[];
     height?: number;
     format?: (v: number) => string;
@@ -25,6 +26,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -35,6 +38,8 @@
   const TOP = 28;
 
   let {
+    expression,
+    expressionMotion,
     data,
     height = 300,
     format,
@@ -43,6 +48,9 @@
     class: className = "",
     ...rest
   }: BlessSlopeChartProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessSlopeChart");
   const text = $derived<BlessSlopeChartLabels>({
@@ -64,10 +72,7 @@
   });
   const py = $derived(scale([yt[0]!, yt.at(-1)!], [height - 12, TOP]));
   const side = $derived(
-    Math.min(
-      170,
-      24 + 7 * Math.max(0, ...data.map((d) => d.label.length + fmt(d.start).length)),
-    ),
+    Math.min(170, 24 + 7 * Math.max(0, ...data.map((d) => d.label.length + fmt(d.start).length))),
   );
   const x0 = $derived(side);
   const x1 = $derived(Math.max(side + 80, width.value - 70));
@@ -94,12 +99,18 @@
   bind:this={box}
   class={["bless-plot", "bless-slope", className].filter(Boolean).join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <svg viewBox="0 0 {width.value} {height}" {height} class="bless-plot__svg" aria-hidden="true">
-    <text class="bless-plot__cat bless-slope__col" x={x0} y="12" text-anchor="middle">{text.start}</text>
-    <text class="bless-plot__cat bless-slope__col" x={x1} y="12" text-anchor="middle">{text.end}</text>
+    <text class="bless-plot__cat bless-slope__col" x={x0} y="12" text-anchor="middle">
+      {text.start}
+    </text>
+    <text class="bless-plot__cat bless-slope__col" x={x1} y="12" text-anchor="middle">
+      {text.end}
+    </text>
     <line class="bless-plot__grid" x1={x0} x2={x0} y1={TOP - 6} y2={height - 6} />
-    <line class="bless-plot__grid" x1={x1} x2={x1} y1={TOP - 6} y2={height - 6} />
+    <line class="bless-plot__grid" {x1} x2={x1} y1={TOP - 6} y2={height - 6} />
     {#each lines as l (l.label)}
       <g
         class={["bless-slope__line", !l.up ? "is-down" : ""].filter(Boolean).join(" ")}

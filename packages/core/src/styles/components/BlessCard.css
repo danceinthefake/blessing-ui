@@ -45,9 +45,10 @@
 .bless-card__media {
   line-height: 0;
   overflow: hidden;
-  border-radius: var(--bless-radius) var(--bless-radius) 0 0;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
 }
-.bless-card--bordered .bless-card__media {
+.bless-card--bordered > .bless-card__media {
   border-radius: calc(var(--bless-radius) - var(--bless-border-width))
     calc(var(--bless-radius) - var(--bless-border-width)) 0 0;
 }
@@ -58,6 +59,7 @@
   height: auto;
 }
 .bless-card__body {
+  overflow-wrap: anywhere;
   padding: var(--bless-space-4);
 }
 .bless-card__footer {
@@ -66,4 +68,28 @@
 }
 .bless-card {
   animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}
+
+.bless-card[data-bless-expression] {
+  animation: none;
+}
+.bless-card[data-bless-expression="composition"] > .bless-card__media + .bless-card__body {
+  border-block-start: var(--bless-border-width) solid var(--bless-color-text-muted);
+}
+.bless-card[data-bless-expression="composition"] > .bless-card__footer {
+  border-top-color: var(--bless-color-text-muted);
+}
+.bless-card[data-bless-expression="dialogue"] {
+  border-end-end-radius: var(--bless-space-1);
+}
+.bless-card[data-bless-expression="dialogue"] > .bless-card__footer {
+  text-align: end;
+  background: var(--bless-color-hover);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+.bless-card[data-bless-expression="narration"] > .bless-card__body {
+  max-inline-size: var(--bless-reading-measure);
+  margin-inline: auto;
+  line-height: var(--bless-leading-normal);
 }

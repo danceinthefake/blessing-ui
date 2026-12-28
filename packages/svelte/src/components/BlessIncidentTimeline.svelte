@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessIncidentStatus = "investigating" | "identified" | "monitoring" | "resolved";
 
   export interface BlessIncidentUpdate {
@@ -16,7 +17,7 @@
     impact: string;
   };
 
-  export interface BlessIncidentTimelineProps {
+  export interface BlessIncidentTimelineProps extends BlessExpressionOptions {
     title: string;
     impact?: "minor" | "major" | "critical";
     /** the parts of the service that it affects */
@@ -30,10 +31,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessIncidentTimeline.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     impact = "minor",
     affected = [],
@@ -42,6 +47,8 @@
     class: className = "",
     ...rest
   }: BlessIncidentTimelineProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessIncidentTimeline");
   const text = $derived<BlessIncidentTimelineLabels>({
@@ -62,15 +69,11 @@
 </script>
 
 <article
-  class={[
-    "bless-incident",
-    `is-${impact}`,
-    current === "resolved" ? "is-resolved" : "",
-    className,
-  ]
+  class={["bless-incident", `is-${impact}`, current === "resolved" ? "is-resolved" : "", className]
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <header class="bless-incident__head">
     <h3 class="bless-incident__title">{title}</h3>

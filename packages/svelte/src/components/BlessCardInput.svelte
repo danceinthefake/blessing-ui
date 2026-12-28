@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessCardBrand } from "@blessing-ui/core/helpers/card";
 
   export interface BlessCardInputLabels {
     invalid: string;
   }
 
-  export interface BlessCardInputProps {
+  export interface BlessCardInputProps extends BlessExpressionOptions {
     /** check the number with the Luhn algorithm once it is complete */
     validate?: boolean;
     labels?: Partial<BlessCardInputLabels>;
@@ -30,6 +31,8 @@
   import "@blessing-ui/core/styles/components/BlessCardInput.css";
 
   let {
+    expression,
+    expressionMotion,
     validate = true,
     labels,
     value = $bindable(""),
@@ -44,9 +47,7 @@
   const digits = $derived(cardDigits(value));
   const brand = $derived(cardBrand(digits));
   const shown = $derived(formatCard(digits));
-  const complete = $derived(
-    brand === "amex" ? digits.length === 15 : digits.length >= 13,
-  );
+  const complete = $derived(brand === "amex" ? digits.length === 15 : digits.length >= 13);
   const bad = $derived(validate && complete && !luhn(digits));
   let touched = $state(false);
 
@@ -79,6 +80,8 @@
   error={touched && bad ? text.invalid : undefined}
   oninputcapture={fix}
   onblur={() => (touched = true)}
+  {expression}
+  {expressionMotion}
 >
   {#snippet suffix()}
     {#if brand !== "unknown"}

@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessVideoProps {
+  export interface BlessVideoProps extends BlessExpressionOptions {
     /** iframe URL (YouTube / Vimeo embed, etc.) or a video file */
     src: string;
     title: string;
@@ -18,9 +19,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessVideo.css";
 
   let {
+    expression,
+    expressionMotion,
     src,
     title,
     ratio = "16 / 9",
@@ -31,9 +36,14 @@
     ...rest
   }: BlessVideoProps = $props();
 
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 </script>
 
-<div class={["bless-video", className].filter(Boolean).join(" ")} style:aspect-ratio={ratio}>
+<div
+  class={["bless-video", className].filter(Boolean).join(" ")}
+  style:aspect-ratio={ratio}
+  {...expressionFrame()}
+>
   {#if native}
     <!-- svelte-ignore a11y_media_has_caption -->
     <video {...rest} {src} {poster} {title} class="bless-video__media" controls playsinline>

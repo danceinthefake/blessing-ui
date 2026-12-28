@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessModalLabels {
     close: string;
   }
 
-  export interface BlessModalProps {
+  export interface BlessModalProps extends BlessExpressionOptions {
     title?: string;
     /** open when location.hash matches; open/close updates the hash */
     hash?: string;
@@ -24,6 +25,9 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/dialog.css";
+  import "@blessing-ui/core/styles/navigation-expressions.css";
   import { tick } from "svelte";
   import { useHash } from "../runes/useHash.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -31,6 +35,8 @@
   import "@blessing-ui/core/styles/components/BlessModal.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     hash: hashKey,
     size = "md",
@@ -44,6 +50,9 @@
     onclose,
     ...rest
   }: BlessModalProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessModal");
   const text = $derived<BlessModalLabels>({
@@ -70,6 +79,8 @@
   }
 
   function onCloseEvent() {
+    // A queued close event can arrive after the same dialog has already reopened.
+    if (dialogEl?.open) return;
     open = false;
     onclose?.();
   }
@@ -122,9 +133,15 @@
   onpointerdown={onBackdropDown}
   onclick={onBackdrop}
   {...rest}
+  {...appearance}
 >
-  <div class="bless-modal__panel" tabindex="-1">
-    <button type="button" class="bless-modal__close" aria-label={text.close} onclick={() => (open = false)}>
+  <div class="bless-modal__panel" {...appearance} tabindex="-1">
+    <button
+      type="button"
+      class="bless-modal__close"
+      aria-label={text.close}
+      onclick={() => (open = false)}
+    >
       <BlessIcon name="close" size="sm" />
     </button>
     {#if title || titleSlot}

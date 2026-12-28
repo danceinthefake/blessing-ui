@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessAvailabilityGridLabels {
     label: string;
     free: string;
     busy: string;
   }
 
-  export interface BlessAvailabilityGridProps {
+  export interface BlessAvailabilityGridProps extends BlessExpressionOptions {
     /** the columns: any text, for example `Mon` or `2026-11-16` */
     days: string[];
     /** the first and the last hour (0-24) */
@@ -26,6 +27,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { fmtTime } from "@blessing-ui/core/utils/schedule";
@@ -34,6 +37,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     days,
     dayStart = 9,
     dayEnd = 18,
@@ -46,6 +51,8 @@
     class: className = "",
     ...rest
   }: BlessAvailabilityGridProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAvailabilityGrid");
   const text = $derived<BlessAvailabilityGridLabels>({
@@ -73,7 +80,8 @@
   const cellKey = (d: number, t: number) => `${days[d]} ${hhmm(times[t]!)}`;
 
   function cellAt(e: PointerEvent) {
-    const el = (document.elementFromPoint?.(e.clientX, e.clientY) ?? e.target) as HTMLElement | null;
+    const el = (document.elementFromPoint?.(e.clientX, e.clientY) ??
+      e.target) as HTMLElement | null;
     const cell = el?.closest<HTMLElement>("[data-cell]");
     if (!cell) return undefined;
     const [d, t] = cell.dataset.cell!.split(",").map(Number);
@@ -144,6 +152,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <table
     bind:this={root}

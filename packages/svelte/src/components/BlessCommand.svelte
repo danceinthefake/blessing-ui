@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessCommandScope {
@@ -24,7 +25,7 @@
     scopeHint: (parts: string[]) => string;
   }
 
-  export interface BlessCommandProps {
+  export interface BlessCommandProps extends BlessExpressionOptions {
     items: BlessCommandItem[];
     placeholder?: string;
     label?: string;
@@ -48,6 +49,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { readJson, writeJson } from "@blessing-ui/core/utils/storage";
@@ -58,6 +61,8 @@
   import "@blessing-ui/core/styles/components/BlessCommand.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     placeholder = "Type a command…",
     label = "Search commands",
@@ -78,6 +83,8 @@
     footer,
     ...rest
   }: BlessCommandProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCommand");
   const text = $derived<BlessCommandLabels>({
@@ -117,9 +124,7 @@
   }
 
   const scopeHint = $derived(
-    scopes?.length && !scope
-      ? text.scopeHint(scopes.map((s) => `${s.key} ${scopeName(s)}`))
-      : "",
+    scopes?.length && !scope ? text.scopeHint(scopes.map((s) => `${s.key} ${scopeName(s)}`)) : "",
   );
 
   const results = $derived.by(() => {
@@ -170,8 +175,7 @@
     return undefined;
   });
 
-  const offset = (si: number) =>
-    sections.slice(0, si).reduce((a, s) => a + s.items.length, 0);
+  const offset = (si: number) => sections.slice(0, si).reduce((a, s) => a + s.items.length, 0);
 
   $effect(() => {
     results;
@@ -281,7 +285,8 @@
           aria-label={`${text.scope(scopeName(scope))}. ${text.clearScope}`}
           onclick={clearScope}
         >
-          {scopeName(scope)} <BlessIcon name="close" size="2xs" />
+          {scopeName(scope)}
+          <BlessIcon name="close" size="2xs" />
         </button>
       {/if}
       <input
@@ -360,11 +365,15 @@
 {/snippet}
 
 {#if inline}
-  <div class={["bless-command", "bless-command--inline", className].filter(Boolean).join(" ")} {...rest}>
+  <div
+    class={["bless-command", "bless-command--inline", className].filter(Boolean).join(" ")}
+    {...rest}
+    {...expressionFrame()}
+  >
     {@render commandBox()}
   </div>
 {:else}
-  <BlessModal bind:open size="md" class={className} {...rest}>
+  <BlessModal bind:open size="md" class={className} {...rest} {expression} {expressionMotion}>
     {@render commandBox()}
   </BlessModal>
 {/if}

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Placement } from "../runes/useFloating.svelte";
 
   export type { Placement };
@@ -19,7 +20,7 @@
     step: (number: number) => string;
   }
 
-  export interface BlessTourProps {
+  export interface BlessTourProps extends BlessExpressionOptions {
     steps: BlessTourStep[];
     open?: boolean;
     step?: number;
@@ -34,6 +35,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { portal } from "../runes/portal";
   import { useFloating } from "../runes/useFloating.svelte";
@@ -43,6 +46,8 @@
   import "@blessing-ui/core/styles/components/BlessTour.css";
 
   let {
+    expression,
+    expressionMotion,
     steps,
     open = $bindable(false),
     step = $bindable(0),
@@ -53,6 +58,8 @@
     onskip,
     ...rest
   }: BlessTourProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTour");
   const L = $derived<BlessTourLabels>({
@@ -90,12 +97,7 @@
   );
 
   const panelClasses = $derived(
-    [
-      "bless-tour",
-      `bless-tour--${floating.side}`,
-      !anchor ? "bless-tour--centred" : "",
-      className,
-    ]
+    ["bless-tour", `bless-tour--${floating.side}`, !anchor ? "bless-tour--centred" : "", className]
       .filter(Boolean)
       .join(" "),
   );
@@ -172,6 +174,7 @@
     style={anchor ? floating.styleText : undefined}
     onkeydown={onKeydown}
     {...rest}
+    {...expressionFrame()}
   >
     <span class="bless-tour__count">{step + 1} / {steps.length}</span>
     {#if cur.title}

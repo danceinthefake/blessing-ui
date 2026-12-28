@@ -1,5 +1,7 @@
 <script module lang="ts">
-  export type BlessChecklistDocState = "missing" | "uploaded" | "checking" | "accepted" | "rejected";
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export type BlessChecklistDocState =
+    "missing" | "uploaded" | "checking" | "accepted" | "rejected";
 
   export interface BlessChecklistDoc {
     id: string;
@@ -24,7 +26,7 @@
     remove: (name: string) => string;
   }
 
-  export interface BlessDocumentChecklistProps {
+  export interface BlessDocumentChecklistProps extends BlessExpressionOptions {
     docs: BlessChecklistDoc[];
     labels?: Partial<BlessDocumentChecklistLabels>;
     class?: string;
@@ -35,11 +37,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessDocumentChecklist.css";
 
   let {
+    expression,
+    expressionMotion,
     docs,
     labels,
     class: className = "",
@@ -47,6 +53,8 @@
     onremove,
     ...rest
   }: BlessDocumentChecklistProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessDocumentChecklist");
   const id = $props.id();
@@ -93,7 +101,7 @@
   }
 </script>
 
-<div class={["bless-docs", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-docs", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <div class="bless-docs__progress">
     <span role="status">{text.progress(done, required.length)}</span>
     <span class="bless-docs__bar" aria-hidden="true">

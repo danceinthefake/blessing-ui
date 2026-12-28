@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessBoxGroup {
     label: string;
     /** the raw values; the chart computes the quartiles */
@@ -16,7 +17,7 @@
     outliers: string;
   }
 
-  export interface BlessBoxPlotProps {
+  export interface BlessBoxPlotProps extends BlessExpressionOptions {
     groups: BlessBoxGroup[];
     height?: number;
     /** text for one value, for example `(v) => v + " ms"` */
@@ -30,7 +31,15 @@
 </script>
 
 <script lang="ts">
-  import { boxStats, chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
+  import {
+    boxStats,
+    chartColor,
+    niceTicks,
+    numberText,
+    scale,
+  } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
   import "@blessing-ui/core/styles/chart.css";
@@ -38,6 +47,8 @@
   import "@blessing-ui/core/styles/components/BlessBoxPlot.css";
 
   let {
+    expression,
+    expressionMotion,
     groups,
     height = 280,
     format,
@@ -46,6 +57,9 @@
     class: className = "",
     ...rest
   }: BlessBoxPlotProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessBoxPlot");
   const text = $derived<BlessBoxPlotLabels>({
@@ -113,13 +127,10 @@
   bind:this={box}
   class={["bless-plot", "bless-boxplot", className].filter(Boolean).join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
-  <svg
-    viewBox={`0 0 ${width.value} ${height}`}
-    {height}
-    class="bless-plot__svg"
-    aria-hidden="true"
-  >
+  <svg viewBox={`0 0 ${width.value} ${height}`} {height} class="bless-plot__svg" aria-hidden="true">
     {#each ticks as t (t)}
       <g>
         <line

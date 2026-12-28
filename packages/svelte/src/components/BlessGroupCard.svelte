@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessAvatarGroupItem } from "./BlessAvatarGroup.svelte";
 
   export type BlessGroupState = "none" | "requested" | "member";
@@ -13,7 +14,7 @@
     members: (count: string) => string;
   }
 
-  export interface BlessGroupCardProps {
+  export interface BlessGroupCardProps extends BlessExpressionOptions {
     name: string;
     href?: string;
     cover?: string;
@@ -30,6 +31,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatarGroup from "./BlessAvatarGroup.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -37,6 +40,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     name,
     href,
     cover,
@@ -50,6 +55,8 @@
     class: className = "",
     ...rest
   }: BlessGroupCardProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessGroupCard");
   const text = $derived<BlessGroupCardLabels>({
@@ -85,7 +92,11 @@
   }
 </script>
 
-<article class={["bless-group", className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-group", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-group__cover">
     {#if cover}
       <img src={cover} alt="" />

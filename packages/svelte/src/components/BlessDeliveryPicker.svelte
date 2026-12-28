@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessDeliveryWindow {
     id: string;
     /** HH:MM */
@@ -21,7 +22,7 @@
     full: string;
   }
 
-  export interface BlessDeliveryPickerProps {
+  export interface BlessDeliveryPickerProps extends BlessExpressionOptions {
     days: BlessDeliveryDay[];
     /** the id of the chosen window */
     value?: string;
@@ -35,11 +36,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessDeliveryPicker.css";
 
   let {
+    expression,
+    expressionMotion,
     days,
     value = $bindable<string | undefined>(undefined),
     currency = "USD",
@@ -49,6 +54,8 @@
     class: className = "",
     ...rest
   }: BlessDeliveryPickerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessDeliveryPicker");
   const text = $derived<BlessDeliveryPickerLabels>({
@@ -103,12 +110,18 @@
   }
 </script>
 
-<div class={["bless-delivery", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-delivery", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <fieldset class="bless-delivery__set">
     <legend class="bless-delivery__legend">{text.day}</legend>
     <div class="bless-delivery__days">
       {#each days as d (d.date)}
-        <label class={["bless-delivery__day", allFull(d) ? "is-full" : ""].filter(Boolean).join(" ")}>
+        <label
+          class={["bless-delivery__day", allFull(d) ? "is-full" : ""].filter(Boolean).join(" ")}
+        >
           <input
             type="radio"
             name={`${uid}-day`}
@@ -132,7 +145,9 @@
     <legend class="bless-delivery__legend">{text.time}</legend>
     <div class="bless-delivery__windows">
       {#each windows as w (w.id)}
-        <label class={["bless-delivery__window", w.full ? "is-full" : ""].filter(Boolean).join(" ")}>
+        <label
+          class={["bless-delivery__window", w.full ? "is-full" : ""].filter(Boolean).join(" ")}
+        >
           <input
             type="radio"
             name={`${uid}-window`}

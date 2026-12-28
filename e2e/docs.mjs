@@ -21,6 +21,10 @@ try {
   await visit("/");
   const button = page.locator(".hb__row a.bless-button").first();
   assert.equal(await button.evaluate((el) => getComputedStyle(el).display), "flex");
+  assert.ok(
+    (await button.evaluate((el) => el.getBoundingClientRect().height)) >= 32,
+    "the homepage action needs a full pointer target",
+  );
   const nav = page.locator(".VPNavBar .nav-mood");
   const mood = nav.locator('[aria-pressed="true"]');
   assert.equal(await mood.getAttribute("aria-label"), "Light");
@@ -51,6 +55,14 @@ try {
   assert.equal(await mood.getAttribute("aria-label"), "Dark");
   assert.equal(await page.locator("html").getAttribute("data-motion"), "calm");
   assert.equal(await page.locator("html").getAttribute("data-palette"), "utaha");
+  await visit("/components/control-chart");
+  const chart = page.locator(".demo__preview").first();
+  const readings = chart.getByRole("table", { name: "Control chart" });
+  assert.equal(await readings.getByRole("row").count(), 15);
+  assert.ok(
+    await chart.evaluate((el) => el.scrollHeight === el.clientHeight),
+    "the screen-reader table must not add a scrollbar to the chart",
+  );
   await visit("/components/lollipop");
   const series = page.locator(".bless-lollipop__row").nth(1);
   assert.notEqual(
@@ -58,6 +70,11 @@ try {
     "none",
   );
   await visit("/components/button");
+  const small = page.locator(".demo__preview .bless-button--sm").first();
+  assert.ok(
+    (await small.evaluate((el) => el.getBoundingClientRect().height)) >= 32,
+    "the small button in the docs should use the library target size",
+  );
   await page.locator(".demo__toggle").first().click();
   assert.match(await page.locator(".demo__code").first().innerText(), /import .*BlessButton/);
   await visit("/components/data-view");
@@ -101,6 +118,10 @@ try {
   await page.waitForFunction(() => document.querySelector(".block__frame").clientWidth <= 430);
   await page.getByRole("button", { name: "Show code", exact: true }).click();
   assert.match(await page.locator(".block__src").innerText(), /snippet item/);
+  const response = await fetch(base + "/block-src/release.json");
+  assert.equal(response.status, 200);
+  const files = await response.json();
+  assert.equal(await page.locator(".block__src code").textContent(), files["index.svelte"]);
   await visit("/blocks/site-full");
   await page.locator(".site-docs-link a").waitFor();
   assert.deepEqual(errors, []);

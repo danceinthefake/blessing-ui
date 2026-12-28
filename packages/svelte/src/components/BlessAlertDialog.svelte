@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessAlertDialogLabels {
@@ -6,7 +7,7 @@
     cancel: string;
   }
 
-  export interface BlessAlertDialogProps {
+  export interface BlessAlertDialogProps extends BlessExpressionOptions {
     title: string;
     description?: string;
     /** confirm button color */
@@ -30,6 +31,8 @@
   import "@blessing-ui/core/styles/components/BlessAlertDialog.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     description,
     color = "danger",
@@ -61,9 +64,7 @@
     if (!open) return;
     confirmed = false;
     tick().then(() =>
-      tick().then(() =>
-        rootEl?.querySelector<HTMLElement>(".bless-alert-dialog__cancel")?.focus(),
-      ),
+      tick().then(() => rootEl?.querySelector<HTMLElement>(".bless-alert-dialog__cancel")?.focus()),
     );
   });
 
@@ -80,6 +81,8 @@
 
 <div bind:this={rootEl} style="display: contents">
   <BlessModal
+    {expression}
+    {expressionMotion}
     bind:open
     {title}
     dismissible={false}

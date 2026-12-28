@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessBomPart {
     id: string;
     name: string;
@@ -20,7 +21,7 @@
     open: (name: string) => string;
   }
 
-  export interface BlessBillOfMaterialsProps {
+  export interface BlessBillOfMaterialsProps extends BlessExpressionOptions {
     /** the product at the top */
     product: string;
     parts: BlessBomPart[];
@@ -54,6 +55,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessBillOfMaterials.css";
@@ -65,6 +68,8 @@
   }
 
   let {
+    expression,
+    expressionMotion,
     product,
     parts,
     currency = "USD",
@@ -75,6 +80,8 @@
     class: className = "",
     ...rest
   }: BlessBillOfMaterialsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessBillOfMaterials");
   const text = $derived<BlessBillOfMaterialsLabels>({
@@ -129,6 +136,7 @@
   class={["bless-bom", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-bom__head">
     <strong class="bless-bom__product">{product}</strong>

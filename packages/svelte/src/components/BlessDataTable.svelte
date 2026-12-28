@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { BlessDataColumn } from "@blessing-ui/core/helpers/table";
   import type { DataTableState } from "../runes/useDataTable.svelte";
@@ -19,7 +20,9 @@
     selected: (n: number) => string;
   }
 
-  export interface BlessDataTableProps<T extends Record<string, unknown>> {
+  export interface BlessDataTableProps<
+    T extends Record<string, unknown>,
+  > extends BlessExpressionOptions {
     columns: BlessDataColumn<T>[];
     rows: T[];
     rowKey: keyof T & string;
@@ -58,6 +61,8 @@
 </script>
 
 <script lang="ts" generics="T extends Record<string, unknown>">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { untrack } from "svelte";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useDataTable } from "../runes/useDataTable.svelte";
@@ -69,9 +74,12 @@
   import BlessPagination from "./BlessPagination.svelte";
   import BlessSelect from "./BlessSelect.svelte";
   import BlessText from "./BlessText.svelte";
+  import "@blessing-ui/core/styles/components/BlessTable.css";
   import "@blessing-ui/core/styles/components/BlessDataTable.css";
 
   let {
+    expression,
+    expressionMotion,
     columns,
     rows,
     rowKey,
@@ -99,6 +107,9 @@
     cell,
     ...rest
   }: BlessDataTableProps<T> = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessDataTable");
   const text = $derived<BlessDataTableLabels>({
@@ -230,9 +241,7 @@
   const MIN = 48;
   const STEP = 16;
   const canResize = (c: BlessDataColumn<T>) => resizable && c.resizable !== false;
-  const fixed = $derived(
-    resizable && visible.every((c) => widths[c.key] !== undefined),
-  );
+  const fixed = $derived(resizable && visible.every((c) => widths[c.key] !== undefined));
   const tableStyle = $derived(
     fixed
       ? `table-layout:fixed;width:${visible.reduce((n, c) => n + widths[c.key]!, selectable ? sizeOf(CHECK) : 0)}px`
@@ -318,6 +327,8 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="table"
 >
   <div class="bless-datatable__toolbar">
     {#if searchable}
@@ -406,10 +417,18 @@
                   : undefined}
             >
               {#if c.sortable}
-                <button type="button" class="bless-datatable__sort" onclick={() => dt.sortBy(c.key)}>
+                <button
+                  type="button"
+                  class="bless-datatable__sort"
+                  onclick={() => dt.sortBy(c.key)}
+                >
                   {c.label}
                   <span class="bless-datatable__sort-icon" aria-hidden="true">
-                    {tableState.sortKey === c.key ? (tableState.sortDir === "asc" ? "↑" : "↓") : "↕"}
+                    {tableState.sortKey === c.key
+                      ? tableState.sortDir === "asc"
+                        ? "↑"
+                        : "↓"
+                      : "↕"}
                   </span>
                 </button>
               {:else}

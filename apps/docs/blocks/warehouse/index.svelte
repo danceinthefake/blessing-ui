@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAlert,
     BlessButton,
@@ -17,6 +18,9 @@
   } from "blessing-ui";
   import { mockWarehouseApi } from "./api";
   import { useWarehouse } from "./useWarehouse.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const warehouse = useWarehouse(mockWarehouseApi);
   const toastApi = useToast();

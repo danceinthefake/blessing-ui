@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { onMount } from "svelte";
 
   import {
@@ -14,6 +15,9 @@
   } from "blessing-ui";
   import { statusColor, type Member, type Status } from "./domain";
   import { mockMemberApi } from "./api";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let rows = $state<Member[]>([]);
   let loading = $state(true);

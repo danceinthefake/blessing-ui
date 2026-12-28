@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCue {
     /** the start, in seconds */
     start: number;
@@ -13,7 +14,7 @@
     seek: (time: string) => string;
   }
 
-  export interface BlessTranscriptProps {
+  export interface BlessTranscriptProps extends BlessExpressionOptions {
     cues: BlessCue[];
     /** the time of the media now, in seconds */
     time?: number;
@@ -27,6 +28,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { clockText, currentIndex } from "@blessing-ui/core/helpers/media";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -34,6 +37,8 @@
   import "@blessing-ui/core/styles/components/BlessTranscript.css";
 
   let {
+    expression,
+    expressionMotion,
     cues,
     time = 0,
     follow = true,
@@ -42,6 +47,8 @@
     onseek,
     ...rest
   }: BlessTranscriptProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTranscript");
   const text = $derived<BlessTranscriptLabels>({
@@ -80,6 +87,7 @@
   aria-label={text.title}
   tabindex="0"
   {...rest}
+  {...expressionFrame()}
 >
   <ol class="bless-transcript__list">
     {#each cues as c, i (i)}

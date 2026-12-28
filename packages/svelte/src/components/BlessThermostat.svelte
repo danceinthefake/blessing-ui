@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessThermostatMode = "heat" | "cool" | "auto" | "off";
 
-  export interface BlessThermostatProps {
+  export interface BlessThermostatProps extends BlessExpressionOptions {
     current: number;
     value?: number;
     mode?: BlessThermostatMode;
@@ -29,6 +30,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessKnob from "./BlessKnob.svelte";
   import "@blessing-ui/core/styles/components/BlessThermostat.css";
@@ -37,6 +40,8 @@
   const MODES: BlessThermostatMode[] = ["heat", "cool", "auto", "off"];
 
   let {
+    expression,
+    expressionMotion,
     current,
     value = $bindable(22),
     mode = $bindable<BlessThermostatMode>("auto"),
@@ -49,6 +54,8 @@
     class: className = "",
     ...rest
   }: BlessThermostatProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessThermostat");
   const text = $derived({
@@ -89,7 +96,12 @@
   });
 </script>
 
-<section class={["bless-thermo", `is-${mode}`, className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-thermo", `is-${mode}`, className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-thermo__dial">
     <BlessKnob
       bind:value
@@ -108,14 +120,18 @@
       type="button"
       aria-label={text.lower}
       disabled={mode === "off" || value <= min}
-      onclick={() => nudge(-step)}>−</button
+      onclick={() => nudge(-step)}
     >
+      −
+    </button>
     <button
       type="button"
       aria-label={text.higher}
       disabled={mode === "off" || value >= max}
-      onclick={() => nudge(step)}>+</button
+      onclick={() => nudge(step)}
     >
+      +
+    </button>
   </div>
   <p class="bless-thermo__status" role="status">{status}</p>
   <fieldset class="bless-thermo__modes">

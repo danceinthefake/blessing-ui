@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessAchievement {
     id: string;
     title: string;
@@ -18,7 +19,7 @@
     count: (earned: number, total: number) => string;
   }
 
-  export interface BlessAchievementsProps {
+  export interface BlessAchievementsProps extends BlessExpressionOptions {
     achievements: BlessAchievement[];
     labels?: Partial<BlessAchievementsLabels>;
     class?: string;
@@ -27,15 +28,21 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessAchievements.css";
 
   let {
+    expression,
+    expressionMotion,
     achievements,
     labels,
     class: className = "",
     ...rest
   }: BlessAchievementsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAchievements");
   const text = $derived<BlessAchievementsLabels>({
@@ -54,6 +61,7 @@
   class={["bless-achieve", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <p class="bless-achieve__count">{text.count(earnedCount, achievements.length)}</p>
   <ul class="bless-stagger bless-achieve__grid">

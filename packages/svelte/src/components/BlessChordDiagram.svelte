@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessChordGroup {
     key: string;
     label: string;
@@ -10,7 +11,7 @@
     to: (name: string) => string;
   }
 
-  export interface BlessChordDiagramProps {
+  export interface BlessChordDiagramProps extends BlessExpressionOptions {
     groups: BlessChordGroup[];
     /** `matrix[i][j]` is the flow from group i to group j */
     matrix: number[][];
@@ -56,6 +57,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -66,6 +69,8 @@
   const W = 12;
 
   let {
+    expression,
+    expressionMotion,
     groups,
     matrix,
     size = 320,
@@ -76,6 +81,9 @@
     style = "",
     ...rest
   }: BlessChordDiagramProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessChordDiagram");
   const text = $derived<BlessChordDiagramLabels>({
@@ -88,9 +96,7 @@
   const fmt = $derived(format ?? numberText);
   const layout = $derived(chordLayout(matrix));
   const colors = $derived(groups.map((g, i) => chartColor(g.color, i)));
-  const mergedStyle = $derived(
-    style ? `inline-size:${size}px;${style}` : `inline-size:${size}px`,
-  );
+  const mergedStyle = $derived(style ? `inline-size:${size}px;${style}` : `inline-size:${size}px`);
 
   const arcs = $derived(
     layout.groups.map((g, i) => {
@@ -150,6 +156,8 @@
   class={["bless-chord", className].filter(Boolean).join(" ")}
   style={mergedStyle}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <svg viewBox="0 0 320 320" class="bless-chord__svg" aria-hidden="true">
     {#each ribbons as r (r.key)}

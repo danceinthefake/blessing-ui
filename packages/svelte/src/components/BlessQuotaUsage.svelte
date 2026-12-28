@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessQuota {
@@ -15,7 +16,7 @@
     full: string;
   }
 
-  export interface BlessQuotaUsageProps {
+  export interface BlessQuotaUsageProps extends BlessExpressionOptions {
     quotas: BlessQuota[];
     /** the share at which a bar warns */
     warn?: number;
@@ -29,10 +30,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessQuotaUsage.css";
 
   let {
+    expression,
+    expressionMotion,
     quotas,
     warn = 0.8,
     locale = "en",
@@ -41,6 +46,8 @@
     class: className = "",
     ...rest
   }: BlessQuotaUsageProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessQuotaUsage");
   const text = $derived<BlessQuotaUsageLabels>({
@@ -63,7 +70,7 @@
   );
 </script>
 
-<div class={["bless-quota", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-quota", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   {#each rows as q (q.label)}
     <div class={["bless-quota__row", `is-${q.level}`].join(" ")}>
       <div class="bless-quota__head">
@@ -79,9 +86,7 @@
         aria-valuenow={Math.min(q.used, q.limit)}
         aria-valuetext={[q.of, q.note].filter(Boolean).join(", ")}
       >
-        <span
-          class="bless-quota__bar"
-          style:inline-size={`${Math.min(100, q.share * 100)}%`}
+        <span class="bless-quota__bar" style:inline-size={`${Math.min(100, q.share * 100)}%`}
         ></span>
       </div>
       {#if q.note}

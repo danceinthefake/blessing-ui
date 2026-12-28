@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessTreeNode } from "@blessing-ui/core/helpers/tree";
 
-  export interface BlessTreeSelectProps {
+  export interface BlessTreeSelectProps extends BlessExpressionOptions {
     id?: string;
     nodes: BlessTreeNode[];
     value?: string | string[] | undefined;
@@ -27,6 +28,8 @@
   import "@blessing-ui/core/styles/components/BlessTreeSelect.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     nodes,
     value = $bindable<string | string[] | undefined>(),
@@ -49,7 +52,7 @@
   let panel = $state<HTMLElement | undefined>();
 
   $effect(() => {
-  if (!open) return;
+    if (!open) return;
     let cancelled = false;
     tick().then(() =>
       requestAnimationFrame(() => {
@@ -72,9 +75,7 @@
     }
   }
 
-  const chosen = $derived(
-    Array.isArray(value) ? value : value ? [value] : [],
-  );
+  const chosen = $derived(Array.isArray(value) ? value : value ? [value] : []);
   const single = $derived(!multiple && chosen[0] ? labelOf(chosen[0]) : "");
 
   function remove(id: string) {
@@ -110,6 +111,8 @@
   class={["bless-treeselect", className].filter(Boolean).join(" ")}
   triggerMode={disabled ? "manual" : "click"}
   {...rest}
+  {expression}
+  {expressionMotion}
 >
   {#snippet anchor()}
     <div
@@ -141,13 +144,12 @@
         </span>
       {:else}
         <span
-          class={[
-            "bless-treeselect__text",
-            !single ? "bless-treeselect__text--empty" : "",
-          ]
+          class={["bless-treeselect__text", !single ? "bless-treeselect__text--empty" : ""]
             .filter(Boolean)
-            .join(" ")}>{single || placeholder}</span
+            .join(" ")}
         >
+          {single || placeholder}
+        </span>
       {/if}
       <span class="bless-treeselect__chevron" aria-hidden="true"></span>
     </div>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessMeterSegment {
@@ -8,7 +9,7 @@
     color?: string;
   }
 
-  export interface BlessMeterGroupProps {
+  export interface BlessMeterGroupProps extends BlessExpressionOptions {
     segments: BlessMeterSegment[];
     max?: number;
     label?: string;
@@ -22,9 +23,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import "@blessing-ui/core/styles/components/BlessMeterGroup.css";
 
   let {
+    expression,
+    expressionMotion,
     segments,
     max,
     label = "Usage",
@@ -35,6 +40,9 @@
     legendSlot,
     ...rest
   }: BlessMeterGroupProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const palette = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"];
   const total = $derived(max ?? segments.reduce((a, s) => a + s.value, 0));
@@ -48,7 +56,14 @@
   const valuetext = $derived(max == null ? fmt(sum) : `${fmt(sum)} of ${fmt(max)}`);
 </script>
 
-<div class={["bless-metergroup", `bless-metergroup--${orientation}`, className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-metergroup", `bless-metergroup--${orientation}`, className]
+    .filter(Boolean)
+    .join(" ")}
+  {...rest}
+  {...appearance}
+  data-bless-view="chart"
+>
   <div
     class="bless-metergroup__bar"
     role="meter"

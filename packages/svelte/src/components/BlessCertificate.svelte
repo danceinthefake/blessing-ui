@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCertificateLabels {
     title: string;
     given: string;
@@ -8,7 +9,7 @@
     verify: string;
   }
 
-  export interface BlessCertificateProps {
+  export interface BlessCertificateProps extends BlessExpressionOptions {
     /** the person who gets the certificate */
     name: string;
     course: string;
@@ -27,10 +28,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessCertificate.css";
 
   let {
+    expression,
+    expressionMotion,
     name,
     course,
     date,
@@ -43,6 +48,8 @@
     class: className = "",
     ...rest
   }: BlessCertificateProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCertificate");
   const text = $derived<BlessCertificateLabels>({
@@ -57,7 +64,11 @@
   });
 </script>
 
-<article class={["bless-cert", className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-cert", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-cert__frame">
     <div class="bless-cert__issuer">{issuer}</div>
     <h2 class="bless-cert__title">{text.title}</h2>

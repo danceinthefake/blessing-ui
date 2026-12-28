@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessVoiceInputLabels {
     start: string;
     stop: string;
@@ -8,7 +9,7 @@
     denied: string;
   }
 
-  export interface BlessVoiceInputProps {
+  export interface BlessVoiceInputProps extends BlessExpressionOptions {
     /** the text: each finished phrase is added at the end */
     value?: string;
     /** the language of the speech, for example `id-ID`; default: the language of the page */
@@ -25,6 +26,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { micLevel } from "@blessing-ui/core/utils/micLevel";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -50,6 +53,8 @@
   type VoiceState = "idle" | "listening" | "unsupported" | "denied";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable(""),
     lang,
     continuous = true,
@@ -60,6 +65,8 @@
     onerror,
     ...rest
   }: BlessVoiceInputProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessVoiceInput");
   const text = $derived<BlessVoiceInputLabels>({
@@ -154,7 +161,11 @@
   });
 </script>
 
-<span class={["bless-voice", `is-${phase}`, className].filter(Boolean).join(" ")} {...rest}>
+<span
+  class={["bless-voice", `is-${phase}`, className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <button
     type="button"
     class="bless-voice__button"

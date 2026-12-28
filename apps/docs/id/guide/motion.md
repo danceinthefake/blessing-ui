@@ -67,7 +67,7 @@ Jika sistem meminta reduced motion, setiap token durasi menjadi `0s`. Semua munc
 
 ## Di komponen Anda sendiri
 
-Keyframe bersifat global, jadi Anda bisa memakainya dengan token.
+Komponen Blessing memuat animasi yang dibutuhkan. Jika Anda membuat daftar, grafik, atau animasi dialog sendiri, impor `blessing-ui/tokens.css` sekali di titik masuk aplikasi agar animasinya tersedia meski halaman hanya memuat Button.
 
 ```css
 .my-panel {

@@ -1,9 +1,10 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessDateTimePickerLabels {
     time: string;
   }
 
-  export interface BlessDateTimePickerProps {
+  export interface BlessDateTimePickerProps extends BlessExpressionOptions {
     id?: string;
     min?: string;
     max?: string;
@@ -23,6 +24,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { useFieldId } from "../runes/useFieldId.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -31,6 +34,8 @@
   import "@blessing-ui/core/styles/components/BlessDateTimePicker.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     min,
     max,
@@ -46,6 +51,8 @@
     class: className = "",
     ...rest
   }: BlessDateTimePickerProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessDateTimePicker");
   const text = $derived({ time: "Time", ...pack(), ...labels });
@@ -75,15 +82,16 @@
     time = value?.slice(11, 16) ?? "";
   });
 
-  const minTime = $derived(
-    min && date === min.slice(0, 10) ? min.slice(11, 16) : undefined,
-  );
-  const maxTime = $derived(
-    max && date === max.slice(0, 10) ? max.slice(11, 16) : undefined,
-  );
+  const minTime = $derived(min && date === min.slice(0, 10) ? min.slice(11, 16) : undefined);
+  const maxTime = $derived(max && date === max.slice(0, 10) ? max.slice(11, 16) : undefined);
 </script>
 
-<div class={["bless-datetime", className].filter(Boolean).join(" ")} role="group" {...rest}>
+<div
+  class={["bless-datetime", className].filter(Boolean).join(" ")}
+  role="group"
+  {...rest}
+  {...expressionFrame()}
+>
   <BlessDatePicker
     id={fieldId}
     bind:value={date}

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   /** A key with only its start and its last four letters, for example `sk_demo_••••••••3f9a`. */
   export function maskKey(key: string): string {
     const head = key.match(/^[a-z]+_(?:[a-z]+_)?/i)?.[0] ?? "";
@@ -19,7 +20,7 @@
     lastUsed: (when: string) => string;
   }
 
-  export interface BlessApiKeyFieldProps {
+  export interface BlessApiKeyFieldProps extends BlessExpressionOptions {
     /** the secret key */
     value: string;
     /** the name of the key, for example "Upload script" */
@@ -39,6 +40,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { copyText } from "@blessing-ui/core/utils/copyText";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -47,6 +50,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     value,
     name,
     created,
@@ -59,6 +64,8 @@
     ...rest
   }: BlessApiKeyFieldProps = $props();
 
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
+
   const pack = useLabelPack("BlessApiKeyField");
   const text = $derived<BlessApiKeyFieldLabels>({
     show: "Show the key",
@@ -66,8 +73,7 @@
     copy: "Copy",
     copied: "Copied",
     regenerate: "Make a new key",
-    confirm:
-      "The old key stops working at once. Apps that use it must get the new key.",
+    confirm: "The old key stops working at once. Apps that use it must get the new key.",
     confirmLabel: "Make a new key",
     cancel: "Cancel",
     created: (w: string) => `Made ${w}`,
@@ -96,7 +102,7 @@
   $effect(() => () => clearTimeout(timer));
 </script>
 
-<div class={["bless-apikey", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-apikey", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   {#if name}
     <p class="bless-apikey__name">{name}</p>
   {/if}

@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessSlideItemProps {
+  export interface BlessSlideItemProps extends BlessExpressionOptions {
     /** px of travel to trigger */
     threshold?: number;
     /** keep the actions revealed after release instead of firing */
@@ -19,10 +20,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { usePan } from "../runes/useGesture.svelte";
   import "@blessing-ui/core/styles/components/BlessSlideItem.css";
 
   let {
+    expression,
+    expressionMotion,
     threshold = 80,
     sticky = false,
     disabled = false,
@@ -35,6 +40,8 @@
     children,
     ...rest
   }: BlessSlideItemProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   let root = $state<HTMLElement | undefined>();
   let x = $state(0);
@@ -56,8 +63,7 @@
       if (e.phase === "start") dragging = true;
       else if (e.phase === "move") {
         if (!dragging || Math.abs(e.dy) > Math.abs(e.dx)) return;
-        const base =
-          settled === "left" ? -threshold : settled === "right" ? threshold : 0;
+        const base = settled === "left" ? -threshold : settled === "right" ? threshold : 0;
         let nx = base + e.dx;
         if (nx > 0 && !hasSide("left")) nx = 0;
         if (nx < 0 && !hasSide("right")) nx = 0;
@@ -99,10 +105,13 @@
 
 <div
   bind:this={root}
-  class={["bless-slide", disabled ? "bless-slide--disabled" : "", className].filter(Boolean).join(" ")}
+  class={["bless-slide", disabled ? "bless-slide--disabled" : "", className]
+    .filter(Boolean)
+    .join(" ")}
   style:--_x="{x}px"
   onfocusout={onFocusOut}
   {...rest}
+  {...expressionFrame()}
 >
   {#if left}
     <div

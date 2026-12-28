@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessOeeGaugeLabels {
     oee: string;
     availability: string;
@@ -8,7 +9,7 @@
     below: string;
   }
 
-  export interface BlessOeeGaugeProps {
+  export interface BlessOeeGaugeProps extends BlessExpressionOptions {
     availability: number;
     performance: number;
     quality: number;
@@ -21,11 +22,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessGauge from "./BlessGauge.svelte";
   import "@blessing-ui/core/styles/components/BlessOeeGauge.css";
 
   let {
+    expression,
+    expressionMotion,
     availability,
     performance,
     quality,
@@ -35,6 +40,8 @@
     class: className = "",
     ...rest
   }: BlessOeeGaugeProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessOeeGauge");
   const text = $derived<BlessOeeGaugeLabels>({
@@ -61,7 +68,12 @@
   const weakest = $derived(parts.reduce((a, b) => (b.value < a.value ? b : a)).key);
 </script>
 
-<section class={["bless-oee", className].filter(Boolean).join(" ")} aria-label={text.oee} {...rest}>
+<section
+  class={["bless-oee", className].filter(Boolean).join(" ")}
+  aria-label={text.oee}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-oee__dial">
     <BlessGauge
       value={oee * 100}
@@ -80,7 +92,9 @@
   </div>
   <dl class="bless-oee__parts">
     {#each parts as p (p.key)}
-      <div class={["bless-oee__part", p.key === weakest ? "is-weak" : ""].filter(Boolean).join(" ")}>
+      <div
+        class={["bless-oee__part", p.key === weakest ? "is-weak" : ""].filter(Boolean).join(" ")}
+      >
         <dt>
           {text[p.key]}{#if p.key === weakest}{" · "}{text.below}{/if}
         </dt>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessLogo {
     /** the name of the company; it is the alt text of the logo */
     name: string;
@@ -6,7 +7,7 @@
     href?: string;
   }
 
-  export interface BlessLogoCloudProps {
+  export interface BlessLogoCloudProps extends BlessExpressionOptions {
     logos: BlessLogo[];
     /** a short line on top, for example "Trusted by 2,000 studios" */
     title?: string;
@@ -18,21 +19,28 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessLogoCloud.css";
 
   let {
+    expression,
+    expressionMotion,
     logos,
     title,
     mono = true,
     class: className = "",
     ...rest
   }: BlessLogoCloudProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 </script>
 
 <section
   class={["bless-logos", mono ? "is-mono" : "", className].filter(Boolean).join(" ")}
   aria-label={title}
   {...rest}
+  {...expressionFrame()}
 >
   {#if title}
     <div class="bless-logos__title">{title}</div>

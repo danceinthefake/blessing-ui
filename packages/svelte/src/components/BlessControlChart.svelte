@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   /**
    * The center line and the control limits of a Shewhart control chart: the mean, and the mean
    * ± 3 standard deviations of the sample. Points outside the limits are out of control.
@@ -24,7 +25,7 @@
     bad: string;
   }
 
-  export interface BlessControlChartProps {
+  export interface BlessControlChartProps extends BlessExpressionOptions {
     /** the measures in time order */
     values: number[];
     /** a label for each point, for example the time or the sample number */
@@ -43,6 +44,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { niceTicks, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -52,6 +55,8 @@
   const PAD = { l: 48, r: 72, t: 12, b: 24 };
 
   let {
+    expression,
+    expressionMotion,
     values,
     points,
     ucl,
@@ -65,6 +70,9 @@
     ...rest
   }: BlessControlChartProps = $props();
 
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
+
   const pack = useLabelPack("BlessControlChart");
   const text = $derived<BlessControlChartLabels>({
     title: "Control chart",
@@ -72,7 +80,8 @@
     ucl: "Upper limit",
     lcl: "Lower limit",
     inControl: "All points are within the control limits.",
-    out: (n: number) => (n === 1 ? "1 point is out of control." : `${n} points are out of control.`),
+    out: (n: number) =>
+      n === 1 ? "1 point is out of control." : `${n} points are out of control.`,
     point: "Point",
     value: "Value",
     state: "State",
@@ -109,7 +118,12 @@
   ]);
 </script>
 
-<figure class={["bless-spc", className].filter(Boolean).join(" ")} {...rest}>
+<figure
+  class={["bless-spc", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...appearance}
+  data-bless-view="chart"
+>
   <div bind:this={box} class="bless-spc__box">
     <svg width={width.value} {height} aria-hidden="true">
       {#each ticks as t (t)}
@@ -147,32 +161,37 @@
       {/each}
     </svg>
   </div>
-  <table class="bless-sr">
-    <caption>{text.title}</caption>
-    <thead>
-      <tr>
-        <th scope="col">{text.point}</th>
-        <th scope="col">{text.value}</th>
-        <th scope="col">{text.state}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each values as v, i (i)}
+  <div class="bless-sr">
+    <table>
+      <caption>{text.title}</caption>
+      <thead>
         <tr>
-          <th scope="row">{points?.[i] ?? i + 1}</th>
-          <td>{fmt(v)}</td>
-          <td>{out(v) ? text.bad : text.ok}</td>
+          <th scope="col">{text.point}</th>
+          <th scope="col">{text.value}</th>
+          <th scope="col">{text.state}</th>
         </tr>
-      {/each}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {#each values as v, i (i)}
+          <tr>
+            <th scope="row">{points?.[i] ?? i + 1}</th>
+            <td>{fmt(v)}</td>
+            <td>{out(v) ? text.bad : text.ok}</td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </div>
   <figcaption class={["bless-spc__caption", outCount ? "is-bad" : ""].filter(Boolean).join(" ")}>
     <span>
       <span aria-hidden="true">{outCount ? "◆" : "✓"}</span>
       {outCount ? text.out(outCount) : text.inControl}
     </span>
     <span class="bless-spc__limits">
-      {text.center} {fmt(limits.mean)} · {text.ucl} {fmt(limits.ucl)} · {text.lcl} {fmt(limits.lcl)}
+      {text.center}
+      {fmt(limits.mean)} · {text.ucl}
+      {fmt(limits.ucl)} · {text.lcl}
+      {fmt(limits.lcl)}
     </span>
   </figcaption>
 </figure>

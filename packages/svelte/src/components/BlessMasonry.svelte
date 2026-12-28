@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessMasonryProps<T = unknown> {
+  export interface BlessMasonryProps<T = unknown> extends BlessExpressionOptions {
     items: T[];
     rowKey?: (item: T, index: number) => string | number;
     columns?: number;
@@ -15,10 +16,14 @@
 </script>
 
 <script lang="ts" generics="T = unknown">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import "@blessing-ui/core/styles/components/BlessMasonry.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     rowKey,
     columns,
@@ -29,6 +34,8 @@
     children,
     ...rest
   }: BlessMasonryProps<T> = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   let root = $state<HTMLElement | undefined>();
   let cells: HTMLElement[] = $state([]);
@@ -145,6 +152,7 @@
   aria-label={label}
   style={ready ? `height: ${height}px` : `--bless-masonry-gap: ${gap}px`}
   {...rest}
+  {...expressionFrame()}
 >
   {#each items as item, i (rowKey ? rowKey(item, i) : i)}
     <div
@@ -152,9 +160,11 @@
       class="bless-masonry__cell"
       role="listitem"
       style={colWidth
-        ? `width: ${colWidth}px;${ready
-          ? `transform: translate(${(rtl ? -1 : 1) * (pos[i]?.left ?? 0)}px, ${pos[i]?.top ?? 0}px)`
-          : ""}`
+        ? `width: ${colWidth}px;${
+            ready
+              ? `transform: translate(${(rtl ? -1 : 1) * (pos[i]?.left ?? 0)}px, ${pos[i]?.top ?? 0}px)`
+              : ""
+          }`
         : undefined}
     >
       {#if children}

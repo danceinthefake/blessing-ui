@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessRangeRow {
     label: string;
     low: number;
@@ -13,7 +14,7 @@
     value: string;
   }
 
-  export interface BlessRangeChartProps {
+  export interface BlessRangeChartProps extends BlessExpressionOptions {
     data: BlessRangeRow[];
     color?: string;
     format?: (v: number) => string;
@@ -26,6 +27,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -36,6 +39,8 @@
   const ROW = 30;
 
   let {
+    expression,
+    expressionMotion,
     data,
     color = "chart-1",
     format,
@@ -45,6 +50,9 @@
     style,
     ...rest
   }: BlessRangeChartProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessRangeChart");
   const text = $derived<BlessRangeChartLabels>({
@@ -79,6 +87,8 @@
   class={["bless-plot", "bless-rangechart", className].filter(Boolean).join(" ")}
   style={plotStyle}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <svg viewBox={`0 0 ${width.value} ${height}`} {height} class="bless-plot__svg" aria-hidden="true">
     {#each xt as t (t)}
@@ -95,8 +105,10 @@
           x={labelW}
           y={i * ROW + ROW / 2}
           text-anchor="end"
-          dominant-baseline="middle">{d.label}</text
+          dominant-baseline="middle"
         >
+          {d.label}
+        </text>
         <rect
           class="bless-rangechart__bar"
           x={px(Math.min(d.low, d.high))}

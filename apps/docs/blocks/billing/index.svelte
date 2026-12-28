@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAlert,
     BlessAlertDialog,
@@ -17,6 +18,9 @@
   } from "blessing-ui";
   import { mockBillingApi } from "./api";
   import { useBilling } from "./useBilling.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const billing = useBilling(mockBillingApi);
   const toastApi = useToast();

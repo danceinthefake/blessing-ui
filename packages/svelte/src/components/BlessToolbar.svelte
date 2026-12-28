@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessToolbarProps {
+  export interface BlessToolbarProps extends BlessExpressionOptions {
     label?: string;
     surface?: "surface" | "bg" | "none";
     class?: string;
@@ -14,10 +15,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useRovingFocus } from "../runes/useRovingFocus.svelte";
   import "@blessing-ui/core/styles/components/BlessToolbar.css";
 
   let {
+    expression,
+    expressionMotion,
     label = "Toolbar",
     surface = "surface",
     class: className = "",
@@ -27,6 +32,8 @@
     children,
     ...rest
   }: BlessToolbarProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   let root = $state<HTMLElement | undefined>();
 
@@ -39,6 +46,7 @@
   role="toolbar"
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-toolbar__start">{@render start?.()}</div>
   <div class="bless-toolbar__center">{@render center?.()}{@render children?.()}</div>

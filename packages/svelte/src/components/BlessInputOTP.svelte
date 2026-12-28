@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessInputOTPProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessInputOTPProps extends BlessExpressionOptions {
     /** id of the first cell; inside a BlessField it takes the field's */
     id?: string;
     /** submitted with the form as the joined code */
@@ -20,11 +21,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessInputOTP.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     name,
     value = $bindable(""),
@@ -37,6 +42,8 @@
     masked = false,
     onfinish,
   }: BlessInputOTPProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
@@ -122,19 +129,15 @@
     commit(arr);
     focus(i + text.length);
   }
-
 </script>
 
 <div
-  class={[
-    "bless-otp",
-    isInvalid ? "bless-otp--invalid" : "",
-    disabled ? "bless-otp--disabled" : "",
-  ]
+  class={["bless-otp", isInvalid ? "bless-otp--invalid" : "", disabled ? "bless-otp--disabled" : ""]
     .filter(Boolean)
     .join(" ")}
   role="group"
   aria-label={label ?? "One-time code"}
+  {...expressionFrame()}
 >
   {#each Array.from({ length }, (_, i) => i) as i (i)}
     <input

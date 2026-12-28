@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessKnobProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessKnobProps extends BlessExpressionOptions {
     id?: string;
     value?: number;
     min?: number;
@@ -19,10 +20,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessKnob.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     value = $bindable(0),
     min = 0,
@@ -39,6 +44,8 @@
     "aria-describedby": ariaDescribedby,
     ...rest
   }: BlessKnobProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
@@ -89,14 +96,10 @@
 </script>
 
 <div
-  class={[
-    "bless-knob",
-    `bless-knob--${size}`,
-    disabled ? "bless-knob--disabled" : "",
-    className,
-  ]
+  class={["bless-knob", `bless-knob--${size}`, disabled ? "bless-knob--disabled" : "", className]
     .filter(Boolean)
     .join(" ")}
+  {...expressionFrame()}
 >
   <!-- svelte-ignore a11y_no_static_element_interactions (pointer drag on the dial; the range input inside takes the keys) -->
   <div

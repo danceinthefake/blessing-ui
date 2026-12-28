@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessArticleHeader,
     BlessFootnoteRef,
@@ -12,6 +13,9 @@
   } from "blessing-ui";
   import { mockArticleApi } from "./api";
   import { useArticle } from "./useArticle.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const URL = "https://tokosenja.example/journal/a-year-with-a-tea-garden";
   const articleApi = useArticle(mockArticleApi, "a-year-with-a-tea-garden");

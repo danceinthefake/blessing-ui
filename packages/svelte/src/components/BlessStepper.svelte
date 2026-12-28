@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { BlessStep } from "./BlessSteps.svelte";
 
@@ -8,7 +9,7 @@
     finish: string;
   }
 
-  export interface BlessStepperProps {
+  export interface BlessStepperProps extends BlessExpressionOptions {
     steps: BlessStep[];
     orientation?: "horizontal" | "vertical";
     linear?: boolean;
@@ -17,16 +18,24 @@
     class?: string;
     onfinish?: () => void;
     children?: Snippet<
-      [{ step: BlessStep | undefined; index: number; next: () => void; prev: () => void; last: boolean }]
+      [
+        {
+          step: BlessStep | undefined;
+          index: number;
+          next: () => void;
+          prev: () => void;
+          last: boolean;
+        },
+      ]
     >;
-    actions?: Snippet<
-      [{ next: () => void; prev: () => void; index: number; last: boolean }]
-    >;
+    actions?: Snippet<[{ next: () => void; prev: () => void; index: number; last: boolean }]>;
     [key: string]: unknown;
   }
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -34,6 +43,8 @@
   import "@blessing-ui/core/styles/components/BlessStepper.css";
 
   let {
+    expression,
+    expressionMotion,
     steps,
     orientation = "horizontal",
     linear = true,
@@ -45,6 +56,8 @@
     actions,
     ...rest
   }: BlessStepperProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessStepper");
   const L = $derived({
@@ -89,7 +102,11 @@
   });
 </script>
 
-<div class={["bless-stepper", `bless-stepper--${orientation}`, className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-stepper", `bless-stepper--${orientation}`, className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <BlessSteps
     bind:value={current}
     {steps}
@@ -112,7 +129,9 @@
     {#if actions}
       {@render actions({ next, prev, index: current, last: isLast })}
     {:else}
-      <BlessButton variant="outline" size="sm" disabled={current === 0} onclick={prev}>{L.prev}</BlessButton>
+      <BlessButton variant="outline" size="sm" disabled={current === 0} onclick={prev}>
+        {L.prev}
+      </BlessButton>
       <BlessButton size="sm" onclick={next}>{isLast ? L.finish : L.next}</BlessButton>
     {/if}
   </div>

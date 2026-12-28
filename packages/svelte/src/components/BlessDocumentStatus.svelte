@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessDocState {
     id: string;
     label: string;
@@ -14,7 +15,7 @@
     move: (state: string) => string;
   }
 
-  export interface BlessDocumentStatusProps {
+  export interface BlessDocumentStatusProps extends BlessExpressionOptions {
     /** the states in order */
     states: BlessDocState[];
     /** the id of the state the document is in */
@@ -29,12 +30,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessDocumentStatus.css";
 
   let {
+    expression,
+    expressionMotion,
     states,
     value = $bindable<string | undefined>(undefined),
     stopped,
@@ -43,6 +48,8 @@
     onadvance,
     ...rest
   }: BlessDocumentStatusProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessDocumentStatus");
   const MARK = { done: "✓", current: "●", next: "○" } as const;
@@ -82,6 +89,7 @@
 <div
   class={["bless-docstate", stopped ? "is-stopped" : "", className].filter(Boolean).join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <ol class="bless-stagger bless-docstate__chain" aria-label={text.title} role="list">
     {#each states as s, i (s.id)}

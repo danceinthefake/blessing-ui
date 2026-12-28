@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessMenubarProps {
+  export interface BlessMenubarProps extends BlessExpressionOptions {
     label?: string;
     class?: string;
     children?: Snippet;
@@ -10,11 +11,23 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/navigation-expressions.css";
   import { setContext } from "svelte";
   import { menubarKey, type MenubarContext } from "./menu";
   import "@blessing-ui/core/styles/components/BlessMenubar.css";
 
-  let { label, class: className = "", children, ...rest }: BlessMenubarProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    label,
+    class: className = "",
+    children,
+    ...rest
+  }: BlessMenubarProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   let root = $state<HTMLElement | undefined>();
   const menus: { id: string; open: () => void; close: () => void }[] = [];
@@ -65,6 +78,7 @@
   aria-label={label}
   onfocusin={onFocusin}
   {...rest}
+  {...appearance}
 >
   {@render children?.()}
 </nav>

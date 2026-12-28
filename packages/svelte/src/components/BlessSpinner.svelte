@@ -1,7 +1,9 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { HTMLAttributes } from "svelte/elements";
 
-  export interface BlessSpinnerProps extends HTMLAttributes<HTMLSpanElement> {
+  export interface BlessSpinnerProps
+    extends HTMLAttributes<HTMLSpanElement>, BlessExpressionOptions {
     size?: "sm" | "md" | "lg";
     color?: "text" | "accent" | "current";
     /** screen-reader text (role=status); "" when a parent already announces */
@@ -10,15 +12,21 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/spin.css";
   import "@blessing-ui/core/styles/components/BlessSpinner.css";
 
   let {
+    expression,
+    expressionMotion,
     size = "md",
     color = "current",
     label = "Loading",
     class: className = "",
     ...rest
   }: BlessSpinnerProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 </script>
 
 <span
@@ -29,4 +37,5 @@
   aria-label={label || undefined}
   aria-hidden={label ? undefined : "true"}
   {...rest}
+  {...expressionFrame()}
 ></span>

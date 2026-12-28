@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessVideoNote {
     id: string;
     at: number;
@@ -14,7 +15,7 @@
     empty: string;
   }
 
-  export interface BlessLessonVideoProps {
+  export interface BlessLessonVideoProps extends BlessExpressionOptions {
     src: string;
     title: string;
     poster?: string;
@@ -28,10 +29,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessLessonVideo.css";
 
   let {
+    expression,
+    expressionMotion,
     src,
     title,
     poster,
@@ -42,6 +47,8 @@
     class: className = "",
     ...rest
   }: BlessLessonVideoProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessLessonVideo");
   const text = $derived<BlessLessonVideoLabels>({
@@ -89,7 +96,7 @@
   }
 </script>
 
-<div class={["bless-lesson", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-lesson", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <!-- svelte-ignore a11y_media_has_caption -->
   <video
     bind:this={video}
@@ -106,8 +113,15 @@
     {/if}
   </video>
   <section class="bless-lesson__notes" aria-label={text.notes}>
-    <form class="bless-lesson__form" onsubmit={(e) => { e.preventDefault(); add(); }}>
-      <textarea bind:value={draft} rows={2} aria-label={text.write} placeholder={text.write}></textarea>
+    <form
+      class="bless-lesson__form"
+      onsubmit={(e) => {
+        e.preventDefault();
+        add();
+      }}
+    >
+      <textarea bind:value={draft} rows={2} aria-label={text.write} placeholder={text.write}
+      ></textarea>
       <button type="submit">{text.add(clock(now))}</button>
     </form>
     {#if !list.length}
@@ -117,7 +131,12 @@
         {#each sorted as n (n.id)}
           <li>
             <div class="bless-lesson__note">
-              <button type="button" class="bless-lesson__time" aria-label={text.go(clock(n.at))} onclick={() => go(n.at)}>
+              <button
+                type="button"
+                class="bless-lesson__time"
+                aria-label={text.go(clock(n.at))}
+                onclick={() => go(n.at)}
+              >
                 {clock(n.at)}
               </button>
               <span class="bless-lesson__text">{n.text}</span>

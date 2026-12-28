@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessBlockUIProps {
+  export interface BlessBlockUIProps extends BlessExpressionOptions {
     blocked?: boolean;
     fullscreen?: boolean;
     label?: string;
@@ -13,12 +14,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
   import "@blessing-ui/core/styles/components/BlessBlockUI.css";
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     blocked = false,
     fullscreen = false,
     label = "Busy",
@@ -27,6 +32,8 @@
     indicator,
     ...rest
   }: BlessBlockUIProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   let overlay = $state<HTMLElement | undefined>();
   let content = $state<HTMLElement | undefined>();
@@ -65,6 +72,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <div bind:this={content} class="bless-block__content" inert={blocked || undefined}>
     {@render children?.()}

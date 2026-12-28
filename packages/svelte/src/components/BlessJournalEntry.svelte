@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessJournalLine {
     id: string;
     account: string;
@@ -19,7 +20,7 @@
     };
   }
 
-  export interface BlessJournalEntryProps {
+  export interface BlessJournalEntryProps extends BlessExpressionOptions {
     accounts: { code: string; name: string }[];
     lines?: BlessJournalLine[];
     currency?: string;
@@ -46,12 +47,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessJournalEntry.css";
 
   let {
+    expression,
+    expressionMotion,
     accounts,
     lines = $bindable<BlessJournalLine[]>([]),
     currency = "USD",
@@ -61,6 +66,8 @@
     class: className = "",
     ...rest
   }: BlessJournalEntryProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessJournalEntry");
   const text = $derived({
@@ -114,7 +121,11 @@
   }
 </script>
 
-<div class={["bless-journal", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-journal", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scroll box takes focus, so that a keyboard can scroll it) -->
   <div class="bless-journal__scroll" role="region" aria-label={text.title} tabindex="0">
     <table class="bless-journal__table">
@@ -168,8 +179,7 @@
                 class="is-text"
                 value={l.memo ?? ""}
                 aria-label={text.field(text.memo, i + 1)}
-                onchange={(e) =>
-                  patch(l.id, { memo: (e.currentTarget as HTMLInputElement).value })}
+                onchange={(e) => patch(l.id, { memo: (e.currentTarget as HTMLInputElement).value })}
               />
             </td>
             <td>
@@ -198,7 +208,10 @@
   </div>
   <div class="bless-journal__foot">
     <button type="button" class="bless-journal__add" onclick={add}>+ {text.add}</button>
-    <p class={["bless-journal__status", totals.balanced ? "is-ok" : ""].filter(Boolean).join(" ")} role="status">
+    <p
+      class={["bless-journal__status", totals.balanced ? "is-ok" : ""].filter(Boolean).join(" ")}
+      role="status"
+    >
       <span aria-hidden="true">{totals.balanced ? "✓" : "≠"}</span>
       {status}
     </p>

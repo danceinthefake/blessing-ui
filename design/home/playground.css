@@ -1,0 +1,233 @@
+.playground {
+  margin: 0 var(--edge) 64px;
+  overflow-wrap: anywhere;
+}
+.play-head,
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 40px;
+}
+.play-head {
+  padding: 12px 0 32px;
+}
+.play-head h1 {
+  font:
+    800 clamp(3rem, 5vw, 5rem)/1.12 Inter,
+    sans-serif;
+  letter-spacing: -0.07em;
+  margin: 4px 0 12px;
+}
+.play-head h1:focus {
+  outline: none;
+}
+.play-head em {
+  color: var(--pink);
+}
+.play-head .scene {
+  position: relative;
+  height: 152px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.bench {
+  grid-template-columns: minmax(340px, 2fr) minmax(0, 4fr);
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.bench > section {
+  scroll-margin-block-start: 12px;
+}
+.control-head,
+.controls label,
+.modes button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.control-head h2 {
+  font: normal 2rem var(--serif);
+  letter-spacing: -0.05em;
+}
+.control-head button {
+  color: var(--pink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-height: 44px;
+}
+.controls fieldset {
+  padding: 0;
+  border: 0;
+  margin: 16px 0;
+  min-width: 0;
+}
+.controls label,
+.controls legend {
+  font-size: 0.875rem;
+  font-weight: 650;
+  padding: 0;
+}
+.controls legend {
+  margin-bottom: 12px;
+}
+.modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.modes button {
+  justify-content: flex-start;
+  padding: 12px;
+  min-height: 52px;
+  border: 1px solid var(--edge-color);
+  border-radius: 12px;
+  text-transform: capitalize;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.modes [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px currentColor;
+  border-color: currentColor;
+  color: var(--pink);
+  background: color-mix(in srgb, var(--pink) 4%, var(--panel));
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 8px;
+}
+.swatches button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 8px 0;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.swatches span {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+/* Selection stays on the color while keyboard focus follows the whole button. */
+.swatches [aria-pressed="true"] {
+  font-weight: 750;
+}
+.swatches [aria-pressed="true"] span {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.swatches button:focus-visible {
+  outline-offset: 0;
+}
+@media (forced-colors: active) {
+  .swatches span {
+    display: none;
+  }
+}
+.controls label {
+  min-height: 48px;
+  cursor: pointer;
+}
+.controls input {
+  margin: 0;
+  accent-color: var(--pink);
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+.controls select {
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--edge-color);
+  min-height: 44px;
+}
+.playground .hint {
+  font-size: 0.875rem;
+  color: var(--secondary);
+  margin: 8px 0 20px;
+  max-width: 64ch;
+}
+.controls .hint {
+  margin: 4px 0 16px;
+}
+.comparisons {
+  display: grid;
+  justify-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.output .choices {
+  margin-bottom: 32px;
+}
+.output .choices button:not([aria-pressed="true"]) {
+  background: var(--canvas);
+}
+.output .source {
+  margin: 20px 0 12px;
+}
+@media (max-width: 920px) {
+  .bench {
+    grid-template-columns: 100%;
+  }
+  .modes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .swatches {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .play-head {
+    display: block;
+    padding: 0 0 20px;
+  }
+  .play-head .scene {
+    display: none;
+  }
+  .modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .modes button {
+    font-size: 0.8125rem;
+    gap: 4px;
+    padding: 8px;
+  }
+  .swatches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .control-head h2 {
+    font-size: 1.625rem;
+  }
+  .bench {
+    padding-top: 16px;
+  }
+}
+.jump {
+  display: none;
+  color: var(--pink);
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+@media (max-width: 920px) {
+  .jump {
+    display: block;
+  }
+}
+@media (max-width: 359px) {
+  .swatches button {
+    font-size: 0.8125rem;
+  }
+  .swatches span {
+    width: 16px;
+    height: 16px;
+  }
+}

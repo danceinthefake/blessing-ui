@@ -1,11 +1,7 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessChangeType =
-    | "added"
-    | "changed"
-    | "deprecated"
-    | "removed"
-    | "fixed"
-    | "security";
+    "added" | "changed" | "deprecated" | "removed" | "fixed" | "security";
 
   export interface BlessRelease {
     version: string;
@@ -16,7 +12,7 @@
     changes: { type: BlessChangeType; text: string }[];
   }
 
-  export interface BlessChangelogProps {
+  export interface BlessChangelogProps extends BlessExpressionOptions {
     /** newest first */
     releases: BlessRelease[];
     /** the heading level of each release, to fit the page */
@@ -29,6 +25,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { fromISO } from "@blessing-ui/core/utils/date";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessChangelog.css";
@@ -44,6 +42,8 @@
   ];
 
   let {
+    expression,
+    expressionMotion,
     releases,
     level = 3,
     locale = "en",
@@ -51,6 +51,8 @@
     class: className = "",
     ...rest
   }: BlessChangelogProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessChangelog");
   const text = $derived<Record<BlessChangeType, string>>({
@@ -76,7 +78,11 @@
   }
 </script>
 
-<div class={["bless-changelog", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-changelog", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#each releases as r (r.version)}
     <article class="bless-changelog__release">
       <header class="bless-changelog__head">

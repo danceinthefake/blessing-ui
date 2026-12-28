@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessLiveUpdate {
     id: string;
     /** when, as text, for example "14:32" */
@@ -19,7 +20,7 @@
     show: (count: number) => string;
   }
 
-  export interface BlessLiveBlogProps {
+  export interface BlessLiveBlogProps extends BlessExpressionOptions {
     /** newest first */
     updates: BlessLiveUpdate[];
     /** the event is still going on */
@@ -31,18 +32,24 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick, untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessLiveBlog.css";
 
   let {
+    expression,
+    expressionMotion,
     updates,
     live = false,
     labels,
     class: className = "",
     ...rest
   }: BlessLiveBlogProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessLiveBlog");
   const text = $derived<BlessLiveBlogLabels>({
@@ -98,12 +105,13 @@
   class={["bless-live", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-live__head">
     {#if live}
-      <span class="bless-live__badge"
-        ><span class="bless-live__dot" aria-hidden="true"></span>{text.live}</span
-      >
+      <span class="bless-live__badge">
+        <span class="bless-live__dot" aria-hidden="true"></span>{text.live}
+      </span>
     {/if}
     {#if waiting.length}
       <button type="button" class="bless-live__new" onclick={reveal}>
@@ -115,11 +123,7 @@
   <ol bind:this={list} class="bless-stagger bless-live__list" role="list">
     {#each [...pinned, ...regular] as u (u.id)}
       <li
-        class={[
-          "bless-live__update",
-          u.pinned ? "is-pinned" : "",
-          u.key ? "is-key" : "",
-        ]
+        class={["bless-live__update", u.pinned ? "is-pinned" : "", u.key ? "is-key" : ""]
           .filter(Boolean)
           .join(" ")}
         tabindex="-1"

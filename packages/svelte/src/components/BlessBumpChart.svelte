@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessChartRow, BlessChartSeries } from "@blessing-ui/core/helpers/chart";
 
   /** The rank of each key in each row: 1 is the highest value (or the lowest, with `lower`). Ties share a rank. */
@@ -23,7 +24,7 @@
     rank: (rank: number, value: string) => string;
   }
 
-  export interface BlessBumpChartProps {
+  export interface BlessBumpChartProps extends BlessExpressionOptions {
     /** one row for each step, in order, with a value for each series */
     data: BlessChartRow[];
     /** the field of a row with the text of its step */
@@ -42,6 +43,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -50,6 +53,8 @@
   import "@blessing-ui/core/styles/components/BlessBumpChart.css";
 
   let {
+    expression,
+    expressionMotion,
     data,
     x,
     series,
@@ -61,6 +66,9 @@
     class: className = "",
     ...rest
   }: BlessBumpChartProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessBumpChart");
   const text = $derived<BlessBumpChartLabels>({
@@ -96,7 +104,9 @@
         name: s.label ?? s.key,
         color: chartColor(s.color, i),
         pts,
-        d: pts.map(([ptX, ptY], k) => `${k ? "L" : "M"}${ptX.toFixed(1)},${ptY.toFixed(1)}`).join(""),
+        d: pts
+          .map(([ptX, ptY], k) => `${k ? "L" : "M"}${ptX.toFixed(1)},${ptY.toFixed(1)}`)
+          .join(""),
       };
     }),
   );
@@ -116,13 +126,10 @@
   bind:this={box}
   class={["bless-plot", "bless-bump", className].filter(Boolean).join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
-  <svg
-    viewBox={`0 0 ${width.value} ${height}`}
-    {height}
-    class="bless-plot__svg"
-    aria-hidden="true"
-  >
+  <svg viewBox={`0 0 ${width.value} ${height}`} {height} class="bless-plot__svg" aria-hidden="true">
     {#each rankTicks as r (r)}
       <text class="bless-plot__tick" x="4" y={py(r)} dominant-baseline="middle">#{r}</text>
     {/each}

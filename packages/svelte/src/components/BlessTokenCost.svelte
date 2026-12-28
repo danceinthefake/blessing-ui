@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessTokenUsage {
     input: number;
     output: number;
@@ -18,7 +19,7 @@
     return { input, cached, output, total: input + cached + output };
   }
 
-  export interface BlessTokenCostProps {
+  export interface BlessTokenCostProps extends BlessExpressionOptions {
     usage: BlessTokenUsage;
     prices: BlessTokenPrices;
     model?: string;
@@ -41,10 +42,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessTokenCost.css";
 
   let {
+    expression,
+    expressionMotion,
     usage,
     prices,
     model,
@@ -54,6 +59,8 @@
     class: className = "",
     ...rest
   }: BlessTokenCostProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTokenCost");
   const text = $derived({
@@ -103,7 +110,11 @@
   const allTokens = $derived(rows.reduce((a, r) => a + r.n, 0));
 </script>
 
-<table class={["bless-tokens", className].filter(Boolean).join(" ")} {...rest}>
+<table
+  class={["bless-tokens", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <caption>{text.caption(model)}</caption>
   <thead>
     <tr>

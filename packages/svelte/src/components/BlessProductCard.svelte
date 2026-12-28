@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessProductCardLabels {
     add: string;
     soldOut: string;
     rated: (value: string, count: number) => string;
   }
 
-  export interface BlessProductCardProps {
+  export interface BlessProductCardProps extends BlessExpressionOptions {
     name: string;
     href?: string;
     image?: string;
@@ -26,6 +27,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessPrice from "./BlessPrice.svelte";
@@ -33,6 +36,8 @@
   import "@blessing-ui/core/styles/components/BlessProductCard.css";
 
   let {
+    expression,
+    expressionMotion,
     name,
     href,
     image,
@@ -51,6 +56,8 @@
     ...rest
   }: BlessProductCardProps = $props();
 
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
+
   const pack = useLabelPack("BlessProductCard");
   const text = $derived<BlessProductCardLabels>({
     add: "Add to cart",
@@ -67,10 +74,16 @@
   );
 </script>
 
-<article class={["bless-product", soldOut ? "is-sold-out" : "", className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-product", soldOut ? "is-sold-out" : "", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-product__media">
     {#if image}<img class="bless-product__img" src={image} alt={imageAlt} loading="lazy" />{/if}
-    {#if badge || soldOut}<span class="bless-product__badge">{soldOut ? text.soldOut : badge}</span>{/if}
+    {#if badge || soldOut}<span class="bless-product__badge">
+        {soldOut ? text.soldOut : badge}
+      </span>{/if}
   </div>
   <div class="bless-product__body">
     <h3 class="bless-product__name">
@@ -78,7 +91,9 @@
     </h3>
     {#if rating !== undefined}
       <p class="bless-product__rating">
-        <span aria-hidden="true">★ {stars}{#if reviews !== undefined}{" "}({reviews}){/if}</span>
+        <span aria-hidden="true">
+          ★ {stars}{#if reviews !== undefined}{" "}({reviews}){/if}
+        </span>
         <span class="bless-sr">{text.rated(stars, reviews ?? 0)}</span>
       </p>
     {/if}

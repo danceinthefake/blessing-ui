@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessMachineState = "running" | "idle" | "setup" | "down" | "offline";
 
   export interface BlessMachine {
@@ -20,7 +21,7 @@
     summary: (parts: string) => string;
   };
 
-  export interface BlessMachineBoardProps {
+  export interface BlessMachineBoardProps extends BlessExpressionOptions {
     machines: BlessMachine[];
     /** put the machines that need help first */
     sort?: boolean;
@@ -32,6 +33,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessMachineBoard.css";
 
@@ -45,6 +48,8 @@
   };
 
   let {
+    expression,
+    expressionMotion,
     machines,
     sort = true,
     labels,
@@ -52,6 +57,8 @@
     onselect,
     ...rest
   }: BlessMachineBoardProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessMachineBoard");
   const text = $derived<BlessMachineBoardLabels>({
@@ -69,9 +76,7 @@
   });
 
   const list = $derived(
-    sort
-      ? [...machines].sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state))
-      : machines,
+    sort ? [...machines].sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state)) : machines,
   );
 
   const summary = $derived(
@@ -94,6 +99,7 @@
   class={["bless-machines", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <p class="bless-machines__summary" role="status">{summary}</p>
   <ul class="bless-stagger bless-machines__grid" role="list">

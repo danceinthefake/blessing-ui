@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessDialogHostProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessDialogHostProps extends BlessExpressionOptions {
     [key: string]: unknown;
   }
 </script>
@@ -10,11 +11,14 @@
   import { dialogState, useDialog } from "../runes/useDialog.svelte";
   import "@blessing-ui/core/styles/components/BlessDialogHost.css";
 
+  let { expression, expressionMotion }: BlessDialogHostProps = $props();
   const { close } = useDialog();
 </script>
 
 {#each dialogState.items as d (d.id)}
   <BlessModal
+    {expression}
+    {expressionMotion}
     open={d.open}
     title={d.title}
     size={d.size ?? "md"}

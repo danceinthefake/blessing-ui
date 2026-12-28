@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessHeatmapProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessHeatmapProps extends BlessExpressionOptions {
     /** the names of the rows, down the start edge */
     rows: string[];
     /** the names of the columns, along the top */
@@ -18,11 +19,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessHeatmap.css";
 
   let {
+    expression,
+    expressionMotion,
     rows,
     columns,
     values,
@@ -33,6 +38,9 @@
     ...rest
   }: BlessHeatmapProps = $props();
 
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
+
   const fmt = $derived(format ?? numberText);
   const all = $derived(
     values.flat().filter((v): v is number => typeof v === "number" && Number.isFinite(v)),
@@ -40,8 +48,7 @@
   const lo = $derived(all.length ? Math.min(...all) : 0);
   const hi = $derived(all.length ? Math.max(...all) : 0);
   // the share of the color: 12% for the lowest value, so it still differs from a cell with no data
-  const mix = (v: number) =>
-    Math.round(12 + 88 * (hi === lo ? 1 : (v - lo) / (hi - lo)));
+  const mix = (v: number) => Math.round(12 + 88 * (hi === lo ? 1 : (v - lo) / (hi - lo)));
   const cell = (r: number, c: number) => {
     const v = values[r]?.[c];
     return typeof v === "number" && Number.isFinite(v) ? v : undefined;
@@ -49,7 +56,12 @@
   const base = $derived(chartColor(color, 0));
 </script>
 
-<figure class={["bless-heatmap", className].filter(Boolean).join(" ")} {...rest}>
+<figure
+  class={["bless-heatmap", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...appearance}
+  data-bless-view="chart"
+>
   <div class="bless-heatmap__scroll">
     <table class="bless-heatmap__table" style={`--_c:${base}`}>
       <caption class="bless-sr">

@@ -1,14 +1,18 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessClientOnlyProps {
+  export interface BlessClientOnlyProps extends BlessExpressionOptions {
     children?: Snippet;
     fallback?: Snippet;
   }
 </script>
 
 <script lang="ts">
-  let { children, fallback }: BlessClientOnlyProps = $props();
+  import { provideExpression } from "../runes/useExpression.svelte";
+  let { expression, expressionMotion, children, fallback }: BlessClientOnlyProps = $props();
+
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let mounted = $state(false);
 

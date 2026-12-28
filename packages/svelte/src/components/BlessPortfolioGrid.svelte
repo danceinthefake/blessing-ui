@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessWork {
     id: string;
     title: string;
@@ -17,7 +18,7 @@
     count: (n: number) => string;
   }
 
-  export interface BlessPortfolioGridProps {
+  export interface BlessPortfolioGridProps extends BlessExpressionOptions {
     works: BlessWork[];
     /** the kind to show; an empty string shows all */
     filter?: string;
@@ -29,10 +30,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessPortfolioGrid.css";
 
   let {
+    expression,
+    expressionMotion,
     works,
     filter = $bindable(""),
     labels,
@@ -40,6 +45,8 @@
     onchange,
     ...rest
   }: BlessPortfolioGridProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPortfolioGrid");
   const text = $derived<BlessPortfolioGridLabels>({
@@ -59,7 +66,7 @@
   }
 </script>
 
-<div class={["bless-folio", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-folio", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <div class="bless-folio__bar">
     <div class="bless-folio__filters" role="group" aria-label={text.filter}>
       <button type="button" aria-pressed={!filter} onclick={() => setFilter("")}>

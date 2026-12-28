@@ -17,9 +17,7 @@
   cursor: pointer;
   transition:
     opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    color var(--bless-duration-slow),
     border-color var(--bless-duration-slow),
-    background var(--bless-duration-slow),
     var(--bless-lean-transition);
 }
 .bless-toggle--accent {
@@ -65,4 +63,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--bless-space-2);
+}
+@media (forced-colors: active) {
+  .bless-toggle--on .bless-skew__inner {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }

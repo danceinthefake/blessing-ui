@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessAttachmentLabels {
@@ -6,7 +7,7 @@
     error: string;
   }
 
-  export interface BlessAttachmentProps {
+  export interface BlessAttachmentProps extends BlessExpressionOptions {
     name: string;
     /** size / type line */
     description?: string;
@@ -30,12 +31,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessProgress from "./BlessProgress.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
   import "@blessing-ui/core/styles/components/BlessAttachment.css";
 
   let {
+    expression,
+    expressionMotion,
     name,
     description,
     src,
@@ -52,6 +57,8 @@
     actions,
     ...rest
   }: BlessAttachmentProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAttachment");
   const text = $derived<BlessAttachmentLabels>({
@@ -76,6 +83,7 @@
     .join(" ")}
   aria-busy={state === "uploading" || undefined}
   {...rest}
+  {...expressionFrame()}
 >
   <span class="bless-attachment__media">
     {#if media}

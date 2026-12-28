@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export function minutesLeft(due: string, now: string | number): number {
     const n = typeof now === "number" ? now : Date.parse(now);
     return Math.floor((Date.parse(due) - n) / 60000);
@@ -12,7 +13,7 @@
     time: (h: number, m: number) => string;
   }
 
-  export interface BlessSlaTimerProps {
+  export interface BlessSlaTimerProps extends BlessExpressionOptions {
     label: string;
     due: string;
     window?: number;
@@ -26,12 +27,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessSlaTimer.css";
 
   const MARK = { ok: "◷", warning: "!", breached: "✕", met: "✓", wait: "◷" } as const;
 
   let {
+    expression,
+    expressionMotion,
     label,
     due,
     window: windowMin = 480,
@@ -42,6 +47,8 @@
     class: className = "",
     ...rest
   }: BlessSlaTimerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSlaTimer");
   const text = $derived<BlessSlaTimerLabels>({
@@ -88,12 +95,14 @@
     return left < 0 ? text.over(span(left)) : text.left(span(left));
   });
 
-  const share = $derived(
-    left === undefined ? 0 : Math.min(1, Math.max(0, left / windowMin)),
-  );
+  const share = $derived(left === undefined ? 0 : Math.min(1, Math.max(0, left / windowMin)));
 </script>
 
-<div class={["bless-sla", `is-${phase}`, className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-sla", `is-${phase}`, className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-sla__line">
     <span class="bless-sla__label">{label}</span>
     <span class="bless-sla__time">

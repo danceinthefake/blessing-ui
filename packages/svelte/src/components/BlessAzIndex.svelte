@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessAzItem {
     label: string;
     href?: string;
@@ -9,7 +10,7 @@
     other: string;
   }
 
-  export interface BlessAzIndexProps {
+  export interface BlessAzIndexProps extends BlessExpressionOptions {
     items: BlessAzItem[];
     /** the letters of the bar; names that start with another sign go under "#" */
     letters?: string;
@@ -21,11 +22,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessAzIndex.css";
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     locale = "en",
@@ -33,6 +38,8 @@
     class: className = "",
     ...rest
   }: BlessAzIndexProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const id = $props.id();
   const pack = useLabelPack("BlessAzIndex");
@@ -64,7 +71,7 @@
   const anchor = (l: string) => `${id}-${l === "#" ? "other" : l}`;
 </script>
 
-<div class={["bless-az", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-az", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <nav class="bless-az__bar" aria-label={text.letters}>
     <ul role="list">
       {#each bar as l (l)}

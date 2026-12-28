@@ -1,9 +1,10 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessRadarSeries } from "@blessing-ui/core/helpers/radar";
 
   export type { BlessRadarSeries };
 
-  export interface BlessRadarProps {
+  export interface BlessRadarProps extends BlessExpressionOptions {
     /** the names around the edge. Three or more. */
     axes: string[];
     series: BlessRadarSeries[];
@@ -23,10 +24,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { polygon, radarMax, spoke } from "@blessing-ui/core/helpers/radar";
   import "@blessing-ui/core/styles/components/BlessRadar.css";
 
   let {
+    expression,
+    expressionMotion,
     axes,
     series,
     max,
@@ -37,6 +42,9 @@
     class: className = "",
     ...rest
   }: BlessRadarProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const palette = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"];
   const PAD = 56; // room for the axis names
@@ -81,14 +89,13 @@
   );
 </script>
 
-<figure class={["bless-radar", className].filter(Boolean).join(" ")} {...rest}>
-  <svg
-    role="img"
-    aria-label={summary}
-    viewBox={`0 0 ${size} ${size}`}
-    width={size}
-    height={size}
-  >
+<figure
+  class={["bless-radar", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...appearance}
+  data-bless-view="chart"
+>
+  <svg role="img" aria-label={summary} viewBox={`0 0 ${size} ${size}`} width={size} height={size}>
     {#each grid as d, k (k)}
       <path class="bless-radar__ring" {d} />
     {/each}

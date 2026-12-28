@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAccordion,
     BlessAccordionItem,
@@ -10,6 +11,9 @@
     BlessTestimonials,
     BlessText,
   } from "blessing-ui";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   // a wordmark as an SVG data URL, so the block needs no image files; put your partners' logos here.
   // The mid gray reads on light and on dark.

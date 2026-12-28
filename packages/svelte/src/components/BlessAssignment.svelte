@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessAssignmentLabels {
     due: (when: string) => string;
     points: (n: number) => string;
@@ -14,7 +15,7 @@
     feedback: string;
   }
 
-  export interface BlessAssignmentProps {
+  export interface BlessAssignmentProps extends BlessExpressionOptions {
     title: string;
     /** the due date as text */
     due?: string;
@@ -36,12 +37,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessFileInput from "./BlessFileInput.svelte";
   import "@blessing-ui/core/styles/components/BlessAssignment.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     due,
     points,
@@ -57,6 +62,8 @@
     onsubmit,
     ...rest
   }: BlessAssignmentProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAssignment");
   const text = $derived<BlessAssignmentLabels>({
@@ -76,12 +83,14 @@
     ...labels,
   });
 
-  const state = $derived(
-    grade ? "graded" : submitted ? (late ? "late" : "done") : "todo",
-  );
+  const state = $derived(grade ? "graded" : submitted ? (late ? "late" : "done") : "todo");
 </script>
 
-<article class={["bless-assign", className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-assign", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <header class="bless-assign__head">
     <h3 class="bless-assign__title">{title}</h3>
     <span class={["bless-assign__state", `is-${state}`].join(" ")}>{text[state]}</span>
@@ -124,7 +133,9 @@
       {/if}
     {:else}
       <BlessFileInput bind:value multiple {accept} label={text.drop} />
-      <BlessButton disabled={!value.length} onclick={() => onsubmit?.(value)}>{text.submit}</BlessButton>
+      <BlessButton disabled={!value.length} onclick={() => onsubmit?.(value)}>
+        {text.submit}
+      </BlessButton>
     {/if}
   </section>
 </article>

@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessScrollTopProps {
+  export interface BlessScrollTopProps extends BlessExpressionOptions {
     /** px scrolled before the button shows */
     threshold?: number;
     /** scroll container; default window */
@@ -15,12 +16,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { fade } from "svelte/transition";
   import { reducedMotion, scrollBehavior } from "../runes/useMedia.svelte";
   import BlessIcon from "./BlessIcon.svelte";
   import "@blessing-ui/core/styles/components/BlessScrollTop.css";
 
   let {
+    expression,
+    expressionMotion,
     threshold = 300,
     target = null,
     label = "Back to top",
@@ -29,6 +34,8 @@
     children,
     ...rest
   }: BlessScrollTopProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   let visible = $state(false);
 
@@ -70,6 +77,7 @@
     onclick={go}
     transition:fade={{ duration: reducedMotion() ? 0 : 180 }}
     {...rest}
+    {...expressionFrame()}
   >
     <span aria-hidden="true">
       {#if children}

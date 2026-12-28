@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAvatar,
     BlessCard,
@@ -14,6 +15,9 @@
   } from "blessing-ui";
   import { mockCommunityApi } from "./api";
   import { useCommunity } from "./useCommunity.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const me = { name: "Tomoya Aki", handle: "@tomoya" };
   const community = useCommunity(mockCommunityApi, me);

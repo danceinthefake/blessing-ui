@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessArtifactPanelLabels {
     panel: string;
     version: (n: number, total: number) => string;
@@ -11,7 +12,7 @@
     writing: string;
   }
 
-  export interface BlessArtifactPanelProps {
+  export interface BlessArtifactPanelProps extends BlessExpressionOptions {
     title: string;
     /** each version of the document, oldest first */
     versions: string[];
@@ -31,12 +32,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessCodeBlock from "./BlessCodeBlock.svelte";
   import "@blessing-ui/core/styles/components/BlessArtifactPanel.css";
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     versions,
     lang,
@@ -48,6 +53,8 @@
     onclose,
     ...rest
   }: BlessArtifactPanelProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessArtifactPanel");
   const text = $derived<BlessArtifactPanelLabels>({
@@ -86,10 +93,16 @@
   class={["bless-artifact", className].filter(Boolean).join(" ")}
   aria-label={`${text.panel}: ${title}`}
   {...rest}
+  {...expressionFrame()}
 >
   <header class="bless-artifact__head">
     <span class="bless-artifact__title">{title}</span>
-    <button type="button" class="bless-artifact__icon" aria-label={text.close} onclick={() => onclose?.()}>
+    <button
+      type="button"
+      class="bless-artifact__icon"
+      aria-label={text.close}
+      onclick={() => onclose?.()}
+    >
       ✕
     </button>
   </header>

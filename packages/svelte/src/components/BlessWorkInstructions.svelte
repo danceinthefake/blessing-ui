@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessInstructionStep {
     title: string;
     body: string;
@@ -18,7 +19,7 @@
     caution: string;
   }
 
-  export interface BlessWorkInstructionsProps {
+  export interface BlessWorkInstructionsProps extends BlessExpressionOptions {
     /** the job, for the title */
     job?: string;
     steps: BlessInstructionStep[];
@@ -33,12 +34,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessWorkInstructions.css";
 
   let {
+    expression,
+    expressionMotion,
     job,
     steps,
     value = $bindable(0),
@@ -48,6 +53,8 @@
     class: className = "",
     ...rest
   }: BlessWorkInstructionsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessWorkInstructions");
   const text = $derived<BlessWorkInstructionsLabels>({
@@ -82,6 +89,7 @@
   class={["bless-instructions", className].filter(Boolean).join(" ")}
   aria-label={job ?? text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-instructions__top">
     {#if job}
@@ -102,7 +110,8 @@
       {/if}
       {#if step.caution}
         <p class="bless-instructions__caution" role="note">
-          <strong><span aria-hidden="true">⚠ </span>{text.caution}:</strong> {step.caution}
+          <strong><span aria-hidden="true">⚠ </span>{text.caution}:</strong>
+          {step.caution}
         </p>
       {/if}
       <p class="bless-instructions__body">{step.body}</p>

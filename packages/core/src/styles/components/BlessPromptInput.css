@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: var(--bless-space-2);
   padding: var(--bless-space-2) var(--bless-space-3);
-  border: var(--bless-border-width) solid var(--bless-color-border);
+  border: var(--bless-border-width) solid var(--bless-color-field-edge);
   border-radius: var(--bless-radius-plate);
   background: var(--bless-color-bg);
   font-family: var(--bless-font-sans);

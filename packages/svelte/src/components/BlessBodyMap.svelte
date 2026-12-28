@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessBodyPart =
     | "head"
     | "neck"
@@ -20,7 +21,7 @@
     none: string;
   };
 
-  export interface BlessBodyMapProps {
+  export interface BlessBodyMapProps extends BlessExpressionOptions {
     /** the parts the person points at */
     value?: BlessBodyPart[];
     labels?: Partial<BlessBodyMapLabels>;
@@ -31,6 +32,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessBodyMap.css";
 
@@ -52,12 +55,16 @@
   ];
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable<BlessBodyPart[]>([]),
     labels,
     onchange,
     class: className = "",
     ...rest
   }: BlessBodyMapProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessBodyMap");
   const text = $derived<BlessBodyMapLabels>({
@@ -100,7 +107,11 @@
   );
 </script>
 
-<figure class={["bless-body", className].filter(Boolean).join(" ")} {...rest}>
+<figure
+  class={["bless-body", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <svg viewBox="0 0 200 400" class="bless-body__svg" role="group" aria-label={text.title}>
     {#each SHAPES as s (s.part)}
       <path

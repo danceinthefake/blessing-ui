@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessSlot {
     time: string;
     disabled?: boolean;
@@ -11,7 +12,7 @@
     none: string;
   }
 
-  export interface BlessSlotPickerProps {
+  export interface BlessSlotPickerProps extends BlessExpressionOptions {
     slots: (string | BlessSlot)[];
     locale?: string;
     disabled?: boolean;
@@ -23,11 +24,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { fmtTime } from "@blessing-ui/core/utils/schedule";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessSlotPicker.css";
 
   let {
+    expression,
+    expressionMotion,
     slots,
     locale,
     disabled = false,
@@ -36,6 +41,8 @@
     class: className = "",
     ...rest
   }: BlessSlotPickerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSlotPicker");
   const text = $derived<BlessSlotPickerLabels>({
@@ -73,7 +80,7 @@
   });
 </script>
 
-<div class={["bless-slots", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-slots", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   {#if !groups.length}
     <p class="bless-slots__none">{text.none}</p>
   {/if}
@@ -91,7 +98,7 @@
               bind:group={value}
               type="radio"
               class="bless-slots__input"
-              name={name}
+              {name}
               value={s.time}
               disabled={s.disabled}
             />

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { BlessMenuItem } from "./menu";
 
@@ -6,7 +7,7 @@
     menu: string;
   }
 
-  export interface BlessSplitButtonProps {
+  export interface BlessSplitButtonProps extends BlessExpressionOptions {
     label: string;
     items: BlessMenuItem[];
     color?: "text" | "accent" | "danger";
@@ -32,6 +33,8 @@
   import "@blessing-ui/core/styles/components/BlessSplitButton.css";
 
   let {
+    expression,
+    expressionMotion,
     label,
     items,
     color = "text",
@@ -55,7 +58,13 @@
   });
 </script>
 
-<BlessButtonGroup class={["bless-splitbtn", className].filter(Boolean).join(" ")} {label} {...rest}>
+<BlessButtonGroup
+  class={["bless-splitbtn", className].filter(Boolean).join(" ")}
+  {label}
+  {...rest}
+  {expression}
+  {expressionMotion}
+>
   <BlessButton {color} {variant} {size} {disabled} {loading} {onclick}>
     {#if children}
       {@render children()}
@@ -63,7 +72,7 @@
       {label}
     {/if}
   </BlessButton>
-  <BlessDropdownMenu {items} placement="bottom-end" onselect={onselect}>
+  <BlessDropdownMenu {items} placement="bottom-end" {onselect}>
     {#snippet trigger({ open })}
       <BlessButton
         {color}

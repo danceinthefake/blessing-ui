@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessTimeEntry {
     id: string;
     task: string;
@@ -22,7 +23,7 @@
     duration: (h: number, m: number) => string;
   }
 
-  export interface BlessTimeTrackerProps {
+  export interface BlessTimeTrackerProps extends BlessExpressionOptions {
     value?: BlessTimeEntry[];
     /** the task that runs now, if any; keep it in your store so a reload does not lose it */
     running?: BlessTimeRunning | null;
@@ -38,11 +39,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessTimeTracker.css";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable<BlessTimeEntry[]>([]),
     running = $bindable<BlessTimeRunning | null>(null),
     locale = "en",
@@ -54,6 +59,8 @@
     ...rest
   }: BlessTimeTrackerProps = $props();
 
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
+
   const pack = useLabelPack("BlessTimeTracker");
   const text = $derived<BlessTimeTrackerLabels>({
     task: "What are you working on?",
@@ -62,7 +69,8 @@
     remove: (t: string) => `Delete ${t}`,
     total: "Total",
     untitled: "No task name",
-    duration: (h: number, m: number) => (h ? `${h} h ${String(m).padStart(2, "0")} min` : `${m} min`),
+    duration: (h: number, m: number) =>
+      h ? `${h} h ${String(m).padStart(2, "0")} min` : `${m} min`,
     ...(pack() as Partial<BlessTimeTrackerLabels>),
     ...labels,
   });
@@ -157,8 +165,15 @@
   });
 </script>
 
-<div class={["bless-timetrack", className].filter(Boolean).join(" ")} {...rest}>
-  <form class={["bless-timetrack__bar", running ? "is-on" : ""].filter(Boolean).join(" ")} onsubmit={toggle}>
+<div
+  class={["bless-timetrack", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
+  <form
+    class={["bless-timetrack__bar", running ? "is-on" : ""].filter(Boolean).join(" ")}
+    onsubmit={toggle}
+  >
     <input
       value={running ? running.task : task}
       oninput={(e) => {

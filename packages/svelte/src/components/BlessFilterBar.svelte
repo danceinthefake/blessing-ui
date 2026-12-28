@@ -1,9 +1,14 @@
 <script module lang="ts">
-  import type { BlessQueryField, BlessQueryOp, BlessQueryRule } from "@blessing-ui/core/helpers/query";
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  import type {
+    BlessQueryField,
+    BlessQueryOp,
+    BlessQueryRule,
+  } from "@blessing-ui/core/helpers/query";
 
   export type { BlessQueryField, BlessQueryOp, BlessQueryRule };
 
-  export interface BlessFilterBarProps {
+  export interface BlessFilterBarProps extends BlessExpressionOptions {
     fields: BlessQueryField[];
     disabled?: boolean;
     rules?: BlessQueryRule[];
@@ -14,6 +19,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { noValue, opKey, opsFor } from "@blessing-ui/core/helpers/query";
@@ -25,6 +32,8 @@
   import "@blessing-ui/core/styles/components/BlessFilterBar.css";
 
   let {
+    expression,
+    expressionMotion,
     fields,
     disabled = false,
     rules = $bindable<BlessQueryRule[]>([]),
@@ -32,6 +41,8 @@
     class: className = "",
     ...rest
   }: BlessFilterBarProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessFilterBar");
   const text = $derived({
@@ -96,6 +107,7 @@
   role="group"
   aria-label={text.label}
   {...rest}
+  {...expressionFrame()}
 >
   {#if rules.length}
     <ul role="list" class="bless-filterbar__list">

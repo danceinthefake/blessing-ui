@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessPaywallPlan {
@@ -18,7 +19,7 @@
     plans: string;
   }
 
-  export interface BlessPaywallProps {
+  export interface BlessPaywallProps extends BlessExpressionOptions {
     plans: BlessPaywallPlan[];
     /** the id of the plan that is picked at first */
     pick?: string;
@@ -33,12 +34,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessPaywall.css";
 
   let {
+    expression,
+    expressionMotion,
     plans,
     pick,
     signInHref,
@@ -48,6 +53,8 @@
     class: className = "",
     ...rest
   }: BlessPaywallProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPaywall");
   const text = $derived<BlessPaywallLabels>({
@@ -62,9 +69,7 @@
 
   const uid = $props.id();
   let picked = $state<string | undefined>(undefined);
-  const firstPlan = $derived(
-    plans.some((p) => p.id === pick) ? pick! : (plans[0]?.id ?? ""),
-  );
+  const firstPlan = $derived(plans.some((p) => p.id === pick) ? pick! : (plans[0]?.id ?? ""));
   // plans that load late, or change, keep a plan that is in the list
   const chosen = $derived(
     picked !== undefined && plans.some((p) => p.id === picked) ? picked : firstPlan,
@@ -76,7 +81,11 @@
   }
 </script>
 
-<div class={["bless-paywall", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-paywall", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if children}
     <div class="bless-paywall__preview">
       {@render children()}

@@ -1,10 +1,11 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCalendarLabels {
     prev: string;
     next: string;
   }
 
-  export interface BlessCalendarProps {
+  export interface BlessCalendarProps extends BlessExpressionOptions {
     value?: string | [string, string];
     /** range mode: value is [start, end] */
     range?: boolean;
@@ -24,6 +25,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { addDays, addMonths, fromISO, isoToday, toISO } from "@blessing-ui/core/utils/date";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
@@ -32,6 +35,8 @@
   import "@blessing-ui/core/styles/components/BlessCalendar.css";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable<string | [string, string] | undefined>(undefined),
     range = false,
     min,
@@ -45,6 +50,8 @@
     onchange,
     ...rest
   }: BlessCalendarProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCalendar");
   const text = $derived<BlessCalendarLabels>({
@@ -216,6 +223,7 @@
   role="group"
   aria-label={ready ? fmtMonth : undefined}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-calendar__head">
     <button

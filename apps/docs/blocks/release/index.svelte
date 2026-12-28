@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAspectRatio,
     BlessBadge,
@@ -8,6 +9,9 @@
     BlessSection,
     BlessText,
   } from "blessing-ui";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   type Release = {
     id: string;

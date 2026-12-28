@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessHighlightProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessHighlightProps extends BlessExpressionOptions {
     text: string;
     /** a search: its words are marked; or a list of terms, each marked as written */
     query?: string | string[];
@@ -9,10 +10,21 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { highlightRanges } from "@blessing-ui/core/helpers/highlight";
   import "@blessing-ui/core/styles/components/BlessHighlight.css";
 
-  let { text, query, class: className = "", ...rest }: BlessHighlightProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    text,
+    query,
+    class: className = "",
+    ...rest
+  }: BlessHighlightProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   const parts = $derived.by(() => {
     const terms = Array.isArray(query) ? query : (query ?? "").split(/\s+/);
@@ -28,7 +40,12 @@
   });
 </script>
 
-<span class={["bless-highlight", className].filter(Boolean).join(" ")} {...rest}
-  >{#each parts as p, i (i)}{#if p.mark}<mark class="bless-highlight__mark">{p.text}</mark
-      >{:else}{p.text}{/if}{/each}</span
+<span
+  class={["bless-highlight", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
 >
+  {#each parts as p, i (i)}{#if p.mark}<mark class="bless-highlight__mark">
+        {p.text}
+      </mark>{:else}{p.text}{/if}{/each}
+</span>

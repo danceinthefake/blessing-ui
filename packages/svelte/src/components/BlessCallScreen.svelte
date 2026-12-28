@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessCallPerson {
@@ -22,7 +23,7 @@
     controls: string;
   }
 
-  export interface BlessCallScreenProps {
+  export interface BlessCallScreenProps extends BlessExpressionOptions {
     people: BlessCallPerson[];
     /** the time in the call, as text, for example "12:04" */
     elapsed?: string;
@@ -38,11 +39,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessCallScreen.css";
 
   let {
+    expression,
+    expressionMotion,
     people,
     elapsed,
     muted = $bindable(false),
@@ -54,6 +59,8 @@
     video,
     ...rest
   }: BlessCallScreenProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCallScreen");
   const text = $derived<BlessCallScreenLabels>({
@@ -72,7 +79,12 @@
   const cols = $derived(people.length > 4 ? 3 : people.length > 1 ? 2 : 1);
 </script>
 
-<section class={["bless-call", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-call", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <ul class="bless-call__grid" style={`--_cols: ${cols}`}>
     {#each people as p (p.id)}
       <li class={["bless-call__tile", p.speaking ? "is-speaking" : ""].filter(Boolean).join(" ")}>
@@ -84,7 +96,11 @@
           {/if}
         </div>
         <span class="bless-call__name">
-          {p.name}{#if p.muted}<span class="bless-call__state">, {text.muted}</span>{/if}{#if p.speaking}<span class="bless-call__state">, {text.speaking}</span>{/if}
+          {p.name}{#if p.muted}<span class="bless-call__state">
+              , {text.muted}
+            </span>{/if}{#if p.speaking}<span class="bless-call__state">
+              , {text.speaking}
+            </span>{/if}
         </span>
       </li>
     {/each}
@@ -93,15 +109,30 @@
     {#if elapsed}
       <span class="bless-call__time">{elapsed}</span>
     {/if}
-    <button type="button" class="bless-call__btn" aria-pressed={muted} onclick={() => (muted = !muted)}>
+    <button
+      type="button"
+      class="bless-call__btn"
+      aria-pressed={muted}
+      onclick={() => (muted = !muted)}
+    >
       <span aria-hidden="true">{muted ? "✕" : "🎤︎"}</span>
       {text.mute}
     </button>
-    <button type="button" class="bless-call__btn" aria-pressed={camera} onclick={() => (camera = !camera)}>
+    <button
+      type="button"
+      class="bless-call__btn"
+      aria-pressed={camera}
+      onclick={() => (camera = !camera)}
+    >
       <span aria-hidden="true">{camera ? "📷︎" : "⊘"}</span>
       {text.camera}
     </button>
-    <button type="button" class="bless-call__btn" aria-pressed={sharing} onclick={() => (sharing = !sharing)}>
+    <button
+      type="button"
+      class="bless-call__btn"
+      aria-pressed={sharing}
+      onclick={() => (sharing = !sharing)}
+    >
       <span aria-hidden="true">⇪</span>
       {text.share}
     </button>

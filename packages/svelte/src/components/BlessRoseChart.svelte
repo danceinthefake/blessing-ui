@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessRoseItem {
     label: string;
     value: number;
@@ -10,7 +11,7 @@
     value: string;
   }
 
-  export interface BlessRoseChartProps {
+  export interface BlessRoseChartProps extends BlessExpressionOptions {
     /** one wedge for each item, clockwise from the top */
     data: BlessRoseItem[];
     color?: string;
@@ -27,6 +28,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -37,6 +40,8 @@
   const RINGS = [0.25, 0.5, 0.75, 1];
 
   let {
+    expression,
+    expressionMotion,
     data,
     color = "chart-1",
     size = 300,
@@ -47,6 +52,9 @@
     style = "",
     ...rest
   }: BlessRoseChartProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessRoseChart");
   const text = $derived<BlessRoseChartLabels>({
@@ -94,6 +102,8 @@
   class={["bless-rose", className].filter(Boolean).join(" ")}
   style={mergedStyle}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <svg viewBox="0 0 300 300" class="bless-rose__svg" aria-hidden="true">
     {#each RINGS as f (f)}

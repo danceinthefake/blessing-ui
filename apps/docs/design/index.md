@@ -4,24 +4,51 @@ title: Design language
 
 <Eyecatch kicker="Volume 04 · design" title="Design language" num="04" :level="1" accent />
 
-Blessing UI takes the six philosophical threads of _Saenai Heroine no Sodatekata_ as its design rules. At rest a control is calm and upright. Attention lifts it softly; a choice fills it with color; tags and nameplates carry the −10° lean; a group fuses with its neighbors. Here the threads are abstract principles. They are not tied to any character, palette, or color. The [story](./story) tells where the look came from. The [brand](./brand) shows how it is drawn.
+Blessing UI draws on six threads we see in _Saenai Heroine no Sodatekata_ (_Saekano_). Each thread runs through several lives in the story. All six carry across every theme and color palette. The [story](./story) traces that inspiration. The [brand](./brand) shows how we express it visually.
 
 ## The six threads
 
-The series is built on six ideas. Several characters live out each idea, and no single character owns it:
+### 1. Art and love
 
-| Thread                                 | The idea in the series                                                                                                 |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Art and love                           | Some callings ask you to leave the people who made you. The series refuses to call that only betrayal or only courage. |
-| Archetype and authenticity             | A genre is a wardrobe of costumes. Being real is refusing to wear one, and being seen accurately by someone who looks. |
-| Possibility and commitment             | A harem story lives on open doors. Growing up means finally closing them, and accepting the loss.                      |
-| Consumer becoming creator              | To love a story is to receive it. To make one is to answer for it. Passion has to become craft.                        |
-| Pride and belonging                    | Pride is armor, and armor keeps friends out. Belonging asks what we set down, and whether it was ever really us.       |
-| Talent and the fear of being surpassed | Talent lifts the one who carries it and unsettles everyone beside it. A pupil repays a teacher by surpassing them.     |
+We can fall in love with someone’s work before we know the person who made it. To be treasured as an artist can leave us wondering whether we are loved as a person. Sometimes the very calling that brought us close asks one of us to leave.
+
+### 2. Archetype and authenticity
+
+Sometimes we recognize the heroine before we recognize the girl in front of us. She may refuse the part, rewrite it or want it fiercely. Seeing her clearly means letting her answer change what we thought the story was about.
+
+### 3. Possibility and commitment
+
+While every ending is possible, each of us can imagine a place in the last scene. Choosing one future costs us others, including some we imagined together. After the choice comes a quieter question. What can we still be to each other?
+
+### 4. Consumer becoming creator
+
+Sometimes a story stays with us until we want to answer it with one of our own. Craft begins when we imagine the experience of the next reader or player. Creation becomes a shared responsibility when someone else counts on us to make their part possible.
+
+### 5. Belonging and voice
+
+We learn what to hide from what it has cost us to be seen. To belong is to have room for what we keep to ourselves and a voice in what we share. Even when someone steps in to help, the part of our life they hold in their hands is still ours.
+
+### 6. Comparison and self-worth
+
+Someone else’s gift can show us what is possible and make us wonder what we have left to offer. We may envy the very person we want to learn from. Sometimes we discover what we can give by helping that person go further.
+
+## How we design an interaction
+
+A writer saves a draft. The reply to the editor fails. What must the writer know before trying again?
+
+Blessing UI uses one design language. We ask three questions for every component, block, and documentation example.
+
+- **Manuscript** asks what the person must understand. The draft is safe.
+- **Threshold** asks what the person can decide. “Retry reply” sends only the reply.
+- **Exchange** asks what response the person needs. The writer needs to know whether the editor received the decision.
+
+The purpose determines which principle leads. Threshold leads when a dialog asks for permission. Exchange leads when it reports a failure. Manuscript keeps the work visible throughout.
+
+We apply the same questions to Continuity, Composition, Dialogue, and Narration. Each [Expression](./brand) can present the moment differently. The choice and its consequences stay the same. The library team selects the emphasis during design. Applications need no extra setting.
 
 ## The rules
 
-Each thread becomes one rule that a component shows: a behavior, a shape, or a limit on what the library will do.
+Here’s how the current library puts these ideas into practice. A control lifts softly under your pointer. A choice fills it with color. Tags and nameplates carry the −10° lean, and groups share an outline.
 
 | Thread                                 | Rule                    | In the library                                                                                                                                                                                                                                                                                                                                                                              |
 | -------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -29,8 +56,8 @@ Each thread becomes one rule that a component shows: a behavior, a shape, or a l
 | Archetype and authenticity             | **Lean on attention**   | Pill controls stand upright at rest and respond with an AA-safe tone shift and soft lift (`--bless-hover-lift`) on hover without distorting their shape. The signature −10° lean (`--bless-lean`, mirrored in RTL) stays strictly on rectangular app tags, eyecatches, speaker nameplates, and grouped plates so it stays legible and distinctive. The focus ring stays, so motion is never the only signal. |
 | Possibility and commitment             | **Color means chosen**  | Idle things are ink and outline. A chosen thing (selected, active, open, pressed, or done) fills with the accent. Hover never adds color. The focus ring and links keep the accent, so they stay findable. The place of the color on a screen tells you what the person decided.                                                                                                            |
 | Consumer becoming creator              | **Write on the page**   | A field is a line you write on, not a box to fill in. The accent line grows under it while you write. Reading turns into writing in place, so use [Inplace](/components/inplace) instead of a separate edit form.                                                                                                                                                                           |
-| Pride and belonging                    | **Fuse when grouped**   | Things that belong together share one plate. A ButtonGroup is one outline and leans as one. An InputGroup is one field. A ToggleGroup is one plate too. A chosen date range is one band. Each part alone keeps its own edge.                                                                                                                                                                |
-| Talent and the fear of being surpassed | **Overflow, once**      | Growth shows as outgrowing a frame. The watermark and the hanging headline spill past their section, and a finished Progress bar runs past its track. At most one thing overflows per screen. If more things overflow, none of them means anything.                                                                                                                                         |
+| Belonging and voice                    | **Fuse when grouped**   | Things that belong together share one plate. A ButtonGroup is one outline and leans as one. An InputGroup is one field. A ToggleGroup is one plate too. A chosen date range is one band. Each part alone keeps its own edge.                                                                                                                                                                |
+| Comparison and self-worth              | **Overflow, once**      | Growth shows as outgrowing a frame. The watermark and the hanging headline spill past their section, and a finished Progress bar runs past its track. At most one thing overflows per screen. If more things overflow, none of them means anything.                                                                                                                                         |
 
 <Demo title="Try them — hover, press, choose, write, finish">
   <DesignRules />
@@ -43,7 +70,7 @@ Each thread becomes one rule that a component shows: a behavior, a shape, or a l
 
 ## Weighting
 
-The threads are not equal. The title of the series is about raising a heroine who fits no type. This puts authenticity and creation at its center. Commitment drives its ending.
+The current library gives the rules different priorities. Care takes precedence when rules conflict.
 
 | Level                       | Rule                                   | Role                                                                                                                          |
 | --------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -54,7 +81,7 @@ The threads are not equal. The title of the series is about raising a heroine wh
 
 ## Buttons
 
-Color means chosen applies to the main button too. A main button at rest is an option that the page offers. It is not a choice that the person made. If you color it, you choose for the person. A colorful call-to-action is the kind of stock costume that the authenticity thread refuses.
+Color means chosen applies to the main button too. A main button at rest is an option that the page offers. It is not a choice that the person made. If you color it, you choose for the person.
 
 | Button    | At rest              | Hover (≥ 4.5:1 AA)         | Focus              | Pressed           |
 | --------- | -------------------- | -------------------------- | ------------------ | ----------------- |

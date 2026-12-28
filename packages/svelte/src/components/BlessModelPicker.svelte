@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessModel {
@@ -18,7 +19,7 @@
     cost: (level: number) => string;
   }
 
-  export interface BlessModelPickerProps {
+  export interface BlessModelPickerProps extends BlessExpressionOptions {
     models: BlessModel[];
     value?: string;
     labels?: Partial<BlessModelPickerLabels>;
@@ -37,6 +38,8 @@
   import "@blessing-ui/core/styles/components/BlessModelPicker.css";
 
   let {
+    expression,
+    expressionMotion,
     models,
     value = $bindable<string | undefined>(),
     labels,
@@ -59,7 +62,9 @@
   let panel = $state<HTMLElement | undefined>();
 
   const current = $derived(models.find((m) => m.id === value));
-  const options = $derived(models.map((m) => ({ value: m.id, label: m.name, disabled: m.disabled })));
+  const options = $derived(
+    models.map((m) => ({ value: m.id, label: m.name, disabled: m.disabled })),
+  );
 
   function byId(id: string) {
     return models.find((m) => m.id === id)!;
@@ -86,6 +91,8 @@
   title={text.choose}
   class={["bless-modelpick__panel", className].filter(Boolean).join(" ")}
   {...rest}
+  {expression}
+  {expressionMotion}
 >
   {#snippet trigger()}
     <button type="button" class="bless-modelpick" aria-expanded={open}>
@@ -97,7 +104,12 @@
     </button>
   {/snippet}
   <div bind:this={panel}>
-    <BlessListbox bind:value {options} label={text.choose} onchange={(v) => pick(v as string | undefined)}>
+    <BlessListbox
+      bind:value
+      {options}
+      label={text.choose}
+      onchange={(v) => pick(v as string | undefined)}
+    >
       {#snippet children({ option })}
         <span class="bless-modelpick__option">
           <span class="bless-modelpick__head">

@@ -1,7 +1,10 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessTabPanelsProps<T extends string | number = string | number> {
+  export interface BlessTabPanelsProps<
+    T extends string | number = string | number,
+  > extends BlessExpressionOptions {
     panels: T[];
     value: T;
     swipeable?: boolean;
@@ -14,12 +17,16 @@
 </script>
 
 <script lang="ts" generics="T extends string | number">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { fly } from "svelte/transition";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { usePan } from "../runes/useGesture.svelte";
   import "@blessing-ui/core/styles/components/BlessTabPanels.css";
 
   let {
+    expression,
+    expressionMotion,
     panels,
     value = $bindable<T>(),
     swipeable = true,
@@ -29,6 +36,8 @@
     children,
     ...rest
   }: BlessTabPanelsProps<T> = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   let root = $state<HTMLElement | undefined>();
   let drag = $state(0);
@@ -86,6 +95,7 @@
   class={["bless-tabpanels", `bless-tabpanels--${dir}`, className].filter(Boolean).join(" ")}
   style:--_x={`${drag}px`}
   {...rest}
+  {...expressionFrame()}
 >
   {#key String(value)}
     <div

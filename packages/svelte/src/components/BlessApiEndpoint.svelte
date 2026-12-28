@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessApiParam {
     name: string;
     in: "path" | "query" | "header" | "body";
@@ -24,7 +25,7 @@
     responses: string;
   }
 
-  export interface BlessApiEndpointProps {
+  export interface BlessApiEndpointProps extends BlessExpressionOptions {
     method: string;
     /** with path parameters in braces, for example /orders/{id} */
     path: string;
@@ -42,12 +43,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessCodeBlock from "./BlessCodeBlock.svelte";
   import BlessTabs from "./BlessTabs.svelte";
   import "@blessing-ui/core/styles/components/BlessApiEndpoint.css";
 
   let {
+    expression,
+    expressionMotion,
     method,
     path,
     summary,
@@ -60,6 +65,8 @@
     class: className = "",
     ...rest
   }: BlessApiEndpointProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessApiEndpoint");
   const text = $derived<BlessApiEndpointLabels>({
@@ -82,7 +89,9 @@
       .filter(Boolean)
       .map((p) => ({ p, param: p.startsWith("{") })),
   );
-  const tabs = $derived((responses ?? []).map((r) => ({ value: String(r.status), label: String(r.status) })));
+  const tabs = $derived(
+    (responses ?? []).map((r) => ({ value: String(r.status), label: String(r.status) })),
+  );
   let tab = $state("");
 
   $effect(() => {
@@ -90,7 +99,12 @@
   });
 </script>
 
-<section class={["bless-api", className].filter(Boolean).join(" ")} aria-label={`${m} ${path}`} {...rest}>
+<section
+  class={["bless-api", className].filter(Boolean).join(" ")}
+  aria-label={`${m} ${path}`}
+  {...rest}
+  {...expressionFrame()}
+>
   <header class="bless-api__head">
     <span class={["bless-api__method", `is-${m.toLowerCase()}`].join(" ")}>{m}</span>
     <h3 class="bless-api__path">
@@ -126,7 +140,11 @@
           {#each params as p (`${p.in}:${p.name}`)}
             <tr>
               <th scope="row">
-                <code>{p.name}</code><span class={["bless-api__need", p.required ? "is-required" : ""].filter(Boolean).join(" ")}>
+                <code>{p.name}</code><span
+                  class={["bless-api__need", p.required ? "is-required" : ""]
+                    .filter(Boolean)
+                    .join(" ")}
+                >
                   {p.required ? text.required : text.optional}
                 </span>
                 {#if p.description}

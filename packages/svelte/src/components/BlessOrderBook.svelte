@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessBookLevel {
     price: number;
     size: number;
@@ -30,7 +31,7 @@
     spread: (value: string, percent: string) => string;
   }
 
-  export interface BlessOrderBookProps {
+  export interface BlessOrderBookProps extends BlessExpressionOptions {
     bids: BlessBookLevel[];
     asks: BlessBookLevel[];
     depth?: number;
@@ -43,11 +44,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessOrderBook.css";
 
   let {
+    expression,
+    expressionMotion,
     bids,
     asks,
     depth = 8,
@@ -57,6 +62,8 @@
     class: className = "",
     ...rest
   }: BlessOrderBookProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessOrderBook");
   const text = $derived<BlessOrderBookLabels>({
@@ -72,9 +79,7 @@
   });
 
   const book = $derived(bookSides(bids, asks, depth));
-  const max = $derived(
-    Math.max(book.bids.at(-1)?.total ?? 0, book.asks.at(-1)?.total ?? 0, 1),
-  );
+  const max = $derived(Math.max(book.bids.at(-1)?.total ?? 0, book.asks.at(-1)?.total ?? 0, 1));
   const num = $derived(
     new Intl.NumberFormat(locale, {
       minimumFractionDigits: precision,
@@ -89,7 +94,12 @@
   const bar = (total: number) => `${(total / max) * 100}%`;
 </script>
 
-<table class={["bless-book", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<table
+  class={["bless-book", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <thead>
     <tr>
       <th scope="col"><span class="bless-sr">{text.ask} / {text.bid}</span></th>
@@ -109,7 +119,9 @@
     {/each}
     {#if book.spread !== undefined && book.mid}
       <tr class="bless-book__spread">
-        <td colspan="4">{text.spread(num.format(book.spread), pct.format(book.spread / book.mid))}</td>
+        <td colspan="4">
+          {text.spread(num.format(book.spread), pct.format(book.spread / book.mid))}
+        </td>
       </tr>
     {/if}
     {#each book.bids as r (`b${r.price}`)}

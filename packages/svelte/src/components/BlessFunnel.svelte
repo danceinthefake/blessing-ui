@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessFunnelStage } from "@blessing-ui/core/helpers/funnel";
 
   export type { BlessFunnelStage } from "@blessing-ui/core/helpers/funnel";
@@ -8,7 +9,7 @@
     ofFirst: (n: string) => string;
   }
 
-  export interface BlessFunnelProps {
+  export interface BlessFunnelProps extends BlessExpressionOptions {
     /** the stages from widest to narrowest, for example visits, sign-ups, purchases */
     stages: BlessFunnelStage[];
     /** text for one value, for example `(v) => v.toLocaleString()` */
@@ -26,11 +27,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { funnelRows } from "@blessing-ui/core/helpers/funnel";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessFunnel.css";
 
   let {
+    expression,
+    expressionMotion,
     stages,
     format,
     color = "chart-1",
@@ -41,6 +46,9 @@
     ...rest
   }: BlessFunnelProps = $props();
 
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
+
   const pack = useLabelPack("BlessFunnel");
   const fmt = (v: number) => (format ?? String)(v);
   const text = $derived<BlessFunnelLabels>({
@@ -50,9 +58,7 @@
     ...labels,
   });
   const rows = $derived(funnelRows(stages));
-  const colour = $derived(
-    /^[a-z0-9-]+$/i.test(color) ? `var(--bless-color-${color})` : color,
-  );
+  const colour = $derived(/^[a-z0-9-]+$/i.test(color) ? `var(--bless-color-${color})` : color);
   const mergedStyle = $derived(style ? `--_c:${colour};${style}` : `--_c:${colour}`);
 </script>
 
@@ -61,13 +67,15 @@
   aria-label={label}
   style={mergedStyle}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   {#each rows as r, i (i)}
     <li class="bless-funnel__row">
       <span class="bless-funnel__label">{r.label}</span>
-      <span class="bless-funnel__track" aria-hidden="true"
-        ><span class="bless-funnel__bar" style:inline-size={`${r.width}%`}></span></span
-      >
+      <span class="bless-funnel__track" aria-hidden="true">
+        <span class="bless-funnel__bar" style:inline-size={`${r.width}%`}></span>
+      </span>
       <span class="bless-funnel__value">{fmt(r.value)}</span>
       <span class="bless-funnel__rate">
         {r.ofPrev === null ? text.ofFirst("100") : text.ofPrev(String(r.ofPrev))}

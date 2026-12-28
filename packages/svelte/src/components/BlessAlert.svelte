@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessAlertLabels {
     close: string;
   }
 
-  export interface BlessAlertProps {
+  export interface BlessAlertProps extends BlessExpressionOptions {
     title?: string | Snippet;
     color?: "text" | "accent" | "danger" | "warning" | "success" | "info";
     /** assertive (role=alert) vs polite (role=status) */
@@ -22,11 +23,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
   import "@blessing-ui/core/styles/components/BlessAlert.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     color = "text",
     live = "status",
@@ -39,6 +43,9 @@
     children,
     ...rest
   }: BlessAlertProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   let root = $state<HTMLElement>();
 
@@ -65,6 +72,7 @@
     class={["bless-alert", `bless-alert--${color}`, className].filter(Boolean).join(" ")}
     role={live === "none" ? undefined : live}
     {...rest}
+    {...appearance}
   >
     {#if icon}
       <span class="bless-alert__icon">{@render icon()}</span>

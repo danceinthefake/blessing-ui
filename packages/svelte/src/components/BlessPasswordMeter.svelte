@@ -1,10 +1,11 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPasswordRule {
     label: string;
     test: (v: string) => boolean;
   }
 
-  export interface BlessPasswordMeterProps {
+  export interface BlessPasswordMeterProps extends BlessExpressionOptions {
     value: string;
     /** each passing rule adds one step; default: 8+ chars, lower+upper, digit, symbol */
     rules?: BlessPasswordRule[];
@@ -19,6 +20,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessPasswordMeter.css";
 
@@ -34,6 +37,8 @@
   const DEFAULT_RULE_STATE: [string, string] = ["met", "not met"];
 
   let {
+    expression,
+    expressionMotion,
     value,
     rules = DEFAULT_RULES,
     labels = DEFAULT_LABELS,
@@ -42,6 +47,8 @@
     class: className = "",
     ...rest
   }: BlessPasswordMeterProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const passed = $derived(rules.map((r) => r.test(value)));
   const score = $derived(passed.filter(Boolean).length);
@@ -54,6 +61,7 @@
   class={["bless-pwmeter", className].filter(Boolean).join(" ")}
   data-score={score}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-pwmeter__head">
     <meter

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessLyricLine {
     /** when the line starts, in seconds */
     time: number;
@@ -10,7 +11,7 @@
     seek: (time: string) => string;
   }
 
-  export interface BlessLyricsProps {
+  export interface BlessLyricsProps extends BlessExpressionOptions {
     lines: BlessLyricLine[];
     /** the place of the song now, in seconds */
     position: number;
@@ -22,11 +23,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessLyrics.css";
 
   let {
+    expression,
+    expressionMotion,
     lines,
     position,
     labels,
@@ -34,6 +39,8 @@
     onseek,
     ...rest
   }: BlessLyricsProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessLyrics");
   const text = $derived<BlessLyricsLabels>({
@@ -89,6 +96,7 @@
   aria-label={text.title}
   tabindex={0}
   {...rest}
+  {...expressionFrame()}
 >
   <ol class="bless-lyrics__list" role="list">
     {#each lines as l, i (i)}

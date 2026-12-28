@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessLesson {
     id: string;
     title: string;
@@ -14,7 +15,7 @@
     progress: (done: number, total: number) => string;
   }
 
-  export interface BlessLessonPathProps {
+  export interface BlessLessonPathProps extends BlessExpressionOptions {
     lessons: BlessLesson[];
     labels?: Partial<BlessLessonPathLabels>;
     class?: string;
@@ -24,11 +25,23 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessLessonPath.css";
 
-  let { lessons, labels, class: className = "", onselect, ...rest }: BlessLessonPathProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    lessons,
+    labels,
+    class: className = "",
+    onselect,
+    ...rest
+  }: BlessLessonPathProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessLessonPath");
   const text = $derived<BlessLessonPathLabels>({
@@ -53,7 +66,12 @@
   }
 </script>
 
-<nav class={["bless-path", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<nav
+  class={["bless-path", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <p class="bless-path__progress">{text.progress(doneCount, lessons.length)}</p>
   <ol class="bless-stagger bless-path__list">
     {#each lessons as l, i (l.id)}

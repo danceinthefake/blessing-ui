@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessTab {
@@ -7,7 +8,7 @@
     disabled?: boolean;
   }
 
-  export interface BlessTabsProps {
+  export interface BlessTabsProps extends BlessExpressionOptions {
     tabs: BlessTab[];
     value?: string;
     activation?: "automatic" | "manual";
@@ -21,11 +22,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/navigation-expressions.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import BlessSkew from "./BlessSkew.svelte";
   import "@blessing-ui/core/styles/components/BlessTabs.css";
 
   let {
+    expression,
+    expressionMotion,
     tabs,
     value = $bindable(""),
     activation = "automatic",
@@ -37,11 +42,12 @@
     ...rest
   }: BlessTabsProps = $props();
 
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
+
   const uid = $props.id();
   const enabled = $derived(tabs.filter((t) => !t.disabled));
-  const current = $derived(
-    tabs.some((t) => t.value === value) ? value : (enabled[0]?.value ?? ""),
-  );
+  const current = $derived(tabs.some((t) => t.value === value) ? value : (enabled[0]?.value ?? ""));
   let focused = $state<string | undefined>();
   let listEl = $state<HTMLElement | undefined>();
 
@@ -69,9 +75,15 @@
   }
 </script>
 
-<div class={["bless-tabs", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-tabs", className].filter(Boolean).join(" ")} {...rest} {...appearance}>
   <!-- svelte-ignore a11y_interactive_supports_focus (focus moves between the tabs, not to the tab list) -->
-  <div class="bless-tabs__list" role="tablist" aria-label={label} bind:this={listEl} onkeydown={onKey}>
+  <div
+    class="bless-tabs__list"
+    role="tablist"
+    aria-label={label}
+    bind:this={listEl}
+    onkeydown={onKey}
+  >
     {#each tabs as t (t.value)}
       <BlessSkew
         as="button"

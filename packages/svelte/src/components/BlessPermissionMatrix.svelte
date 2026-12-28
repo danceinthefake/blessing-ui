@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { CheckMatrix } from "@blessing-ui/core/utils/checkMatrix";
 
   export type { CheckMatrix };
@@ -25,7 +26,7 @@
     locked: string;
   }
 
-  export interface BlessPermissionMatrixProps {
+  export interface BlessPermissionMatrixProps extends BlessExpressionOptions {
     roles: BlessRole[];
     permissions: BlessPermission[];
     /** the permissions of each role, by role key */
@@ -40,12 +41,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { isOn, setCell } from "@blessing-ui/core/utils/checkMatrix";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessPermissionMatrix.css";
 
   let {
+    expression,
+    expressionMotion,
     roles,
     permissions,
     value = $bindable<CheckMatrix>({}),
@@ -55,6 +60,8 @@
     onchange,
     ...rest
   }: BlessPermissionMatrixProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPermissionMatrix");
   const text = $derived<BlessPermissionMatrixLabels>({
@@ -95,7 +102,7 @@
   }
 </script>
 
-<div class={["bless-perms", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-perms", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <table class="bless-perms__table">
     <caption class="bless-sr">
       {label ?? text.title}
@@ -104,7 +111,10 @@
       <tr>
         <th scope="col" class="bless-perms__name">{text.permission}</th>
         {#each roles as r (r.key)}
-          <th scope="col" class={["bless-perms__role", r.locked ? "is-locked" : ""].filter(Boolean).join(" ")}>
+          <th
+            scope="col"
+            class={["bless-perms__role", r.locked ? "is-locked" : ""].filter(Boolean).join(" ")}
+          >
             <span>{r.label}</span>
             <input
               type="checkbox"
@@ -129,7 +139,9 @@
         <tr>
           <th scope="row" class="bless-perms__name">{p.label}</th>
           {#each roles as r (r.key)}
-            <td class={["bless-perms__cell", r.locked ? "is-locked" : ""].filter(Boolean).join(" ")}>
+            <td
+              class={["bless-perms__cell", r.locked ? "is-locked" : ""].filter(Boolean).join(" ")}
+            >
               <input
                 type="checkbox"
                 class="bless-perms__check"

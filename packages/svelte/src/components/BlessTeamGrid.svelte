@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessTeamMember {
     name: string;
     role: string;
@@ -7,7 +8,7 @@
     links?: { label: string; href: string }[];
   }
 
-  export interface BlessTeamGridProps {
+  export interface BlessTeamGridProps extends BlessExpressionOptions {
     people: BlessTeamMember[];
     labels?: Partial<{ of: (name: string) => string }>;
     class?: string;
@@ -16,12 +17,23 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessTeamGrid.css";
   import "@blessing-ui/core/styles/sr.css";
 
-  let { people, labels, class: className = "", ...rest }: BlessTeamGridProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    people,
+    labels,
+    class: className = "",
+    ...rest
+  }: BlessTeamGridProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTeamGrid");
   const text = $derived({
@@ -31,7 +43,12 @@
   });
 </script>
 
-<ul class={["bless-stagger", "bless-team", className].filter(Boolean).join(" ")} role="list" {...rest}>
+<ul
+  class={["bless-stagger", "bless-team", className].filter(Boolean).join(" ")}
+  role="list"
+  {...rest}
+  {...expressionFrame()}
+>
   {#each people as p (p.name)}
     <li class="bless-team__person">
       {#if p.photo}

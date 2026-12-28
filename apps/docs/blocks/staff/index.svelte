@@ -1,5 +1,9 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { BlessSection, BlessSeparator, BlessSkew, BlessText } from "blessing-ui";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const staff = [
     ["原作", "丸戸史明（富士見ファンタジア文庫刊）"],

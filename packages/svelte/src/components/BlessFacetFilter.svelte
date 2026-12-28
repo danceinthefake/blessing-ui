@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessFacet {
     id: string;
     label: string;
@@ -14,7 +15,7 @@
     clearAll: (count: number) => string;
   }
 
-  export interface BlessFacetFilterProps {
+  export interface BlessFacetFilterProps extends BlessExpressionOptions {
     facets: BlessFacet[];
     /** the chosen values of each facet, by facet id */
     value?: Record<string, string[]>;
@@ -33,10 +34,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessFacetFilter.css";
 
   let {
+    expression,
+    expressionMotion,
     facets,
     value = $bindable<Record<string, string[]>>({}),
     price = $bindable<[number | undefined, number | undefined]>([undefined, undefined]),
@@ -49,6 +54,8 @@
     onpricechange,
     ...rest
   }: BlessFacetFilterProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessFacetFilter");
   const text = $derived<BlessFacetFilterLabels>({
@@ -113,6 +120,7 @@
   role="group"
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-facets__top">
     <strong>{text.title}</strong>

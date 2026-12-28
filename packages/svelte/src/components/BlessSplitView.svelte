@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessSplitViewLabels {
     back: string;
   }
 
-  export interface BlessSplitViewProps {
+  export interface BlessSplitViewProps extends BlessExpressionOptions {
     breakpoint?: number;
     min?: number;
     max?: number;
@@ -26,6 +27,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick, untrack } from "svelte";
   import { readStore, writeStore } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -33,6 +36,8 @@
   import "@blessing-ui/core/styles/components/BlessSplitView.css";
 
   let {
+    expression,
+    expressionMotion,
     breakpoint = 560,
     min = 20,
     max = 60,
@@ -47,6 +52,8 @@
     detailPane: detailSnippet,
     ...rest
   }: BlessSplitViewProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSplitView");
   const text = $derived<BlessSplitViewLabels>({
@@ -114,7 +121,12 @@
   const openDetail = () => (detail = true);
 </script>
 
-<div bind:this={root} class={["bless-split", narrow ? "bless-split--stacked" : "", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  bind:this={root}
+  class={["bless-split", narrow ? "bless-split--stacked" : "", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if narrow}
     {#if !detail}
       <div bind:this={masterEl} class="bless-split__pane" tabindex="-1">

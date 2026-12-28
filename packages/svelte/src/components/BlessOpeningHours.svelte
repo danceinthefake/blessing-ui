@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessShift {
     open: string;
     close: string;
@@ -15,7 +16,7 @@
     today: string;
   }
 
-  export interface BlessOpeningHoursProps {
+  export interface BlessOpeningHoursProps extends BlessExpressionOptions {
     hours: BlessWeekHours;
     timeZone?: string;
     locale?: string;
@@ -44,7 +45,9 @@
       for (const shift of [0, -W])
         if (now >= s.start + shift && now < s.end + shift)
           return { open: true as const, closes: (s.end + shift) % 1440 };
-    const next = spans.map((s) => (s.start - now + W) % W).reduce((a, b) => Math.min(a, b), Infinity);
+    const next = spans
+      .map((s) => (s.start - now + W) % W)
+      .reduce((a, b) => Math.min(a, b), Infinity);
     if (next === Infinity) return { open: false as const };
     const at = (now + next) % W;
     return { open: false as const, opensDay: Math.floor(at / 1440), opens: at % 1440 };
@@ -52,10 +55,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessOpeningHours.css";
 
   let {
+    expression,
+    expressionMotion,
     hours,
     timeZone,
     locale = "en",
@@ -64,6 +71,8 @@
     class: className = "",
     ...rest
   }: BlessOpeningHoursProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessOpeningHours");
   const text = $derived<BlessOpeningHoursLabels>({
@@ -138,7 +147,12 @@
   });
 </script>
 
-<section class={["bless-hours", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-hours", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if hoursNow}
     <p class={["bless-hours__status", hoursNow.open ? "is-open" : "is-closed"].join(" ")}>
       <span class="bless-hours__dot" aria-hidden="true"></span>{status}
@@ -146,9 +160,13 @@
   {/if}
   <dl class="bless-hours__week">
     {#each hours as shifts, d (d)}
-      <div class={["bless-hours__day", here?.day === d ? "is-today" : ""].filter(Boolean).join(" ")}>
+      <div
+        class={["bless-hours__day", here?.day === d ? "is-today" : ""].filter(Boolean).join(" ")}
+      >
         <dt>
-          {dayName(d)}{#if here?.day === d}<span class="bless-hours__today">{" · "}{text.today}</span>{/if}
+          {dayName(d)}{#if here?.day === d}<span class="bless-hours__today">
+              {" · "}{text.today}
+            </span>{/if}
         </dt>
         <dd>
           {#if shifts.length}

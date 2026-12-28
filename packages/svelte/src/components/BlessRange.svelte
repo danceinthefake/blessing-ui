@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessRangeProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessRangeProps extends BlessExpressionOptions {
     id?: string;
     name?: string;
     min?: number;
@@ -18,10 +19,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessRange.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     name,
     min = 0,
@@ -37,6 +42,8 @@
     class: className = "",
     ...rest
   }: BlessRangeProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const generatedId = $props.id();
   const lowId = useFieldId(() => idProp, generatedId);
@@ -63,9 +70,12 @@
 </script>
 
 <div
-  class={["bless-range", disabled ? "bless-range--disabled" : "", className].filter(Boolean).join(" ")}
+  class={["bless-range", disabled ? "bless-range--disabled" : "", className]
+    .filter(Boolean)
+    .join(" ")}
   style={`--_lo: ${pct(lo)}%; --_hi: ${pct(hi)}%`}
   {...rest}
+  {...expressionFrame()}
 >
   {#if label || showValue}
     <div class="bless-range__head">

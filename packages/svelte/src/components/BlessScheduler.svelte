@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { ScheduleEvent } from "@blessing-ui/core/utils/schedule";
 
   export type { ScheduleEvent as BlessScheduleEvent };
@@ -19,7 +20,7 @@
     hint: string;
   }
 
-  export interface BlessSchedulerProps {
+  export interface BlessSchedulerProps extends BlessExpressionOptions {
     value?: ScheduleEvent[];
     /** any day in the period shown */
     date?: string | null;
@@ -47,6 +48,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick, untrack } from "svelte";
   import { addDays, fromISO, isoToday, toISO } from "@blessing-ui/core/utils/date";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
@@ -70,6 +73,8 @@
     | { kind: "size"; e: ScheduleEvent; y: number };
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable<ScheduleEvent[]>([]),
     date = $bindable<string | null>(null),
     selected = $bindable<string | null>(null),
@@ -89,6 +94,8 @@
     class: className = "",
     ...rest
   }: BlessSchedulerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessScheduler");
   const text = $derived<BlessSchedulerLabels>({
@@ -136,9 +143,7 @@
     return Array.from({ length: 7 }, (_, i) => toISO(addDays(start, i)));
   });
 
-  const colFmt = $derived(
-    new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric" }),
-  );
+  const colFmt = $derived(new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric" }));
   const fullFmt = $derived(
     new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }),
   );
@@ -339,17 +344,18 @@
   role="group"
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-sched__bar">
-    <BlessButton size="sm" variant="outline" aria-label={text.prev} onclick={() => nav(-1)}
-      >‹</BlessButton
-    >
-    <BlessButton size="sm" variant="outline" onclick={() => (date = isoToday())}
-      >{text.today}</BlessButton
-    >
-    <BlessButton size="sm" variant="outline" aria-label={text.next} onclick={() => nav(1)}
-      >›</BlessButton
-    >
+    <BlessButton size="sm" variant="outline" aria-label={text.prev} onclick={() => nav(-1)}>
+      ‹
+    </BlessButton>
+    <BlessButton size="sm" variant="outline" onclick={() => (date = isoToday())}>
+      {text.today}
+    </BlessButton>
+    <BlessButton size="sm" variant="outline" aria-label={text.next} onclick={() => nav(1)}>
+      ›
+    </BlessButton>
     <strong class="bless-sched__title" aria-live="polite">{title}</strong>
     {#if editable}
       <BlessButton size="sm" class="bless-sched__add" onclick={addDefault}>{text.add}</BlessButton>
@@ -361,9 +367,13 @@
       <div class="bless-sched__head" style={`--_n:${days.length}`}>
         <span class="bless-sched__corner"></span>
         {#each days as d (d)}
-          <span class={["bless-sched__day", d === today ? "bless-sched__day--today" : ""].filter(Boolean).join(" ")}
-            >{colFmt.format(fromISO(d))}</span
+          <span
+            class={["bless-sched__day", d === today ? "bless-sched__day--today" : ""]
+              .filter(Boolean)
+              .join(" ")}
           >
+            {colFmt.format(fromISO(d))}
+          </span>
         {/each}
       </div>
       <div class="bless-sched__body">
@@ -392,10 +402,7 @@
             >
               {#each onDay(d) as e (e.id)}
                 <div
-                  class={[
-                    "bless-sched__event",
-                    selected === e.id ? "bless-sched__event--sel" : "",
-                  ]
+                  class={["bless-sched__event", selected === e.id ? "bless-sched__event--sel" : ""]
                     .filter(Boolean)
                     .join(" ")}
                   style={eventStyle(d, e)}
@@ -420,7 +427,10 @@
                 </div>
               {/each}
               {#if draft && draft.date === d}
-                <div class="bless-sched__event bless-sched__event--draft" style={boxStyle(draft)}></div>
+                <div
+                  class="bless-sched__event bless-sched__event--draft"
+                  style={boxStyle(draft)}
+                ></div>
               {/if}
             </div>
           {/each}
@@ -441,12 +451,12 @@
           oninput={(e) => patch({ ...current, title: (e.currentTarget as HTMLInputElement).value })}
         />
       </label>
-      <span class="bless-sched__when"
-        >{dayName(current.date)}, {t(current.start)}–{t(current.end)}</span
-      >
-      <BlessButton size="sm" variant="outline" onclick={() => remove(current)}
-        >{text.remove}</BlessButton
-      >
+      <span class="bless-sched__when">
+        {dayName(current.date)}, {t(current.start)}–{t(current.end)}
+      </span>
+      <BlessButton size="sm" variant="outline" onclick={() => remove(current)}>
+        {text.remove}
+      </BlessButton>
     </div>
   {/if}
 

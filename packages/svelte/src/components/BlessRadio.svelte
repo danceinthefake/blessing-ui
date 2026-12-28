@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessRadioProps {
+  export interface BlessRadioProps extends BlessExpressionOptions {
     value: string | number;
     id?: string;
     checked?: boolean;
@@ -16,12 +17,17 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/choice.css";
+  import "@blessing-ui/core/styles/form-expressions.css";
   import { getContext } from "svelte";
   import { joinIds, useFieldId } from "../runes/useFieldId.svelte";
   import { radioKey, type RadioGroupContext } from "./radio";
   import "@blessing-ui/core/styles/components/BlessRadio.css";
 
   let {
+    expression,
+    expressionMotion,
     value,
     id: idProp,
     checked,
@@ -34,13 +40,14 @@
     ...rest
   }: BlessRadioProps = $props();
 
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
+
   const group = getContext<RadioGroupContext | undefined>(radioKey);
 
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
-  const describedby = $derived(
-    joinIds(description && `${fieldId()}-desc`, ariaDescribedby),
-  );
+  const describedby = $derived(joinIds(description && `${fieldId()}-desc`, ariaDescribedby));
 
   function handleChange() {
     group?.select(value);
@@ -49,6 +56,7 @@
 </script>
 
 <label
+  {...appearance}
   class={[
     "bless-radio",
     disabled ? "bless-radio--disabled" : "",

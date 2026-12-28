@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessSource {
     title: string;
     url: string;
@@ -12,7 +13,7 @@
     title: string;
   }
 
-  export interface BlessSourcesProps {
+  export interface BlessSourcesProps extends BlessExpressionOptions {
     sources: BlessSource[];
     /** the start of the ids of the items: item 2 is `<id>-2`, so a mark `[2]` in the reply can link to `#<id>-2` */
     id?: string;
@@ -23,16 +24,22 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessSources.css";
 
   let {
+    expression,
+    expressionMotion,
     sources,
     id,
     labels,
     class: className = "",
     ...rest
   }: BlessSourcesProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSources");
   const text = $derived<BlessSourcesLabels>({
@@ -57,6 +64,7 @@
   class={["bless-sources", className].filter(Boolean).join(" ")}
   aria-labelledby={`${base}-title`}
   {...rest}
+  {...expressionFrame()}
 >
   <p id={`${base}-title`} class="bless-sources__title">{text.title}</p>
   <ol class="bless-stagger bless-sources__list">

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessMapPin {
     id: string;
     lat: number;
@@ -13,7 +14,7 @@
     keys: string;
   }
 
-  export interface BlessMapPinsProps {
+  export interface BlessMapPinsProps extends BlessExpressionOptions {
     center: [number, number];
     zoom?: number;
     selected?: string | undefined;
@@ -52,6 +53,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -65,6 +68,8 @@
   };
 
   let {
+    expression,
+    expressionMotion,
     center = $bindable<[number, number]>(),
     zoom = $bindable(13),
     selected = $bindable<string | undefined>(undefined),
@@ -80,6 +85,8 @@
     class: className = "",
     ...rest
   }: BlessMapPinsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessMapPins");
   const text = $derived<BlessMapPinsLabels>({
@@ -175,7 +182,7 @@
   }
 </script>
 
-<div class={["bless-map", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-map", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <div
@@ -218,10 +225,20 @@
     {/each}
     <span id={hint} class="bless-sr">{text.keys}</span>
     <div class="bless-map__zoom">
-      <button type="button" aria-label={text.zoomIn} disabled={z >= 19} onclick={() => setZoom(z + 1)}>
+      <button
+        type="button"
+        aria-label={text.zoomIn}
+        disabled={z >= 19}
+        onclick={() => setZoom(z + 1)}
+      >
         +
       </button>
-      <button type="button" aria-label={text.zoomOut} disabled={z <= 1} onclick={() => setZoom(z - 1)}>
+      <button
+        type="button"
+        aria-label={text.zoomOut}
+        disabled={z <= 1}
+        onclick={() => setZoom(z - 1)}
+      >
         −
       </button>
     </div>

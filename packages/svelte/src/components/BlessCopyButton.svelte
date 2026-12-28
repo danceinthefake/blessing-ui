@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessCopyButtonLabels {
@@ -7,7 +8,7 @@
     copiedLive: string;
   }
 
-  export interface BlessCopyButtonProps {
+  export interface BlessCopyButtonProps extends BlessExpressionOptions {
     /** the text to copy */
     value: string;
     variant?: "solid" | "outline" | "ghost";
@@ -23,6 +24,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { copyText } from "@blessing-ui/core/utils/copyText";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -30,6 +33,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     value,
     variant = "outline",
     size = "md",
@@ -40,6 +45,8 @@
     class: className = "",
     ...rest
   }: BlessCopyButtonProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCopyButton");
   const text = $derived<BlessCopyButtonLabels>({
@@ -66,7 +73,7 @@
   $effect(() => () => clearTimeout(timer));
 </script>
 
-<span class={["bless-copy", className].filter(Boolean).join(" ")} {...rest}>
+<span class={["bless-copy", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <BlessButton {variant} {size} onclick={copy}>
     {#if children}
       {@render children({ copied })}

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessPictogramItem {
@@ -11,7 +12,7 @@
     key: (unit: string, noun: string) => string;
   }
 
-  export interface BlessPictogramProps {
+  export interface BlessPictogramProps extends BlessExpressionOptions {
     data: BlessPictogramItem[];
     /** what one icon stands for */
     unit: number;
@@ -36,11 +37,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessPictogram.css";
 
   let {
+    expression,
+    expressionMotion,
     data,
     unit,
     noun = "",
@@ -51,6 +56,8 @@
     icon,
     ...rest
   }: BlessPictogramProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPictogram");
   const text = $derived<BlessPictogramLabels>({
@@ -81,6 +88,7 @@
   role="group"
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   <p class="bless-picto__key">
     <span class="bless-picto__icon" aria-hidden="true">

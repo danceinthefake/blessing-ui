@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Visual identity · Experiment 05</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <img src="/logo.svg" width="32" height="32" alt="" />Blessing
+          <i>UI</i>
+        </div>
+        <span class="motto">Told like a Story &nbsp;·&nbsp; For Everyone</span>
+        <button id="blind" data-icon="eye" aria-pressed="false">
+          Hide identity
+        </button>
+        <button
+          id="dark"
+          data-icon="moon"
+          aria-pressed="false"
+          aria-label="Dark theme"
+        ></button>
+        <button id="library" data-icon="folder">
+          Saved <span id="count">0</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <div>
+          <small>Experiment 05</small>
+          <h1>Visual identity</h1>
+        </div>
+        <button id="guide" data-icon="book">Study guide</button
+        ><button class="solid" id="save" data-icon="save">Save pair</button>
+      </div>
+      <div class="settings">
+        <label>Language<select id="language"></select></label>
+        <label>Expression<select id="expression"></select></label>
+        <div class="palette">
+          <span id="paletteName"></span>
+          <div id="colors"></div>
+        </div>
+        <button id="replay" data-icon="replay">Replay motion</button>
+      </div>
+      <div class="layout">
+        <div class="stage">
+          <div id="pair"></div>
+          <div class="compare">
+            <div>
+              <strong id="different"></strong>
+              <div id="chips"></div>
+            </div>
+            <button id="swap" data-icon="swap">Swap</button
+            ><button id="match" data-icon="copy"></button>
+          </div>
+          <div id="status" role="status"></div>
+        </div>
+        <aside>
+          <div class="heading">
+            <h2>Adjust</h2>
+            <button id="expand" aria-expanded="false" aria-controls="fields">
+              Adjust
+            </button>
+            <div id="side">
+              <button aria-pressed="false">A</button
+              ><button aria-pressed="true">B</button>
+            </div>
+          </div>
+          <div id="fields"></div>
+          <div id="motionNote"></div>
+          <div class="bottom">
+            <button id="reset" data-icon="reset">Reset pair</button
+            ><button id="undo" data-icon="undo">Undo</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <dialog aria-labelledby="dialogTitle">
+      <button id="close" aria-label="Close" data-icon="close"></button>
+      <div id="inside"></div>
+    </dialog>
+  </body>
+</html>

@@ -1,9 +1,10 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPaletteToggleLabels {
     palette: string;
   }
 
-  export interface BlessPaletteToggleProps {
+  export interface BlessPaletteToggleProps extends BlessExpressionOptions {
     /** the name of the group for screen readers; wins over `labels.palette` */
     label?: string;
     /** include the default palette's swatch (Megumi), which clears any other */
@@ -15,17 +16,23 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { blessPalettes, useTheme, type BlessPalette } from "../runes/useTheme.svelte";
   import "@blessing-ui/core/styles/components/BlessPaletteToggle.css";
 
   let {
+    expression,
+    expressionMotion,
     label,
     showDefault = true,
     labels,
     class: className = "",
     ...rest
   }: BlessPaletteToggleProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPaletteToggle");
   // the palette names stay as they are: they are names, not words
@@ -42,6 +49,7 @@
   role="group"
   aria-label={groupName}
   {...rest}
+  {...expressionFrame()}
 >
   {#each shown as p (p.name)}
     <button

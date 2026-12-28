@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessBudget {
     name: string;
     spent: number;
@@ -13,7 +14,7 @@
     total: string;
   }
 
-  export interface BlessBudgetBarsProps {
+  export interface BlessBudgetBarsProps extends BlessExpressionOptions {
     budgets: BlessBudget[];
     currency?: string;
     locale?: string;
@@ -24,10 +25,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessBudgetBars.css";
 
   let {
+    expression,
+    expressionMotion,
     budgets,
     currency = "USD",
     locale = "en",
@@ -35,6 +40,8 @@
     class: className = "",
     ...rest
   }: BlessBudgetBarsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessBudgetBars");
   const text = $derived<BlessBudgetBarsLabels>({
@@ -83,22 +90,19 @@
   class={["bless-budget", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   {#each rows as r, i (i)}
     <div
-      class={[
-        "bless-budget__row",
-        r.over ? "is-over" : "",
-        i === rows.length - 1 ? "is-total" : "",
-      ]
+      class={["bless-budget__row", r.over ? "is-over" : "", i === rows.length - 1 ? "is-total" : ""]
         .filter(Boolean)
         .join(" ")}
     >
       <div class="bless-budget__line">
         <span class="bless-budget__name">{r.name}</span>
-        <span class="bless-budget__nums"
-          >{text.of(money.format(r.spent), money.format(r.budget))}</span
-        >
+        <span class="bless-budget__nums">
+          {text.of(money.format(r.spent), money.format(r.budget))}
+        </span>
       </div>
       <div class="bless-budget__track" aria-hidden="true">
         <div class="bless-budget__fill" style={`inline-size: ${r.share * 100}%`}></div>

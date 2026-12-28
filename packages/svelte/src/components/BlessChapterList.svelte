@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessChapter {
     /** the start, in seconds */
     start: number;
@@ -10,7 +11,7 @@
     length: (minutes: number) => string;
   }
 
-  export interface BlessChapterListProps {
+  export interface BlessChapterListProps extends BlessExpressionOptions {
     chapters: BlessChapter[];
     /** the time of the media now, in seconds */
     time?: number;
@@ -24,11 +25,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { clockText, currentIndex } from "@blessing-ui/core/helpers/media";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessChapterList.css";
 
   let {
+    expression,
+    expressionMotion,
     chapters,
     time = 0,
     duration,
@@ -37,6 +42,8 @@
     onseek,
     ...rest
   }: BlessChapterListProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessChapterList");
   const text = $derived<BlessChapterListLabels>({
@@ -76,6 +83,7 @@
   class={["bless-chapters", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <ol class="bless-stagger bless-chapters__list">
     {#each rows as c, i (c.start)}

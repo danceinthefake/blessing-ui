@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessFacet } from "./BlessFacetFilter.svelte";
 
   export interface BlessSearchHit {
@@ -18,7 +19,7 @@
     didYouMean: string;
   }
 
-  export interface BlessSearchResultsProps {
+  export interface BlessSearchResultsProps extends BlessExpressionOptions {
     query: string;
     /** the hits of this page only */
     results: BlessSearchHit[];
@@ -41,6 +42,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessFacetFilter from "./BlessFacetFilter.svelte";
   import BlessPagination from "./BlessPagination.svelte";
@@ -48,6 +51,8 @@
   import "@blessing-ui/core/styles/components/BlessSearchResults.css";
 
   let {
+    expression,
+    expressionMotion,
     query,
     results,
     total,
@@ -64,6 +69,8 @@
     class: className = "",
     ...rest
   }: BlessSearchResultsProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSearchResults");
   const text = $derived<BlessSearchResultsLabels>({
@@ -87,6 +94,7 @@
 <div
   class={["bless-results", facets.length ? "has-facets" : "", className].filter(Boolean).join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   {#if facets.length}
     <BlessFacetFilter bind:value={selected} {facets} {locale} />

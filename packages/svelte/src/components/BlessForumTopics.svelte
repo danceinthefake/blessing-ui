@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessForumTopic {
     id: string;
     title: string;
@@ -24,7 +25,7 @@
     last: (name: string, time: string) => string;
   }
 
-  export interface BlessForumTopicsProps {
+  export interface BlessForumTopicsProps extends BlessExpressionOptions {
     topics: BlessForumTopic[];
     locale?: string;
     labels?: Partial<BlessForumTopicsLabels>;
@@ -34,17 +35,23 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessForumTopics.css";
 
   let {
+    expression,
+    expressionMotion,
     topics,
     locale = "en",
     labels,
     class: className = "",
     ...rest
   }: BlessForumTopicsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessForumTopics");
   const text = $derived<BlessForumTopicsLabels>({
@@ -72,13 +79,15 @@
     ].filter((f): f is { key: string; mark: string; word: string } => Boolean(f));
   }
 
-  const ordered = $derived([
-    ...topics.filter((t) => t.pinned),
-    ...topics.filter((t) => !t.pinned),
-  ]);
+  const ordered = $derived([...topics.filter((t) => t.pinned), ...topics.filter((t) => !t.pinned)]);
 </script>
 
-<section class={["bless-forum", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-forum", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <ul class="bless-stagger bless-forum__list">
     {#each ordered as t (t.id)}
       <li class={["bless-forum__topic", t.pinned ? "is-pinned" : ""].filter(Boolean).join(" ")}>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessBulkActionBarLabels {
@@ -7,7 +8,7 @@
     clear: string;
   }
 
-  export interface BlessBulkActionBarProps {
+  export interface BlessBulkActionBarProps extends BlessExpressionOptions {
     /** how many rows are selected; the bar shows when it is more than 0 */
     count: number;
     /** on the bottom of the window, not the bottom of its box */
@@ -21,6 +22,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { fly } from "svelte/transition";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { reducedMotion } from "../runes/useMedia.svelte";
@@ -29,6 +32,8 @@
   import "@blessing-ui/core/styles/components/BlessBulkActionBar.css";
 
   let {
+    expression,
+    expressionMotion,
     count,
     fixed = false,
     labels,
@@ -37,6 +42,8 @@
     children,
     ...rest
   }: BlessBulkActionBarProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessBulkActionBar");
   const text = $derived<BlessBulkActionBarLabels>({
@@ -56,6 +63,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <!-- always in the page, so a change of the count is spoken -->
   <span class="bless-sr" aria-live="polite">{count > 0 ? text.selected(count) : ""}</span>

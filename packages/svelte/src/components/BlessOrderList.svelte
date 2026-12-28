@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessOrderListLabels {
@@ -7,7 +8,7 @@
     moved: (position: number, total: number) => string;
   }
 
-  export interface BlessOrderListProps<T = unknown> {
+  export interface BlessOrderListProps<T = unknown> extends BlessExpressionOptions {
     value?: T[];
     rowKey?: (item: T, index: number) => string | number;
     label?: string;
@@ -21,11 +22,15 @@
 </script>
 
 <script lang="ts" generics="T = unknown">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessOrderList.css";
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable<T[]>([]),
     rowKey,
     label = "Reorder",
@@ -36,6 +41,8 @@
     onmove,
     ...rest
   }: BlessOrderListProps<T> = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessOrderList");
   const text = $derived<BlessOrderListLabels>({
@@ -69,7 +76,9 @@
   }
 
   function refocus(i: number) {
-    requestAnimationFrame(() => root?.querySelectorAll<HTMLElement>(".bless-order__item")[i]?.focus());
+    requestAnimationFrame(() =>
+      root?.querySelectorAll<HTMLElement>(".bless-order__item")[i]?.focus(),
+    );
   }
 
   function onKey(i: number, e: KeyboardEvent) {
@@ -90,13 +99,20 @@
     move(i, i + d);
     requestAnimationFrame(() => {
       const row = root?.querySelectorAll<HTMLElement>(".bless-order__item")[i + d];
-      const btn = row?.querySelector<HTMLButtonElement>(d < 0 ? ".bless-order__up" : ".bless-order__down");
+      const btn = row?.querySelector<HTMLButtonElement>(
+        d < 0 ? ".bless-order__up" : ".bless-order__down",
+      );
       (btn && !btn.disabled ? btn : row)?.focus();
     });
   }
 </script>
 
-<div bind:this={root} class={["bless-order", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  bind:this={root}
+  class={["bless-order", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <ul class="bless-order__list" role="list" aria-label={label}>
     {#each value as item, i (rowKey ? rowKey(item, i) : i)}
       <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (each item takes focus, so that the keyboard can move it) -->

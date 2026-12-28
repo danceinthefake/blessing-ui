@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { CheckMatrix } from "@blessing-ui/core/utils/checkMatrix";
 
   export type { CheckMatrix };
@@ -21,7 +22,7 @@
     cell: (event: string, channel: string) => string;
   }
 
-  export interface BlessNotificationPrefsProps {
+  export interface BlessNotificationPrefsProps extends BlessExpressionOptions {
     events: BlessNotifyEvent[];
     channels: BlessNotifyChannel[];
     prefs?: CheckMatrix;
@@ -33,17 +34,16 @@
 </script>
 
 <script lang="ts">
-  import {
-    columnState,
-    isOn,
-    setCell,
-    setColumn,
-  } from "@blessing-ui/core/utils/checkMatrix";
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
+  import { columnState, isOn, setCell, setColumn } from "@blessing-ui/core/utils/checkMatrix";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessNotificationPrefs.css";
 
   let {
+    expression,
+    expressionMotion,
     events,
     channels,
     prefs = $bindable<CheckMatrix>({}),
@@ -52,6 +52,8 @@
     class: className = "",
     ...rest
   }: BlessNotificationPrefsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessNotificationPrefs");
   const text = $derived<BlessNotificationPrefsLabels>({
@@ -67,11 +69,15 @@
 
   function mixedInd(node: HTMLInputElement, mixed: boolean) {
     node.indeterminate = mixed;
-    return { update(v: boolean) { node.indeterminate = v; } };
+    return {
+      update(v: boolean) {
+        node.indeterminate = v;
+      },
+    };
   }
 </script>
 
-<div class={["bless-notify", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-notify", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <table class="bless-notify__table">
     <caption class="bless-sr">{label ?? text.title}</caption>
     <thead>
@@ -88,7 +94,12 @@
               use:mixedInd={col === "mixed"}
               aria-label={text.all(c.label)}
               onchange={(e) =>
-                (prefs = setColumn(prefs, keys, c.key, (e.currentTarget as HTMLInputElement).checked))}
+                (prefs = setColumn(
+                  prefs,
+                  keys,
+                  c.key,
+                  (e.currentTarget as HTMLInputElement).checked,
+                ))}
             />
           </th>
         {/each}

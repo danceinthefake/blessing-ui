@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessOrderLine {
@@ -21,7 +22,7 @@
     quantity: (n: number) => string;
   }
 
-  export interface BlessOrderSummaryProps {
+  export interface BlessOrderSummaryProps extends BlessExpressionOptions {
     lines: BlessOrderLine[];
     currency?: string;
     locale?: string;
@@ -37,11 +38,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessOrderSummary.css";
 
   let {
+    expression,
+    expressionMotion,
     lines,
     currency = "USD",
     locale = "en",
@@ -54,6 +59,8 @@
     class: className = "",
     ...rest
   }: BlessOrderSummaryProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessOrderSummary");
   const text = $derived<BlessOrderSummaryLabels>({
@@ -71,12 +78,15 @@
 
   const money = $derived(moneyFormat(locale, currency));
   const subtotal = $derived(lines.reduce((n, l) => n + l.price * l.quantity, 0));
-  const total = $derived(
-    Math.max(0, subtotal - (discount ?? 0)) + (shipping ?? 0) + (tax ?? 0),
-  );
+  const total = $derived(Math.max(0, subtotal - (discount ?? 0)) + (shipping ?? 0) + (tax ?? 0));
 </script>
 
-<section class={["bless-ordersum", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-ordersum", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <p class="bless-ordersum__title">{text.title}</p>
   <ul class="bless-ordersum__lines">
     {#each lines as l (l.id)}

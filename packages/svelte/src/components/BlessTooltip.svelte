@@ -1,8 +1,9 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { Placement } from "../runes/useFloating.svelte";
 
-  export interface BlessTooltipProps {
+  export interface BlessTooltipProps extends BlessExpressionOptions {
     text?: string;
     placement?: Placement;
     delay?: number;
@@ -14,6 +15,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/navigation-expressions.css";
   import { tick } from "svelte";
   import { adoptCss } from "@blessing-ui/core/utils/adoptCss";
   import { reducedMotion } from "../runes/useMedia.svelte";
@@ -21,6 +24,8 @@
   import "@blessing-ui/core/styles/components/BlessTooltip.css";
 
   let {
+    expression,
+    expressionMotion,
     text,
     placement = "top",
     delay = 400,
@@ -29,6 +34,9 @@
     children,
     ...rest
   }: BlessTooltipProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const tipId = $props.id();
   let open = $state(false);
@@ -153,6 +161,7 @@
   onmouseenter={keep}
   onmouseleave={hideSoon}
   {...rest}
+  {...appearance}
 >
   {#if content}
     {@render content()}

@@ -1,9 +1,10 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import type { BlessIconName } from "@blessing-ui/core/helpers/icons";
 
-  export interface BlessIconProps extends HTMLAttributes<HTMLSpanElement> {
+  export interface BlessIconProps extends HTMLAttributes<HTMLSpanElement>, BlessExpressionOptions {
     /** a built-in icon; without it, children holds your own SVG */
     name?: BlessIconName;
     /** token key (2xs..xl) or any CSS length */
@@ -15,12 +16,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { blessIcons, type BlessIconShape } from "@blessing-ui/core/helpers/icons";
   import "@blessing-ui/core/styles/components/BlessIcon.css";
 
   const TOKENS = ["2xs", "xs", "sm", "md", "lg", "xl"];
 
   let {
+    expression,
+    expressionMotion,
     name,
     size = "md",
     label,
@@ -29,6 +34,8 @@
     children,
     ...rest
   }: BlessIconProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   const shape = $derived<BlessIconShape | undefined>(name ? blessIcons[name] : undefined);
   const sizeVar = $derived(TOKENS.includes(size) ? `var(--bless-text-${size})` : size);
@@ -42,6 +49,7 @@
   aria-label={label}
   aria-hidden={label ? undefined : "true"}
   {...rest}
+  {...expressionFrame()}
 >
   {#if shape}
     <svg

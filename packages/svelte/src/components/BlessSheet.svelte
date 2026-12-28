@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessSheetLabels {
     close: string;
   }
 
-  export interface BlessSheetProps {
+  export interface BlessSheetProps extends BlessExpressionOptions {
     side?: "left" | "right" | "top" | "bottom";
     title?: string;
     size?: string;
@@ -24,12 +25,17 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/dialog.css";
+  import "@blessing-ui/core/styles/navigation-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
   import "@blessing-ui/core/styles/components/BlessSheet.css";
 
   let {
+    expression,
+    expressionMotion,
     side = "right",
     title,
     size,
@@ -44,6 +50,9 @@
     onclose,
     ...rest
   }: BlessSheetProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessSheet");
   const text = $derived<BlessSheetLabels>({
@@ -113,9 +122,11 @@
   onpointerdown={onBackdropDown}
   onclick={onBackdrop}
   {...rest}
+  {...appearance}
 >
   <div
     class="bless-sheet__panel"
+    {...appearance}
     tabindex="-1"
     style={dragY ? `transform: translateY(${dragY}px); transition: none` : undefined}
   >
@@ -131,7 +142,12 @@
         <span></span>
       </div>
     {/if}
-    <button type="button" class="bless-sheet__close" aria-label={text.close} onclick={() => (open = false)}>
+    <button
+      type="button"
+      class="bless-sheet__close"
+      aria-label={text.close}
+      onclick={() => (open = false)}
+    >
       <BlessIcon name="close" size="sm" />
     </button>
     {#if title || titleSlot}

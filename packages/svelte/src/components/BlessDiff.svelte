@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessDiffProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessDiffProps extends BlessExpressionOptions {
     /** the old text */
     a: string;
     /** the new text */
@@ -17,11 +18,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { diffLines, type DiffRow } from "@blessing-ui/core/utils/diffLines";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessDiff.css";
 
   let {
+    expression,
+    expressionMotion,
     a,
     b,
     mode = "inline",
@@ -33,6 +38,8 @@
     class: className = "",
     ...rest
   }: BlessDiffProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   type Item =
     | { kind: "row"; row: DiffRow }
@@ -109,7 +116,9 @@
         pending.add.push(row);
       } else {
         flush();
-        out.push(mode === "inline" ? { kind: "row", row } : { kind: "pair", left: row, right: row });
+        out.push(
+          mode === "inline" ? { kind: "row", row } : { kind: "pair", left: row, right: row },
+        );
       }
     }
     flush();
@@ -126,6 +135,7 @@
 <figure
   class={["bless-diff", `bless-diff--${mode}`, className].filter(Boolean).join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <figcaption class="bless-diff__head">
     <span class="bless-diff__title">{label}</span>

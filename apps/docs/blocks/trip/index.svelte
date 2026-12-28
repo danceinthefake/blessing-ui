@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { onMount, untrack } from "svelte";
 
   import {
@@ -11,6 +12,9 @@
   } from "blessing-ui";
   import { mockTripApi } from "./api";
   import type { City } from "./domain";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let place = $state<BlessPlace | null>(null);
   let city = $state<City>();

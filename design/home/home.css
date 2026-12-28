@@ -1,0 +1,638 @@
+@import "../../packages/core/tokens.css";
+@font-face {
+  font-family: Inter;
+  src: url("../../apps/docs-kit/vendor/assets/inter-roman-latin.Di8DUHzh.woff2")
+    format("woff2");
+  font-weight: 100 900;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  font:
+    1rem/1.5 Inter,
+    sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+}
+:root {
+  --canvas: #fff;
+  --ink: #202133;
+  --panel: #f8f8fc;
+  --secondary: #555569;
+  --line: #dedde7;
+  --edge-color: var(--bless-color-field-edge);
+  --choice: #202133;
+  --choice-text: #fff;
+}
+:root:is([data-theme="golden"], [data-theme="dark"]) {
+  --canvas: var(--bless-color-bg);
+  --panel: var(--bless-color-surface);
+  --ink: var(--bless-color-text);
+  --secondary: var(--bless-color-text-muted);
+  --choice: var(--ink);
+  --choice-text: var(--canvas);
+  --line: color-mix(in srgb, var(--ink) 22%, var(--canvas));
+}
+:root[data-theme="dark"] {
+  --action-label: #111525;
+}
+:root[data-theme="golden"] .page {
+  --pink: color-mix(in srgb, var(--bless-color-accent-text) 88%, black);
+}
+.page {
+  --pink: var(--bless-color-accent-text);
+  --edge: max(6vw, (100vw - 1280px)/2);
+
+  --serif: Georgia, serif;
+}
+button,
+select,
+a {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button,
+select {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+}
+a:hover,
+button:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+@media (forced-colors: active) {
+  .page button[aria-pressed="true"] {
+    text-decoration: underline double;
+    text-underline-offset: 3px;
+  }
+}
+.compare,
+.page > header,
+.brand,
+nav,
+.eyebrow,
+label,
+.actions,
+.primary,
+.tabs,
+.install,
+.command {
+  display: flex;
+  align-items: center;
+}
+.compare {
+  justify-content: center;
+  gap: 8px;
+  background: #191b30;
+  color: white;
+  padding: 8px;
+  font-size: 0.875rem;
+}
+.compare button,
+.actions button,
+.command button,
+.settings select,
+.brand {
+  min-height: 44px;
+}
+.command button {
+  min-width: 44px;
+}
+.compare button {
+  padding: 8px 16px;
+  border-radius: 24px;
+}
+.compare button[aria-pressed="true"] {
+  background: white;
+  color: #191b30;
+}
+.page > header {
+  padding: 20px var(--edge);
+  gap: 24px;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.brand {
+  gap: 8px;
+  font-weight: 760;
+  font-size: 1.25rem;
+  letter-spacing: -0.04em;
+}
+nav {
+  gap: 32px;
+}
+.page > header label {
+  border: 1px solid var(--edge-color);
+  padding: 8px 12px;
+  border-radius: 32px;
+}
+label {
+  gap: 8px;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 100%;
+  background: var(--bless-color-accent);
+}
+.art {
+  overflow: hidden;
+}
+.art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.opening {
+  position: relative;
+  isolation: isolate;
+}
+.intro {
+  padding: 72px 0 80px var(--edge);
+  position: relative;
+}
+.eyebrow {
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  gap: 12px;
+  font-size: 0.875rem;
+}
+i {
+  width: 28px;
+  height: 4px;
+  background: var(--bless-color-accent);
+  transform: skew(-10deg);
+}
+h1 {
+  word-spacing: 0.06em;
+  font: normal clamp(5rem, 8vw, 8rem)/0.92 var(--serif);
+  letter-spacing: -0.065em;
+  margin: 28px 0 12px;
+}
+em {
+  font-weight: normal;
+}
+em span,
+.intro h2,
+.install a {
+  color: var(--pink);
+}
+.intro h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
+}
+.intro p {
+  margin: 20px 0 28px;
+  max-width: 45ch;
+}
+.actions {
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.primary {
+  background: var(--pink);
+  color: var(--action-label, white);
+  border-radius: 32px;
+  padding: 12px 24px;
+  gap: 16px;
+}
+.primary span {
+  font-size: 1.25rem;
+}
+.demo,
+.install {
+  padding: 64px var(--edge);
+}
+.demo {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 48px;
+  background: var(--panel);
+  scroll-margin: 20px;
+}
+.demo:focus {
+  outline-offset: -4px;
+}
+.settings h2,
+.install h2 {
+  font: normal clamp(2rem, 4vw, 4rem)/1 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 20px 0 24px;
+}
+.settings label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.settings small {
+  font-size: 0.875rem;
+}
+.settings select {
+  border: 1px solid var(--edge-color);
+  border-radius: 8px;
+  text-transform: capitalize;
+  padding: 8px;
+}
+small {
+  display: block;
+  margin-top: 12px;
+}
+.inside {
+  padding: 32px;
+}
+.tabs {
+  gap: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.tabs button {
+  padding-bottom: 12px;
+  border-bottom: 3px solid transparent;
+}
+.tabs [aria-pressed="true"] {
+  border-color: currentColor;
+  color: var(--pink);
+}
+h3 {
+  letter-spacing: -0.03em;
+  font-size: 1.25rem;
+}
+.inside p {
+  margin: 8px 0 24px;
+  max-width: 48ch;
+}
+.install {
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.install a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.install h2 {
+  font-size: 2rem;
+  margin: 0 0 8px;
+}
+.command {
+  background: #202133;
+  color: white;
+  padding: 16px 20px;
+  gap: 24px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  flex-wrap: wrap;
+}
+.command button {
+  font-weight: bold;
+}
+[data-study="0"] .opening {
+  display: grid;
+  grid-template-columns: 100%;
+}
+[data-study="0"] .art {
+  grid-area: 1/1;
+  position: relative;
+  margin-left: 27%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 46%);
+}
+[data-study="0"] .art svg {
+  position: absolute;
+}
+[data-study="0"] .intro {
+  grid-area: 1/1;
+  background: linear-gradient(90deg, var(--canvas) 30%, transparent 58%);
+}
+[data-study="1"] .opening {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 32px var(--edge) 0;
+}
+[data-study="1"] .art {
+  position: relative;
+  border-radius: 16px;
+}
+[data-study="1"] .art svg {
+  position: absolute;
+}
+[data-study="1"] .art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 72%,
+    var(--canvas) 72%,
+    var(--canvas) 74%,
+    transparent 74%
+  );
+}
+[data-study="1"] .intro {
+  padding: 36px 0 36px 6%;
+}
+[data-study="1"] h1 {
+  font-family: Inter, sans-serif;
+  font-weight: 800;
+  font-size: clamp(4rem, 7vw, 7rem);
+  letter-spacing: -0.065em;
+}
+[data-study="1"] em {
+  font-family: var(--serif);
+  color: var(--pink);
+}
+[data-study="1"] .demo {
+  grid-column: 1/-1;
+  background: var(--canvas);
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+}
+[data-study="1"] .example {
+  background: var(--panel);
+}
+[data-study="2"] .opening {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  background: #151930;
+  color: white;
+  padding: 64px var(--edge);
+  overflow: hidden;
+}
+[data-study="2"] .intro {
+  padding: 0;
+}
+[data-study="2"] .art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.29;
+  mask-image: linear-gradient(100deg, transparent 15%, #000);
+}
+[data-study="2"] .intro h2,
+[data-study="2"] em span {
+  color: color-mix(in srgb, var(--bless-color-accent-soft), white 40%);
+}
+[data-study="2"] .demo {
+  grid-template-columns: 100%;
+  padding: 24px;
+  gap: 20px;
+  background: #232641;
+  border-radius: 40px;
+}
+[data-study="2"] .settings h2 {
+  font-size: 2rem;
+  margin: 12px 0;
+}
+[data-study="2"] br {
+  display: none;
+}
+[data-study="2"] h1 br {
+  display: block;
+}
+[data-study="2"] .settings select {
+  background: #232641;
+}
+[data-study="2"] .example {
+  color: var(--ink);
+}
+@media (max-width: 960px) {
+  .page {
+    --edge: 5vw;
+  }
+  .page > header {
+    gap: 20px;
+  }
+  nav {
+    gap: 16px;
+  }
+  [data-study="2"] .opening {
+    gap: 24px;
+  }
+  [data-study="2"] .demo,
+  .inside {
+    padding: 20px;
+  }
+  [data-study="0"] .art {
+    margin-left: 42%;
+  }
+}
+@media (max-width: 800px) {
+  .page > header {
+    flex-wrap: wrap;
+    padding-block: 16px;
+    gap: 12px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .compare {
+    font-size: 0.75rem;
+    gap: 0;
+  }
+  .compare button {
+    flex: 1;
+    padding: 8px 4px;
+  }
+  .page .opening {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+    align-items: stretch;
+  }
+  .page .opening .art {
+    position: relative;
+    inset: auto;
+    mask-image: none;
+    aspect-ratio: 1.8;
+    opacity: 1;
+  }
+  .page .opening .intro {
+    padding: 32px var(--edge);
+  }
+  .page .opening .demo {
+    padding: 32px var(--edge);
+    grid-template-columns: 100%;
+    gap: 24px;
+    border-radius: 0;
+  }
+  [data-study="0"] .art {
+    order: 1;
+    margin: 0;
+  }
+  [data-study="0"] .demo {
+    order: 2;
+  }
+  [data-study="1"] .opening .art {
+    margin: 0 var(--edge);
+    height: min(40vw, 232px);
+    aspect-ratio: auto;
+  }
+  /* Keep the train in the frame as the two panels stack. */
+  [data-study="1"] .art svg {
+    bottom: 0;
+    min-height: 46vw;
+  }
+  [data-study="1"] .opening .intro {
+    padding-block: 16px 32px;
+  }
+  [data-study="1"] .intro h1 {
+    font-size: clamp(3rem, 15vw, 4rem);
+    margin: 12px 0 4px;
+  }
+  [data-study="1"] .intro p {
+    margin: 12px 0 16px;
+  }
+  [data-study="1"] .actions .primary {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  [data-study="2"] .opening .art {
+    height: 112px;
+  }
+  h1 {
+    font-size: 4.5rem;
+  }
+  .actions {
+    gap: 8px 12px;
+  }
+  .settings h2 br {
+    display: none;
+  }
+  .brand {
+    font-size: 1rem;
+  }
+  .page > header label {
+    padding: 8px;
+  }
+}
+.appearance {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 8px;
+}
+.appearance label {
+  min-height: 44px;
+}
+.mood span {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+select option {
+  background: var(--panel);
+  color: var(--ink);
+}
+[data-study="2"] .settings select {
+  border-color: #b3b6cb;
+}
+@media (max-width: 1120px) {
+  .page > header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .page > header nav {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 600px) {
+  .page > header {
+    gap: 8px;
+  }
+  .page > header .mood {
+    position: relative;
+    width: 44px;
+    justify-content: center;
+  }
+  .mood select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  .mood:focus-within {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+@media (max-width: 380px) {
+  .page > header .brand {
+    font-size: 0.875rem;
+    gap: 4px;
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+  }
+  .page > header label {
+    padding: 4px;
+    gap: 4px;
+  }
+  .appearance {
+    gap: 4px;
+  }
+}
+.primary:focus-visible,
+.paths [aria-pressed="true"]:focus-visible,
+.choices [aria-pressed="true"]:focus-visible {
+  outline-color: var(--ink);
+}
+.compare [aria-pressed="true"]:focus-visible,
+[data-study="2"] .intro .primary:focus-visible {
+  outline-color: white;
+}
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.demo-actions button,
+.tabs button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.inspect {
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.inspect span {
+  color: var(--pink);
+  font-family: monospace;
+  font-weight: 700;
+}

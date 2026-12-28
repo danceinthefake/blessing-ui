@@ -1,7 +1,11 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessMeasureKind = "length" | "mass" | "volume" | "temperature";
 
-  export const MEASURES: Record<Exclude<BlessMeasureKind, "temperature">, Record<string, number>> = {
+  export const MEASURES: Record<
+    Exclude<BlessMeasureKind, "temperature">,
+    Record<string, number>
+  > = {
     length: {
       millimeter: 0.001,
       centimeter: 0.01,
@@ -49,7 +53,7 @@
     kelvin: string;
   }
 
-  export interface BlessMeasureConverterProps {
+  export interface BlessMeasureConverterProps extends BlessExpressionOptions {
     locale?: string;
     kind?: BlessMeasureKind;
     amount?: number;
@@ -70,10 +74,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessMeasureConverter.css";
 
   let {
+    expression,
+    expressionMotion,
     locale = "en",
     kind = $bindable<BlessMeasureKind>("length"),
     amount = $bindable(1),
@@ -83,6 +91,8 @@
     class: className = "",
     ...rest
   }: BlessMeasureConverterProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessMeasureConverter");
   const text = $derived<BlessMeasureConverterLabels>({
@@ -148,7 +158,11 @@
   }
 </script>
 
-<div class={["bless-measure", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-measure", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-measure__kinds" role="group" aria-label={text.kind}>
     {#each KINDS as k (k)}
       <button type="button" aria-pressed={kind === k} onclick={() => (kind = k)}>{text[k]}</button>
@@ -157,7 +171,13 @@
   <div class="bless-measure__row">
     <label class="bless-measure__field">
       <span>{text.amount}</span>
-      <input bind:value={typed} type="number" step="any" inputmode="decimal" oninput={onTypedInput} />
+      <input
+        bind:value={typed}
+        type="number"
+        step="any"
+        inputmode="decimal"
+        oninput={onTypedInput}
+      />
     </label>
     <label class="bless-measure__field">
       <span>{text.from}</span>
@@ -167,7 +187,9 @@
         {/each}
       </select>
     </label>
-    <button type="button" class="bless-measure__swap" aria-label={text.swap} onclick={swap}>⇄</button>
+    <button type="button" class="bless-measure__swap" aria-label={text.swap} onclick={swap}>
+      ⇄
+    </button>
     <label class="bless-measure__field">
       <span>{text.to}</span>
       <select bind:value={to}>

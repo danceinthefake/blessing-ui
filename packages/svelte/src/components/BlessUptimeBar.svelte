@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessUptimeStatus = "up" | "degraded" | "down" | "none";
 
   export interface BlessUptimeItem {
@@ -6,7 +7,7 @@
     label?: string;
   }
 
-  export interface BlessUptimeBarProps {
+  export interface BlessUptimeBarProps extends BlessExpressionOptions {
     items: BlessUptimeItem[];
     locale?: string;
     labels?: Partial<{
@@ -22,11 +23,23 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessUptimeBar.css";
 
-  let { items, locale, labels, class: className = "", ...rest }: BlessUptimeBarProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    items,
+    locale,
+    labels,
+    class: className = "",
+    ...rest
+  }: BlessUptimeBarProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessUptimeBar");
   const text = $derived({
@@ -86,6 +99,7 @@
   aria-label={summary}
   onkeydown={onKey}
   {...rest}
+  {...expressionFrame()}
 >
   {#each items as item, i (i)}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (one segment at a time takes focus, so that a keyboard can read each one) -->
@@ -105,10 +119,8 @@
     ></span>
   {/each}
   {#if focused !== null && items[focused]}
-    <span
-      class="bless-uptime__tip"
-      style:--p={(focused + 0.5) / items.length}
-      aria-hidden="true">{tip(items[focused]!)}</span
-    >
+    <span class="bless-uptime__tip" style:--p={(focused + 0.5) / items.length} aria-hidden="true">
+      {tip(items[focused]!)}
+    </span>
   {/if}
 </div>

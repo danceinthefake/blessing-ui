@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessJsonViewerProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessJsonViewerProps extends BlessExpressionOptions {
     value: unknown;
     openDepth?: number;
     limit?: number;
@@ -17,6 +18,8 @@
   import "@blessing-ui/core/styles/components/BlessJsonViewer.css";
 
   let {
+    expression,
+    expressionMotion,
     value,
     openDepth = 1,
     limit = 100,
@@ -33,9 +36,14 @@
     ...labels,
   });
 
-  const nodes = $derived(
-    jsonToNodes(value, text.root, { openDepth, limit }),
-  );
+  const nodes = $derived(jsonToNodes(value, text.root, { openDepth, limit }));
 </script>
 
-<BlessTree class={["bless-json", className].filter(Boolean).join(" ")} {nodes} {label} {...rest} />
+<BlessTree
+  class={["bless-json", className].filter(Boolean).join(" ")}
+  {nodes}
+  {label}
+  {...rest}
+  {expression}
+  {expressionMotion}
+/>

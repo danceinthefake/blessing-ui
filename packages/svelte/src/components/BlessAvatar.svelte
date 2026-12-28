@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessAvatarProps {
+  export interface BlessAvatarProps extends BlessExpressionOptions {
     src?: string;
     alt?: string;
     /** used for initials fallback */
@@ -17,9 +18,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessAvatar.css";
 
   let {
+    expression,
+    expressionMotion,
     src,
     alt,
     name,
@@ -30,6 +35,8 @@
     children,
     ...rest
   }: BlessAvatarProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   let failedSrc = $state<string | undefined>(undefined);
   let img = $state<HTMLImageElement | undefined>();
@@ -68,6 +75,7 @@
   role={showImg || !(alt ?? name) ? undefined : "img"}
   aria-label={showImg ? undefined : (alt ?? name)}
   {...rest}
+  {...expressionFrame()}
 >
   {#if showImg}
     <img

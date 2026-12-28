@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessSortableLabels {
@@ -13,7 +14,7 @@
     roleDescription: string;
   }
 
-  export interface BlessSortableProps<T = unknown> {
+  export interface BlessSortableProps<T = unknown> extends BlessExpressionOptions {
     rowKey?: (item: T, index: number) => string | number;
     label?: string;
     /** lay the items out in this many equal columns (a grid); 1 is a list */
@@ -30,6 +31,8 @@
 </script>
 
 <script lang="ts" generics="T">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { flip } from "svelte/animate";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { tick } from "svelte";
@@ -49,6 +52,8 @@
   import "@blessing-ui/core/styles/components/BlessSortable.css";
 
   let {
+    expression,
+    expressionMotion,
     rowKey,
     label = "Sortable",
     columns = 1,
@@ -61,6 +66,8 @@
     item: itemSnippet,
     ...rest
   }: BlessSortableProps<T> = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSortable");
   const text = $derived<BlessSortableLabels>({
@@ -143,16 +150,11 @@
     to.say(text.sent(to.label(), at + 1, total));
   }
 
-  const sortable = useSortable(
-    () => root,
-    move,
-    undefined,
-    {
-      name: () => group,
-      self: me,
-      onTransfer: sendTo,
-    },
-  );
+  const sortable = useSortable(() => root, move, undefined, {
+    name: () => group,
+    self: me,
+    onTransfer: sendTo,
+  });
 
   function onKey(i: number, e: KeyboardEvent) {
     const k = logicalKey(e);
@@ -203,8 +205,7 @@
     });
   }
 
-  const incoming = (i: number) =>
-    drop?.index === i ? (drop.after ? "after" : "before") : null;
+  const incoming = (i: number) => (drop?.index === i ? (drop.after ? "after" : "before") : null);
 
   const side = (i: number) =>
     sortable.over === i && sortable.drag != null && sortable.drag !== i
@@ -227,6 +228,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <ul
     class={["bless-sortable__list", columns > 1 ? "bless-sortable__list--grid" : ""]
@@ -275,8 +277,6 @@
       </li>
     {/each}
   </ul>
-  <span id={hint} hidden
-    >{text.hint}{group ? ` ${text.groupHint}` : ""}</span
-  >
+  <span id={hint} hidden>{text.hint}{group ? ` ${text.groupHint}` : ""}</span>
   <span class="bless-sortable__live bless-sr" aria-live="polite">{live}</span>
 </div>

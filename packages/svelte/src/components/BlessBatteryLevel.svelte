@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessBatteryLevelLabels {
     battery: string;
     charging: string;
     low: string;
   }
 
-  export interface BlessBatteryLevelProps {
+  export interface BlessBatteryLevelProps extends BlessExpressionOptions {
     /** the charge, 0 to 100 */
     level: number;
     charging?: boolean;
@@ -20,10 +21,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessBatteryLevel.css";
 
   let {
+    expression,
+    expressionMotion,
     level,
     charging = false,
     low = 20,
@@ -32,6 +37,8 @@
     class: className = "",
     ...rest
   }: BlessBatteryLevelProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessBatteryLevel");
   const text = $derived<BlessBatteryLevelLabels>({
@@ -60,6 +67,7 @@
   aria-valuetext={words}
   aria-label={label ? `${text.battery}, ${label}` : text.battery}
   {...rest}
+  {...expressionFrame()}
 >
   <span class="bless-battery__body" aria-hidden="true">
     <span class="bless-battery__fill" style={`inline-size:${value}%`}></span>

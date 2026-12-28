@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessRatingProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessRatingProps extends BlessExpressionOptions {
     max?: number;
     name?: string;
     label?: string;
@@ -15,10 +16,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessRating.css";
 
   let {
+    expression,
+    expressionMotion,
     max = 5,
     name: nameProp,
     label = "Rating",
@@ -31,6 +36,8 @@
     class: className = "",
     ...rest
   }: BlessRatingProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const uid = $props.id();
   const name = () => nameProp ?? uid;
@@ -51,14 +58,17 @@
     role="img"
     aria-label={`${label}: ${value} of ${max}`}
     {...rest}
+    {...expressionFrame()}
   >
     {#each Array.from({ length: max }, (_, i) => i + 1) as n (n)}
       <span
         class={["bless-rating__star", n <= value ? "bless-rating__star--on" : ""]
           .filter(Boolean)
           .join(" ")}
-        aria-hidden="true">{icon}</span
+        aria-hidden="true"
       >
+        {icon}
+      </span>
     {/each}
   </span>
 {:else}
@@ -74,6 +84,7 @@
     {disabled}
     onmouseleave={() => (hover = 0)}
     {...rest}
+    {...expressionFrame()}
   >
     <legend class="bless-rating__legend bless-sr">{label}</legend>
     {#each Array.from({ length: max }, (_, i) => i + 1) as n (n)}

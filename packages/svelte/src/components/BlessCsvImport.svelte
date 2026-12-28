@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   /**
    * Parses CSV text after RFC 4180: fields in double quotes can hold commas, line breaks,
    * and "" for one quote. Lines end in LF or CRLF. Empty lines at the end are dropped.
@@ -61,7 +62,7 @@
     empty: string;
   }
 
-  export interface BlessCsvImportProps {
+  export interface BlessCsvImportProps extends BlessExpressionOptions {
     /** the fields of your records */
     fields: BlessImportField[];
     /** the rows to show in the preview */
@@ -74,11 +75,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessCsvImport.css";
 
   let {
+    expression,
+    expressionMotion,
     fields,
     preview = 5,
     labels,
@@ -86,6 +91,8 @@
     class: className = "",
     ...rest
   }: BlessCsvImportProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCsvImport");
   const text = $derived<BlessCsvImportLabels>({
@@ -143,14 +150,10 @@
   const missing = $derived(records.length - good.length);
 </script>
 
-<div class={["bless-csv", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-csv", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <label class="bless-csv__file">
     <span class="bless-csv__label">{text.file}</span>
-    <input
-      type="file"
-      accept=".csv,text/csv"
-      onchange={(e) => read(e.currentTarget.files?.[0])}
-    />
+    <input type="file" accept=".csv,text/csv" onchange={(e) => read(e.currentTarget.files?.[0])} />
   </label>
   {#if loaded}
     {#if !body.length}

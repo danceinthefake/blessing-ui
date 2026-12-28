@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessLayoutProps {
+  export interface BlessLayoutProps extends BlessExpressionOptions {
     breakpoint?: number;
     reveal?: boolean;
     leftWidth?: string;
@@ -21,11 +22,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { usePan } from "../runes/useGesture.svelte";
   import "@blessing-ui/core/styles/components/BlessLayout.css";
 
   let {
+    expression,
+    expressionMotion,
     breakpoint = 1024,
     reveal = true,
     leftWidth = "280px",
@@ -42,6 +47,8 @@
     class: className = "",
     ...rest
   }: BlessLayoutProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   let root = $state<HTMLElement | undefined>();
   let narrow = $state(false);
@@ -108,11 +115,7 @@
       if (e.phase === "start") {
         const x = e.event.clientX;
         fromEdge =
-          leftSlot && x <= edge
-            ? "left"
-            : rightSlot && x >= innerWidth - edge
-              ? "right"
-              : null;
+          leftSlot && x <= edge ? "left" : rightSlot && x >= innerWidth - edge ? "right" : null;
       } else if (e.phase === "end") {
         if (fromEdge === "left" && e.dx > 60) left = true;
         else if (fromEdge === "right" && e.dx < -60) right = true;
@@ -153,6 +156,7 @@
   style={`--_lw: ${leftWidth}; --_rw: ${rightWidth}`}
   onkeydown={onKey}
   {...rest}
+  {...expressionFrame()}
 >
   {#if header}
     <header class="bless-layout__header">{@render header()}</header>

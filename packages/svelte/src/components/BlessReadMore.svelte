@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessReadMoreLabels {
@@ -6,7 +7,7 @@
     less: string;
   }
 
-  export interface BlessReadMoreProps {
+  export interface BlessReadMoreProps extends BlessExpressionOptions {
     lines?: number;
     open?: boolean;
     labels?: Partial<BlessReadMoreLabels>;
@@ -17,10 +18,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessReadMore.css";
 
   let {
+    expression,
+    expressionMotion,
     lines = 3,
     open = $bindable(false),
     labels,
@@ -28,6 +33,8 @@
     class: className = "",
     ...rest
   }: BlessReadMoreProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessReadMore");
   const text = $derived<BlessReadMoreLabels>({
@@ -61,11 +68,17 @@
   });
 </script>
 
-<div class={["bless-readmore", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-readmore", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div
     id={`${uid}-text`}
     bind:this={content}
-    class={["bless-readmore__text", !open ? "bless-readmore__text--cut" : ""].filter(Boolean).join(" ")}
+    class={["bless-readmore__text", !open ? "bless-readmore__text--cut" : ""]
+      .filter(Boolean)
+      .join(" ")}
     style={`--_lines: ${lines}`}
   >
     {@render children?.()}

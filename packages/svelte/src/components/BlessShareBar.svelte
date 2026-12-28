@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessShareTarget {
     label: string;
     /** the share link of the service, with the page in it */
@@ -12,7 +13,7 @@
     copied: string;
   }
 
-  export interface BlessShareBarProps {
+  export interface BlessShareBarProps extends BlessExpressionOptions {
     /** the page to share */
     url: string;
     title?: string;
@@ -26,12 +27,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { copyText } from "@blessing-ui/core/utils/copyText";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessShareBar.css";
 
   let {
+    expression,
+    expressionMotion,
     url,
     title,
     targets = [],
@@ -40,6 +45,8 @@
     onshared,
     ...rest
   }: BlessShareBarProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessShareBar");
   const text = $derived<BlessShareBarLabels>({
@@ -74,7 +81,13 @@
   }
 </script>
 
-<div class={["bless-share", className].filter(Boolean).join(" ")} role="group" aria-label={text.title} {...rest}>
+<div
+  class={["bless-share", className].filter(Boolean).join(" ")}
+  role="group"
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if canShare}
     <button type="button" class="bless-share__btn is-main" onclick={share}>
       <span aria-hidden="true">⇪</span>

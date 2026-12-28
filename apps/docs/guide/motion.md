@@ -67,7 +67,7 @@ If the system asks for reduced motion, every duration token is `0s`. Things appe
 
 ## In your own components
 
-The keyframes are global, so you can use them with the tokens.
+Blessing components load the motion they use. For custom lists, charts or voice effects, import `blessing-ui/tokens.css` once in your app entry so the helpers are available even on pages with only a Button.
 
 ```css
 .my-panel {

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessStepStatus = "pending" | "running" | "done" | "failed" | "skipped";
 
   export interface BlessPlanStep {
@@ -14,7 +15,7 @@
     summary: (done: number, total: number) => string;
   };
 
-  export interface BlessAgentPlanProps {
+  export interface BlessAgentPlanProps extends BlessExpressionOptions {
     steps: BlessPlanStep[];
     /** the goal of the plan, at the top */
     title?: string;
@@ -25,6 +26,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -37,12 +40,16 @@
   };
 
   let {
+    expression,
+    expressionMotion,
     steps,
     title,
     labels,
     class: className = "",
     ...rest
   }: BlessAgentPlanProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAgentPlan");
   const text = $derived<BlessAgentPlanLabels>({
@@ -64,6 +71,7 @@
   class={["bless-plan", className].filter(Boolean).join(" ")}
   aria-label={title ?? text.summary(done, steps.length)}
   {...rest}
+  {...expressionFrame()}
 >
   <header class="bless-plan__head">
     {#if title}

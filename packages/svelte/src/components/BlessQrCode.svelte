@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessQrCodeProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessQrCodeProps extends BlessExpressionOptions {
     /** boolean module grid, e.g. `encode(text).data` from uqr */
     matrix: boolean[][];
     /** what the code encodes — used for the accessible label */
@@ -19,9 +20,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessQrCode.css";
 
   let {
+    expression,
+    expressionMotion,
     matrix,
     value,
     size = 160,
@@ -33,6 +38,8 @@
     class: className = "",
     ...rest
   }: BlessQrCodeProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   const n = $derived(matrix.length);
   const path = $derived.by(() => {
@@ -51,6 +58,7 @@
   class={["bless-qr", frame ? "bless-qr--frame" : "", className].filter(Boolean).join(" ")}
   style:--_s={`${size}px`}
   {...rest}
+  {...expressionFrame()}
 >
   <svg
     class="bless-qr__svg"

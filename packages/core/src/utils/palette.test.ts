@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { contrastRatio } from "./contrast";
+import { apcaContrast, contrastRatio } from "./contrast";
 import { BLESS_MOOD_SURFACES, derivePalette, paletteCss } from "./palette";
 
 describe("derivePalette", () => {
-  it("meets WCAG AA contrast across Daylight, Golden hour, and Night", () => {
+  it("meets WCAG AA and APCA Lc 60 for text across Daylight, Golden hour, and Night", () => {
     for (const petal of ["#e85078", "#1667de", "#c8e018", "#2a9d8f", "#5870f8"]) {
       const p = derivePalette(petal);
       expect(contrastRatio(p.accent, "#ffffff")!).toBeGreaterThanOrEqual(4.5);
@@ -14,10 +14,18 @@ describe("derivePalette", () => {
         BLESS_MOOD_SURFACES.golden.surface,
       ]) {
         expect(contrastRatio(p.accentText, bg)!).toBeGreaterThanOrEqual(4.5);
+        expect(
+          Math.abs(apcaContrast(p.accentText, bg)!),
+          `${petal} text on ${bg}`,
+        ).toBeGreaterThanOrEqual(60);
         expect(contrastRatio(p.chart1, bg)!).toBeGreaterThanOrEqual(3);
       }
       for (const bg of [BLESS_MOOD_SURFACES.night.bg, BLESS_MOOD_SURFACES.night.surface]) {
         expect(contrastRatio(p.accentTextDark, bg)!).toBeGreaterThanOrEqual(4.5);
+        expect(
+          Math.abs(apcaContrast(p.accentTextDark, bg)!),
+          `${petal} dark text on ${bg}`,
+        ).toBeGreaterThanOrEqual(60);
       }
     }
   });

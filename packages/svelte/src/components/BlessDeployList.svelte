@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessDeployState = "queued" | "building" | "ready" | "failed" | "canceled";
 
   export interface BlessDeploy {
@@ -26,7 +27,7 @@
     list: string;
   };
 
-  export interface BlessDeployListProps {
+  export interface BlessDeployListProps extends BlessExpressionOptions {
     deploys: BlessDeploy[];
     labels?: Partial<BlessDeployListLabels>;
     onrollback?: (id: string) => void;
@@ -37,6 +38,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessDeployList.css";
 
@@ -50,6 +53,8 @@
   };
 
   let {
+    expression,
+    expressionMotion,
     deploys,
     labels,
     onrollback,
@@ -57,6 +62,8 @@
     class: className = "",
     ...rest
   }: BlessDeployListProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessDeployList");
   const text = $derived<BlessDeployListLabels>({
@@ -80,6 +87,7 @@
   role="list"
   aria-label={text.list}
   {...rest}
+  {...expressionFrame()}
 >
   {#each deploys as d (d.id)}
     <li>
@@ -89,7 +97,8 @@
           .join(" ")}
       >
         <span class="bless-deploys__state">
-          <span aria-hidden="true">{MARK[d.state]}</span> {text[d.state]}
+          <span aria-hidden="true">{MARK[d.state]}</span>
+          {text[d.state]}
         </span>
         <span class="bless-deploys__main">
           <span class="bless-deploys__env">

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessDataViewLabels {
@@ -8,7 +9,7 @@
     empty: string;
   }
 
-  export interface BlessDataViewProps<T = unknown> {
+  export interface BlessDataViewProps<T = unknown> extends BlessExpressionOptions {
     items: T[];
     rowKey?: (item: T, index: number) => string | number;
     pageSize?: number;
@@ -27,6 +28,8 @@
 </script>
 
 <script lang="ts" generics="T">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessPagination from "./BlessPagination.svelte";
   import BlessToggle from "./BlessToggle.svelte";
@@ -34,6 +37,8 @@
   import "@blessing-ui/core/styles/components/BlessDataView.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     rowKey,
     pageSize = 0,
@@ -49,6 +54,9 @@
     ...rest
   }: BlessDataViewProps<T> = $props();
 
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
+
   const pack = useLabelPack("BlessDataView");
   const text = $derived<BlessDataViewLabels>({
     layout: "Layout",
@@ -60,23 +68,21 @@
   });
 
   let page = $state(1);
-  const pages = $derived(
-    pageSize ? Math.max(1, Math.ceil(items.length / pageSize)) : 1,
-  );
+  const pages = $derived(pageSize ? Math.max(1, Math.ceil(items.length / pageSize)) : 1);
 
   $effect(() => {
     if (page > pages) page = pages;
   });
 
-  const slice = $derived(
-    pageSize ? items.slice((page - 1) * pageSize, page * pageSize) : items,
-  );
+  const slice = $derived(pageSize ? items.slice((page - 1) * pageSize, page * pageSize) : items);
 </script>
 
 <div
   class={["bless-dataview", `bless-dataview--${layout}`, className].filter(Boolean).join(" ")}
   style={`--_col: ${columns}`}
   {...rest}
+  {...appearance}
+  data-bless-view="list"
 >
   {#if header || switchable}
     <div class="bless-dataview__bar">
@@ -111,6 +117,11 @@
     </div>
   {/if}
   {#if pages > 1}
-    <BlessPagination bind:value={page} total={pages} class="bless-dataview__pager" onchange={(p) => (page = p)} />
+    <BlessPagination
+      bind:value={page}
+      total={pages}
+      class="bless-dataview__pager"
+      onchange={(p) => (page = p)}
+    />
   {/if}
 </div>

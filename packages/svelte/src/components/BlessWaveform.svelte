@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessWaveformProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessWaveformProps extends BlessExpressionOptions {
     /** the position from 0 (start) to 1 (end) */
     value?: number;
     /** loudness per slice, 0 to 1. Compute them on your server for a long file. */
@@ -23,10 +24,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { downsample, loadPeaks } from "@blessing-ui/core/helpers/waveform";
   import "@blessing-ui/core/styles/components/BlessWaveform.css";
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable(0),
     peaks,
     src,
@@ -41,6 +46,8 @@
     onerror,
     ...rest
   }: BlessWaveformProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   let decoded = $state<number[]>([]);
 
@@ -87,6 +94,7 @@
     .join(" ")}
   style={mergedStyle}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-wave__bars" aria-hidden="true">
     {#each shown as p, i (i)}

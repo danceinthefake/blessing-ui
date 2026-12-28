@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessFileItem {
     id: string;
     name: string;
@@ -22,7 +23,7 @@
     items: (n: number) => string;
   }
 
-  export interface BlessFileBrowserProps {
+  export interface BlessFileBrowserProps extends BlessExpressionOptions {
     items: BlessFileItem[];
     /** the folders from the top down to this one; the last is the current folder */
     path?: { id: string; label: string }[];
@@ -38,10 +39,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessFileBrowser.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     path = [],
     view = $bindable<"grid" | "list">("grid"),
@@ -53,6 +58,8 @@
     onchange,
     ...rest
   }: BlessFileBrowserProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessFileBrowser");
   const text = $derived<BlessFileBrowserLabels>({
@@ -113,7 +120,7 @@
   }
 </script>
 
-<div class={["bless-files", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-files", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <div class="bless-files__bar">
     <nav aria-label={text.path} class="bless-files__path">
       <ol role="list">

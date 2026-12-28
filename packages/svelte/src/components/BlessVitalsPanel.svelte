@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessVital {
     id: string;
     label: string;
@@ -19,7 +20,7 @@
     range: (low: string, high: string) => string;
   }
 
-  export interface BlessVitalsPanelProps {
+  export interface BlessVitalsPanelProps extends BlessExpressionOptions {
     vitals: BlessVital[];
     locale?: string;
     labels?: Partial<BlessVitalsPanelLabels>;
@@ -35,18 +36,24 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessVitalsPanel.css";
 
   const MARK = { low: "▼", high: "▲", normal: "✓" } as const;
 
   let {
+    expression,
+    expressionMotion,
     vitals,
     locale = "en",
     labels,
     class: className = "",
     ...rest
   }: BlessVitalsPanelProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessVitalsPanel");
   const text = $derived<BlessVitalsPanelLabels>({
@@ -81,6 +88,7 @@
   class={["bless-vitals", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <ul class="bless-vitals__grid">
     {#each vitals as v (v.id)}
@@ -106,7 +114,10 @@
           </span>
         {/if}
         <span class="bless-vitals__meta">
-          {#if v.normal}{text.range(num.format(v.normal[0]), num.format(v.normal[1]))}{/if}{#if v.normal && v.time}{" · "}{/if}{v.time ?? ""}
+          {#if v.normal}{text.range(
+              num.format(v.normal[0]),
+              num.format(v.normal[1]),
+            )}{/if}{#if v.normal && v.time}{" · "}{/if}{v.time ?? ""}
         </span>
       </li>
     {/each}

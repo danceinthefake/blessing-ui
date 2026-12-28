@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessNavItem {
@@ -9,7 +10,7 @@
     external?: boolean;
   }
 
-  export interface BlessSidebarNavProps {
+  export interface BlessSidebarNavProps extends BlessExpressionOptions {
     items: BlessNavItem[];
     active?: string;
     label?: string;
@@ -21,12 +22,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/navigation-expressions.css";
   import { useLink } from "../runes/useLink.svelte";
   import BlessBadge from "./BlessBadge.svelte";
   import BlessDash from "./BlessDash.svelte";
   import "@blessing-ui/core/styles/components/BlessSidebarNav.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     active,
     label = "Main",
@@ -36,10 +41,18 @@
     ...rest
   }: BlessSidebarNavProps = $props();
 
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
+
   const link = useLink();
 </script>
 
-<nav class={["bless-sidebar-nav", className].filter(Boolean).join(" ")} aria-label={label} {...rest}>
+<nav
+  class={["bless-sidebar-nav", className].filter(Boolean).join(" ")}
+  aria-label={label}
+  {...rest}
+  {...appearance}
+>
   <ul role="list" class="bless-sidebar-nav__list">
     {#each items as navItem (navItem.href)}
       {@const tag = link(navItem.href, navItem.external, "a")}

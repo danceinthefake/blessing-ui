@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessScrollAreaProps {
+  export interface BlessScrollAreaProps extends BlessExpressionOptions {
     axis?: "y" | "x" | "both";
     /** fade edges to hint overflow */
     fade?: boolean;
@@ -17,9 +18,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessScrollArea.css";
 
   let {
+    expression,
+    expressionMotion,
     axis = "y",
     fade = true,
     height,
@@ -30,6 +35,8 @@
     children,
     ...rest
   }: BlessScrollAreaProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   const classes = $derived(
     ["bless-scroll", `bless-scroll--${axis}`, fade ? "bless-scroll--fade" : "", className]
@@ -52,6 +59,7 @@
   role={label ? "region" : undefined}
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   {@render children?.()}
 </div>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessChecklistItem {
@@ -14,7 +15,7 @@
     dismiss: string;
   }
 
-  export interface BlessOnboardingChecklistProps {
+  export interface BlessOnboardingChecklistProps extends BlessExpressionOptions {
     items: BlessChecklistItem[];
     title?: string;
     persist?: string;
@@ -34,6 +35,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { readJson, writeJson } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -43,6 +46,8 @@
   import "@blessing-ui/core/styles/components/BlessOnboardingChecklist.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     title = "Getting started",
     persist,
@@ -59,6 +64,8 @@
     ondismiss,
     ...rest
   }: BlessOnboardingChecklistProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessOnboardingChecklist");
   const text = $derived<BlessOnboardingChecklistLabels>({
@@ -130,6 +137,7 @@
       .join(" ")}
     aria-labelledby={`${uid}-t`}
     {...rest}
+    {...expressionFrame()}
   >
     <header class="bless-checklist__head">
       <button
@@ -144,18 +152,34 @@
         <span class="bless-checklist__chev" aria-hidden="true">{collapsed ? "▸" : "▾"}</span>
       </button>
       {#if dismissible}
-        <button type="button" class="bless-checklist__close" aria-label={text.dismiss} onclick={close}>×</button>
+        <button
+          type="button"
+          class="bless-checklist__close"
+          aria-label={text.dismiss}
+          onclick={close}
+        >
+          ×
+        </button>
       {/if}
     </header>
-    <BlessProgress value={known} max={Math.max(1, total)} size="sm" label={text.progress(known, total)} />
+    <BlessProgress
+      value={known}
+      max={Math.max(1, total)}
+      size="sm"
+      label={text.progress(known, total)}
+    />
     {#if !collapsed}
       <div id={`${uid}-b`} class="bless-checklist__body">
         <ul class="bless-stagger bless-checklist__list" role="list">
           {#each items as it (it.id)}
             <li class="bless-checklist__item">
-              <BlessCheckbox bind:checked={done} value={it.id} description={it.description}>{it.label}</BlessCheckbox>
+              <BlessCheckbox bind:checked={done} value={it.id} description={it.description}>
+                {it.label}
+              </BlessCheckbox>
               {#if it.action && !done.includes(it.id)}
-                <BlessButton size="sm" variant="outline" onclick={() => onselect?.(it)}>{it.action}</BlessButton>
+                <BlessButton size="sm" variant="outline" onclick={() => onselect?.(it)}>
+                  {it.action}
+                </BlessButton>
               {/if}
             </li>
           {/each}

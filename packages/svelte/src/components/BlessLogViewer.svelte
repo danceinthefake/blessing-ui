@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface AnsiSegment {
     text: string;
     cls: string;
@@ -53,7 +54,7 @@
     count: (shown: number, total: number) => string;
   }
 
-  export interface BlessLogViewerProps {
+  export interface BlessLogViewerProps extends BlessExpressionOptions {
     lines: string[];
     height?: string;
     label?: string;
@@ -67,12 +68,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessVirtualScroller from "./BlessVirtualScroller.svelte";
   import "@blessing-ui/core/styles/components/BlessLogViewer.css";
 
   let {
+    expression,
+    expressionMotion,
     lines,
     height = "320px",
     label = "Log",
@@ -81,6 +86,8 @@
     class: className = "",
     ...rest
   }: BlessLogViewerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessLogViewer");
   const text = $derived<BlessLogViewerLabels>({
@@ -121,7 +128,7 @@
   });
 </script>
 
-<div class={["bless-log", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-log", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <div class="bless-log__bar">
     <input
       bind:value={query}

@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessButtonProps {
+  export interface BlessButtonProps extends BlessExpressionOptions {
     variant?: "solid" | "outline" | "ghost";
     color?: "text" | "accent" | "danger";
     size?: "sm" | "md" | "lg";
@@ -15,6 +16,8 @@
     /** icon-only: equal padding all round */
     icon?: boolean;
     class?: string;
+    onpointerdown?: (e: PointerEvent) => void;
+    onpointerdowncapture?: (e: PointerEvent) => void;
     onclick?: (e: MouseEvent) => void;
     prefix?: Snippet;
     children?: Snippet;
@@ -24,12 +27,16 @@
 </script>
 
 <script lang="ts">
+  import { createPressGuard } from "../runes/press";
   import { useLink } from "../runes/useLink.svelte";
-  import BlessSkew from "./BlessSkew.svelte";
-  import BlessSpinner from "./BlessSpinner.svelte";
+  import Plate from "../internal/Plate.svelte";
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/spin.css";
   import "@blessing-ui/core/styles/components/BlessButton.css";
 
   let {
+    expression,
+    expressionMotion,
     variant = "solid",
     color = "text",
     size = "md",
@@ -40,6 +47,7 @@
     block = false,
     icon = false,
     class: className = "",
+    onpointerdowncapture,
     onclick,
     prefix,
     children,
@@ -47,12 +55,15 @@
     ...rest
   }: BlessButtonProps = $props();
 
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
   const link = useLink();
   const tag = $derived(link(href, undefined, "button", rest.download));
   const inactive = $derived(disabled || loading);
   const skewColor = $derived(variant === "solid" ? color : "none");
   const classes = $derived(
     [
+      "bless-skew",
+      `bless-skew--${skewColor}`,
       "bless-button",
       `bless-button--${variant}`,
       `bless-button--${color}`,
@@ -66,28 +77,36 @@
       .join(" "),
   );
 
+  const press = createPressGuard();
+  // Svelte skips delegated events on disabled ancestors of the pressed label.
+  function capturePress(e: PointerEvent) {
+    press.begin(e, inactive);
+    onpointerdowncapture?.call(e.currentTarget, e);
+  }
+
   function handleClick(e: MouseEvent) {
-    if (inactive) e.preventDefault();
+    if (inactive || press.blocked(e)) e.preventDefault();
     else onclick?.(e);
   }
 </script>
 
-<BlessSkew
-  as={tag.is}
+<Plate
   {...tag.attrs}
   {...rest}
-  color={skewColor}
+  as={tag.is}
+  {...expressionFrame()}
   class={classes}
   type={href ? undefined : type}
   disabled={href ? undefined : disabled}
   aria-disabled={inactive || undefined}
   aria-busy={loading || undefined}
   tabindex={href && inactive ? -1 : undefined}
+  onpointerdowncapture={capturePress}
   onclick={handleClick}
 >
   {#if loading}
-    <BlessSpinner size="sm" label="" />
+    <span class="bless-spinner bless-spinner--sm bless-spinner--current" aria-hidden="true"></span>
   {:else if prefix}
     {@render prefix()}
   {/if}{@render children?.()}{@render suffix?.()}
-</BlessSkew>
+</Plate>

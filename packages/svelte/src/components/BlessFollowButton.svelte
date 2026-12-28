@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessFollowButtonLabels {
     follow: string;
     following: string;
@@ -7,7 +8,7 @@
     unfollowed: (name: string) => string;
   }
 
-  export interface BlessFollowButtonProps {
+  export interface BlessFollowButtonProps extends BlessExpressionOptions {
     /** the person or page to follow, for screen readers */
     name: string;
     /** whether the reader follows the target */
@@ -23,6 +24,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   // The words change from Follow to Following, so the button has no aria-pressed:
   // a toggle with a name that changes would say the state twice.
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -30,6 +33,8 @@
   import "@blessing-ui/core/styles/components/BlessFollowButton.css";
 
   let {
+    expression,
+    expressionMotion,
     name,
     value = $bindable(false),
     followers,
@@ -39,6 +44,8 @@
     class: className = "",
     ...rest
   }: BlessFollowButtonProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessFollowButton");
   const text = $derived<BlessFollowButtonLabels>({
@@ -70,7 +77,11 @@
   }
 </script>
 
-<span class={["bless-follow", className].filter(Boolean).join(" ")} {...rest}>
+<span
+  class={["bless-follow", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <button
     type="button"
     class={["bless-follow__button", value ? "is-on" : ""].filter(Boolean).join(" ")}

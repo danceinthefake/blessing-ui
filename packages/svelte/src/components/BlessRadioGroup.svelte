@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessRadioGroupProps {
+  export interface BlessRadioGroupProps extends BlessExpressionOptions {
     id?: string;
     name?: string;
     label?: string;
@@ -17,12 +18,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/form-expressions.css";
   import { setContext } from "svelte";
   import { useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import { radioKey, type RadioGroupContext } from "./radio";
   import "@blessing-ui/core/styles/components/BlessRadioGroup.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     name,
     label,
@@ -35,6 +40,9 @@
     children,
     ...rest
   }: BlessRadioGroupProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
@@ -71,6 +79,7 @@
   aria-invalid={invalidNow || undefined}
   aria-describedby={fs.describedby}
   {...rest}
+  {...appearance}
 >
   {#if label || labelSlot}
     <legend class="bless-radio-group__label">

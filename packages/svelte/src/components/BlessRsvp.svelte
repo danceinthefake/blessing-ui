@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessAvatarGroupItem } from "./BlessAvatarGroup.svelte";
 
   export type BlessRsvpAnswer = "yes" | "maybe" | "no";
@@ -9,7 +10,7 @@
     goingCount?: (n: number) => string;
   }
 
-  export interface BlessRsvpProps {
+  export interface BlessRsvpProps extends BlessExpressionOptions {
     counts?: Partial<Record<BlessRsvpAnswer, number>>;
     going?: BlessAvatarGroupItem[];
     label?: string;
@@ -22,6 +23,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatarGroup from "./BlessAvatarGroup.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -30,6 +33,8 @@
   const ANSWERS: BlessRsvpAnswer[] = ["yes", "maybe", "no"];
 
   let {
+    expression,
+    expressionMotion,
     counts = {},
     going = [],
     label,
@@ -39,6 +44,8 @@
     class: className = "",
     ...rest
   }: BlessRsvpProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessRsvp");
   const text = $derived({
@@ -59,7 +66,13 @@
   }
 </script>
 
-<div class={["bless-rsvp", className].filter(Boolean).join(" ")} role="group" aria-label={label ?? text.question} {...rest}>
+<div
+  class={["bless-rsvp", className].filter(Boolean).join(" ")}
+  role="group"
+  aria-label={label ?? text.question}
+  {...rest}
+  {...expressionFrame()}
+>
   <p class="bless-rsvp__question" aria-hidden="true">{label ?? text.question}</p>
   <div class="bless-rsvp__answers">
     {#each ANSWERS as a (a)}

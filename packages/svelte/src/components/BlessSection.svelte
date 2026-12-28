@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessSectionProps {
+  export interface BlessSectionProps extends BlessExpressionOptions {
     title?: string;
     /** watermark text; defaults to title. Pass "" to hide */
     watermark?: string;
@@ -25,10 +26,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import BlessWatermark from "./BlessWatermark.svelte";
   import "@blessing-ui/core/styles/components/BlessSection.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     watermark,
     watermarkPosition,
@@ -42,16 +47,17 @@
     ...rest
   }: BlessSectionProps = $props();
 
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
+
   const wm = $derived(watermark ?? title);
-  const showWatermark = $derived(
-    headline === "label" && wm !== undefined && wm !== "",
-  );
+  const showWatermark = $derived(headline === "label" && wm !== undefined && wm !== "");
   const headingTag = $derived(`h${headingLevel}`);
 </script>
 
 <section
   class={["bless-section", `bless-section--${headline}`, className].filter(Boolean).join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   {#if band}
     <div class="bless-section__band">{@render band()}</div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessBalanceCard,
     BlessBudgetBars,
@@ -15,6 +16,9 @@
   } from "blessing-ui";
   import { mockBankApi } from "./api";
   import { useBank } from "./useBank.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const money = { currency: "IDR", locale: "en-ID" } as const;
   const bank = useBank(mockBankApi, "2026-11-19");

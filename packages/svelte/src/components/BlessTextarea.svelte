@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessTextareaProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessTextareaProps extends BlessExpressionOptions {
     id?: string;
     value?: string;
     rows?: number;
@@ -20,10 +21,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/field.css";
+  import "@blessing-ui/core/styles/form-expressions.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessTextarea.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     value = $bindable(""),
     rows = 3,
@@ -39,6 +45,9 @@
     "aria-describedby": ariaDescribedby,
     ...rest
   }: BlessTextareaProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
@@ -57,6 +66,7 @@
 </script>
 
 <div
+  {...appearance}
   class={[
     "bless-textarea",
     isInvalid ? "bless-textarea--invalid" : "",
@@ -78,8 +88,7 @@
       {maxlength}
       class="bless-textarea__control"
       aria-invalid={isInvalid ? "true" : undefined}
-      aria-describedby={describedby}
-    ></textarea>
+      aria-describedby={describedby}></textarea>
   </div>
   <div class="bless-textarea__foot">
     {#if description}

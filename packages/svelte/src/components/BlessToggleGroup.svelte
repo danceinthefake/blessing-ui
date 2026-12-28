@@ -1,7 +1,10 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessToggleGroupProps<T extends string | number = string> {
+  export interface BlessToggleGroupProps<
+    T extends string | number = string,
+  > extends BlessExpressionOptions {
     type?: "single" | "multiple";
     value?: T | T[];
     disabled?: boolean;
@@ -14,11 +17,15 @@
 </script>
 
 <script lang="ts" generics="T extends string | number = string">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { setContext } from "svelte";
   import { toggleGroupKey, type ToggleGroupContext } from "./toggle";
   import "@blessing-ui/core/styles/components/BlessToggleGroup.css";
 
   let {
+    expression,
+    expressionMotion,
     type = "single",
     value = $bindable<T | T[] | undefined>(undefined),
     disabled = false,
@@ -28,6 +35,8 @@
     children,
     ...rest
   }: BlessToggleGroupProps<T> = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const ctx: ToggleGroupContext = {
     has(v: string | number) {
@@ -56,6 +65,7 @@
   role="group"
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   {@render children?.()}
 </div>

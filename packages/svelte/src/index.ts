@@ -909,6 +909,8 @@ export type {
 export { luhn, cardBrand, formatCard } from "@blessing-ui/core/helpers/card";
 // Runes & Actions
 export { portal } from "./runes/portal";
+export { blessExpressions, provideExpression, useExpression, expressionAttributes } from "./runes/useExpression.svelte";
+export type { BlessExpression, BlessExpressionOptions, BlessExpressionScope } from "./runes/useExpression.svelte";
 export { useTheme, blessPalettes, resetThemeState } from "./runes/useTheme.svelte";
 export type { BlessTheme, BlessPalette } from "./runes/useTheme.svelte";
 export { useToast, toastState, pauseToasts, resumeToasts } from "./runes/useToast.svelte";
@@ -963,7 +965,7 @@ export { useWidth } from "./runes/useWidth.svelte";
 export { blessIcons } from "@blessing-ui/core/helpers/icons";
 export type { BlessIconName, BlessIconShape } from "@blessing-ui/core/helpers/icons";
 export { toISO, fromISO, addDays, addMonths, isoToday } from "@blessing-ui/core/utils/date";
-export { contrastRatio, hexToRgb, luminance, wcagLevels } from "@blessing-ui/core/utils/contrast";
+export { apcaContrast, contrastRatio, hexToRgb, luminance, wcagLevels } from "@blessing-ui/core/utils/contrast";
 export { labelsId } from "@blessing-ui/core/locales/id";
 export type { BlessLabelsFull } from "@blessing-ui/core/locales/types";
 

@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessCheckboxProps {
+  export interface BlessCheckboxProps extends BlessExpressionOptions {
     id?: string;
     /** boolean for a standalone box, or an array of selected values when paired with `value` */
     checked?: boolean | Array<string | number>;
@@ -19,10 +20,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/choice.css";
+  import "@blessing-ui/core/styles/form-expressions.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessCheckbox.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     checked = $bindable<boolean | Array<string | number>>(false),
     value,
@@ -36,6 +42,9 @@
     children,
     ...rest
   }: BlessCheckboxProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
@@ -66,6 +75,7 @@
 </script>
 
 <label
+  {...appearance}
   class={[
     "bless-checkbox",
     disabled ? "bless-checkbox--disabled" : "",

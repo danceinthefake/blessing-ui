@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessFlag {
     key: string;
     name: string;
@@ -14,7 +15,7 @@
     off: string;
   }
 
-  export interface BlessFeatureFlagsProps {
+  export interface BlessFeatureFlagsProps extends BlessExpressionOptions {
     flags: BlessFlag[];
     enabled?: Record<string, boolean>;
     labels?: Partial<BlessFeatureFlagsLabels>;
@@ -25,11 +26,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSwitch from "./BlessSwitch.svelte";
   import "@blessing-ui/core/styles/components/BlessFeatureFlags.css";
 
   let {
+    expression,
+    expressionMotion,
     flags,
     enabled = $bindable<Record<string, boolean>>({}),
     labels,
@@ -37,6 +42,8 @@
     class: className = "",
     ...rest
   }: BlessFeatureFlagsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessFeatureFlags");
   const text = $derived<BlessFeatureFlagsLabels>({
@@ -54,15 +61,19 @@
   }
 </script>
 
-<section class={["bless-flags", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-flags", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <ul class="bless-stagger bless-flags__list">
     {#each flags as f (f.key)}
       <li class={["bless-flags__item", enabled[f.key] ? "is-on" : ""].filter(Boolean).join(" ")}>
         <div class="bless-flags__main">
           <BlessSwitch
             checked={!!enabled[f.key]}
-            onchange={(e: Event) =>
-              set(f.key, (e.currentTarget as HTMLInputElement).checked)}
+            onchange={(e: Event) => set(f.key, (e.currentTarget as HTMLInputElement).checked)}
           >
             {#snippet children()}
               <span class="bless-flags__name">{f.name}</span>

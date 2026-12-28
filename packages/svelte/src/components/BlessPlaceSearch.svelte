@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPlace {
     id: string;
     name: string;
@@ -18,7 +19,7 @@
     failed: string;
   }
 
-  export interface BlessPlaceSearchProps {
+  export interface BlessPlaceSearchProps extends BlessExpressionOptions {
     /** your search: it gets the text and returns the places */
     search: (query: string) => Promise<BlessPlace[]>;
     value?: BlessPlace | null;
@@ -34,12 +35,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessPlaceSearch.css";
 
   let {
+    expression,
+    expressionMotion,
     search,
     value = $bindable<BlessPlace | null>(null),
     delay = 250,
@@ -50,6 +55,8 @@
     onchange,
     ...rest
   }: BlessPlaceSearchProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPlaceSearch");
   const text = $derived<BlessPlaceSearchLabels>({
@@ -166,7 +173,7 @@
   }
 </script>
 
-<div class={["bless-places", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-places", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <label for="{id}-q" class="bless-places__label">{text.label}</label>
   <div class="bless-places__box">
     <svg viewBox="0 0 24 24" class="bless-places__glass" aria-hidden="true">

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessProductionCounterLabels {
     title: string;
     good: string;
@@ -11,7 +12,7 @@
     said: (good: string, scrap: string) => string;
   }
 
-  export interface BlessProductionCounterProps {
+  export interface BlessProductionCounterProps extends BlessExpressionOptions {
     target?: number;
     locale?: string;
     labels?: Partial<BlessProductionCounterLabels>;
@@ -23,11 +24,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessProductionCounter.css";
 
   let {
+    expression,
+    expressionMotion,
     target,
     locale = "en",
     labels,
@@ -36,6 +41,8 @@
     class: className = "",
     ...rest
   }: BlessProductionCounterProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessProductionCounter");
   const text = $derived<BlessProductionCounterLabels>({
@@ -81,17 +88,26 @@
   const share = $derived(target ? Math.min(1, good / target) : 0);
 </script>
 
-<section class={["bless-prodcount", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-prodcount", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-prodcount__numbers">
     <div class="bless-prodcount__num is-good">
       <span class="bless-prodcount__label">{text.good}</span>
       <strong>{num.format(good)}</strong>
-      {#if target}<span class="bless-prodcount__target">{text.target(num.format(target))}</span>{/if}
+      {#if target}<span class="bless-prodcount__target">
+          {text.target(num.format(target))}
+        </span>{/if}
     </div>
     <div class="bless-prodcount__num is-scrap">
       <span class="bless-prodcount__label">{text.scrap}</span>
       <strong>{num.format(scrap)}</strong>
-      <span class="bless-prodcount__target">{text.yield(total ? pct.format(good / total) : "—")}</span>
+      <span class="bless-prodcount__target">
+        {text.yield(total ? pct.format(good / total) : "—")}
+      </span>
     </div>
   </div>
   {#if target}
@@ -100,9 +116,15 @@
     </div>
   {/if}
   <div class="bless-prodcount__buttons">
-    <button type="button" class="bless-prodcount__btn is-good" onclick={() => count("good")}>{text.addGood}</button>
-    <button type="button" class="bless-prodcount__btn is-scrap" onclick={() => count("scrap")}>{text.addScrap}</button>
+    <button type="button" class="bless-prodcount__btn is-good" onclick={() => count("good")}>
+      {text.addGood}
+    </button>
+    <button type="button" class="bless-prodcount__btn is-scrap" onclick={() => count("scrap")}>
+      {text.addScrap}
+    </button>
   </div>
-  <button type="button" class="bless-prodcount__undo" disabled={!history.length} onclick={undo}>↶ {text.undo}</button>
+  <button type="button" class="bless-prodcount__undo" disabled={!history.length} onclick={undo}>
+    ↶ {text.undo}
+  </button>
   <span class="bless-sr" role="status">{said}</span>
 </section>

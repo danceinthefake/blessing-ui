@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessHabit {
     id: string;
     name: string;
@@ -11,7 +12,7 @@
     mark: (habit: string, day: string) => string;
   }
 
-  export interface BlessHabitTrackerProps {
+  export interface BlessHabitTrackerProps extends BlessExpressionOptions {
     habits: BlessHabit[];
     /** the done days of each habit, by id */
     done?: Record<string, string[]>;
@@ -49,11 +50,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessHabitTracker.css";
 
   let {
+    expression,
+    expressionMotion,
     habits,
     done = $bindable<Record<string, string[]>>({}),
     days = 7,
@@ -64,6 +69,8 @@
     class: className = "",
     ...rest
   }: BlessHabitTrackerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessHabitTracker");
   const text = $derived<BlessHabitTrackerLabels>({
@@ -87,12 +94,8 @@
   const last = $derived(end ?? today);
   const dates = $derived(last ? lastDays(last, days) : []);
   const fmt = (iso: string, o: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(locale, { ...o, timeZone: "UTC" }).format(
-      new Date(`${iso}T00:00:00Z`),
-    );
-  const sets = $derived(
-    Object.fromEntries(habits.map((h) => [h.id, new Set(done[h.id] ?? [])])),
-  );
+    new Intl.DateTimeFormat(locale, { ...o, timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const sets = $derived(Object.fromEntries(habits.map((h) => [h.id, new Set(done[h.id] ?? [])])));
 
   function toggle(id: string, day: string) {
     const s = new Set(sets[id]);
@@ -104,7 +107,7 @@
   }
 </script>
 
-<div class={["bless-habits", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-habits", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   {#if dates.length && last}
     <table class="bless-habits__table">
       <thead>

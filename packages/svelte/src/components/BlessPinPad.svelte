@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPinPadLabels {
     /** the name of the pad */
     pin: string;
@@ -7,7 +8,7 @@
     clear: string;
   }
 
-  export interface BlessPinPadProps {
+  export interface BlessPinPadProps extends BlessExpressionOptions {
     value?: string;
     /** digits in the PIN */
     length?: number;
@@ -25,6 +26,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -33,6 +36,8 @@
   const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 
   let {
+    expression,
+    expressionMotion,
     value = $bindable(""),
     length = 4,
     name,
@@ -44,6 +49,8 @@
     onfinish,
     ...rest
   }: BlessPinPadProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPinPad");
   const text = $derived<BlessPinPadLabels>({
@@ -104,6 +111,7 @@
   aria-label={text.pin}
   onkeydown={onKey}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-pinpad__dots" aria-hidden="true">
     {#each dots as i (i)}

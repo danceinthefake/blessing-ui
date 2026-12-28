@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessAuditAction = "created" | "updated" | "deleted" | "viewed";
   export interface BlessAuditEntry {
     id: string;
@@ -20,7 +21,7 @@
     empty: string;
   }
 
-  export interface BlessAuditLogProps {
+  export interface BlessAuditLogProps extends BlessExpressionOptions {
     entries: BlessAuditEntry[];
     labels?: Partial<BlessAuditLogLabels>;
     class?: string;
@@ -29,12 +30,23 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessAuditLog.css";
   import "@blessing-ui/core/styles/sr.css";
 
-  let { entries, labels, class: className = "", ...rest }: BlessAuditLogProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    entries,
+    labels,
+    class: className = "",
+    ...rest
+  }: BlessAuditLogProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAuditLog");
   const text = $derived<BlessAuditLogLabels>({
@@ -58,7 +70,12 @@
   };
 </script>
 
-<section class={["bless-audit", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-audit", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <ol class="bless-stagger bless-audit__list" role="list">
     {#each entries as e (e.id)}
       <li class={["bless-audit__entry", `is-${e.action}`].join(" ")}>

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessSpeedDialAction {
@@ -8,7 +9,7 @@
     color?: "text" | "accent" | "danger";
   }
 
-  export interface BlessSpeedDialProps {
+  export interface BlessSpeedDialProps extends BlessExpressionOptions {
     actions: BlessSpeedDialAction[];
     direction?: "up" | "down" | "left" | "right";
     label?: string;
@@ -25,9 +26,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessSpeedDial.css";
 
   let {
+    expression,
+    expressionMotion,
     actions,
     direction = "up",
     label = "Actions",
@@ -40,6 +45,8 @@
     class: className = "",
     ...rest
   }: BlessSpeedDialProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const id = $props.id();
   let root = $state<HTMLElement | undefined>();
@@ -85,6 +92,7 @@
   onkeydown={onKeyDown}
   onfocusout={onBlur}
   {...rest}
+  {...expressionFrame()}
 >
   <button
     type="button"
@@ -102,7 +110,13 @@
       {/if}
     </span>
   </button>
-  <div {id} class="bless-speed-dial__list" role="group" aria-label={label} inert={!open || undefined}>
+  <div
+    {id}
+    class="bless-speed-dial__list"
+    role="group"
+    aria-label={label}
+    inert={!open || undefined}
+  >
     {#each actions as a, i (a.value)}
       <button
         type="button"

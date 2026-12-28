@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessExcerptLabels {
@@ -9,7 +10,7 @@
     readerTitle: string;
   }
 
-  export interface BlessExcerptProps {
+  export interface BlessExcerptProps extends BlessExpressionOptions {
     /** Leaning nameplate label above the excerpt card */
     title?: string;
     /** Optional metadata line in the card header */
@@ -39,12 +40,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessModal from "./BlessModal.svelte";
   import "@blessing-ui/core/styles/components/BlessExcerpt.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     subtitle,
     code,
@@ -61,6 +66,8 @@
     class: className = "",
     ...rest
   }: BlessExcerptProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessExcerpt");
   const text = $derived<BlessExcerptLabels>({
@@ -120,6 +127,7 @@
     .join(" ")}
   aria-label={title}
   {...rest}
+  {...expressionFrame()}
 >
   {#if title}
     <span class="bless-excerpt__name"><span>{title}</span></span>

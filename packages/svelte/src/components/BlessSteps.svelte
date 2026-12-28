@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessStep {
     label: string;
     description?: string;
@@ -8,7 +9,7 @@
     go: (number: number, label: string) => string;
   }
 
-  export interface BlessStepsProps {
+  export interface BlessStepsProps extends BlessExpressionOptions {
     steps: BlessStep[];
     orientation?: "horizontal" | "vertical";
     /** completed steps are buttons that call onselect; "all" makes every step one */
@@ -23,10 +24,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessSteps.css";
 
   let {
+    expression,
+    expressionMotion,
     steps,
     orientation = "horizontal",
     clickable,
@@ -37,6 +42,8 @@
     class: className = "",
     ...rest
   }: BlessStepsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSteps");
   const text = $derived<BlessStepsLabels>({
@@ -60,6 +67,7 @@
   class={["bless-steps", `bless-steps--${orientation}`, className].filter(Boolean).join(" ")}
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   {#each steps as s, i (s.label)}
     {@const interactive = canGo(i)}

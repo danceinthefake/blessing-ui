@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessAppointmentStatus = "confirmed" | "pending" | "cancelled";
 
   export interface BlessAppointmentCardLabels extends Record<BlessAppointmentStatus, string> {
@@ -8,7 +9,7 @@
     cancel: string;
   }
 
-  export interface BlessAppointmentCardProps {
+  export interface BlessAppointmentCardProps extends BlessExpressionOptions {
     /** what the visit is for */
     title: string;
     /** YYYY-MM-DD */
@@ -31,6 +32,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -38,6 +41,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     date,
     time,
@@ -53,6 +58,8 @@
     oncancel,
     ...rest
   }: BlessAppointmentCardProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAppointmentCard");
   const text = $derived<BlessAppointmentCardLabels>({
@@ -79,7 +86,11 @@
   };
 </script>
 
-<article class={["bless-appt", `is-${status}`, className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-appt", `is-${status}`, className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-appt__date" aria-hidden="true">
     <span class="bless-appt__month">{fmt({ month: "short" })}</span>
     <span class="bless-appt__day">{fmt({ day: "numeric" })}</span>
@@ -118,7 +129,9 @@
         <BlessButton size="sm" variant="outline" onclick={() => onreschedule?.()}>
           {text.reschedule}
         </BlessButton>
-        <BlessButton size="sm" variant="ghost" onclick={() => oncancel?.()}>{text.cancel}</BlessButton>
+        <BlessButton size="sm" variant="ghost" onclick={() => oncancel?.()}>
+          {text.cancel}
+        </BlessButton>
       </div>
     {/if}
   </div>

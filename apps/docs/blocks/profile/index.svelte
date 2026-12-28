@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAchievements,
     BlessActivityFeed,
@@ -11,6 +12,9 @@
   } from "blessing-ui";
   import { mockProfileApi } from "./api";
   import { useProfile } from "./useProfile.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const profileApi = useProfile(mockProfileApi, "rina");
   const now = Date.UTC(2026, 10, 22, 12);

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessBadge,
     BlessButton,
@@ -8,6 +9,9 @@
     BlessSwitch,
     BlessText,
   } from "blessing-ui";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   let yearly = $state(false);
   const plans = [
@@ -55,8 +59,9 @@
           <BlessText size="xl" weight="light">{price(p.monthly)}</BlessText><BlessText
             size="xs"
             muted
-          >{" / "}{yearly ? "year" : "month"}</BlessText
           >
+            {" / "}{yearly ? "year" : "month"}
+          </BlessText>
         </p>
         <BlessButton
           variant={p.hot ? "solid" : "outline"}

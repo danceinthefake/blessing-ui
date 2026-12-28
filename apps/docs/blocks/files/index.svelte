@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { tick } from "svelte";
 
   import {
@@ -18,6 +19,9 @@
   } from "blessing-ui";
   import { mockFilesApi } from "./api";
   import { useFiles } from "./useFiles.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const files = useFiles(mockFilesApi);
   const MB = 1024 * 1024;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessGrid,
     BlessLanguageSwitcher,
@@ -8,6 +9,9 @@
     BlessText,
   } from "blessing-ui";
   import { mockFooterApi as api } from "./api";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const columns = [
     {

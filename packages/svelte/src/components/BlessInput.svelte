@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessInputProps {
+  export interface BlessInputProps extends BlessExpressionOptions {
     id?: string;
     value?: string | number;
     type?: string;
@@ -24,10 +25,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/field.css";
+  import "@blessing-ui/core/styles/form-expressions.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessInput.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     value = $bindable<string | number>(""),
     type = "text",
@@ -45,6 +51,9 @@
     suffix,
     ...rest
   }: BlessInputProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
@@ -75,6 +84,7 @@
 </script>
 
 <div
+  {...appearance}
   class={[
     "bless-input",
     `bless-input--${size}`,

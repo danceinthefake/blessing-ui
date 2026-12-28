@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessLeader {
     id: string | number;
     name: string;
@@ -19,7 +20,7 @@
     you: string;
   }
 
-  export interface BlessLeaderboardProps {
+  export interface BlessLeaderboardProps extends BlessExpressionOptions {
     rows: BlessLeader[];
     me?: string | number;
     limit?: number;
@@ -41,6 +42,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
@@ -48,6 +51,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     rows,
     me,
     limit = 0,
@@ -57,6 +62,8 @@
     class: className = "",
     ...rest
   }: BlessLeaderboardProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessLeaderboard");
   const text = $derived<BlessLeaderboardLabels>({
@@ -76,7 +83,8 @@
   const ranked = $derived(rankLeaders(rows));
   const shown = $derived.by(() => {
     const all = ranked;
-    if (!limit || all.length <= limit) return { top: all, mine: undefined as (typeof all)[number] | undefined };
+    if (!limit || all.length <= limit)
+      return { top: all, mine: undefined as (typeof all)[number] | undefined };
     const top = all.slice(0, limit);
     const mine = top.some((r) => r.id === me) ? undefined : all.find((r) => r.id === me);
     return { top, mine };
@@ -93,7 +101,11 @@
   }
 </script>
 
-<table class={["bless-leaders", className].filter(Boolean).join(" ")} {...rest}>
+<table
+  class={["bless-leaders", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <caption class="bless-sr">{label}</caption>
   <thead class="bless-sr">
     <tr>
@@ -111,7 +123,11 @@
       {#each group as r (r.id)}
         {@const m = move(r)}
         <tr
-          class={["bless-leaders__row", r.id === me ? "is-me" : "", r.rank <= 3 ? `is-top${r.rank}` : ""]
+          class={[
+            "bless-leaders__row",
+            r.id === me ? "is-me" : "",
+            r.rank <= 3 ? `is-top${r.rank}` : "",
+          ]
             .filter(Boolean)
             .join(" ")}
           aria-current={r.id === me ? "true" : undefined}
@@ -125,15 +141,15 @@
             </span>
           </th>
           <td class={["bless-leaders__move", `is-${m.dir}`].join(" ")}>
-            <span aria-hidden="true"
-              >{m.dir === "up"
+            <span aria-hidden="true">
+              {m.dir === "up"
                 ? `▲ ${r.previous! - r.rank}`
                 : m.dir === "down"
                   ? `▼ ${r.rank - r.previous!}`
                   : m.dir === "new"
                     ? "●"
-                    : "–"}</span
-            >
+                    : "–"}
+            </span>
             <span class="bless-sr">{m.text}</span>
           </td>
           <td class="bless-leaders__score">{fmt(r.score)}</td>

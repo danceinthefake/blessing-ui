@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPricingPlan {
     id: string;
     name: string;
@@ -23,7 +24,7 @@
     save: (pct: number) => string;
   }
 
-  export interface BlessPricingTableProps {
+  export interface BlessPricingTableProps extends BlessExpressionOptions {
     plans: BlessPricingPlan[];
     currency?: string;
     locale?: string;
@@ -36,6 +37,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessToggle from "./BlessToggle.svelte";
@@ -43,6 +46,8 @@
   import "@blessing-ui/core/styles/components/BlessPricingTable.css";
 
   let {
+    expression,
+    expressionMotion,
     plans,
     currency = "USD",
     locale = "en",
@@ -52,6 +57,8 @@
     class: className = "",
     ...rest
   }: BlessPricingTableProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessPricingTable");
   const text = $derived<BlessPricingTableLabels>({
@@ -87,7 +94,11 @@
   );
 </script>
 
-<div class={["bless-pricing", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-pricing", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-pricing__switch">
     <BlessToggleGroup bind:value={period} label={text.period}>
       <BlessToggle value="monthly">{text.monthly}</BlessToggle>
@@ -97,7 +108,11 @@
   </div>
   <ul role="list" class="bless-stagger bless-pricing__plans">
     {#each plans as p (p.id)}
-      <li class={["bless-pricing__plan", p.featured ? "bless-pricing__plan--featured" : ""].filter(Boolean).join(" ")}>
+      <li
+        class={["bless-pricing__plan", p.featured ? "bless-pricing__plan--featured" : ""]
+          .filter(Boolean)
+          .join(" ")}
+      >
         {#if p.featured}<span class="bless-pricing__badge">{text.featured}</span>{/if}
         <p class="bless-pricing__name">{p.name}</p>
         {#if p.description}<p class="bless-pricing__desc">{p.description}</p>{/if}

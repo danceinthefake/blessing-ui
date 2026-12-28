@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessSelectionAction {
@@ -18,7 +19,7 @@
     label: string;
   }
 
-  export interface BlessSelectionToolbarProps {
+  export interface BlessSelectionToolbarProps extends BlessExpressionOptions {
     actions?: BlessSelectionAction[];
     /** the fewest letters a selection needs before the toolbar shows */
     minLength?: number;
@@ -32,11 +33,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useRovingFocus } from "../runes/useRovingFocus.svelte";
   import "@blessing-ui/core/styles/components/BlessSelectionToolbar.css";
 
   let {
+    expression,
+    expressionMotion,
     actions = [],
     minLength = 1,
     labels,
@@ -46,6 +51,8 @@
     children,
     ...rest
   }: BlessSelectionToolbarProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSelectionToolbar");
   const text = $derived<BlessSelectionToolbarLabels>({
@@ -111,13 +118,21 @@
   });
 </script>
 
-<div bind:this={area} class={["bless-seltool", className].filter(Boolean).join(" ")} onkeydown={hide} {...rest}>
+<div
+  bind:this={area}
+  class={["bless-seltool", className].filter(Boolean).join(" ")}
+  onkeydown={hide}
+  {...rest}
+  {...expressionFrame()}
+>
   {@render children?.()}
   {#if current}
     <!-- svelte-ignore a11y_interactive_supports_focus (focus moves to the buttons inside the toolbar, not to the toolbar) -->
     <div
       bind:this={bar}
-      class={["bless-seltool__bar", at.below ? "bless-seltool__bar--below" : ""].filter(Boolean).join(" ")}
+      class={["bless-seltool__bar", at.below ? "bless-seltool__bar--below" : ""]
+        .filter(Boolean)
+        .join(" ")}
       role="toolbar"
       aria-label={text.label}
       style:left="{at.x}px"

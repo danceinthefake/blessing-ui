@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessPullQuoteProps {
+  export interface BlessPullQuoteProps extends BlessExpressionOptions {
     /** the quote, without quote marks */
     text?: string;
     /** who said it */
@@ -18,9 +19,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessPullQuote.css";
 
   let {
+    expression,
+    expressionMotion,
     text,
     speaker,
     role,
@@ -30,11 +35,14 @@
     children,
     ...rest
   }: BlessPullQuoteProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 </script>
 
 <figure
   class={["bless-pullquote", `is-${align}`, className].filter(Boolean).join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <blockquote class="bless-pullquote__quote" {cite}>
     <p>

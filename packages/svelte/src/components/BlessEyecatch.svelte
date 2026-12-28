@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessEyecatchProps {
+  export interface BlessEyecatchProps extends BlessExpressionOptions {
     /** the small line over the title, for example "Episode 01" */
     kicker?: string;
     title: string;
@@ -17,6 +18,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   // An anime eyecatch: the title card at a break. A slash of accent wipes across a dark band
   // when the band first scrolls into view. A band that is in view when the page opens shows at
   // once, because an entrance on arrival reads as a flicker.
@@ -24,6 +27,8 @@
   import "@blessing-ui/core/styles/components/BlessEyecatch.css";
 
   let {
+    expression,
+    expressionMotion,
     kicker,
     title,
     num,
@@ -33,6 +38,8 @@
     children,
     ...rest
   }: BlessEyecatchProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   let el = $state<HTMLElement | undefined>(undefined);
   const aos = useAnimateOnScroll(() => el);
@@ -58,6 +65,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <span class="bless-eyecatch__slash" aria-hidden="true"></span>
   {#if num}

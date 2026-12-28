@@ -1,10 +1,14 @@
 # Blessing UI — design document
 
+> **Historical design and implementation record.** For new work, follow the [Phase 11 design specification](design/README.md) and [design review process](DESIGN-LANGUAGE.md#design-review-process). The original rules below include earlier choices for shape, movement and color.
+
 Blessing UI is a Svelte 5 component library. The docs site is VitePress in `apps/docs`. Vue 0.14 stays frozen in `packages/vue`.
 
 The visual language comes from saenai.tv. The notes stay outside this repository. The story is on the [story page](https://ui.blessing.id/design/story/). The UI is gray. One accent family supplies color. Megumi pink is the default. Five more accents use `data-palette`. Plates stay upright and lean when they need attention.
 
 Writing standard: all prose follows ASD-STE100. See the "Writing standard" section in [README.md](./README.md).
+
+Before implementation, follow the [design review process](DESIGN-LANGUAGE.md#design-review-process). Choose the leading principle for each interaction and explain how the others support it.
 
 ## 1. Principles
 

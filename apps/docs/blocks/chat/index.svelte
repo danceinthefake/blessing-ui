@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import {
     BlessAvatar,
     BlessBubble,
@@ -10,6 +11,9 @@
   } from "blessing-ui";
   import { mockChatApi } from "./api";
   import { useChat } from "./useChat.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const chat = useChat(mockChatApi);
   // Enter sends — but not the Enter that confirms an IME conversion (Japanese, Chinese, Korean input)

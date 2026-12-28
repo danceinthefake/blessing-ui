@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessProfileStat {
@@ -11,7 +12,7 @@
     following: string;
   }
 
-  export interface BlessProfileCardProps {
+  export interface BlessProfileCardProps extends BlessExpressionOptions {
     name: string;
     handle?: string;
     avatar?: string;
@@ -31,12 +32,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessProfileCard.css";
 
   let {
+    expression,
+    expressionMotion,
     name,
     handle,
     avatar,
@@ -53,6 +58,8 @@
     class: className = "",
     ...rest
   }: BlessProfileCardProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessProfileCard");
   const text = $derived<BlessProfileCardLabels>({
@@ -72,7 +79,11 @@
   }
 </script>
 
-<article class={["bless-profile", className].filter(Boolean).join(" ")} {...rest}>
+<article
+  class={["bless-profile", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div
     class="bless-profile__cover"
     style={cover ? `background-image: url(${JSON.stringify(cover)})` : undefined}

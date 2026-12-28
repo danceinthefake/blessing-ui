@@ -68,6 +68,90 @@ describe("Svelte 5 foundational primitives (C4)", () => {
     expect(a.getAttribute("tabindex")).toBe("-1");
   });
 
+  it.each([undefined, "#receipt"])(
+    "ignores a press begun while loading (href %s)",
+    async (href) => {
+      const onclick = vi.fn((event: MouseEvent) => event.preventDefault());
+      const onpointerdown = vi.fn();
+      const props = {
+        href,
+        loading: true,
+        onclick,
+        onpointerdown,
+        children: textSnippet("Check"),
+      };
+      const { container, rerender } = render(BlessButton, { props });
+      const button = container.firstElementChild as HTMLElement;
+      const pointer = { pointerId: 7, pointerType: "touch", isPrimary: true };
+      await fireEvent.pointerDown(button, pointer);
+      await rerender({ ...props, loading: false });
+      expect(onpointerdown).toHaveBeenCalledOnce();
+
+      // Keyboard and programmatic activations are independent of the held pointer.
+      await fireEvent.click(button, { detail: 0 });
+      expect(onclick).toHaveBeenCalledOnce();
+      // Moving to a mouse must not authorize the original touch.
+      await fireEvent.pointerDown(button, { pointerId: 1, pointerType: "mouse" });
+      const release = new PointerEvent("click", {
+        ...pointer,
+        bubbles: true,
+        cancelable: true,
+        detail: 1,
+      });
+      await fireEvent(button, release);
+      expect(release.defaultPrevented).toBe(true);
+      expect(onclick).toHaveBeenCalledOnce();
+
+      await fireEvent.pointerDown(button, pointer);
+      await fireEvent.click(button, { detail: 1 });
+      expect(onclick).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  it("blocks a press on the label of a native disabled button even after it becomes enabled", async () => {
+    const onclick = vi.fn();
+    const onpointerdowncapture = vi.fn();
+    const props = {
+      disabled: true,
+      onclick,
+      onpointerdowncapture,
+      children: textSnippet("Retry reply"),
+    };
+    const { container, rerender } = render(BlessButton, { props });
+    const label = container.querySelector("button .bless-skew__inner")!;
+    const pointer = { pointerId: 1, pointerType: "mouse" };
+    await fireEvent.pointerDown(label, pointer);
+    expect(onpointerdowncapture).toHaveBeenCalledOnce();
+    await rerender({ ...props, disabled: false });
+    await fireEvent.click(label, { detail: 1 });
+    expect(onclick).not.toHaveBeenCalled();
+
+    await fireEvent.pointerDown(label, pointer);
+    await fireEvent.click(label, { detail: 1 });
+    expect(onclick).toHaveBeenCalledOnce();
+  });
+
+  it("handles clicks without pointer IDs and recovers after cancellation", async () => {
+    const onclick = vi.fn();
+    const props = { href: "#receipt", disabled: true, onclick };
+    const { container, rerender } = render(BlessButton, { props });
+    const link = container.querySelector("a")!;
+    await fireEvent.pointerDown(link);
+    await rerender({ ...props, disabled: false });
+    const click = new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 });
+    await fireEvent(link, click);
+    expect(click.defaultPrevented).toBe(true);
+    expect(onclick).not.toHaveBeenCalled();
+
+    await rerender(props);
+    await fireEvent.pointerDown(link);
+    await fireEvent.pointerCancel(link);
+    await rerender({ ...props, disabled: false });
+    await fireEvent.pointerDown(link);
+    await fireEvent.click(link, { detail: 1 });
+    expect(onclick).toHaveBeenCalledOnce();
+  });
+
   it("BlessBadge renders default NEW! and custom children", () => {
     const def = render(BlessBadge);
     expect(def.container.textContent?.trim()).toBe("NEW!");

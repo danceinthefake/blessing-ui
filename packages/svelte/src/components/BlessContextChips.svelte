@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export type BlessContextKind = "file" | "page" | "image" | "folder" | "selection";
   export interface BlessContextItem {
     id: string;
@@ -13,7 +14,7 @@
     remove: string;
   }
 
-  export interface BlessContextChipsProps {
+  export interface BlessContextChipsProps extends BlessExpressionOptions {
     items: BlessContextItem[];
     addable?: boolean;
     labels?: Partial<BlessContextChipsLabels>;
@@ -25,11 +26,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessChip from "./BlessChip.svelte";
   import "@blessing-ui/core/styles/components/BlessContextChips.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     addable = false,
     labels,
@@ -38,6 +43,8 @@
     onadd,
     ...rest
   }: BlessContextChipsProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessContextChips");
   const text = $derived<BlessContextChipsLabels>({
@@ -54,7 +61,11 @@
   });
 </script>
 
-<div class={["bless-ctxchips", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-ctxchips", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if items.length}
     <ul class="bless-ctxchips__list" role="list" aria-label={text.list}>
       {#each items as c (c.id)}
@@ -77,6 +88,8 @@
     </ul>
   {/if}
   {#if addable}
-    <button type="button" class="bless-ctxchips__add" onclick={() => onadd?.()}>+ {text.add}</button>
+    <button type="button" class="bless-ctxchips__add" onclick={() => onadd?.()}>
+      + {text.add}
+    </button>
   {/if}
 </div>

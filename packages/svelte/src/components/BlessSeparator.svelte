@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessSeparatorProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessSeparatorProps extends BlessExpressionOptions {
     orientation?: "horizontal" | "vertical";
     /** purely visual (aria-hidden) vs semantic <hr> */
     decorative?: boolean;
@@ -12,9 +13,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessSeparator.css";
 
   let {
+    expression,
+    expressionMotion,
     orientation = "horizontal",
     decorative = false,
     color = "border",
@@ -22,6 +27,8 @@
     class: className = "",
     ...rest
   }: BlessSeparatorProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 </script>
 
 {#if label}
@@ -31,6 +38,7 @@
       .join(" ")}
     aria-hidden={decorative || undefined}
     {...rest}
+    {...expressionFrame()}
   >
     <span class="bless-separator__label">{label}</span>
   </div>
@@ -49,5 +57,6 @@
     aria-orientation={!decorative && orientation === "vertical" ? "vertical" : undefined}
     aria-hidden={decorative || undefined}
     {...rest}
+    {...expressionFrame()}
   ></svelte:element>
 {/if}

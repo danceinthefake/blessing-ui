@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessMentionOption {
     value: string;
     label: string;
     hint?: string;
   }
 
-  export interface BlessMentionProps {
+  export interface BlessMentionProps extends BlessExpressionOptions {
     options: BlessMentionOption[] | Record<string, BlessMentionOption[]>;
     triggers?: string[];
     limit?: number;
@@ -18,6 +19,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { useFloating } from "../runes/useFloating.svelte";
@@ -25,6 +28,8 @@
   import "@blessing-ui/core/styles/components/BlessMention.css";
 
   let {
+    expression,
+    expressionMotion,
     options,
     triggers = ["@"],
     limit = 8,
@@ -34,6 +39,8 @@
     onselect,
     ...rest
   }: BlessMentionProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const id = $props.id();
   let root = $state<HTMLElement | undefined>();
@@ -132,15 +139,15 @@
   });
 </script>
 
-<!-- svelte-ignore a11y_no_static_element_interactions (it receives the input and key events of the text field inside it) -->
 <div
   bind:this={root}
   class={["bless-mention", className].filter(Boolean).join(" ")}
   oninput={check}
   onkeydown={onKey}
-  onkeyup={(e) => e.key === "ArrowLeft" || e.key === "ArrowRight" ? check() : undefined}
+  onkeyup={(e) => (e.key === "ArrowLeft" || e.key === "ArrowRight" ? check() : undefined)}
   onclick={check}
   onfocusout={close}
+  {...expressionFrame()}
 >
   <BlessTextarea
     bind:value

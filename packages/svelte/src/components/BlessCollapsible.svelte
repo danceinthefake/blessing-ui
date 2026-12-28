@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessCollapsibleProps {
+  export interface BlessCollapsibleProps extends BlessExpressionOptions {
     title?: string | Snippet;
     /** native exclusive-open group (details name=) */
     name?: string;
@@ -15,9 +16,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessCollapsible.css";
 
   let {
+    expression,
+    expressionMotion,
     title,
     name,
     disabled = false,
@@ -27,6 +32,8 @@
     children,
     ...rest
   }: BlessCollapsibleProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   function handleToggle(e: Event) {
     const next = (e.currentTarget as HTMLDetailsElement).open;
@@ -47,6 +54,7 @@
   {name}
   ontoggle={handleToggle}
   {...rest}
+  {...expressionFrame()}
 >
   <summary
     class="bless-collapsible__summary"

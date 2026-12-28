@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessBulletChartLabels {
     target: string;
     /** the name of the band that holds the value */
     band: (index: number, count: number) => string;
   }
 
-  export interface BlessBulletChartProps {
+  export interface BlessBulletChartProps extends BlessExpressionOptions {
     /** the name of the number, at the start of the row */
     label: string;
     value: number;
@@ -26,11 +27,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, niceTicks, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessBulletChart.css";
 
   let {
+    expression,
+    expressionMotion,
     label,
     value,
     target,
@@ -44,6 +49,9 @@
     ...rest
   }: BlessBulletChartProps = $props();
 
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
+
   const pack = useLabelPack("BlessBulletChart");
   const text = $derived<BlessBulletChartLabels>({
     target: "target",
@@ -55,9 +63,7 @@
 
   const fmt = $derived(format ?? numberText);
   const top = $derived(
-    max ??
-      bands.at(-1) ??
-      niceTicks(min, Math.max(min, value, target ?? -Infinity), 4).at(-1)!,
+    max ?? bands.at(-1) ?? niceTicks(min, Math.max(min, value, target ?? -Infinity), 4).at(-1)!,
   );
 
   function pct(v: number) {
@@ -72,17 +78,18 @@
   });
 
   const valuetext = $derived(
-    [
-      fmt(value),
-      target !== undefined && `${text.target} ${fmt(target)}`,
-      band,
-    ]
+    [fmt(value), target !== undefined && `${text.target} ${fmt(target)}`, band]
       .filter(Boolean)
       .join(", "),
   );
 </script>
 
-<div class={["bless-bullet", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-bullet", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...appearance}
+  data-bless-view="chart"
+>
   <span class="bless-bullet__label">{label}</span>
   <div
     class="bless-bullet__track"

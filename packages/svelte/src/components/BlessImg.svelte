@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessImgProps {
+  export interface BlessImgProps extends BlessExpressionOptions {
     src: string;
     alt: string;
     ratio?: number | string;
@@ -18,11 +19,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { onMount } from "svelte";
   import BlessSkeleton from "./BlessSkeleton.svelte";
   import "@blessing-ui/core/styles/components/BlessImg.css";
 
   let {
+    expression,
+    expressionMotion,
     src,
     alt,
     ratio,
@@ -36,6 +41,8 @@
     error: errorSlot,
     ...rest
   }: BlessImgProps = $props();
+
+  const expressionFrame = useExpressionFrame("mark", () => ({ expression, expressionMotion }));
 
   let loaded = $state(false);
   let failed = $state(false);
@@ -54,7 +61,6 @@
       else if (el.src) failed = true;
     }
   });
-
 </script>
 
 <span
@@ -69,6 +75,7 @@
   style:aspect-ratio={ratio ?? undefined}
   style:--_fit={fit}
   {...rest}
+  {...expressionFrame()}
 >
   {#if placeholder && !loaded}
     <img src={placeholder} alt="" class="bless-img__placeholder" aria-hidden="true" />

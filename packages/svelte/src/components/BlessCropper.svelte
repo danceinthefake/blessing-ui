@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCropRect {
     /** pixels of the full-size image after `rotation` has been applied */
     x: number;
@@ -16,7 +17,7 @@
     loadError: string;
   }
 
-  export interface BlessCropperProps {
+  export interface BlessCropperProps extends BlessExpressionOptions {
     src: string;
     value?: BlessCropRect | null;
     /** width / height of the result, e.g. `1` or `16 / 9`; leave out to crop freely */
@@ -37,6 +38,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import {
     initialBox,
@@ -52,6 +55,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     src,
     value = $bindable<BlessCropRect | null>(null),
     aspect,
@@ -65,6 +70,8 @@
     class: className = "",
     ...rest
   }: BlessCropperProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCropper");
   const text = $derived<BlessCropperLabels>({
@@ -253,7 +260,11 @@
   }
 </script>
 
-<div class={["bless-cropper", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-cropper", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if failed}
     <p class="bless-cropper__error" role="alert">{text.loadError}</p>
   {:else}

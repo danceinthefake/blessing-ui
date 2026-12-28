@@ -1,9 +1,10 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessTreeNode } from "@blessing-ui/core/helpers/tree";
 
   export type { BlessTreeNode };
 
-  export interface BlessTreeProps {
+  export interface BlessTreeProps extends BlessExpressionOptions {
     nodes: BlessTreeNode[];
     selected?: string;
     label?: string;
@@ -14,11 +15,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import BlessTreeItem from "./BlessTreeItem.svelte";
   import "@blessing-ui/core/styles/components/BlessTree.css";
 
   let {
+    expression,
+    expressionMotion,
     nodes,
     selected = $bindable<string | undefined>(),
     label = "Tree",
@@ -26,6 +31,8 @@
     onselect,
     ...rest
   }: BlessTreeProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   let root = $state<HTMLElement | undefined>();
 
@@ -103,19 +110,12 @@
   aria-label={label}
   onkeydown={onKey}
   onfocusin={(e) => {
-    rove(
-      (e.target as HTMLElement).closest<HTMLElement>(".bless-tree__row") ?? undefined,
-    );
+    rove((e.target as HTMLElement).closest<HTMLElement>(".bless-tree__row") ?? undefined);
   }}
   {...rest}
+  {...expressionFrame()}
 >
   {#each nodes as n, i (n.id ?? i)}
-    <BlessTreeItem
-      node={n}
-      path={String(n.id ?? i)}
-      {selected}
-      level={1}
-      onselect={handleSelect}
-    />
+    <BlessTreeItem node={n} path={String(n.id ?? i)} {selected} level={1} onselect={handleSelect} />
   {/each}
 </ul>

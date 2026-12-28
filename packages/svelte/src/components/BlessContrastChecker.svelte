@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessContrastCheckerLabels {
     text: string;
     background: string;
@@ -15,7 +16,7 @@
     ui: string;
   }
 
-  export interface BlessContrastCheckerProps {
+  export interface BlessContrastCheckerProps extends BlessExpressionOptions {
     text?: string;
     background?: string;
     labels?: Partial<BlessContrastCheckerLabels>;
@@ -25,6 +26,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { contrastRatio, hexToRgb, wcagLevels } from "@blessing-ui/core/utils/contrast";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessContrastChecker.css";
@@ -33,12 +36,16 @@
   const LEVELS = ["aaText", "aaLarge", "aaaText", "aaaLarge", "ui"] as const;
 
   let {
+    expression,
+    expressionMotion,
     text: fg = $bindable("#3f4245"),
     background: bg = $bindable("#f4f4f5"),
     labels,
     class: className = "",
     ...rest
   }: BlessContrastCheckerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessContrastChecker");
   const copy = $derived<BlessContrastCheckerLabels>({
@@ -89,7 +96,11 @@
   }
 </script>
 
-<div class={["bless-contrast", className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-contrast", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-contrast__inputs">
     {#each FIELDS as f (f)}
       <label class="bless-contrast__field">

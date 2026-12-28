@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessPresenceCursor {
@@ -9,7 +10,7 @@
     color?: string;
   }
 
-  export interface BlessPresenceCursorsProps {
+  export interface BlessPresenceCursorsProps extends BlessExpressionOptions {
     cursors: BlessPresenceCursor[];
     track?: boolean;
     onmove?: (at: { x: number; y: number } | null) => void;
@@ -20,10 +21,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { reducedMotion } from "../runes/useMedia.svelte";
   import "@blessing-ui/core/styles/components/BlessPresenceCursors.css";
 
   let {
+    expression,
+    expressionMotion,
     cursors,
     track = true,
     onmove,
@@ -31,6 +36,8 @@
     class: className = "",
     ...rest
   }: BlessPresenceCursorsProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   const dur = $derived(reducedMotion() ? "0ms" : "var(--bless-duration-fast)");
 
@@ -62,6 +69,7 @@
   onpointermove={onMove}
   onpointerleave={onLeave}
   {...rest}
+  {...expressionFrame()}
 >
   {@render children?.()}
   <div class="bless-presence__layer" aria-hidden="true">

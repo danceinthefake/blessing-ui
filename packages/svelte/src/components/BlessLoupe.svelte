@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessLoupeProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessLoupeProps extends BlessExpressionOptions {
     src: string;
     alt: string;
     /** a larger version of the same picture for the lens; defaults to `src` */
@@ -14,9 +15,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessLoupe.css";
 
   let {
+    expression,
+    expressionMotion,
     src,
     alt,
     zoomSrc,
@@ -25,6 +30,8 @@
     class: className = "",
     ...rest
   }: BlessLoupeProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   let root = $state<HTMLElement | undefined>();
   /** the point under the finger / pointer, in px from the picture's top-left; null = lens hidden */
@@ -115,6 +122,7 @@
   onblur={hide}
   onkeydown={onKey}
   {...rest}
+  {...expressionFrame()}
 >
   <img {src} {alt} class="bless-loupe__img" draggable="false" />
   {#if lens}

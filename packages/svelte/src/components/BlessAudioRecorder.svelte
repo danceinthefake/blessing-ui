@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessAudioRecorderLabels {
     record: string;
     pause: string;
@@ -11,7 +12,7 @@
     unavailable: string;
   }
 
-  export interface BlessAudioRecorderProps {
+  export interface BlessAudioRecorderProps extends BlessExpressionOptions {
     /** stop by itself after this many seconds */
     maxDuration?: number;
     /** a type for MediaRecorder, for example `audio/webm`; used when the browser supports it */
@@ -29,6 +30,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { micLevel } from "@blessing-ui/core/utils/micLevel";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -37,6 +40,8 @@
   type RecorderState = "idle" | "recording" | "paused" | "done" | "unavailable";
 
   let {
+    expression,
+    expressionMotion,
     maxDuration,
     mimeType,
     bars = 40,
@@ -46,6 +51,8 @@
     onerror,
     ...rest
   }: BlessAudioRecorderProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAudioRecorder");
   const text = $derived<BlessAudioRecorderLabels>({
@@ -169,7 +176,11 @@
   });
 </script>
 
-<div class={["bless-rec", `bless-rec--${phase}`, className].filter(Boolean).join(" ")} {...rest}>
+<div
+  class={["bless-rec", `bless-rec--${phase}`, className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-rec__controls">
     {#if phase === "idle" || phase === "unavailable"}
       <BlessButton onclick={start}>

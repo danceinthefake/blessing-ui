@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessDrawerLabels {
     close: string;
   }
 
-  export interface BlessDrawerProps {
+  export interface BlessDrawerProps extends BlessExpressionOptions {
     title?: string;
     dismissible?: boolean;
     labels?: Partial<BlessDrawerLabels>;
@@ -24,6 +25,8 @@
   import BlessSheet from "./BlessSheet.svelte";
 
   let {
+    expression,
+    expressionMotion,
     title,
     dismissible = true,
     labels,
@@ -49,6 +52,8 @@
 </script>
 
 <BlessSheet
+  {expression}
+  {expressionMotion}
   bind:open
   side="bottom"
   handle

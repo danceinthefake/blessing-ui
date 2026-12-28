@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessRuleOption {
     id: string;
     /** reads in a sentence, for example "motion in the hall" */
@@ -28,7 +29,7 @@
     and: string;
   }
 
-  export interface BlessRuleBuilderProps {
+  export interface BlessRuleBuilderProps extends BlessExpressionOptions {
     triggers: BlessRuleOption[];
     conditions?: BlessRuleOption[];
     actions: BlessRuleOption[];
@@ -42,11 +43,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessRuleBuilder.css";
 
   let {
+    expression,
+    expressionMotion,
     triggers,
     conditions,
     actions,
@@ -57,6 +62,8 @@
     class: className = "",
     ...rest
   }: BlessRuleBuilderProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessRuleBuilder");
   const text = $derived<BlessRuleBuilderLabels>({
@@ -123,6 +130,7 @@
   class={["bless-rule", className].filter(Boolean).join(" ")}
   onsubmit={handleSave}
   {...rest}
+  {...expressionFrame()}
 >
   <fieldset class="bless-rule__part">
     <legend class="bless-rule__legend">{text.when}</legend>

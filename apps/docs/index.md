@@ -1,7 +1,7 @@
 ---
 layout: home
 title: Blessing UI
-titleTemplate: Warm paper, quiet ink, told like a story
+titleTemplate: Told like a Story · For Everyone
 markdownStyles: false
 ---
 

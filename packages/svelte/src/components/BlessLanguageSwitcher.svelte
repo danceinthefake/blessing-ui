@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessLanguage {
     /** a BCP 47 tag, for example "id" or "pt-BR" */
     code: string;
@@ -10,7 +11,7 @@
     label: string;
   }
 
-  export interface BlessLanguageSwitcherProps {
+  export interface BlessLanguageSwitcherProps extends BlessExpressionOptions {
     languages: BlessLanguage[];
     /** the page in each language: the switcher becomes a list of links */
     href?: (code: string) => string;
@@ -22,12 +23,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLink } from "../runes/useLink.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessLanguageSwitcher.css";
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     languages,
     href,
     value = $bindable<string>(),
@@ -35,6 +40,8 @@
     class: className = "",
     ...rest
   }: BlessLanguageSwitcherProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const link = useLink();
   const pack = useLabelPack("BlessLanguageSwitcher");
@@ -50,7 +57,12 @@
 </script>
 
 {#if href}
-  <nav class={["bless-lang", "bless-lang--links", className].filter(Boolean).join(" ")} aria-label={text.label} {...rest}>
+  <nav
+    class={["bless-lang", "bless-lang--links", className].filter(Boolean).join(" ")}
+    aria-label={text.label}
+    {...rest}
+    {...expressionFrame()}
+  >
     <ul role="list">
       {#each languages as l (l.code)}
         {@const t = tag(l.code)}
@@ -59,7 +71,9 @@
             <svelte:element
               this={t.is}
               {...t.attrs}
-              class={["bless-lang__link", l.code === value ? "is-current" : ""].filter(Boolean).join(" ")}
+              class={["bless-lang__link", l.code === value ? "is-current" : ""]
+                .filter(Boolean)
+                .join(" ")}
               lang={l.code}
               aria-current={l.code === value ? "true" : undefined}
               onclick={() => (value = l.code)}
@@ -70,7 +84,9 @@
             {@const Tag = t.is}
             <Tag
               {...t.attrs}
-              class={["bless-lang__link", l.code === value ? "is-current" : ""].filter(Boolean).join(" ")}
+              class={["bless-lang__link", l.code === value ? "is-current" : ""]
+                .filter(Boolean)
+                .join(" ")}
               lang={l.code}
               hreflang={l.code}
               aria-current={l.code === value ? "true" : undefined}
@@ -84,7 +100,11 @@
     </ul>
   </nav>
 {:else}
-  <label class={["bless-lang", className].filter(Boolean).join(" ")} {...rest}>
+  <label
+    class={["bless-lang", className].filter(Boolean).join(" ")}
+    {...rest}
+    {...expressionFrame()}
+  >
     <svg class="bless-lang__icon" viewBox="0 0 16 16" aria-hidden="true">
       <circle cx="8" cy="8" r="6.5" />
       <path d="M1.5 8h13M8 1.5c-2.2 2.4-2.2 10.6 0 13M8 1.5c2.2 2.4 2.2 10.6 0 13" />

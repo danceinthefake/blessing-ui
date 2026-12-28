@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessSubtask {
     id: string;
     title: string;
@@ -11,7 +12,7 @@
     subtasks?: BlessSubtask[];
   }
 
-  export interface BlessTaskListProps {
+  export interface BlessTaskListProps extends BlessExpressionOptions {
     tasks?: BlessTask[];
     today?: string;
     locale?: string;
@@ -29,11 +30,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessTaskList.css";
 
   let {
+    expression,
+    expressionMotion,
     tasks = $bindable<BlessTask[]>([]),
     today,
     locale = "en",
@@ -42,6 +47,8 @@
     class: className = "",
     ...rest
   }: BlessTaskListProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTaskList");
   const text = $derived({
@@ -58,16 +65,20 @@
   $effect(() => {
     if (typeof window === "undefined") return;
     const d = new Date();
-    local = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10);
+    local = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))
+      .toISOString()
+      .slice(0, 10);
   });
 
   const day = $derived(today ?? local);
   const ordered = $derived([...tasks.filter((t) => !t.done), ...tasks.filter((t) => t.done)]);
 
   function formatDate(iso: string) {
-    return new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", timeZone: "UTC" }).format(
-      new Date(`${iso}T00:00:00Z`),
-    );
+    return new Intl.DateTimeFormat(locale, {
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${iso}T00:00:00Z`));
   }
 
   function isLate(t: BlessTask) {
@@ -93,7 +104,12 @@
   }
 </script>
 
-<section class={["bless-tasks", className].filter(Boolean).join(" ")} aria-label={text.title} {...rest}>
+<section
+  class={["bless-tasks", className].filter(Boolean).join(" ")}
+  aria-label={text.title}
+  {...rest}
+  {...expressionFrame()}
+>
   <ul class="bless-stagger bless-tasks__list">
     {#each ordered as t (t.id)}
       <li class={["bless-tasks__task", t.done ? "is-done" : ""].filter(Boolean).join(" ")}>
@@ -112,7 +128,9 @@
             </span>
           {/if}
           {#if t.due}
-            <span class={["bless-tasks__due", isLate(t) ? "is-late" : ""].filter(Boolean).join(" ")}>
+            <span
+              class={["bless-tasks__due", isLate(t) ? "is-late" : ""].filter(Boolean).join(" ")}
+            >
               {text.due(formatDate(t.due))}{#if isLate(t)}{" · "}{text.late}{/if}
             </span>
           {/if}
@@ -133,8 +151,7 @@
                   <input
                     type="checkbox"
                     checked={!!s.done}
-                    onchange={(e) =>
-                      setSub(t, s.id, (e.currentTarget as HTMLInputElement).checked)}
+                    onchange={(e) => setSub(t, s.id, (e.currentTarget as HTMLInputElement).checked)}
                   />
                   <span class="bless-tasks__title">{s.title}</span>
                 </label>

@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessTimezonePickerProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessTimezonePickerProps extends BlessExpressionOptions {
     zones?: string[];
     at?: Date;
     detect?: boolean;
@@ -15,6 +16,8 @@
   import BlessCombobox from "./BlessCombobox.svelte";
 
   let {
+    expression,
+    expressionMotion,
     zones,
     at,
     detect,
@@ -26,10 +29,7 @@
   let mounted = $state(false);
 
   const options = $derived(
-    zoneOptions(
-      zones ?? (mounted ? allZones() : value ? [value] : []),
-      at ?? new Date(),
-    ),
+    zoneOptions(zones ?? (mounted ? allZones() : value ? [value] : []), at ?? new Date()),
   );
 
   $effect(() => {
@@ -42,4 +42,4 @@
   });
 </script>
 
-<BlessCombobox bind:value {options} {placeholder} {...rest} />
+<BlessCombobox bind:value {options} {placeholder} {...rest} {expression} {expressionMotion} />

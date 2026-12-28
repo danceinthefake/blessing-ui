@@ -1,5 +1,6 @@
 <script module lang="ts">
-  export interface BlessTimePickerProps {
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  export interface BlessTimePickerProps extends BlessExpressionOptions {
     id?: string;
     /** "HH:MM" or "HH:MM:SS" */
     value?: string;
@@ -22,10 +23,14 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessTimePicker.css";
 
   let {
+    expression,
+    expressionMotion,
     id: idProp,
     value = $bindable(""),
     step = 15,
@@ -41,6 +46,8 @@
     "aria-describedby": ariaDescribedby,
     ...rest
   }: BlessTimePickerProps = $props();
+
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const generatedId = $props.id();
   const fieldId = useFieldId(() => idProp, generatedId);
@@ -86,6 +93,7 @@
   ]
     .filter(Boolean)
     .join(" ")}
+  {...expressionFrame()}
 >
   <input
     {...rest}

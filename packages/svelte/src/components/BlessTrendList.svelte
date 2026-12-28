@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessTrend {
     id: string;
     /** the topic or tag, for example "#homestudio" */
@@ -15,7 +16,7 @@
     posts: (count: string) => string;
   }
 
-  export interface BlessTrendListProps {
+  export interface BlessTrendListProps extends BlessExpressionOptions {
     trends: BlessTrend[];
     locale?: string;
     labels?: Partial<BlessTrendListLabels>;
@@ -25,16 +26,22 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessTrendList.css";
 
   let {
+    expression,
+    expressionMotion,
     trends,
     locale = "en",
     labels,
     class: className = "",
     ...rest
   }: BlessTrendListProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessTrendList");
   const text = $derived<BlessTrendListLabels>({
@@ -53,6 +60,7 @@
   class={["bless-trends", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
+  {...expressionFrame()}
 >
   <h3 class="bless-trends__title">{text.title}</h3>
   <ol class="bless-stagger bless-trends__list" role="list">

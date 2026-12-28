@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   type Values = Record<string, unknown>;
@@ -12,7 +13,7 @@
     send: string;
   }
 
-  export interface BlessSavedFormProps {
+  export interface BlessSavedFormProps extends BlessExpressionOptions {
     /** the key of the draft in localStorage; make it unique for each form and each person */
     storageKey: string;
     /** the wait after the last change before a save, in milliseconds */
@@ -29,11 +30,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { onMount, untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessSavedForm.css";
 
   let {
+    expression,
+    expressionMotion,
     storageKey,
     delay = 600,
     locale = "en",
@@ -45,6 +50,8 @@
     children,
     ...rest
   }: BlessSavedFormProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSavedForm");
   const text = $derived<BlessSavedFormLabels>({
@@ -142,7 +149,12 @@
   }
 </script>
 
-<form class={["bless-saved", className].filter(Boolean).join(" ")} onsubmit={submit} {...rest}>
+<form
+  class={["bless-saved", className].filter(Boolean).join(" ")}
+  onsubmit={submit}
+  {...rest}
+  {...expressionFrame()}
+>
   {#if draft}
     <div class="bless-saved__draft" role="alert">
       <span>{text.found(time(draft.at))}</span>
@@ -156,6 +168,8 @@
   <div class="bless-saved__foot">
     <button type="submit" class="is-main">{text.send}</button>
     <button type="button" onclick={later}>{text.later}</button>
-    <span class="bless-saved__status" role="status">{savedAt ? text.saved(time(savedAt)) : ""}</span>
+    <span class="bless-saved__status" role="status">
+      {savedAt ? text.saved(time(savedAt)) : ""}
+    </span>
   </div>
 </form>

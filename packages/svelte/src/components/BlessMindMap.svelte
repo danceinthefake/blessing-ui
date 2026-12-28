@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessMindNode {
@@ -6,7 +7,7 @@
     children?: BlessMindNode[];
   }
 
-  export interface BlessMindMapProps {
+  export interface BlessMindMapProps extends BlessExpressionOptions {
     root: BlessMindNode;
     class?: string;
     [key: string]: unknown;
@@ -33,11 +34,21 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { chartColor } from "@blessing-ui/core/helpers/chart";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessMindMap.css";
 
-  let { root, class: className = "", ...rest }: BlessMindMapProps = $props();
+  let {
+    expression,
+    expressionMotion,
+    root,
+    class: className = "",
+    ...rest
+  }: BlessMindMapProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const layout = $derived.by(() => {
     const kids = root.children ?? [];
@@ -123,7 +134,11 @@
   </ul>
 {/snippet}
 
-<figure class={["bless-mind", className].filter(Boolean).join(" ")} {...rest}>
+<figure
+  class={["bless-mind", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <svg
     viewBox={`0 0 ${layout.width} ${layout.height}`}
     style={`max-inline-size: ${layout.width}px`}

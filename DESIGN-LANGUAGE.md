@@ -1,29 +1,90 @@
 # Blessing UI — design language
 
-Status: **implemented.** The component library is Svelte 5. The docs site is VitePress. Vue 0.14 stays in `packages/vue` and does not gain features. All seven build steps below are in the library (September 2026). Decisions still open are listed at the end.
+For new components, blocks and documentation, follow the [Phase 11 design specification](design/README.md) and [four Expressions](design/expressions.md). The [development build](design/migration.md#set-the-expression) supports Expression. Version 0.16.0 has no Expression API.
 
-A revamp is decided but not built yet (2026-11-25). See [Revamp 2026-11](#revamp-2026-11) at the end. Until it is built, the rest of this file describes the library as it is.
+The [six threads](#the-six-threads) and [design review process](#design-review-process) guide new work. The [build record](#as-design-rules) below them includes earlier rules and the November 2026 revamp proposals.
 
-Blessing UI takes the six philosophical threads of _Saekano_ as its design rules. At rest a control is calm and upright. A look at it makes it lean. A choice fills it with color. A group fuses it with its neighbors. Here the threads are abstract principles. They are not tied to any character, palette, or color.
+Blessing UI draws on six threads we see in _Saenai Heroine no Sodatekata_ (_Saekano_). Each thread runs through several lives in the story. All six carry across every theme and color palette.
 
-The user-facing version is the [Design language](https://danceinthefake.github.io/blessing-ui/design/) page of the docs. This file keeps the build record.
+The [Design language](https://danceinthefake.github.io/blessing-ui/design/) page presents these threads to readers. This file also keeps the build record.
 
 ## The six threads
 
-The series is built on six ideas, each lived through several characters rather than owned by one:
+### 1. Art and love
 
-| Thread                                 | The idea in the series                                                                                                 |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Art and love                           | Some callings ask you to leave the people who made you. The series refuses to call that only betrayal or only courage. |
-| Archetype and authenticity             | A genre is a wardrobe of costumes. Being real is refusing to wear one, and being seen accurately by someone who looks. |
-| Possibility and commitment             | A harem story lives on open doors. Growing up means finally closing them, and accepting the loss.                      |
-| Consumer becoming creator              | To love a story is to receive it. To make one is to answer for it. Passion has to become craft.                        |
-| Pride and belonging                    | Pride is armor, and armor keeps friends out. Belonging asks what we set down, and whether it was ever really us.       |
-| Talent and the fear of being surpassed | Talent lifts the one who carries it and unsettles everyone beside it. A pupil repays a teacher by surpassing them.     |
+We can fall in love with someone’s work before we know the person who made it. To be treasured as an artist can leave us wondering whether we are loved as a person. Sometimes the very calling that brought us close asks one of us to leave.
+
+### 2. Archetype and authenticity
+
+Sometimes we recognize the heroine before we recognize the girl in front of us. She may refuse the part, rewrite it or want it fiercely. Seeing her clearly means letting her answer change what we thought the story was about.
+
+### 3. Possibility and commitment
+
+While every ending is possible, each of us can imagine a place in the last scene. Choosing one future costs us others, including some we imagined together. After the choice comes a quieter question. What can we still be to each other?
+
+### 4. Consumer becoming creator
+
+Sometimes a story stays with us until we want to answer it with one of our own. Craft begins when we imagine the experience of the next reader or player. Creation becomes a shared responsibility when someone else counts on us to make their part possible.
+
+### 5. Belonging and voice
+
+We learn what to hide from what it has cost us to be seen. To belong is to have room for what we keep to ourselves and a voice in what we share. Even when someone steps in to help, the part of our life they hold in their hands is still ours.
+
+### 6. Comparison and self-worth
+
+Someone else’s gift can show us what is possible and make us wonder what we have left to offer. We may envy the very person we want to learn from. Sometimes we discover what we can give by helping that person go further.
+
+## Design review process
+
+A writer accepts an edit. The draft saves, but the reply fails. “Retry reply” tells the writer which action remains. “Try again” leaves them guessing.
+
+Blessing UI has **one design language**. Manuscript, Threshold, and Exchange are three principles within it. Library contributors decide which principle leads each interaction. Applications do not select a principle through a prop, theme, or Expression.
+
+Use this process for each new or changed component, block, and documentation example. Record the answers in the pull request or a linked design note.
+
+### 1. Start with the person
+
+- **Told like a Story.** Describe the goal, the action, the result, and what the person can do next.
+- **For Everyone.** Try the same task in a different setting. Use words that fit each audience.
+- Read [the six threads](#the-six-threads). Explain which tension matters most here and how it changes the design.
+
+### 2. Answer all three questions
+
+| Principle | Question | Example from the review |
+| --- | --- | --- |
+| **Manuscript** | What must the person understand? | The writer saved draft 5. The editor still has revision 4. |
+| **Threshold** | What can the person decide, and what changes after that choice? | The writer can retry the reply without applying the edit twice. |
+| **Exchange** | What response does the person need, and who acts next? | The editor receives the decision. The writer sees a receipt. |
+
+Choose the lead from the purpose of the interaction. Explain why it leads and how the other two support it. If the surrounding block supplies an answer, name that block. If no decision exists, say so. A read-only status needs no extra button.
+
+The lead can change during a task. A dialog that asks permission leads with Threshold. The same dialog leads with Exchange when it reports a failed reply. Manuscript keeps the revision visible in both states.
+
+### 3. Translate the answers into each Expression
+
+An Expression determines how the story unfolds. All four must preserve the facts, permissions, available actions, and outcome. Palette and mood remain independent.
+
+| Expression | How the failed reply can appear |
+| --- | --- |
+| Continuity | Keep the draft in place as the reply status changes. |
+| Composition | Frame the saved draft and failed reply side by side. |
+| Dialogue | Identify the recipient and put “Retry reply” beside the failure message. |
+| Narration | Summarize what succeeded and what remains in one sentence. |
+
+Describe all [four treatments](design/expressions.md) before implementation. List which ones the current change implements and which remain proposals. The [interactive study](experiments/philosophy/atlas/README.md) demonstrates these concepts. The study does not define a released API.
+
+### 4. Review the result
+
+- Trace the normal path and a relevant interruption through the component, its block, and its documentation.
+- Make sure the person can distinguish what succeeded, what failed, and what remains unknown.
+- Repeat with a keyboard, without color cues, and with motion off. Test system reduced motion separately.
+- Record the observed result for each implemented Expression. Link the example or test and identify any gaps.
+
+Use the [pull request checklist](.github/pull_request_template.md) to review these answers. Revisit the lead when the purpose changes.
 
 ## As design rules
 
-Each thread becomes one rule a component can show: a shape, a behavior, or a limit on what the library will do.
+The table records the existing design rules under the revised thread names. The design ideas reflect the original interpretation of each thread.
 
 | Thread                                 | Design idea                            | Concrete form                                                                                                                                                                                                                                                                   |
 | -------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -31,8 +92,8 @@ Each thread becomes one rule a component can show: a shape, a behavior, or a lim
 | Archetype and authenticity             | No costume, revealed to whoever looks  | **Lean on attention.** At rest, controls stand upright and plain. On hover, focus, or press they lean −10°. They show their character only to the person who engages with them. The lean is a response, not decoration.                                                         |
 | Possibility and commitment             | Choosing fills, and color means chosen | **Accent only on the committed.** Idle things are ink and outline. A chosen thing (selected, active, pressed, confirmed) fills with the accent. The place of the color on a screen tells you what the person decided.                                                           |
 | Consumer becoming creator              | Reading turns into writing             | **Write on the page.** Fields look like lines you write on (an underline, a manuscript). Editing in place is a first-class pattern, not a separate component.                                                                                                                   |
-| Pride and belonging                    | Armor apart, one shape together        | **Fuse when grouped.** Things that belong together share one continuous plate: button groups, an input with its add-ons, a selected date range, and chips chosen together. Each part alone keeps its own edge. Together, the inner edges disappear.                             |
-| Talent and the fear of being surpassed | Outgrowing the frame                   | **Overflow.** Big type (watermarks, hanging headlines, a finished progress bar) can break out of its container on purpose. Growth shows as exceeding a boundary, not filling one. At most one thing overflows per screen. If more things overflow, none of them means anything. |
+| Belonging and voice                    | Armor apart, one shape together        | **Fuse when grouped.** Things that belong together share one continuous plate: button groups, an input with its add-ons, a selected date range, and chips chosen together. Each part alone keeps its own edge. Together, the inner edges disappear.                             |
+| Comparison and self-worth              | Outgrowing the frame                   | **Overflow.** Big type (watermarks, hanging headlines, a finished progress bar) can break out of its container on purpose. Growth shows as exceeding a boundary, not filling one. At most one thing overflows per screen. If more things overflow, none of them means anything. |
 
 ## A screen with all six at work
 
@@ -54,18 +115,18 @@ The earlier mark was five skewed plates in a ring. The system builds it, but it 
 
 ## Weighting
 
-The threads are not equal. The title of the series is about raising a heroine who fits no type. This puts authenticity and creation at its center. Commitment drives its ending.
+The current library gives the rules different priorities. Care takes precedence when rules conflict.
 
 | Level                       | Thread → rule                                                                                   | Role                                                                                                                                                        |
 | --------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Overrides all               | Art and love → care over spectacle                                                              | When rules conflict, care wins. The lean turns off under reduced motion, contrast beats looks, and undo is preferred over a confirm dialog.                 |
 | Signature (every component) | Archetype and authenticity → lean on attention. Possibility and commitment → color means chosen | These two rules make the library recognizable.                                                                                                              |
 | Core surface                | Consumer becoming creator → write on the page                                                   | Every input: underline fields and edit in place. The people who use a UI library make something themselves.                                                 |
-| Used sparingly              | Pride and belonging → fuse when grouped. Talent → overflow                                      | Use them only where the structure calls for them. Allow overflow at most once per screen. Otherwise it turns into spectacle and breaks care over spectacle. |
+| Used sparingly              | Belonging and voice → fuse when grouped. Comparison and self-worth → overflow                   | Use them only where the structure calls for them. Allow overflow at most once per screen. Otherwise it turns into spectacle and breaks care over spectacle. |
 
 ## Buttons
 
-"Color means chosen" applies to main buttons too. A main button at rest is an option that the page offers. It is not a choice that the person made. If you color it, you choose for the person. A colorful call-to-action is the kind of stock costume that the authenticity thread refuses.
+"Color means chosen" applies to main buttons too. A main button at rest is an option that the page offers. It is not a choice that the person made. If you color it, you choose for the person.
 
 | Button    | At rest              | Hover             | Focus                   | Pressed / confirmed |
 | --------- | -------------------- | ----------------- | ----------------------- | ------------------- |

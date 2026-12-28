@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessBalanceCardLabels {
@@ -9,7 +10,7 @@
     down: string;
   }
 
-  export interface BlessBalanceCardProps {
+  export interface BlessBalanceCardProps extends BlessExpressionOptions {
     /** the name of the account, for example "Main account" */
     label: string;
     amount: number;
@@ -31,12 +32,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessBalanceCard.css";
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     label,
     amount,
     currency = "USD",
@@ -50,6 +55,8 @@
     children,
     ...rest
   }: BlessBalanceCardProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessBalanceCard");
   const text = $derived<BlessBalanceCardLabels>({
@@ -80,6 +87,7 @@
   class={["bless-balance", className].filter(Boolean).join(" ")}
   aria-label={label}
   {...rest}
+  {...expressionFrame()}
 >
   <div class="bless-balance__top">
     <span class="bless-balance__label">{label}</span>

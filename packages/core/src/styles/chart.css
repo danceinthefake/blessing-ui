@@ -48,3 +48,17 @@ circle.bless-plot__mark {
 .bless-plot__mark:hover {
   opacity: 0.75;
 }
+
+.bless-barchart .bless-plot__mark:hover {
+  opacity: 1;
+  stroke: var(--bless-color-text);
+}
+
+@media (forced-colors: active) {
+  .bless-barchart :is(.bless-plot__tick, .bless-plot__cat) {
+    fill: CanvasText;
+  }
+  .bless-barchart .bless-plot__mark {
+    stroke: CanvasText;
+  }
+}

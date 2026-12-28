@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
   export interface BlessSignaturePadLabels {
     clear: string;
   }
 
-  export interface BlessSignaturePadProps {
+  export interface BlessSignaturePadProps extends BlessExpressionOptions {
     height?: number;
     lineWidth?: number;
     color?: string;
@@ -26,11 +27,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessSignaturePad.css";
 
   let {
+    expression,
+    expressionMotion,
     height = 160,
     lineWidth = 2,
     color,
@@ -45,6 +50,8 @@
     actions,
     ...rest
   }: BlessSignaturePadProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessSignaturePad");
   const text = $derived<BlessSignaturePadLabels>({
@@ -135,6 +142,7 @@
     .filter(Boolean)
     .join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role (the canvas is the picture of the signature; Delete clears it) -->
   <canvas
@@ -155,9 +163,9 @@
     {#if actions}
       {@render actions({ clear, empty })}
     {:else}
-      <BlessButton size="sm" variant="outline" disabled={empty || disabled} onclick={clear}
-        >{text.clear}</BlessButton
-      >
+      <BlessButton size="sm" variant="outline" disabled={empty || disabled} onclick={clear}>
+        {text.clear}
+      </BlessButton>
     {/if}
   </div>
 </div>

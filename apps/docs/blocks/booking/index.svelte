@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { tick } from "svelte";
 
   import {
@@ -18,6 +19,9 @@
   } from "blessing-ui";
   import { mockBookingApi } from "./api";
   import { steps, useBooking } from "./useBooking.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const today = "2026-11-22";
   const booking = useBooking(mockBookingApi, today);

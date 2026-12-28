@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Placement } from "../runes/useFloating.svelte";
 
   export interface BlessNotice {
@@ -19,7 +20,7 @@
     unread: string;
   }
 
-  export interface BlessNotificationInboxProps {
+  export interface BlessNotificationInboxProps extends BlessExpressionOptions {
     items: BlessNotice[];
     open?: boolean;
     placement?: Placement;
@@ -44,6 +45,8 @@
   import "@blessing-ui/core/styles/components/BlessNotificationInbox.css";
 
   let {
+    expression,
+    expressionMotion,
     items,
     open = $bindable(false),
     placement = "bottom-end",
@@ -78,7 +81,15 @@
   }
 </script>
 
-<BlessPopover bind:open title={text.title} {placement} class={className} {...rest}>
+<BlessPopover
+  bind:open
+  title={text.title}
+  {placement}
+  class={className}
+  {...rest}
+  {expression}
+  {expressionMotion}
+>
   {#snippet trigger()}
     <BlessButton variant="ghost" icon aria-label={text.bell(unread)}>
       <BlessIndicator value={unread} {max} color="danger">
@@ -108,7 +119,11 @@
       <ul class="bless-stagger bless-inbox__list">
         {#each items as n (n.id)}
           {@const t = link(n.href, undefined, "button")}
-          <li class={["bless-inbox__item", !n.read ? "bless-inbox__item--unread" : ""].filter(Boolean).join(" ")}>
+          <li
+            class={["bless-inbox__item", !n.read ? "bless-inbox__item--unread" : ""]
+              .filter(Boolean)
+              .join(" ")}
+          >
             {#if !n.read}<span class="bless-inbox__dot" aria-hidden="true"></span>{/if}
             <div class="bless-inbox__main">
               {#if typeof t.is === "string"}

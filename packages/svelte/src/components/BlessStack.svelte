@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessStackProps {
+  export interface BlessStackProps extends BlessExpressionOptions {
     as?: string;
     direction?: "row" | "column";
     /** space token key */
@@ -17,9 +18,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessStack.css";
 
   let {
+    expression,
+    expressionMotion,
     as = "div",
     direction = "column",
     gap = 3,
@@ -31,6 +36,8 @@
     children,
     ...rest
   }: BlessStackProps = $props();
+
+  const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
 
   const map = {
     start: "flex-start",
@@ -61,6 +68,7 @@
   class={["bless-stack", className].filter(Boolean).join(" ")}
   style={mergedStyle}
   {...rest}
+  {...expressionFrame()}
 >
   {@render children?.()}
 </svelte:element>

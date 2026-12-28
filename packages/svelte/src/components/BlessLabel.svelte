@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Snippet } from "svelte";
 
-  export interface BlessLabelProps {
+  export interface BlessLabelProps extends BlessExpressionOptions {
     for?: string;
     /** draws the * only; put `required` on the control too */
     required?: boolean;
@@ -15,9 +16,13 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessLabel.css";
 
   let {
+    expression,
+    expressionMotion,
     for: htmlFor,
     required = false,
     hint,
@@ -26,12 +31,17 @@
     children,
     ...rest
   }: BlessLabelProps = $props();
+
+  const expressionFrame = useExpressionFrame("text", () => ({ expression, expressionMotion }));
 </script>
 
 <label
-  class={["bless-label", disabled ? "bless-label--disabled" : "", className].filter(Boolean).join(" ")}
+  class={["bless-label", disabled ? "bless-label--disabled" : "", className]
+    .filter(Boolean)
+    .join(" ")}
   for={htmlFor}
   {...rest}
+  {...expressionFrame()}
 >
   <span class="bless-label__text">{@render children?.()}</span>
   {#if required}

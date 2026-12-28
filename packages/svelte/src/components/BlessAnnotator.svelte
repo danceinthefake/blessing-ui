@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { Region } from "@blessing-ui/core/utils/annotate";
 
   export type { Region as BlessRegion };
@@ -19,7 +20,7 @@
     hint: string;
   }
 
-  export interface BlessAnnotatorProps {
+  export interface BlessAnnotatorProps extends BlessExpressionOptions {
     src: string;
     alt?: string;
     /** off: the marks are shown and selected, nothing is drawn, moved or removed */
@@ -39,6 +40,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import {
     boxFrom,
@@ -66,6 +69,8 @@
     | { kind: "move" | "size"; r: Region; from: { x: number; y: number } };
 
   let {
+    expression,
+    expressionMotion,
     src,
     alt = "",
     editable = true,
@@ -79,6 +84,8 @@
     onselect,
     ...rest
   }: BlessAnnotatorProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessAnnotator");
   const text = $derived.by<BlessAnnotatorLabels>(() => {
@@ -250,7 +257,7 @@
   }
 </script>
 
-<div class={["bless-annot", className].filter(Boolean).join(" ")} {...rest}>
+<div class={["bless-annot", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   {#if editable}
     <div class="bless-annot__bar" role="toolbar" aria-label={text.tools}>
       {#each TOOLS as t (t)}
@@ -278,7 +285,11 @@
   {/if}
   <div
     bind:this={stage}
-    class={["bless-annot__stage", `bless-annot__stage--${tool}`, !editable ? "bless-annot__stage--ro" : ""]
+    class={[
+      "bless-annot__stage",
+      `bless-annot__stage--${tool}`,
+      !editable ? "bless-annot__stage--ro" : "",
+    ]
       .filter(Boolean)
       .join(" ")}
     role="group"

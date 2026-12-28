@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   import type { BlessEmoji, BlessEmojiGroup } from "@blessing-ui/core/helpers/emoji";
 
   export type { BlessEmoji, BlessEmojiGroup };
@@ -11,7 +12,7 @@
     empty: string;
   }
 
-  export interface BlessEmojiPickerProps {
+  export interface BlessEmojiPickerProps extends BlessExpressionOptions {
     /** the set to offer; the default is the built-in one */
     emojis?: BlessEmoji[];
     /** emoji per row */
@@ -30,6 +31,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { onMount, tick } from "svelte";
   import { blessEmojiGroupIcons, blessEmojis } from "@blessing-ui/core/helpers/emoji";
   import { isComposing } from "@blessing-ui/core/utils/ime";
@@ -40,6 +43,8 @@
   import "@blessing-ui/core/styles/components/BlessEmojiPicker.css";
 
   let {
+    expression,
+    expressionMotion,
     emojis,
     columns = 8,
     recentLimit = 16,
@@ -50,6 +55,8 @@
     onselect,
     ...rest
   }: BlessEmojiPickerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessEmojiPicker");
   const uid = $props.id();
@@ -216,6 +223,7 @@
   class={["bless-emoji", className].filter(Boolean).join(" ")}
   style:--_cols={columns}
   {...rest}
+  {...expressionFrame()}
 >
   <input
     bind:value={query}

@@ -9,6 +9,9 @@
   opacity: 0.5;
   transition: opacity var(--bless-duration-base);
 }
+.bless-datatable__toolbar:empty {
+  display: none;
+}
 .bless-datatable__toolbar {
   display: flex;
   align-items: center;
@@ -49,7 +52,15 @@
   outline-offset: 2px;
 }
 .bless-datatable__check {
-  width: 36px;
+  width: max(36px, var(--bless-target-min));
+  vertical-align: middle;
+}
+.bless-datatable__check .bless-checkbox {
+  justify-content: center;
+  vertical-align: middle;
+}
+.bless-datatable__row > .bless-table__cell {
+  vertical-align: middle;
 }
 /* pinned: sticky, opaque, so the cells that scroll under it do not show through */
 .bless-datatable__pin {
@@ -108,6 +119,8 @@
 }
 .bless-datatable__sort {
   display: inline-flex;
+  min-inline-size: var(--bless-target-min);
+  min-block-size: var(--bless-target-min);
   align-items: center;
   gap: var(--bless-space-1);
   padding: 0;
@@ -119,21 +132,20 @@
   text-transform: inherit;
   cursor: pointer;
 }
-/* hover is attention, not a choice: ink */
 .bless-datatable__sort:hover {
-  color: var(--bless-color-text);
+  text-decoration: underline;
 }
 .bless-datatable__sort:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
 }
 .bless-datatable__sort-icon {
-  opacity: 0.4;
-  font-size: var(--bless-text-2xs);
+  color: var(--bless-color-text-muted);
+  font-size: var(--bless-text-sm);
+  inline-size: 1em;
 }
 [aria-sort="ascending"] .bless-datatable__sort-icon,
 [aria-sort="descending"] .bless-datatable__sort-icon {
-  opacity: 1;
   color: var(--bless-color-accent-text);
 }
 .bless-datatable__row {

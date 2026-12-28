@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessScatterPoint {
     x: number;
     y: number;
@@ -22,7 +23,7 @@
     size: string;
   }
 
-  export interface BlessScatterChartProps {
+  export interface BlessScatterChartProps extends BlessExpressionOptions {
     points: BlessScatterPoint[];
     /** the names and colors of the groups, in the order of the legend */
     groups?: BlessScatterGroup[];
@@ -42,6 +43,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, niceTicks, numberText, scale } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useWidth } from "../runes/useWidth.svelte";
@@ -53,6 +56,8 @@
   const BOTTOM = 40;
 
   let {
+    expression,
+    expressionMotion,
     points,
     groups = [],
     xLabel = "x",
@@ -65,6 +70,9 @@
     class: className = "",
     ...rest
   }: BlessScatterChartProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessScatterChart");
   const text = $derived<BlessScatterChartLabels>({
@@ -81,7 +89,8 @@
   const width = useWidth(() => box);
 
   const valid = $derived(points.filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y)));
-  const range = (vs: number[]) => (vs.length ? niceTicks(Math.min(...vs), Math.max(...vs)) : [0, 1]);
+  const range = (vs: number[]) =>
+    vs.length ? niceTicks(Math.min(...vs), Math.max(...vs)) : [0, 1];
   const xt = $derived(range(valid.map((p) => p.x)));
   const yt = $derived(range(valid.map((p) => p.y)));
 
@@ -123,6 +132,8 @@
   bind:this={box}
   class={["bless-plot", "bless-scatter", className].filter(Boolean).join(" ")}
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <svg viewBox="0 0 {width.value} {height}" {height} class="bless-plot__svg" aria-hidden="true">
     {#each yt as t (t)}
@@ -167,12 +178,7 @@
         </text>
       </g>
     {/each}
-    <text
-      class="bless-plot__cat"
-      x={(frame.x0 + frame.x1) / 2}
-      y={height - 6}
-      text-anchor="middle"
-    >
+    <text class="bless-plot__cat" x={(frame.x0 + frame.x1) / 2} y={height - 6} text-anchor="middle">
       {xLabel}
     </text>
     <text

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideExpression, type BlessExpressionOptions } from "blessing-ui";
   import { tick } from "svelte";
 
   import {
@@ -14,6 +15,9 @@
     BlessText,
   } from "blessing-ui";
   import { useSignIn } from "./useSignIn.svelte";
+
+  let { expression, expressionMotion }: BlessExpressionOptions = $props();
+  provideExpression(() => ({ expression, expressionMotion }));
 
   const signIn = useSignIn();
   // the form (and its focused button) gives way to the confirmation: take focus there, so it's read

@@ -6,6 +6,9 @@
   border-bottom: var(--bless-border-width) solid var(--bless-color-border);
 }
 .bless-tabs__tab {
+  min-block-size: var(--bless-target-min);
+  min-inline-size: var(--bless-target-min);
+  box-sizing: border-box;
   --_c: var(--bless-color-text);
   margin: 0;
   padding: var(--bless-space-2) var(--bless-space-4);
@@ -20,9 +23,6 @@
   color: var(--bless-color-text-muted);
   cursor: pointer;
   transform: none;
-  transition:
-    background var(--bless-duration-base) var(--bless-ease-out),
-    color var(--bless-duration-base) var(--bless-ease-out);
 }
 .bless-tabs__tab .bless-skew__inner {
   transform: none;
@@ -42,7 +42,7 @@
   color: var(--bless-color-text);
 }
 .bless-tabs__tab:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
 }
 .bless-tabs__tab:disabled {
@@ -59,9 +59,15 @@
   padding: var(--bless-space-4) 0;
 }
 .bless-tabs__panel:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
 }
 .bless-tabs__panel {
   animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
+}
+@media (forced-colors: active) {
+  .bless-tabs__tab--active .bless-skew__inner {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }

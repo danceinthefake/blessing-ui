@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessCameraCaptureLabels {
     start: string;
     capture: string;
@@ -9,7 +10,7 @@
     unavailable: string;
   }
 
-  export interface BlessCameraCaptureProps {
+  export interface BlessCameraCaptureProps extends BlessExpressionOptions {
     /** the camera to start with: `user` faces the person, `environment` faces away */
     facing?: "user" | "environment";
     /** the image type of the photo */
@@ -27,12 +28,16 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { onDestroy, tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessCameraCapture.css";
 
   let {
+    expression,
+    expressionMotion,
     facing = "user",
     type = "image/jpeg",
     quality = 0.9,
@@ -42,6 +47,8 @@
     onerror,
     ...rest
   }: BlessCameraCaptureProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessCameraCapture");
   const text = $derived<BlessCameraCaptureLabels>({
@@ -132,16 +139,14 @@
 <div
   class={["bless-camera", `bless-camera--${status}`, className].filter(Boolean).join(" ")}
   {...rest}
+  {...expressionFrame()}
 >
   {#if status === "live" || status === "photo"}
     <div class="bless-camera__frame">
       <!-- the front camera shows as a mirror, as people expect; the photo itself is not mirrored -->
       <video
         bind:this={video}
-        class={[
-          "bless-camera__video",
-          activeFacing === "user" ? "bless-camera__video--mirror" : "",
-        ]
+        class={["bless-camera__video", activeFacing === "user" ? "bless-camera__video--mirror" : ""]
           .filter(Boolean)
           .join(" ")}
         style:display={status === "live" ? undefined : "none"}

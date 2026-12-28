@@ -1,11 +1,12 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessPaginationLabels {
     prev: string;
     next: string;
     page: (page: number) => string;
   }
 
-  export interface BlessPaginationProps {
+  export interface BlessPaginationProps extends BlessExpressionOptions {
     total: number;
     /** current page (1-based) */
     value?: number;
@@ -22,6 +23,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useLink } from "../runes/useLink.svelte";
   import BlessIcon from "./BlessIcon.svelte";
@@ -29,6 +32,8 @@
   import "@blessing-ui/core/styles/components/BlessPagination.css";
 
   let {
+    expression,
+    expressionMotion,
     total,
     value = $bindable(1),
     siblings = 1,
@@ -39,6 +44,9 @@
     class: className = "",
     ...rest
   }: BlessPaginationProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const link = useLink();
   const pack = useLabelPack("BlessPagination");
@@ -84,6 +92,8 @@
   class={["bless-pagination", className].filter(Boolean).join(" ")}
   aria-label={label}
   {...rest}
+  {...appearance}
+  data-bless-view="list"
 >
   <ul role="list" class="bless-pagination__list">
     <li>
@@ -111,10 +121,7 @@
             as={itemTag.is}
             {...itemTag.attrs}
             type={href ? undefined : "button"}
-            class={[
-              "bless-pagination__btn",
-              it === value ? "bless-pagination__btn--current" : "",
-            ]
+            class={["bless-pagination__btn", it === value ? "bless-pagination__btn--current" : ""]
               .filter(Boolean)
               .join(" ")}
             color={it === value ? "accent" : "none"}

@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessConsentCategory {
     key: string;
     label: string;
@@ -18,7 +19,7 @@
     required: string;
   }
 
-  export interface BlessConsentBannerProps {
+  export interface BlessConsentBannerProps extends BlessExpressionOptions {
     categories: BlessConsentCategory[];
     /** a `localStorage` key */
     persist?: string;
@@ -33,6 +34,8 @@
 </script>
 
 <script lang="ts">
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { readJson, writeJson } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -42,6 +45,8 @@
   import "@blessing-ui/core/styles/sr.css";
 
   let {
+    expression,
+    expressionMotion,
     categories,
     persist,
     position = "fixed",
@@ -52,6 +57,8 @@
     onchange,
     ...rest
   }: BlessConsentBannerProps = $props();
+
+  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessConsentBanner");
   const text = $derived<BlessConsentBannerLabels>({
@@ -110,6 +117,7 @@
     class={["bless-consent", `bless-consent--${position}`, className].filter(Boolean).join(" ")}
     aria-labelledby={`${uid}-title`}
     {...rest}
+    {...expressionFrame()}
   >
     <div class="bless-consent__text">
       <p id={`${uid}-title`} class="bless-consent__title">{text.title}</p>
@@ -149,7 +157,9 @@
       {:else}
         <BlessButton size="sm" variant="outline" onclick={customize}>{text.customize}</BlessButton>
       {/if}
-      <BlessButton size="sm" variant="outline" onclick={() => choose(all(false))}>{text.reject}</BlessButton>
+      <BlessButton size="sm" variant="outline" onclick={() => choose(all(false))}>
+        {text.reject}
+      </BlessButton>
       <BlessButton size="sm" onclick={() => choose(all(true))}>{text.accept}</BlessButton>
     </div>
   </section>

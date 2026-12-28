@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessDonutSlice {
     label: string;
     value: number;
@@ -10,7 +11,7 @@
     total: string;
   }
 
-  export interface BlessDonutChartProps {
+  export interface BlessDonutChartProps extends BlessExpressionOptions {
     data: BlessDonutSlice[];
     /** a full pie, with no hole and no total */
     pie?: boolean;
@@ -27,11 +28,15 @@
 </script>
 
 <script lang="ts">
+  import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/data-expressions.css";
   import { chartColor, numberText } from "@blessing-ui/core/helpers/chart";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessDonutChart.css";
 
   let {
+    expression,
+    expressionMotion,
     data,
     pie = false,
     size = 180,
@@ -41,6 +46,9 @@
     class: className = "",
     ...rest
   }: BlessDonutChartProps = $props();
+
+  const readExpression = useExpression(() => ({ expression, expressionMotion }));
+  const appearance = $derived(expressionAttributes(readExpression()));
 
   const pack = useLabelPack("BlessDonutChart");
   const pct = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
@@ -76,6 +84,8 @@
   aria-label={label}
   role="group"
   {...rest}
+  {...appearance}
+  data-bless-view="chart"
 >
   <div class="bless-donut__plot" style:inline-size={`${size}px`}>
     <svg viewBox="0 0 100 100" class="bless-donut__svg" aria-hidden="true">
