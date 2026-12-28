@@ -52,13 +52,17 @@ function writeStableStyle() {
 
 function writeBlockSources() {
   const blocks = resolve(kit, "../docs/blocks");
+  // Keep live previews on the workspace build. Copyable code comes from the
+  // published CLI templates. Update the alias when the advertised release ships.
+  const released = resolve(kit, "node_modules/blessing-ui-release/dist/blocks");
   const out = join(stat, "block-src");
   mkdirSync(out, { recursive: true });
   for (const name of readdirSync(blocks)) {
-    const dir = join(blocks, name);
-    if (!statSync(dir).isDirectory()) continue;
+    if (!statSync(join(blocks, name)).isDirectory()) continue;
+    const dir = join(released, name);
     const files = {};
     collectBlockFiles(dir, dir, files);
+    if (!files["index.svelte"]) throw new Error("Missing released block entry for " + name);
     writeFileSync(join(out, `${name}.json`), JSON.stringify(files));
   }
 }

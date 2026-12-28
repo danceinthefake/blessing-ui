@@ -1,10 +1,18 @@
 # Pre-PR audit · From the experiments to a usable package
 
-**Draft review is appropriate. Hold the merge.** A developer can run the examples from this checkout and still get a build error after copying the same block into a new project. Separately, the packed library exceeds both CSS budgets. Resolve these two issues before the homepage rollout.
+**The local fixes pass the release-copy, CSS budget and chart checks.** Confirm the full Chromium run on the latest commit before merging. Keep the public copy buttons on the published package until the next release is available.
 
 The review starts at `origin/main` `56a7f230` (0.16.0) and ends at `fix/ux-audit-findings` `6ca51821` plus the local audit fixes below. Before those fixes the branch was 72 commits ahead, zero behind, with 768 changed files. Review it as a library, documentation and design change. The [implementation handover](implementation-handover.md) describes the next PR.
 
 ## Before merge
+
+- **Copying a block.** The code panel and clipboard use the same files from the pinned `blessing-ui-release` dependency in [docs-kit](../apps/docs-kit/package.json). The preview still runs the workspace components. All 148 Svelte and TypeScript files across 48 blocks matched the output of the 0.16.0 CLI. A separate Vite project built those entries with the registry package. Svelte reported zero errors and three warnings about deprecated class directives. On release, update the alias and docs-kit lockfile together and repeat the comparison.
+- **Installing a single Button.** The packed consumer measured 4,460 bytes of gzipped CSS for Button and 89,932 bytes for the catalog. The limits remain 4,500 and 90,000. Button keeps all four Expression cues and its loading indicator. Components load list, chart and voice animations as needed. For custom use of these helpers, import `blessing-ui/tokens.css` directly.
+- **Reading a control chart.** The first Chromium run found a scroll region without keyboard access in both themes. A visually hidden table still expanded the preview. Its wrapper now clips the table. The [browser check](../e2e/docs.mjs) verifies that all 15 rows remain available by role and the preview has no vertical overflow. Axe passed on the chart in both themes.
+
+## Original findings and reproduction
+
+These measurements describe the branch before the fixes above.
 
 ### 1. Match the public examples to the installable package
 
@@ -74,7 +82,7 @@ Before the stylesheet fix, the docs shell and 51 Chromium interaction flows pass
 
 After the fix, the rebuilt site matched all 578 available HTML comparisons and skipped seven pages without a baseline. Both localized installation links worked by keyboard. The homepage actions measured 36 px high and the small Button measured 32 px. All three measured 44 px with simulated touch. The docs shell, 26 scoped Playwright checks and four block checks (Status, Article, Timesheet and States) passed. Axe found zero serious or critical violations on 21 of 533 pages in both light and dark modes.
 
-**Still open.** The branch reaches every page according to `node e2e/affected.mjs origin/main`. Run the [full Chromium job](../.github/workflows/ci.yml) on the final changes, including all blocks, interactions, motion and accessibility checks. The scoped rerun does not cover the full browser matrix, physical touch, screen readers or reader comprehension. The [Phase 26 measurements](revalidation.md#phase-266--what-to-build-first) describe the local previews.
+**Full CI check.** The branch reaches every page according to `node e2e/affected.mjs origin/main`. Run the [full Chromium job](../.github/workflows/ci.yml) on the final changes, including all blocks, interactions, motion and accessibility checks. The scoped rerun does not cover the full browser matrix, physical touch, screen readers or reader comprehension. The [Phase 26 measurements](revalidation.md#phase-266--what-to-build-first) describe the local previews.
 
 To repeat the focused checks, start `pnpm docs:preview` in a second terminal after building the docs. The subshell keeps the page filter out of subsequent full runs.
 

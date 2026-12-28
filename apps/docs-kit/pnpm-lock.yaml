@@ -20,6 +20,9 @@ importers:
       '@sveltejs/vite-plugin-svelte':
         specifier: 7.3.3
         version: 7.3.3(svelte@5.60.2)(vite@8.3.8)
+      blessing-ui-release:
+        specifier: npm:blessing-ui@0.16.0
+        version: blessing-ui@0.16.0(svelte@5.60.2)
       markdown-it:
         specifier: 14.1.0
         version: 14.1.0
@@ -273,6 +276,23 @@ packages:
   axobject-query@4.1.0:
     resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==}
     engines: {node: '>= 0.4'}
+
+  blessing-ui@0.16.0:
+    resolution: {integrity: sha512-jD+k/uqW+sHe0E8qilAo4ypC+EASXSnqkzlj0BXBzMiggC8o9DnqUR8FD9C2ksEuCTKSgWuD17qxrdF65vknXQ==}
+    engines: {node: '>=26'}
+    hasBin: true
+    peerDependencies:
+      '@tiptap/core': ^3
+      '@unovis/svelte': ^1.8
+      marked: ^18
+      svelte: ^5.25.0
+    peerDependenciesMeta:
+      '@tiptap/core':
+        optional: true
+      '@unovis/svelte':
+        optional: true
+      marked:
+        optional: true
 
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
@@ -831,6 +851,10 @@ snapshots:
   aria-query@5.3.1: {}
 
   axobject-query@4.1.0: {}
+
+  blessing-ui@0.16.0(svelte@5.60.2):
+    dependencies:
+      svelte: 5.60.2
 
   ccount@2.0.1: {}
 

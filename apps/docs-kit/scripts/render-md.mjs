@@ -1,5 +1,5 @@
 // Renders a docs Markdown page to the same content HTML VitePress puts in .vp-doc.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, extname, relative, resolve } from "node:path";
 import MarkdownIt from "markdown-it";
 import container from "markdown-it-container";
@@ -363,23 +363,6 @@ function blockCatalog() {
     .join("");
 }
 
-function blockSources(folder) {
-  const files = {};
-  const walk = (dir) => {
-    for (const name of readdirSync(dir)) {
-      const path = resolve(dir, name);
-      if (statSync(path).isDirectory()) {
-        walk(path);
-        continue;
-      }
-      if (!/\.(svelte|ts)$/.test(name) || name === "meta.ts") continue;
-      files[relative(folder, path).split("\\").join("/")] = readFileSync(path, "utf8");
-    }
-  };
-  walk(folder);
-  return files;
-}
-
 function blockMeta(folder) {
   const src = readFileSync(resolve(folder, "meta.ts"), "utf8");
   const list = src.match(/components:\s*\[([\s\S]*?)\]/)?.[1] ?? "";
@@ -505,7 +488,10 @@ export async function renderFile(file) {
   body = body.replace(/<BlockDemo\b([^>]*)\/>/g, (_, attrs) => {
     const slot = blocks.length;
     blocks.push({
-      files: blockSources(blockFolder),
+      // The first code tab and clipboard must read the same release files.
+      files: JSON.parse(
+        readFileSync(resolve(import.meta.dirname, "../static/block-src", basename(blockFolder) + ".json"), "utf8"),
+      ),
       ...blockMeta(blockFolder),
       frame:
         attrs.match(/:frame="withBase\('([^']*)'\)"/)?.[1] ??

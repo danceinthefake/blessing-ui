@@ -6,7 +6,7 @@ A developer opens Blessing UI on a tablet. The train catches their eye. They can
 
 ## Where to start
 
-Resolve the [merge blockers](pre-pr-audit.md#before-merge) on the experiment branch. After it merges, start a new bb thread and a focused branch such as `feat/docs-story-panels` from updated `main`. Use the merged files as the handover. Keep this first change small enough to review the homepage, its example and its tests together.
+Confirm the [audit fixes](pre-pr-audit.md#before-merge) and the latest CI results before merging the experiment branch. After it merges, start a new bb thread and a focused branch such as `feat/docs-story-panels` from updated `main`. Use the merged files as the handover. Keep this first change small enough to review the homepage, its example and its tests together.
 
 - **Already in development** · Core tokens, Svelte Expression support, component fixes and copyable blocks. The [migration inventory](migration.md) counts wiring across 446 components and 48 blocks. Individual visual and interaction reviews still matter. The published 0.16.0 package lacks this API.
 - **Working study** · Run `pnpm --filter blessing-ui build`, then `node design/home/serve.mjs`. Open [B · Story panels](http://127.0.0.1:4291/#b) and [B in Indonesian](http://127.0.0.1:4291/?lang=id#b). Use [Home.svelte](home/Home.svelte) to understand the interactions. Leave the study controls, simulation switches and comparison links in the study.

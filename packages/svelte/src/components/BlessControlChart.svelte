@@ -161,25 +161,27 @@
       {/each}
     </svg>
   </div>
-  <table class="bless-sr">
-    <caption>{text.title}</caption>
-    <thead>
-      <tr>
-        <th scope="col">{text.point}</th>
-        <th scope="col">{text.value}</th>
-        <th scope="col">{text.state}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each values as v, i (i)}
+  <div class="bless-sr">
+    <table>
+      <caption>{text.title}</caption>
+      <thead>
         <tr>
-          <th scope="row">{points?.[i] ?? i + 1}</th>
-          <td>{fmt(v)}</td>
-          <td>{out(v) ? text.bad : text.ok}</td>
+          <th scope="col">{text.point}</th>
+          <th scope="col">{text.value}</th>
+          <th scope="col">{text.state}</th>
         </tr>
-      {/each}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {#each values as v, i (i)}
+          <tr>
+            <th scope="row">{points?.[i] ?? i + 1}</th>
+            <td>{fmt(v)}</td>
+            <td>{out(v) ? text.bad : text.ok}</td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </div>
   <figcaption class={["bless-spc__caption", outCount ? "is-bad" : ""].filter(Boolean).join(" ")}>
     <span>
       <span aria-hidden="true">{outCount ? "◆" : "✓"}</span>

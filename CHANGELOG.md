@@ -12,6 +12,8 @@
 
 ### Fixed
 
+- `BlessControlChart` keeps its data table available to screen readers without creating an extra scroll region.
+- The docs code tabs and copy buttons use block sources from the published release.
 - `BlessButton` ignores a press that began while the control was disabled or loading, even if it becomes available before release. A fresh press still works.
 - Night mood: muted text, danger text, info text, and the accent text of five palettes now reach APCA Lc 60 on the surface. Before, they reached Lc 39 to Lc 58, although they passed WCAG 4.5:1.
 - Soft `BlessBadge` text reaches APCA Lc 60 on its own wash over bg, surface, and surface-2 in every mood and palette.
@@ -22,6 +24,7 @@
 
 ### Changed
 
+- Components load list, chart and voice animations as needed. If your own markup uses those helpers, import `blessing-ui/tokens.css` once in your app entry.
 - A unit test applies the `blessing-ux` audit rules to the tokens and the component stylesheets. Off-grid spacing that exists now is listed in the test. A new value off the grid fails the test.
 
 ## 0.16.0 — 2026-12-18
