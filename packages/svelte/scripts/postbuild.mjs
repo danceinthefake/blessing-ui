@@ -23,6 +23,10 @@ execSync("pnpm exec tsc -p tsconfig.core.json", { stdio: "inherit" });
 cpSync("../core/tokens.css", join(dist, "tokens.css"));
 cpSync("../core/src/styles", join(coreDist, "styles"), { recursive: true });
 
+// Keep the complete public tokens.css and no-bundler sheet. In the automatic
+// Svelte entry, only list, chart and voice consumers need sequence motion.
+splitSequenceMotion();
+
 // 4. Rewrite all @blessing-ui/core/* specifiers in dist/ to relative paths
 rewriteCoreImports(dist);
 
@@ -31,6 +35,10 @@ const cssParts = [readFileSync(join(dist, "tokens.css"), "utf8")];
 for (const shared of [
   "sr.css",
   "chart.css",
+  "field.css",
+  "choice.css",
+  "dialog.css",
+  "spin.css",
   "form-expressions.css",
   "navigation-expressions.css",
   "data-expressions.css",
@@ -72,6 +80,26 @@ if (leftovers.length) {
 console.log(
   `postbuild: bundled core + ${linked} component stylesheets, wrote dist/blessing-ui.css (${(cssParts.join("\n").length / 1024).toFixed(0)} KB)`,
 );
+
+function splitSequenceMotion() {
+  const tokens = readFileSync(join(dist, "tokens.css"), "utf8");
+  const start = tokens.indexOf("/* ---- sequence motion ---- */");
+  const end = tokens.indexOf("/* ---- end sequence motion ---- */");
+  if (start < 0 || end < start) throw new Error("Missing sequence motion in tokens.css");
+  writeFileSync(join(dist, "style.css"), tokens.slice(0, start) + tokens.slice(end));
+  writeFileSync(join(dist, "sequence.css"), tokens.slice(start, end));
+
+  const components = join(dist, "components");
+  for (const file of readdirSync(components)) {
+    if (!file.endsWith(".svelte")) continue;
+    const path = join(components, file);
+    const source = readFileSync(path, "utf8");
+    const css = join(coreDist, "styles/components", file.replace(".svelte", ".css"));
+    const styles = existsSync(css) ? readFileSync(css, "utf8") : "";
+    if (!/bless-stagger|styles\/chart\.css/.test(source) && !/bless-(voice|draw|grow)\b/.test(styles)) continue;
+    writeFileSync(path, source.replace(/<script[^>]*>/, '$&\n  import "../sequence.css";'));
+  }
+}
 
 // Child components come before their parents, as with per-component imports.
 // Thus a parent rule (.bless-button) wins over a child rule (.bless-skew).

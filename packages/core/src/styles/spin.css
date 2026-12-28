@@ -1,0 +1,5 @@
+@keyframes bless-spin {
+  to {
+    transform: skewX(var(--bless-skew)) rotate(360deg);
+  }
+}

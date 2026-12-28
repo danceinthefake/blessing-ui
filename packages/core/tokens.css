@@ -325,6 +325,7 @@
     filter: blur(var(--bless-focus-blur));
   }
 }
+/* ---- sequence motion ---- */
 /* a text box: wipes up from its bottom edge */
 @keyframes bless-voice {
   from {
@@ -393,6 +394,7 @@
 .bless-stagger > :nth-child(n + 8) {
   animation-delay: calc(7 * var(--bless-stagger));
 }
+/* ---- end sequence motion ---- */
 /* squash and stretch (Thomas and Johnston, The Illusion of Life, 1981) */
 @keyframes bless-pop {
   35% {
@@ -584,39 +586,27 @@
     box-sizing: border-box;
     pointer-events: none;
     opacity: 0;
-    animation-duration: var(--bless-cue-emphasis);
-    animation-name: var(--bless-cue-name);
-    animation-timing-function: ease-out;
+    animation: var(--bless-cue-name) var(--bless-cue-duration, var(--bless-cue-emphasis)) ease-out;
   }
-  .bless-button[data-expression-motion="on"]:is(:focus-visible, :active, [aria-busy="true"])::after {
-    animation-duration: var(--bless-cue-feedback);
+  .bless-button::after {
+    --bless-cue-duration: var(--bless-cue-feedback);
   }
 }
 @keyframes bless-follow {
-  from, to {
-    background-image: radial-gradient(circle, currentColor 2px, transparent 3px);
-    background-repeat: no-repeat;
-    background-size: 8px 8px;
-  }
-  from { opacity: 1; background-position: 15% 100%; }
-  to { opacity: 0; background-position: 85% 100%; }
+  from, to { background: radial-gradient(currentColor 2px, transparent 3px) no-repeat bottom / 8px 8px; }
+  from { opacity: 1; background-position-x: 15%; }
+  to { background-position-x: 85%; }
 }
 @keyframes bless-frame {
-  from, to { border-inline: 2px solid currentColor; }
+  from, to { border-inline: 2px solid; }
   from { opacity: 1; transform: scaleX(0.92); }
-  to { opacity: 0; transform: scaleX(1); }
 }
 @keyframes bless-answer {
-  0%, 45% { opacity: 0.8; box-shadow: inset 3px 0 currentColor; }
-  50%, 75% { opacity: 0.8; box-shadow: inset -3px 0 currentColor; }
-  to { opacity: 0; box-shadow: inset -3px 0 currentColor; }
+  from, 45% { opacity: 0.8; box-shadow: inset 3px 0; }
+  50%, 75% { opacity: 0.8; box-shadow: inset -3px 0; }
+  to { box-shadow: inset -3px 0; }
 }
 @keyframes bless-read {
-  from, to {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-position: left bottom;
-    background-repeat: no-repeat;
-  }
-  from { opacity: 1; background-size: 0% 2px; }
-  to { opacity: 0; background-size: 100% 2px; }
+  from, to { border-bottom: 2px solid; transform-origin: left; }
+  from { opacity: 1; transform: scaleX(0); }
 }

@@ -42,10 +42,17 @@ console.log(
   `\nSvelte BlessButton only: ${one} B gz JS + ${oneCss} B gz CSS · all shipped: ${all} B gz JS + ${allCss} B gz CSS`,
 );
 
-const oneCssText = readdirSync(resolve(here, "dist/one/assets"))
-  .filter((f) => f.endsWith(".css"))
-  .map((f) => readFileSync(resolve(here, "dist/one/assets", f), "utf8"))
-  .join("");
+const oneCssText = cssText("one");
+const allCssText = cssText("all");
+const tokens = readFileSync(resolve(target, "dist/tokens.css"), "utf8");
+for (const name of ["follow", "frame", "answer", "read", "spin"]) {
+  if (!oneCssText.includes(`@keyframes bless-${name}`)) throw new Error(`Button lost bless-${name}`);
+}
+for (const marker of [".bless-stagger", "@keyframes bless-voice", "@keyframes bless-draw", "@keyframes bless-grow"]) {
+  if (oneCssText.includes(marker) || !allCssText.includes(marker) || !tokens.includes(marker)) {
+    throw new Error(`Expected ${marker} in the catalog and public tokens only`);
+  }
+}
 
 if (!oneCssText.includes("--bless-color-accent:")) {
   console.error("✗ single-component build lost tokens.css");
@@ -79,3 +86,11 @@ sh("node sizes.mjs");
 
 rmSync(resolve(here, tgz));
 console.log("✓ Svelte consumer check passed");
+
+function cssText(entry) {
+  const assets = resolve(here, "dist", entry, "assets");
+  return readdirSync(assets)
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => readFileSync(resolve(assets, file), "utf8"))
+    .join("");
+}

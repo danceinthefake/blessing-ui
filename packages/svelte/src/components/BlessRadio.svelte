@@ -18,6 +18,7 @@
 
 <script lang="ts">
   import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/choice.css";
   import "@blessing-ui/core/styles/form-expressions.css";
   import { getContext } from "svelte";
   import { joinIds, useFieldId } from "../runes/useFieldId.svelte";

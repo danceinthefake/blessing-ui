@@ -26,6 +26,7 @@
 
 <script lang="ts">
   import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/dialog.css";
   import "@blessing-ui/core/styles/navigation-expressions.css";
   import { tick } from "svelte";
   import { useHash } from "../runes/useHash.svelte";

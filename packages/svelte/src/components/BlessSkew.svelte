@@ -16,6 +16,7 @@
 </script>
 
 <script lang="ts">
+  import Plate from "../internal/Plate.svelte";
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessSkew.css";
@@ -40,13 +41,4 @@
   );
 </script>
 
-{#if typeof as === "string"}
-  <svelte:element this={as} class={classes} {...rest} {...expressionFrame()}>
-    <span class="bless-skew__inner">{@render children?.()}</span>
-  </svelte:element>
-{:else}
-  {@const Tag = as}
-  <Tag class={classes} {...rest} {...expressionFrame()}>
-    <span class="bless-skew__inner">{@render children?.()}</span>
-  </Tag>
-{/if}
+<Plate {as} class={classes} {...rest} {...expressionFrame()} {children} />

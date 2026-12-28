@@ -22,6 +22,7 @@
 
 <script lang="ts">
   import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/field.css";
   import "@blessing-ui/core/styles/form-expressions.css";
   import { joinIds, useFieldId, useFieldState } from "../runes/useFieldId.svelte";
   import "@blessing-ui/core/styles/components/BlessTextarea.css";

@@ -39,6 +39,7 @@
 
 <script lang="ts" generics="T extends string | number = string | number">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/field.css";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";

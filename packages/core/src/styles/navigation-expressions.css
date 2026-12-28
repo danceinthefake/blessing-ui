@@ -121,9 +121,7 @@
     pointer-events: none;
     border-radius: inherit;
     opacity: 0;
-    animation-duration: var(--bless-cue-emphasis);
-    animation-name: var(--bless-cue-name);
-    animation-timing-function: ease-out;
+    animation: var(--bless-cue-name) var(--bless-cue-emphasis) ease-out;
   }
 }
 

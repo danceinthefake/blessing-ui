@@ -29,8 +29,9 @@
 <script lang="ts">
   import { createPressGuard } from "../runes/press";
   import { useLink } from "../runes/useLink.svelte";
-  import BlessSkew from "./BlessSkew.svelte";
-  import BlessSpinner from "./BlessSpinner.svelte";
+  import Plate from "../internal/Plate.svelte";
+  import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/spin.css";
   import "@blessing-ui/core/styles/components/BlessButton.css";
 
   let {
@@ -54,12 +55,15 @@
     ...rest
   }: BlessButtonProps = $props();
 
+  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
   const link = useLink();
   const tag = $derived(link(href, undefined, "button", rest.download));
   const inactive = $derived(disabled || loading);
   const skewColor = $derived(variant === "solid" ? color : "none");
   const classes = $derived(
     [
+      "bless-skew",
+      `bless-skew--${skewColor}`,
       "bless-button",
       `bless-button--${variant}`,
       `bless-button--${color}`,
@@ -86,13 +90,11 @@
   }
 </script>
 
-<BlessSkew
-  as={tag.is}
+<Plate
   {...tag.attrs}
   {...rest}
-  {expression}
-  {expressionMotion}
-  color={skewColor}
+  as={tag.is}
+  {...expressionFrame()}
   class={classes}
   type={href ? undefined : type}
   disabled={href ? undefined : disabled}
@@ -103,8 +105,8 @@
   onclick={handleClick}
 >
   {#if loading}
-    <BlessSpinner size="sm" label="" />
+    <span class="bless-spinner bless-spinner--sm bless-spinner--current" aria-hidden="true"></span>
   {:else if prefix}
     {@render prefix()}
   {/if}{@render children?.()}{@render suffix?.()}
-</BlessSkew>
+</Plate>

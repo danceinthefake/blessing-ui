@@ -1,5 +1,8 @@
 .bless-button {
   --_c: var(--bless-color-text);
+  position: relative;
+  border-radius: var(--bless-radius-plate);
+  transform: none;
   --bless-radius-plate: var(--bless-radius-pill); /* unskewed tactile pill (revamp 2026-11 r2) */
   min-width: var(--bless-target-min);
   display: inline-flex;
@@ -14,7 +17,6 @@
   line-height: var(--bless-leading-tight);
   text-decoration: none;
   text-transform: var(--bless-label-case);
-  transform: none;
   transition:
     transform var(--bless-duration-base) var(--bless-ease-spring),
     background var(--bless-duration-base) var(--bless-ease-out),
@@ -23,10 +25,10 @@
     box-shadow var(--bless-duration-base) var(--bless-ease-out);
 }
 .bless-button--accent {
-  --_c: var(--bless-color-accent-text); /* outline/ghost text; solid fills come from BlessSkew */
+  --_c: var(--bless-color-accent-text);
 }
 .bless-button--danger {
-  --_c: var(--bless-color-danger-text); /* outline / ghost text; the solid fill is Skew's danger */
+  --_c: var(--bless-color-danger-text);
 }
 
 .bless-button--sm {
@@ -45,6 +47,18 @@
   font-size: var(--bless-text-md);
 }
 
+.bless-button--solid.bless-button--text {
+  background: var(--bless-color-text);
+  color: var(--bless-color-on-text);
+}
+.bless-button--solid.bless-button--accent {
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
+}
+.bless-button--solid.bless-button--danger {
+  background: var(--bless-color-danger);
+  color: var(--bless-color-on-accent);
+}
 .bless-button--outline {
   border-color: var(--bless-color-field-edge);
   color: var(--_c);
@@ -61,15 +75,12 @@
 }
 .bless-button--solid.bless-button--text:hover:not([aria-disabled]) {
   background: color-mix(in srgb, var(--bless-color-text) 84%, var(--bless-color-accent));
-  box-shadow: var(--bless-shadow-sm);
 }
-.bless-button--solid.bless-button--accent:hover:not([aria-disabled]) {
-  background: var(--bless-color-accent);
+.bless-button--solid:hover:not([aria-disabled]) {
   box-shadow: var(--bless-shadow-sm);
 }
 .bless-button--solid.bless-button--danger:hover:not([aria-disabled]) {
   background: color-mix(in srgb, var(--bless-color-danger) 88%, var(--bless-color-text));
-  box-shadow: var(--bless-shadow-sm);
 }
 /* Keep the surface paired with accent and danger text while the edge strengthens. */
 .bless-button--outline:hover:not([aria-disabled]) {
@@ -103,6 +114,12 @@
 }
 /* Reserve the slot immediately. A quick request never flashes a spinner. */
 .bless-button--loading > .bless-skew__inner > .bless-spinner {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: calc(2 * var(--bless-border-width)) solid;
+  border-top-color: transparent;
+  opacity: 0.8;
   animation: bless-button-wait 200ms step-end;
 }
 @keyframes bless-button-wait {
@@ -145,10 +162,6 @@
   gap: var(--bless-space-2);
   transform: none;
 }
-
-.bless-button[data-bless-expression] {
-  position: relative;
-}
 .bless-button[data-bless-expression="composition"] {
   --bless-radius-plate: var(--bless-space-1);
 }
@@ -163,5 +176,4 @@
 }
 .bless-button[data-bless-expression="narration"] > .bless-skew__inner {
   font-family: var(--bless-font-serif);
-  line-height: var(--bless-leading-tight);
 }

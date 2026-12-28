@@ -1,0 +1,99 @@
+/* A single underline belongs to the field, including when controls share a group. */
+.bless-input, .bless-select, .bless-textarea {
+  display: block;
+}
+.bless-input, .bless-select, .bless-combobox, .bless-input-group, .bless-textarea {
+  font-family: var(--bless-font-sans);
+  color: var(--bless-color-text);
+}
+.bless-input, .bless-select, .bless-combobox {
+  --_h: 40px;
+  --_fs: var(--bless-text-md);
+}
+.bless-input--sm, .bless-select--sm, .bless-combobox--sm {
+  --_h: 32px;
+  --_fs: var(--bless-text-sm);
+}
+.bless-input--lg, .bless-select--lg, .bless-combobox--lg {
+  --_h: 48px;
+  --_fs: var(--bless-text-lg);
+}
+.bless-input__field, .bless-select__field {
+  height: var(--_h);
+}
+:is(.bless-input__field, .bless-select__field, .bless-textarea__field, .bless-combobox__field, .bless-input-group) {
+  border-radius: 0;
+  position: relative;
+  background: transparent;
+  border-bottom: calc(1.5 * var(--bless-border-width)) solid var(--bless-color-field-edge);
+  transition: border-color var(--bless-duration-base) var(--bless-ease-out);
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: calc(-2 * var(--bless-border-width));
+    width: 100%;
+    height: calc(2 * var(--bless-border-width));
+    background: var(--bless-color-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--bless-duration-slow) var(--bless-ease-out);
+  }
+  [dir="rtl"] &::after {
+    transform-origin: 100% 50%;
+  }
+  &:focus-within::after {
+    transform: scaleX(1);
+  }
+}
+.bless-input--invalid .bless-input__field,
+.bless-select--invalid .bless-select__field,
+.bless-textarea--invalid .bless-textarea__field {
+  border-bottom-color: var(--bless-color-danger-text);
+  &::after {
+    background: var(--bless-color-danger-text);
+  }
+}
+.bless-input--disabled, .bless-textarea--disabled, .bless-select--disabled {
+  opacity: 0.4;
+}
+.bless-input--disabled .bless-input__control,
+.bless-textarea--disabled .bless-textarea__control,
+.bless-select--disabled .bless-select__control {
+  cursor: not-allowed;
+}
+.bless-input__description, .bless-select__description, .bless-textarea__description,
+.bless-input__error, .bless-select__error, .bless-textarea__error {
+  margin: var(--bless-space-1) 0 0;
+  font-size: var(--bless-text-xs);
+  line-height: var(--bless-leading-tight);
+  color: var(--bless-color-text-muted);
+}
+.bless-input__error, .bless-select__error, .bless-textarea__error {
+  color: var(--bless-color-danger-text);
+  font-weight: var(--bless-font-weight-bold);
+  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
+}
+
+.bless-input__control, .bless-select__control, .bless-textarea__control, .bless-combobox__input {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--_fs, var(--bless-text-md));
+  color: inherit;
+  outline: 0;
+}
+.bless-input__control::placeholder, .bless-combobox__input::placeholder, .bless-textarea__control::placeholder {
+  color: var(--bless-color-text-muted);
+}
+.bless-combobox__chevron, .bless-select__chevron {
+  position: absolute;
+  inset-inline-end: var(--bless-space-2);
+  top: 50%;
+  width: 11px;
+  height: 7px;
+  background: currentColor;
+  clip-path: polygon(0 0, 18% 0, 50% 55%, 82% 0, 100% 0, 50% 100%);
+  transform: translateY(-50%);
+  pointer-events: none;
+}

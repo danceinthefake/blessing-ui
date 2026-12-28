@@ -15,6 +15,7 @@
 
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import "@blessing-ui/core/styles/field.css";
   import "@blessing-ui/core/styles/component-expressions.css";
   import "@blessing-ui/core/styles/components/BlessInputGroup.css";
 

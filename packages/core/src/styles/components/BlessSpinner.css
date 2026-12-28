@@ -25,11 +25,6 @@
   --_c: var(--bless-color-accent-soft);
   border-top-color: var(--bless-color-accent);
 }
-@keyframes bless-spin {
-  to {
-    transform: skewX(var(--bless-skew)) rotate(360deg);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .bless-spinner {
     animation-duration: 2s;
