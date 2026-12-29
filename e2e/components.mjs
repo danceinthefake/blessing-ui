@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ready } from "./site.mjs";
+import { componentPages, contentPages, ready } from "./site.mjs";
 
 const metadata = JSON.parse(readFileSync("apps/docs/.vitepress/meta.json", "utf8"));
 
 export async function checkComponents(browser, base) {
+  checkComponentRedirects();
   await beforeHydration(browser, base);
   for (const id of [false, true]) {
     const url = base + (id ? "/id/components/" : "/components/");
@@ -38,6 +39,22 @@ export async function checkComponents(browser, base) {
   } finally {
     await page.close();
   }
+}
+
+// Cloudflare applies _redirects before serving the HTML. The local test server
+// serves files directly, so check the deployed rules against the authored pages.
+function checkComponentRedirects() {
+  const rules = readFileSync("apps/docs/dist/_redirects", "utf8").split(/\r?\n/);
+  const redirects = new Set(rules.filter((rule) => rule.startsWith("/id/components")));
+  const translated = new Set(contentPages("id/components"));
+  for (const page of componentPages()) {
+    if (translated.has("/id" + page)) continue;
+    for (const suffix of ["", "/", ".html"]) {
+      const rule = `/id${page}${suffix} ${page} 302`;
+      assert.ok(redirects.delete(rule), "Missing English fallback: " + rule);
+    }
+  }
+  assert.deepEqual([...redirects], [], "Unexpected redirects for Indonesian components");
 }
 
 async function beforeHydration(browser, base) {
