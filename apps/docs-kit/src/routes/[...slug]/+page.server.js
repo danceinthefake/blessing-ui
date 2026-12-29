@@ -3,6 +3,7 @@ import { basename, resolve } from "node:path";
 import catalog from "../../lib/catalog.json";
 
 const root = resolve(process.cwd(), "generated");
+const manifest = JSON.parse(readFileSync("static/islands/.vite/manifest.json", "utf8"));
 
 export function entries() {
   return catalog.map((page) => ({ slug: page.slug }));
@@ -23,7 +24,8 @@ export function load({ params }) {
 
 // Link each island stylesheet in the head so the first paint has its layout.
 function islandStyles(html) {
-  const styles = [];
+  if (html.includes('class="code-guide component-guide"')) return guideStyles(html);
+  const styles = html.includes('class="block__used"') ? ["/components.css"] : [];
   const seen = new Set();
   for (const match of html.matchAll(/data-island="([^"]+)"/g)) {
     const name = basename(match[1]).replace(/\.svelte$/, "");
@@ -33,6 +35,26 @@ function islandStyles(html) {
     if (existsSync(resolve(process.cwd(), "static" + href))) styles.push(href);
   }
   return styles;
+}
+
+// A demo can have no stylesheet of its own and still import styled components.
+// Follow its static imports once, keeping the component before its demo overrides.
+function guideStyles(html) {
+  const styles = new Set(["/components.css"]);
+  const seen = new Set();
+  for (const [, path] of html.matchAll(/data-island="([^"]+)"/g)) {
+    collect("../docs/" + path);
+  }
+  return [...styles];
+
+  function collect(key) {
+    if (seen.has(key)) return;
+    seen.add(key);
+    const chunk = manifest[key];
+    if (!chunk) throw new Error("Missing island in the Vite manifest: " + key);
+    for (const dep of chunk.imports ?? []) collect(dep);
+    for (const css of chunk.css ?? []) styles.add("/islands/" + css);
+  }
 }
 
 function decodeTitle(value) {

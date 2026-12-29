@@ -2,11 +2,13 @@ let searchBox;
 
 document.addEventListener("click", (event) => {
   const code = event.target.closest?.(".demo__toggle");
-  if (code) {
+  if (code && !code.closest(".button-lab")) {
     const panel = code.parentElement.nextElementSibling;
     const open = code.getAttribute("aria-expanded") !== "true";
     code.setAttribute("aria-expanded", String(open));
-    code.textContent = open ? "Hide code" : "Show code";
+    code.textContent = document.documentElement.lang === "id"
+      ? open ? "Tutup kode" : "Lihat kode"
+      : open ? "Hide code" : "Show code";
     if (panel) panel.style.display = open ? "" : "none";
   }
   if (event.target.closest?.(".DocSearch-Button")) {
@@ -51,7 +53,9 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key === "/" && !editingField(event)) {
     event.preventDefault();
-    openSearch();
+    const filter = document.querySelector(".component-index input");
+    if (filter) filter.focus();
+    else openSearch();
   }
   if (event.key === "Escape") {
     if (closeLanguage(true)) return;
@@ -112,32 +116,34 @@ function bindInstallGuide() {
   selectCommand();
   group.addEventListener("change", selectCommand);
   window.addEventListener("pageshow", selectCommand);
-
-  for (const block of guide.querySelectorAll(".install-code")) {
-    const button = block.querySelector("button");
-    const status = block.querySelector('[role="status"]');
-    const pre = block.querySelector("pre");
-    const id = document.documentElement.lang === "id";
-    let timer;
-    button.addEventListener("click", async () => {
-      clearTimeout(timer);
-      try {
-        await navigator.clipboard.writeText(pre.textContent);
-        status.textContent = id ? "Disalin" : "Copied";
-        timer = setTimeout(() => { status.textContent = ""; }, 2000);
-      } catch {
-        status.textContent = id ? "Salin secara manual" : "Copy manually";
-        // WebKit includes a trailing newline when selecting the whole pre.
-        window.getSelection().selectAllChildren(pre.querySelector("code") ?? pre);
-      }
-    });
-  }
 }
+
+// Demo islands replace their server preview on mount. Delegate to keep copy working afterwards.
+const copyTimers = new WeakMap();
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest?.(".code-tools button");
+  if (!button) return;
+  const block = button.closest(".install-code");
+  const status = block.querySelector('[role="status"]');
+  const pre = block.querySelector("pre");
+  const id = document.documentElement.lang === "id";
+  clearTimeout(copyTimers.get(button));
+  try {
+    await navigator.clipboard.writeText(pre.textContent);
+    status.textContent = id ? "Disalin" : "Copied";
+    copyTimers.set(button, setTimeout(() => { status.textContent = ""; }, 2000));
+  } catch {
+    status.textContent = id ? "Salin secara manual" : "Copy manually";
+    // WebKit includes a trailing newline when selecting the whole pre.
+    window.getSelection().selectAllChildren(pre.querySelector("code") ?? pre);
+  }
+});
 
 function waitCards() {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced || typeof IntersectionObserver !== "function") return;
   for (const grid of document.querySelectorAll(".cards")) {
+    if (grid.closest(".component-index")) continue;
     if (grid.getBoundingClientRect().top < innerHeight) continue;
     grid.classList.add("cards--wait");
     const observer = new IntersectionObserver((entries) => {
@@ -516,4 +522,72 @@ function bindBlockFrame() {
   new ResizeObserver(post).observe(document.body);
   parent.postMessage({ type: "bless-ready" }, "*");
   post();
+}
+
+// Without JavaScript the complete, linked catalog remains readable.
+const catalog = document.querySelector(".component-index");
+if (catalog) filterComponents(catalog);
+
+function filterComponents(root) {
+  const id = document.documentElement.lang === "id";
+  const form = root.querySelector("form");
+  const { q, group } = form.elements;
+  const status = root.querySelector('[role="status"]');
+  const normalize = (text) => text.toLowerCase().replace(/[\s_-]+/g, "");
+  const groups = Array.from(root.querySelectorAll("[data-group]"), (section) => ({
+    section,
+    items: Array.from(section.querySelectorAll("a"), (link) => ({
+      link,
+      index: normalize(link.dataset.exports + " " + link.textContent),
+    })),
+  }));
+  restore();
+  window.addEventListener("pageshow", restore);
+  window.addEventListener("popstate", restore);
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    root.querySelector("section:not([hidden]) a:not([hidden])")?.focus();
+  });
+  form.addEventListener("reset", (event) => {
+    event.preventDefault();
+    q.value = group.value = "";
+    update();
+    q.focus();
+  });
+
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    q.value = params.get("q") ?? "";
+    group.value = params.get("group") ?? "";
+    if (group.selectedIndex === -1) group.value = "";
+    showMatches();
+  }
+
+  function update() {
+    const url = new URL(location.href);
+    for (const field of [q, group]) {
+      if (field.value) url.searchParams.set(field.name, field.value);
+      else url.searchParams.delete(field.name);
+    }
+    history.replaceState(history.state, "", url);
+    showMatches();
+  }
+
+  function showMatches() {
+    const terms = q.value.trim().split(/\s+/).map(normalize);
+    let count = 0;
+    for (const { section, items } of groups) {
+      const include = !group.value || group.value === section.dataset.group;
+      const before = count;
+      for (const { link, index } of items) {
+        link.hidden = !include || !terms.every((term) => index.includes(term));
+        if (!link.hidden) count++;
+      }
+      section.hidden = before === count;
+    }
+    const empty = id ? "Tidak ada hasil. Coba nama lain atau atur ulang." : "No matches. Try another name or reset the filters.";
+    const unit = id ? "halaman" : count === 1 ? "page" : "pages";
+    status.textContent = count ? count + " " + unit : empty;
+  }
 }

@@ -4,40 +4,34 @@ title: Button
 
 # Button
 
-<p class="bless-lead">Button or anchor</p>
+Mark the chapter as read. Resize the button, then undo.
 
-Three variants, one job each: **solid** is the action, **outline** is the alternative beside it, and **ghost** is the tertiary thing that you otherwise make a link. Color means chosen. Every button is ink at rest and fills with the accent while pressed, so the main action stands out by being **solid**, not by color. Hover lifts softly without dropping contrast. Focus draws the accent ring. Pressing fills. `color="accent"` is for a button that shows something already chosen. For a choice that stays on, use [Toggle](./toggle), which carries `aria-pressed` and fills itself. Use `danger` for destructive actions. If you can undo the action, do it and offer Undo from a [Toaster](./toaster) instead of asking first. Use `text` (default) for the rest. `type` defaults to `button`, so a button inside a form does not submit by accident. For a submit button, say `type="submit"`.
+<ButtonLab lang="en" />
 
-`href` renders an `<a>` (or your [router's link](../guide/install#with-a-router)) with the same look. `disabled` on a link is enforced: no navigation, out of the tab order. `loading` shows a spinner, sets `aria-busy` and ignores clicks while keeping focus, so a keyboard user stays on the button they pressed. A disabled or loading button does not pass its click on to your `onclick`. `block` fills the container. `icon` makes the padding square for an icon-only button. Give it an `aria-label`.
+## Choose the action
 
-<Demo title="Basic">
-  <ButtonBasic />
+Use `solid` for the main action, `outline` for an alternative and `ghost` for a quieter action. The three sizes are `sm`, `md` and `lg`. Use `block` for a full row. An `icon` button needs an accessible name such as `aria-label="Settings"`. Use the `prefix` or `suffix` snippet to keep a label next to the icon.
+
+Keep `color="text"` for ordinary actions. Reserve `accent` for a chosen item and `danger` for destructive changes. For a choice that stays pressed, use [Toggle](./toggle). For a reversible change, offer Undo alongside the result or in a [Toaster](./toaster).
+
+## Wait for a save
+
+Friday’s nine hours belong in a draft. Press twice while it saves. The example simulates a delay and keeps the result only until reload.
+
+<Demo title="Friday, 9 hours">
+  <ButtonSave />
   <template #code>
 
-<<< ../demos/ButtonBasic.svelte
+<<< ../demos/ButtonSave.svelte
 
   </template>
 </Demo>
 
-<Demo title="Sizes">
-  <ButtonSizes />
-  <template #code>
-
-<<< ../demos/ButtonSizes.svelte
-
-  </template>
-</Demo>
-
-<Demo title="States">
-  <ButtonStates />
-  <template #code>
-
-<<< ../demos/ButtonStates.svelte
-
-  </template>
-</Demo>
+`loading` keeps focus on the button, sets `aria-busy` and blocks a second click. Use `disabled` when the action is unavailable. Neither state forwards clicks to `onclick`. Your application owns the save and the result.
 
 ## Usage
+
+The default `type="button"` leaves a form alone. Use `type="submit"` to submit it. For navigation, `href` renders a link through [your router](../guide/install#with-a-router) or a native anchor. A disabled link skips the Tab order and cannot navigate.
 
 ```ts
 import { BlessButton } from "blessing-ui";
@@ -48,7 +42,5 @@ import { BlessButton } from "blessing-ui";
 <PropsTable name="BlessButton" />
 
 <script setup>
-import ButtonBasic from "../demos/ButtonBasic.svelte?island";
-import ButtonSizes from "../demos/ButtonSizes.svelte?island";
-import ButtonStates from "../demos/ButtonStates.svelte?island";
+import ButtonSave from "../demos/ButtonSave.svelte?island";
 </script>

@@ -2,10 +2,10 @@
 // animation or transition still running inside a component demo (JS-driven motion is covered by
 // unit tests via reducedMotion()). Usage: node e2e/motion.mjs [baseUrl]
 import { chromium } from "playwright";
-import { componentPages, ready } from "./site.mjs";
+import { componentPages, contentPages, ready } from "./site.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4173";
-const pages = componentPages();
+const pages = [...componentPages(), ...contentPages("id/components", { index: false })];
 
 // a busy indicator that stopped dead would read as frozen; the spinners slow to 2s instead (WCAG
 // "essential" motion), so these two keyframes are allowed to run

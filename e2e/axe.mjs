@@ -14,12 +14,14 @@ const prose = [
   "/id/",
   "/blocks/",
   "/components/",
+  "/id/components/",
   ...["guide", "design", "id/guide", "id/design"].flatMap((dir) => contentPages(dir)),
 ];
 const frames = new Set(framePages());
 const all = [
   ...prose,
   ...componentPages(),
+  ...contentPages("id/components", { index: false }),
   // block previews render on their own pages; audit those pages
   ...frames,
 ];

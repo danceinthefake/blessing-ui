@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { checkHome } from "./home.mjs";
 import { checkInstall } from "./install.mjs";
+import { checkComponents } from "./components.mjs";
 import { pageNoise, ready } from "./site.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4173";
@@ -11,6 +12,7 @@ const errors = [];
 try {
   await checkHome(browser, base);
   await checkInstall(browser, base);
+  await checkComponents(browser, base);
   const page = await browser.newPage({
     viewport: { width: 1280, height: 900 },
     colorScheme: "dark",
@@ -90,6 +92,7 @@ try {
     "none",
   );
   await visit("/components/button");
+  await page.locator(".button-lab select").last().selectOption("sm");
   const small = page.locator(".demo__preview .bless-button--sm").first();
   assert.ok(
     (await small.evaluate((el) => el.getBoundingClientRect().height)) >= 32,

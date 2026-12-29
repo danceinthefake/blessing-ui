@@ -10,7 +10,7 @@ An app shell: header, page, and side drawers that sit beside the page on wide sc
 
 Dashboards, admin tools, mobile apps: the same header, footer and drawers frame every screen.
 
-`BlessLayout` owns the viewport, so it cannot sit inside a doc page. Open it and resize the window:
+`BlessLayout` fills the viewport. Resize the example to see when a drawer starts covering the page.
 
 [Open Layout on a page of its own ↗](/layout-example){target="_blank"}
 

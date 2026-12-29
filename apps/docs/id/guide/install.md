@@ -32,7 +32,7 @@ Salin ke `src/App.svelte` atau halaman baru SvelteKit (`+page.svelte`). Saat tom
 
 <<< ../../demos/FirstButtonId.svelte
 
-[Lihat variasi dan properti Button (bahasa Inggris)](../../components/button)
+[Lihat variasi dan properti Button](../components/button)
 
 ## Gaya dan ukuran paket {#styles}
 

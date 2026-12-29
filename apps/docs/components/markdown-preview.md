@@ -6,7 +6,7 @@ title: Markdown Preview
 
 <p class="bless-lead">Read and edit Markdown</p>
 
-Use one draft for reading, editing, and sharing. Select a layout below. Edit the text in Studio, then return to Editorial to read your changes.
+Use one draft for reading, editing, and sharing. Edit the text in Studio, then return to Editorial to read your changes.
 
 <Demo title="One draft, three layouts">
   <MarkdownPreviewBasic />

@@ -8,6 +8,7 @@ const all = [
   "/id/",
   ...["guide", "design", "id/guide", "id/design"].flatMap((dir) => contentPages(dir)),
   ...componentPages({ index: true }),
+  ...contentPages("id/components"),
   ...blockDocPages(),
   "/stage-example",
   "/layout-example",

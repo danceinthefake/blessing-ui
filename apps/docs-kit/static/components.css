@@ -1,0 +1,259 @@
+.component-guide {
+  --ink: var(--bless-color-text);
+  --sheet: var(--bless-color-surface);
+  overflow-wrap: anywhere;
+}
+.vp-doc .component-guide > p {
+  line-height: 1.5;
+  max-width: 42rem;
+}
+.component-guide > p > a:not(.header-anchor) {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.component-guide > p > a:is([href="#example"], [target="_blank"]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.component-guide .demo {
+  background: var(--sheet);
+  border-radius: 12px;
+  box-shadow: none;
+  margin-block: 20px;
+}
+.component-guide .demo__bar {
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.component-guide .demo__toggle {
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.component-guide .demo__toggle:hover {
+  text-decoration: underline;
+}
+.component-guide :is(.demo__toggle, .code-tools button, select, a, summary, #example):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.component-guide .demo__code[hidden] {
+  display: none;
+}
+.vp-doc .component-guide .demo__code .install-code {
+  margin: 0;
+}
+.component-guide .props-table caption {
+  text-align: start;
+  font-weight: 700;
+  font-size: 1.125rem;
+  margin-bottom: 12px;
+}
+.vp-doc .component-guide .props-table table {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+}
+.vp-doc .component-guide .props-table :is(th, td, code) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.vp-doc .component-guide .props-table :is(th, td) {
+  vertical-align: top;
+  padding: 12px 8px;
+}
+@media (max-width: 639px) {
+  .vp-doc .component-guide .props-table :is(table, tbody, td, caption) {
+    display: block;
+    width: auto;
+  }
+  .component-guide .props-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .vp-doc .component-guide .props-table tr {
+    display: grid;
+    gap: 4px;
+    padding-block: 12px;
+  }
+  .vp-doc .component-guide .props-table td {
+    border: 0;
+    padding: 0 8px;
+  }
+  .component-guide .props-table td:first-child {
+    font-weight: 700;
+  }
+  .component-guide .props-table .prop td:nth-child(3)::before {
+    content: "Default ";
+  }
+  :lang(id) .component-guide .props-table .prop td:nth-child(3)::before {
+    content: "Bawaan ";
+  }
+}
+
+.component-guide .demo__toggle {
+  min-width: 6rem;
+  font-size: .875rem;
+}
+.component-guide .button-lab .demo__preview :is(.chapter, .settings) {
+  margin: 0;
+  padding: 0;
+}
+.component-guide .guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  font-size: .875rem;
+}
+.component-guide .guide-links a,
+.component-guide .related-blocks a,
+.component-guide .related-blocks summary {
+  display: inline-flex;
+  min-height: 44px;
+  color: var(--ink);
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.component-guide #example {
+  scroll-margin-top: 104px;
+}
+.component-guide .related-blocks {
+  line-height: 1.5;
+  margin-top: 24px;
+}
+.component-guide :is(.related-blocks, .related-blocks details div) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 16px;
+}
+.component-guide .related-blocks summary {
+  cursor: pointer;
+}
+.component-guide .related-blocks summary::before {
+  content: "+";
+  margin-right: 8px;
+}
+.component-guide .related-blocks details[open] summary::before {
+  content: "−";
+}
+.component-guide .demo__preview--padded {
+  padding: clamp(12px, 3vw, 24px);
+}
+.component-guide .demo__preview > .svelte-island {
+  min-width: 0;
+  max-width: 100%;
+}
+.component-guide .bless-excerpt :is(p, footer) {
+  line-height: 1.5;
+}
+.component-guide .bless-excerpt p + p {
+  margin-top: 1em;
+}
+.component-index form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+.component-index label {
+  display: grid;
+  gap: 4px;
+  font-size: .875rem;
+  line-height: 1.5;
+  font-weight: 600;
+  min-width: 0;
+  flex: 1 1 10rem;
+}
+.component-index label:first-child {
+  flex: 2 1 17rem;
+}
+.component-index :is(input, select, button) {
+  appearance: auto;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--bless-color-field-edge);
+  border-radius: 8px;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 400;
+  padding-inline: 12px;
+  min-width: 0;
+}
+.component-index input::placeholder {
+  color: var(--bless-color-text-muted);
+}
+.component-index :is(input, select, button):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.component-index .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 0 20px;
+}
+.vp-doc .component-index h2 {
+  margin: 24px 0 8px;
+  font-size: 1.375rem;
+  padding-top: 20px;
+}
+.vp-doc .component-index .cards a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 4px;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.5;
+}
+.component-index .cards a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.component-index .cards span {
+  font-size: .875rem;
+  font-weight: 400;
+  color: var(--bless-color-text-muted);
+}
+.component-index [hidden] {
+  display: none !important;
+}
+
+@media (scripting: none) {
+  .component-index form {
+    display: none;
+  }
+}
+
+.block__used {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+}
+.vp-doc .block__used a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--bless-color-text);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.component-guide .related-blocks details:not([open]) > div {
+  display: none;
+}

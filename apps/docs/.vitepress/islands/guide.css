@@ -1,0 +1,101 @@
+@import "./home/navigation.css";
+
+.vp-doc .code-guide div.install-code {
+  margin-inline: 0;
+  background: var(--sheet);
+}
+.vp-doc .code-guide .install-code pre,
+.vp-doc .code-guide .install-code pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vp-doc .code-guide .install-code pre {
+  padding-block: 0 16px;
+}
+.vp-doc .code-guide .install-code pre code {
+  padding-inline: 16px;
+}
+.code-guide .code-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 16px 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--bless-color-text-muted);
+}
+.code-guide .code-tools [role="status"] {
+  margin-inline-start: auto;
+}
+.code-guide .code-tools button {
+  min-height: 44px;
+  padding-inline: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.code-guide .code-tools button:hover {
+  text-decoration: underline;
+}
+/* The guide sidebar gives way to the same links inside the compact menu. */
+.guide-menu {
+  display: none;
+}
+@media (min-width: 381px) and (max-width: 959px) {
+  /* Reserve the wider fallback wordmark while the site font loads. */
+  .VPNavBar.has-sidebar a.title {
+    min-width: 9rem;
+  }
+}
+@media (max-width: 959px) {
+  .guide-menu {
+    display: block;
+    padding-inline: 12px;
+  }
+  .guide-menu summary {
+    cursor: pointer;
+    line-height: 44px;
+  }
+  .guide-menu a {
+    display: flex;
+    align-items: center;
+  }
+}
+@media (pointer: coarse) {
+  .VPSidebar a, .outline-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .VPNavBar.has-sidebar :is(.DocSearch-Button-Keys, .DocSearch-Button-Placeholder) {
+    display: none;
+  }
+  .VPNavBar.has-sidebar .VPNavBarSearch.search {
+    padding-inline: 8px;
+  }
+  #VPNavScreen .VPNavBarMenuLink {
+    padding-inline: 6px;
+  }
+}
+
+/* Reserve space for both languages while the desktop navigation font loads. */
+@media (min-width: 1280px) and (pointer: fine), (min-width: 1440px) {
+  #VPNavScreen .VPNavBarMenu {
+    min-width: 17rem;
+    justify-content: space-between;
+  }
+}
+@media (min-width: 1536px) {
+  #VPNavScreen .VPNavBarMenu {
+    min-width: 20rem;
+  }
+}
+@media (min-width: 1440px) and (pointer: coarse) {
+  .VPNavBar.has-sidebar .VPNavBarSearch.search {
+    padding-inline: 8px;
+  }
+  .VPNavBar.has-sidebar .DocSearch-Button-Keys {
+    display: none;
+  }
+}
