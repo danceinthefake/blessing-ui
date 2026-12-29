@@ -1,17 +1,6 @@
-const moods = { light: "Light", dark: "Dark", golden: "Golden hour", system: "System" };
 let searchBox;
 
 document.addEventListener("click", (event) => {
-  const mood = event.target.closest?.(".nav-mood button");
-  if (mood) {
-    const name = Object.entries(moods).find(([, label]) => label === mood.getAttribute("aria-label"));
-    if (name) applyMood(name[0]);
-  }
-  const palette = event.target.closest?.(".nav-palette button");
-  if (palette) applyPalette(palette.getAttribute("aria-label"));
-  if (event.target.closest?.(".VPSwitchAppearance")) {
-    applyMood(document.documentElement.classList.contains("dark") ? "light" : "dark");
-  }
   const code = event.target.closest?.(".demo__toggle");
   if (code) {
     const panel = code.parentElement.nextElementSibling;
@@ -39,7 +28,7 @@ document.addEventListener("click", (event) => {
     }
   }
   if (event.target.closest?.(".VPNavBarHamburger")) {
-    document.querySelector(".VPSidebar")?.classList.toggle("open");
+    if (!document.querySelector("#VPNavScreen")) document.querySelector(".VPSidebar")?.classList.toggle("open");
     const button = document.querySelector(".VPNavBarHamburger");
     button?.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
     document.querySelector(".VPNavBar")?.classList.toggle("screen-open");
@@ -47,7 +36,7 @@ document.addEventListener("click", (event) => {
       document.querySelector("#VPNavScreen a")?.focus();
     }
   } else if (!event.target.closest?.("#VPNavScreen")) {
-    closeHomeMenu();
+    closeNavMenu();
   }
   const copy = event.target.closest?.("button.copy");
   if (copy) navigator.clipboard.writeText(copy.parentElement?.querySelector("pre")?.innerText ?? "");
@@ -66,7 +55,7 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key === "Escape") {
     if (closeLanguage(true)) return;
-    closeHomeMenu(true);
+    closeNavMenu(true);
     document.querySelector(".VPSidebar")?.classList.remove("open");
     closeSearch();
   }
@@ -74,7 +63,7 @@ document.addEventListener("keydown", (event) => {
 
 document.addEventListener("focusin", (event) => {
   if (!event.target.closest(".VPNavBarTranslations")) closeLanguage();
-  if (!event.target.closest("#VPNavScreen, .VPNavBarHamburger")) closeHomeMenu();
+  if (!event.target.closest("#VPNavScreen, .VPNavBarHamburger")) closeNavMenu();
 });
 
 function closeLanguage(restoreFocus = false) {
@@ -86,8 +75,8 @@ function closeLanguage(restoreFocus = false) {
   return true;
 }
 
-function closeHomeMenu(restoreFocus = false) {
-  const button = document.querySelector('#VPNavScreen + .VPNavBarHamburger[aria-expanded="true"]');
+function closeNavMenu(restoreFocus = false) {
+  const button = document.querySelector('#VPNavScreen ~ .VPNavBarHamburger[aria-expanded="true"]');
   if (!button) return;
   button.setAttribute("aria-expanded", "false");
   button.closest(".VPNavBar").classList.remove("screen-open");
@@ -103,15 +92,46 @@ function editingField(event) {
 
 markActive();
 markNav();
+bindInstallGuide();
 fillOutline();
 fillUpdated();
 waitCards();
-applyMood(savedMood());
 addEventListener("scroll", markNav, { passive: true });
-const storedPalette = localStorage.getItem("bless-palette");
-if (storedPalette) applyPalette(storedPalette);
 bindBlockPreviews();
 bindBlockFrame();
+
+function bindInstallGuide() {
+  const guide = document.querySelector(".install-guide");
+  if (!guide) return;
+  const group = guide.querySelector(".vp-code-group");
+  const managers = [...group.querySelectorAll("input")];
+  const commands = group.querySelectorAll(".blocks .install-code");
+  function selectCommand() {
+    commands.forEach((command, i) => command.classList.toggle("active", managers[i].checked));
+  }
+  selectCommand();
+  group.addEventListener("change", selectCommand);
+  window.addEventListener("pageshow", selectCommand);
+
+  for (const block of guide.querySelectorAll(".install-code")) {
+    const button = block.querySelector("button");
+    const status = block.querySelector('[role="status"]');
+    const pre = block.querySelector("pre");
+    const id = document.documentElement.lang === "id";
+    let timer;
+    button.addEventListener("click", async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        status.textContent = id ? "Disalin" : "Copied";
+        timer = setTimeout(() => { status.textContent = ""; }, 2000);
+      } catch {
+        status.textContent = id ? "Salin secara manual" : "Copy manually";
+        window.getSelection().selectAllChildren(pre);
+      }
+    });
+  }
+}
 
 function waitCards() {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -189,8 +209,6 @@ function fillOutline() {
 function markNav() {
   const bar = document.querySelector(".VPNavBar");
   if (!bar) return;
-  bar.classList.toggle("home", !!document.querySelector(".VPHome"));
-  bar.classList.toggle("has-sidebar", !!document.querySelector(".VPSidebar"));
   bar.classList.toggle("top", scrollY === 0);
 }
 
@@ -201,49 +219,6 @@ function markActive() {
     if (!link) continue;
     const href = (link.getAttribute("href") || "").replace(/\/$/, "") || "/";
     item.classList.toggle("is-active", href === path);
-  }
-}
-
-function savedMood() {
-  const bless = localStorage.getItem("bless-theme");
-  if (moods[bless]) return bless;
-  const appearance = localStorage.getItem("vitepress-theme-appearance");
-  if (appearance === "dark" || appearance === "light") return appearance;
-  if (appearance === "auto") return "system";
-  return "light";
-}
-
-function applyMood(mood) {
-  const dark =
-    mood === "dark" || (mood === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-  const root = document.documentElement;
-  root.dataset.theme = mood === "golden" ? "golden" : dark ? "dark" : "light";
-  root.classList.toggle("dark", dark);
-  localStorage.setItem("bless-theme", mood);
-  localStorage.setItem("vitepress-theme-appearance", mood === "system" ? "auto" : dark ? "dark" : "light");
-  for (const button of document.querySelectorAll(".nav-mood button")) {
-    const on = button.getAttribute("aria-label") === moods[mood];
-    button.setAttribute("aria-pressed", String(on));
-    button.classList.toggle("bless-toggle--on", on);
-    button.classList.toggle("bless-skew--accent", on);
-    button.classList.toggle("bless-skew--none", !on);
-  }
-  for (const button of document.querySelectorAll(".VPSwitchAppearance")) {
-    button.setAttribute("aria-checked", String(dark));
-  }
-}
-
-function applyPalette(name) {
-  const id = String(name || "").toLowerCase();
-  const active = id && id !== "megumi" ? id : "";
-  if (active) document.documentElement.dataset.palette = active;
-  else delete document.documentElement.dataset.palette;
-  if (active) localStorage.setItem("bless-palette", active);
-  else localStorage.removeItem("bless-palette");
-  for (const button of document.querySelectorAll(".nav-palette button")) {
-    const label = (button.getAttribute("aria-label") || "").toLowerCase();
-    const on = active ? label === active : label === "megumi";
-    button.setAttribute("aria-pressed", String(on));
   }
 }
 

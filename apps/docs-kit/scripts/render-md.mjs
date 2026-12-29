@@ -91,7 +91,16 @@ export async function highlight(code, lang) {
   });
 }
 
-function fence(code, lang) {
+function fence(code, lang, guideLang) {
+  if (guideLang) {
+    const id = guideLang === "id";
+    const label = lang === "sh" ? (id ? "Salin perintah" : "Copy command") : (id ? "Salin kode" : "Copy code");
+    return (
+      `<div class="language-${lang} vp-adaptive-theme install-code"><div class="code-tools">` +
+      `<span>${lang === "sh" ? "Terminal" : lang}</span><span role="status"></span><button type="button" aria-label="${label}">${id ? "Salin" : "Copy"}</button></div>` +
+      code + "</div>"
+    );
+  }
   return (
     `<div class="language-${lang} vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">${lang}</span>` +
     code +
@@ -530,10 +539,10 @@ export async function renderFile(file) {
       });
     })
     .join("");
-  body = body.replace(/<HomeBrochure\b([^>]*)\/>/g, (_, attrs) => {
+  body = body.replace(/<(HomeBrochure|InstallExample)\b([^>]*)\/>/g, (_, name, attrs) => {
     const slot = pages.length;
     pages.push({
-      file: resolve(docs, ".vitepress/islands/HomeBrochure.svelte"),
+      file: resolve(docs, `.vitepress/islands/${name}.svelte`),
       props: { lang: attr(attrs, "lang") || "en", base: "/" },
     });
     return `\n\n<div data-page-slot="${slot}"></div>\n\n`;
@@ -563,11 +572,12 @@ export async function renderFile(file) {
     includes.push(resolve(dir, spec));
     return `\n\n%%INCLUDE${slot}%%\n\n`;
   });
+  const guideLang = rel === "guide/install.md" ? "en" : rel === "id/guide/install.md" ? "id" : undefined;
   const env = {};
   let html = markdown.render(body, env);
   for (let i = 0; i < (env.fences?.length ?? 0); i++) {
     const item = env.fences[i];
-    const block = fence(await highlight(item.code, item.lang), item.lang).replace(
+    const block = fence(await highlight(item.code, item.lang), item.lang, guideLang).replace(
       "vp-adaptive-theme",
       "vp-adaptive-theme" + item.active,
     );
@@ -575,7 +585,7 @@ export async function renderFile(file) {
   }
   for (let i = 0; i < includes.length; i++) {
     const ext = extname(includes[i]).slice(1) || "txt";
-    const block = fence(await highlight(readFileSync(includes[i], "utf8"), ext), ext);
+    const block = fence(await highlight(readFileSync(includes[i], "utf8"), ext), ext, guideLang);
     html = html.replace(`<p>%%INCLUDE${i}%%</p>\n`, () => block);
     html = html.replace(`%%INCLUDE${i}%%`, () => block);
   }
@@ -598,5 +608,5 @@ export async function renderFile(file) {
     const island = await islandBox(pages[i].file, pages[i].props);
     html = html.replace(`<div data-page-slot="${i}"></div>`, () => island);
   }
-  return html;
+  return guideLang ? `<div class="install-guide">${html}</div>` : html;
 }

@@ -1,37 +1,74 @@
 <script lang="ts">
-  // Calm motion for the whole site: data-motion="calm" on <html>, saved in localStorage.
-  // The head script in config.ts restores it before the first paint.
-  import { onMount } from "svelte";
-  import { BlessToggle, BlessTooltip } from "blessing-ui";
-
   let { lang = "en" }: { lang?: string } = $props();
-  let calm = $state(false);
-  let ready = $state(false);
+  let calm = $state(
+    typeof document !== "undefined" && document.documentElement.dataset.motion === "calm",
+  );
 
-  onMount(() => {
-    calm = document.documentElement.dataset.motion === "calm";
-    ready = true;
-  });
-
-  $effect(() => {
-    const on = calm;
-    if (!ready) return;
-    if (on) document.documentElement.dataset.motion = "calm";
+  function toggle() {
+    calm = !calm;
+    if (calm) document.documentElement.dataset.motion = "calm";
     else delete document.documentElement.dataset.motion;
     try {
-      if (on) localStorage.setItem("bless-motion", "calm");
+      if (calm) localStorage.setItem("bless-motion", "calm");
       else localStorage.removeItem("bless-motion");
     } catch {}
-  });
+  }
 </script>
 
-<BlessTooltip
-  placement="bottom"
-  text={lang === "id"
-    ? "Gerak tenang: animasi di situs ini memudar saja, tanpa bergeser"
-    : "Calm motion: animations on this site only fade, with no movement"}
+<button
+  type="button"
+  role="switch"
+  aria-checked={calm}
+  title={lang === "id" ? "Animasi memudar saja, tanpa bergeser" : "Animations fade without moving"}
+  onclick={toggle}
 >
-  <BlessToggle bind:pressed={calm} size="sm" class="nav-calm">
-    {lang === "id" ? "Tenang" : "Calm"}
-  </BlessToggle>
-</BlessTooltip>
+  {lang === "id" ? "Gerak tenang" : "Calm motion"}
+  <span aria-hidden="true"></span>
+</button>
+
+<style>
+  button[role="switch"] {
+    margin-top: 10px;
+    padding: 0 8px;
+    min-height: 54px;
+    width: 100%;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+  span {
+    display: flex;
+    width: 38px;
+    border-radius: 50px;
+    padding: 3px;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  span::before {
+    content: "";
+    background: var(--bless-color-text);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+  [aria-checked="true"] span {
+    justify-content: flex-end;
+    background: var(--bless-color-text);
+  }
+  [aria-checked="true"] span::before {
+    background: var(--bless-color-surface);
+  }
+  @media (max-width: 767px), (max-height: 670px) {
+    button[role="switch"] {
+      min-height: 44px;
+      margin-top: 4px;
+    }
+  }
+  @media (forced-colors: active) {
+    span {
+      border: 1px solid ButtonText;
+    }
+    span::before,
+    [aria-checked="true"] span::before {
+      background: ButtonText;
+    }
+  }
+</style>

@@ -9,15 +9,12 @@
         var root = document.documentElement;
         var bless = localStorage.getItem("bless-theme");
         var appearance = localStorage.getItem("vitepress-theme-appearance");
-        if (!appearance) {
-          appearance = "light";
-          localStorage.setItem("vitepress-theme-appearance", appearance);
+        if (!["light", "dark", "golden", "system"].includes(bless)) {
+          bless = appearance === "auto" ? "system" : appearance === "dark" ? "dark" : "light";
+          localStorage.setItem("bless-theme", bless);
         }
-        var dark =
-          bless === "dark" ||
-          ((bless === "system" || appearance === "auto") &&
-            matchMedia("(prefers-color-scheme: dark)").matches) ||
-          (bless !== "golden" && bless !== "light" && bless !== "system" && appearance === "dark");
+        var dark = bless === "dark" ||
+          (bless === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
         if (bless === "golden") root.dataset.theme = "golden";
         else if (dark) root.dataset.theme = "dark";
         else root.dataset.theme = "light";
