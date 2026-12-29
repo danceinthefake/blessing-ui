@@ -151,4 +151,5 @@
 
 <style>
   @import "./appearance.css";
+  @import "./guide.css";
 </style>

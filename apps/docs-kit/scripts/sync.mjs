@@ -42,7 +42,12 @@ function writeStableStyle() {
     throw new Error("Check the token boundary in the updated docs stylesheet");
   }
   const tokens = readFileSync(resolve(kit, "../../packages/core/tokens.css"), "utf8");
-  writeFileSync(join(assets, "docs.css"), tokens + "\n" + shell.slice(firstComponent));
+  // Frozen hover selectors would override today's pressed and accent fills.
+  const button = shell.indexOf(".bless-button{", firstComponent);
+  const modal = shell.indexOf(".bless-modal{", button);
+  if (button < 0 || modal < 0) throw new Error("Check the Button boundary in the docs stylesheet");
+  const buttonCss = readFileSync(resolve(kit, "../../packages/core/src/styles/components/BlessButton.css"), "utf8");
+  writeFileSync(join(assets, "docs.css"), [tokens, shell.slice(firstComponent, button), buttonCss, shell.slice(modal)].join("\n"));
   for (const name of readdirSync(from)) {
     if (!name.endsWith(".woff2")) continue;
     cpSync(join(from, name), join(assets, name));

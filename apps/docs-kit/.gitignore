@@ -6,3 +6,4 @@
 /.vite-ssr/
 /generated/
 /node_modules/
+!/static/components.css

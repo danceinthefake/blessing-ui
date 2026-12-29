@@ -23,7 +23,7 @@ export function load({ params }) {
 
 // Link each island stylesheet in the head so the first paint has its layout.
 function islandStyles(html) {
-  const styles = [];
+  const styles = html.includes('class="code-guide component-guide"') ? ["/components.css"] : [];
   const seen = new Set();
   for (const match of html.matchAll(/data-island="([^"]+)"/g)) {
     const name = basename(match[1]).replace(/\.svelte$/, "");

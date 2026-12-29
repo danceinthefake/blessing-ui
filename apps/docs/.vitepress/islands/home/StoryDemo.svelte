@@ -201,7 +201,9 @@
       ? "Aplikasi Anda menangani penyimpanan dan pengiriman di dalam"
       : "Your app handles saving and delivery in"} <code>advance</code>.
   </p>
-  <a href="{root}/components/button">{id ? "Panduan Button" : "Read the Button guide"} →</a>
+  <a href="{root}{id ? '/id' : ''}/components/button">
+    {id ? "Panduan Button" : "Read the Button guide"} →
+  </a>
   <button onclick={resume}>{id ? "Kembali ke" : "Return to"} “{action}”</button>
 </dialog>
 

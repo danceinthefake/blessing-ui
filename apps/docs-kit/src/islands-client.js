@@ -28,7 +28,8 @@ for (const el of document.querySelectorAll("[data-island]")) {
     props = JSON.parse(el.dataset.props || "{}");
   } catch {}
   const mod = await loader();
-  const options = { target: el, props: { Island: mod.default, props }, intro: false };
+  const section = !!el.closest(".component-guide");
+  const options = { target: el, props: { Island: mod.default, props, section }, intro: false };
   // Keep the same button under a pointer or key held across startup.
   if (el.hasAttribute("data-hydrate")) {
     hydrate(DocsIsland, options);

@@ -125,13 +125,25 @@ function cell(type) {
   return text === "{}" ? dash : esc(text);
 }
 
-function propsTable(name) {
+function propsTable(name, lang) {
   const row = meta[name];
   if (!row) return `<p>No metadata for <code>${esc(name)}</code> — run <code>pnpm docs:meta</code>.</p>`;
+  const descriptions = {
+    href: "Menampilkan <a> jika diisi",
+    block: "Memenuhi lebar wadah",
+    icon: "Hanya ikon dengan jarak yang sama di setiap sisi",
+  };
   const parts = [`<div class="props-table">`];
   const table = (title, headers, rows) => {
     if (!rows.length) return;
-    parts.push(`<h4>${title}</h4><table><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>`);
+    if (lang && rows.every((item) => item.endsWith("<td></td></tr>"))) {
+      headers.pop();
+      rows = rows.map((item) => item.replace(/<td><\/td><\/tr>$/, "</tr>"));
+    }
+    const labels = { Name: "Nama", Type: "Tipe", Default: "Bawaan", Description: "Keterangan", Props: "Properti", "Callback props": "Fungsi panggil balik", Snippets: "Snippet", Methods: "Metode" };
+    const translate = (text) => lang === "id" ? labels[text] : text;
+    const caption = lang ? `<table><caption>${translate(title)}</caption>` : `<h4>${title}</h4><table>`;
+    parts.push(`${caption}<thead><tr>${headers.map((h) => `<th scope="col">${translate(h)}</th>`).join("")}</tr></thead><tbody>`);
     for (const item of rows) parts.push(item);
     parts.push("</tbody></table>");
   };
@@ -142,13 +154,14 @@ function propsTable(name) {
       const label = prop.bindable ? "bind:" + prop.name : prop.name;
       const mark = prop.required ? `<span class="props-table__req">*</span>` : "";
       const fallback = prop.default ? `<code>${esc(prop.default)}</code>` : `<span>${dash}</span>`;
-      return `<tr><td><code>${esc(label)}</code>${mark}</td><td><code>${cell(prop.type)}</code></td><td>${fallback}</td><td>${esc(prop.description)}</td></tr>`;
+      return `<tr class="prop"><td><code>${esc(label)}</code>${mark}</td><td><code>${cell(prop.type)}</code></td><td>${fallback}</td><td>${esc(lang === "id" ? descriptions[prop.name] ?? prop.description : prop.description)}</td></tr>`;
     }),
   );
   table(
     "Callback props",
     ["Name", "Type", "Description"],
-    row.events.map(
+    // Only onclick is an explicit Button callback in the advertised release.
+    row.events.filter((event) => name !== "BlessButton" || event.name === "onclick").map(
       (item) =>
         `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td><td>${esc(item.description)}</td></tr>`,
     ),
@@ -265,7 +278,7 @@ function importsOf(script) {
   return map;
 }
 
-async function demoHtml(demo, dir, imports) {
+async function demoHtml(demo, dir, imports, lang, index) {
   const islands = [];
   for (const match of demo.inner.matchAll(/<([A-Z][A-Za-z0-9]*)([^>]*)\/>/g)) {
     const spec = imports.get(match[1]);
@@ -277,12 +290,13 @@ async function demoHtml(demo, dir, imports) {
   if (include) {
     const file = resolve(dir, include[1]);
     const ext = extname(file).slice(1) || "txt";
-    code = fence(await highlight(readFileSync(file, "utf8"), ext), ext);
+    code = fence(await highlight(readFileSync(file, "utf8"), ext), ext, lang);
   }
   const title = demo.title ? `<div class="demo__title">${esc(demo.title)}</div>` : "";
   const pad = demo.padded ? "demo__preview--padded " : "";
+  const show = lang === "id" ? "Lihat kode" : "Show code";
   const bar = code
-    ? `<div class="demo__bar"><button type="button" class="demo__toggle" aria-expanded="false">Show code</button></div><div class="demo__code" style="display:none;">${code}</div>`
+    ? `<div class="demo__bar"><button type="button" class="demo__toggle" aria-expanded="false" aria-controls="sample-${index}">${show}</button></div><div id="sample-${index}" class="demo__code" style="display:none;">${code}</div>`
     : "";
   return `<div class="demo">${title}<div class="${pad}demo__preview vp-raw">${islands.join("")}</div>${bar}</div>`;
 }
@@ -474,6 +488,9 @@ export async function renderFile(file) {
   if (rel === "blocks/index.md") {
     body = body.replace(/<div v-for="g in groups"[\s\S]*?<\/div>\s*/, blockCatalog());
   }
+  const component = /^(id\/)?components\/button\.md$/.test(rel);
+  const language = rel.startsWith("id/") ? "id" : "en";
+  const guideLang = component || /^(id\/)?guide\/install\.md$/.test(rel) ? language : undefined;
   const demos = [];
   body = body.replace(/<Demo\b([^>]*)>([\s\S]*?)<\/Demo>/g, (_, attrs, inner) => {
     const title = attrs.match(/title="([^"]*)"/)?.[1] ?? "";
@@ -482,7 +499,7 @@ export async function renderFile(file) {
     demos.push({ title, padded, inner });
     return `\n\n<div data-demo-slot="${slot}"></div>\n\n`;
   });
-  body = body.replace(/<PropsTable\s+name="([^"]+)"\s*\/>/g, (_, name) => propsTable(name));
+  body = body.replace(/<PropsTable\s+name="([^"]+)"\s*\/>/g, (_, name) => propsTable(name, guideLang));
   body = body.replace(
     /\[([^\]]+)\]\(([^)]+)\)\{target="_blank"\}/g,
     (_, text, href) => `<a href="${href}" target="_blank">${text}</a>`,
@@ -539,11 +556,13 @@ export async function renderFile(file) {
       });
     })
     .join("");
-  body = body.replace(/<(HomeBrochure|InstallExample)\b([^>]*)\/>/g, (_, name, attrs) => {
+  body = body.replace(/<(HomeBrochure|InstallExample|ButtonLab)\b([^>]*)\/>/g, (_, name, attrs) => {
     const slot = pages.length;
     pages.push({
       file: resolve(docs, `.vitepress/islands/${name}.svelte`),
-      props: { lang: attr(attrs, "lang") || "en", base: "/" },
+      props: name === "ButtonLab"
+        ? { lang: language, source: readFileSync(resolve(docs, `demos/FirstButton${language === "id" ? "Id" : ""}.svelte`), "utf8").trimEnd() }
+        : { lang: attr(attrs, "lang") || "en", base: "/" },
     });
     return `\n\n<div data-page-slot="${slot}"></div>\n\n`;
   });
@@ -572,7 +591,6 @@ export async function renderFile(file) {
     includes.push(resolve(dir, spec));
     return `\n\n%%INCLUDE${slot}%%\n\n`;
   });
-  const guideLang = rel === "guide/install.md" ? "en" : rel === "id/guide/install.md" ? "id" : undefined;
   const env = {};
   let html = markdown.render(body, env);
   for (let i = 0; i < (env.fences?.length ?? 0); i++) {
@@ -590,7 +608,7 @@ export async function renderFile(file) {
     html = html.replace(`%%INCLUDE${i}%%`, () => block);
   }
   for (let i = 0; i < demos.length; i++) {
-    const demo = await demoHtml(demos[i], dir, imports);
+    const demo = await demoHtml(demos[i], dir, imports, guideLang, i);
     html = html.replace(`<div data-demo-slot="${i}"></div>`, () => demo);
   }
   for (let i = 0; i < blocks.length; i++) {
@@ -608,5 +626,6 @@ export async function renderFile(file) {
     const island = await islandBox(pages[i].file, pages[i].props);
     html = html.replace(`<div data-page-slot="${i}"></div>`, () => island);
   }
-  return guideLang ? `<div class="install-guide">${html}</div>` : html;
+  if (component) return `<div class="code-guide component-guide">${html}</div>`;
+  return guideLang ? `<div class="code-guide install-guide">${html}</div>` : html;
 }

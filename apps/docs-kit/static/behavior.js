@@ -2,11 +2,13 @@ let searchBox;
 
 document.addEventListener("click", (event) => {
   const code = event.target.closest?.(".demo__toggle");
-  if (code) {
+  if (code && !code.closest(".button-lab")) {
     const panel = code.parentElement.nextElementSibling;
     const open = code.getAttribute("aria-expanded") !== "true";
     code.setAttribute("aria-expanded", String(open));
-    code.textContent = open ? "Hide code" : "Show code";
+    code.textContent = document.documentElement.lang === "id"
+      ? open ? "Tutup kode" : "Lihat kode"
+      : open ? "Hide code" : "Show code";
     if (panel) panel.style.display = open ? "" : "none";
   }
   if (event.target.closest?.(".DocSearch-Button")) {
@@ -112,27 +114,28 @@ function bindInstallGuide() {
   selectCommand();
   group.addEventListener("change", selectCommand);
   window.addEventListener("pageshow", selectCommand);
-
-  for (const block of guide.querySelectorAll(".install-code")) {
-    const button = block.querySelector("button");
-    const status = block.querySelector('[role="status"]');
-    const pre = block.querySelector("pre");
-    const id = document.documentElement.lang === "id";
-    let timer;
-    button.addEventListener("click", async () => {
-      clearTimeout(timer);
-      try {
-        await navigator.clipboard.writeText(pre.textContent);
-        status.textContent = id ? "Disalin" : "Copied";
-        timer = setTimeout(() => { status.textContent = ""; }, 2000);
-      } catch {
-        status.textContent = id ? "Salin secara manual" : "Copy manually";
-        // WebKit includes a trailing newline when selecting the whole pre.
-        window.getSelection().selectAllChildren(pre.querySelector("code") ?? pre);
-      }
-    });
-  }
 }
+
+// Demo islands replace their server preview on mount. Delegate to keep copy working afterwards.
+const copyTimers = new WeakMap();
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest?.(".code-tools button");
+  if (!button) return;
+  const block = button.closest(".install-code");
+  const status = block.querySelector('[role="status"]');
+  const pre = block.querySelector("pre");
+  const id = document.documentElement.lang === "id";
+  clearTimeout(copyTimers.get(button));
+  try {
+    await navigator.clipboard.writeText(pre.textContent);
+    status.textContent = id ? "Disalin" : "Copied";
+    copyTimers.set(button, setTimeout(() => { status.textContent = ""; }, 2000));
+  } catch {
+    status.textContent = id ? "Salin secara manual" : "Copy manually";
+    // WebKit includes a trailing newline when selecting the whole pre.
+    window.getSelection().selectAllChildren(pre.querySelector("code") ?? pre);
+  }
+});
 
 function waitCards() {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -157,7 +157,6 @@ function componentSidebar() {
     { text: "Components", items: [{ text: "Overview", link: "/components/" }] },
     ...groups.map((group) => ({
       text: group.title,
-      collapsed: false,
       items: [...group.items]
         .sort((a, b) => a.name.localeCompare(b.name))
         .map((entry) => ({ text: entry.name.replace(/^Bless/, ""), link: `/components/${entry.slug}` })),
@@ -186,6 +185,9 @@ export function sidebarGroups(path) {
   const page = norm(path);
   if (page.startsWith("/id/guide")) return guideId;
   if (page.startsWith("/id/design")) return designId;
+  if (page === "/id/components/button") {
+    return [{ text: "Komponen", items: [{ text: "Semua komponen (Inggris)", link: "/components/" }, { text: "Button", link: page }] }];
+  }
   if (page.startsWith("/components")) return componentSidebar();
   if (page.startsWith("/blocks")) return blockSidebar();
   if (page.startsWith("/design")) return designEn;
@@ -195,19 +197,14 @@ export function sidebarGroups(path) {
 function groupHtml(group, page) {
   const active = group.items.some((item) => norm(item.link) === page);
   const classes = ["VPSidebarItem", "level-0"];
-  if (typeof group.collapsed === "boolean") classes.push("collapsible");
   if (active) classes.push("has-active");
-  const caret =
-    typeof group.collapsed === "boolean"
-      ? `<div class="caret" role="button" aria-label="toggle section" tabindex="0" data-v-2f664455><span class="vpi-chevron-right caret-icon" data-v-2f664455></span></div>`
-      : "";
   const items = group.items
     .map(
       (item) =>
-        `<div class="VPSidebarItem level-1 is-link" data-v-2f664455><div class="item" data-v-2f664455><div class="indicator" data-v-2f664455></div><a class="VPLink link link" href="${esc(item.link)}" data-v-2f664455><p class="text" data-v-2f664455>${esc(item.text)}</p></a></div></div>`,
+        `<div class="VPSidebarItem level-1 is-link" data-v-2f664455><div class="item" data-v-2f664455><div class="indicator" data-v-2f664455></div><a class="VPLink link link" href="${esc(item.link)}"${norm(item.link) === page ? ' aria-current="page"' : ""} data-v-2f664455><p class="text" data-v-2f664455>${esc(item.text)}</p></a></div></div>`,
     )
     .join("");
-  return `<div class="no-transition group" data-v-ec3d9d22><section class="${classes.join(" ")}" data-v-ec3d9d22 data-v-2f664455><div class="item" role="button" tabindex="0" data-v-2f664455><div class="indicator" data-v-2f664455></div><h2 class="text" data-v-2f664455>${esc(group.text)}</h2>${caret}</div><div class="items" data-v-2f664455>${items}</div></section></div>`;
+  return `<div class="no-transition group" data-v-ec3d9d22><section class="${classes.join(" ")}" data-v-ec3d9d22 data-v-2f664455><div class="item" data-v-2f664455><div class="indicator" data-v-2f664455></div><h2 class="text" data-v-2f664455>${esc(group.text)}</h2></div><div class="items" data-v-2f664455>${items}</div></section></div>`;
 }
 
 export function sidebarHtml(path) {
@@ -236,7 +233,7 @@ export async function navHtml(path) {
   const id = path.startsWith("/id/");
   const home = pageMeta(path).layout === "home";
   const install = norm(path) === (id ? "/id/guide/install" : "/guide/install");
-  const screen = home || install;
+  const screen = home || install || norm(path).endsWith("/components/button");
   const items = id ? idNav : enNav;
   const current = id ? "Bahasa Indonesia" : "English";
   const other = id ? "English" : "Bahasa Indonesia";

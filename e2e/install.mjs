@@ -237,7 +237,7 @@ async function checkExample(page, id) {
   await page
     .locator('.install-guide a[href$="/components/button"]')
     .press("Enter");
-  await page.waitForURL("**/components/button");
+  await page.waitForURL(id ? "**/id/components/button" : "**/components/button");
   await ready(page);
   // WebKit includes the permalink's zero-width space in the heading.
   assert.match(

@@ -1,28 +1,20 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import { blessExpressions, provideExpression, type BlessExpressionOptions } from "blessing-ui";
+  import ExampleSection from "./ExampleSection.svelte";
   import FirstButton from "../../demos/FirstButton.svelte";
   import FirstButtonId from "../../demos/FirstButtonId.svelte";
   import Coast from "./home/Coast.svelte";
 
   let { lang }: { lang: "en" | "id" } = $props();
-
-  // Keep presentation in the guide. The copied example also runs on the published package.
-  let presentation = $state<BlessExpressionOptions>({});
-  provideExpression(() => presentation);
-  onMount(() => {
-    const params = new URLSearchParams(location.search);
-    presentation.expression = blessExpressions.find((name) => name === params.get("expression"));
-    if (params.get("motion") === "off") presentation.expressionMotion = false;
-  });
 </script>
 
-<div class="first-button vp-raw">
-  <div class="scene"><Coast /></div>
-  <div class="chapter">
-    {#if lang === "id"}<FirstButtonId />{:else}<FirstButton />{/if}
+<ExampleSection>
+  <div class="first-button vp-raw">
+    <div class="scene"><Coast /></div>
+    <div class="chapter">
+      {#if lang === "id"}<FirstButtonId />{:else}<FirstButton />{/if}
+    </div>
   </div>
-</div>
+</ExampleSection>
 
 <style>
   @import "./install.css";

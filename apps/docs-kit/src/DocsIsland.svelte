@@ -2,8 +2,14 @@
   import { provideExpression } from "blessing-ui";
   import { preferences } from "../../docs/.vitepress/islands/preferences.svelte";
 
-  let { Island, props } = $props();
+  import ExampleSection from "../../docs/.vitepress/islands/ExampleSection.svelte";
+
+  let { Island, props, section = false } = $props();
   provideExpression(() => ({ expression: preferences.expression }));
 </script>
 
-<Island {...props} />
+{#if section}
+  <ExampleSection><Island {...props} /></ExampleSection>
+{:else}
+  <Island {...props} />
+{/if}
