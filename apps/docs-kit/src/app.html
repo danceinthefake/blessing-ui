@@ -24,6 +24,44 @@
         if (localStorage.getItem("bless-motion") === "calm") root.dataset.motion = "calm";
       } catch (error) {}
     </script>
+    <script>
+      // The header can be used while the page and its islands are still downloading.
+      (() => {
+        const controller = new AbortController();
+        const options = { signal: controller.signal };
+        let trigger;
+
+        function setPending(input) {
+          if (input) trigger.dataset.pending = input;
+          else delete trigger.dataset.pending;
+          trigger.setAttribute("aria-expanded", String(!!input));
+          const panel = document.getElementById("appearance-panel");
+          const status = panel?.querySelector("[role=status]");
+          if (!status) return;
+          panel.hidden = !input;
+          status.textContent = input ? panel.dataset.loading : "";
+        }
+        function outside(event) {
+          if (trigger?.dataset.pending && !event.target.closest(".docs-appearance")) setPending();
+        }
+
+        document.addEventListener("click", (event) => {
+          const button = event.target.closest?.(".appearance-trigger");
+          if (!button) return;
+          trigger = button;
+          if (trigger.dataset.pending) return setPending();
+          setPending(event.detail === 0 ? "keyboard" : "pointer");
+        }, options);
+        document.addEventListener("pointerdown", outside, options);
+        document.addEventListener("focusin", outside, options);
+        document.addEventListener("keydown", (event) => {
+          if (!trigger?.dataset.pending || event.key !== "Escape") return;
+          setPending();
+          trigger.focus();
+        }, options);
+        document.addEventListener("bless:appearance-ready", () => controller.abort(), options);
+      })();
+    </script>
   </head>
   <body>
     <div style="display: contents">%sveltekit.body%</div>

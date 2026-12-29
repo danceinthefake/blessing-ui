@@ -127,7 +127,8 @@ function bindInstallGuide() {
         timer = setTimeout(() => { status.textContent = ""; }, 2000);
       } catch {
         status.textContent = id ? "Salin secara manual" : "Copy manually";
-        window.getSelection().selectAllChildren(pre);
+        // WebKit includes a trailing newline when selecting the whole pre.
+        window.getSelection().selectAllChildren(pre.querySelector("code") ?? pre);
       }
     });
   }
