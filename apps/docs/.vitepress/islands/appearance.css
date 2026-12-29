@@ -1,0 +1,201 @@
+/* Switch the header background with its text so both stay legible during mood changes. */
+.VPNav:has(.docs-appearance),
+.VPNavBar:has(.docs-appearance),
+.VPNavBar .content-body:has(.docs-appearance) {
+  transition: none;
+}
+.docs-appearance {
+  position: relative;
+  flex: none;
+  margin-inline-start: 12px;
+  color: var(--bless-color-text);
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+.docs-appearance button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 10px;
+  color: inherit;
+  line-height: 1.35;
+}
+.docs-appearance button:hover,
+.docs-appearance [aria-expanded="true"],
+.docs-appearance [aria-pressed="true"] {
+  background: var(--bless-color-hover);
+}
+.docs-appearance button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.docs-appearance .appearance-trigger {
+  width: 156px;
+  border-radius: 24px;
+  font-weight: 600;
+}
+.docs-appearance i {
+  display: block;
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  box-shadow: inset 0 0 0 1px #17132322;
+}
+.appearance-trigger i {
+  outline: 1.5px solid currentColor;
+  outline-offset: 2px;
+  width: 16px;
+  height: 16px;
+}
+#appearance-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 5;
+  width: min(352px, 100vw - 24px);
+  max-height: calc(100dvh - var(--vp-nav-height) - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px 14px;
+  background: var(--bless-color-surface);
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 9%, transparent),
+    0 6px 22px #18152914, 0 16px 40px #1815290e;
+}
+#appearance-panel .caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 8px;
+  margin: 0 -4px 4px 0;
+}
+#appearance-panel strong {
+  font: 400 22px/1.4 Georgia, serif;
+}
+#appearance-panel p {
+  margin: 14px 8px 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+#appearance-panel .caption + p {
+  margin-top: 0;
+}
+#appearance-panel .choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  font-size: 13px;
+}
+#appearance-panel .palettes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#appearance-panel .palettes button {
+  flex-direction: column;
+  min-height: 66px;
+}
+#appearance-panel [aria-pressed="true"] {
+  font-weight: 700;
+}
+#appearance-panel [aria-pressed="true"] i {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+#appearance-panel .choices:not(.palettes) [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--bless-color-accent-text);
+}
+@media (max-width: 1279px), (max-width: 1439px) and (pointer: coarse) {
+  .docs-appearance {
+    margin: 0 4px 0 auto;
+  }
+  #appearance-panel {
+    position: fixed;
+    top: var(--vp-nav-height);
+    right: 12px;
+  }
+}
+@media (max-width: 767px) {
+  .docs-appearance {
+    margin: 0;
+  }
+  .docs-appearance .appearance-trigger {
+    width: 59px;
+  }
+  .appearance-trigger > span:first-of-type {
+    display: none;
+  }
+  .appearance-trigger i {
+    box-shadow: inset 0 0 0 1px #17132322, 4px 3px 0 var(--bless-color-surface), 5px 4px 0 currentColor;
+  }
+}
+@media (max-width: 767px), (max-height: 670px) {
+  #appearance-panel .palettes button {
+    min-height: 56px;
+    gap: 6px;
+  }
+  #appearance-panel p {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .VPNavBar:has(.docs-appearance) .wrapper {
+    padding-inline: 12px;
+  }
+  .VPNavBar:has(.docs-appearance) .VPNavBarSearch.search {
+    padding-inline: 0;
+    margin: 0;
+  }
+  .VPNavBar:has(.docs-appearance) a.title {
+    gap: 6px;
+    min-width: 132px;
+  }
+  .VPNavBar:has(.docs-appearance) .content-body {
+    gap: 4px;
+  }
+}
+/* Reference pages keep their links beside Search at tablet widths. */
+@media (min-width: 768px) and (max-width: 1120px) {
+  .VPNavBar:not(:has(#VPNavScreen)) :is(.DocSearch-Button-Keys, .DocSearch-Button-Placeholder) {
+    display: none;
+  }
+  .VPNavBar:not(:has(#VPNavScreen)) .VPNavBarSearch.search {
+    padding-inline: 8px;
+  }
+}
+@media (min-width: 768px) {
+  .VPNavBar:not(:has(#VPNavScreen)) .docs-appearance {
+    margin-left: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) #appearance-panel:not([hidden]) {
+    animation: appearance-reveal 160ms ease-out;
+  }
+}
+@keyframes appearance-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (forced-colors: active) {
+  .docs-appearance i {
+    forced-color-adjust: none;
+    outline-color: CanvasText;
+  }
+  #appearance-panel {
+    border: 1px solid ButtonText;
+  }
+  #appearance-panel [aria-pressed="true"],
+  #appearance-panel [aria-checked="true"] {
+    text-decoration: underline double;
+    text-underline-offset: 4px;
+  }
+  .docs-appearance button:focus-visible {
+    outline-color: Highlight;
+  }
+}

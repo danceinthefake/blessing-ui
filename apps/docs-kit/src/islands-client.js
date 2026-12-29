@@ -1,5 +1,12 @@
 import { mount } from "svelte";
 import { loaders as dotLoaders } from "virtual:dot-islands";
+import DocsIsland from "./DocsIsland.svelte";
+import { restoreExpression } from "../../docs/.vitepress/islands/preferences.svelte";
+
+restoreExpression();
+window.addEventListener("storage", (event) => {
+  if (event.key === "bless-expression" || event.key === null) restoreExpression();
+});
 
 const loaders = {
   ...import.meta.glob(["../../docs/demos/**/*.svelte", "../../docs/blocks/**/*.svelte"]),
@@ -22,6 +29,6 @@ for (const el of document.querySelectorAll("[data-island]")) {
   } catch {}
   const mod = await loader();
   el.textContent = "";
-  mount(mod.default, { target: el, props, intro: false });
+  mount(DocsIsland, { target: el, props: { Island: mod.default, props }, intro: false });
   el.dataset.mounted = "";
 }

@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { checkHome } from "./home.mjs";
+import { checkInstall } from "./install.mjs";
 import { pageNoise, ready } from "./site.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4173";
@@ -9,6 +10,7 @@ const browser = await chromium.launch();
 const errors = [];
 try {
   await checkHome(browser, base);
+  await checkInstall(browser, base);
   const page = await browser.newPage({
     viewport: { width: 1280, height: 900 },
     colorScheme: "dark",
@@ -27,12 +29,23 @@ try {
     (await button.evaluate((el) => el.getBoundingClientRect().height)) >= 32,
     "the homepage action needs a full pointer target",
   );
-  const nav = page.locator(".VPNavBar .nav-mood");
+  const appearance = page.locator(".appearance-trigger");
+  await appearance.click();
+  const nav = page.locator("#appearance-panel .moods");
   const mood = nav.locator('[aria-pressed="true"]');
-  assert.equal(await mood.getAttribute("aria-label"), "Light");
+  assert.equal(await mood.innerText(), "Daylight");
+  await nav.getByRole("button", { name: "System" }).click();
+  for (const colorScheme of ["dark", "light"]) {
+    await page.emulateMedia({ colorScheme });
+    await page.waitForFunction(
+      (dark) => document.documentElement.classList.contains("dark") === dark,
+      colorScheme === "dark",
+    );
+    assert.equal(await mood.innerText(), "System");
+  }
   for (const [label, theme] of [
     ["Golden hour", "golden"],
-    ["Dark", "dark"],
+    ["Night", "dark"],
   ]) {
     await nav.getByRole("button", { name: label, exact: true }).click();
     await page.waitForFunction(
@@ -41,11 +54,13 @@ try {
         document.documentElement.classList.contains("dark") === (t === "dark"),
       theme,
     );
-    assert.equal(await mood.getAttribute("aria-label"), label);
+    assert.equal(await mood.innerText(), label);
   }
-  const palette = page.locator(".VPNavBar .nav-palette");
+  const palette = page.locator("#appearance-panel .palettes");
   await palette.getByRole("button", { name: "Utaha" }).click();
-  await page.locator(".VPNavBar .nav-calm").click();
+  await page.locator("#appearance-panel").getByRole("switch").click();
+  await page.getByRole("button", { name: "Composition", exact: true }).click();
+  await page.keyboard.press("Escape");
   await button.click();
   await page.waitForURL("**/guide/install");
   // VitePress changes the URL before it loads the page, so wait for the new title too.
@@ -54,7 +69,10 @@ try {
   assert.equal((await page.locator("h1").first().innerText()).split("\n")[0], "Install");
   await page.reload();
   await ready(page);
-  assert.equal(await mood.getAttribute("aria-label"), "Dark");
+  assert.equal(await page.locator(".first-button button").getAttribute("data-bless-expression"), "composition");
+  await appearance.click();
+  assert.equal(await mood.innerText(), "Night");
+  await appearance.click();
   assert.equal(await page.locator("html").getAttribute("data-motion"), "calm");
   assert.equal(await page.locator("html").getAttribute("data-palette"), "utaha");
   await visit("/components/control-chart");
@@ -114,7 +132,9 @@ try {
   await frame
     .locator('html[data-theme="dark"][data-palette="utaha"]')
     .waitFor({ state: "attached", timeout: 6000 });
+  await appearance.click();
   await palette.getByRole("button", { name: "Megumi" }).click();
+  await page.keyboard.press("Escape");
   await frame.locator("html:not([data-palette])").waitFor({ state: "attached", timeout: 6000 });
   await page.getByRole("button", { name: "Phone", exact: true }).click();
   await page.waitForFunction(() => document.querySelector(".block__frame").clientWidth <= 430);

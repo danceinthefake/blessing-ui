@@ -1,5 +1,7 @@
 # Instalasi
 
+Jalankan perintah ini di folder proyek Svelte 5.25 atau versi yang lebih baru.
+
 ::: code-group
 
 ```sh [pnpm]
@@ -20,24 +22,28 @@ bun add blessing-ui
 
 :::
 
-```svelte
-<script lang="ts">
-  import { BlessButton, BlessSection } from "blessing-ui";
-</script>
+<InstallExample lang="id" />
 
-<BlessSection title="News">
-  <BlessButton>More</BlessButton>
-</BlessSection>
-```
+Coba tandai bab ini sebagai sudah dibaca, lalu urungkan. Statusnya kembali seperti semula saat halaman dimuat ulang.
 
-Itu saja. Setiap komponen adalah export ESM bernama dengan stylesheet-nya sendiri, sehingga bundler hanya mengambil yang Anda impor. Satu tombol saja sekitar 1,5 KB JS dan 1 KB CSS setelah gzip, ditambah sekitar 2 KB token sekali saja. [Ukuran bundle](./sizes) menunjukkan biaya setiap komponen. Entri paket mengimpor `tokens.css`, sehingga custom property `--bless-*` sudah ada begitu Anda mengimpor apa pun dari library. Bundler mematuhi field `sideEffects` dari paket. Semua bundler saat ini mematuhinya.
+## Tombol pertama Anda {#first-button}
 
-Jika Anda memakai Vue, instal `blessing-ui@^0.14`. Mulai 0.15, paket ini hanya untuk Svelte 5.
+Salin ke `src/App.svelte` atau halaman baru SvelteKit (`+page.svelte`). Saat tombol ditekan, `onclick` mengubah `read`. Svelte memperbarui status dan teks tombol.
 
-Untuk memuat semua gaya di awal, misalnya tanpa bundler atau lewat CDN, impor stylesheet lengkap sekali:
+<<< ../../demos/FirstButtonId.svelte
+
+[Lihat variasi dan properti Button (bahasa Inggris)](../../components/button)
+
+## Gaya dan ukuran paket {#styles}
+
+Impor bernama seperti `BlessButton` sudah memuat gaya komponen dan token `--bless-*`. Bundler yang mendukung `sideEffects` hanya menyertakan komponen yang Anda impor. Lihat [ukuran bundle](./sizes) untuk rincian tiap komponen.
+
+Untuk Vue, instal `blessing-ui@^0.14`. Mulai versi 0.15, paket ini hanya mendukung Svelte 5.
+
+Jika ingin memuat semua gaya sekaligus, impor stylesheet lengkap satu kali.
 
 ```ts
-import "blessing-ui/style.css"; // tokens + every component's styles
+import "blessing-ui/style.css";
 ```
 
 ## Satu file per komponen

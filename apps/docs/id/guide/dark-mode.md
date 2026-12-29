@@ -20,7 +20,7 @@ Secara bawaan, suasana mengikuti `prefers-color-scheme`. Paksa suasana apa pun d
   </template>
 </Demo>
 
-`BlessThemeToggle` adalah kontrol yang siap pakai. Situs ini memakainya di bilah atas. Secara bawaan ia satu tombol matahari/bulan. Pakai `mode="group"` untuk pilihan Terang, Sistem, Senja, dan Gelap.
+`BlessThemeToggle` adalah kontrol yang siap pakai. Di situs ini, buka **Tampilan** lalu pilih **Suasana**. Secara bawaan ia satu tombol matahari/bulan. Pakai `mode="group"` untuk pilihan Terang, Sistem, Senja, dan Gelap.
 
 ## `useTheme()`
 

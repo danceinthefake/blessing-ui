@@ -1,5 +1,7 @@
 # Install
 
+Run this command in a project using Svelte 5.25 or later.
+
 ::: code-group
 
 ```sh [pnpm]
@@ -20,24 +22,28 @@ bun add blessing-ui
 
 :::
 
-```svelte
-<script lang="ts">
-  import { BlessButton, BlessSection } from "blessing-ui";
-</script>
+<InstallExample lang="en" />
 
-<BlessSection title="News">
-  <BlessButton>More</BlessButton>
-</BlessSection>
-```
+Try marking this chapter as read, then undo it. Reloading the page resets the example.
 
-That is all. Every component is a named ESM export with its own stylesheet attached, so a bundler pulls in only what you import. A button alone is about 1.5 KB of JS and 1 KB of CSS gzipped, plus about 2 KB of tokens once. [Bundle size](./sizes) shows the cost of each component. The package entry imports `tokens.css`, so the `--bless-*` custom properties exist as soon as you import anything from the library. Bundlers honor the `sideEffects` field of the package. All current bundlers do.
+## Build your first button {#first-button}
 
-If you use Vue, install `blessing-ui@^0.14`. From 0.15, the package is for Svelte 5 only.
+Copy into `src/App.svelte` or a new SvelteKit page (`+page.svelte`). Each press runs `onclick` to toggle `read`. Svelte updates the status and label.
 
-To load all styles up front, for example with no bundler or with a CDN, import the full sheet once:
+<<< ../demos/FirstButton.svelte
+
+[Explore Button variants and props](../components/button)
+
+## Styles and bundle size {#styles}
+
+A named import like `BlessButton` loads the component’s styles and the `--bless-*` tokens. Bundlers that honor `sideEffects` include only the components you import. See [bundle size](./sizes) for the cost of each one.
+
+For Vue, install `blessing-ui@^0.14`. From 0.15 onward, the package supports Svelte 5 only.
+
+To load every style up front, import the full stylesheet once.
 
 ```ts
-import "blessing-ui/style.css"; // tokens + every component's styles
+import "blessing-ui/style.css";
 ```
 
 ## One file per component

@@ -61,33 +61,34 @@ async function checkJourneys(page, base, id, touch) {
   assert.equal(await page.getByRole("checkbox").isChecked(), false);
 
   const nav = page.locator(".VPNavBar");
-  assert.equal(
-    await nav.locator('.nav-palette [aria-pressed="true"]').getAttribute("aria-label"),
-    "Megumi",
-  );
+  const appearance = nav.getByRole("button", { name: id ? "Tampilan, Megumi" : "Appearance, Megumi" });
+  await appearance.press("Enter");
+  const current = nav.getByRole("button", { name: "Megumi", exact: true });
+  await focused(current);
+  assert.equal(await current.getAttribute("aria-pressed"), "true");
+  await page.emulateMedia({ forcedColors: "active" });
+  assert.equal(await current.evaluate((el) => getComputedStyle(el).textDecorationStyle), "double");
+  await page.keyboard.press("ArrowDown");
+  await focused(nav.getByRole("button", { name: "Michiru" }));
+  await page.keyboard.press("Home");
+  await page.keyboard.press("Tab");
+  await focused(nav.getByRole("button", { name: "Utaha", exact: true }));
+  await page.emulateMedia({ forcedColors: "none" });
+  await page.keyboard.press("Escape");
+  await focused(appearance);
   if (touch) {
+    await appearance.tap();
+    await nav.getByRole("button", { name: "Utaha", exact: true }).tap();
+    await nav.getByRole("button", { name: id ? "Senja" : "Golden hour" }).tap();
+    await nav.getByRole("button", { name: "Narration" }).tap();
+    assert.equal(await expression.inputValue(), "dialogue", "keep the shared section override");
+    await nav.getByRole("switch").tap();
     const menu = nav.locator(".VPNavBarHamburger");
-    await menu.press("Enter");
-    await focused(nav.locator("#VPNavScreen a").first());
-    await page.emulateMedia({ forcedColors: "active" });
-    const current = nav.getByRole("button", { name: "Megumi" });
-    await current.focus();
-    await page.keyboard.press("Tab");
-    await focused(nav.getByRole("button", { name: "Utaha" }));
-    assert.equal(await current.getAttribute("aria-pressed"), "true");
-    assert.equal(
-      await current.evaluate((el) => getComputedStyle(el, "::after").textDecorationStyle),
-      "double",
-    );
-    await page.emulateMedia({ forcedColors: "none" });
-    await page.keyboard.press("Escape");
-    await focused(menu);
     await menu.tap();
+    await focused(nav.locator("#VPNavScreen a").first());
+    assert.ok(await nav.locator("#appearance-panel").isHidden());
     const catalog = nav.getByRole("link", { name: id ? "Komponen" : "Components", exact: true });
     assert.equal(await catalog.getAttribute("href"), "/components/");
-    await nav.getByRole("button", { name: "Utaha" }).tap();
-    await nav.getByRole("button", { name: "Golden hour" }).tap();
-    await nav.locator(".nav-calm").tap();
   } else {
     await nav.getByRole("button", { name: id ? "Ganti bahasa" : "Change language" }).press("Enter");
   }
@@ -95,6 +96,7 @@ async function checkJourneys(page, base, id, touch) {
   await page.waitForURL(base + (id ? "/" : "/id/"));
   await ready(page);
   if (touch) {
+    assert.equal(await page.getByRole("combobox").inputValue(), "narration");
     for (const [name, value] of [
       ["palette", "utaha"],
       ["theme", "golden"],
@@ -107,6 +109,9 @@ async function checkJourneys(page, base, id, touch) {
   await ready(page);
   assert.equal(await expression.inputValue(), "dialogue");
   assert.equal(await page.getByRole("checkbox").isChecked(), false);
+  await expression.selectOption("");
+  assert.equal(await expression.inputValue(), touch ? "narration" : "continuity");
+  assert.equal(new URL(page.url()).searchParams.has("expression"), false);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }
 

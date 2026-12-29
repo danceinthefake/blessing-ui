@@ -1,6 +1,8 @@
-/* Home has no docs sidebar. Keep the same links and preference controls at both widths. */
-.VPNavBar:has(#VPNavScreen) a.title {
-  gap: 12px;
+/* Links collapse independently of the Appearance control. */
+@media (min-width: 381px) {
+  .VPNavBar:has(#VPNavScreen) a.title {
+    gap: 12px;
+  }
 }
 .VPContent:has(.VPHome) + .VPFooter .message {
   line-height: 1.5;
@@ -18,43 +20,6 @@
 #VPNavScreen a {
   min-height: var(--home-target);
   min-width: var(--home-target);
-}
-#VPNavScreen .nav-mood button {
-  margin: 0;
-}
-/* Keep each name visible when the system replaces the swatch colors. */
-#VPNavScreen .nav-palette button {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 4px;
-  width: auto;
-  height: auto;
-  min-height: 44px;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  color: var(--bless-color-text);
-  font-size: 0.75rem;
-  line-height: 1.25;
-  padding: 4px;
-}
-#VPNavScreen .nav-palette button::before {
-  content: "";
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--_c);
-}
-#VPNavScreen .nav-palette button::after {
-  content: attr(aria-label);
-}
-#VPNavScreen .nav-palette [aria-pressed="true"] {
-  font-weight: 700;
-}
-#VPNavScreen .nav-palette [aria-pressed="true"]::before {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
 }
 @media (min-width: 1280px) and (max-width: 1399px) {
   .VPNavBar:has(#VPNavScreen) .DocSearch-Button-Keys {
@@ -95,12 +60,10 @@
     align-items: flex-start;
     gap: 12px;
   }
-  #VPNavScreen + .VPNavBarHamburger {
+  #VPNavScreen ~ .VPNavBarHamburger {
     display: flex;
   }
   #VPNavScreen .VPNavBarMenu,
-  #VPNavScreen .nav-mood,
-  #VPNavScreen .nav-palette,
   #VPNavScreen .VPNavBarTranslations,
   #VPNavScreen .VPNavBarSocialLinks {
     display: flex;
@@ -108,12 +71,6 @@
     padding: 0;
     flex-wrap: wrap;
     height: auto;
-  }
-  #VPNavScreen .nav-palette {
-    display: grid;
-    width: 100%;
-    max-width: 432px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   #VPNavScreen .VPNavBarMenuLink {
     height: auto;
@@ -139,25 +96,12 @@
     border: 0;
     box-shadow: none;
   }
-  #VPNavScreen .nav-calm {
-    display: flex;
-  }
 }
 
 @media (forced-colors: active) {
   .VPNavBar:has(#VPNavScreen) :is(.vpi-social-github, .vpi-languages, .DocSearch-Search-Icon) {
     forced-color-adjust: none;
     color: ButtonText;
-  }
-  #VPNavScreen .nav-palette button::before {
-    display: none;
-  }
-  #VPNavScreen .nav-palette [aria-pressed="true"]::after {
-    text-decoration: underline double;
-    text-underline-offset: 4px;
-  }
-  #VPNavScreen .nav-mood [aria-pressed="true"] {
-    border: 4px double ButtonText;
   }
   #VPNavScreen :focus-visible {
     outline-color: Highlight;

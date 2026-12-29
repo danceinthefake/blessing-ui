@@ -20,7 +20,7 @@ Follows `prefers-color-scheme` by default (Daylight or Night). Force any mood wi
   </template>
 </Demo>
 
-`BlessThemeToggle` is the ready-made control. This site uses it in the top bar. By default it is a single sun/moon button. Use `mode="group"` for Daylight, System, Golden hour, and Night.
+`BlessThemeToggle` is the ready-made control. On this site, open **Appearance** and choose a mood. By default it is a single sun/moon button. Use `mode="group"` for Daylight, System, Golden hour, and Night.
 
 ## `useTheme()`
 

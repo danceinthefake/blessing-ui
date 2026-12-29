@@ -82,7 +82,7 @@
     const url = new URL(location.href);
     for (const [key, value] of Object.entries({
       demo: topic ? "timesheet" : undefined,
-      expression: expression === "continuity" ? undefined : expression,
+      expression,
       motion: expressionMotion === false ? "off" : undefined,
     })) {
       if (value) url.searchParams.set(key, value);
@@ -123,11 +123,17 @@
       {id ? "Ekspresi" : "Expression"}
       <select
         value={scope().expression}
-        onchange={(event) => (expression = blessExpressions[event.currentTarget.selectedIndex])}
+        onchange={(event) => {
+          expression = blessExpressions.find((name) => name === event.currentTarget.value);
+          event.currentTarget.value = scope().expression;
+        }}
       >
         {#each blessExpressions as option (option)}
           <option value={option}>{option[0].toUpperCase() + option.slice(1)}</option>
         {/each}
+        {#if expression}
+          <option value="">{id ? "Ikuti pengaturan situs" : "Use site setting"}</option>
+        {/if}
       </select>
     </label>
     <label>
