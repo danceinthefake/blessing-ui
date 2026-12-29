@@ -52,10 +52,22 @@ async function checkAppearance(page, id) {
       .getByRole("switch", { name: id ? "Gerak tenang" : "Calm motion" })
       .isVisible(),
   );
+  // A fractional translation during the reveal can make a 44px target measure 43.99997px.
+  const targets = await panel.evaluate(async (el) => {
+    await Promise.all(
+      el.getAnimations().map((animation) => animation.finished),
+    );
+    return Array.from(el.querySelectorAll("button"), (button) => {
+      const { width, height } = button.getBoundingClientRect();
+      return { name: button.ariaLabel || button.innerText, width, height };
+    });
+  });
   assert.ok(await panel.evaluate((el) => el.scrollHeight === el.clientHeight));
-  for (const option of await panel.locator("button").all()) {
-    const size = await option.boundingBox();
-    assert.ok(size.width >= 44 && size.height >= 44);
+  for (const { name, width, height } of targets) {
+    assert.ok(
+      width >= 44 && height >= 44,
+      `Appearance target "${name}" measured ${width} × ${height}px`,
+    );
   }
   const button = page.locator(".first-button button");
   for (const name of ["Composition", "Dialogue", "Narration", "Continuity"]) {
