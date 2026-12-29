@@ -8,7 +8,7 @@ title: Stage
 
 The page frame of an official site: a fixed sidebar beside the content on wide screens, a drawer behind a menu button on phones, and an optional background and footer. Use it once, at the root of a page.
 
-`BlessStage` owns the viewport, so it cannot sit inside a doc page:
+`BlessStage` fills the viewport. Narrow the example until the menu button appears, then try opening and closing the drawer with the keyboard.
 
 [Open Stage on a page of its own ↗](/stage-example){target="_blank"}
 

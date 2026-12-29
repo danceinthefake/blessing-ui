@@ -8,8 +8,6 @@ Tandai bab ini sudah dibaca. Ubah ukuran tombol, lalu urungkan.
 
 <ButtonLab lang="id" />
 
-[Langsung ke API](#api)
-
 ## Pilih tindakan
 
 Gunakan `solid` untuk tindakan utama, `outline` untuk alternatif, dan `ghost` untuk tindakan tambahan. Pilih ukuran `sm`, `md`, atau `lg`. Gunakan `block` untuk memenuhi lebar baris. Tombol `icon` perlu nama seperti `aria-label="Pengaturan"`. Gunakan snippet `prefix` atau `suffix` untuk menempatkan ikon di samping teks.
@@ -42,8 +40,6 @@ import { BlessButton } from "blessing-ui";
 ## API
 
 <PropsTable name="BlessButton" />
-
-[Kembali ke bab](#button)
 
 <script setup>
 import ButtonSaveId from "../../demos/ButtonSaveId.svelte?island";

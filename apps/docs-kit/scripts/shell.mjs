@@ -2,6 +2,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
+import { sections, translated } from "./components.mjs";
 import { renderIsland } from "./islands-ssr.mjs";
 
 const docs = resolve(import.meta.dirname, "../../docs");
@@ -15,7 +16,7 @@ const enNav = [
 
 const idNav = [
   { text: "Panduan", link: "/id/guide/" },
-  { text: "Komponen", link: "/components/" },
+  { text: "Komponen", link: "/id/components/" },
   { text: "Blok", link: "/blocks/" },
   { text: "Desain", link: "/id/design/" },
 ];
@@ -122,43 +123,12 @@ function esc(value) {
     .replaceAll('"', "&quot;");
 }
 
-function jsArray(src, marker) {
-  const at = src.indexOf(marker);
-  const start = src.indexOf("[", src.indexOf("= [", at));
-  let depth = 0;
-  let quote = "";
-  for (let i = start; i < src.length; i++) {
-    const c = src[i];
-    if (quote) {
-      if (c === "\\") {
-        i++;
-        continue;
-      }
-      if (c === quote) quote = "";
-      continue;
-    }
-    if (c === '"' || c === "'" || c === "`") {
-      quote = c;
-      continue;
-    }
-    if (c === "[") depth++;
-    else if (c === "]") {
-      depth--;
-      if (depth === 0) return src.slice(start, i + 1);
-    }
-  }
-  throw new Error("unclosed " + marker);
-}
-
 function componentSidebar() {
-  const src = readFileSync(resolve(docs, ".vitepress/components.ts"), "utf8");
-  const groups = new Function(`return ${jsArray(src, "export const groups")}`)();
   return [
     { text: "Components", items: [{ text: "Overview", link: "/components/" }] },
-    ...groups.map((group) => ({
+    ...sections.map((group) => ({
       text: group.title,
-      items: [...group.items]
-        .sort((a, b) => a.name.localeCompare(b.name))
+      items: group.items
         .map((entry) => ({ text: entry.name.replace(/^Bless/, ""), link: `/components/${entry.slug}` })),
     })),
   ];
@@ -185,8 +155,11 @@ export function sidebarGroups(path) {
   const page = norm(path);
   if (page.startsWith("/id/guide")) return guideId;
   if (page.startsWith("/id/design")) return designId;
-  if (page === "/id/components/button") {
-    return [{ text: "Komponen", items: [{ text: "Semua komponen (Inggris)", link: "/components/" }, { text: "Button", link: page }] }];
+  if (page.startsWith("/id/components")) {
+    return [{ text: "Komponen", items: [
+      { text: "Semua komponen", link: "/id/components/" },
+      ...translated.map((item) => ({ text: item.name.slice(5), link: "/id/components/" + item.slug })),
+    ] }];
   }
   if (page.startsWith("/components")) return componentSidebar();
   if (page.startsWith("/blocks")) return blockSidebar();
@@ -209,7 +182,10 @@ function groupHtml(group, page) {
 
 export function sidebarHtml(path) {
   const page = norm(path);
-  const groups = sidebarGroups(path).map((group) => groupHtml(group, page)).join("");
+  const groups = sidebarGroups(path)
+    .filter((group, i) => !page.startsWith("/components") || i === 0 ||
+      group.items.some((item) => norm(item.link) === page))
+    .map((group) => groupHtml(group, page)).join("");
   return `<nav class="nav" id="VPSidebarNav" aria-labelledby="sidebar-aria-label" tabindex="-1" data-v-c1c018a2><span class="visually-hidden" id="sidebar-aria-label" data-v-c1c018a2> Sidebar Navigation </span>${groups}</nav>`;
 }
 
@@ -217,6 +193,9 @@ function altPath(path) {
   if (path.startsWith("/id/")) {
     const rest = path.slice(3);
     return rest || "/";
+  }
+  if (path.startsWith("/components") && !pageFile("/id" + path)) {
+    return "/id/components/?q=" + encodeURIComponent(basename(path));
   }
   return "/id" + path;
 }
@@ -233,7 +212,7 @@ export async function navHtml(path) {
   const id = path.startsWith("/id/");
   const home = pageMeta(path).layout === "home";
   const install = norm(path) === (id ? "/id/guide/install" : "/guide/install");
-  const screen = home || install || norm(path).endsWith("/components/button");
+  const screen = home || install || /^\/(id\/)?components(\/|$)/.test(path);
   const items = id ? idNav : enNav;
   const current = id ? "Bahasa Indonesia" : "English";
   const other = id ? "English" : "Bahasa Indonesia";
@@ -436,11 +415,7 @@ function stripText(path) {
 }
 
 function componentOrder() {
-  const src = readFileSync(resolve(docs, ".vitepress/components.ts"), "utf8");
-  const groups = new Function(`return ${jsArray(src, "export const groups")}`)();
-  return groups.flatMap((group) =>
-    [...group.items]
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map((entry) => ({ slug: entry.slug, group: group.title })),
+  return sections.flatMap((group) =>
+    group.items.map((entry) => ({ slug: entry.slug, group: group.title })),
   );
 }

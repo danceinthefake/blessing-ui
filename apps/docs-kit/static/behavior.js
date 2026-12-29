@@ -53,7 +53,9 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key === "/" && !editingField(event)) {
     event.preventDefault();
-    openSearch();
+    const filter = document.querySelector(".component-index input");
+    if (filter) filter.focus();
+    else openSearch();
   }
   if (event.key === "Escape") {
     if (closeLanguage(true)) return;
@@ -141,6 +143,7 @@ function waitCards() {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced || typeof IntersectionObserver !== "function") return;
   for (const grid of document.querySelectorAll(".cards")) {
+    if (grid.closest(".component-index")) continue;
     if (grid.getBoundingClientRect().top < innerHeight) continue;
     grid.classList.add("cards--wait");
     const observer = new IntersectionObserver((entries) => {
@@ -519,4 +522,72 @@ function bindBlockFrame() {
   new ResizeObserver(post).observe(document.body);
   parent.postMessage({ type: "bless-ready" }, "*");
   post();
+}
+
+// Without JavaScript the complete, linked catalog remains readable.
+const catalog = document.querySelector(".component-index");
+if (catalog) filterComponents(catalog);
+
+function filterComponents(root) {
+  const id = document.documentElement.lang === "id";
+  const form = root.querySelector("form");
+  const { q, group } = form.elements;
+  const status = root.querySelector('[role="status"]');
+  const normalize = (text) => text.toLowerCase().replace(/[\s_-]+/g, "");
+  const groups = Array.from(root.querySelectorAll("[data-group]"), (section) => ({
+    section,
+    items: Array.from(section.querySelectorAll("a"), (link) => ({
+      link,
+      index: normalize(link.dataset.exports + " " + link.textContent),
+    })),
+  }));
+  restore();
+  window.addEventListener("pageshow", restore);
+  window.addEventListener("popstate", restore);
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    root.querySelector("section:not([hidden]) a:not([hidden])")?.focus();
+  });
+  form.addEventListener("reset", (event) => {
+    event.preventDefault();
+    q.value = group.value = "";
+    update();
+    q.focus();
+  });
+
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    q.value = params.get("q") ?? "";
+    group.value = params.get("group") ?? "";
+    if (group.selectedIndex === -1) group.value = "";
+    showMatches();
+  }
+
+  function update() {
+    const url = new URL(location.href);
+    for (const field of [q, group]) {
+      if (field.value) url.searchParams.set(field.name, field.value);
+      else url.searchParams.delete(field.name);
+    }
+    history.replaceState(history.state, "", url);
+    showMatches();
+  }
+
+  function showMatches() {
+    const terms = q.value.trim().split(/\s+/).map(normalize);
+    let count = 0;
+    for (const { section, items } of groups) {
+      const include = !group.value || group.value === section.dataset.group;
+      const before = count;
+      for (const { link, index } of items) {
+        link.hidden = !include || !terms.every((term) => index.includes(term));
+        if (!link.hidden) count++;
+      }
+      section.hidden = before === count;
+    }
+    const empty = id ? "Tidak ada hasil. Coba nama lain atau atur ulang." : "No matches. Try another name or reset the filters.";
+    const unit = id ? "halaman" : count === 1 ? "page" : "pages";
+    status.textContent = count ? count + " " + unit : empty;
+  }
 }

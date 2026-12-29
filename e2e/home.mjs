@@ -30,6 +30,8 @@ async function checkJourneys(page, base, id, touch) {
   await page.evaluate(() => document.fonts.ready);
   const install = page.getByRole("link", { name: id ? "Mulai" : "Get started", exact: true });
   const demo = page.getByRole("button", { name: id ? "Coba komponen" : "Try a component" });
+  const all = page.getByRole("link", { name: id ? "Semua komponen" : "All components", exact: true });
+  assert.equal(await all.getAttribute("href"), id ? "/id/components/" : "/components/");
   for (const item of [install, demo]) {
     const box = await item.boundingBox();
     assert.ok(
@@ -88,7 +90,7 @@ async function checkJourneys(page, base, id, touch) {
     await focused(nav.locator("#VPNavScreen a").first());
     assert.ok(await nav.locator("#appearance-panel").isHidden());
     const catalog = nav.getByRole("link", { name: id ? "Komponen" : "Components", exact: true });
-    assert.equal(await catalog.getAttribute("href"), "/components/");
+    assert.equal(await catalog.getAttribute("href"), id ? "/id/components/" : "/components/");
   } else {
     await nav.getByRole("button", { name: id ? "Ganti bahasa" : "Change language" }).press("Enter");
   }

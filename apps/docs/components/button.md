@@ -8,8 +8,6 @@ Mark the chapter as read. Resize the button, then undo.
 
 <ButtonLab lang="en" />
 
-[Jump to the API](#api)
-
 ## Choose the action
 
 Use `solid` for the main action, `outline` for an alternative and `ghost` for a quieter action. The three sizes are `sm`, `md` and `lg`. Use `block` for a full row. An `icon` button needs an accessible name such as `aria-label="Settings"`. Use the `prefix` or `suffix` snippet to keep a label next to the icon.
@@ -42,8 +40,6 @@ import { BlessButton } from "blessing-ui";
 ## API
 
 <PropsTable name="BlessButton" />
-
-[Back to the chapter](#button)
 
 <script setup>
 import ButtonSave from "../demos/ButtonSave.svelte?island";

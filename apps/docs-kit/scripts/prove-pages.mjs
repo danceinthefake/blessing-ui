@@ -129,7 +129,7 @@ function walkDocs(dir, pages) {
 function readSearchHtml(page) {
   const generated = resolve(outDir, page.file);
   if (existsSync(generated)) return readFileSync(generated, "utf8");
-  const from = page.html;
+  const from = resolve(dist, page.file);
   if (existsSync(from)) return readFileSync(from, "utf8");
   return "";
 }

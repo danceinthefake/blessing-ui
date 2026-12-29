@@ -40,6 +40,7 @@ export default defineConfig({
   build: {
     outDir: resolve(kit, "static/islands"),
     emptyOutDir: true,
+    manifest: true,
     rollupOptions: {
       input: resolve(kit, "src/islands-client.js"),
       output: {

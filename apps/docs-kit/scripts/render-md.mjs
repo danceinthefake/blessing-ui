@@ -11,6 +11,7 @@ import {
   transformerNotationFocus,
   transformerNotationHighlight,
 } from "@shikijs/transformers";
+import { componentCatalog, componentGuide, exportCount, blockMeta, componentLink } from "./components.mjs";
 import { renderIsland } from "./islands-ssr.mjs";
 
 const docs = resolve(import.meta.dirname, "../../docs");
@@ -129,6 +130,16 @@ function propsTable(name, lang) {
   const row = meta[name];
   if (!row) return `<p>No metadata for <code>${esc(name)}</code> — run <code>pnpm docs:meta</code>.</p>`;
   const descriptions = {
+    title: "Judul kutipan",
+    subtitle: "Keterangan di bawah judul",
+    code: "Kode di judul mode baca",
+    tone: "Warna judul",
+    maxHeight: "Batas tinggi ringkasan dalam satuan CSS",
+    open: "Apakah teks di halaman diperluas",
+    reader: "Tampilkan tombol mode baca",
+    readerSize: "Lebar dialog mode baca",
+    readerTitle: "Judul dialog mode baca",
+    alwaysControls: "Tampilkan tombol sebelum tinggi teks diukur",
     href: "Menampilkan <a> jika diisi",
     block: "Memenuhi lebar wadah",
     icon: "Hanya ikon dengan jarak yang sama di setiap sisi",
@@ -307,66 +318,6 @@ async function islandBox(file, props = {}) {
   return `<div class="svelte-island" data-island="${esc(id)}" data-props="${esc(JSON.stringify(props))}">${bodyHtml}</div>`;
 }
 
-function jsArray(src, marker) {
-  const at = src.indexOf(marker);
-  const start = src.indexOf("[", src.indexOf("= [", at));
-  let depth = 0;
-  let quote = "";
-  for (let i = start; i < src.length; i++) {
-    const c = src[i];
-    if (quote) {
-      if (c === "\\") {
-        i++;
-        continue;
-      }
-      if (c === quote) quote = "";
-      continue;
-    }
-    if (c === '"' || c === "'" || c === "`") {
-      quote = c;
-      continue;
-    }
-    if (c === "[") depth++;
-    else if (c === "]") {
-      depth--;
-      if (depth === 0) return src.slice(start, i + 1);
-    }
-  }
-  throw new Error("unclosed " + marker);
-}
-
-function componentGroups() {
-  const src = readFileSync(resolve(docs, ".vitepress/components.ts"), "utf8");
-  return new Function(`return ${jsArray(src, "export const groups")}`)();
-}
-
-function componentCatalog() {
-  const groups = componentGroups();
-  const scope = countAttr();
-  const total = groups.reduce((n, group) => n + group.items.length, 0);
-  const count = new Set(groups.flatMap((group) => group.items.flatMap((entry) => [entry.name, ...(entry.also ?? [])]))).size;
-  const html = groups
-    .map((group) => {
-      const items = [...group.items]
-        .sort((a, b) => a.name.localeCompare(b.name))
-        .map((entry) => ({
-          title: entry.name.replace(/^Bless/, ""),
-          text: entry.text,
-          link: `/components/${entry.slug}`,
-        }));
-      return `<div><h2>${esc(group.title)} <small class="count"${scope}>${group.items.length}</small></h2>${cardsHtml(items)}</div>`;
-    })
-    .join("");
-  return { total, count, groups: groups.length, html };
-}
-
-function countAttr() {
-  const file = resolve(import.meta.dirname, "../static/assets/docs.css");
-  if (!existsSync(file)) return "";
-  const hash = readFileSync(file, "utf8").match(/\.count\[data-v-([a-z0-9]+)\]\{/)?.[1] ?? "";
-  return hash ? ` data-v-${hash}` : "";
-}
-
 function blockCatalog() {
   const blocks = JSON.parse(readFileSync(resolve(docs, ".vitepress/blocks.json"), "utf8"));
   const groups = [...new Set(blocks.map((block) => block.group))];
@@ -386,15 +337,6 @@ function blockCatalog() {
     .join("");
 }
 
-function blockMeta(folder) {
-  const src = readFileSync(resolve(folder, "meta.ts"), "utf8");
-  const list = src.match(/components:\s*\[([\s\S]*?)\]/)?.[1] ?? "";
-  return {
-    components: [...list.matchAll(/"([^"]*)"/g)].map((match) => match[1]),
-    height: src.match(/height:\s*"([^"]*)"/)?.[1] ?? "",
-  };
-}
-
 function blockHtml(spec) {
   const names = Object.keys(spec.files).sort((a, b) =>
     a === "index.svelte" ? -1 : b === "index.svelte" ? 1 : a.localeCompare(b),
@@ -403,7 +345,7 @@ function blockHtml(spec) {
     ? "<!---->"
     : `<div class="block__seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true"> Desktop </button><button type="button" aria-pressed="false"> Phone </button></div>`;
   const used = spec.components.length
-    ? `<span class="block__used">${esc(spec.components.join(" · "))}</span>`
+    ? `<span class="block__used">${spec.components.map(componentLink).join(" ")}</span>`
     : "";
   const open = spec.fullPage ? "true" : "false";
   const label = spec.fullPage ? "Hide code" : "Show code";
@@ -477,19 +419,17 @@ export async function renderFile(file) {
     .replace(/<script setup>[\s\S]*?<\/script>/g, "")
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, "");
   const rel = relative(docs, file).split("\\").join("/");
-  if (rel === "components/index.md") {
-    const catalog = componentCatalog();
-    body = body
-      .replaceAll("{{ componentCount }}", String(catalog.count))
-      .replaceAll("{{ groups.length }}", String(catalog.groups))
-      .replaceAll("{{ total }}", String(catalog.total))
-      .replace(/<div v-for="g in groups"[\s\S]*?<\/div>\s*/, catalog.html);
+  const component = /^(id\/)?components\/([^/]+)\.md$/.exec(rel);
+  const language = rel.startsWith("id/") ? "id" : "en";
+  if (component) {
+    const slug = component[2];
+    body = slug === "index"
+      ? body.replace("<ComponentCatalog />", () => componentCatalog(language === "id"))
+      : componentGuide(body, slug, language === "id");
   }
   if (rel === "blocks/index.md") {
     body = body.replace(/<div v-for="g in groups"[\s\S]*?<\/div>\s*/, blockCatalog());
   }
-  const component = /^(id\/)?components\/button\.md$/.test(rel);
-  const language = rel.startsWith("id/") ? "id" : "en";
   const guideLang = component || /^(id\/)?guide\/install\.md$/.test(rel) ? language : undefined;
   const demos = [];
   body = body.replace(/<Demo\b([^>]*)>([\s\S]*?)<\/Demo>/g, (_, attrs, inner) => {
@@ -567,7 +507,7 @@ export async function renderFile(file) {
     return `\n\n<div data-page-slot="${slot}"></div>\n\n`;
   });
   if (rel === "og.md") {
-    body = body.replaceAll("{{ count }}", String(componentCatalog().count));
+    body = body.replaceAll("{{ count }}", String(exportCount));
     body = body.replace(/:src="withBase\('([^']*)'\)"/g, (_, href) => `src="${href}"`);
     body = body.replace(/<OgShot\b([^>]*)\/>/g, (_, attrs) => {
       const slot = pages.length;
