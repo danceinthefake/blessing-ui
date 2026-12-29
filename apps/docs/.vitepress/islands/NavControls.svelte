@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tick } from "svelte";
+  import { onMount, tick } from "svelte";
   import { BlessIcon, blessExpressions, blessPalettes, useTheme } from "blessing-ui";
   import MotionToggle from "./MotionToggle.svelte";
   import { chooseExpression, preferences } from "./preferences.svelte";
@@ -31,9 +31,16 @@
     } catch {}
   });
 
-  async function toggle(event: MouseEvent) {
+  onMount(() => {
+    document.dispatchEvent(new Event("bless:appearance-ready"));
+    const input = trigger.dataset.pending;
+    delete trigger.dataset.pending;
+    if (input) toggle(input === "keyboard");
+  });
+
+  async function toggle(keyboard: boolean) {
     open = !open;
-    if (!open || event.detail !== 0) return;
+    if (!open || !keyboard) return;
     await tick();
     container.querySelector<HTMLButtonElement>('.palettes [aria-pressed="true"]')?.focus();
   }
@@ -81,13 +88,19 @@
     aria-label={title + ", " + capitalize(current.name)}
     aria-expanded={open}
     aria-controls="appearance-panel"
-    onclick={toggle}
+    onclick={(event) => toggle(event.detail === 0)}
   >
     <i style:background={current.color}></i>
     <span>{title}</span>
     <BlessIcon name={open ? "chevron-up" : "chevron-down"} size="14px" />
   </button>
-  <div id="appearance-panel" role="group" aria-label={title} hidden={!open}>
+  <div
+    id="appearance-panel"
+    role="group"
+    aria-label={title}
+    data-loading={id ? "Memuat tampilan…" : "Loading appearance…"}
+    hidden={!open}
+  >
     {#if open}
       <div class="caption">
         <strong>{title}</strong>
@@ -130,6 +143,8 @@
         {/each}
       </div>
       <MotionToggle {lang} />
+    {:else}
+      <span role="status"></span>
     {/if}
   </div>
 </div>

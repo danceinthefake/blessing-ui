@@ -1,4 +1,4 @@
-import { mount } from "svelte";
+import { hydrate, mount } from "svelte";
 import { loaders as dotLoaders } from "virtual:dot-islands";
 import DocsIsland from "./DocsIsland.svelte";
 import { restoreExpression } from "../../docs/.vitepress/islands/preferences.svelte";
@@ -28,7 +28,13 @@ for (const el of document.querySelectorAll("[data-island]")) {
     props = JSON.parse(el.dataset.props || "{}");
   } catch {}
   const mod = await loader();
-  el.textContent = "";
-  mount(DocsIsland, { target: el, props: { Island: mod.default, props }, intro: false });
+  const options = { target: el, props: { Island: mod.default, props }, intro: false };
+  // Keep the same button under a pointer or key held across startup.
+  if (el.hasAttribute("data-hydrate")) {
+    hydrate(DocsIsland, options);
+  } else {
+    el.textContent = "";
+    mount(DocsIsland, options);
+  }
   el.dataset.mounted = "";
 }

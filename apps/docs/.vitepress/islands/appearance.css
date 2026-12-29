@@ -172,7 +172,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) #appearance-panel:not([hidden]) {
+  html:not([data-motion="calm"]) [data-mounted] #appearance-panel:not([hidden]) {
     animation: appearance-reveal 160ms ease-out;
   }
 }

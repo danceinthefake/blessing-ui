@@ -19,13 +19,18 @@ export async function checkInstall(browser, base) {
           },
         });
       });
-      const response = await page.goto(url);
+      if (!id) await checkEarlyAppearance(page, url, id, "held");
+      const response = await checkEarlyAppearance(
+        page,
+        url,
+        id,
+        id ? "keyboard" : "tap",
+      );
       assert.match(
         await response.text(),
         /class="VPNavBar has-sidebar"/,
         "reserve the sidebar before first paint",
       );
-      await ready(page);
       await page.evaluate(() => document.fonts.ready);
       const first = await page.locator(".first-button button").boundingBox();
       assert.ok(
@@ -41,6 +46,56 @@ export async function checkInstall(browser, base) {
       await page.close();
     }
   }
+}
+
+// Hold the island bundle until the reader has used the server-rendered header.
+async function checkEarlyAppearance(page, url, id, input) {
+  const gate = Promise.withResolvers();
+  await page.route(
+    "**/islands/islands.js",
+    async (route) => {
+      await gate.promise;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  const trigger = page.locator(".appearance-trigger");
+  const panel = page.locator("#appearance-panel");
+  const response = await page.goto(url, { waitUntil: "commit" });
+  try {
+    await trigger.tap();
+    assert.ok(await panel.isVisible());
+    assert.equal(
+      await panel.getByRole("status").innerText(),
+      id ? "Memuat tampilan…" : "Loading appearance…",
+    );
+    if (input !== "tap") {
+      await page.keyboard.press("Escape");
+      assert.ok(await panel.isHidden());
+    }
+    if (input === "keyboard") await trigger.press("Enter");
+    if (input === "held") {
+      await trigger.hover();
+      await page.mouse.down();
+    }
+  } finally {
+    gate.resolve();
+  }
+  await ready(page);
+  if (input === "held") {
+    assert.ok(await panel.isHidden(), "honor Escape during loading");
+    await page.mouse.up();
+  }
+  const palette = panel.locator('.palettes [aria-pressed="true"]');
+  assert.ok(
+    await palette.isVisible(),
+    "honor the first activation across startup",
+  );
+  if (input === "keyboard")
+    assert.ok(await palette.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press("Escape");
+  assert.ok(await panel.isHidden());
+  return response;
 }
 
 async function checkAppearance(page, id) {
@@ -184,9 +239,10 @@ async function checkExample(page, id) {
     .press("Enter");
   await page.waitForURL("**/components/button");
   await ready(page);
-  assert.equal(
-    (await page.locator("h1").first().innerText()).split("\n")[0],
-    "Button",
+  // WebKit includes the permalink's zero-width space in the heading.
+  assert.match(
+    await page.locator("h1#button").innerText(),
+    /^Button[\s\u200b]*$/,
   );
 }
 
