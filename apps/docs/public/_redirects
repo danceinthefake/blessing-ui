@@ -1,2 +1,1 @@
-# Blocks are in English. The docs build adds per-guide component redirects.
-/id/blocks/* /blocks/:splat 302
+# The docs build adds redirects for untranslated component pages.

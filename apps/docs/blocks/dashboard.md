@@ -19,7 +19,7 @@ Copy the source into `src/features/dashboard/` or `src/lib/features/dashboard/` 
 npx blessing-ui add dashboard
 ```
 
-Render `index.svelte` from a page. Replace the sample arrays at the top of `index.svelte` with your data.
+Render `index.svelte` from a page. Connect `overview(days)` in `api.ts` to your service. Return the totals, trend and recent orders for the selected period.
 
 <script setup>
 import meta from "./dashboard/meta";

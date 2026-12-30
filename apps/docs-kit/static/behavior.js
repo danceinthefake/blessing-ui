@@ -217,8 +217,9 @@ async function openSearch() {
     searchBox = document.createElement("div");
     searchBox.className = "kit-search";
     searchBox.style.cssText = "position:fixed;z-index:100;inset:0;display:none";
+    const label = document.documentElement.lang === "id" ? "Cari" : "Search";
     searchBox.innerHTML =
-      '<div class="kit-search-backdrop" style="position:absolute;inset:0;background:var(--vp-backdrop-bg-color)"></div><div role="dialog" aria-modal="true" aria-label="Search" style="position:relative;z-index:1;padding:12px;margin:64px auto;background:var(--vp-local-search-bg);color:var(--vp-c-text-1);width:min(100vw - 60px,900px);height:min-content;border-radius:6px"><input aria-label="Search" style="width:100%;font:inherit;padding:8px;border:1px solid var(--vp-c-divider);border-radius:4px;background:transparent;color:inherit" /><div class="kit-hits" style="margin-top:8px;max-height:50vh;overflow:auto"></div></div>';
+      `<div class="kit-search-backdrop" style="position:absolute;inset:0;background:var(--vp-backdrop-bg-color)"></div><div role="dialog" aria-modal="true" aria-label="${label}" style="position:relative;z-index:1;padding:12px;margin:64px auto;background:var(--vp-local-search-bg);color:var(--vp-c-text-1);width:min(100vw - 60px,900px);height:min-content;border-radius:6px"><input aria-label="${label}" style="width:100%;font:inherit;padding:8px;border:1px solid var(--vp-c-divider);border-radius:4px;background:transparent;color:inherit" /><div class="kit-hits" style="margin-top:8px;max-height:50vh;overflow:auto"></div></div>`;
     document.body.append(searchBox);
     const input = searchBox.querySelector("input");
     const hits = searchBox.querySelector(".kit-hits");
@@ -323,6 +324,7 @@ const source = document.querySelector(".block[data-source]");
 if (source) bindSource(source);
 
 function bindSource(block) {
+  const id = document.documentElement.lang === "id";
   const panel = block.querySelector(".block__code");
   const select = panel.querySelector("select");
   const code = panel.querySelector("code");
@@ -345,19 +347,21 @@ function bindSource(block) {
       if (action === "file") return await copy(code.textContent, current);
       const names = [...select.options].map((option) => option.value);
       if (!files) {
-        status.textContent = "Loading files…";
+        status.textContent = id ? "Memuat berkas…" : "Loading files…";
         files = await loadSource(block.dataset.source, names);
       }
       if (action === "all") {
         const text = names.map((name) => `/* ---- ${name} ---- */\n${files[name]}`).join("\n\n");
-        return await copy(text, "all files");
+        return await copy(text, id ? "semua berkas" : "all files");
       }
       current = select.value;
       code.textContent = files[current];
       code.parentElement.scrollTop = 0;
       status.textContent = current;
     } catch {
-      status.textContent = `Could not load the files. Still showing ${current}. Try again.`;
+      status.textContent = id
+        ? `Berkas gagal dimuat. ${current} masih ditampilkan. Coba lagi.`
+        : `Could not load the files. Still showing ${current}. Try again.`;
     } finally {
       select.value = current;
       panel.ariaBusy = "false";
@@ -367,14 +371,14 @@ function bindSource(block) {
   async function copy(text, label) {
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = `Copied ${label}`;
+      status.textContent = id ? `Berhasil menyalin ${label}.` : `Copied ${label}`;
     } catch {
       fallback.value = text;
       fallback.hidden = false;
       fallback.focus();
       fallback.select();
       fallback.scrollTop = 0;
-      status.textContent = `Copy ${label} manually from the selected text.`;
+      status.textContent = id ? `Salin ${label} secara manual dari teks yang dipilih.` : `Copy ${label} manually from the selected text.`;
     }
   }
 }
@@ -392,7 +396,9 @@ function blockAction(button) {
   if (button.matches(".block__toggle")) {
     const open = button.getAttribute("aria-expanded") !== "true";
     button.setAttribute("aria-expanded", String(open));
-    button.textContent = open ? "Hide code" : "Show code";
+    button.textContent = document.documentElement.lang === "id"
+      ? open ? "Tutup kode" : "Lihat kode"
+      : open ? "Hide code" : "Show code";
     block.querySelector(".block__code").hidden = !open;
     return;
   }
@@ -479,73 +485,4 @@ function bindBlockFrame() {
   new ResizeObserver(post).observe(document.body);
   parent.postMessage({ type: "bless-ready" }, "*");
   post();
-}
-
-// Without JavaScript the complete, linked catalog remains readable.
-const catalog = document.querySelector(".component-index");
-if (catalog) filterComponents(catalog);
-
-function filterComponents(root) {
-  const id = document.documentElement.lang === "id";
-  const form = root.querySelector("form");
-  const { q, group } = form.elements;
-  const status = root.querySelector('[role="status"]');
-  const normalize = (text) => text.toLowerCase().replace(/[\s_-]+/g, "");
-  const groups = Array.from(root.querySelectorAll("[data-group]"), (section) => ({
-    section,
-    items: Array.from(section.querySelectorAll("a"), (link) => ({
-      link,
-      index: normalize(link.dataset.exports + " " + link.textContent),
-    })),
-  }));
-  restore();
-  window.addEventListener("pageshow", restore);
-  window.addEventListener("popstate", restore);
-  form.addEventListener("input", update);
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    root.querySelector("section:not([hidden]) a:not([hidden])")?.focus();
-  });
-  form.addEventListener("reset", (event) => {
-    event.preventDefault();
-    q.value = group.value = "";
-    update();
-    q.focus();
-  });
-
-  function restore() {
-    const params = new URLSearchParams(location.search);
-    q.value = params.get("q") ?? "";
-    group.value = params.get("group") ?? "";
-    if (group.selectedIndex === -1) group.value = "";
-    showMatches();
-  }
-
-  function update() {
-    const url = new URL(location.href);
-    for (const field of [q, group]) {
-      if (field.value) url.searchParams.set(field.name, field.value);
-      else url.searchParams.delete(field.name);
-    }
-    history.replaceState(history.state, "", url);
-    showMatches();
-  }
-
-  function showMatches() {
-    const terms = q.value.trim().split(/\s+/).map(normalize);
-    let count = 0;
-    for (const { section, items } of groups) {
-      const include = !group.value || group.value === section.dataset.group;
-      const before = count;
-      for (const { link, index } of items) {
-        link.hidden = !include || !terms.every((term) => index.includes(term));
-        if (!link.hidden) count++;
-      }
-      section.hidden = before === count;
-    }
-    const empty = id ? "Tidak ada hasil. Coba nama lain atau atur ulang." : "No matches. Try another name or reset the filters.";
-    const noun = root.closest(".blocks-docs") ? "block" : "page";
-    const unit = id ? "halaman" : count === 1 ? noun : noun + "s";
-    status.textContent = count ? count + " " + unit : empty;
-  }
 }

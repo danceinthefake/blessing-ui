@@ -158,7 +158,7 @@ function rank(route) {
   if (route === "/" || route === "/id/") return 0;
   if (route.startsWith("/guide") || route.startsWith("/id/guide")) return 1;
   if (route.startsWith("/design") || route.startsWith("/id/design")) return 2;
-  if (route.startsWith("/blocks")) return 3;
+  if (route.startsWith("/blocks") || route.startsWith("/id/blocks")) return 3;
   if (route.startsWith("/components")) return 4;
   return 5;
 }

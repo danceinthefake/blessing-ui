@@ -12,12 +12,14 @@ const base = process.argv[2] ?? "http://localhost:4173";
 const prose = new Set([
   "/",
   "/id/",
-  ...blockDocPages().filter((path) => !path.endsWith("-frame") && path !== "/blocks/site-full"),
+  ...[...blockDocPages(), ...contentPages("id/blocks")].filter(
+    (path) => !path.endsWith("-frame") && !path.endsWith("/site-full"),
+  ),
   "/components/",
   "/id/components/",
   ...["guide", "design", "id/guide", "id/design"].flatMap((dir) => contentPages(dir)),
 ]);
-const frames = new Set(framePages());
+const frames = new Set([...framePages(), "/id/blocks/states-frame"]);
 const all = [
   ...prose,
   ...componentPages(),

@@ -47,7 +47,7 @@
       <div class="links">
         <a href={install}>{id ? "Panduan instalasi" : "Installation guide"}</a>
         <a href="{root}{id ? '/id' : ''}/components/">{id ? "Semua komponen" : "All components"}</a>
-        <a href="{root}/blocks/">{id ? "Semua blok" : "All blocks"}</a>
+        <a href="{root}{id ? '/id' : ''}/blocks/">{id ? "Semua blok" : "All blocks"}</a>
       </div>
     </div>
     <div class="command">
