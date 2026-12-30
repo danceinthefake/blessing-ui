@@ -1,6 +1,6 @@
 # Palettes
 
-The accent is Megumi's pink by default. Five more accent families are one switch away: the other petals of the mark, and the one at its center. Each is named after a member of the circle that gave the library its name (see the [story](../design/story)). A palette swaps only the accent family. Grays, type, and geometry stay the same, and dark mode composes on top.
+Choose Izumi and press the button below. The accent turns blue while the type, spacing and mood stay in place. Choose Megumi to restore the default pink. The six names come from the [story](../design/story).
 
 <div style="margin:16px 0"><PaletteToggle /></div>
 

@@ -1,6 +1,6 @@
 # Tokens
 
-All styling reads the `--bless-*` custom properties from `tokens.css`. There are 91 of them. To retheme the whole app, override them on `:root`. To change individual values in a subtree, override them on that subtree. A palette and dark mode stay app-wide, because they are attribute-driven on `<html>`.
+Change the lean of every button by setting `--bless-lean` on `:root`. To try it in one chapter, set the same property on its wrapper. The defaults live in `tokens.css`.
 
 ```css
 :root {

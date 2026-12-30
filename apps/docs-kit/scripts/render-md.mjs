@@ -491,7 +491,10 @@ export async function renderFile(file) {
   body = body.replace(/<Eyecatch\b([^>]*)\/>/g, (_, attrs) => eyecatchHtml(attrs, ""));
   body = body.replace(/<ChapterCards\b([^>]*)\/>/g, (whole, attrs) => {
     const raw = attrs.match(/:items="(\[[\s\S]*\])"/)?.[1];
-    return raw ? cardsHtml(cardItems(raw)) : whole;
+    if (!raw) return whole;
+    const links = cardItems(raw).map(({ link, title, text }) =>
+      `<li><a href="${esc(link)}"><strong>${esc(title)}</strong><span>${esc(text)}</span></a></li>`);
+    return `<ul class="chapter-links vp-raw">${links.join("")}</ul>`;
   });
   body = body.replace(/<BlockFrame>\s*<([A-Z][A-Za-z0-9]*)\s*\/>\s*<\/BlockFrame>/g, (_, name) => {
     const slot = frames.length;

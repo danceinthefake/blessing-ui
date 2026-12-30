@@ -4,7 +4,7 @@ title: Browser
 
 # Browser
 
-Small wrappers over platform APIs. All are SSR-safe (they attach on mount) and tear down on unmount.
+Resize the box and watch its measurements change. These helpers attach to browser APIs on mount and clean up on unmount, so you can use them with server rendering.
 
 <Demo title="Live — resize the box, scroll the page, switch tabs">
   <BrowserBasic />

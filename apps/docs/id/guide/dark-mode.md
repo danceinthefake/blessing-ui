@@ -1,8 +1,8 @@
 # Suasana & mode gelap
 
-Blessing UI memiliki tiga suasana waktu: **Daylight** (kertas porselen hangat `#F6F1EE`, permukaan `#FFFEFD`, dan tinta `#231F25`), **Senja** (`data-theme="golden"`, kertas amber hangat `#F6E7D4` dan permukaan `#FFF9F1`), dan **Night** (`data-theme="dark"`, langit kobalt berbintang `#111525`, permukaan indigo `#1C2136`, dengan tepi atas tipis di permukaan terangkat). Di Night, isian warna aksen tetap sama sementara warna teksnya (juga danger dan info) menjadi lebih terang agar kontras terjaga, dan `--bless-font-weight-thin` berubah dari 100 menjadi 300. Daftar lengkap perubahannya ada di [Token → Yang dibalik](/id/guide/tokens#what-flips-what-swaps).
+Coba Senja di menu Tampilan lalu beralih ke Malam. Saat pertama kali dibuka, situs ini memakai Siang. Aplikasi Anda mengikuti sistem sampai Anda memilih suasana.
 
-Secara bawaan, suasana mengikuti `prefers-color-scheme`. Paksa suasana apa pun dengan `data-theme` di `<html>`:
+Atur `data-theme` di `<html>` untuk mengganti pilihan `prefers-color-scheme`.
 
 ```html
 <html data-theme="golden"></html>
@@ -10,6 +10,8 @@ Secara bawaan, suasana mengikuti `prefers-color-scheme`. Paksa suasana apa pun d
 ```
 
 `data-theme="light"` memaksa Daylight bahkan di sistem operasi gelap. Library juga mengatur `color-scheme`, sehingga kontrol bawaan, scrollbar, dan isian formulir mengikuti suasana.
+
+Blessing UI memiliki tiga suasana waktu: **Daylight** (kertas porselen hangat `#F6F1EE`, permukaan `#FFFEFD`, dan tinta `#231F25`), **Senja** (`data-theme="golden"`, kertas amber hangat `#F6E7D4` dan permukaan `#FFF9F1`), dan **Night** (`data-theme="dark"`, langit kobalt berbintang `#111525`, permukaan indigo `#1C2136`, dengan tepi atas tipis di permukaan terangkat). Di Night, isian warna aksen tetap sama sementara warna teksnya (juga danger dan info) menjadi lebih terang agar kontras terjaga, dan `--bless-font-weight-thin` berubah dari 100 menjadi 300. Daftar lengkap perubahannya ada di [Token → Yang dibalik](/id/guide/tokens#what-flips-what-swaps).
 
 <Demo title="Kontrolnya">
   <ThemeToggleBasic />

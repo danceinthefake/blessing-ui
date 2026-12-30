@@ -4,7 +4,7 @@ title: Animasi saat menggulir
 
 # Animasi saat menggulir
 
-<p class="bless-lead"><code>useAnimateOnScroll()</code> mengembalikan nilai <code>visible</code> yang berubah tepat saat elemen masuk ke viewport. Transisinya Anda yang menentukan.</p>
+Gulir sampai 40% kartu terlihat. Kartu muncul perlahan satu kali. `useAnimateOnScroll()` memberi tahu kapan kartu terlihat dan CSS Anda mengatur transisinya.
 
 <Demo title="Dasar">
   <AnimateOnScrollBasic />

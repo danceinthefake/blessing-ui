@@ -1,6 +1,6 @@
 # Font
 
-Blessing UI memakai tiga suara tipografi:
+Bedakan judul bab dari kontrol di bawahnya. Gunakan serif untuk judul, sans untuk tombol, dan monospace untuk penanda waktu.
 
 1. **Sans UI (`--bless-font-sans`)**: `"Plus Jakarta Sans", "Noto Sans JP", "Hiragino Kaku Gothic Pro", "ヒラギノ角ゴ Pro W3", "Meiryo", sans-serif`
 2. **Serif editorial (`--bless-font-serif`)**: `"Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif` — dipakai untuk judul hero, tajuk artikel, kutipan, dan dialog `BlessNovelBox`.

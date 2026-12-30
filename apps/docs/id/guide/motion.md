@@ -1,6 +1,6 @@
 # Gerak
 
-<p class="bless-lead">Gerak di blessing-ui punya tiga lapis, seperti serial asalnya. Sebagian besar adegan tenang dan lembut. UI gim muncul saat cerita membahas gim. Adegan komedi adalah jeda singkat. Pengaturan tenang memberi gerak yang lebih sedikit, dan reduced motion di sistem mematikan semuanya.</p>
+Tampilkan ulang pemberitahuan, lalu ulangi dengan gerak tenang. Bandingkan cara panel dan pesan muncul serta cara pilihan merespons. Pengaturan sistem untuk mengurangi gerak selalu diutamakan.
 
 <Demo title="Tiga lapis, dengan sakelar tenang dan flair">
   <MotionLayers />

@@ -1,6 +1,6 @@
 # Theme maker
 
-Pick one petal color and give the palette a name. The page makes the other accent tokens from the petal and keeps the [accent contract](./tokens#color-pairs). The preview below uses the new palette and follows the light or dark theme of this site.
+Choose a petal color and name your palette. Check the preview before copying the CSS. The generated colors follow the [contrast rules](./tokens#color-pairs).
 
 <ThemeMaker />
 

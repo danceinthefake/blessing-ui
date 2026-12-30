@@ -4,6 +4,8 @@ title: Right-to-left
 
 # Right-to-left
 
+Toggle the reading direction. Watch the labels and badges move to the other side while the Latin text keeps its reading order.
+
 ```html
 <html dir="rtl" lang="ar"></html>
 ```

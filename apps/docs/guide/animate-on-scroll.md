@@ -4,7 +4,7 @@ title: Animate on scroll
 
 # Animate on scroll
 
-<p class="bless-lead"><code>useAnimateOnScroll()</code> returns a <code>visible</code> value that changes at the moment the element enters the viewport. You supply the transition.</p>
+Scroll until 40% of the card is visible. It fades in once. `useAnimateOnScroll()` reports visibility and your CSS controls the transition.
 
 <Demo title="Basic">
   <AnimateOnScrollBasic />

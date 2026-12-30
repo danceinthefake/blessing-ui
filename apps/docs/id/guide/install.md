@@ -117,4 +117,4 @@ Aturannya: `href` yang diawali `/` atau berupa path relatif biasa diteruskan ke 
 
 ## Berikutnya
 
-[Mode gelap](./dark-mode) langsung mengikuti sistem operasi. [Palet](./palettes) memilih aksen yang dipakai seluruh library. [Bahasa desain](../design/) menjelaskan mengapa library terlihat dan berperilaku seperti ini.
+Coba [Ekspresi](./expressions) lain saat bab masih ditandai sudah dibaca. Ubah [palet](./palettes) atau [suasana](./dark-mode), lalu pelajari [bahasa desain](../design/).

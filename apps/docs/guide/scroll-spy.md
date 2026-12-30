@@ -4,7 +4,7 @@ title: Scroll spy
 
 # Scroll spy
 
-<p class="bless-lead"><code>useScrollSpy()</code> shows which section is in view. It uses an <code>IntersectionObserver</code> over ids or a selector.</p>
+Scroll from News to Story to Cast. The navigation follows the section in view. `useScrollSpy()` uses an `IntersectionObserver` to track element IDs or a selector.
 
 <Demo title="Basic">
   <ScrollSpyBasic />

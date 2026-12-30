@@ -1,6 +1,6 @@
 # Motion
 
-<p class="bless-lead">Motion in blessing-ui has three layers, like the series it comes from. Most scenes are calm and soft. The game UI shows up when the story is about the game. Comedy beats are short breaks. A calm setting gives less motion, and reduced motion in the system turns all of it off.</p>
+Replay the alert, then try the same action with calm motion. Compare how a surface enters, how a message appears and how a choice responds. The system setting for reduced motion takes priority.
 
 <Demo title="The three layers, with calm and flair switches">
   <MotionLayers />

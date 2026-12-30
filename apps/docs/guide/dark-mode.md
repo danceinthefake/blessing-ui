@@ -1,8 +1,8 @@
 # Moods & dark mode
 
-Blessing UI has three time-of-day moods: **Daylight** (sunlit porcelain paper `#F6F1EE`, sheets `#FFFEFD`, and warm ink `#231F25`), **Golden hour** (`data-theme="golden"`, backlit amber paper `#F6E7D4` and sheets `#FFF9F1`), and **Night** (`data-theme="dark"`, starry cobalt sky `#111525`, indigo sheets `#1C2136`, and a faint top specular edge on raised surfaces). In Night, the accent fill stays the same while its text cut (and danger/info text) lifts for contrast, and `--bless-font-weight-thin` shifts from 100 to 300 so thin display type stays legible. The full list of changes is in [Tokens → What flips](/guide/tokens#what-flips-what-swaps).
+Try Golden hour in Appearance, then switch to Night. A new visit here starts in Daylight. Your app follows the system until you choose a mood.
 
-Follows `prefers-color-scheme` by default (Daylight or Night). Force any mood with `data-theme` on `<html>`:
+Set `data-theme` on `<html>` to override `prefers-color-scheme`.
 
 ```html
 <html data-theme="golden"></html>
@@ -10,6 +10,8 @@ Follows `prefers-color-scheme` by default (Daylight or Night). Force any mood wi
 ```
 
 `data-theme="light"` forces Daylight even on a dark OS. The library also sets `color-scheme`, so native controls, scrollbars, and form fields follow the mood.
+
+Blessing UI has three time-of-day moods: **Daylight** (sunlit porcelain paper `#F6F1EE`, sheets `#FFFEFD`, and warm ink `#231F25`), **Golden hour** (`data-theme="golden"`, backlit amber paper `#F6E7D4` and sheets `#FFF9F1`), and **Night** (`data-theme="dark"`, starry cobalt sky `#111525`, indigo sheets `#1C2136`, and a faint top specular edge on raised surfaces). In Night, the accent fill stays the same while its text cut (and danger/info text) lifts for contrast, and `--bless-font-weight-thin` shifts from 100 to 300 so thin display type stays legible. The full list of changes is in [Tokens → What flips](/guide/tokens#what-flips-what-swaps).
 
 <Demo title="The control">
   <ThemeToggleBasic />

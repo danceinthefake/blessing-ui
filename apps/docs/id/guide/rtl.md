@@ -4,6 +4,8 @@ title: Kanan-ke-kiri
 
 # Kanan-ke-kiri
 
+Ubah arah baca pada contoh. Perhatikan label dan lencana berpindah sisi sementara arah baca teks Latin tetap sama.
+
 ```html
 <html dir="rtl" lang="ar"></html>
 ```

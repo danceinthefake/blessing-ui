@@ -1,6 +1,6 @@
 # Pembuat tema
 
-Pilih satu warna kelopak dan beri nama palet. Halaman ini membuat token aksen lainnya dari kelopak itu dan menjaga [janji aksen](./tokens#color-pairs). Pratinjau di bawah memakai palet baru dan mengikuti tema terang atau gelap situs ini.
+Pilih warna kelopak dan beri nama palet Anda. Periksa pratinjau sebelum menyalin CSS. Warna yang dihasilkan mengikuti [aturan kontras](./tokens#color-pairs).
 
 <ThemeMaker />
 

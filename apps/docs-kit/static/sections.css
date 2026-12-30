@@ -139,3 +139,55 @@
     font-weight: 700;
   }
 }
+
+/* The whole line is a link. Keep the action next to the chapter name. */
+.vp-doc .reading > .chapter-links {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.reading .chapter-links li + li {
+  margin: 0;
+  border-block-start: 1px solid var(--bless-color-border);
+}
+.vp-doc .reading .chapter-links a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1rem;
+  align-items: center;
+  column-gap: 12px;
+  padding: 14px 4px;
+  text-decoration: none;
+}
+.chapter-links a::after {
+  content: "→" / "";
+  grid-column: -2;
+  grid-row: 1 / span 2;
+}
+.chapter-links a span {
+  font-size: .9375rem;
+  font-weight: 400;
+  color: var(--bless-color-text-muted);
+}
+.chapter-links a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (min-width: 768px) {
+  .vp-doc .reading .chapter-links a {
+    grid-template-columns: 28% minmax(0, 1fr) 1rem;
+  }
+  .chapter-links a::after {
+    grid-row: 1;
+  }
+}
+.guide-docs .bless-palette {
+  flex-wrap: wrap;
+  gap: 0;
+}
+.guide-docs .bless-palette__swatch {
+  width: 44px;
+  height: 44px;
+  background-clip: content-box;
+  padding: 6px;
+  border-radius: 50%;
+}
