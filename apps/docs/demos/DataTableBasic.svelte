@@ -67,7 +67,7 @@
   {#snippet cell({ column, value, row })}
     {#if column.key === "status"}
       <BlessBadge color={value === "aired" ? "success" : "warning"}>
-        {value}
+        {value === "aired" ? "Aired" : "Upcoming"}
       </BlessBadge>{:else if column.key === "views"}
       {Number(value).toLocaleString("en-US")}{:else}{value}
     {/if}

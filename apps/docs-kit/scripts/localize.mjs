@@ -5,6 +5,7 @@ import { parse } from "svelte/compiler";
 
 const docs = resolve(import.meta.dirname, "../../docs");
 const meta = JSON.parse(readFileSync(resolve(docs, ".vitepress/meta.json"), "utf8"));
+const defaults = JSON.parse(readFileSync(resolve(import.meta.dirname, "../id/defaults.json"), "utf8"));
 const output = resolve(docs, "id/examples");
 
 export function writeExamples() {
@@ -58,11 +59,12 @@ function translate(source, file, messages) {
   function visit(node) {
     if (!node || typeof node !== "object") return;
     if (node.type === "ImportDeclaration") return;
-    if (node.type === "Component" && meta[node.name]?.props.some((prop) => prop.name === "locale")) {
-      if (!node.attributes.some((attr) => attr.name === "locale")) {
-        const start = node.start + 1 + node.name.length;
-        edits.push({ start, end: start, text: ' locale="id-ID"' });
-      }
+    // A language switcher's current value can change, its option codes must stay stable.
+    if (node.type === "Property" && node.key?.name === "code") return;
+    if (node.type === "Component") {
+      const start = node.start + 1 + node.name.length;
+      const text = localDefaults(node);
+      if (text) edits.push({ start, end: start, text });
     }
     if (node.type === "Literal" && typeof node.value === "string") return record(node, 1);
     if (node.type === "Text" || node.type === "TemplateElement") return record(node, 0);
@@ -88,4 +90,19 @@ function withLabels(source) {
   const provider = '  import { labelsId, provideLabels } from "blessing-ui";\n  provideLabels(labelsId);';
   if (!source.includes("<script")) return `<script lang="ts">\n${provider}\n</script>\n\n${source}`;
   return source.replace(/<script[^>]*>/, (open) => open + "\n" + provider);
+}
+
+// Some defaults live outside the published label pack. Keep explicit props and spreads intact.
+function localDefaults(node) {
+  if (node.attributes.some((attr) => attr.type === "SpreadAttribute")) return "";
+  const props = { ...defaults[node.name] };
+  if (meta[node.name]?.props.some((prop) => prop.name === "locale")) props.locale = "id-ID";
+  return Object.entries(props)
+    .filter(([name]) => !node.attributes.some((attr) => attr.name === name))
+    .map(([name, value]) => {
+      const literal = JSON.stringify(value);
+      const attribute = typeof value === "string" && !/["&{]/.test(value) ? literal : `{${literal}}`;
+      return ` ${name}=${attribute}`;
+    })
+    .join("");
 }

@@ -167,6 +167,9 @@
     "Quiz 1: polar patterns": "Kuis 1 tentang pola kutub",
     "Record the same verse with the mic at 5 cm, 15 cm, and 30 cm.\\nHand in three WAV files and one line on what changed.": "Rekam bait yang sama dengan mikrofon pada jarak 5 cm, 15 cm, dan 30 cm.\\nKumpulkan tiga berkas WAV dan satu kalimat tentang perbedaannya."
   },
+  "AttachmentBasic.svelte": {
+    "uploading…": "mengunggah…"
+  },
   "AudioPlayerBasic.svelte": {
     "Sample 01 (440Hz)": "Sampel 01 (440 Hz)",
     "Sample 02 (660Hz)": "Sampel 02 (660 Hz)",
@@ -190,12 +193,12 @@
     "Fri": "Jum",
     "Mon": "Sen",
     "Thu": "Kam",
-    "Thu 14:00": "Kam 14.00",
-    "Thu 14:30": "Kam 14.30",
+    "Thu 14:00": "Kam 14:00",
+    "Thu 14:30": "Kam 14:30",
     "Tue": "Sel",
-    "Tue 10:00": "Sel 10.00",
-    "Tue 10:30": "Sel 10.30",
-    "Tue 11:00": "Sel 11.00",
+    "Tue 10:00": "Sel 10:00",
+    "Tue 10:30": "Sel 10:30",
+    "Tue 11:00": "Sel 11:00",
     "Wed": "Rab",
     "en": "id-ID",
     "hours": "jam"
@@ -548,7 +551,8 @@
     "Search heroine…": "Cari tokoh…",
     "Single": "Tunggal",
     "value:": "nilai",
-    "values:": "nilai"
+    "values:": "nilai",
+    "invalid": "tidak valid"
   },
   "CommandBasic.svelte": {
     "Command palette": "Palet perintah",
@@ -733,12 +737,14 @@
     "Blu-ray BOX 発売決定": "Paket Blu-ray segera hadir"
   },
   "DataTableBasic.svelte": {
-    "Aired": "Tayang",
+    "Aired": "Sudah tayang",
     "Delete": "Hapus",
     "Title": "Judul",
     "Views": "Tampilan",
     "en-US": "id-ID",
-    "removed": "dihapus"
+    "removed": "dihapus",
+    "Episodes": "Episode",
+    "Upcoming": "Akan tayang"
   },
   "DataTableColumns.svelte": {
     "Carrier": "Kurir",
@@ -795,7 +801,9 @@
     "January – March 2015": "Januari – Maret 2015",
     "Light novel": "Novel ringan",
     "Source": "Sumber",
-    "Title": "Judul"
+    "Title": "Judul",
+    "Episodes": "Episode",
+    "aired": "Sudah tayang"
   },
   "DesignRules.svelte": {
     "Chapter": "Bab",
@@ -863,7 +871,8 @@
     "Artwork": "Ilustrasi",
     "Pie": "Lingkaran",
     "Raw audio": "Audio mentah",
-    "Storage by type": "Penyimpanan per jenis"
+    "Storage by type": "Penyimpanan per jenis",
+    "Episodes": "Episode"
   },
   "DowntimePickerBasic.svelte": {
     "Break": "Istirahat",
@@ -1048,7 +1057,8 @@
     "Opened": "Dibuka",
     "Season 3.png": "Musim 3.png",
     "Season plan.pdf": "Rencana musim.pdf",
-    "Show notes.md": "Catatan acara.md"
+    "Show notes.md": "Catatan acara.md",
+    "Episodes": "Episode"
   },
   "FileInputBasic.svelte": {
     "Disabled": "Nonaktif",
@@ -1299,7 +1309,8 @@
     "Story board": "Papan cerita"
   },
   "InfiniteScrollBasic.svelte": {
-    "that's all 52": "seluruhnya 52"
+    "that's all 52": "seluruhnya 52",
+    "Episodes": "Episode"
   },
   "InplaceBasic.svelte": {
     "Click to edit": "Klik untuk menyunting",
@@ -1413,7 +1424,8 @@
     "You need your tax number (NPWP), the email address of your account, and your phone.\\n\\nIf you lost the phone, call the help line first. A new phone needs a check of your identity.": "Siapkan NPWP, alamat email akun, dan ponselmu.\\n\\nJika ponsel hilang, hubungi layanan bantuan dahulu. Penggantian ponsel memerlukan verifikasi identitas."
   },
   "LabelBasic.svelte": {
-    "Name": "Nama"
+    "Name": "Nama",
+    "optional": "opsional"
   },
   "LabelsSwitch.svelte": {
     "English": "Bahasa Inggris",
@@ -1423,10 +1435,10 @@
   },
   "LanguageSwitcherBasic.svelte": {
     "Current:": "Saat ini",
-    "English": "Bahasa Inggris"
+    "en": "id"
   },
   "LanguageSwitcherLinks.svelte": {
-    "English": "Bahasa Inggris"
+    "en": "id"
   },
   "LayoutFull.svelte": {
     "Filters": "Penyaring",
@@ -1572,7 +1584,9 @@
     "The budget for the move is Rp 480 million, most of it for racks and the first three months of rent.": "Anggaran pemindahan sebesar Rp480 juta sebagian besar untuk rak dan sewa tiga bulan pertama.",
     "This quarter we plan to open a second warehouse in Surabaya, so orders in the east arrive in two days.": "Kuartal ini kami berencana membuka gudang kedua di Surabaya agar pesanan di wilayah timur tiba dalam dua hari.",
     "Two days is our goal. Today it is four.": "Target kami dua hari. Saat ini empat hari.",
-    "You": "Kamu"
+    "You": "Kamu",
+    "Mon 09:12": "Sen 09:12",
+    "Mon 10:40": "Sen 10:40"
   },
   "MarimekkoBasic.svelte": {
     "Java": "Jawa",
@@ -1580,8 +1594,12 @@
     "Other": "Lainnya",
     "Podcast apps": "Aplikasi siniar"
   },
+  "MarkdownBasic.svelte": {
+    "# Episode 12\n\nMegumi's **final route** is set. Notes from the *script meeting*:\n\n- [x] Rewrite the ending\n- [ ] Check the art with Eriri\n- Read the [schedule](./scheduler) and the [studio site](https://example.com)\n\n> A heroine who does not stand out is still a heroine.\n\n| Day | Task | Hours |\n|-----|------|------:|\n| Mon | Script | 6 |\n| Tue | Art | 8 |\n\n\\`\\`\\`ts\nconst route = \"Megumi\";\n\\`\\`\\`\n\n<script>alert(\"raw HTML stays text\")</": "# Episode 12\n\n**Rute terakhir** Megumi sudah ditetapkan. Catatan dari *rapat naskah*:\n\n- [x] Tulis ulang bagian akhir\n- [ ] Periksa ilustrasi bersama Eriri\n- Baca [jadwal](./scheduler) dan [situs studio](https://example.com)\n\n> Tokoh utama yang tak menonjol tetaplah tokoh utama.\n\n| Hari | Tugas | Jam |\n|-----|------|------:|\n| Sen | Naskah | 6 |\n| Sel | Ilustrasi | 8 |\n\n\\`\\`\\`ts\nconst route = \"Megumi\";\n\\`\\`\\`\n\n<script>alert(\"HTML mentah tetap berupa teks\")</"
+  },
   "MarkdownPreviewBasic.svelte": {
-    "Preview layout": "Tata letak pratinjau"
+    "Preview layout": "Tata letak pratinjau",
+    "# A letter from the studio\n\nAt six, the last tram rattled past our window. We had one hour to finish the first issue of **Paper Lantern**.\n\n## The cover\n\nMira pinned the proof to the wall. From the other end of the room, the title was barely visible.\n\n> [!TIP]\n> Step back from the screen. Can you still read the title?\n\n## The last change\n\nWe made the title larger and sent the page to print.\n\n~~~css\n.cover h1 {\n  font-size: clamp(2rem, 6vw, 5rem);\n}\n~~~\n\n![The studio website](/hero-light.png)": "# Surat dari studio\n\nPukul enam, trem terakhir berderak melewati jendela kami. Tinggal satu jam untuk menyelesaikan edisi perdana **Paper Lantern**.\n\n## Sampul\n\nMira menempelkan contoh cetak di dinding. Dari ujung ruangan, judulnya nyaris tak terlihat.\n\n> [!TIP]\n> Mundurlah sedikit dari layar. Apakah judulnya masih terbaca?\n\n## Perubahan terakhir\n\nKami memperbesar judul dan mengirim halaman itu ke percetakan.\n\n~~~css\n.cover h1 {\n  font-size: clamp(2rem, 6vw, 5rem);\n}\n~~~\n\n![Situs studio](/hero-light.png)"
   },
   "MarkerBasic.svelte": {
     "border row, danger": "baris berbingkai, bahaya",
@@ -1739,7 +1757,10 @@
     "Megumi replied to your comment": "Megumi membalas komentarmu",
     "Monday": "Senin",
     "Weekly report is ready": "Laporan mingguan tersedia",
-    "“Flat is fine.”": "“Datar juga bagus.”"
+    "“Flat is fine.”": "“Datar juga bagus.”",
+    "2 min ago": "2 menit lalu",
+    "1 h ago": "1 jam lalu",
+    "Yesterday": "Kemarin"
   },
   "NotificationPrefsBasic.svelte": {
     "A show you follow posts an episode": "Acara yang kamu ikuti menerbitkan episode",
@@ -1855,7 +1876,12 @@
     "at least 8 characters": "minimal 8 karakter"
   },
   "PasswordMeterBasic.svelte": {
-    "Password": "Kata sandi"
+    "Password": "Kata sandi",
+    "Enter a password": "Masukkan kata sandi",
+    "8+ characters": "Minimal 8 karakter",
+    "Upper and lower case": "Huruf besar dan kecil",
+    "A number": "Satu angka",
+    "A symbol": "Satu simbol"
   },
   "PayslipBasic.svelte": {
     "Base pay": "Gaji pokok",
@@ -1888,7 +1914,8 @@
     "invite people": "undang orang",
     "publish episodes": "terbitkan episode",
     "see statistics": "lihat statistik",
-    "upload audio": "unggah audio"
+    "upload audio": "unggah audio",
+    "Episodes": "Episode"
   },
   "PhoneInputBasic.svelte": {
     "Phone": "Telepon",
@@ -2069,11 +2096,11 @@
   "QueryBuilderBasic.svelte": {
     "Aired": "Tayang",
     "Title": "Judul",
-    "episodes": "episode"
+    "episodes": "episode",
+    "Episodes": "Episode"
   },
   "QuestionnaireBasic.svelte": {
     "Anything else?": "Ada lagi?",
-    "Fine": "Normal",
     "One answer.": "Satu jawaban.",
     "Season 1": "Musim 1",
     "Which have you watched?": "Mana yang sudah kamu tonton?",
@@ -2155,7 +2182,8 @@
   },
   "RatingBasic.svelte": {
     "Episode rating": "Nilai episode",
-    "Favourite": "Favorit"
+    "Favourite": "Favorit",
+    "/ 5 · click the current star to clear": "/ 5 · pilih lagi bintang yang sama untuk menghapus nilai"
   },
   "ReactionsBasic.svelte": {
     "Episode 41 is out: we recorded it in a wardrobe, and it sounds better than the studio.": "Episode 41 terbit! Kami merekamnya di lemari dan suaranya lebih bagus daripada di studio."
@@ -2509,7 +2537,8 @@
     "Weekly plays of each show": "Pemutaran mingguan tiap acara"
   },
   "SortableBasic.svelte": {
-    "drag the grip, or focus it and press Space, then ↑ ↓": "seret pegangan atau fokuskan lalu tekan Spasi dan ↑ ↓"
+    "drag the grip, or focus it and press Space, then ↑ ↓": "seret pegangan atau fokuskan lalu tekan Spasi dan ↑ ↓",
+    "Episodes": "Episode"
   },
   "SortableGrid.svelte": {
     "Days": "Hari",
@@ -2627,7 +2656,8 @@
     "Password": "Kata sandi",
     "Profile": "Profil",
     "Review": "Tinjau",
-    "display name": "nama tampilan"
+    "display name": "nama tampilan",
+    "Enter password": "Masukkan kata sandi"
   },
   "StepsBasic.svelte": {
     "3 items": "3 barang",
@@ -2859,7 +2889,8 @@
   },
   "TimezonePickerBasic.svelte": {
     "Time zone": "Zona waktu",
-    "· at 12:00 UTC on 1 July 2026 it is": "· pada 1 Juli 2026 pukul 12.00 UTC, waktu setempat"
+    "· at 12:00 UTC on 1 July 2026 it is": "· pada 1 Juli 2026 pukul 12.00 UTC, waktu setempat",
+    "en": "id-ID"
   },
   "ToasterBasic.svelte": {
     "2 fields updated": "2 kolom diperbarui",
@@ -2924,7 +2955,8 @@
     "New": "Baru",
     "Open": "Buka",
     "Search": "Cari",
-    "Share": "Bagikan"
+    "Share": "Bagikan",
+    "search…": "cari…"
   },
   "TooltipBasic.svelte": {
     "Below": "Di bawah",
@@ -2942,7 +2974,8 @@
     "Search": "Cari",
     "Start tour": "Mulai tur",
     "Three quick stops. Esc skips at any time.": "Tiga perhentian singkat. Tekan Esc kapan saja untuk melewati.",
-    "Welcome": "Selamat datang"
+    "Welcome": "Selamat datang",
+    "search…": "cari…"
   },
   "TransactionListBasic.svelte": {
     "Coffee with the guest": "Minum kopi dengan tamu",
@@ -3038,7 +3071,8 @@
   "VirtualScrollerBasic.svelte": {
     "50,000 rows, ~12 in the DOM": "50.000 baris, sekitar 12 di DOM",
     "en-US": "id-ID",
-    "jump to 25,001": "lompat ke 25.001"
+    "jump to 25,001": "lompat ke 25.001",
+    "Episodes": "Episode"
   },
   "VirtualScrollerDynamic.svelte": {
     "Notes": "Catatan",

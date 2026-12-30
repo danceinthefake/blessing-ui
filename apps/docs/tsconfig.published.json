@@ -6,5 +6,5 @@
     }
   },
   "files": ["../docs-kit/node_modules/blessing-ui-release/dist/index.d.ts"],
-  "include": ["demos/**/*.svelte", "demos/**/*.ts", "id/examples/demos/**/*.svelte", "id/examples/demos/**/*.ts"]
+  "include": ["demos/**/*.svelte", "demos/**/*.ts", "id/examples/**/*.svelte", "id/examples/**/*.ts"]
 }

@@ -105,7 +105,15 @@
   const fmtMonth = $derived(
     new Intl.DateTimeFormat(locale, { year: "numeric", month: "long" }).format(view),
   );
-  const fmtFull = $derived(new Intl.DateTimeFormat(locale, { dateStyle: "full" }));
+  // Full dates can pad the day (e.g. "01" in Indonesian). Match the visible day.
+  const fmtFull = $derived(
+    new Intl.DateTimeFormat(locale, {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }),
+  );
   const dayNames = $derived.by(() => {
     const f = new Intl.DateTimeFormat(locale, { weekday: "short" });
     const base = new Date(2024, 0, 7 + weekStart); // a Sunday + offset

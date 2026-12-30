@@ -32,8 +32,8 @@ function islandStyles(html) {
   if (html.includes('class="code-guide component-guide"')) {
     return manifestStyles(html, ["/components.css"]);
   }
-  // Block entries are named index.svelte. Vite names their CSS after the folder.
-  if (html.includes('data-island="blocks/')) return manifestStyles(html);
+  // Standalone examples also need their imported styles before the first paint.
+  if (/data-island="(?:blocks|demos|id\/examples)\//.test(html)) return manifestStyles(html);
   const styles = [];
   const seen = new Set();
   for (const match of html.matchAll(/data-island="([^"]+)"/g)) {
@@ -52,7 +52,12 @@ function manifestStyles(html, base = []) {
   const styles = new Set(base);
   const seen = new Set();
   for (const [, path] of html.matchAll(/data-island="([^"]+)"/g)) {
-    collect("../docs/" + path);
+    const key = "../docs/" + path;
+    // Keep direct browser imports in sync with the names emitted by Vite.
+    if (!path.startsWith(".vitepress/") && manifest[key]?.file !== "examples/" + path.replace(/\.svelte$/, ".js")) {
+      throw new Error("Missing public example entry: " + path);
+    }
+    collect(key);
   }
   return [...styles];
 

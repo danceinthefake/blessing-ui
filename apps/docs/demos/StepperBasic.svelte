@@ -17,7 +17,7 @@
       {#if index === 0}
         <div class="col">
           <BlessInput placeholder="email" aria-label="Email" />
-          <BlessInput placeholder="password" type="password" aria-label="Password" />
+          <BlessInput placeholder="Enter password" type="password" aria-label="Password" />
         </div>
       {:else if index === 1}
         <div class="col"><BlessInput placeholder="display name" aria-label="Display name" /></div>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { BlessLanguageSwitcher } from "blessing-ui";
 
+  const current = "en";
   const languages = [
     { code: "en", label: "English" },
     { code: "id", label: "Bahasa Indonesia" },
@@ -8,4 +9,8 @@
   ];
 </script>
 
-<BlessLanguageSwitcher value="en" {languages} href={(code) => (code === "en" ? "#" : `#${code}`)} />
+<BlessLanguageSwitcher
+  value={current}
+  {languages}
+  href={(code) => (code === current ? "#" : `#${code}`)}
+/>

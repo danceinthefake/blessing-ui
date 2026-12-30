@@ -83,7 +83,7 @@ SvelteKit handles links. The install page shows a custom link. Bind a value with
 
 The docs are also in [Bahasa Indonesia](https://ui.blessing.id/id/), including all 440 component guides and the instructions for all 48 blocks. You can try the examples and read the API descriptions in either language. The CLI templates keep the wording in the published package.
 
-The words that components say are English by default. `provideLabels(labelsId)` switches every one of them to Indonesian. You can also give your own pack for another language. See [Translating](https://ui.blessing.id/guide/translating).
+Components use English by default. Call `provideLabels(labelsId)` to use Indonesian for labels in the pack. Some controls take separate props, such as a date picker’s `placeholder`. You can also provide your own pack for another language. See [Translating](https://ui.blessing.id/guide/translating).
 
 ## Components
 

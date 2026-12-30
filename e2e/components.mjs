@@ -52,6 +52,7 @@ function checkEditions() {
     const index = JSON.parse(readFileSync(`apps/docs/dist/search${id ? "-id" : ""}.json`, "utf8"));
     const urls = new Set(index.map(({ url }) => url));
     assert.ok(index.every(({ url }) => /^\/id(?:\/|$)/.test(url) === id));
+    for (const url of urls) assert.doesNotMatch(url, /(?:-frame|\/site-full|\/(?:layout|stage)-example)$/);
     assert.ok(urls.has(id ? "/id" : "/"));
     for (const page of componentPages()) {
       assert.ok(urls.has((id ? "/id" : "") + page), "Missing search entry for " + page);
@@ -130,7 +131,8 @@ async function switchCatalogLanguage(page, base) {
   }
   await page.keyboard.press("Control+k");
   const search = page.locator(".kit-search input");
-  await search.fill("ApprovalFlow");
+  await search.fill("Tinjauan produser");
+  assert.equal(await page.locator(".kit-hits a").first().getAttribute("href"), "/id/components/approval-flow");
   await search.press("Enter");
   await page.waitForURL(base + "/id/components/approval-flow");
   await ready(page);
@@ -142,6 +144,36 @@ async function switchCatalogLanguage(page, base) {
   await ready(page);
   await preview.getByRole("button", { name: "Tolak" }).press("Enter");
   await preview.getByText("Berhenti: ada langkah yang ditolak", { exact: true }).waitFor();
+
+  // Search keys are unchanged. The empty state and the restored status use the active language.
+  await page.goto(base + "/id/components/data-table");
+  await ready(page);
+  const table = page.locator(".demo__preview").first();
+  const filter = table.getByPlaceholder("Cari…", { exact: true });
+  await filter.fill("no-such-episode");
+  await table.getByText("Tidak ada baris.", { exact: true }).waitFor();
+  await filter.clear();
+  await table.locator("tbody").getByText("Sudah tayang", { exact: true }).first().waitFor();
+
+  await page.goto(base + "/id/components/calendar");
+  await ready(page);
+  const firstDay = page.locator('.demo__preview [role="gridcell"][id$="-09-01"]').first();
+  assert.equal(await firstDay.innerText(), "1");
+  assert.match(await firstDay.getAttribute("aria-label"), /\b1 September 2019\b/);
+
+  // Localized day names still pair with HH:MM selection keys.
+  await page.goto(base + "/id/components/availability-grid");
+  await ready(page);
+  const selected = page.locator('.demo__preview [role="gridcell"][aria-selected="true"]');
+  assert.equal(await selected.count(), 5);
+  await selected.first().press("Space");
+  assert.equal(await selected.count(), 4);
+
+  await page.goto(base + "/id/components/language-switcher");
+  await ready(page);
+  const links = page.locator(".demo__preview nav.bless-lang");
+  assert.equal(await links.locator('[aria-current="true"]').getAttribute("lang"), "id");
+  assert.equal(await links.locator('[lang="en"]').innerText(), "English");
 }
 
 async function beforeHydration(browser, base) {
@@ -237,6 +269,14 @@ async function catalog(page, url, id) {
   assert.ok(await matches.evaluate((el) => document.activeElement === el));
   await page.keyboard.press("Enter");
   await page.waitForURL("**/components/approval-flow");
+  await ready(page);
+  const review = id ? "Tinjauan produser" : "Producer review";
+  await page.locator(".demo__preview").getByText(review, { exact: true }).first().waitFor();
+  await page.locator(".demo__toggle").first().tap();
+  await page.locator(".demo__code .code-tools button").first().tap();
+  const source = await page.evaluate(() => window.copied);
+  assert.ok(source.includes(`title: "${review}"`));
+  assert.equal(source.includes("provideLabels(labelsId)"), id);
   await page.locator(`.related-blocks a[href="${prefix}/blocks/timesheet"]`).tap();
   await page.waitForURL("**/blocks/timesheet");
   assert.ok(
