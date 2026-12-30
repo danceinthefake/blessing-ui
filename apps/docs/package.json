@@ -11,6 +11,7 @@
     "blocks": "node scripts/blocks.ts",
     "shots": "node scripts/shots.mjs",
     "typecheck": "tsc --noEmit",
+    "check:published": "svelte-check --tsconfig ./tsconfig.published.json",
     "check:examples": "svelte-check --tsconfig ./tsconfig.check.json",
     "dev": "pnpm --dir ../docs-kit exec vite dev --host 127.0.0.1 --port 4173 --strictPort",
     "build": "node -e \"console.log('Run pnpm docs:site to build the docs.')\"",

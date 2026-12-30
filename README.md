@@ -11,16 +11,18 @@
 
 Blessing UI is a Svelte 5 component library and a set of design tokens. Daylight, golden hour, and night are the three moods. Six palettes supply the accent, and the accent marks only a choice. The rules are in the [design language](https://ui.blessing.id/design/). The [story](https://ui.blessing.id/design/story/) tells where the look came from.
 
-The published package is `blessing-ui` from `packages/svelte`. From 0.15, it is Svelte only. If you use Vue, install `blessing-ui@^0.14`. The frozen Vue 0.14 source remains in `packages/vue`, outside the pnpm workspace and CI. VitePress still uses Vue to render the docs site.
+The published package is `blessing-ui` from `packages/svelte`. From 0.15, it is Svelte only. If you use Vue, install `blessing-ui@^0.14`. The frozen Vue 0.14 source remains in `packages/vue`, outside the pnpm workspace and CI. The docs use SvelteKit with Svelte islands.
 
 Docs, with every component live: **[ui.blessing.id](https://ui.blessing.id)**
 
-- 443 components, from button to data table to chat. Only `--bless-*` custom properties style them. There is no Tailwind dependency.
+- 446 components, from button to data table to chat. Only `--bless-*` custom properties style them. There is no Tailwind dependency.
 - Native platform first: `<dialog>`, Popover API, `<details>`, native form controls, `Intl` dates, and scroll-snap. There is no positioning, date, or table library.
 - Accessible defaults: focus rings, ARIA tablist, dialog, and tables, and `prefers-reduced-motion`
 - ESM and tree-shakable. `svelte` is the required peer. `@tiptap/core`, `@unovis/svelte`, and `marked` are optional. BlessButton is about 1.5 KB of JS and about 4.2 KB of CSS after gzip. The full catalog is about 390 KB of JS and about 86 KB of CSS after gzip.
 
 ## Install
+
+If you use 0.16.0, read the [upgrade guide](MIGRATING.md). It shows which Expression features need the next release and how to keep your blocks.
 
 ```sh
 pnpm add blessing-ui
@@ -85,7 +87,7 @@ The words that components say are English by default. `provideLabels(labelsId)` 
 
 ## Components
 
-443 components across eight groups. Every one styles itself from `--bless-*` tokens and ships with a test and a docs page. The page of each component on [ui.blessing.id](https://ui.blessing.id) lists its props, with a live demo.
+The catalog has 446 components across eight groups. Each component uses `--bless-*` tokens. The 440 reference pages on [ui.blessing.id](https://ui.blessing.id) include live examples. Related components can share a page.
 
 ### Primitives
 
@@ -638,8 +640,9 @@ Before changing a component, block, or documentation example, follow the [design
 ```sh
 mise install        # Node 26 and pnpm 12
 pnpm install
-pnpm dev            # VitePress docs at http://localhost:5173
+pnpm dev            # SvelteKit docs at http://localhost:4173
 pnpm docs:build     # metadata, block pages, and the static site
+pnpm --filter docs check:published  # after docs:build, test demos against the released package
 pnpm docs:preview   # serve apps/docs/dist on port 4173
 pnpm e2e            # Playwright on Chromium, Firefox, and WebKit
 pnpm e2e:consumer   # pack blessing-ui and check the Svelte size budgets
@@ -688,7 +691,7 @@ The `release` workflow cuts the release notes from the `CHANGELOG.md` heading th
 
 ## Credits
 
-Blessing UI takes its look from saenai.tv. It uses the WAI-ARIA patterns, WCAG 2.1, and methods such as the squarified treemap and the Luhn check. Svelte, Vite, VitePress, Vue, Vitest, Playwright, axe-core, and other tools build and test it. The [credits page](https://ui.blessing.id/design/credits/) names each one, with links and what it is for.
+Blessing UI takes its look from saenai.tv. It uses the WAI-ARIA patterns, WCAG 2.1, and methods such as the squarified treemap and the Luhn check. Svelte, SvelteKit, Vite, Vitest, Playwright, axe-core, and other tools build and test it. The [credits page](https://ui.blessing.id/design/credits/) names each one, with links and what it is for.
 
 If a change uses something from an external party, add it to the credits page (`apps/docs/design/credits.md` and `apps/docs/id/design/credits.md`) in the same change. This covers a package, a tool, a font, a method, a standard, a design, or a project that you compared with.
 

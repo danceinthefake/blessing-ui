@@ -52,3 +52,13 @@ The paired Blessing UX 0.2.0 recordings covered 320, 360, 768 and 1366 px. **Man
 The 320 px Timesheet page shift score fell from 0.678 to 0.0001. In the four follow-up recordings it never exceeded 0.0001. These are local page-load observations. The 320 px frame used about 800 B more gzip across HTML, scripts and styles. In Trip, correcting line height cleared the 2 px overlap between the city, temperature and condition.
 
 Keep Start and Send the week in separate tasks. Starting the timer has no approval effect. The day total can equal a lone entry while still answering a different question. A framed code example shows the component's own boundary inside the demo. Retain it. Spacing warnings in the example gallery and small load shifts on Chip remain for review.
+
+## 9 · Upgrade without losing the chapter
+
+**Threshold leads** because adopting a new API changes what a project can run. The [upgrade guide](../MIGRATING.md) identifies the release boundary before the first import. Manuscript keeps the same chapter and action across the two guides. Exchange makes the result observable with Read, Undo and a rollback procedure.
+
+- Run `pnpm --dir apps/docs-kit install --frozen-lockfile` if the docs build has not installed its dependencies. Run `pnpm --filter docs check:published`. The configuration points the demo imports at the pinned package in docs-kit. All 484 Svelte demos passed against 0.16.0.
+- The built site supplied 148 source files for 48 blocks. Their paths and contents matched the CLI templates in 0.16.0. The live preview can show improvements before the next release. Keep the published source available to readers who copy a block.
+- After `pnpm build:fast`, run `node e2e/consumer-svelte/check.mjs`. It installs a local tarball in a separate project. The [chapter example](../e2e/consumer-svelte/Chapter.svelte) uses the new API in that project. The consumer measures Button and the entire catalog separately.
+
+The release helpers inferred 0.17.0 from the unreleased notes in a simulation. The package version, published CLI reference and release size table stay at their existing values. Publishing requires a separate decision.
