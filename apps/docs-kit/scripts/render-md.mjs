@@ -496,7 +496,7 @@ export async function renderFile(file) {
       });
     })
     .join("");
-  body = body.replace(/<(HomeBrochure|InstallExample|ButtonLab)\b([^>]*)\/>/g, (_, name, attrs) => {
+  body = body.replace(/<(HomeBrochure|InstallExample|ButtonLab|ExpressionLab)\b([^>]*)\/>/g, (_, name, attrs) => {
     const slot = pages.length;
     pages.push({
       file: resolve(docs, `.vitepress/islands/${name}.svelte`),

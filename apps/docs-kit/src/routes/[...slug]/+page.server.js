@@ -24,7 +24,9 @@ export function load({ params }) {
 
 // Link each island stylesheet in the head so the first paint has its layout.
 function islandStyles(html) {
-  if (html.includes('class="code-guide component-guide"')) return guideStyles(html);
+  if (html.includes('class="code-guide component-guide"') || html.includes('data-island=".vitepress/islands/ExpressionLab.svelte"')) {
+    return guideStyles(html);
+  }
   const styles = html.includes('class="block__used"') ? ["/components.css"] : [];
   const seen = new Set();
   for (const match of html.matchAll(/data-island="([^"]+)"/g)) {

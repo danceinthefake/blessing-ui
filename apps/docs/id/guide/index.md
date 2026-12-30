@@ -12,6 +12,7 @@ Pasang pustaka, beri warna Anda sendiri, dan pelajari aturan yang diikuti setiap
 
 <ChapterCards :items="[
   { title: 'Instalasi', text: 'Tambahkan paket, impor gaya, dan tampilkan bagian pertama.', link: '/id/guide/install' },
+  { title: 'Ekspresi', text: 'Ubah tampilan bab tanpa mengubah status baca.', link: '/id/guide/expressions' },
   { title: 'Ukuran bundle', text: 'Biaya setiap bagian, setelah gzip.', link: '/id/guide/sizes' },
 ]" />
 

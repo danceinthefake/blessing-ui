@@ -12,6 +12,7 @@ Install the library, give it your colors, and learn the rules that every part fo
 
 <ChapterCards :items="[
   { title: 'Install', text: 'Add the package, import the styles, and render the first part.', link: '/guide/install' },
+  { title: 'Expressions', text: 'Change how a chapter responds while keeping your place.', link: '/guide/expressions' },
   { title: 'Bundle size', text: 'What each part costs, gzipped.', link: '/guide/sizes' },
 ]" />
 
