@@ -1,5 +1,5 @@
 // One registry drives the task, catalog, sidebar order and links from blocks.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { groups } from "../../docs/.vitepress/components.ts";
 
@@ -32,7 +32,6 @@ export const exportCount = exportsByName.size;
 const tasks = new Map();
 for (const { slug } of entries) {
   const file = resolve(docs, "id/components", slug + ".md");
-  if (!existsSync(file)) continue;
   const task = readFileSync(file, "utf8").match(/^# .+\n\n(.+)$/m)?.[1];
   if (!task) throw new Error("Missing Indonesian task for " + slug);
   tasks.set(slug, task.replaceAll("**", "").replace(/\.$/, ""));
@@ -77,7 +76,7 @@ export function blockMeta(folder) {
 
 export function componentLink(name, id = false) {
   const item = exportsByName.get(name);
-  const prefix = id && tasks.has(item?.slug) ? "/id" : "";
+  const prefix = id ? "/id" : "";
   return item ? `<a href="${prefix}/components/${item.slug}">${name}</a>` : escapeText(name);
 }
 
@@ -103,13 +102,12 @@ export function componentGuide(body, slug, id) {
 export function componentCatalog(id) {
   const groups = sections.map(({ title, label, items }) => {
     const cards = items.map((item) => {
-      const local = id && tasks.has(item?.slug);
       const name = item.name.slice(5);
       const aliases = (item.also ?? []).filter((alias) => exportsByName.get(alias) === item);
       const task = tasks.get(item.slug);
-      const text = local ? task : item.text;
-      const alternate = task ? (id ? item.text : task) : "";
-      return `<a href="${local ? "/id" : ""}/components/${item.slug}" lang="${local ? "id" : "en"}" data-exports="${[item.name, ...aliases].join(" ")}" data-task="${escapeText(alternate)}"><strong>${name}</strong><span>${escapeText(text)}</span></a>`;
+      const text = id ? task : item.text;
+      const alternate = id ? item.text : task;
+      return `<a href="${id ? "/id" : ""}/components/${item.slug}" lang="${id ? "id" : "en"}" data-exports="${[item.name, ...aliases].join(" ")}" data-task="${escapeText(alternate)}"><strong>${name}</strong><span>${escapeText(text)}</span></a>`;
     });
     return catalogSection(title, cards, id ? label : title, id);
   });

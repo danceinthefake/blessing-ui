@@ -46,7 +46,7 @@ A reader looking for the next approver may never search for the word ApprovalFlo
 
 ## Reference evidence
 
-The two catalogs cover 446 exports in 440 guides. Six exports share another component’s guide. Button and Excerpt have Indonesian editions. The Indonesian catalog identifies the other 438 guides as English and lets readers search those tasks in English. Both catalogs expose all the links before JavaScript runs.
+The two catalogs cover 446 exports in 440 guides. Six exports share another component’s guide. At this stage only Button and Excerpt had Indonesian editions. The Indonesian catalog identified the other 438 guides as English and let readers search those tasks in English. Both catalogs expose all the links before JavaScript runs.
 
 The build uses the [registry](../apps/docs/.vitepress/components.ts) for the task and the [block metadata](../apps/docs-kit/scripts/components.mjs) for the examples. Checking both directions in the rendered output found 404 distinct guide and block pairs. The site block also lists `useScrollSpy`, a hook that has no component guide. The social card now uses the same export count as the catalog.
 
@@ -93,3 +93,40 @@ A reader marks a chapter as read, then looks for a way to undo the change. Anoth
 | 22 · Verify the journey | Exchange checks what the reader reaches after switching languages or going back. | Threshold checks keyboard and touch access. Manuscript checks the same examples, imports and API in both languages. |
 
 Keep the two existing lessons. Each new guide must have its own Indonesian task and usage notes. Share the runnable example and displayed source with English. Keep the API names, group URL values and saved preferences stable. Verify with the docs build, browser journeys, accessibility and motion sweeps, and the packed consumer check.
+
+### From a search to a working example
+
+Type “persetujuan berikutnya” in [Komponen](../apps/docs/id/components/index.md). Open [ApprovalFlow](../apps/docs/id/components/approval-flow.md) and decide as Ana. Follow the link to [Lembar waktu](../apps/docs/id/blocks/timesheet.md) to see where a reviewer fits in a working screen. Go back twice to recover the search.
+
+All 440 guides now have an Indonesian task and usage notes. Button and Excerpt retain their own lessons. The other 438 guides share their demos, imports and API with English. The shorter Indonesian notes explain what to try and which property or event matters. Most demo interfaces and the original API descriptions remain in English. The renderer marks those passages for readers using language-aware tools.
+
+Threshold leads the filter layout because readers need a stable starting point. Reserving space for “Atur ulang” prevents a 56 px jump while the typeface loads at 320 px. Manuscript keeps each group and its tasks together. Exchange restores the query and group before showing the cards, including on a slow response. Without JavaScript both catalogs still expose all 446 exports.
+
+### What changed on the wire
+
+Both catalogs carry tasks in both languages so the same words work after a language switch. The global search loads only the current language on demand. Measurements compare production files with main at `45c01aaa` using gzip level 6. Each search previously downloaded the same combined index.
+
+| Resource | Before, bytes | After, bytes |
+| --- | ---: | ---: |
+| Indonesian catalog HTML | 19,515 | 27,111 |
+| English catalog HTML | 19,430 | 27,005 |
+| Indonesian search | 556,681 | 338,853 |
+| English search | 556,681 | 444,283 |
+
+The packed consumer stayed within budget. A single Button used 1,672 bytes of JavaScript and 4,427 bytes of CSS after gzip. The full consumer used 404,898 and 89,778 bytes respectively. Public demo files passed type checking against the published blessing-ui 0.17.0.
+
+### What the checks covered
+
+The production build generated 1,080 pages. A scan of 43,369 local links from Indonesian component pages or pointing into the component reference found no missing pages or unexpected routes into the English catalog or guides. The scan excluded the language switch itself. Of 2,825 links with fragments, 112 distinct page and fragment pairs had no matching anchor. All 112 were inside shared demos and already present in English, such as a sample author’s profile. All guide navigation anchors resolved.
+
+At 320 px the search field ended 333 px from the top, previously 357 px. At 1366 px it stayed at 301 px. Blessing UX 0.2.0 reported no layout or state faults in the final catalog traces at either width while typing “persetujuan” and reloading. A separate delayed response confirmed the matching group no longer jumped into place as the last cards arrived.
+
+The Indonesian catalog and ApprovalFlow passed the automated text contrast check in all 18 palette and mood combinations. The same example inherited Continuity, Composition, Dialogue and Narration in turn.
+
+With source examples expanded, the 441 Indonesian component routes passed overflow checks at 320, 360, 768, 959, 1024 and 1366 px. The measured catalog controls, guide links, related block links and source actions met the 44 px target. The reduced-motion sweep covered all 880 guides in both languages, with the existing exceptions for essential progress indicators.
+
+The component journey passed in Chromium, Firefox and WebKit. It checks keyboard search, simulated touch, returning from Timesheet and switching languages with filters set. WebKit needed the test to wait until the language menu was visible before focusing its link. Five repeated round trips then passed. The broader Chromium checks covered navigation, saved preferences, installation, Expressions and block previews.
+
+Axe reported zero serious or critical findings across 442 routes in light and dark modes. It checked the content of both catalogs and the preview regions on Indonesian component pages with inline demos.
+
+These were automated checks. No participant, physical phone or assistive technology session took place. Ask Indonesian readers to find the next reviewer and return to their search. Watch where the English example or API interrupts them. Store responses privately.

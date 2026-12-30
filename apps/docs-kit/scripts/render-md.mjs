@@ -145,6 +145,11 @@ function propsTable(name, lang) {
     block: "Memenuhi lebar wadah",
     icon: "Hanya ikon dengan jarak yang sama di setiap sisi",
   } : {};
+  function description(item, translated) {
+    const original = lang === "id" && !translated && item.description;
+    const text = lang === "id" ? translated ?? item.description : item.description;
+    return `<td${original ? ' lang="en"' : ""}>${esc(text)}</td>`;
+  }
   const parts = [`<div class="props-table">`];
   const table = (title, headers, rows) => {
     if (!rows.length) return;
@@ -166,7 +171,7 @@ function propsTable(name, lang) {
       const label = prop.bindable ? "bind:" + prop.name : prop.name;
       const mark = prop.required ? `<span class="props-table__req">*</span>` : "";
       const fallback = prop.default ? `<code>${esc(prop.default)}</code>` : `<span>${dash}</span>`;
-      return `<tr class="prop"><td><code>${esc(label)}</code>${mark}</td><td><code>${cell(prop.type)}</code></td><td>${fallback}</td><td>${esc(lang === "id" ? descriptions[prop.name] ?? prop.description : prop.description)}</td></tr>`;
+      return `<tr class="prop"><td><code>${esc(label)}</code>${mark}</td><td><code>${cell(prop.type)}</code></td><td>${fallback}</td>${description(prop, descriptions[prop.name])}</tr>`;
     }),
   );
   table(
@@ -175,7 +180,7 @@ function propsTable(name, lang) {
     // Only onclick is an explicit Button callback in the advertised release.
     row.events.filter((event) => name !== "BlessButton" || event.name === "onclick").map(
       (item) =>
-        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td><td>${esc(item.description)}</td></tr>`,
+        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td>${description(item)}</tr>`,
     ),
   );
   table(
@@ -183,7 +188,7 @@ function propsTable(name, lang) {
     ["Name", "Type", "Description"],
     row.slots.map(
       (item) =>
-        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td><td>${esc(item.description)}</td></tr>`,
+        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td>${description(item)}</tr>`,
     ),
   );
   table(
@@ -191,7 +196,7 @@ function propsTable(name, lang) {
     ["Name", "Type", "Description"],
     row.exposed.map(
       (item) =>
-        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td><td>${esc(item.description)}</td></tr>`,
+        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td>${description(item)}</tr>`,
     ),
   );
   parts.push("</div>");

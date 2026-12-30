@@ -45,7 +45,7 @@ async function main() {
   // of the size of the other edition.
   const index = searchEntries();
   for (const id of [false, true]) {
-    const entries = index.filter(({ url }) => url.startsWith("/id/") === id);
+    const entries = index.filter(({ url }) => (url === "/id" || url.startsWith("/id/")) === id);
     writeFileSync(resolve(kit, id ? "static/search-id.json" : "static/search.json"), JSON.stringify(entries));
   }
   console.log("PAGES_DONE " + pages.length);

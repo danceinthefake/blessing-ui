@@ -206,9 +206,6 @@ function altPath(path) {
     const rest = path.slice(3);
     return rest || "/";
   }
-  if (path.startsWith("/components") && !pageFile("/id" + path)) {
-    return "/id/components/?q=" + encodeURIComponent(basename(path));
-  }
   return "/id" + path;
 }
 

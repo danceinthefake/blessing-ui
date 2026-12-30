@@ -17,7 +17,13 @@ Pindai tautan dengan ponsel.
 
 ## Penggunaan {#usage}
 
-Pasang `uqr` dan teruskan hasil `encode(value).data` ke `matrix`. Sertakan nilai asli sebagai teks atau tautan agar tetap bisa dibuka dari ponsel yang sama.
+Pasang `uqr` untuk membuat matriks kode QR.
+
+```sh
+pnpm add uqr
+```
+
+Teruskan hasil `encode(value).data` ke `matrix`. Sertakan nilai asli sebagai teks atau tautan agar tetap bisa dibuka dari ponsel yang sama.
 
 ```ts
 import { BlessQrCode } from "blessing-ui";

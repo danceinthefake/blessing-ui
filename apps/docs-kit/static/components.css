@@ -121,6 +121,7 @@
 .component-guide .related-blocks a,
 .component-guide .related-blocks summary {
   display: inline-flex;
+  min-width: 44px;
   min-height: 44px;
   color: var(--ink);
   align-items: center;
@@ -193,6 +194,10 @@
   padding-inline: 12px;
   min-width: 0;
 }
+/* Reserve the width of “Atur ulang” before the web font loads. */
+.component-index:lang(id) button[type="reset"] {
+  min-width: 6.5rem;
+}
 .component-index input::placeholder {
   color: var(--bless-color-text-muted);
 }
@@ -232,6 +237,13 @@
   display: none !important;
 }
 
+/* On a slow response the first cards can paint before the inline filter
+   restores the URL. The script follows the last group in both catalogs. */
+@media (scripting: enabled) {
+  .component-index:not(:has(> script)) > section {
+    visibility: hidden;
+  }
+}
 @media (scripting: none) {
   .component-index form {
     display: none;

@@ -19,4 +19,4 @@ Salin kode sumber ke `src/features/header/` atau `src/lib/features/header/` jika
 npx blessing-ui add header
 ```
 
-Letakkan `index.svelte` dalam cuplikan `header` di [Layout](/components/layout) atau di bagian atas aplikasi. Isi larik `links` dan tandai halaman saat ini dengan `active`. Di bawah 720 px, tautan berpindah ke panel yang bisa dibuka lewat tombol menu.
+Letakkan `index.svelte` dalam cuplikan `header` di [Layout](/id/components/layout) atau di bagian atas aplikasi. Isi larik `links` dan tandai halaman saat ini dengan `active`. Di bawah 720 px, tautan berpindah ke panel yang bisa dibuka lewat tombol menu.

@@ -81,7 +81,7 @@ Tokens only (no components):
 
 SvelteKit handles links. The install page shows a custom link. Bind a value with `bind:value` or `bind:open`.
 
-The docs are also in [Bahasa Indonesia](https://ui.blessing.id/id/), including the instructions for all 48 blocks. Most component pages and live block previews are in English.
+The docs are also in [Bahasa Indonesia](https://ui.blessing.id/id/), including all 440 component guides and the instructions for all 48 blocks. Most live examples and the original API comments are in English.
 
 The words that components say are English by default. `provideLabels(labelsId)` switches every one of them to Indonesian. You can also give your own pack for another language. See [Translating](https://ui.blessing.id/guide/translating).
 

@@ -24,26 +24,10 @@ copyAssets(pub, pub);
 writeStableStyle();
 
 const pages = catalogEntries();
-writeRedirects(pages);
 mkdirSync(resolve(kit, "src/lib"), { recursive: true });
 writeFileSync(resolve(kit, "src/lib/catalog.json"), JSON.stringify(pages));
 writeBlockSources();
 console.log("pages", pages.length);
-
-function writeRedirects(pages) {
-  // Pages applies wildcards even when a translated file exists. Preserve old
-  // guide URLs individually so each new translation automatically takes over.
-  const routes = new Set(pages.map(({ slug }) => slug));
-  const rules = [];
-  for (const slug of routes) {
-    if (!slug.startsWith("components/") || routes.has("id/" + slug)) continue;
-    for (const suffix of ["", "/", ".html"]) {
-      rules.push(`/id/${slug}${suffix} /${slug} 302`);
-    }
-  }
-  const shared = readFileSync(join(pub, "_redirects"), "utf8");
-  writeFileSync(join(stat, "_redirects"), [...rules, shared].join("\n"));
-}
 
 function writeStableStyle() {
   const from = resolve(kit, "vendor/assets");

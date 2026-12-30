@@ -5,6 +5,6 @@ aside: false
 
 # Komponen
 
-Coba [Button](/id/components/button) atau [Excerpt](/id/components/excerpt) dalam bahasa Indonesia. Panduan lainnya tersedia dalam bahasa Inggris. Cari nama komponen atau tugas dalam bahasa Inggris.
+Cari tugas seperti “persetujuan” atau nama seperti [Button](./button). Sebagian besar contoh interaktif dan catatan API masih dalam bahasa Inggris.
 
 <ComponentCatalog />

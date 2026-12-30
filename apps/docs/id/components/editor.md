@@ -17,7 +17,13 @@ Format teks dalam penyunting.
 
 ## Penggunaan {#usage}
 
-Hubungkan instans penyunting ke `editor`. Batasi `tools` sesuai format yang bisa disimpan aplikasi.
+Pasang [Tiptap](https://tiptap.dev) untuk menyunting judul, daftar, atau kutipan.
+
+```sh
+pnpm add @tiptap/core @tiptap/starter-kit @tiptap/pm
+```
+
+Buat instans `Editor` di dalam `onMount` dan berikan ke `editor`. Batasi `tools` sesuai format yang bisa disimpan aplikasi.
 
 ```ts
 import { BlessEditor } from "blessing-ui";
