@@ -373,21 +373,8 @@ function blockHtml(spec) {
   </div>${used}`;
 }
 
-const heroArt = `<svg class="hero-frame__art" data-v-6fc0afbe viewBox="0 0 800 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="bless-hero-bloom" cx="10%" cy="0%" r="58%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"></stop><stop offset="52%" stop-color="#ffffff" stop-opacity="0.2"></stop><stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop></radialGradient><path id="bless-hero-petal" d="M0,-8 C3.6,-6 6,-1.6 4.4,4.4 C2.6,8 -2.6,8 -4.4,4.4 C-6,-1.6 -3.6,-6 -1.3,-8 L0,-5.8 L1.3,-8 Z"></path></defs><rect width="800" height="84" fill="url(#bless-hero-bloom)"></rect><path d="M-20 76 Q220 34 450 66 T820 42 L820 92 L-20 92 Z" fill="#ffffff" opacity="0.16"></path><g fill="#ffffff"><use href="#bless-hero-petal" transform="translate(132 26) rotate(32) scale(1.05)" opacity="0.86"></use><use href="#bless-hero-petal" transform="translate(274 52) rotate(-40) scale(0.78)" opacity="0.62"></use><use href="#bless-hero-petal" transform="translate(432 22) rotate(54) scale(1.1)" opacity="0.88"></use><use href="#bless-hero-petal" transform="translate(578 48) rotate(-28) scale(0.84)" opacity="0.7"></use><use href="#bless-hero-petal" transform="translate(696 20) rotate(44) scale(0.92)" opacity="0.8"></use></g></svg>`;
-
 function attr(attrs, name) {
   return attrs.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? "";
-}
-
-function eyecatchHtml(attrs, inner) {
-  const num = attr(attrs, "num");
-  const level = attrs.match(/:level="(\d)"/)?.[1] ?? "2";
-  const accent = /(?:^|\s)accent(?:\s|\/|$)/.test(attrs);
-  const klass = accent ? "hero-frame vp-raw hero-frame--accent" : "hero-frame vp-raw";
-  const tag = num ? `<span class="hero-frame__tag" data-v-6fc0afbe>VOL ${esc(num)}</span>` : "";
-  const wm = num ? `<span class="hero-frame__wm" data-v-6fc0afbe aria-hidden="true" data-num="${esc(num)}"></span>` : "";
-  const slot = inner.trim() ? markdown.render(inner.trim()) : "";
-  return `<section class="${klass}" data-v-6fc0afbe><div class="hero-frame__ribbon" data-v-6fc0afbe aria-hidden="true">${heroArt}${tag}</div><div class="hero-frame__body" data-v-6fc0afbe>${wm}<div class="hero-frame__copy" data-v-6fc0afbe><span class="hero-frame__chip" data-v-6fc0afbe>${esc(attr(attrs, "kicker"))}</span><h${level} class="hero-frame__title" data-v-6fc0afbe>${esc(attr(attrs, "title"))}</h${level}>${slot}</div></div></section>`;
 }
 
 function cardItems(raw) {
@@ -398,9 +385,6 @@ function cardItems(raw) {
       title: field("title"),
       text: field("text"),
       link: field("link"),
-      tag: field("tag"),
-      img: field("img"),
-      imgDark: field("imgDark"),
     });
   }
   return items;
@@ -467,8 +451,6 @@ export async function renderFile(file) {
     });
     return `\n\n<div data-block-slot="${slot}"></div>\n\n`;
   });
-  body = body.replace(/<Eyecatch\b([^>]*)>([\s\S]*?)<\/Eyecatch>/g, (_, attrs, inner) => eyecatchHtml(attrs, inner));
-  body = body.replace(/<Eyecatch\b([^>]*)\/>/g, (_, attrs) => eyecatchHtml(attrs, ""));
   body = body.replace(/<ChapterCards\b([^>]*)\/>/g, (whole, attrs) => {
     const raw = attrs.match(/:items="(\[[\s\S]*\])"/)?.[1];
     if (!raw) return whole;

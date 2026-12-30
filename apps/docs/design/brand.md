@@ -34,7 +34,7 @@ Keep the language familiar to the people doing the work. Check that someone usin
 
 ## One identity, four Expressions
 
-An **Expression** shapes how a moment unfolds. We use these names to explore a professional anime-inspired style. The examples are design studies. The current component API has no Expression setting.
+An **Expression** shapes how a moment unfolds. [Try the four Expressions](../guide/expressions) on the same chapter. The examples below show how those influences can guide the layout of an editor’s reply. Switching Expression keeps the content and the decision intact.
 
 | Expression | Creative influence | When the editor replies |
 | --- | --- | --- |

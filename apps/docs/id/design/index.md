@@ -2,11 +2,39 @@
 title: Bahasa desain
 ---
 
-<Eyecatch kicker="Volume 04 · desain" title="Bahasa desain" num="04" :level="1" accent />
+# Bahasa desain
 
-Blessing UI berangkat dari enam benang yang kami temukan dalam _Saenai Heroine no Sodatekata_ (_Saekano_). Masing-masing hadir dalam kehidupan beberapa tokoh. Keenamnya berlaku untuk semua tema dan palet warna. [Cerita](./story) menelusuri asalnya. [Merek](./brand) menunjukkan wujud visualnya.
+Seorang penulis menyimpan draf, tetapi balasannya kepada editor gagal terkirim. Apa yang perlu terlihat?
+
+> **Draf tersimpan. Balasan gagal terkirim.**<br>
+> Kirim ulang balasan
+
+[Pelajari interaksinya](#cara-kami-merancang-interaksi) atau [coba aturannya](#aturan).
+
+## Jelajahi desain {#isi-lain-volume-ini}
+
+<ChapterCards :items="[
+  { title: 'Merek', text: 'Logo, wordmark, dan unsur yang dipakai setiap bagian.', link: '/id/design/brand' },
+  { title: 'Cerita', text: 'Dari mana tampilan ini berasal, dan apa yang kami tambahkan.', link: '/id/design/story' },
+  { title: 'Jenis situs', text: '18 jenis situs, dan bagian yang melayani tiap jenis.', link: '/id/design/site-types' },
+  { title: 'Kredit', text: 'Sumber, standar, dan alat yang kami pakai.', link: '/id/design/credits' },
+]" />
+
+## Cara kami merancang interaksi
+
+Blessing UI memiliki satu bahasa desain. Untuk setiap komponen, blok, dan contoh dokumentasi, kami mengajukan tiga pertanyaan.
+
+- **Manuscript** menanyakan apa yang perlu dipahami pengguna. Drafnya sudah aman.
+- **Threshold** menanyakan apa yang bisa diputuskan pengguna. “Kirim ulang balasan” hanya mengirim balasan.
+- **Exchange** menanyakan tanggapan apa yang dibutuhkan pengguna. Penulis perlu tahu apakah editor sudah menerima keputusannya.
+
+Tujuan interaksi menentukan prinsip yang diutamakan. Threshold memimpin saat dialog meminta izin. Exchange memimpin saat dialog melaporkan kegagalan. Manuscript menjaga agar karya tetap terlihat sepanjang proses.
+
+Kami mengajukan pertanyaan yang sama untuk Continuity, Composition, Dialogue, dan Narration. Setiap [Expression](/id/design/brand) bisa menyajikan momen itu dengan cara berbeda. Pilihan dan akibatnya tetap sama. Tim pustaka menentukan penekanan saat merancang interaksi. Pengembang aplikasi tidak perlu menambahkan pengaturan khusus.
 
 ## Enam benang
+
+Blessing UI berangkat dari enam benang yang kami temukan dalam _Saenai Heroine no Sodatekata_ (_Saekano_). Masing-masing hadir dalam kehidupan beberapa tokoh. Keenamnya berlaku untuk semua tema dan palet warna. [Cerita](/id/design/story) menelusuri asalnya. [Merek](/id/design/brand) menunjukkan wujud visualnya.
 
 ### 1. Seni dan cinta
 
@@ -31,20 +59,6 @@ Pengalaman pahit saat orang lain melihat diri kita mengajari kita apa yang perlu
 ### 6. Perbandingan dan harga diri
 
 Bakat orang lain bisa membuka mata kita terhadap berbagai kemungkinan sekaligus membuat kita bertanya apa yang masih bisa kita sumbangkan. Kita bisa iri pada orang yang ingin kita jadikan guru. Kadang kita menemukan kemampuan kita sendiri saat membantu orang itu melangkah lebih jauh.
-
-## Cara kami merancang interaksi
-
-Seorang penulis menyimpan draf. Balasannya kepada editor gagal terkirim. Apa yang harus ia ketahui sebelum mencoba lagi?
-
-Blessing UI memiliki satu bahasa desain. Untuk setiap komponen, blok, dan contoh dokumentasi, kami mengajukan tiga pertanyaan.
-
-- **Manuscript** menanyakan apa yang perlu dipahami pengguna. Drafnya sudah aman.
-- **Threshold** menanyakan apa yang bisa diputuskan pengguna. “Kirim ulang balasan” hanya mengirim balasan.
-- **Exchange** menanyakan tanggapan apa yang dibutuhkan pengguna. Penulis perlu tahu apakah editor sudah menerima keputusannya.
-
-Tujuan interaksi menentukan prinsip yang diutamakan. Threshold memimpin saat dialog meminta izin. Exchange memimpin saat dialog melaporkan kegagalan. Manuscript menjaga agar karya tetap terlihat sepanjang proses.
-
-Kami mengajukan pertanyaan yang sama untuk Continuity, Composition, Dialogue, dan Narration. Setiap [Expression](./brand) bisa menyajikan momen itu dengan cara berbeda. Pilihan dan akibatnya tetap sama. Tim pustaka menentukan penekanan saat merancang interaksi. Pengembang aplikasi tidak perlu menambahkan pengaturan khusus.
 
 ## Aturan
 
@@ -92,20 +106,11 @@ Tombol utama menonjol lewat bobotnya (penuh lawan garis tepi), bukan lewat warna
 
 ## Bentuk, suasana, dan cahaya {#shape}
 
-Kartu dan panel memakai sudut lembut (`--bless-radius: 14px`) dengan elevasi `surface` tanpa garis tepi ("Cahaya, bukan garis"). Tombol, switch, chip, dan lencana sapuan lembut berbentuk pil bulat tanpa miring (`--bless-radius-pill`), dan isian adalah garis bawah naskah datar `0px` ("Menulis di halaman"). Kemiringan −10° (`--bless-lean`) khusus untuk label aplikasi persegi, eyecatch, dan pelat nama `BlessNovelBox`. Tiga suasana—**Daylight** porselen hangat, **Senja** keemasan, dan **Night** kobalt berbintang—mengatur kertas dan cahaya, dipadukan dengan tiga suara tipografi (sans UI, `--bless-font-serif`, dan monospace tabular) sementara enam palet memberi warna aksen. Bentuk tetes ada di [logo](./brand#mark). [Konvensi](../guide/conventions#shape) menunjukkan tokennya dalam praktik.
+Kartu dan panel memakai sudut lembut (`--bless-radius: 14px`) dengan elevasi `surface` tanpa garis tepi ("Cahaya, bukan garis"). Tombol, switch, chip, dan lencana sapuan lembut berbentuk pil bulat tanpa miring (`--bless-radius-pill`), dan isian adalah garis bawah naskah datar `0px` ("Menulis di halaman"). Kemiringan −10° (`--bless-lean`) khusus untuk label aplikasi persegi, eyecatch, dan pelat nama `BlessNovelBox`. Tiga suasana—**Daylight** porselen hangat, **Senja** keemasan, dan **Night** kobalt berbintang—mengatur kertas dan cahaya, dipadukan dengan tiga suara tipografi (sans UI, `--bless-font-serif`, dan monospace tabular) sementara enam palet memberi warna aksen. Bentuk tetes ada di [logo](./brand#mark). [Konvensi](/id/guide/conventions#shape) menunjukkan tokennya dalam praktik.
 
 ## Gerak {#motion}
 
-Gerak mengikuti serinya dalam tiga lapis. Sebagian besar adegan seri ini tenang, jadi lapis dasar adalah naik yang lembut saat sebuah bagian muncul. Gim dalam cerita berbicara lewat kotak teks, jadi bagian yang berbicara kepada orang (dialog, toast, tooltip) datang dengan hentakan, seperti kotak teks. Adegan komedi adalah jeda singkat, jadi lapis flair (meletup, bergoyang) hanya menyala dengan `data-flair`. Kepedulian di atas tontonan menetapkan batasnya. Gerak tenang hanya memudar, dan gerakan dikurangi di sistem mematikan semua gerak. [Panduan gerak](../guide/motion) menunjukkan token dan kelasnya.
-
-## Isi lain volume ini
-
-<ChapterCards :items="[
-  { title: 'Merek', text: 'Logo, wordmark, dan unsur yang dipakai setiap bagian.', link: '/id/design/brand' },
-  { title: 'Cerita', text: 'Dari mana tampilan ini berasal, dan apa yang kami tambahkan.', link: '/id/design/story' },
-  { title: 'Jenis situs', text: '18 jenis situs, dan bagian yang melayani tiap jenis.', link: '/id/design/site-types' },
-  { title: 'Kredit', text: 'Sumber, standar, dan alat yang kami pakai.', link: '/id/design/credits' },
-]" />
+Gerak mengikuti serinya dalam tiga lapis. Sebagian besar adegan seri ini tenang, jadi lapis dasar adalah naik yang lembut saat sebuah bagian muncul. Gim dalam cerita berbicara lewat kotak teks, jadi bagian yang berbicara kepada orang (dialog, toast, tooltip) datang dengan hentakan, seperti kotak teks. Adegan komedi adalah jeda singkat, jadi lapis flair (meletup, bergoyang) hanya menyala dengan `data-flair`. Kepedulian di atas tontonan menetapkan batasnya. Gerak tenang hanya memudar, dan gerakan dikurangi di sistem mematikan semua gerak. [Panduan gerak](/id/guide/motion) menunjukkan token dan kelasnya.
 
 <script setup>
 import DesignRules from "../../demos/DesignRules.svelte?island";

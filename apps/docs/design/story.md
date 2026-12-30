@@ -44,6 +44,8 @@ That person deserves the same care. They can close the app knowing who acts next
 
 Anime still shapes how we frame a moment and where we pause. Light novels gave our documentation its chapters. The [brand](./brand) shows how we carry those influences into a working interface. The [credits](./credits#the-look) trace the visual references.
 
+Try both outcomes. [Mark a chapter as read](/components/button) and undo it. Then [send a week for approval](/blocks/timesheet). The week locks while Bayu reviews it.
+
 ## What we made
 
 We created our own mark, components, styles, and examples. The original site’s assets and source code stay with their owners.
