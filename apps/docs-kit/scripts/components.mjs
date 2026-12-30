@@ -4,8 +4,19 @@ import { resolve } from "node:path";
 import { groups } from "../../docs/.vitepress/components.ts";
 
 const docs = resolve(import.meta.dirname, "../../docs");
+const groupLabels = {
+  Primitives: "Komponen dasar",
+  Forms: "Formulir",
+  "Layout & navigation": "Tata letak dan navigasi",
+  Overlays: "Lapisan dan dialog",
+  Conversation: "Percakapan",
+  Chart: "Grafik",
+  Mobile: "Seluler",
+  Media: "Media",
+};
 export const sections = groups.map(({ title, items }) => ({
   title,
+  label: groupLabels[title],
   items: items.toSorted((a, b) => a.name.localeCompare(b.name)),
 }));
 const entries = sections.flatMap((group) => group.items);
@@ -17,7 +28,15 @@ for (const item of entries) {
 // Prefer a dedicated page over a shared reference.
 for (const item of entries) exportsByName.set(item.name, item);
 export const exportCount = exportsByName.size;
-export const translated = entries.filter(({ slug }) => existsSync(resolve(docs, "id/components", slug + ".md")));
+// The opening task also describes the guide in the catalog.
+const tasks = new Map();
+for (const { slug } of entries) {
+  const file = resolve(docs, "id/components", slug + ".md");
+  if (!existsSync(file)) continue;
+  const task = readFileSync(file, "utf8").match(/^# .+\n\n(.+)$/m)?.[1];
+  if (!task) throw new Error("Missing Indonesian task for " + slug);
+  tasks.set(slug, task.replaceAll("**", "").replace(/\.$/, ""));
+}
 const catalogScript = readFileSync(resolve(import.meta.dirname, "filter-catalog.js"), "utf8");
 const blocks = JSON.parse(readFileSync(resolve(docs, ".vitepress/blocks.json"), "utf8"));
 const groupNames = {
@@ -58,7 +77,7 @@ export function blockMeta(folder) {
 
 export function componentLink(name, id = false) {
   const item = exportsByName.get(name);
-  const prefix = id && translated.includes(item) ? "/id" : "";
+  const prefix = id && tasks.has(item?.slug) ? "/id" : "";
   return item ? `<a href="${prefix}/components/${item.slug}">${name}</a>` : escapeText(name);
 }
 
@@ -82,15 +101,17 @@ export function componentGuide(body, slug, id) {
 }
 
 export function componentCatalog(id) {
-  const groups = sections.map(({ title, items }) => {
+  const groups = sections.map(({ title, label, items }) => {
     const cards = items.map((item) => {
-      const local = id && translated.includes(item);
+      const local = id && tasks.has(item?.slug);
       const name = item.name.slice(5);
       const aliases = (item.also ?? []).filter((alias) => exportsByName.get(alias) === item);
-      const text = local ? localTasks[item.slug] ?? item.text : item.text;
-      return `<a href="${local ? "/id" : ""}/components/${item.slug}" lang="${local ? "id" : "en"}" data-exports="${[item.name, ...aliases].join(" ")}"><strong>${name}</strong><span>${escapeText(text)}</span></a>`;
+      const task = tasks.get(item.slug);
+      const text = local ? task : item.text;
+      const alternate = task ? (id ? item.text : task) : "";
+      return `<a href="${local ? "/id" : ""}/components/${item.slug}" lang="${local ? "id" : "en"}" data-exports="${[item.name, ...aliases].join(" ")}" data-task="${escapeText(alternate)}"><strong>${name}</strong><span>${escapeText(text)}</span></a>`;
     });
-    return catalogSection(title, cards);
+    return catalogSection(title, cards, id ? label : title, id);
   });
   return catalogForm(sections.map(({ title }) => title), groups, id);
 }
@@ -137,7 +158,7 @@ function catalogForm(titles, groups, id, blockCount) {
   const all = id ? "Semua grup" : "All groups";
   const reset = id ? "Atur ulang" : "Reset";
   const options = titles.map((title) => {
-    const label = id && blockCount ? groupNames[title] : title;
+    const label = id ? (blockCount ? groupNames : groupLabels)[title] : title;
     return `<option value="${escapeText(title)}">${escapeText(label)}</option>`;
   }).join("");
   const count = blockCount
@@ -173,11 +194,6 @@ function blockLinks(item, id) {
   const rest = links.length ? `<details><summary>${more}</summary><div>${links.join("")}</div></details>` : "";
   return `<div class="related-blocks"><strong>${label}</strong>${first.join("")}${rest}</div>`;
 }
-
-const localTasks = {
-  button: "Tandai bab sebagai sudah dibaca lalu urungkan",
-  excerpt: "Perluas kutipan atau buka mode baca",
-};
 
 function escapeText(value) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");

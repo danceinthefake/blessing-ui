@@ -41,7 +41,13 @@ async function main() {
   }
   await closeIslands();
   if (diff) throw new Error(diff + " pages differ");
-  writeFileSync(resolve(kit, "static/search.json"), JSON.stringify(searchEntries()));
+  // Readers only need one language. Keep the search download independent
+  // of the size of the other edition.
+  const index = searchEntries();
+  for (const id of [false, true]) {
+    const entries = index.filter(({ url }) => url.startsWith("/id/") === id);
+    writeFileSync(resolve(kit, id ? "static/search-id.json" : "static/search.json"), JSON.stringify(entries));
+  }
   console.log("PAGES_DONE " + pages.length);
 }
 

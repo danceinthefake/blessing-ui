@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import { catalogEntries, searchEntries } from "./prove-pages.mjs";
+import { catalogEntries } from "./prove-pages.mjs";
 
 const kit = resolve(import.meta.dirname, "..");
 const pub = resolve(kit, "../docs/public");
@@ -27,7 +27,6 @@ const pages = catalogEntries();
 writeRedirects(pages);
 mkdirSync(resolve(kit, "src/lib"), { recursive: true });
 writeFileSync(resolve(kit, "src/lib/catalog.json"), JSON.stringify(pages));
-writeFileSync(join(stat, "search.json"), JSON.stringify(searchEntries()));
 writeBlockSources();
 console.log("pages", pages.length);
 

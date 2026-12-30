@@ -78,3 +78,18 @@ The catalog, Button and Excerpt flows passed in both languages in Chromium, Fire
 The Chromium sweep passed on 588 pages and all 51 interaction flows passed. The axe suite reported zero serious or critical violations across its checks on 537 routes in Daylight and Night. The reduced-motion check passed on 442 component pages.
 
 These are automated checks with simulated touch and keyboard input. No participant, physical phone or assistive technology session took place. Ask readers to find who signs off next, return to their search, then predict what happens to a passage after closing the reader. Keep their answers in private research storage.
+
+## M17–M22 · Find the next component in Bahasa Indonesia
+
+A reader marks a chapter as read, then looks for a way to undo the change. Another reader searches for “persetujuan” to see who reviews a timesheet. Both need to keep their language as they move between a task, its code and a working screen.
+
+| Moment | Lead and reason | Supporting roles |
+| --- | --- | --- |
+| 17 · Find a task | Threshold lets readers enter by Indonesian task or export name. | Manuscript keeps group labels familiar. Exchange restores the same query and group across languages. |
+| 18 · Enter a value | Exchange makes the effect of each choice explicit. | Threshold names the first input. Manuscript places the relevant property beside the example. |
+| 19 · Move between views | Threshold names the way in and out. | Manuscript keeps the current section visible. Exchange explains where focus or selection goes. |
+| 20 · Interpret a result | Manuscript pairs a quantity with the question it answers. | Threshold identifies the comparison. Exchange distinguishes a displayed result from a saved change. |
+| 21 · Follow a conversation or passage | Manuscript keeps the person, message or media position in view. | Threshold gives the reader a starting point. Exchange identifies the result of the interaction. |
+| 22 · Verify the journey | Exchange checks what the reader reaches after switching languages or going back. | Threshold checks keyboard and touch access. Manuscript checks the same examples, imports and API in both languages. |
+
+Keep the two existing lessons. Each new guide must have its own Indonesian task and usage notes. Share the runnable example and displayed source with English. Keep the API names, group URL values and saved preferences stable. Verify with the docs build, browser journeys, accessibility and motion sweeps, and the packed consumer check.

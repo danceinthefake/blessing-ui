@@ -213,7 +213,7 @@ function markActive() {
 
 async function openSearch() {
   if (!searchBox) {
-    const pages = await fetch("/search.json").then((response) => response.json());
+    const pages = await fetch(document.documentElement.lang === "id" ? "/search-id.json" : "/search.json").then((response) => response.json());
     searchBox = document.createElement("div");
     searchBox.className = "kit-search";
     searchBox.style.cssText = "position:fixed;z-index:100;inset:0;display:none";

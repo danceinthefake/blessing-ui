@@ -2,7 +2,7 @@
 // all the cards on a filtered visit. Without JS every link stays readable.
 (function filterCatalog(root) {
   const blocks = root.closest(".blocks-docs");
-  const languageLinks = blocks ? document.querySelectorAll("[data-language-link]") : [];
+  const languageLinks = document.querySelectorAll("[data-language-link]");
   const id = document.documentElement.lang === "id";
   const form = root.querySelector("form");
   const { q, group } = form.elements;
@@ -12,7 +12,7 @@
     section,
     items: Array.from(section.querySelectorAll("a"), (link) => ({
       link,
-      index: normalize(link.dataset.exports + " " + link.textContent),
+      index: normalize([link.dataset.exports, link.dataset.task, link.textContent].join(" ")),
     })),
   }));
   restore();

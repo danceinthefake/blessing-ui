@@ -160,9 +160,9 @@ async function catalog(page, url, id) {
   await ready(page);
   assert.equal(await q.inputValue(), "signs off next");
   await q.fill("BlessField");
-  await group.selectOption({ label: "Forms" });
+  await group.selectOption({ label: id ? "Formulir" : "Forms" });
   assert.ok(await index.locator('a[href="/components/form"]').isVisible());
-  await group.selectOption({ label: "Primitives" });
+  await group.selectOption({ label: id ? "Komponen dasar" : "Primitives" });
   assert.equal(await matches.count(), 0);
   assert.match(
     await index.getByRole("status").innerText(),

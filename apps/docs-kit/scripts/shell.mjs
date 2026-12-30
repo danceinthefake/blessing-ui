@@ -2,7 +2,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
-import { blockGroups, sections, translated } from "./components.mjs";
+import { blockGroups, sections } from "./components.mjs";
 import { renderIsland } from "./islands-ssr.mjs";
 
 const docs = resolve(import.meta.dirname, "../../docs");
@@ -135,13 +135,14 @@ function esc(value) {
     .replaceAll('"', "&quot;");
 }
 
-function componentSidebar() {
+function componentSidebar(id) {
+  const root = id ? "/id/components/" : "/components/";
   return [
-    { text: "Components", items: [{ text: "Overview", link: "/components/" }] },
+    { text: id ? "Komponen" : "Components", items: [{ text: id ? "Semua komponen" : "Overview", link: root }] },
     ...sections.map((group) => ({
-      text: group.title,
+      text: id ? group.label : group.title,
       items: group.items
-        .map((entry) => ({ text: entry.name.replace(/^Bless/, ""), link: `/components/${entry.slug}` })),
+        .map((entry) => ({ text: entry.name.replace(/^Bless/, ""), link: root + entry.slug })),
     })),
   ];
 }
@@ -165,13 +166,8 @@ export function sidebarGroups(path) {
   const page = norm(path);
   if (page.startsWith("/id/guide")) return guideId;
   if (page.startsWith("/id/design")) return designId;
-  if (page.startsWith("/id/components")) {
-    return [{ text: "Komponen", items: [
-      { text: "Semua komponen", link: "/id/components/" },
-      ...translated.map((item) => ({ text: item.name.slice(5), link: "/id/components/" + item.slug })),
-    ] }];
-  }
-  if (page.startsWith("/components")) return componentSidebar();
+  if (page.startsWith("/id/components")) return componentSidebar(true);
+  if (page.startsWith("/components")) return componentSidebar(false);
   if (page.startsWith("/id/blocks")) return blockSidebar(true);
   if (page.startsWith("/blocks")) return blockSidebar(false);
   if (page.startsWith("/design")) return designEn;
@@ -194,7 +190,7 @@ function groupHtml(group, page) {
 function visibleGroups(path) {
   const page = norm(path);
   return sidebarGroups(path)
-    .filter((group, i) => !/^\/(components|(?:id\/)?blocks)(\/|$)/.test(page) || i === 0 ||
+    .filter((group, i) => !/^\/(?:id\/)?(components|blocks)(\/|$)/.test(page) || i === 0 ||
       group.items.some((item) => norm(item.link) === page));
 }
 
@@ -421,7 +417,7 @@ function stripText(path) {
   const section = parts[1];
   const slug = parts[2] ?? "";
   if (section === "components") {
-    const order = componentOrder();
+    const order = componentOrder(isId(path));
     const index = order.findIndex((entry) => entry.slug === slug);
     if (index < 0) return "";
     return `Volume 02 · ${order[index].group} · ${String(index + 1).padStart(3, "0")}`;
@@ -436,8 +432,8 @@ function stripText(path) {
   return "";
 }
 
-function componentOrder() {
+function componentOrder(id) {
   return sections.flatMap((group) =>
-    group.items.map((entry) => ({ slug: entry.slug, group: group.title })),
+    group.items.map((entry) => ({ slug: entry.slug, group: id ? group.label : group.title })),
   );
 }

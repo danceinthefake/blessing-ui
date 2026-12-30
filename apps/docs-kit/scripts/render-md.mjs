@@ -129,7 +129,7 @@ function cell(type) {
 function propsTable(name, lang) {
   const row = meta[name];
   if (!row) return `<p>No metadata for <code>${esc(name)}</code> — run <code>pnpm docs:meta</code>.</p>`;
-  const descriptions = {
+  const descriptions = name === "BlessExcerpt" ? {
     title: "Judul kutipan",
     subtitle: "Keterangan di bawah judul",
     code: "Kode di judul mode baca",
@@ -140,10 +140,11 @@ function propsTable(name, lang) {
     readerSize: "Lebar dialog mode baca",
     readerTitle: "Judul dialog mode baca",
     alwaysControls: "Tampilkan tombol sebelum tinggi teks diukur",
+  } : name === "BlessButton" ? {
     href: "Menampilkan <a> jika diisi",
     block: "Memenuhi lebar wadah",
     icon: "Hanya ikon dengan jarak yang sama di setiap sisi",
-  };
+  } : {};
   const parts = [`<div class="props-table">`];
   const table = (title, headers, rows) => {
     if (!rows.length) return;
