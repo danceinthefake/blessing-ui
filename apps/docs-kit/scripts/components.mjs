@@ -18,10 +18,27 @@ for (const item of entries) {
 for (const item of entries) exportsByName.set(item.name, item);
 export const exportCount = exportsByName.size;
 export const translated = entries.filter(({ slug }) => existsSync(resolve(docs, "id/components", slug + ".md")));
+const catalogScript = readFileSync(resolve(import.meta.dirname, "filter-catalog.js"), "utf8");
 const blocks = JSON.parse(readFileSync(resolve(docs, ".vitepress/blocks.json"), "utf8"));
+const groupNames = {
+  "Official site": "Situs resmi",
+  "Accounts and admin": "Akun dan administrasi",
+  "People and messages": "Orang dan pesan",
+  Work: "Pekerjaan",
+  Money: "Keuangan",
+  Everyday: "Keseharian",
+  "Site frame": "Kerangka situs",
+  Shop: "Toko",
+  Marketing: "Pemasaran",
+};
 const examples = new Map();
 for (const block of blocks) {
   const { components } = blockMeta(resolve(docs, "blocks", block.slug));
+  block.en = blockPage(block.slug, "/blocks/");
+  block.id = blockPage(block.slug, "/id/blocks/");
+  // The filter also reads the visible title and task. Add only the other language.
+  block.en.keywords = [block.slug, block.id.title, block.id.task, ...components].join(" ");
+  block.id.keywords = [block.slug, block.en.title, block.en.task, ...components].join(" ");
   for (const name of components) {
     const item = exportsByName.get(name);
     if (!item) continue;
@@ -39,9 +56,10 @@ export function blockMeta(folder) {
   };
 }
 
-export function componentLink(name) {
+export function componentLink(name, id = false) {
   const item = exportsByName.get(name);
-  return item ? `<a href="/components/${item.slug}">${name}</a>` : escapeText(name);
+  const prefix = id && translated.includes(item) ? "/id" : "";
+  return item ? `<a href="${prefix}/components/${item.slug}">${name}</a>` : escapeText(name);
 }
 
 export function componentGuide(body, slug, id) {
@@ -77,36 +95,55 @@ export function componentCatalog(id) {
   return catalogForm(sections.map(({ title }) => title), groups, id);
 }
 
-export function blockCatalog() {
-  const titles = [...new Set(blocks.map((block) => block.group))];
-  const groups = titles.map((title) => {
-    const items = blocks.filter((block) => block.group === title);
-    const cards = items.map(({ slug, title }) => {
-      const page = readFileSync(resolve(docs, "blocks", slug + ".md"), "utf8");
-      const task = page.match(/<p class="bless-lead">([^<]+)<\/p>/)?.[1];
-      if (!task) throw new Error("Missing task for " + slug);
-      const { components } = blockMeta(resolve(docs, "blocks", slug));
-      return `<a href="/blocks/${slug}" data-exports="${components.join(" ")}">
-        <img alt="" loading="lazy" class="light-only" src="/preview-${slug}.png">
-        <img alt="" loading="lazy" class="dark-only" src="/preview-${slug}-dark.png">
-        <strong>${escapeText(title)}</strong><span>${escapeText(task)}</span></a>`;
-    });
-    return catalogSection(title, cards);
-  });
-  return catalogForm(titles, groups, false, blocks.length);
+export function blockGroups(id) {
+  // Group values stay stable in shared URLs, even when their labels change.
+  return [...new Set(blocks.map((block) => block.group))].map((group) => ({
+    group,
+    label: id ? groupNames[group] : group,
+    items: blocks.filter((block) => block.group === group).map((block) => ({
+      ...block[id ? "id" : "en"], slug: block.slug,
+    })),
+  }));
 }
 
-function catalogSection(title, cards) {
-  return `<section data-group="${escapeText(title)}"><h2 lang="en">${escapeText(title)}</h2><div class="cards">${cards.join("")}</div></section>`;
+export function blockCatalog(id) {
+  const sections = blockGroups(id);
+  const groups = sections.map(({ group, label, items }) => {
+    const cards = items.map(({ slug, title, task, link, keywords }) =>
+      `<a href="${link}" data-exports="${escapeText(keywords)}">
+        <img alt="" loading="lazy" class="light-only" src="/preview-${slug}.png">
+        <img alt="" loading="lazy" class="dark-only" src="/preview-${slug}-dark.png">
+        <strong>${escapeText(title)}</strong><span>${escapeText(task)}</span></a>`);
+    return catalogSection(group, cards, label, id);
+  });
+  return catalogForm(sections.map(({ group }) => group), groups, id, blocks.length);
+}
+
+function blockPage(slug, root) {
+  const link = root + slug;
+  const page = readFileSync(resolve(docs, "." + link + ".md"), "utf8");
+  const title = page.match(/^# (.+)$/m)?.[1];
+  const task = page.match(/<p class="bless-lead">([^<]+)<\/p>/)?.[1];
+  if (!title || !task) throw new Error("Missing title or task for " + link);
+  return { link, title, task };
+}
+
+function catalogSection(title, cards, label = title, id = false) {
+  return `<section data-group="${escapeText(title)}"><h2 lang="${id ? "id" : "en"}">${escapeText(label)}</h2><div class="cards">${cards.join("")}</div></section>`;
 }
 
 function catalogForm(titles, groups, id, blockCount) {
   const label = id ? "Nama atau tugas" : "Name or task";
   const all = id ? "Semua grup" : "All groups";
   const reset = id ? "Atur ulang" : "Reset";
-  const options = titles.map((title) => `<option>${escapeText(title)}</option>`).join("");
-  const count = blockCount ? `${blockCount} blocks` : id ? `${entries.length} halaman` : `${entries.length} pages`;
-  const placeholder = blockCount ? "Timesheet, booking…" : "Button, ApprovalFlow…";
+  const options = titles.map((title) => {
+    const label = id && blockCount ? groupNames[title] : title;
+    return `<option value="${escapeText(title)}">${escapeText(label)}</option>`;
+  }).join("");
+  const count = blockCount
+    ? `${blockCount} ${id ? "blok" : "blocks"}`
+    : `${entries.length} ${id ? "halaman" : "pages"}`;
+  const placeholder = blockCount ? (id ? "Lembar waktu, pemesanan…" : "Timesheet, booking…") : "Button, ApprovalFlow…";
   return `<div class="component-index">
 <form role="search">
 <label>${label}<input name="q" type="search" autocomplete="off" placeholder="${placeholder}" /></label>
@@ -115,6 +152,9 @@ function catalogForm(titles, groups, id, blockCount) {
 </form>
 <p role="status">${count}</p>
 ${groups.join("")}
+
+<script>${catalogScript}</script>
+
 </div>`;
 }
 
@@ -125,8 +165,9 @@ function blockLinks(item, id) {
   const priority = ["timesheet", "article", "booking", "states"];
   const rank = ({ slug }) => priority.includes(slug) ? priority.indexOf(slug) : priority.length;
   const links = blocks.sort((a, b) => rank(a) - rank(b))
-    .map((block) => `<a href="/blocks/${block.slug}" lang="en">${escapeText(block.title)}</a>`);
-  const label = id ? "Contoh dalam blok (Inggris)" : "Used in";
+    .map((block) => id ? block.id : block.en)
+    .map(({ link, title }) => `<a href="${link}">${escapeText(title)}</a>`);
+  const label = id ? "Contoh dalam blok" : "Used in";
   const first = links.splice(0, links.length > 4 ? 1 : links.length);
   const more = id ? `${links.length} blok lainnya` : `${links.length} more blocks`;
   const rest = links.length ? `<details><summary>${more}</summary><div>${links.join("")}</div></details>` : "";

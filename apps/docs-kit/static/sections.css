@@ -204,6 +204,12 @@
   border-radius: 50%;
 }
 
+/* Keep the reset button on its own row while the Indonesian labels load. */
+@media (max-width: 360px) {
+  .blocks-docs .component-index label {
+    flex-basis: 100%;
+  }
+}
 .blocks-docs .cards img {
   width: 100%;
   aspect-ratio: 8 / 5;

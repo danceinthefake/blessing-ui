@@ -252,12 +252,12 @@ function createMarkdown() {
     tokens[idx].meta = id;
     return `<${tokens[idx].tag} id="${id}" tabindex="-1">`;
   };
-  md.renderer.rules.heading_close = (tokens, idx) => {
+  md.renderer.rules.heading_close = (tokens, idx, options, env) => {
     const open = tokens[idx - 2];
     const id = open?.meta || "";
     const inline = tokens[idx - 1];
     const label = esc(inline?.content || "");
-    return ` <a class="header-anchor" href="#${id}" aria-label="Permalink to &quot;${label}&quot;">${zwsp}</a></${tokens[idx].tag}>`;
+    return ` <a class="header-anchor" href="#${id}" aria-label="${env.language === "id" ? "Tautan ke" : "Permalink to"} &quot;${label}&quot;">${zwsp}</a></${tokens[idx].tag}>`;
   };
   const box = (klass, title) => {
     md.use(container, klass, {
@@ -337,36 +337,39 @@ async function islandBox(file, props = {}) {
 }
 
 function blockHtml(spec) {
+  const { id } = spec;
+  const title = id ? `Pratinjau ${spec.title}` : `${spec.title} preview`;
+  const note = id && !spec.frame.startsWith("/id/") ? "<p>Pratinjau berbahasa Inggris.</p>" : "";
   const names = Object.keys(spec.files).sort((a, b) =>
     a === "index.svelte" ? -1 : b === "index.svelte" ? 1 : a.localeCompare(b),
   );
   const width = spec.fullPage
-    ? `<a href="${esc(spec.fullPage)}" class="block__open">Open full page</a>`
-    : `<div class="block__seg" role="group" aria-label="Preview width">
+    ? `<a href="${esc(spec.fullPage)}" class="block__open">${id ? "Buka halaman penuh" : "Open full page"}</a>`
+    : `<div class="block__seg" role="group" aria-label="${id ? "Lebar pratinjau" : "Preview width"}">
         <button type="button" data-width="desktop" aria-pressed="true">Desktop</button>
-        <button type="button" data-width="phone" aria-pressed="false">Phone</button>
+        <button type="button" data-width="phone" aria-pressed="false">${id ? "Ponsel" : "Phone"}</button>
       </div>`;
   const height = Number.parseInt(spec.height, 10) || 0;
   const preview = spec.fullPage ? "" : `<div class="block__preview--desktop block__preview">
-    <iframe src="${esc(spec.frame)}" class="block__frame" style="height:${height}px;" title="${esc(spec.title)} preview"></iframe>
+    <iframe src="${esc(spec.frame)}" class="block__frame" style="height:${height}px;" title="${esc(title)}"></iframe>
   </div>`;
   const options = names.map((name) => `<option>${esc(name)}</option>`).join("");
   const used = spec.components.length
-    ? `<div class="block__used"><strong>Components</strong>${spec.components.map(componentLink).join(" ")}</div>`
+    ? `<div class="block__used"><strong>${id ? "Komponen" : "Components"}</strong>${spec.components.map((name) => componentLink(name, id)).join(" ")}</div>`
     : "";
-  return `<div class="block-links"><a href="/blocks/">All blocks</a><a href="#into-your-app">Into your app</a></div>
-  <div class="block" data-source="/block-src/${esc(spec.slug)}.json">
+  return `<div class="block-links"><a href="${id ? "/id" : ""}/blocks/">${id ? "Semua blok" : "All blocks"}</a><a href="#into-your-app">${id ? "Pakai di aplikasi" : "Into your app"}</a></div>
+  ${note}<div class="block" data-source="/block-src/${esc(spec.slug)}.json">
     <div class="block__bar">${width}
-      <button type="button" class="block__toggle" aria-controls="block-source" aria-expanded="false">Show code</button>
+      <button type="button" class="block__toggle" aria-controls="block-source" aria-expanded="false">${id ? "Lihat kode" : "Show code"}</button>
     </div>
     <div class="block__code" hidden id="block-source">
       <div class="block__tabs">
-        <label>File<select>${options}</select></label>
-        <button type="button" data-copy="file">Copy file</button>
-        <button type="button" data-copy="all">Copy all</button>
+        <label>${id ? "Berkas" : "File"}<select>${options}</select></label>
+        <button type="button" data-copy="file">${id ? "Salin berkas" : "Copy file"}</button>
+        <button type="button" data-copy="all">${id ? "Salin semua" : "Copy all"}</button>
       </div>
       <div role="status"></div>
-      <textarea hidden readonly aria-label="Copy source manually"></textarea>
+      <textarea hidden readonly aria-label="${id ? "Salin kode secara manual" : "Copy source manually"}"></textarea>
       <pre class="block__src" tabindex="0"><code>${esc(spec.files[names[0]])}</code></pre>
     </div>
     ${preview}
@@ -407,8 +410,8 @@ export async function renderFile(file) {
       ? body.replace("<ComponentCatalog />", () => componentCatalog(language === "id"))
       : componentGuide(body, slug, language === "id");
   }
-  if (rel === "blocks/index.md") {
-    body = body.replace("<BlockCatalog />", blockCatalog());
+  if (rel === "blocks/index.md" || rel === "id/blocks/index.md") {
+    body = body.replace("<BlockCatalog />", () => blockCatalog(language === "id"));
   }
   const article = /^(?:id\/)?(guide|design|blocks)\/(.+)\.md$/.exec(rel);
   const reading = article && !/^layout: page$/m.test(raw);
@@ -432,10 +435,11 @@ export async function renderFile(file) {
   const loose = [];
   const pages = [];
   const dir = dirname(file);
-  const blockFolder = resolve(dir, basename(file, ".md"));
+  const blockFolder = resolve(docs, "blocks", basename(file, ".md"));
   body = body.replace(/<BlockDemo\b([^>]*)\/>/g, (_, attrs) => {
     const slot = blocks.length;
     blocks.push({
+      id: language === "id",
       slug: basename(blockFolder),
       title: raw.match(/^# (.+)$/m)[1],
       // The initial code sample and clipboard must read the same release files.
@@ -458,9 +462,9 @@ export async function renderFile(file) {
       `<li><a href="${esc(link)}"><strong>${esc(title)}</strong><span>${esc(text)}</span></a></li>`);
     return `<ul class="chapter-links vp-raw">${links.join("")}</ul>`;
   });
-  body = body.replace(/<BlockFrame>\s*<([A-Z][A-Za-z0-9]*)\s*\/>\s*<\/BlockFrame>/g, (_, name) => {
+  body = body.replace(/<BlockFrame>\s*<([A-Z][A-Za-z0-9]*)(?: locale="(id|en)")?\s*\/>\s*<\/BlockFrame>/g, (_, name, locale) => {
     const slot = frames.length;
-    frames.push(name);
+    frames.push({ name, props: locale ? { locale } : {} });
     return `\n\n<div data-frame-slot="${slot}"></div>\n\n`;
   });
   body = body.replace(/^<([A-Z][A-Za-z0-9]*)\s*\/>\s*$/gm, (whole, name) => {
@@ -516,7 +520,7 @@ export async function renderFile(file) {
     includes.push(resolve(dir, spec));
     return `\n\n%%INCLUDE${slot}%%\n\n`;
   });
-  const env = { reading };
+  const env = { reading, language };
   let html = markdown.render(body, env);
   for (let i = 0; i < (env.fences?.length ?? 0); i++) {
     const item = env.fences[i];
@@ -540,7 +544,8 @@ export async function renderFile(file) {
     html = html.replace(`<div data-block-slot="${i}"></div>`, () => blockHtml(blocks[i]));
   }
   for (let i = 0; i < frames.length; i++) {
-    const frame = `<div class="block-frame">${await islandBox(resolve(dir, imports.get(frames[i])))}</div>`;
+    const { name, props } = frames[i];
+    const frame = `<div class="block-frame">${await islandBox(resolve(dir, imports.get(name)), props)}</div>`;
     html = html.replace(`<div data-frame-slot="${i}"></div>`, () => frame);
   }
   for (let i = 0; i < loose.length; i++) {

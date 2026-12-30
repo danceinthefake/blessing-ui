@@ -36,3 +36,25 @@ The [browser journey](../e2e/sections.mjs) passed in Chromium, Firefox and WebKi
 The [accessibility sweep](../e2e/axe.mjs) found no serious or critical violations across 587 pages in light and dark modes. It checks the instructions and live frames separately. The [reduced motion check](../e2e/motion.mjs) passed on 442 component pages. Browser automation leaves physical touch, assistive technology and reader comprehension for participant sessions.
 
 All 148 source files across the 48 blocks matched the published `blessing-ui@0.17.0` files. The [packed consumer](../e2e/consumer-svelte/check.mjs) measured 1,672 B JS and 4,427 B CSS for Button, and 404,898 B JS and 89,778 B CSS for the full catalog, all gzipped. The four existing limits held.
+
+## 16 · Adapt a block in Bahasa Indonesia
+
+A reader following a link from the Indonesian homepage should find a task, try the screen and copy the same files as a teammate using English. Belonging and voice keeps the documentation in the reader's language. Consumer becoming creator keeps each command and filename identical to the published package.
+
+| Moment | Lead and reason | Supporting decisions |
+| --- | --- | --- |
+| Find a screen | Threshold leads because the reader is choosing a task. | Manuscript names it in Indonesian and keeps the original block name searchable. Exchange preserves the search and group across a language change. |
+| Try the example | Manuscript keeps the expected outcome beside the working example. | Threshold identifies the preview language before entry. Exchange uses the block's own localized controls where available and keeps the return path in Indonesian. |
+| Adapt the source | Exchange names the file that loaded, stayed visible or needs manual copying. | Manuscript keeps the source and commands unchanged. Threshold offers a retry or a direct jump to installation. |
+
+### What changed for readers
+
+Before M16 the Indonesian homepage sent readers to the English catalog. Now the catalog and all 48 guides stay in Bahasa Indonesia. The States preview uses the published block's Indonesian locale. The other guides identify the English examples before readers open them.
+
+The first implementation briefly showed every block on reload. Restoring the filters as the catalog is parsed brought the measured layout shift during a Timesheet reload from 0.136 to 0 at 320 px and from 0.254 to 0 at 1366 px. With the site module delayed, the filtered catalog showed one result. With JavaScript off, all 48 links remained available.
+
+### Automated verification
+
+The [browser journey](../e2e/sections.mjs) passed in Chromium, Firefox and WebKit, including changing languages mid-search and recovering from a failed source request. All 49 Indonesian reading pages fit at 320, 360, 768, 959, 1024 and 1366 px with source panels expanded. The measured controls met the 44 px target. Timesheet and States inherited all four Expressions.
+
+The [accessibility sweep](../e2e/axe.mjs) found no serious or critical violations on 61 pages in light and dark modes. Contrast checks on the Indonesian catalog and Timesheet found no violations across six palettes and three moods. All 148 source files matched `blessing-ui@0.17.0` and the four packed consumer budgets held. Physical touch, assistive technology and reader comprehension still need participant testing.

@@ -28,39 +28,84 @@ export async function checkSections(browser, base) {
     await page.waitForURL("**/id/design/brand");
     await fits(page, ".reading > table");
 
-    await page.goto(base + "/blocks/");
+    await checkBlocks(page, base, true);
+    await checkBlocks(page, base, false);
+    await page.goto(base + "/id/blocks/states");
     await ready(page);
-    const search = page.locator(".component-index input");
-    await search.fill("approval flow");
-    await page.reload();
+    const preview = page.frameLocator(".block__frame");
+    await preview.getByRole("button", { name: "Muat ulang proyek" }).press("Enter");
+    await preview.getByText("Fields Chronicle").waitFor();
+    await page.goto(base + "/id/blocks/site");
+    await page.locator(".block__open").press("Enter");
+    await page.waitForURL("**/id/blocks/site-full");
     await ready(page);
-    assert.equal(await search.inputValue(), "approval flow");
-    await page.locator('.component-index a[href="/blocks/timesheet"]').press("Enter");
-    await page.waitForURL("**/blocks/timesheet");
-    await ready(page);
-    await checkSource(page);
-    await page.setViewportSize({ width: 1366, height: 840 });
-    const frame = page.locator(".block__frame");
-    const desktop = await frame.boundingBox();
-    await page.locator('[data-width="phone"]').press("Enter");
-    assert.ok((await frame.boundingBox()).width < desktop.width);
-    await page.locator('[data-width="desktop"]').press("Enter");
-    assert.equal((await frame.boundingBox()).width, desktop.width);
+    assert.equal(await page.locator(".site-docs-link a").getAttribute("href"), "/id/blocks/");
   } finally {
     await page.close();
   }
 }
 
-async function checkSource(page) {
+async function checkBlocks(page, base, id) {
+  const root = id ? "/id/blocks/" : "/blocks/";
+  const other = id ? "/blocks/" : "/id/blocks/";
+  const term = id ? "persetujuan" : "approval flow";
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(base + root);
+  await ready(page);
+  const catalog = page.locator(".component-index");
+  const search = catalog.locator("input");
+  const status = catalog.locator("[role=status]");
+  await search.fill("unmatched-term");
+  await status.getByText(id ? /Tidak ada hasil/ : /No matches/).waitFor();
+  await catalog.locator("button").tap();
+  assert.equal(await status.textContent(), id ? "48 blok" : "48 blocks");
+  await catalog.locator("select").selectOption("Work");
+  await search.fill(term);
+  const matches = await status.textContent();
+  // The filtered catalog must be ready even if the site module hasn't loaded.
+  await page.route("**/behavior.js", (route) => route.fulfill({ contentType: "text/javascript", body: "" }), { times: 1 });
+  await page.reload();
+  await ready(page);
+  assert.equal(await status.textContent(), matches);
+  assert.equal(await search.inputValue(), term);
+  assert.equal(await catalog.locator("select").inputValue(), "Work");
+  const link = page.locator("[data-language-link]").first();
+  const alternate = new URL(await link.getAttribute("href"), base);
+  assert.equal(alternate.pathname, other);
+  assert.equal(alternate.searchParams.get("q"), term);
+  assert.equal(alternate.searchParams.get("group"), "Work");
+  await page.goto(alternate.href);
+  await ready(page);
+  await catalog.locator(`a[href="${other}timesheet"]`).waitFor();
+  await page.goBack();
+  await ready(page);
+  await catalog.locator(`a[href="${root}timesheet"]`).press("Enter");
+  await page.waitForURL("**" + root + "timesheet");
+  await ready(page);
+  assert.equal(await link.getAttribute("href"), other + "timesheet");
+  assert.equal(await page.locator(".block-links a").first().getAttribute("href"), root);
+  await page.locator("h2#into-your-app").waitFor();
+  await checkSource(page, id);
+  await page.setViewportSize({ width: 1366, height: 840 });
+  const frame = page.locator(".block__frame");
+  const desktop = await frame.boundingBox();
+  await page.locator('[data-width="phone"]').press("Enter");
+  assert.ok((await frame.boundingBox()).width < desktop.width);
+  await page.locator('[data-width="desktop"]').press("Enter");
+  assert.equal((await frame.boundingBox()).width, desktop.width);
+}
+
+async function checkSource(page, id) {
   const toggle = page.locator(".block__toggle");
   await toggle.tap();
+  assert.equal(await toggle.textContent(), id ? "Tutup kode" : "Hide code");
   assert.equal(await toggle.getAttribute("aria-expanded"), "true");
   await targets(page, ".block__tabs button, .block__tabs select, .block-links a");
   const select = page.locator(".block__tabs select");
   const status = page.locator(".block__code [role=status]");
   await page.route("**/block-src/timesheet.json", (route) => route.abort(), { times: 1 });
   await select.selectOption("api.ts");
-  await status.getByText(/Could not load/).waitFor();
+  await status.getByText(id ? /Berkas gagal dimuat/ : /Could not load/).waitFor();
   assert.equal(await select.inputValue(), "index.svelte");
   await select.selectOption("api.ts");
   await status.getByText(/^api.ts$/).waitFor();
@@ -71,7 +116,7 @@ async function checkSource(page) {
   assert.equal(await fallback.inputValue(), await page.locator(".block__src code").textContent());
   assert.ok(await fallback.evaluate((el) => el === document.activeElement));
   await page.locator('[data-copy="all"]').press("Enter");
-  await status.getByText(/Copy all files manually/).waitFor();
+  await status.getByText(id ? /Salin semua berkas secara manual/ : /Copy all files manually/).waitFor();
   assert.match(await fallback.inputValue(), /useTimesheet\.svelte\.ts/);
 }
 
