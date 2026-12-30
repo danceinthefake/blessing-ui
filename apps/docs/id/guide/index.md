@@ -4,7 +4,7 @@ title: Panduan
 
 # Panduan
 
-Buat daftar bacaan mulai dari satu tombol. Coba di proyek Anda, lalu pilih tampilan dan responsnya.
+Mulai dengan tombol untuk menandai bab yang sudah dibaca. Lalu pilih tampilan dan responsnya.
 
 ## Mulai
 
@@ -21,7 +21,7 @@ Buat daftar bacaan mulai dari satu tombol. Coba di proyek Anda, lalu pilih tampi
   { title: 'Palet', text: 'Enam palet, satu atribut.', link: '/id/guide/palettes' },
   { title: 'Pembuat tema', text: 'Satu warna kelopak masuk, satu palet keluar.', link: '/id/guide/theme-maker' },
   { title: 'Mode gelap', text: 'Ikuti sistem atau pilih satu dari tiga suasana.', link: '/id/guide/dark-mode' },
-  { title: 'Gerak', text: 'Tiga lapis seperti di serinya, gerak tenang, dan gerak dikurangi.', link: '/id/guide/motion' },
+  { title: 'Gerak', text: 'Atur gerak dan ikuti pilihan pengguna untuk menguranginya.', link: '/id/guide/motion' },
 ]" />
 
 ## Huruf dan bahasa

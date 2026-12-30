@@ -1,6 +1,6 @@
 # Token
 
-Ubah kemiringan semua tombol dengan mengatur `--bless-lean` di `:root`. Untuk mencobanya pada satu bab, atur properti yang sama di elemen pembungkus bab. Nilai bawaan ada di `tokens.css`.
+Atur `--bless-lean` di `:root` untuk memiringkan semua tombol. Untuk satu bab, atur di elemen pembungkusnya. Nilai bawaan ada di `tokens.css`.
 
 ```css
 :root {

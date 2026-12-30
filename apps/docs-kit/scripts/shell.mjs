@@ -39,6 +39,11 @@ const guideEn = [
       { text: "Theme maker", link: "/guide/theme-maker" },
       { text: "Dark mode", link: "/guide/dark-mode" },
       { text: "Motion", link: "/guide/motion" },
+    ],
+  },
+  {
+    text: "Type and language",
+    items: [
       { text: "Fonts", link: "/guide/fonts" },
       { text: "Right-to-left", link: "/guide/rtl" },
       { text: "Translating", link: "/guide/translating" },
@@ -74,6 +79,11 @@ const guideId = [
       { text: "Pembuat tema", link: "/id/guide/theme-maker" },
       { text: "Mode gelap", link: "/id/guide/dark-mode" },
       { text: "Gerak", link: "/id/guide/motion" },
+    ],
+  },
+  {
+    text: "Huruf dan bahasa",
+    items: [
       { text: "Font", link: "/id/guide/fonts" },
       { text: "Kanan-ke-kiri", link: "/id/guide/rtl" },
       { text: "Menerjemahkan", link: "/id/guide/translating" },

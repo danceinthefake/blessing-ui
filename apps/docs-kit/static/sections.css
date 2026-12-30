@@ -6,7 +6,8 @@
 }
 .vp-doc .reading > :is(p, ol, ul, blockquote),
 .vp-doc .reading > :is(ol, ul) li {
-  max-width: 70ch;
+  /* Keep the measure stable while the webfont replaces the fallback. */
+  max-width: 43rem;
   line-height: 1.5;
 }
 .vp-doc .reading > :is(h2, h3) {
@@ -56,6 +57,17 @@
   background: var(--sheet);
   border-radius: 12px;
   box-shadow: none;
+}
+.reading .demo__title {
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.vp-doc .reading > div.install-code + div.install-code {
+  margin-block-start: 20px;
+}
+/* The rotated logo extends below its original box. */
+.reading .brand-dont figure img {
+  margin-block-end: 16px;
 }
 .reading .demo__preview--padded {
   padding: clamp(12px, 3vw, 24px);
@@ -130,7 +142,7 @@
   }
   .vp-doc .reading > table td {
     border: none;
-    padding: 6px 0;
+    padding: 8px 0;
   }
   .reading td::before {
     display: block;
@@ -155,7 +167,7 @@
   grid-template-columns: minmax(0, 1fr) 1rem;
   align-items: center;
   column-gap: 12px;
-  padding: 14px 4px;
+  padding: 12px 4px;
   text-decoration: none;
 }
 .chapter-links a::after {
@@ -188,7 +200,7 @@
   width: 44px;
   height: 44px;
   background-clip: content-box;
-  padding: 6px;
+  padding: 8px;
   border-radius: 50%;
 }
 
@@ -198,7 +210,7 @@
   object-fit: cover;
   object-position: top;
   border-radius: 8px;
-  margin-block-end: 6px;
+  margin-block-end: 4px;
 }
 .vp-doc .blocks-docs > .bless-lead {
   font: inherit;
@@ -233,6 +245,7 @@
   font: inherit;
   font-size: .875rem;
   color: var(--ink);
+  gap: 8px;
   padding: 8px;
 }
 .reading .block__bar {
@@ -310,5 +323,16 @@
   }
   .reading .block__seg {
     display: none;
+  }
+}
+
+/* Leave room for touch in the embedded lessons, including adjacent color choices. */
+@media (any-pointer: coarse) {
+  .reading :is(.demo__preview, .maker) :is(button, .bless-color__well, .bless-swatches__swatch, .bless-switch, .bless-checkbox) {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+  .reading :is(.demo__preview, .maker) :is(.bless-pagination__list, .bless-color) {
+    flex-wrap: wrap;
   }
 }

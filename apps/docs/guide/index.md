@@ -4,7 +4,7 @@ title: Guide
 
 # Guide
 
-Build a reading list, one button at a time. Try it in your project, then choose how it looks and responds.
+Start with a button that marks a chapter as read. Then choose how it looks and responds.
 
 ## Start
 
@@ -21,7 +21,7 @@ Build a reading list, one button at a time. Try it in your project, then choose 
   { title: 'Palettes', text: 'Six palettes, one attribute.', link: '/guide/palettes' },
   { title: 'Theme maker', text: 'One petal color in, a palette out.', link: '/guide/theme-maker' },
   { title: 'Dark mode', text: 'Follow the system or choose one of three moods.', link: '/guide/dark-mode' },
-  { title: 'Motion', text: 'Three layers like the show, calm motion, and reduced motion.', link: '/guide/motion' },
+  { title: 'Motion', text: 'Choose how much moves and respect reduced motion.', link: '/guide/motion' },
 ]" />
 
 ## Type and language

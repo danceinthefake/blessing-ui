@@ -1,6 +1,6 @@
 # Tokens
 
-Change the lean of every button by setting `--bless-lean` on `:root`. To try it in one chapter, set the same property on its wrapper. The defaults live in `tokens.css`.
+Set `--bless-lean` on `:root` to tilt every button. For one chapter, set it on the chapter wrapper. The defaults live in `tokens.css`.
 
 ```css
 :root {
