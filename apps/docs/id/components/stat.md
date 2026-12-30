@@ -6,7 +6,7 @@ title: Stat
 
 Baca angka utama dan perubahannya.
 
-<Demo lang="en">
+<Demo>
   <StatBasic />
   <template #code>
 

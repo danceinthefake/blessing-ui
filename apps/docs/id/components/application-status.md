@@ -6,7 +6,7 @@ title: ApplicationStatus
 
 Periksa perkembangan permohonan.
 
-<Demo lang="en">
+<Demo>
   <ApplicationStatusBasic />
   <template #code>
 

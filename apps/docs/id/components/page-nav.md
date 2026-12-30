@@ -6,7 +6,7 @@ title: PageNav
 
 Lanjutkan ke dokumen berikutnya.
 
-<Demo lang="en">
+<Demo>
   <PageNavBasic />
   <template #code>
 

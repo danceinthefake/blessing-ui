@@ -6,7 +6,7 @@ title: InputGroup
 
 Pasangkan kolom dengan satuan atau tombol.
 
-<Demo lang="en">
+<Demo>
   <InputGroupBasic />
   <template #code>
 

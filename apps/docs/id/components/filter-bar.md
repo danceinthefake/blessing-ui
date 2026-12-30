@@ -6,7 +6,7 @@ title: FilterBar
 
 Terapkan beberapa filter lalu hapus satu per satu.
 
-<Demo lang="en">
+<Demo>
   <FilterBarBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Spinner
 
 Beri tahu pembaca bahwa pekerjaan masih berjalan.
 
-<Demo lang="en">
+<Demo>
   <SpinnerBasic />
   <template #code>
 

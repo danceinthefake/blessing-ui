@@ -6,7 +6,7 @@ title: TransactionList
 
 Cari pembayaran dalam riwayat rekening.
 
-<Demo lang="en">
+<Demo>
   <TransactionListBasic />
   <template #code>
 

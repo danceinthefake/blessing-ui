@@ -6,7 +6,7 @@ title: AudioPlayer
 
 Dengarkan rekaman lalu jeda pemutaran.
 
-<Demo lang="en">
+<Demo>
   <AudioPlayerBasic />
   <template #code>
 

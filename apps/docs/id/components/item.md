@@ -6,7 +6,7 @@ title: Item
 
 Baca nama dan keterangan dalam satu baris daftar.
 
-<Demo lang="en">
+<Demo>
   <ItemBasic />
   <template #code>
 

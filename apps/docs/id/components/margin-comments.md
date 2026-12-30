@@ -6,7 +6,7 @@ title: MarginComments
 
 Bahas satu bagian tulisan di tepi naskah.
 
-<Demo lang="en">
+<Demo>
   <MarginCommentsBasic />
   <template #code>
 

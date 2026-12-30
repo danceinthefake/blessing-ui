@@ -6,7 +6,7 @@ title: Assignment
 
 Periksa petunjuk dan tenggat tugas.
 
-<Demo lang="en">
+<Demo>
   <AssignmentBasic />
   <template #code>
 

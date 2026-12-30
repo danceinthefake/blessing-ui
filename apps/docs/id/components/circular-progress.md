@@ -6,7 +6,7 @@ title: CircularProgress
 
 Pantau kemajuan tugas lewat lingkaran.
 
-<Demo lang="en">
+<Demo>
   <CircularProgressBasic />
   <template #code>
 

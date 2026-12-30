@@ -6,7 +6,7 @@ title: NavigationMenu
 
 Jelajahi situs melalui menu utama.
 
-<Demo lang="en">
+<Demo>
   <NavigationMenuBasic />
   <template #code>
 

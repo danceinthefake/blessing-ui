@@ -6,7 +6,7 @@ title: ToolCall
 
 Periksa hasil pemanggilan alat.
 
-<Demo lang="en">
+<Demo>
   <ToolCallBasic />
   <template #code>
 

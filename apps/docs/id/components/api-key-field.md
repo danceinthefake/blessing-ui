@@ -6,7 +6,7 @@ title: ApiKeyField
 
 Tampilkan atau salin kunci API yang disamarkan.
 
-<Demo lang="en">
+<Demo>
   <ApiKeyFieldBasic />
   <template #code>
 

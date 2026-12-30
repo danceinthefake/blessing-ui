@@ -6,7 +6,7 @@ title: Dumbbell
 
 Bandingkan dua nilai pada setiap kelompok.
 
-<Demo lang="en">
+<Demo>
   <DumbbellBasic />
   <template #code>
 

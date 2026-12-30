@@ -6,7 +6,7 @@ title: RelativeTime
 
 Periksa berapa lama sejak suatu kejadian.
 
-<Demo lang="en">
+<Demo>
   <RelativeTimeBasic />
   <template #code>
 

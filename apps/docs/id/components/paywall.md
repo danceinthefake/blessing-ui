@@ -6,7 +6,7 @@ title: Paywall
 
 Kenali batas bacaan khusus pelanggan.
 
-<Demo lang="en">
+<Demo>
   <PaywallBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: TicketView
 
 Periksa permintaan bantuan sebelum menjawab.
 
-<Demo lang="en">
+<Demo>
   <TicketViewBasic />
   <template #code>
 

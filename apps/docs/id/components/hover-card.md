@@ -6,7 +6,7 @@ title: HoverCard
 
 Intip isi tautan sebelum membukanya.
 
-<Demo lang="en">
+<Demo>
   <HoverCardBasic />
   <template #code>
 

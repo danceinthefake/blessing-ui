@@ -6,7 +6,7 @@ title: TimeTracker
 
 Catat waktu pengerjaan tugas.
 
-<Demo lang="en">
+<Demo>
   <TimeTrackerBasic />
   <template #code>
 

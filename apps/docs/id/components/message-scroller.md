@@ -6,7 +6,7 @@ title: MessageScroller
 
 Kembali ke pesan terbaru setelah membaca riwayat.
 
-<Demo lang="en">
+<Demo>
   <MessageScrollerBasic />
   <template #code>
 

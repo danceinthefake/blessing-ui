@@ -6,7 +6,7 @@ title: ContextMeter
 
 Periksa ruang konteks yang masih tersedia.
 
-<Demo lang="en">
+<Demo>
   <ContextMeterBasic />
   <template #code>
 

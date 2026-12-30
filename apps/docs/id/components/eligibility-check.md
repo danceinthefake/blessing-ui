@@ -6,7 +6,7 @@ title: EligibilityCheck
 
 Periksa apakah persyaratan terpenuhi.
 
-<Demo lang="en">
+<Demo>
   <EligibilityCheckBasic />
   <template #code>
 

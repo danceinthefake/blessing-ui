@@ -6,7 +6,7 @@ title: BatteryLevel
 
 Periksa sisa daya baterai.
 
-<Demo lang="en">
+<Demo>
   <BatteryLevelBasic />
   <template #code>
 

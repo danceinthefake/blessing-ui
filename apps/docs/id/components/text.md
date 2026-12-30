@@ -6,7 +6,7 @@ title: Text
 
 Tonjolkan bagian penting dalam satu kalimat.
 
-<Demo lang="en">
+<Demo>
   <TextBasic />
   <template #code>
 

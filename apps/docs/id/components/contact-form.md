@@ -6,7 +6,7 @@ title: ContactForm
 
 Tulis pesan kepada tim.
 
-<Demo lang="en">
+<Demo>
   <ContactFormBasic />
   <template #code>
 

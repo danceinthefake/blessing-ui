@@ -6,7 +6,7 @@ title: InputNumber
 
 Ketik angka atau ubah nilainya bertahap.
 
-<Demo lang="en">
+<Demo>
   <InputNumberBasic />
   <template #code>
 

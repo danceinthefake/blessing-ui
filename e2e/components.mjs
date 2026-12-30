@@ -65,7 +65,7 @@ function checkEditions() {
     const imports = /import \{ [^{}]+ \} from "blessing-ui"/g;
     assert.match(local, /^## Penggunaan \{#usage\}\s+\S/m, page);
     assert.equal(
-      local.match(/<Demo lang="en"/g)?.length ?? 0,
+      local.match(/<Demo\b/g)?.length ?? 0,
       english.match(/<Demo\b/g)?.length ?? 0,
       page,
     );
@@ -102,7 +102,14 @@ async function switchCatalogLanguage(page, base) {
   await search.press("Enter");
   await page.waitForURL(base + "/id/components/approval-flow");
   await ready(page);
-  assert.equal(await page.locator(".demo__preview").first().getAttribute("lang"), "en");
+  const preview = page.locator(".demo__preview").first();
+  assert.equal(await preview.evaluate((el) => el.closest("[lang]").lang), "id");
+  await preview.getByRole("button", { name: "Setujui" }).press("Enter");
+  await preview.getByText("Menunggu: Tinjauan sponsor", { exact: true }).waitFor();
+  await page.reload();
+  await ready(page);
+  await preview.getByRole("button", { name: "Tolak" }).press("Enter");
+  await preview.getByText("Berhenti: ada langkah yang ditolak", { exact: true }).waitFor();
 }
 
 async function beforeHydration(browser, base) {

@@ -6,7 +6,7 @@ title: HeatmapCalendar
 
 Bandingkan tingkat kegiatan dari hari ke hari.
 
-<Demo lang="en">
+<Demo>
   <HeatmapCalendarBasic />
   <template #code>
 

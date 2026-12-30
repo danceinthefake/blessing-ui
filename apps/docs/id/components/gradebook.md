@@ -6,7 +6,7 @@ title: Gradebook
 
 Bandingkan nilai dari beberapa tugas.
 
-<Demo lang="en">
+<Demo>
   <GradebookBasic />
   <template #code>
 

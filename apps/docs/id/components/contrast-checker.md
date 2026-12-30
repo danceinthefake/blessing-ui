@@ -6,7 +6,7 @@ title: ContrastChecker
 
 Periksa keterbacaan teks pada warna latarnya.
 
-<Demo lang="en">
+<Demo>
   <ContrastCheckerBasic />
   <template #code>
 

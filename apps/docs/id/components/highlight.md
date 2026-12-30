@@ -6,7 +6,7 @@ title: Highlight
 
 Cari kata yang cocok dalam satu paragraf.
 
-<Demo lang="en">
+<Demo>
   <HighlightBasic />
   <template #code>
 

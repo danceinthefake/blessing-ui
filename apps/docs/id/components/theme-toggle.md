@@ -6,7 +6,7 @@ title: ThemeToggle
 
 Alihkan tampilan antara terang dan gelap.
 
-<Demo lang="en">
+<Demo>
   <ThemeToggleBasic />
   <template #code>
 

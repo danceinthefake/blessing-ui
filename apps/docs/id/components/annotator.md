@@ -6,7 +6,7 @@ title: Annotator
 
 Tandai satu daerah pada gambar.
 
-<Demo lang="en" title="Tanda tinjauan">
+<Demo title="Tanda tinjauan">
   <AnnotatorBasic />
   <template #code>
 

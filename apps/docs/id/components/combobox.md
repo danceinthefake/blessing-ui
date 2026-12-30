@@ -6,7 +6,7 @@ title: Combobox
 
 Ketik sebagian nama untuk mempersempit pilihan.
 
-<Demo lang="en">
+<Demo>
   <ComboboxBasic />
   <template #code>
 

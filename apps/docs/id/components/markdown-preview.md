@@ -6,7 +6,7 @@ title: MarkdownPreview
 
 Sunting satu draf lalu baca hasilnya dalam tiga tampilan.
 
-<Demo lang="en" title="Satu draf, tiga tata letak">
+<Demo title="Satu draf, tiga tata letak">
   <MarkdownPreviewBasic />
   <template #code>
 

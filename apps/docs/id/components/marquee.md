@@ -6,7 +6,7 @@ title: Marquee
 
 Ikuti deretan pengumuman yang bergerak.
 
-<Demo lang="en">
+<Demo>
   <MarqueeBasic />
   <template #code>
 

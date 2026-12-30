@@ -6,7 +6,7 @@ title: ProductCard
 
 Periksa produk sebelum menambahkannya ke keranjang.
 
-<Demo lang="en">
+<Demo>
   <ProductCardBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: QrCode
 
 Pindai tautan dengan ponsel.
 
-<Demo lang="en">
+<Demo>
   <QrCodeBasic />
   <template #code>
 

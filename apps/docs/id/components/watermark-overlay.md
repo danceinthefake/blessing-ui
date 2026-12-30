@@ -6,7 +6,7 @@ title: WatermarkOverlay
 
 Tandai seluruh dokumen dengan cap berulang.
 
-<Demo lang="en">
+<Demo>
   <WatermarkOverlayBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: TreeTable
 
 Buka baris untuk melihat rincian di bawahnya.
 
-<Demo lang="en">
+<Demo>
   <TreeTableBasic />
   <template #code>
 

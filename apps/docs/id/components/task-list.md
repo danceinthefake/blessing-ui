@@ -6,7 +6,7 @@ title: TaskList
 
 Tandai tugas yang sudah selesai.
 
-<Demo lang="en">
+<Demo>
   <TaskListBasic />
   <template #code>
 

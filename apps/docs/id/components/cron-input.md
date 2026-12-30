@@ -6,7 +6,7 @@ title: CronInput
 
 Periksa kapan tugas terjadwal akan berjalan.
 
-<Demo lang="en">
+<Demo>
   <CronInputBasic />
   <template #code>
 

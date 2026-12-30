@@ -6,7 +6,7 @@ title: Grid
 
 Susun isi dalam kolom yang menyesuaikan lebar layar.
 
-<Demo lang="en">
+<Demo>
   <GridBasic />
   <template #code>
 

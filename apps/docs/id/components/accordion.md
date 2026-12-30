@@ -6,7 +6,7 @@ title: Accordion
 
 Buka pertanyaan untuk membaca jawabannya.
 
-<Demo lang="en">
+<Demo>
   <AccordionBasic />
   <template #code>
 

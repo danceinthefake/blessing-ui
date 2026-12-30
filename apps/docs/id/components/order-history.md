@@ -6,7 +6,7 @@ title: OrderHistory
 
 Cari pembelian terdahulu untuk memesan ulang.
 
-<Demo lang="en">
+<Demo>
   <OrderHistoryBasic />
   <template #code>
 

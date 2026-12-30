@@ -6,7 +6,7 @@ title: LogoCloud
 
 Kenali organisasi yang berpartisipasi.
 
-<Demo lang="en">
+<Demo>
   <LogoCloudBasic />
   <template #code>
 

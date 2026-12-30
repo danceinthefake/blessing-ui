@@ -6,7 +6,7 @@ title: FeatureFlags
 
 Periksa fitur yang aktif.
 
-<Demo lang="en">
+<Demo>
   <FeatureFlagsBasic />
   <template #code>
 

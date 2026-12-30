@@ -6,7 +6,7 @@ title: Stepper
 
 Selesaikan tugas selangkah demi selangkah.
 
-<Demo lang="en">
+<Demo>
   <StepperBasic />
   <template #code>
 

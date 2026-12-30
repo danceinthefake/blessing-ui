@@ -6,7 +6,7 @@ title: SkuField
 
 Kenali produk dari kode stok.
 
-<Demo lang="en">
+<Demo>
   <SkuFieldBasic />
   <template #code>
 

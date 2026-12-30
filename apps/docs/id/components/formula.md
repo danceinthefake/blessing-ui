@@ -6,7 +6,7 @@ title: Formula
 
 Periksa hasil perhitungan saat mengetik.
 
-<Demo lang="en" title="Aturan harga">
+<Demo title="Aturan harga">
   <FormulaBasic />
   <template #code>
 

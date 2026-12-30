@@ -6,7 +6,7 @@ title: Figure
 
 Baca ilustrasi beserta keterangannya.
 
-<Demo lang="en">
+<Demo>
   <FigureBasic />
   <template #code>
 

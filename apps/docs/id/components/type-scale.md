@@ -6,7 +6,7 @@ title: TypeScale
 
 Bandingkan ukuran huruf pada kalimat yang sama.
 
-<Demo lang="en">
+<Demo>
   <TypeScaleBasic />
   <template #code>
 

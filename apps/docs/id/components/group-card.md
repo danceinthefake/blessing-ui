@@ -6,7 +6,7 @@ title: GroupCard
 
 Periksa informasi kelompok sebelum bergabung.
 
-<Demo lang="en">
+<Demo>
   <GroupCardBasic />
   <template #code>
 

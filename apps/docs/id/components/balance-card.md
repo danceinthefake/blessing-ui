@@ -6,7 +6,7 @@ title: BalanceCard
 
 Lihat saldo lalu sembunyikan nilainya.
 
-<Demo lang="en">
+<Demo>
   <BalanceCardBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: NewsletterSignup
 
 Daftarkan alamat surel untuk menerima kabar terbaru.
 
-<Demo lang="en">
+<Demo>
   <NewsletterSignupBasic />
   <template #code>
 

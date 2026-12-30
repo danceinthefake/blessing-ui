@@ -6,7 +6,7 @@ title: Affix
 
 Pertahankan kontrol di layar saat menggulir.
 
-<Demo lang="en">
+<Demo>
   <AffixBasic />
   <template #code>
 

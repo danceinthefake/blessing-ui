@@ -6,7 +6,7 @@ title: Sunburst
 
 Jelajahi bagian bertingkat dari satu keseluruhan.
 
-<Demo lang="en">
+<Demo>
   <SunburstBasic />
   <template #code>
 

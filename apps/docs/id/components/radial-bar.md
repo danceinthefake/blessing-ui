@@ -6,7 +6,7 @@ title: RadialBar
 
 Bandingkan nilai pada batang melingkar.
 
-<Demo lang="en">
+<Demo>
   <RadialBarBasic />
   <template #code>
 

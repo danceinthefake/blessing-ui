@@ -6,7 +6,7 @@ title: LineChart
 
 Ikuti perubahan nilai dari waktu ke waktu.
 
-<Demo lang="en">
+<Demo>
   <LineChartBasic />
   <template #code>
 

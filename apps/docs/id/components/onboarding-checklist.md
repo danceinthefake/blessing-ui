@@ -6,7 +6,7 @@ title: OnboardingChecklist
 
 Periksa langkah penyiapan yang masih tersisa.
 
-<Demo lang="en" title="Tiga langkah">
+<Demo title="Tiga langkah">
   <OnboardingChecklistBasic />
   <template #code>
 

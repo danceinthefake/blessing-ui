@@ -6,7 +6,7 @@ title: Eyecatch
 
 Buka bagian berikutnya dengan kartu judul.
 
-<Demo lang="en">
+<Demo>
   <EyecatchBasic />
   <template #code>
 

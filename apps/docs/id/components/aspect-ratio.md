@@ -6,7 +6,7 @@ title: AspectRatio
 
 Pertahankan proporsi pratinjau saat lebar berubah.
 
-<Demo lang="en">
+<Demo>
   <AspectRatioBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: StreamingText
 
 Baca jawaban selama teks masih berdatangan.
 
-<Demo lang="en">
+<Demo>
   <StreamingTextBasic />
   <template #code>
 

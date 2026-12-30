@@ -6,7 +6,7 @@ title: CascadeSelect
 
 Telusuri pilihan dari kategori ke subkategori.
 
-<Demo lang="en">
+<Demo>
   <CascadeSelectBasic />
   <template #code>
 

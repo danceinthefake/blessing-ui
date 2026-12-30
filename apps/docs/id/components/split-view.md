@@ -6,7 +6,7 @@ title: SplitView
 
 Baca rincian pilihan di samping daftar.
 
-<Demo lang="en">
+<Demo>
   <SplitViewBasic />
   <template #code>
 

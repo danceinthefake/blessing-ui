@@ -6,7 +6,7 @@ title: PhoneInput
 
 Masukkan nomor telepon beserta kode negara.
 
-<Demo lang="en">
+<Demo>
   <PhoneInputBasic />
   <template #code>
 

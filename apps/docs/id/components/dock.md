@@ -6,7 +6,7 @@ title: Dock
 
 Kumpulkan tindakan yang sering digunakan.
 
-<Demo lang="en" title="Bawah dan samping">
+<Demo title="Bawah dan samping">
   <DockBasic />
   <template #code>
 

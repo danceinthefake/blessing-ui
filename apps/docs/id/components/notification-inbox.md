@@ -6,7 +6,7 @@ title: NotificationInbox
 
 Temukan pemberitahuan yang belum dibaca.
 
-<Demo lang="en">
+<Demo>
   <NotificationInboxBasic />
   <template #code>
 

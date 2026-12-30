@@ -6,7 +6,7 @@ title: Rating
 
 Beri nilai lalu ubah pilihan.
 
-<Demo lang="en">
+<Demo>
   <RatingBasic />
   <template #code>
 

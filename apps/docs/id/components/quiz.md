@@ -6,7 +6,7 @@ title: Quiz
 
 Periksa jawaban dan baca umpan balik.
 
-<Demo lang="en">
+<Demo>
   <QuizBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Input
 
 Masukkan alamat surel lalu perbaiki kesalahannya.
 
-<Demo lang="en">
+<Demo>
   <InputBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Masukkan alamat surel lalu perbaiki kesalahannya.
   </template>
 </Demo>
 
-<Demo lang="en" title="Ukuran">
+<Demo title="Ukuran">
   <InputSizes />
   <template #code>
 
@@ -24,7 +24,7 @@ Masukkan alamat surel lalu perbaiki kesalahannya.
   </template>
 </Demo>
 
-<Demo lang="en" title="Berbagai keadaan">
+<Demo title="Berbagai keadaan">
   <InputStates />
   <template #code>
 

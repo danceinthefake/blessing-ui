@@ -6,7 +6,7 @@ title: PickingList
 
 Periksa barang saat menyiapkan pesanan.
 
-<Demo lang="en">
+<Demo>
   <PickingListBasic />
   <template #code>
 

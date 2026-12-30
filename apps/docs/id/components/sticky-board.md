@@ -6,7 +6,7 @@ title: StickyBoard
 
 Kelompokkan catatan pada papan.
 
-<Demo lang="en">
+<Demo>
   <StickyBoardBasic />
   <template #code>
 

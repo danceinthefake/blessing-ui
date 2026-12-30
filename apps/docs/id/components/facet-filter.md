@@ -6,7 +6,7 @@ title: FacetFilter
 
 Saring hasil berdasarkan kategori dan harga.
 
-<Demo lang="en">
+<Demo>
   <FacetFilterBasic />
   <template #code>
 

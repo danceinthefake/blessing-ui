@@ -6,7 +6,7 @@ title: ShortcutRecorder
 
 Rekam kombinasi tombol untuk sebuah tindakan.
 
-<Demo lang="en">
+<Demo>
   <ShortcutRecorderBasic />
   <template #code>
 

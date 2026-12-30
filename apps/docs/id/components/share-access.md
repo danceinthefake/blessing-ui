@@ -6,7 +6,7 @@ title: ShareAccess
 
 Tentukan siapa yang bisa membaca atau menyunting dokumen.
 
-<Demo lang="en">
+<Demo>
   <ShareAccessBasic />
   <template #code>
 

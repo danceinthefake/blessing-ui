@@ -6,7 +6,7 @@ title: Funnel
 
 Cari tahap dengan penurunan peserta terbesar.
 
-<Demo lang="en">
+<Demo>
   <FunnelBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Histogram
 
 Cari rentang dengan pengamatan terbanyak.
 
-<Demo lang="en">
+<Demo>
   <HistogramBasic />
   <template #code>
 

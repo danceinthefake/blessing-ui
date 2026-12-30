@@ -6,7 +6,7 @@ title: Drawer
 
 Buka panel bawah tanpa berpindah halaman.
 
-<Demo lang="en">
+<Demo>
   <DrawerBasic />
   <template #code>
 

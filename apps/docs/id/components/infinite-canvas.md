@@ -6,7 +6,7 @@ title: InfiniteCanvas
 
 Geser dan perbesar bidang kerja.
 
-<Demo lang="en" title="Papan kartu">
+<Demo title="Papan kartu">
   <InfiniteCanvasBasic />
   <template #code>
 

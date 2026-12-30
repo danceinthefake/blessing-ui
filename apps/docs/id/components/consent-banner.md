@@ -6,7 +6,7 @@ title: ConsentBanner
 
 Pilih kategori kuki yang boleh digunakan.
 
-<Demo lang="en">
+<Demo>
   <ConsentBannerBasic />
   <template #code>
 

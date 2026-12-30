@@ -6,7 +6,7 @@ title: Attachment
 
 Periksa berkas yang terlampir pada pesan.
 
-<Demo lang="en">
+<Demo>
   <AttachmentBasic />
   <template #code>
 

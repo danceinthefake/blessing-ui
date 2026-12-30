@@ -6,7 +6,7 @@ title: EpisodeList
 
 Pilih episode berikutnya untuk ditonton.
 
-<Demo lang="en">
+<Demo>
   <EpisodeListBasic />
   <template #code>
 

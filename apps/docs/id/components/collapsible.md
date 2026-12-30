@@ -6,7 +6,7 @@ title: Collapsible
 
 Buka rincian tambahan lalu tutup kembali.
 
-<Demo lang="en">
+<Demo>
   <CollapsibleBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Stage
 
 Buka menu situs lalu kembali ke bacaan.
 
-[Buka contoh Stage dalam bahasa Inggris di tab baru ↗](/stage-example){target="_blank"}
+[Buka contoh Stage di tab baru ↗](/id/stage-example){target="_blank"}
 
 <<< ../../demos/StageFull.svelte
 

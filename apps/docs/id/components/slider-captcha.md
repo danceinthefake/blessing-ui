@@ -6,7 +6,7 @@ title: SliderCaptcha
 
 Geser kepingan hingga posisinya cocok.
 
-<Demo lang="en">
+<Demo>
   <SliderCaptchaBasic />
   <template #code>
 

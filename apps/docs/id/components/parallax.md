@@ -6,7 +6,7 @@ title: Parallax
 
 Amati gerak lapisan saat halaman digulir.
 
-<Demo lang="en">
+<Demo>
   <ParallaxBasic />
   <template #code>
 

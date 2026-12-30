@@ -6,7 +6,7 @@ title: SlideItem
 
 Geser baris untuk melihat tindakannya.
 
-<Demo lang="en">
+<Demo>
   <SlideItemBasic />
   <template #code>
 

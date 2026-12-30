@@ -6,7 +6,7 @@ title: InputMask
 
 Ketik nilai mengikuti pola tetap.
 
-<Demo lang="en">
+<Demo>
   <InputMaskBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: DropdownMenu
 
 Pilih tindakan dari menu.
 
-<Demo lang="en">
+<Demo>
   <DropdownMenuBasic />
   <template #code>
 

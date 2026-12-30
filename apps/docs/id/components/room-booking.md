@@ -6,7 +6,7 @@ title: RoomBooking
 
 Cari ruang rapat yang masih tersedia.
 
-<Demo lang="en">
+<Demo>
   <RoomBookingBasic />
   <template #code>
 

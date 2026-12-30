@@ -6,7 +6,7 @@ title: KeyValueEditor
 
 Ubah pasangan nama dan nilai.
 
-<Demo lang="en">
+<Demo>
   <KeyValueEditorBasic />
   <template #code>
 

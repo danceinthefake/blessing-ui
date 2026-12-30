@@ -6,7 +6,7 @@ title: Select
 
 Pilih satu opsi dari menu.
 
-<Demo lang="en">
+<Demo>
   <SelectBasic />
   <template #code>
 

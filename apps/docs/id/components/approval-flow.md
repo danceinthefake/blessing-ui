@@ -6,7 +6,7 @@ title: ApprovalFlow
 
 Tinjau episode sebagai Ana dan cari tahu siapa yang memberi persetujuan berikutnya.
 
-<Demo lang="en">
+<Demo>
   <ApprovalFlowBasic />
   <template #code>
 
@@ -17,7 +17,7 @@ Tinjau episode sebagai Ana dan cari tahu siapa yang memberi persetujuan berikutn
 
 ## Penggunaan {#usage}
 
-Pilih Approve. Satu persetujuan produser cukup karena aturannya `any`. Sponsor masih perlu meninjau episode. Coba lagi dengan Reject untuk menghentikan proses.
+Pilih Setujui. Satu persetujuan produser cukup karena aturannya `any`. Sponsor masih perlu meninjau episode. Coba lagi dengan Tolak untuk menghentikan proses.
 
 Isi `me` dengan nama peninjau. Simpan keputusan dan catatan dari `ondecide` lalu perbarui `steps`. Aturan `all` memerlukan persetujuan setiap peninjau.
 

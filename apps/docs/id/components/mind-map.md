@@ -6,7 +6,7 @@ title: MindMap
 
 Telusuri cabang gagasan dari satu topik.
 
-<Demo lang="en">
+<Demo>
   <MindMapBasic />
   <template #code>
 

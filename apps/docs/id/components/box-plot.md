@@ -6,7 +6,7 @@ title: BoxPlot
 
 Bandingkan sebaran dan median beberapa sampel.
 
-<Demo lang="en">
+<Demo>
   <BoxPlotBasic />
   <template #code>
 

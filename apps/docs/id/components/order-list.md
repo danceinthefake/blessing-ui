@@ -6,7 +6,7 @@ title: OrderList
 
 Ubah urutan entri dalam daftar.
 
-<Demo lang="en">
+<Demo>
   <OrderListBasic />
   <template #code>
 

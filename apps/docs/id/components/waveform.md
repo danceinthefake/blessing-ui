@@ -6,7 +6,7 @@ title: Waveform
 
 Temukan bagian tertentu dalam rekaman.
 
-<Demo lang="en">
+<Demo>
   <WaveformBasic />
   <template #code>
 

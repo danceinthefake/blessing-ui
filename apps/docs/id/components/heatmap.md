@@ -6,7 +6,7 @@ title: Heatmap
 
 Temukan pola pada kisi nilai.
 
-<Demo lang="en">
+<Demo>
   <HeatmapBasic />
   <template #code>
 

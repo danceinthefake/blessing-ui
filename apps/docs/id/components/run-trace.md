@@ -6,7 +6,7 @@ title: RunTrace
 
 Telusuri urutan pelaksanaan tugas.
 
-<Demo lang="en">
+<Demo>
   <RunTraceBasic />
   <template #code>
 

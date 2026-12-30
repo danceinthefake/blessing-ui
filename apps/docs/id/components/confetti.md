@@ -6,7 +6,7 @@ title: Confetti
 
 Rayakan tugas yang berhasil diselesaikan.
 
-<Demo lang="en" title="Picu dari tombol">
+<Demo title="Picu dari tombol">
   <ConfettiBasic />
   <template #code>
 

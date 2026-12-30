@@ -6,7 +6,7 @@ title: Reasoning
 
 Buka ringkasan penalaran lalu tutup kembali.
 
-<Demo lang="en">
+<Demo>
   <ReasoningBasic />
   <template #code>
 

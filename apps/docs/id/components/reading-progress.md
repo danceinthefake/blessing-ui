@@ -6,7 +6,7 @@ title: ReadingProgress
 
 Periksa sejauh mana artikel sudah dibaca.
 
-<Demo lang="en">
+<Demo>
   <ReadingProgressBasic />
   <template #code>
 

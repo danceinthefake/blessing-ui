@@ -6,7 +6,7 @@ title: Sankey
 
 Ikuti aliran dari sumber ke tujuan.
 
-<Demo lang="en">
+<Demo>
   <SankeyBasic />
   <template #code>
 

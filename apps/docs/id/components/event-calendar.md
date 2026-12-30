@@ -6,7 +6,7 @@ title: EventCalendar
 
 Cari acara pada tanggal tertentu.
 
-<Demo lang="en">
+<Demo>
   <EventCalendarBasic />
   <template #code>
 

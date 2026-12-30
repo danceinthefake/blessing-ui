@@ -6,7 +6,7 @@ title: PosterRow
 
 Telusuri judul dari gambar sampul.
 
-<Demo lang="en">
+<Demo>
   <PosterRowBasic />
   <template #code>
 

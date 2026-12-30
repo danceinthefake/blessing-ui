@@ -6,7 +6,7 @@ title: JournalEntry
 
 Seimbangkan jumlah debit dan kredit.
 
-<Demo lang="en">
+<Demo>
   <JournalEntryBasic />
   <template #code>
 

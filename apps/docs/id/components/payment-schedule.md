@@ -6,7 +6,7 @@ title: PaymentSchedule
 
 Cari pembayaran yang jatuh tempo berikutnya.
 
-<Demo lang="en">
+<Demo>
   <PaymentScheduleBasic />
   <template #code>
 

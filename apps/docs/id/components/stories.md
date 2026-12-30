@@ -6,7 +6,7 @@ title: Stories
 
 Ikuti kabar singkat dari beberapa orang.
 
-<Demo lang="en">
+<Demo>
   <StoriesBasic />
   <template #code>
 

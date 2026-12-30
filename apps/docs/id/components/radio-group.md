@@ -6,7 +6,7 @@ title: RadioGroup
 
 Pilih satu jawaban dari beberapa pilihan.
 
-<Demo lang="en">
+<Demo>
   <RadioGroupBasic />
   <template #code>
 

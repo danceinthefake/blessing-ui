@@ -10,6 +10,7 @@ const output = resolve(docs, "id/examples");
 export function writeExamples() {
   rmSync(output, { recursive: true, force: true });
   writeEdition("blocks");
+  writeEdition("demos");
   const site = readFileSync(resolve(docs, ".vitepress/islands/SiteFull.svelte"), "utf8");
   writeFileSync(resolve(output, "SiteFull.svelte"), site.replace("../../blocks/", "./blocks/").replace('lang="en"', 'lang="id"'));
 }
@@ -21,7 +22,8 @@ function writeEdition(folder) {
   for (const path of readdirSync(root, { recursive: true })) {
     if (!/\.(ts|svelte)$/.test(path) || path.endsWith("meta.ts")) continue;
     const file = path.replaceAll("\\", "/");
-    const source = readFileSync(resolve(root, path), "utf8");
+    if (file.endsWith("Id.svelte")) continue;
+    const source = readFileSync(resolve(root, path), "utf8").replaceAll('"../.vitepress/', '"../../../.vitepress/');
     const local = translate(source, file, catalog[file] ?? {});
     pending.delete(file);
     const dest = resolve(output, folder, path);
@@ -45,13 +47,17 @@ function translate(source, file, messages) {
   for (const { start, end, text } of edits.sort((a, b) => b.start - a.start)) {
     local = local.slice(0, start) + text + local.slice(end);
   }
-  if (file.endsWith("/index.svelte")) local = withLabels(local);
-  return local;
+  // A standalone demo must also work when copied out of the docs.
+  if (!script && (!file.includes("/") || file.endsWith("/index.svelte")) && !source.includes("provideLabels(")) {
+    local = withLabels(local);
+  }
+  return local.replaceAll('withBase("/components/', 'withBase("/id/components/');
 
   // Only whole text nodes, strings and static parts of template literals can
   // match. A label cannot rewrite an identifier, a comment or a CSS selector.
   function visit(node) {
     if (!node || typeof node !== "object") return;
+    if (node.type === "ImportDeclaration") return;
     if (node.type === "Component" && meta[node.name]?.props.some((prop) => prop.name === "locale")) {
       if (!node.attributes.some((attr) => attr.name === "locale")) {
         const start = node.start + 1 + node.name.length;
@@ -60,7 +66,7 @@ function translate(source, file, messages) {
     }
     if (node.type === "Literal" && typeof node.value === "string") return record(node, 1);
     if (node.type === "Text" || node.type === "TemplateElement") return record(node, 0);
-    if (node.type === "Attribute" && ["id", "class", "style", "href", "src"].includes(node.name)) return;
+    if (node.type === "Attribute" && ["id", "class", "style", "href", "src", "variant"].includes(node.name)) return;
     for (const key in node) {
       if (key !== "loc" && key !== "css" && key !== "metadata") visit(node[key]);
     }
@@ -80,5 +86,6 @@ function translate(source, file, messages) {
 
 function withLabels(source) {
   const provider = '  import { labelsId, provideLabels } from "blessing-ui";\n  provideLabels(labelsId);';
+  if (!source.includes("<script")) return `<script lang="ts">\n${provider}\n</script>\n\n${source}`;
   return source.replace(/<script[^>]*>/, (open) => open + "\n" + provider);
 }

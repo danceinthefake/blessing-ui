@@ -6,7 +6,7 @@ title: SlideTransition
 
 Buka bagian tersembunyi dan amati perubahan tingginya.
 
-<Demo lang="en">
+<Demo>
   <SlideTransitionBasic />
   <template #code>
 

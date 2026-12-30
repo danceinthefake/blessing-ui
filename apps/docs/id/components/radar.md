@@ -6,7 +6,7 @@ title: Radar
 
 Bandingkan profil menurut beberapa dimensi.
 
-<Demo lang="en">
+<Demo>
   <RadarBasic />
   <template #code>
 

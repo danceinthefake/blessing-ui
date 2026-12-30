@@ -6,7 +6,7 @@ title: SearchResult
 
 Periksa cuplikan hasil sebelum membuka halaman.
 
-<Demo lang="en">
+<Demo>
   <SearchResultBasic />
   <template #code>
 

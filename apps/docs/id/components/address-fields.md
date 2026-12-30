@@ -6,7 +6,7 @@ title: AddressFields
 
 Isi alamat sesuai negara tujuan.
 
-<Demo lang="en">
+<Demo>
   <AddressFieldsBasic />
   <template #code>
 

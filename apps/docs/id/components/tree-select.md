@@ -6,7 +6,7 @@ title: TreeSelect
 
 Pilih entri dari daftar bertingkat.
 
-<Demo lang="en">
+<Demo>
   <TreeSelectBasic />
   <template #code>
 

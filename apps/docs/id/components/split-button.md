@@ -6,7 +6,7 @@ title: SplitButton
 
 Jalankan tindakan utama atau pilih cara lain.
 
-<Demo lang="en">
+<Demo>
   <SplitButtonBasic />
   <template #code>
 

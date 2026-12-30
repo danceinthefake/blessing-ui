@@ -6,7 +6,7 @@ title: BottomTabs
 
 Pindah bagian dari tepi bawah layar.
 
-<Demo lang="en">
+<Demo>
   <BottomTabsBasic />
   <template #code>
 

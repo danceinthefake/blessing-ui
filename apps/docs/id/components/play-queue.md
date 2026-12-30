@@ -6,7 +6,7 @@ title: PlayQueue
 
 Periksa urutan pemutaran berikutnya.
 
-<Demo lang="en">
+<Demo>
   <PlayQueueBasic />
   <template #code>
 

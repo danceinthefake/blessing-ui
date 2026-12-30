@@ -6,7 +6,7 @@ title: Listbox
 
 Pilih beberapa opsi dari daftar terbuka.
 
-<Demo lang="en">
+<Demo>
   <ListboxBasic />
   <template #code>
 

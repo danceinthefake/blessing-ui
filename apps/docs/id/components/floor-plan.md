@@ -6,7 +6,7 @@ title: FloorPlan
 
 Temukan ruangan pada denah.
 
-<Demo lang="en">
+<Demo>
   <FloorPlanBasic />
   <template #code>
 

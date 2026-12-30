@@ -6,7 +6,7 @@ title: SystemStatus
 
 Periksa layanan yang tersedia.
 
-<Demo lang="en">
+<Demo>
   <SystemStatusBasic />
   <template #code>
 

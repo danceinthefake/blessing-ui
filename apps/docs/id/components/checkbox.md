@@ -6,7 +6,7 @@ title: Checkbox
 
 Centang beberapa pilihan secara terpisah.
 
-<Demo lang="en" title="Larik">
+<Demo title="Larik">
   <CheckboxArray />
   <template #code>
 
@@ -15,7 +15,7 @@ Centang beberapa pilihan secara terpisah.
   </template>
 </Demo>
 
-<Demo lang="en">
+<Demo>
   <CheckboxBasic />
   <template #code>
 

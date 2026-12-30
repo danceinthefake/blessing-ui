@@ -6,7 +6,7 @@ title: VirtualScroller
 
 Telusuri daftar panjang dalam ruang terbatas.
 
-<Demo lang="en">
+<Demo>
   <VirtualScrollerBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Telusuri daftar panjang dalam ruang terbatas.
   </template>
 </Demo>
 
-<Demo lang="en" title="Tinggi dinamis">
+<Demo title="Tinggi dinamis">
   <VirtualScrollerDynamic />
   <template #code>
 

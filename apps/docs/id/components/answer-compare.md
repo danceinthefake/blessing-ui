@@ -6,7 +6,7 @@ title: AnswerCompare
 
 Bandingkan dua jawaban untuk pertanyaan yang sama.
 
-<Demo lang="en">
+<Demo>
   <AnswerCompareBasic />
   <template #code>
 

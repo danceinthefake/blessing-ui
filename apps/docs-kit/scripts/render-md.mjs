@@ -313,17 +313,25 @@ function importsOf(script) {
   return map;
 }
 
+function examplePath(dir, spec) {
+  const file = resolve(dir, spec);
+  const path = relative(docs, file).replaceAll("\\", "/");
+  if (!relative(docs, dir).replaceAll("\\", "/").match(/^id(\/|$)/)) return file;
+  if (!path.startsWith("demos/") || path.endsWith("Id.svelte")) return file;
+  return resolve(docs, "id/examples", path);
+}
+
 async function demoHtml(demo, dir, imports, lang, index) {
   const islands = [];
   for (const match of demo.inner.matchAll(/<([A-Z][A-Za-z0-9]*)([^>]*)\/>/g)) {
     const spec = imports.get(match[1]);
     if (!spec) continue;
-    islands.push(await islandBox(resolve(dir, spec)));
+    islands.push(await islandBox(examplePath(dir, spec)));
   }
   let code = "";
   const include = demo.inner.match(/^<<<\s+(\S+)/m);
   if (include) {
-    const file = resolve(dir, include[1]);
+    const file = examplePath(dir, include[1]);
     const ext = extname(file).slice(1) || "txt";
     code = fence(await highlight(readFileSync(file, "utf8"), ext), ext, lang);
   }
@@ -333,7 +341,7 @@ async function demoHtml(demo, dir, imports, lang, index) {
   const bar = code
     ? `<div class="demo__bar"><button type="button" class="demo__toggle" aria-expanded="false" aria-controls="sample-${index}">${show}</button></div><div id="sample-${index}" class="demo__code" style="display:none;">${code}</div>`
     : "";
-  return `<div class="demo">${title}<div class="${pad}demo__preview vp-raw"${demo.english ? ' lang="en"' : ""}>${islands.join("")}</div>${bar}</div>`;
+  return `<div class="demo">${title}<div class="${pad}demo__preview vp-raw">${islands.join("")}</div>${bar}</div>`;
 }
 
 async function islandBox(file, props = {}) {
@@ -428,8 +436,7 @@ export async function renderFile(file) {
     const title = attrs.match(/title="([^"]*)"/)?.[1] ?? "";
     const padded = !/padded="false"/.test(attrs);
     const slot = demos.length;
-    const english = language === "id" && attrs.includes('lang="en"');
-    demos.push({ title, padded, inner, english });
+    demos.push({ title, padded, inner });
     return `\n\n<div data-demo-slot="${slot}"></div>\n\n`;
   });
   body = body.replace(/<PropsTable\s+name="([^"]+)"\s*\/>/g, (_, name) => propsTable(name, guideLang));
@@ -525,7 +532,7 @@ export async function renderFile(file) {
   });
   body = body.replace(/^<<<\s+(\S+)\s*$/gm, (_, spec) => {
     const slot = includes.length;
-    includes.push(resolve(dir, spec));
+    includes.push(examplePath(dir, spec));
     return `\n\n%%INCLUDE${slot}%%\n\n`;
   });
   const env = { reading, language };
@@ -557,7 +564,7 @@ export async function renderFile(file) {
     html = html.replace(`<div data-frame-slot="${i}"></div>`, () => frame);
   }
   for (let i = 0; i < loose.length; i++) {
-    const island = await islandBox(resolve(dir, imports.get(loose[i])));
+    const island = await islandBox(examplePath(dir, imports.get(loose[i])));
     html = html.replace(`<div data-island-slot="${i}"></div>`, () => island);
   }
   for (let i = 0; i < pages.length; i++) {

@@ -6,7 +6,7 @@ title: PromptInput
 
 Susun permintaan untuk asisten.
 
-<Demo lang="en">
+<Demo>
   <PromptInputBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: ConfirmPopup
 
 Konfirmasi pilihan di dekat tombol pemicu.
 
-<Demo lang="en">
+<Demo>
   <ConfirmPopupBasic />
   <template #code>
 

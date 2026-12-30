@@ -6,7 +6,7 @@ title: Poll
 
 Berikan suara lalu bandingkan hasilnya.
 
-<Demo lang="en">
+<Demo>
   <PollBasic />
   <template #code>
 

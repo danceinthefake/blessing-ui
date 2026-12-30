@@ -6,7 +6,7 @@ title: RangeChart
 
 Bandingkan nilai terendah dan tertinggi.
 
-<Demo lang="en">
+<Demo>
   <RangeChartBasic />
   <template #code>
 

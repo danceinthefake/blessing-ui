@@ -6,7 +6,7 @@ title: TeamGrid
 
 Cari anggota tim berdasarkan perannya.
 
-<Demo lang="en">
+<Demo>
   <TeamGridBasic />
   <template #code>
 

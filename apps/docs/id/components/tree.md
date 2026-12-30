@@ -6,7 +6,7 @@ title: Tree
 
 Jelajahi satu cabang dalam hierarki.
 
-<Demo lang="en">
+<Demo>
   <TreeBasic />
   <template #code>
 

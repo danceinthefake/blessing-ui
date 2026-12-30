@@ -6,7 +6,7 @@ title: RouteSteps
 
 Ikuti petunjuk arah hingga tujuan.
 
-<Demo lang="en">
+<Demo>
   <RouteStepsBasic />
   <template #code>
 

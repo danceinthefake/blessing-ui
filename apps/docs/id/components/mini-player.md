@@ -6,7 +6,7 @@ title: MiniPlayer
 
 Kendalikan pemutaran sambil menjelajah.
 
-<Demo lang="en">
+<Demo>
   <MiniPlayerBasic />
   <template #code>
 

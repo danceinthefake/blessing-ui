@@ -6,7 +6,7 @@ title: BarChart
 
 Bandingkan jumlah antarkategori.
 
-<Demo lang="en">
+<Demo>
   <BarChartBasic />
   <template #code>
 

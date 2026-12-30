@@ -6,7 +6,7 @@ title: Icon
 
 Kenali tindakan dari simbolnya.
 
-<Demo lang="en" title="Ikon bawaan dan ukuran">
+<Demo title="Ikon bawaan dan ukuran">
   <IconBasic />
   <template #code>
 

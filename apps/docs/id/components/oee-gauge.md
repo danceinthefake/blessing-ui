@@ -6,7 +6,7 @@ title: OeeGauge
 
 Baca efektivitas peralatan secara keseluruhan.
 
-<Demo lang="en">
+<Demo>
   <OeeGaugeBasic />
   <template #code>
 

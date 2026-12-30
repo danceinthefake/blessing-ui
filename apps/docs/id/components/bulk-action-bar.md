@@ -6,7 +6,7 @@ title: BulkActionBar
 
 Ubah beberapa catatan sekaligus.
 
-<Demo lang="en">
+<Demo>
   <BulkActionBarBasic />
   <template #code>
 

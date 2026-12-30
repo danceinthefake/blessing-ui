@@ -6,7 +6,7 @@ title: Gherkin
 
 Nyatakan kondisi awal, tindakan dan hasil yang diharapkan.
 
-<Demo lang="en">
+<Demo>
   <GherkinBasic />
   <template #code>
 

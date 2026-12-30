@@ -6,7 +6,7 @@ title: CardInput
 
 Isi data kartu pembayaran contoh.
 
-<Demo lang="en">
+<Demo>
   <CardInputBasic />
   <template #code>
 

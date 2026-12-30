@@ -6,7 +6,7 @@ title: Kbd
 
 Baca kombinasi tombol untuk menjalankan perintah.
 
-<Demo lang="en">
+<Demo>
   <KbdBasic />
   <template #code>
 

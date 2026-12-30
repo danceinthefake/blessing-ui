@@ -6,7 +6,7 @@ title: Compare
 
 Bandingkan tampilan sebelum dan sesudah perubahan.
 
-<Demo lang="en">
+<Demo>
   <CompareBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Sortable
 
 Atur ulang urutan koleksi.
 
-<Demo lang="en">
+<Demo>
   <SortableBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Atur ulang urutan koleksi.
   </template>
 </Demo>
 
-<Demo lang="en" title="Kisi">
+<Demo title="Kisi">
   <SortableGrid />
   <template #code>
 
@@ -24,7 +24,7 @@ Atur ulang urutan koleksi.
   </template>
 </Demo>
 
-<Demo lang="en" title="Antardaftar">
+<Demo title="Antardaftar">
   <SortableGroup />
   <template #code>
 

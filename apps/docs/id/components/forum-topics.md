@@ -6,7 +6,7 @@ title: ForumTopics
 
 Pilih diskusi yang ingin diikuti.
 
-<Demo lang="en">
+<Demo>
   <ForumTopicsBasic />
   <template #code>
 

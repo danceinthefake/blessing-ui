@@ -6,7 +6,7 @@ title: Coachmark
 
 Tunjukkan fitur baru di dekat kontrolnya.
 
-<Demo lang="en" title="Pada tombol">
+<Demo title="Pada tombol">
   <CoachmarkBasic />
   <template #code>
 

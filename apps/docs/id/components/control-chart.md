@@ -6,7 +6,7 @@ title: ControlChart
 
 Cari pengukuran yang melewati batas kendali.
 
-<Demo lang="en">
+<Demo>
   <ControlChartBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Message
 
 Baca pesan beserta nama pengirim dan waktunya.
 
-<Demo lang="en">
+<Demo>
   <MessageBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: FileTree
 
 Cari berkas di dalam folder bertingkat.
 
-<Demo lang="en">
+<Demo>
   <FileTreeBasic />
   <template #code>
 

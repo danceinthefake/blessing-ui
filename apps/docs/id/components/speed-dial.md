@@ -6,7 +6,7 @@ title: SpeedDial
 
 Buka pintasan dari satu tombol.
 
-<Demo lang="en">
+<Demo>
   <SpeedDialBasic />
   <template #code>
 

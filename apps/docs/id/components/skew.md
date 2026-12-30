@@ -6,7 +6,7 @@ title: Skew
 
 Beri tepi miring pada label atau panel.
 
-<Demo lang="en">
+<Demo>
   <SkewBasic />
   <template #code>
 

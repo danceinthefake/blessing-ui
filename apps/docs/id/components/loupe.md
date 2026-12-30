@@ -6,7 +6,7 @@ title: Loupe
 
 Periksa bagian kecil gambar dengan kaca pembesar.
 
-<Demo lang="en">
+<Demo>
   <LoupeBasic />
   <template #code>
 

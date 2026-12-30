@@ -6,7 +6,7 @@ title: CountdownBanner
 
 Periksa sisa waktu sebelum acara dimulai.
 
-<Demo lang="en">
+<Demo>
   <CountdownBannerBasic />
   <template #code>
 

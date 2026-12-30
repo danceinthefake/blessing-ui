@@ -6,7 +6,7 @@ title: MessageFeedback
 
 Nilai kegunaan balasan.
 
-<Demo lang="en">
+<Demo>
   <MessageFeedbackBasic />
   <template #code>
 

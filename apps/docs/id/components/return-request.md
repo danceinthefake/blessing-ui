@@ -6,7 +6,7 @@ title: ReturnRequest
 
 Pilih barang yang akan dikembalikan beserta alasannya.
 
-<Demo lang="en">
+<Demo>
   <ReturnRequestBasic />
   <template #code>
 

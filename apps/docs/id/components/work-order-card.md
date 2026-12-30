@@ -6,7 +6,7 @@ title: WorkOrderCard
 
 Periksa pekerjaan yang harus diselesaikan.
 
-<Demo lang="en">
+<Demo>
   <WorkOrderCardBasic />
   <template #code>
 

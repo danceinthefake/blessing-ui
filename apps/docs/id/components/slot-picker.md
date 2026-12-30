@@ -6,7 +6,7 @@ title: SlotPicker
 
 Cari jadwal kunjungan yang masih kosong.
 
-<Demo lang="en">
+<Demo>
   <SlotPickerBasic />
   <template #code>
 

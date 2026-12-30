@@ -6,7 +6,7 @@ title: ProfileCard
 
 Kenali seseorang dari ringkasan profil.
 
-<Demo lang="en">
+<Demo>
   <ProfileCardBasic />
   <template #code>
 

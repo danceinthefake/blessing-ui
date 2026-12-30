@@ -6,7 +6,7 @@ title: IncidentTimeline
 
 Ikuti penanganan gangguan hingga pulih.
 
-<Demo lang="en">
+<Demo>
   <IncidentTimelineBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: FloatLabel
 
 Pertahankan nama kolom saat mengetik.
 
-<Demo lang="en">
+<Demo>
   <FloatLabelBasic />
   <template #code>
 

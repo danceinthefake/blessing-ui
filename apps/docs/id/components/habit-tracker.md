@@ -6,7 +6,7 @@ title: HabitTracker
 
 Catat kebiasaan yang terlaksana setiap hari.
 
-<Demo lang="en">
+<Demo>
   <HabitTrackerBasic />
   <template #code>
 

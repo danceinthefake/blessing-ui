@@ -6,7 +6,7 @@ title: Masonry
 
 Susun kartu dengan tinggi berbeda.
 
-<Demo lang="en">
+<Demo>
   <MasonryBasic />
   <template #code>
 

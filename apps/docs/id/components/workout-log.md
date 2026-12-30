@@ -6,7 +6,7 @@ title: WorkoutLog
 
 Tinjau catatan satu sesi latihan.
 
-<Demo lang="en">
+<Demo>
   <WorkoutLogBasic />
   <template #code>
 

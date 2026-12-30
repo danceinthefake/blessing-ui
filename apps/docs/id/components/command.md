@@ -6,7 +6,7 @@ title: Command
 
 Cari perintah melalui papan ketik.
 
-<Demo lang="en">
+<Demo>
   <CommandBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Cari perintah melalui papan ketik.
   </template>
 </Demo>
 
-<Demo lang="en" title="Dalam baris">
+<Demo title="Dalam baris">
   <CommandInline />
   <template #code>
 
@@ -24,7 +24,7 @@ Cari perintah melalui papan ketik.
   </template>
 </Demo>
 
-<Demo lang="en" title="Riwayat dan batas pencarian">
+<Demo title="Riwayat dan batas pencarian">
   <CommandScoped />
   <template #code>
 

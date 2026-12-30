@@ -6,7 +6,7 @@ title: Spoiler
 
 Pilih kapan membuka bocoran cerita.
 
-<Demo lang="en">
+<Demo>
   <SpoilerBasic />
   <template #code>
 

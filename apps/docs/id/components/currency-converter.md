@@ -6,7 +6,7 @@ title: CurrencyConverter
 
 Konversikan jumlah ke mata uang lain.
 
-<Demo lang="en">
+<Demo>
   <CurrencyConverterBasic />
   <template #code>
 

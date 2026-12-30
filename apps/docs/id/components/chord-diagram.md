@@ -6,7 +6,7 @@ title: ChordDiagram
 
 Telusuri hubungan antarkelompok.
 
-<Demo lang="en">
+<Demo>
   <ChordDiagramBasic />
   <template #code>
 

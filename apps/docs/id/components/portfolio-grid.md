@@ -6,7 +6,7 @@ title: PortfolioGrid
 
 Jelajahi hasil pekerjaan berdasarkan kategori.
 
-<Demo lang="en">
+<Demo>
   <PortfolioGridBasic />
   <template #code>
 

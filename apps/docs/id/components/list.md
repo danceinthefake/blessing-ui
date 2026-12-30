@@ -6,7 +6,7 @@ title: List
 
 Pindai deretan entri yang saling berkaitan.
 
-<Demo lang="en">
+<Demo>
   <ListBasic />
   <template #code>
 

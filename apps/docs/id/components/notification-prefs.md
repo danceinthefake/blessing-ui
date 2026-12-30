@@ -6,7 +6,7 @@ title: NotificationPrefs
 
 Pilih cara menerima pemberitahuan untuk tiap kejadian.
 
-<Demo lang="en">
+<Demo>
   <NotificationPrefsBasic />
   <template #code>
 

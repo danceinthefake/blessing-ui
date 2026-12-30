@@ -6,7 +6,7 @@ title: ShipmentTracker
 
 Cari kabar terakhir pengiriman.
 
-<Demo lang="en">
+<Demo>
   <ShipmentTrackerBasic />
   <template #code>
 

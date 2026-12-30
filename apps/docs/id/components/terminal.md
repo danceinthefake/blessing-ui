@@ -6,7 +6,7 @@ title: Terminal
 
 Baca keluaran perintah di terminal.
 
-<Demo lang="en">
+<Demo>
   <TerminalBasic />
   <template #code>
 

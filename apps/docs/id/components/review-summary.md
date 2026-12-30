@@ -6,7 +6,7 @@ title: ReviewSummary
 
 Periksa sebaran penilaian pembaca.
 
-<Demo lang="en">
+<Demo>
   <ReviewSummaryBasic />
   <template #code>
 

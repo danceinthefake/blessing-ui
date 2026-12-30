@@ -6,7 +6,7 @@ title: WaterfallChart
 
 Telusuri pengaruh kenaikan dan penurunan pada jumlah akhir.
 
-<Demo lang="en">
+<Demo>
   <WaterfallChartBasic />
   <template #code>
 

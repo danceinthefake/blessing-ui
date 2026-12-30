@@ -6,7 +6,7 @@ title: SlopeChart
 
 Bandingkan arah perubahan antara dua waktu.
 
-<Demo lang="en">
+<Demo>
   <SlopeChartBasic />
   <template #code>
 

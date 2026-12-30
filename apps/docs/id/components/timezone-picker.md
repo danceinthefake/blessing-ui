@@ -6,7 +6,7 @@ title: TimezonePicker
 
 Pilih zona waktu rapat.
 
-<Demo lang="en">
+<Demo>
   <TimezonePickerBasic />
   <template #code>
 

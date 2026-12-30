@@ -6,7 +6,7 @@ title: Marker
 
 Tandai awal pesan yang belum dibaca.
 
-<Demo lang="en">
+<Demo>
   <MarkerBasic />
   <template #code>
 

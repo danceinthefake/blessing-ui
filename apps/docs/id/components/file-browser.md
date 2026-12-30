@@ -6,7 +6,7 @@ title: FileBrowser
 
 Buka folder lalu cari berkas di dalamnya.
 
-<Demo lang="en">
+<Demo>
   <FileBrowserBasic />
   <template #code>
 

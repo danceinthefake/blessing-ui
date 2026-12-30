@@ -6,7 +6,7 @@ title: Section
 
 Beri judul pada bagian halaman.
 
-<Demo lang="en">
+<Demo>
   <SectionBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Beri judul pada bagian halaman.
   </template>
 </Demo>
 
-<Demo lang="en" title="Judul menggantung">
+<Demo title="Judul menggantung">
   <SectionHanging />
   <template #code>
 

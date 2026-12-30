@@ -6,7 +6,7 @@ title: BudgetBars
 
 Bandingkan pengeluaran dengan anggaran tiap kategori.
 
-<Demo lang="en">
+<Demo>
   <BudgetBarsBasic />
   <template #code>
 

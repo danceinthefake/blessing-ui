@@ -6,7 +6,7 @@ title: WorkInstructions
 
 Ikuti petunjuk kerja secara berurutan.
 
-<Demo lang="en">
+<Demo>
   <WorkInstructionsBasic />
   <template #code>
 

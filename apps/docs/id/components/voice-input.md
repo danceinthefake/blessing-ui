@@ -6,7 +6,7 @@ title: VoiceInput
 
 Ucapkan permintaan lalu periksa teksnya.
 
-<Demo lang="en">
+<Demo>
   <VoiceInputBasic />
   <template #code>
 

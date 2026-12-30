@@ -6,7 +6,7 @@ title: LessonVideo
 
 Ikuti pelajaran video bersama catatan.
 
-<Demo lang="en">
+<Demo>
   <LessonVideoBasic />
   <template #code>
 

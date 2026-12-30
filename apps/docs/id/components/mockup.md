@@ -6,7 +6,7 @@ title: Mockup
 
 Tinjau tampilan aplikasi dalam bingkai perangkat.
 
-<Demo lang="en">
+<Demo>
   <MockupBasic />
   <template #code>
 

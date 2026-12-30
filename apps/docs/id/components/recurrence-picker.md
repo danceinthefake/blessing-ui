@@ -6,7 +6,7 @@ title: RecurrencePicker
 
 Atur seberapa sering acara berulang.
 
-<Demo lang="en">
+<Demo>
   <RecurrencePickerBasic />
   <template #code>
 

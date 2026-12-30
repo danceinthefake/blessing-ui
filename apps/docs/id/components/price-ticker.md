@@ -6,7 +6,7 @@ title: PriceTicker
 
 Ikuti perubahan harga dalam daftar berjalan.
 
-<Demo lang="en">
+<Demo>
   <PriceTickerBasic />
   <template #code>
 

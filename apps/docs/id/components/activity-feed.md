@@ -6,7 +6,7 @@ title: ActivityFeed
 
 Telusuri kegiatan terbaru.
 
-<Demo lang="en">
+<Demo>
   <ActivityFeedBasic />
   <template #code>
 

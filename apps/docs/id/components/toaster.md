@@ -6,7 +6,7 @@ title: Toaster
 
 Tampilkan hasil tindakan lalu coba urungkan.
 
-<Demo lang="en">
+<Demo>
   <ToasterBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Tampilkan hasil tindakan lalu coba urungkan.
   </template>
 </Demo>
 
-<Demo lang="en" title="Urungkan">
+<Demo title="Urungkan">
   <ToasterUndo />
   <template #code>
 

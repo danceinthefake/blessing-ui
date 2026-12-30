@@ -6,7 +6,7 @@ title: DeliveryPicker
 
 Pilih jadwal pengiriman pesanan.
 
-<Demo lang="en">
+<Demo>
   <DeliveryPickerBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: FeatureGrid
 
 Bandingkan fitur produk.
 
-<Demo lang="en">
+<Demo>
   <FeatureGridBasic />
   <template #code>
 

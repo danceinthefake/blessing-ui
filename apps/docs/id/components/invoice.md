@@ -6,7 +6,7 @@ title: Invoice
 
 Periksa rincian tagihan dan jumlah yang belum dibayar.
 
-<Demo lang="en">
+<Demo>
   <InvoiceBasic />
   <template #code>
 

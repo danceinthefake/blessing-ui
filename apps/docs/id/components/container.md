@@ -6,7 +6,7 @@ title: Container
 
 Batasi lebar kolom bacaan.
 
-<Demo lang="en">
+<Demo>
   <ContainerBasic />
   <template #code>
 

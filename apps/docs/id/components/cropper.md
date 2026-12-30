@@ -6,7 +6,7 @@ title: Cropper
 
 Pilih bagian gambar yang ingin dipertahankan.
 
-<Demo lang="en">
+<Demo>
   <CropperBasic />
   <template #code>
 

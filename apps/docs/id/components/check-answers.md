@@ -6,7 +6,7 @@ title: CheckAnswers
 
 Tinjau jawaban sebelum mengirim.
 
-<Demo lang="en">
+<Demo>
   <CheckAnswersBasic />
   <template #code>
 

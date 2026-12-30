@@ -6,7 +6,7 @@ title: BulletChart
 
 Bandingkan hasil aktual dengan sasaran.
 
-<Demo lang="en">
+<Demo>
   <BulletChartBasic />
   <template #code>
 

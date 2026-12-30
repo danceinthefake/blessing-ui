@@ -6,7 +6,7 @@ title: PricingTable
 
 Bandingkan paket sebelum memilih.
 
-<Demo lang="en">
+<Demo>
   <PricingTableBasic />
   <template #code>
 

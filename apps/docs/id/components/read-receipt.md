@@ -6,7 +6,7 @@ title: ReadReceipt
 
 Periksa apakah pesan sudah dibaca.
 
-<Demo lang="en">
+<Demo>
   <ReadReceiptBasic />
   <template #code>
 

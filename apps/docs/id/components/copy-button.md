@@ -6,7 +6,7 @@ title: CopyButton
 
 Salin nilai dan periksa hasilnya.
 
-<Demo lang="en">
+<Demo>
   <CopyButtonBasic />
   <template #code>
 

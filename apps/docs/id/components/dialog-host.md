@@ -6,7 +6,7 @@ title: DialogHost
 
 Buka dialog dari kode aplikasi.
 
-<Demo lang="en">
+<Demo>
   <DialogHostBasic />
   <template #code>
 

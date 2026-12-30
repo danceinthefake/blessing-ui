@@ -6,7 +6,7 @@ title: PinPad
 
 Masukkan PIN lewat papan angka.
 
-<Demo lang="en">
+<Demo>
   <PinPadBasic />
   <template #code>
 

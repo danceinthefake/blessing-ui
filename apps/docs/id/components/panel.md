@@ -6,7 +6,7 @@ title: Panel
 
 Satukan kontrol terkait di bawah satu judul.
 
-<Demo lang="en">
+<Demo>
   <PanelBasic />
   <template #code>
 

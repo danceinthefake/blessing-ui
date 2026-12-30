@@ -6,7 +6,7 @@ title: FaqSearch
 
 Cari jawaban dari pertanyaan yang sering diajukan.
 
-<Demo lang="en">
+<Demo>
   <FaqSearchBasic />
   <template #code>
 

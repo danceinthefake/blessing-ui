@@ -6,7 +6,7 @@ title: RecordHeader
 
 Pastikan identitas catatan sebelum bertindak.
 
-<Demo lang="en">
+<Demo>
   <RecordHeaderBasic />
   <template #code>
 

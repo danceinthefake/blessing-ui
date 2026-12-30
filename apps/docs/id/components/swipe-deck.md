@@ -6,7 +6,7 @@ title: SwipeDeck
 
 Tinjau kartu satu per satu dan urungkan pilihan.
 
-<Demo lang="en">
+<Demo>
   <SwipeDeckBasic />
   <template #code>
 

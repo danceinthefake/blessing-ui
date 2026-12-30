@@ -6,7 +6,7 @@ title: PaletteViewer
 
 Bandingkan tingkat terang dan gelap dalam palet.
 
-<Demo lang="en">
+<Demo>
   <PaletteViewerBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Breadcrumb
 
 Kembali ke halaman induk melalui jejak navigasi.
 
-<Demo lang="en">
+<Demo>
   <BreadcrumbBasic />
   <template #code>
 

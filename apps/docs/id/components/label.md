@@ -6,7 +6,7 @@ title: Label
 
 Beri nama yang terlihat pada kolom isian.
 
-<Demo lang="en">
+<Demo>
   <LabelBasic />
   <template #code>
 

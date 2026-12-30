@@ -6,7 +6,7 @@ title: Lightbox
 
 Periksa gambar dalam ukuran besar.
 
-<Demo lang="en">
+<Demo>
   <LightboxBasic />
   <template #code>
 

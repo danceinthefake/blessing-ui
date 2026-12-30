@@ -6,7 +6,7 @@ title: LogViewer
 
 Temukan kejadian dalam aliran catatan.
 
-<Demo lang="en">
+<Demo>
   <LogViewerBasic />
   <template #code>
 
