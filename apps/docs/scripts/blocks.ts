@@ -71,7 +71,13 @@ aside: false
 
 ## Into your app
 
-Run \`npx blessing-ui add ${slug}\` to copy the folder to \`src/features/${slug}/\` (SvelteKit: \`src/lib/features/${slug}/\`). Then render \`index.svelte\` from a page. ${intoApp(folder)}
+Copy the source into \`src/features/${slug}/\` or \`src/lib/features/${slug}/\` in SvelteKit.
+
+\`\`\`sh
+npx blessing-ui add ${slug}
+\`\`\`
+
+Render \`index.svelte\` from a page. ${intoApp(folder)}
 
 <script setup>
 import meta from "./${slug}/meta";

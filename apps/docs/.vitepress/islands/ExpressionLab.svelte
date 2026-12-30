@@ -116,7 +116,7 @@
     {/each}
   </div>
   <details>
-    <summary>{id ? "Lihat konfigurasi pratinjau" : "View preview configuration"}</summary>
+    <summary>{id ? "Lihat konfigurasi" : "View configuration"}</summary>
     <pre>provideExpression({JSON.stringify(section, null, 2)})</pre>
     <pre>BlessButton {JSON.stringify(button, null, 2)}</pre>
   </details>

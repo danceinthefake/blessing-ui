@@ -106,7 +106,7 @@ The main button stands out by weight (solid against outline), not by color. Hove
 
 ## Shape, moods, and light
 
-Cards and panels use calm soft corners (`--bless-radius: 14px`) with borderless `surface` elevation ("Light, not lines"). Buttons, switches, chips, and soft-wash badges are clean un-skewed pills (`--bless-radius-pill`), and inputs are flat `0px`-radius manuscript underlines ("Write on the page"). The −10° lean (`--bless-lean`) stays strictly on rectangular app tags, eyecatches, and `BlessNovelBox` speaker nameplates. Three moods—sunlit porcelain **Daylight**, backlit **Golden hour**, and starry cobalt **Night**—set paper and light, paired with three typographic voices (UI sans, `--bless-font-serif`, and tabular monospace) while six character palettes supply the accent. The teardrop lives in the [mark](./brand#mark). [Conventions](/guide/conventions#shape) shows the tokens in practice.
+Cards and panels use calm soft corners (`--bless-radius: 14px`) with borderless `surface` elevation ("Light, not lines"). Buttons, switches, chips, and soft-wash badges are clean un-skewed pills (`--bless-radius-pill`), and inputs are flat `0px`-radius manuscript underlines ("Write on the page"). The −10° lean (`--bless-lean`) stays strictly on rectangular app tags, eyecatches, and `BlessNovelBox` speaker nameplates. Three moods—sunlit porcelain **Daylight**, backlit **Golden hour**, and starry cobalt **Night**—set paper and light, paired with three typographic voices (UI sans, `--bless-font-serif`, and tabular monospace) while six character palettes supply the accent. The teardrop lives in the [mark](/design/brand#mark). [Conventions](/guide/conventions#shape) shows the tokens in practice.
 
 ## Motion
 

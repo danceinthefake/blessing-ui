@@ -4,7 +4,7 @@
 
 Mark the chapter as read. Change its Expression, then undo.
 
-**Preview.** These settings are unavailable in blessing-ui 0.16.0.
+To use these settings in your app, [install blessing-ui](/guide/install) 0.17.0 or later.
 
 <ExpressionLab lang="en" />
 
@@ -23,11 +23,11 @@ Change the palette or mood in Appearance. The same Expression still applies.
 
 ## Configure a section
 
-In the preview API, call `provideExpression` during Svelte component initialization at the application or section boundary. Pass a getter for reactive settings. Read the result with `useExpression()` and call the returned function in markup or a derived value. A component's `expression` prop changes only that component.
+Call `provideExpression` during Svelte component initialization at the application or section boundary. Pass a getter for reactive settings. Read the result with `useExpression()` and call the returned function in markup or a derived value. A component's `expression` prop changes only that component.
 
 Set section motion to **Off**, then set button motion to **On** and focus the button. The `expressionMotion` option inherits independently. Omit either option to follow the parent. System reduced motion always wins. The result appears immediately in every case.
 
-[Try Button in 0.16.0](/components/button)
+[Try Button](/components/button)
 
 [Explore motion settings](/guide/motion)
 

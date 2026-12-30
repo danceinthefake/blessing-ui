@@ -4,7 +4,7 @@
 
 Tandai bab ini sudah dibaca. Ubah ekspresinya, lalu urungkan.
 
-**Pratinjau.** Pengaturan ini belum tersedia di blessing-ui 0.16.0.
+Untuk memakai pengaturan ini di aplikasi Anda, [pasang blessing-ui](/id/guide/install) versi 0.17.0 atau lebih baru.
 
 <ExpressionLab lang="id" />
 
@@ -23,11 +23,11 @@ Coba ubah palet atau suasana di menu Tampilan. Ekspresi yang dipilih tetap berla
 
 ## Atur satu bagian
 
-Di API pratinjau, panggil `provideExpression` saat menginisialisasi komponen Svelte di tingkat aplikasi atau bagian. Gunakan fungsi untuk membaca pengaturan yang reaktif. Panggil `useExpression()`, lalu jalankan fungsi yang dikembalikannya di markup atau nilai turunan. Prop `expression` pada komponen hanya berlaku untuk komponen itu.
+Panggil `provideExpression` saat menginisialisasi komponen Svelte di tingkat aplikasi atau bagian. Gunakan fungsi untuk membaca pengaturan yang reaktif. Panggil `useExpression()`, lalu jalankan fungsi yang dikembalikannya di markup atau nilai turunan. Prop `expression` pada komponen hanya berlaku untuk komponen itu.
 
 Pilih **Nonaktif** untuk gerak bagian dan **Aktif** untuk gerak tombol, lalu pindahkan fokus ke tombol. Pengaturan `expressionMotion` diwariskan secara terpisah. Kosongkan salah satu opsi agar mengikuti induknya. Jika sistem mengurangi gerak, animasi tetap dinonaktifkan. Hasilnya selalu langsung terlihat.
 
-[Coba tombol versi 0.16.0](/id/components/button)
+[Coba tombol](/id/components/button)
 
 [Pelajari pengaturan gerak](/id/guide/motion)
 

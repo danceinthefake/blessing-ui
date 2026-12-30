@@ -106,7 +106,7 @@ Tombol utama menonjol lewat bobotnya (penuh lawan garis tepi), bukan lewat warna
 
 ## Bentuk, suasana, dan cahaya {#shape}
 
-Kartu dan panel memakai sudut lembut (`--bless-radius: 14px`) dengan elevasi `surface` tanpa garis tepi ("Cahaya, bukan garis"). Tombol, switch, chip, dan lencana sapuan lembut berbentuk pil bulat tanpa miring (`--bless-radius-pill`), dan isian adalah garis bawah naskah datar `0px` ("Menulis di halaman"). Kemiringan −10° (`--bless-lean`) khusus untuk label aplikasi persegi, eyecatch, dan pelat nama `BlessNovelBox`. Tiga suasana—**Daylight** porselen hangat, **Senja** keemasan, dan **Night** kobalt berbintang—mengatur kertas dan cahaya, dipadukan dengan tiga suara tipografi (sans UI, `--bless-font-serif`, dan monospace tabular) sementara enam palet memberi warna aksen. Bentuk tetes ada di [logo](./brand#mark). [Konvensi](/id/guide/conventions#shape) menunjukkan tokennya dalam praktik.
+Kartu dan panel memakai sudut lembut (`--bless-radius: 14px`) dengan elevasi `surface` tanpa garis tepi ("Cahaya, bukan garis"). Tombol, switch, chip, dan lencana sapuan lembut berbentuk pil bulat tanpa miring (`--bless-radius-pill`), dan isian adalah garis bawah naskah datar `0px` ("Menulis di halaman"). Kemiringan −10° (`--bless-lean`) khusus untuk label aplikasi persegi, eyecatch, dan pelat nama `BlessNovelBox`. Tiga suasana—**Daylight** porselen hangat, **Senja** keemasan, dan **Night** kobalt berbintang—mengatur kertas dan cahaya, dipadukan dengan tiga suara tipografi (sans UI, `--bless-font-serif`, dan monospace tabular) sementara enam palet memberi warna aksen. Bentuk tetes ada di [logo](/id/design/brand#mark). [Konvensi](/id/guide/conventions#shape) menunjukkan tokennya dalam praktik.
 
 ## Gerak {#motion}
 

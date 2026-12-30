@@ -1,6 +1,6 @@
-# Moving from 0.16.0 to the next Svelte release
+# Moving from 0.16.0 to 0.17.0
 
-If your app uses the published 0.16.0 package, keep the existing imports and examples. The [English playground](https://ui.blessing.id/guide/expressions) and [Indonesian playground](https://ui.blessing.id/id/guide/expressions) preview the next API. The example below needs a build with Expression support. Before you upgrade, read the [changelog](CHANGELOG.md).
+Upgrade with `npm install blessing-ui@0.17.0`. Keep your existing component imports. The [English playground](https://ui.blessing.id/guide/expressions) and [Indonesian playground](https://ui.blessing.id/id/guide/expressions) let you try the new Expression settings. Before you upgrade, read the [changelog](CHANGELOG.md).
 
 ## Keep the same chapter open
 

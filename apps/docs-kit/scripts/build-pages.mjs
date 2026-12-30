@@ -18,6 +18,8 @@ async function main() {
   // The credits pages name SvelteKit, so they differ from the old VitePress HTML.
   const accepted = new Set(["/design/credits", "/id/design/credits"]);
   if (!existsSync(resolve(kit, "static/assets/docs.css"))) throw new Error("Missing stylesheet");
+  // A previous SvelteKit build can contain older copy. Only compare with VitePress.
+  const previousKitBuild = existsSync(resolve(docs, "dist/_app"));
   let diff = 0;
   let skipped = 0;
   for (let i = 0; i < pages.length; i++) {
@@ -29,7 +31,7 @@ async function main() {
     const file = resolve(outDir, rel);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, document(lang, title, css, app));
-    if (!existsSync(page.html)) skipped++;
+    if (previousKitBuild || !existsSync(page.html)) skipped++;
     else if (text(app) !== text(sliceApp(readFileSync(page.html, "utf8")))) {
       if (!accepted.has(page.route)) diff++;
     }
