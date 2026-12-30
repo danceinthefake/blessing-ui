@@ -5,13 +5,21 @@ aside: false
 
 # Timesheet
 
-<p class="bless-lead">A week of time entries, the normal hours and overtime of each day, and the pay so far. Overtime follows the Indonesian rules: 1.5 times for the first hour on a work day, then 2 times, and more on a rest day. A sent week goes to approval and does not change.</p>
+<p class="bless-lead">Review the hours and send the week to Bayu for approval. The week then locks.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/timesheet-frame')" />
 
+The sample separates regular hours from overtime and shows the pay so far. Sending the week starts review. Bayu still needs to approve it.
+
 ## Into your app
 
-Run `npx blessing-ui add timesheet` to copy the folder to `src/features/timesheet/` (SvelteKit: `src/lib/features/timesheet/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/timesheet/` or `src/lib/features/timesheet/` in SvelteKit.
+
+```sh
+npx blessing-ui add timesheet
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./timesheet/meta";

@@ -5,13 +5,21 @@ aside: false
 
 # News
 
-<p class="bless-lead">Dated news rows with NEW! badges and category tabs under an oversized watermark: the front page of an official site.</p>
+<p class="bless-lead">Find the newest announcement in a category.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/news-frame')" />
 
+Dated news rows with NEW! badges and category tabs under an oversized watermark: the front page of an official site.
+
 ## Into your app
 
-Run `npx blessing-ui add news` to copy the folder to `src/features/news/` (SvelteKit: `src/lib/features/news/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/news/` or `src/lib/features/news/` in SvelteKit.
+
+```sh
+npx blessing-ui add news
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./news/meta";

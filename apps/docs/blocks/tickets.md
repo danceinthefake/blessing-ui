@@ -5,13 +5,21 @@ aside: false
 
 # Tickets
 
-<p class="bless-lead">Seats for a show: pick them on the map, or ask for the best seats side by side in a zone. A seat that someone takes first comes off your order with a reason, and paid seats become tickets with a code.</p>
+<p class="bless-lead">Pick adjacent seats on the map or ask for the best available pair.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/tickets-frame')" />
 
+Seats for a show: pick them on the map, or ask for the best seats side by side in a zone. A seat that someone takes first comes off your order with a reason, and paid seats become tickets with a code.
+
 ## Into your app
 
-Run `npx blessing-ui add tickets` to copy the folder to `src/features/tickets/` (SvelteKit: `src/lib/features/tickets/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/tickets/` or `src/lib/features/tickets/` in SvelteKit.
+
+```sh
+npx blessing-ui add tickets
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./tickets/meta";

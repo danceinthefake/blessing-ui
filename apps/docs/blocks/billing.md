@@ -5,13 +5,21 @@ aside: false
 
 # Billing
 
-<p class="bless-lead">The plan, the usage, the card, and the invoices of an account. An overdue invoice shows at the top with a way to pay it. A smaller plan that cannot hold your seats or files says what to remove first.</p>
+<p class="bless-lead">Find an overdue invoice and review the payment method.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/billing-frame')" />
 
+The plan, the usage, the card, and the invoices of an account. An overdue invoice shows at the top with a way to pay it. A smaller plan that cannot hold your seats or files says what to remove first.
+
 ## Into your app
 
-Run `npx blessing-ui add billing` to copy the folder to `src/features/billing/` (SvelteKit: `src/lib/features/billing/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/billing/` or `src/lib/features/billing/` in SvelteKit.
+
+```sh
+npx blessing-ui add billing
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./billing/meta";

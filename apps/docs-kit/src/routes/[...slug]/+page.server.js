@@ -25,7 +25,9 @@ export function load({ params }) {
 // Link each island stylesheet in the head so the first paint has its layout.
 function islandStyles(html) {
   if (html.includes('class="code-guide reading ')) {
-    return manifestStyles(html, ["/sections.css"]);
+    const styles = ["/sections.css"];
+    if (html.includes('class="component-index"')) styles.push("/components.css");
+    return manifestStyles(html, styles);
   }
   if (html.includes('class="code-guide component-guide"')) {
     return manifestStyles(html, ["/components.css"]);

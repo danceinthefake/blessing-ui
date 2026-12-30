@@ -5,13 +5,21 @@ aside: false
 
 # Release
 
-<p class="bless-lead">Blu-ray and CD release cards with cover, price, date, and a purchase button, soonest first. The grid reflows on phones.</p>
+<p class="bless-lead">Compare release dates and prices before choosing an edition.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/release-frame')" />
 
+Blu-ray and CD release cards with cover, price, date, and a purchase button, soonest first. The grid reflows on phones.
+
 ## Into your app
 
-Run `npx blessing-ui add release` to copy the folder to `src/features/release/` (SvelteKit: `src/lib/features/release/`). Then render `index.svelte` from a page. It has no data layer: the arrays at the top of `index.svelte` are where your data goes.
+Copy the source into `src/features/release/` or `src/lib/features/release/` in SvelteKit.
+
+```sh
+npx blessing-ui add release
+```
+
+Render `index.svelte` from a page. Replace the sample arrays at the top of `index.svelte` with your data.
 
 <script setup>
 import meta from "./release/meta";

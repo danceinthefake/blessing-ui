@@ -5,13 +5,21 @@ aside: false
 
 # Chat
 
-<p class="bless-lead">A conversation thread that sticks to the bottom, with a composer that sends on Enter (never mid-IME conversion) and a typing indicator.</p>
+<p class="bless-lead">Send a message and follow the reply at the end of the thread.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/chat-frame')" />
 
+A conversation thread that sticks to the bottom, with a composer that sends on Enter (never mid-IME conversion) and a typing indicator.
+
 ## Into your app
 
-Run `npx blessing-ui add chat` to copy the folder to `src/features/chat/` (SvelteKit: `src/lib/features/chat/`). Then render `index.svelte` from a page. Messages live in `useChat.ts`. Swap its canned reply for your socket or API, and `send()` for your post call.
+Copy the source into `src/features/chat/` or `src/lib/features/chat/` in SvelteKit.
+
+```sh
+npx blessing-ui add chat
+```
+
+Render `index.svelte` from a page. Messages live in `useChat.svelte.ts`. Swap its canned reply for your socket or API, and `send()` for your post call.
 
 <script setup>
 import meta from "./chat/meta";

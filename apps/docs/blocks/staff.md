@@ -5,13 +5,21 @@ aside: false
 
 # Staff & Cast
 
-<p class="bless-lead">Credits as two definition lists side by side, with roles in ink labels and names beside them. On a phone, they stack.</p>
+<p class="bless-lead">Find a role and see who worked on it.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/staff-frame')" />
 
+Credits as two definition lists side by side, with roles in ink labels and names beside them. On a phone, they stack.
+
 ## Into your app
 
-Run `npx blessing-ui add staff` to copy the folder to `src/features/staff/` (SvelteKit: `src/lib/features/staff/`). Then render `index.svelte` from a page. It has no data layer: the arrays at the top of `index.svelte` are where your data goes.
+Copy the source into `src/features/staff/` or `src/lib/features/staff/` in SvelteKit.
+
+```sh
+npx blessing-ui add staff
+```
+
+Render `index.svelte` from a page. Replace the sample arrays at the top of `index.svelte` with your data.
 
 <script setup>
 import meta from "./staff/meta";

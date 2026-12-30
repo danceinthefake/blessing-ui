@@ -5,13 +5,21 @@ aside: false
 
 # Profile
 
-<p class="bless-lead">A public profile: cover, avatar, bio, and counts with Follow, a year of activity as a heatmap, and tabs for works, recent activity, and badges. Follow updates the count at once and undoes it if the server says no.</p>
+<p class="bless-lead">Check a year of activity and follow the author.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/profile-frame')" />
 
+A public profile: cover, avatar, bio, and counts with Follow, a year of activity as a heatmap, and tabs for works, recent activity, and badges. Follow updates the count at once and undoes it if the server says no.
+
 ## Into your app
 
-Run `npx blessing-ui add profile` to copy the folder to `src/features/profile/` (SvelteKit: `src/lib/features/profile/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/profile/` or `src/lib/features/profile/` in SvelteKit.
+
+```sh
+npx blessing-ui add profile
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./profile/meta";

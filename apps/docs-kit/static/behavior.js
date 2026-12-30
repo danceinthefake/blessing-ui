@@ -99,7 +99,6 @@ markNav();
 bindInstallGuide();
 fillOutline();
 fillUpdated();
-waitCards();
 addEventListener("scroll", markNav, { passive: true });
 bindBlockPreviews();
 bindBlockFrame();
@@ -138,23 +137,6 @@ document.addEventListener("click", async (event) => {
     window.getSelection().selectAllChildren(pre.querySelector("code") ?? pre);
   }
 });
-
-function waitCards() {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced || typeof IntersectionObserver !== "function") return;
-  for (const grid of document.querySelectorAll(".cards")) {
-    if (grid.closest(".component-index")) continue;
-    if (grid.getBoundingClientRect().top < innerHeight) continue;
-    grid.classList.add("cards--wait");
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      grid.classList.remove("cards--wait");
-      grid.classList.add("bless-stagger");
-      observer.disconnect();
-    }, { threshold: 0.15 });
-    observer.observe(grid);
-  }
-}
 
 function fillUpdated() {
   const format = new Intl.DateTimeFormat(undefined, { dateStyle: "short", timeStyle: "short" });
@@ -336,117 +318,92 @@ function closeSearch() {
   document.querySelector(".DocSearch-Button")?.focus({ preventScroll: true });
 }
 
-const blockFiles = new Map();
+// Keep the last good file visible while a selection loads. A failed load can be retried.
+const source = document.querySelector(".block[data-source]");
+if (source) bindSource(source);
+
+function bindSource(block) {
+  const panel = block.querySelector(".block__code");
+  const select = panel.querySelector("select");
+  const code = panel.querySelector("code");
+  const status = panel.querySelector('[role="status"]');
+  const fallback = panel.querySelector("textarea");
+  let current = select.value;
+  let files;
+  select.addEventListener("change", () => run("select"));
+  for (const button of panel.querySelectorAll("[data-copy]")) {
+    button.addEventListener("click", () => run(button.dataset.copy));
+  }
+
+  async function run(action) {
+    if (panel.ariaBusy === "true") return;
+    status.textContent = "";
+    fallback.hidden = true;
+    fallback.value = "";
+    panel.ariaBusy = "true";
+    try {
+      if (action === "file") return await copy(code.textContent, current);
+      const names = [...select.options].map((option) => option.value);
+      if (!files) {
+        status.textContent = "Loading files…";
+        files = await loadSource(block.dataset.source, names);
+      }
+      if (action === "all") {
+        const text = names.map((name) => `/* ---- ${name} ---- */\n${files[name]}`).join("\n\n");
+        return await copy(text, "all files");
+      }
+      current = select.value;
+      code.textContent = files[current];
+      code.parentElement.scrollTop = 0;
+      status.textContent = current;
+    } catch {
+      status.textContent = `Could not load the files. Still showing ${current}. Try again.`;
+    } finally {
+      select.value = current;
+      panel.ariaBusy = "false";
+    }
+  }
+
+  async function copy(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = `Copied ${label}`;
+    } catch {
+      fallback.value = text;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+      fallback.scrollTop = 0;
+      status.textContent = `Copy ${label} manually from the selected text.`;
+    }
+  }
+}
+
+async function loadSource(url, names) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(String(response.status));
+  const files = await response.json();
+  if (!names.every((name) => typeof files[name] === "string")) throw new Error("Incomplete source");
+  return files;
+}
 
 function blockAction(button) {
   const block = button.closest(".block");
-  if (!block) return;
-  const label = button.textContent.trim();
-  if (label === "Show code" || label === "Hide code") {
-    toggleBlockCode(button);
+  if (button.matches(".block__toggle")) {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "Hide code" : "Show code";
+    block.querySelector(".block__code").hidden = !open;
     return;
   }
-  if (label === "Desktop" || label === "Phone") {
-    setBlockWidth(block, label === "Phone");
-    return;
-  }
-  if (label === "Copy all" || label === "Copy file" || label === "Copied") {
-    copyBlock(button);
-    return;
-  }
-  if (button.getAttribute("role") === "tab") selectBlockFile(button);
-}
-
-function toggleBlockCode(button) {
-  const panel = button.closest(".block")?.querySelector(".block__code");
-  const open = button.getAttribute("aria-expanded") !== "true";
-  button.setAttribute("aria-expanded", String(open));
-  button.textContent = open ? "Hide code" : "Show code";
-  if (panel) panel.style.display = open ? "" : "none";
-}
-
-function setBlockWidth(block, phone) {
+  if (!button.dataset.width) return;
+  const phone = button.dataset.width === "phone";
   const preview = block.querySelector(".block__preview");
-  if (!preview) return;
   preview.classList.toggle("block__preview--phone", phone);
   preview.classList.toggle("block__preview--desktop", !phone);
-  for (const button of block.querySelectorAll(".block__seg button")) {
-    button.setAttribute("aria-pressed", String(button.textContent.trim() === (phone ? "Phone" : "Desktop")));
+  for (const option of block.querySelectorAll("[data-width]")) {
+    option.setAttribute("aria-pressed", String(option === button));
   }
-}
-
-function selectBlockFile(button) {
-  const block = button.closest(".block");
-  if (!block) return;
-  for (const tab of block.querySelectorAll(".block__tabs [role=tab]")) {
-    tab.setAttribute("aria-selected", String(tab === button));
-  }
-  showBlockFile(block, button.textContent.trim());
-}
-
-function copyBlock(button) {
-  const block = button.closest(".block");
-  if (!block) return;
-  const kind = button.closest(".block__tabs") ? "file" : "all";
-  const label = kind === "file" ? "Copy file" : "Copy all";
-  blockSource(block, kind).then((text) => {
-    if (!text) return;
-    return navigator.clipboard.writeText(text).then(() => {
-      button.textContent = "Copied";
-      setTimeout(() => {
-        button.textContent = label;
-      }, 1200);
-    });
-  }).catch(() => {});
-}
-
-function showBlockFile(block, name) {
-  loadBlockFiles(block).then((files) => {
-    const code = block.querySelector(".block__src code");
-    if (!code || !files || !(name in files)) return;
-    code.textContent = files[name];
-  }).catch(() => {});
-}
-
-function blockSource(block, kind) {
-  return loadBlockFiles(block).then((files) => {
-    if (!files) return block.querySelector(".block__src")?.innerText ?? "";
-    if (kind === "file") {
-      const active = block.querySelector(".block__tabs [role=tab][aria-selected=true]");
-      return files[active?.textContent.trim()] ?? "";
-    }
-    const names = Object.keys(files).sort((a, b) =>
-      a === "index.svelte" ? -1 : b === "index.svelte" ? 1 : a.localeCompare(b),
-    );
-    return names.map((name) => `/* ---- ${name} ---- */\n${files[name]}`).join("\n\n");
-  });
-}
-
-function loadBlockFiles(block) {
-  const slug = blockSlug(block);
-  if (!slug) return Promise.resolve(null);
-  if (blockFiles.has(slug)) return Promise.resolve(blockFiles.get(slug));
-  return fetch(`/block-src/${slug}.json`).then((response) => {
-    if (!response.ok) throw new Error(String(response.status));
-    return response.json();
-  }).then((files) => {
-    blockFiles.set(slug, files);
-    return files;
-  }).catch(() => {
-    blockFiles.set(slug, null);
-    return null;
-  });
-}
-
-function blockSlug(block) {
-  const src =
-    block.querySelector("iframe.block__frame")?.getAttribute("src") ||
-    block.querySelector("a.block__open")?.getAttribute("href") ||
-    "";
-  const name = src.split("?")[0].replace(/\/$/, "").split("/").pop() || "";
-  if (name.endsWith("-frame")) return name.slice(0, -"-frame".length);
-  if (name.endsWith("-full")) return name.slice(0, -"-full".length);
-  return "";
 }
 
 function bindBlockPreviews() {
@@ -587,7 +544,8 @@ function filterComponents(root) {
       section.hidden = before === count;
     }
     const empty = id ? "Tidak ada hasil. Coba nama lain atau atur ulang." : "No matches. Try another name or reset the filters.";
-    const unit = id ? "halaman" : count === 1 ? "page" : "pages";
+    const noun = root.closest(".blocks-docs") ? "block" : "page";
+    const unit = id ? "halaman" : count === 1 ? noun : noun + "s";
     status.textContent = count ? count + " " + unit : empty;
   }
 }

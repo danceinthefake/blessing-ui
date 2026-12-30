@@ -5,13 +5,21 @@ aside: false
 
 # Landing page
 
-<p class="bless-lead">A product landing page: a hero with two calls to action, a logo row, the features, numbers that count up, quotes from customers, an FAQ, and a closing call to action.</p>
+<p class="bless-lead">Follow the main action from the product introduction.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/landing-frame')" />
 
+A product landing page: a hero with two calls to action, a logo row, the features, numbers that count up, quotes from customers, an FAQ, and a closing call to action.
+
 ## Into your app
 
-Run `npx blessing-ui add landing` to copy the folder to `src/features/landing/` (SvelteKit: `src/lib/features/landing/`). Then render `index.svelte` from a page. It has no data layer: the arrays at the top of `index.svelte` are where your data goes.
+Copy the source into `src/features/landing/` or `src/lib/features/landing/` in SvelteKit.
+
+```sh
+npx blessing-ui add landing
+```
+
+Render `index.svelte` from a page. Replace the sample arrays at the top of `index.svelte` with your data.
 
 <script setup>
 import meta from "./landing/meta";

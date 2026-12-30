@@ -5,13 +5,21 @@ aside: false
 
 # Pricing
 
-<p class="bless-lead">Three tiers with a monthly and yearly switch, a highlighted recommended plan, and a feature checklist.</p>
+<p class="bless-lead">Switch from monthly to yearly billing to compare plans.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/pricing-frame')" />
 
+Three tiers with a monthly and yearly switch, a highlighted recommended plan, and a feature checklist.
+
 ## Into your app
 
-Run `npx blessing-ui add pricing` to copy the folder to `src/features/pricing/` (SvelteKit: `src/lib/features/pricing/`). Then render `index.svelte` from a page. It has no data layer: the arrays at the top of `index.svelte` are where your data goes.
+Copy the source into `src/features/pricing/` or `src/lib/features/pricing/` in SvelteKit.
+
+```sh
+npx blessing-ui add pricing
+```
+
+Render `index.svelte` from a page. Replace the sample arrays at the top of `index.svelte` with your data.
 
 <script setup>
 import meta from "./pricing/meta";

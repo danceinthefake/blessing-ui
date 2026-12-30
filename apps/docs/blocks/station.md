@@ -5,13 +5,21 @@ aside: false
 
 # Station
 
-<p class="bless-lead">A work station on a shop floor: the work order, a counter of good and scrap units, step-by-step instructions, and a quality check for each unit. Pause asks why the line stopped.</p>
+<p class="bless-lead">Record a finished unit and check the work order count.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/station-frame')" />
 
+A work station on a shop floor: the work order, a counter of good and scrap units, step-by-step instructions, and a quality check for each unit. Pause asks why the line stopped.
+
 ## Into your app
 
-Run `npx blessing-ui add station` to copy the folder to `src/features/station/` (SvelteKit: `src/lib/features/station/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/station/` or `src/lib/features/station/` in SvelteKit.
+
+```sh
+npx blessing-ui add station
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./station/meta";

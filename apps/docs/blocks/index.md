@@ -2,39 +2,22 @@
 title: Blocks
 ---
 
-<Eyecatch kicker="Volume 03 · finished screens" title="Blocks" num="03" :level="1" />
+# Blocks
 
-A block is a finished section, for example a news list, a schedule table, or a login form. Blessing components build it. It ships as **source that you copy into your project**. It is not a package that you import. Run `npx blessing-ui add <block>` to copy the folder into `src/features/`, or copy it by hand. Then rename what you like. Then point its data at your backend. Use the offline `api.ts` if the block has one. Otherwise use the arrays at the top of `index.svelte`.
+Try a complete screen with sample data. Choose a block to run it, inspect the files or copy the source into your project.
 
-Every block follows one contract:
+<BlockCatalog />
 
-- `index.svelte`: the block. It imports only from `blessing-ui` and its own folder.
-- `parts/`: sub-components, for a block that outgrows one file.
-- `use<Name>.svelte.ts`: state and behavior, as a Svelte module.
-- `domain.ts` and `api.ts`: types, pure helpers, and a port with an offline mock.
+## Make a block your own
 
-Nothing crosses block folders. Delete one and the others still build.
+[Install Blessing UI](/guide/install) first. Each screen has its own command to copy the source. For example, to let a teammate submit a week for approval, start with [Timesheet](/blocks/timesheet).
 
-::: tip Two kinds
-**Official site** blocks are the sections of the front page of an anime official site. These are the shapes that Blessing was drawn for. The other groups are product screens. Accounts and admin, People and messages, Work, Money, and Everyday cover every kind of site on the [site types](../design/site-types) page. Site frame has the header and the footer that go around the pages of any site. Shop has a product page and a checkout, and Marketing has a landing page.
-:::
+```sh
+npx blessing-ui add timesheet
+```
 
-<div v-for="g in groups" :key="g">
-  <h2>{{ g }}</h2>
-  <ChapterCards :items="cards(g)" />
-</div>
+Open `src/features/timesheet/` or `src/lib/features/timesheet/` in SvelteKit. Render `index.svelte` on a page. Follow the state through `useTimesheet.svelte.ts` and the calculations in `domain.ts`. Connect `api.ts` to your own data when you are ready.
 
-<script setup>
-import blocks from "../.vitepress/blocks.json";
-const groups = [...new Set(blocks.map((b) => b.group))];
-const cards = (g) =>
-  blocks
-    .filter((b) => b.group === g)
-    .map((b) => ({
-      title: b.title,
-      text: b.summary,
-      link: `/blocks/${b.slug}`,
-      img: `/preview-${b.slug}.png`,
-      imgDark: `/preview-${b.slug}-dark.png`,
-    }));
-</script>
+Small blocks keep their data in the view. Larger ones may split the view into `parts/`. [Full site](/blocks/site) brings six sections together. Its command copies the sibling folders too.
+
+See [site types](/design/site-types) for other ways to combine components.

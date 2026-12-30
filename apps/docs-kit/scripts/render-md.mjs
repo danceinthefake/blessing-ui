@@ -11,7 +11,7 @@ import {
   transformerNotationFocus,
   transformerNotationHighlight,
 } from "@shikijs/transformers";
-import { componentCatalog, componentGuide, exportCount, blockMeta, componentLink } from "./components.mjs";
+import { blockCatalog, componentCatalog, componentGuide, exportCount, blockMeta, componentLink } from "./components.mjs";
 import { renderIsland } from "./islands-ssr.mjs";
 
 const docs = resolve(import.meta.dirname, "../../docs");
@@ -336,49 +336,41 @@ async function islandBox(file, props = {}) {
   return `<div class="svelte-island" data-island="${esc(id)}" data-props="${esc(JSON.stringify(props))}">${bodyHtml}</div>`;
 }
 
-function blockCatalog() {
-  const blocks = JSON.parse(readFileSync(resolve(docs, ".vitepress/blocks.json"), "utf8"));
-  const groups = [...new Set(blocks.map((block) => block.group))];
-  return groups
-    .map((group) => {
-      const items = blocks
-        .filter((block) => block.group === group)
-        .map((block) => ({
-          title: block.title,
-          text: block.summary,
-          link: `/blocks/${block.slug}`,
-          img: `/preview-${block.slug}.png`,
-          imgDark: `/preview-${block.slug}-dark.png`,
-        }));
-      return `<div><h2>${esc(group)}</h2>${cardsHtml(items)}</div>`;
-    })
-    .join("");
-}
-
 function blockHtml(spec) {
   const names = Object.keys(spec.files).sort((a, b) =>
     a === "index.svelte" ? -1 : b === "index.svelte" ? 1 : a.localeCompare(b),
   );
-  const seg = spec.fullPage
-    ? "<!---->"
-    : `<div class="block__seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true"> Desktop </button><button type="button" aria-pressed="false"> Phone </button></div>`;
+  const width = spec.fullPage
+    ? `<a href="${esc(spec.fullPage)}" class="block__open">Open full page</a>`
+    : `<div class="block__seg" role="group" aria-label="Preview width">
+        <button type="button" data-width="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" data-width="phone" aria-pressed="false">Phone</button>
+      </div>`;
+  const height = Number.parseInt(spec.height, 10) || 0;
+  const preview = spec.fullPage ? "" : `<div class="block__preview--desktop block__preview">
+    <iframe src="${esc(spec.frame)}" class="block__frame" style="height:${height}px;" title="${esc(spec.title)} preview"></iframe>
+  </div>`;
+  const options = names.map((name) => `<option>${esc(name)}</option>`).join("");
   const used = spec.components.length
-    ? `<span class="block__used">${spec.components.map(componentLink).join(" ")}</span>`
+    ? `<div class="block__used"><strong>Components</strong>${spec.components.map(componentLink).join(" ")}</div>`
     : "";
-  const open = spec.fullPage ? "true" : "false";
-  const label = spec.fullPage ? "Hide code" : "Show code";
-  const px = spec.height ? Number.parseInt(spec.height, 10) || 0 : 0;
-  const stage = spec.fullPage
-    ? `<div class="block__full"><a href="${esc(spec.fullPage)}" class="block__open">Open full page ↗</a></div>`
-    : `<div class="block__preview--desktop block__preview" style="${spec.height ? `min-height:${px}px;` : ""}"><iframe src="${esc(spec.frame)}" class="block__frame" style="height:${px}px;" title="${esc((spec.components[0] || "Block") + " preview")}"></iframe></div>`;
-  const tabs = names
-    .map(
-      (name, index) =>
-        `<button type="button" role="tab" aria-selected="${index === 0 ? "true" : "false"}">${esc(name)}</button>`,
-    )
-    .join("");
-  const codeStyle = spec.fullPage ? "" : "display:none;";
-  return `<div class="block"><div class="block__bar">${seg}${used}<button type="button" class="block__toggle" aria-expanded="${open}">${label}</button><button type="button" class="block__toggle">Copy all</button></div>${stage}<div class="block__code" style="${codeStyle}"><div class="block__tabs" role="tablist">${tabs}<span style="flex:1;"></span><button type="button" class="block__toggle">Copy file</button></div><pre class="block__src"><code>${esc(spec.files[names[0]] ?? "")}</code></pre></div></div>`;
+  return `<div class="block-links"><a href="/blocks/">All blocks</a><a href="#into-your-app">Into your app</a></div>
+  <div class="block" data-source="/block-src/${esc(spec.slug)}.json">
+    <div class="block__bar">${width}
+      <button type="button" class="block__toggle" aria-controls="block-source" aria-expanded="false">Show code</button>
+    </div>
+    <div class="block__code" hidden id="block-source">
+      <div class="block__tabs">
+        <label>File<select>${options}</select></label>
+        <button type="button" data-copy="file">Copy file</button>
+        <button type="button" data-copy="all">Copy all</button>
+      </div>
+      <div role="status"></div>
+      <textarea hidden readonly aria-label="Copy source manually"></textarea>
+      <pre class="block__src" tabindex="0"><code>${esc(spec.files[names[0]])}</code></pre>
+    </div>
+    ${preview}
+  </div>${used}`;
 }
 
 const heroArt = `<svg class="hero-frame__art" data-v-6fc0afbe viewBox="0 0 800 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="bless-hero-bloom" cx="10%" cy="0%" r="58%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"></stop><stop offset="52%" stop-color="#ffffff" stop-opacity="0.2"></stop><stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop></radialGradient><path id="bless-hero-petal" d="M0,-8 C3.6,-6 6,-1.6 4.4,4.4 C2.6,8 -2.6,8 -4.4,4.4 C-6,-1.6 -3.6,-6 -1.3,-8 L0,-5.8 L1.3,-8 Z"></path></defs><rect width="800" height="84" fill="url(#bless-hero-bloom)"></rect><path d="M-20 76 Q220 34 450 66 T820 42 L820 92 L-20 92 Z" fill="#ffffff" opacity="0.16"></path><g fill="#ffffff"><use href="#bless-hero-petal" transform="translate(132 26) rotate(32) scale(1.05)" opacity="0.86"></use><use href="#bless-hero-petal" transform="translate(274 52) rotate(-40) scale(0.78)" opacity="0.62"></use><use href="#bless-hero-petal" transform="translate(432 22) rotate(54) scale(1.1)" opacity="0.88"></use><use href="#bless-hero-petal" transform="translate(578 48) rotate(-28) scale(0.84)" opacity="0.7"></use><use href="#bless-hero-petal" transform="translate(696 20) rotate(44) scale(0.92)" opacity="0.8"></use></g></svg>`;
@@ -414,20 +406,6 @@ function cardItems(raw) {
   return items;
 }
 
-function cardsHtml(items) {
-  const cards = items
-    .map((item) => {
-      const img = item.img
-        ? `<img src="${esc(item.img)}" alt="" loading="lazy" data-v-023b6cc9 class="${item.imgDark ? "light-only card__img" : "card__img"}">${item.imgDark ? `<img src="${esc(item.imgDark)}" alt="" loading="lazy" data-v-023b6cc9 class="card__img dark-only">` : ""}`
-        : "";
-      const tag = item.tag ? `<span class="card__tag" data-v-023b6cc9>${esc(item.tag)}</span>` : "";
-      const text = item.text ? `<span class="card__text" data-v-023b6cc9>${esc(item.text)}</span>` : "";
-      return `<a href="${esc(item.link)}" class="card" data-v-023b6cc9>${img}${tag}<span class="card__title" data-v-023b6cc9>${esc(item.title)}</span>${text}</a>`;
-    })
-    .join("");
-  return `<div class="cards vp-raw" data-v-023b6cc9>${cards}</div>`;
-}
-
 export async function renderFile(file) {
   const raw = readFileSync(file, "utf8");
   const script = raw.match(/<script setup>([\s\S]*?)<\/script>/)?.[1] ?? "";
@@ -446,7 +424,7 @@ export async function renderFile(file) {
       : componentGuide(body, slug, language === "id");
   }
   if (rel === "blocks/index.md") {
-    body = body.replace(/<div v-for="g in groups"[\s\S]*?<\/div>\s*/, blockCatalog());
+    body = body.replace("<BlockCatalog />", blockCatalog());
   }
   const article = /^(?:id\/)?(guide|design|blocks)\/(.+)\.md$/.exec(rel);
   const reading = article && !/^layout: page$/m.test(raw);
@@ -474,7 +452,9 @@ export async function renderFile(file) {
   body = body.replace(/<BlockDemo\b([^>]*)\/>/g, (_, attrs) => {
     const slot = blocks.length;
     blocks.push({
-      // The first code tab and clipboard must read the same release files.
+      slug: basename(blockFolder),
+      title: raw.match(/^# (.+)$/m)[1],
+      // The initial code sample and clipboard must read the same release files.
       files: JSON.parse(
         readFileSync(resolve(import.meta.dirname, "../static/block-src", basename(blockFolder) + ".json"), "utf8"),
       ),

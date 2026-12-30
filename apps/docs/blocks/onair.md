@@ -5,13 +5,21 @@ aside: false
 
 # On Air
 
-<p class="bless-lead">Broadcast schedule as a station table, with streaming services below. On a phone, it stacks into label and value rows.</p>
+<p class="bless-lead">Compare broadcast times and find a streaming service.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/onair-frame')" />
 
+Broadcast schedule as a station table, with streaming services below. On a phone, it stacks into label and value rows.
+
 ## Into your app
 
-Run `npx blessing-ui add onair` to copy the folder to `src/features/onair/` (SvelteKit: `src/lib/features/onair/`). Then render `index.svelte` from a page. It has no data layer: the arrays at the top of `index.svelte` are where your data goes.
+Copy the source into `src/features/onair/` or `src/lib/features/onair/` in SvelteKit.
+
+```sh
+npx blessing-ui add onair
+```
+
+Render `index.svelte` from a page. Replace the sample arrays at the top of `index.svelte` with your data.
 
 <script setup>
 import meta from "./onair/meta";
