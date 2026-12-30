@@ -24,12 +24,15 @@ export function load({ params }) {
 
 // Link each island stylesheet in the head so the first paint has its layout.
 function islandStyles(html) {
-  if (html.includes('class="code-guide component-guide"') || html.includes('data-island=".vitepress/islands/ExpressionLab.svelte"')) {
+  if (html.includes('class="code-guide reading ')) {
+    return manifestStyles(html, ["/sections.css"]);
+  }
+  if (html.includes('class="code-guide component-guide"')) {
     return manifestStyles(html, ["/components.css"]);
   }
   // Block entries are named index.svelte. Vite names their CSS after the folder.
   if (html.includes('data-island="blocks/')) return manifestStyles(html);
-  const styles = html.includes('class="block__used"') ? ["/components.css"] : [];
+  const styles = [];
   const seen = new Set();
   for (const match of html.matchAll(/data-island="([^"]+)"/g)) {
     const name = basename(match[1]).replace(/\.svelte$/, "");

@@ -220,6 +220,24 @@ function createMarkdown() {
     env.fences.push({ code: token.content, lang, active });
     return `%%FENCE${slot}%%`;
   };
+  // Keep column context when a narrow screen stacks a row's cells.
+  md.core.ruler.after("inline", "reading-table", ({ env, tokens }) => {
+    if (!env.reading) return;
+    const roles = { table: "table", thead: "rowgroup", tbody: "rowgroup", tr: "row", th: "columnheader", td: "cell" };
+    const labels = [];
+    let column = 0;
+    for (const [i, token] of tokens.entries()) {
+      if (token.nesting !== 1 || !roles[token.tag]) continue;
+      token.attrSet("role", roles[token.tag]);
+      if (token.tag === "table") labels.length = 0;
+      if (token.tag === "tr") column = 0;
+      if (token.tag === "th") {
+        token.attrSet("scope", "col");
+        labels.push(tokens[i + 1].content);
+      }
+      if (token.tag === "td") token.attrSet("data-heading", labels[column++]);
+    }
+  });
   md.renderer.rules.heading_open = (tokens, idx) => {
     const inline = tokens[idx + 1];
     let content = inline?.content || "";
@@ -430,7 +448,9 @@ export async function renderFile(file) {
   if (rel === "blocks/index.md") {
     body = body.replace(/<div v-for="g in groups"[\s\S]*?<\/div>\s*/, blockCatalog());
   }
-  const guideLang = component || /^(id\/)?guide\/install\.md$/.test(rel) ? language : undefined;
+  const article = /^(?:id\/)?(guide|design|blocks)\/(.+)\.md$/.exec(rel);
+  const reading = article && !/^layout: page$/m.test(raw);
+  const guideLang = component || reading ? language : undefined;
   const demos = [];
   body = body.replace(/<Demo\b([^>]*)>([\s\S]*?)<\/Demo>/g, (_, attrs, inner) => {
     const title = attrs.match(/title="([^"]*)"/)?.[1] ?? "";
@@ -531,7 +551,7 @@ export async function renderFile(file) {
     includes.push(resolve(dir, spec));
     return `\n\n%%INCLUDE${slot}%%\n\n`;
   });
-  const env = {};
+  const env = { reading };
   let html = markdown.render(body, env);
   for (let i = 0; i < (env.fences?.length ?? 0); i++) {
     const item = env.fences[i];
@@ -567,5 +587,9 @@ export async function renderFile(file) {
     html = html.replace(`<div data-page-slot="${i}"></div>`, () => island);
   }
   if (component) return `<div class="code-guide component-guide">${html}</div>`;
-  return guideLang ? `<div class="code-guide install-guide">${html}</div>` : html;
+  if (!reading) return html;
+  const [, section, slug] = article;
+  const kind = slug === "index" ? "section-index" : "section-page";
+  const install = section === "guide" && slug === "install" ? " install-guide" : "";
+  return `<div class="code-guide reading ${section}-docs ${kind}${install}">${html}</div>`;
 }

@@ -1,0 +1,141 @@
+/* Article typography stops at the example boundary. Live screens own their type. */
+.reading {
+  --ink: var(--bless-color-text);
+  --sheet: var(--bless-color-surface);
+  overflow-wrap: anywhere;
+}
+.vp-doc .reading > :is(p, ol, ul, blockquote),
+.vp-doc .reading > :is(ol, ul) li {
+  max-width: 70ch;
+  line-height: 1.5;
+}
+.vp-doc .reading > :is(h2, h3) {
+  line-height: 1.25;
+  margin-block: 32px 12px;
+  padding-top: 0;
+  border: 0;
+}
+.vp-doc .reading > h2 {
+  font-size: 1.375rem;
+}
+.vp-doc .reading > h3 {
+  font-size: 1.125rem;
+}
+.vp-doc .reading > :is(p, ol, ul, table, blockquote) a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.reading :is(a, button, summary, select, input, pre):focus-visible,
+.VPSidebar .item a:focus-visible, .VPDocAside .outline-link:focus-visible {
+  outline: 2px solid var(--bless-color-text);
+  outline-offset: 2px;
+}
+.reading pre:focus-visible {
+  outline-offset: -4px;
+}
+.vp-doc .reading > table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  line-height: 1.5;
+}
+.vp-doc .reading > table :is(th, td, code) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+  padding: 12px 8px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.vp-doc .reading > table code {
+  padding: 0;
+}
+.reading .demo {
+  margin-block: 20px;
+  background: var(--sheet);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.reading .demo__preview--padded {
+  padding: clamp(12px, 3vw, 24px);
+}
+.reading .demo__preview > .svelte-island {
+  min-width: 0;
+  max-width: 100%;
+}
+.reading .demo__bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 16px;
+}
+.reading .demo__toggle {
+  min-height: 44px;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.reading .demo__toggle:hover, .guide-menu a[aria-current] {
+  text-decoration: underline;
+}
+.vp-doc .reading .demo__code .install-code {
+  margin: 0;
+}
+.vp-doc .reading .install-code pre code {
+  width: 100%;
+  min-width: 0;
+}
+@media (forced-colors: active) {
+  .reading :focus-visible {
+    outline-color: Highlight;
+  }
+}
+.block__used {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+}
+.vp-doc .block__used a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--bless-color-text);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 639px) {
+  .vp-doc .reading > table,
+  .vp-doc .reading > table :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+    text-align: start !important;
+  }
+  .reading > table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .vp-doc .reading > table tr {
+    border: none;
+    margin-block: 12px;
+    background: var(--sheet);
+    border-radius: 12px;
+    padding: 8px 16px;
+  }
+  .vp-doc .reading > table td {
+    border: none;
+    padding: 6px 0;
+  }
+  .reading td::before {
+    display: block;
+    content: attr(data-heading) / "";
+    font-size: .875rem;
+    font-weight: 700;
+  }
+}
