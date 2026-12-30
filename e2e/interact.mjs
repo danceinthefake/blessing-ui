@@ -288,6 +288,8 @@ await step("inbox: opening a mail clears its unread dot and fills the pane", asy
 await page.setViewportSize({ width: 390, height: 800 });
 await step("inbox on a phone: one pane at a time, Back returns to the list", async () => {
   await page.reload({ waitUntil: "domcontentloaded" });
+  await ready(page);
+  await page.locator(".inbox__list .bless-item").first().waitFor();
   expect(await page.locator(".inbox__pane").isHidden(), "pane hidden until a mail is opened");
   await page.locator(".inbox__list .bless-item").nth(1).click();
   await page.waitForTimeout(150);

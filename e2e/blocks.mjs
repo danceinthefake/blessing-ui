@@ -72,7 +72,12 @@ for (const { slug } of blocks)
         if (!pageNoise(e.message)) errs.push(e.message);
       });
       p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
-      await p.goto(`${base}${slug}-frame`, { waitUntil: "domcontentloaded" });
+      const response = await p.goto(`${base}${slug}-frame`, { waitUntil: "domcontentloaded" });
+      if (w === 320 && slug === "timesheet") {
+        const html = await response.text();
+        expect(html.includes("Market stall"), "the server must show the week before mount");
+        expect(html.split("</head>")[0].includes("/islands/assets/timesheet.css"), "first paint needs the block styles");
+      }
       await ready(p);
       // the pointer rests at 0,0 and would hover, and so fade, whatever sits there
       await p.mouse.move(w - 1, h - 1);
@@ -981,7 +986,6 @@ await step(
   "overtime follows the day, a deleted entry changes the pay, and a sent week does not change",
   async () => {
     await go("timesheet");
-    await page.waitForTimeout(400);
     expect(/43.5 h, of which 7 h overtime/.test(await text(".ts")), "the week total is wrong");
     expect(/IDR\s*563,584/.test(await text(".bless-payslip, .ts")), "the overtime pay is wrong");
     await page.getByRole("button", { name: "Delete Market stall" }).click();

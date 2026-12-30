@@ -27,7 +27,7 @@ Di API pratinjau, panggil `provideExpression` saat menginisialisasi komponen Sve
 
 Pilih **Nonaktif** untuk gerak bagian dan **Aktif** untuk gerak tombol, lalu pindahkan fokus ke tombol. Pengaturan `expressionMotion` diwariskan secara terpisah. Kosongkan salah satu opsi agar mengikuti induknya. Jika sistem mengurangi gerak, animasi tetap dinonaktifkan. Hasilnya selalu langsung terlihat.
 
-Coba [tombol versi 0.16.0](/id/components/button) tanpa pengaturan ini.
+[Coba tombol versi 0.16.0](/id/components/button)
 
 [Pelajari pengaturan gerak](/id/guide/motion)
 

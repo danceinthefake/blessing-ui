@@ -27,7 +27,7 @@
   import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { fade } from "svelte/transition";
-  import { scrollBehavior } from "../runes/useMedia.svelte";
+  import { reducedMotion, scrollBehavior } from "../runes/useMedia.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessMessageScroller.css";
@@ -140,7 +140,7 @@
     </div>
   </div>
   {#if !atBottom}
-    <div transition:fade={{ duration: 200 }}>
+    <div transition:fade={{ duration: reducedMotion() ? 0 : 200 }}>
       <BlessButton size="sm" class="bless-message-scroller__jump" onclick={jump}>
         {#if jumpSlot}
           {@render jumpSlot()}

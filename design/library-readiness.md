@@ -28,3 +28,27 @@ Both pages now measure 320 px on a 320 px viewport in all four Expressions. The 
 Try the [English guide](../apps/docs/guide/expressions.md) and [Indonesian guide](../apps/docs/id/guide/expressions.md). The preview uses the real application context, a section provider and Button props. Changing section motion leaves an explicit button setting alone. A system motion preference can still suppress both cues. Keep the application and button values visible even when they agree so that an override is easy to spot. The configuration is a preview for the next release.
 
 At 320 × 640 the first button ended at y=646 in English and 730 in Indonesian. Moving the detailed exercise below the example and setting paragraph leading to 1.5 brought both to 518. The layout check also covered 360, 768 and 1366 px. The bilingual test in `e2e/expressions.mjs` passed in Chromium, Firefox and WebKit, including Enter, independent motion, all four cues, reduced motion, restoring a URL and resetting local choices. Axe reported no violations on either guide at 320 px in the three moods. These checks are automated.
+
+## 8 · Reach the intended action
+
+**Threshold leads** when a tap removes a chip or closes a message. The thread of possibility and commitment matters here. Reaching the action should be deliberate even when the label is short. Manuscript keeps the item beside the action. Exchange keeps the label and the response legible. Use the existing `--bless-target-min` of 44 px on coarse pointers and 32 px otherwise.
+
+A nine-point hit test on each sampled control confirmed that chip removal and banner dismissal grew from 24 × 24 to 44 × 44 on touch and 32 × 32 with a mouse. At 320 px, tree rows grew from 32 to 44 px high, suggestions from 30.8 to 44 and breadcrumb links from 20.8 to 44. Checkbox, radio and switch inputs already had large clickable labels. Count that area and keep their appearance.
+
+**Manuscript leads** in a code header. Even when the page fit at 320 px, the file name and Copy label split across lines. Let whole tabs wrap. Threshold keeps Copy reachable on a new row and Exchange keeps its confirmation on the same button. The audit checks the sample labels in all four Expressions.
+
+**Exchange leads** when the reader scrolls back through a conversation. The Latest action offers a way back to the end. Manuscript keeps earlier messages still and Threshold leaves the jump to the reader. Exercising the scroll in `node e2e/motion.mjs` exposed a 200 ms fade that an initial render missed. With system reduced motion the button now appears immediately.
+
+Across 976 route and width combinations the follow-up found no overflow or lost edits on the tested paths. The number of component routes with a small bounding box fell from 215 to 203 on touch and from 152 to 147 with a mouse. Accounting for the three native choice labels left 190 and 134 respectively. Another 22 touch and 17 to 18 mouse block frames had candidates as dynamic content loaded. These counts include inline links and visually hidden controls. Each candidate needs individual review before classifying it as an accessibility failure. The audit fails on undersized controls in the targeted set. It does not certify every action on a page.
+
+At 320 px, axe reported no violations in the sampled guides, Checkbox, Chip, CodeBlock, Tree, Trip and Timesheet in all three moods. In the sampled button states across six palettes and three moods the lowest text contrast was 4.51:1. In forced colors, the action, select, code toggle and guide link each retained a 2 px solid focus outline. A phone Inbox assertion now waits for a mounted list with a visible message after reload before checking which pane is shown.
+
+The Svelte consumer build dropped from 89,912 to 89,778 B of gzip CSS. It no longer ships unused Vue transition rules for six more components. The Svelte transitions and archived Vue styles remain in their respective implementations. JavaScript changed from 404,894 to 404,898 B. The budgets remain 90,000 and 430,000 B respectively. Button alone stayed at 4,427 B CSS and 1,672 B JS.
+
+### What moved during loading
+
+The paired Blessing UX 0.2.0 recordings covered 320, 360, 768 and 1366 px. **Manuscript leads** on first paint because a worker should see the week they are about to send. Threshold keeps the actions in place. Exchange shows the corresponding totals from the first frame. Two things changed the layout. The block entry was called `index.svelte` but its stylesheet was named for the block. Follow the Vite manifest for each frame. The offline adapter also waited to supply a week it already knew. Give each render a fresh snapshot. Adapters without one still load on mount.
+
+The 320 px Timesheet page shift score fell from 0.678 to 0.0001. In the four follow-up recordings it never exceeded 0.0001. These are local page-load observations. The 320 px frame used about 800 B more gzip across HTML, scripts and styles. In Trip, correcting line height cleared the 2 px overlap between the city, temperature and condition.
+
+Keep Start and Send the week in separate tasks. Starting the timer has no approval effect. The day total can equal a lone entry while still answering a different question. A framed code example shows the component's own boundary inside the demo. Retain it. Spacing warnings in the example gallery and small load shifts on Chip remain for review.

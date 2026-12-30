@@ -25,11 +25,3 @@
   margin-inline: auto; /* centred without a physical translate, so it stays centred in RTL */
   box-shadow: var(--bless-shadow-plate);
 }
-.bless-message-scroller__fade-enter-active,
-.bless-message-scroller__fade-leave-active {
-  transition: opacity var(--bless-duration-base);
-}
-.bless-message-scroller__fade-enter-from,
-.bless-message-scroller__fade-leave-to {
-  opacity: 0;
-}

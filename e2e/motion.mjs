@@ -40,6 +40,18 @@ for (const [index, path] of pages.entries()) {
     }
   });
   await page.waitForTimeout(400);
+  // The Latest action only appears after leaving the end of a conversation.
+  if (path === "/components/message-scroller") {
+    await page.locator(".bless-message-scroller__viewport").first().evaluate(async (log) => {
+      log.parentElement.style.height = "120px";
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      log.scrollTop = log.scrollHeight - log.clientHeight - 96;
+    });
+    await page.locator(".bless-message-scroller__jump").first().waitFor({ state: "attached" });
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    );
+  }
   const live = await page.evaluate(
     (essential) =>
       document

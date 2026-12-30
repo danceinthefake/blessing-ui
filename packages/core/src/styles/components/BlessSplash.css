@@ -38,12 +38,6 @@
   outline: 2px solid var(--bless-color-accent);
   outline-offset: 2px;
 }
-.bless-splash-leave-active {
-  transition: opacity var(--bless-duration-slower) var(--bless-ease-in-out);
-}
-.bless-splash-leave-to {
-  opacity: 0;
-}
 @keyframes bless-splash-in {
   from {
     opacity: 0;

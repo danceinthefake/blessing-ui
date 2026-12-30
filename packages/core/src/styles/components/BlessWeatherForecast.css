@@ -48,7 +48,7 @@
 .bless-weather__temp {
   font-size: 2.75rem;
   font-weight: var(--bless-font-weight-bold);
-  line-height: 1;
+  line-height: var(--bless-leading-tight);
   font-variant-numeric: tabular-nums;
 }
 .bless-weather__facts {

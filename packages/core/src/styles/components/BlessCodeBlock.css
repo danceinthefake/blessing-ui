@@ -9,10 +9,15 @@
   font-family: var(--bless-font-sans);
   font-size: var(--bless-text-sm);
 }
-.bless-code__head {
+/* A second row is preferable to splitting a short file name or copy action. */
+.bless-code__head,
+.bless-code__tabs {
   display: flex;
+  flex-wrap: wrap;
+}
+.bless-code__head {
   align-items: center;
-  gap: var(--bless-space-2);
+  column-gap: var(--bless-space-2);
   padding: 0 var(--bless-space-2) 0 var(--bless-space-3);
   min-height: 36px;
   background: var(--bless-color-surface);
@@ -22,13 +27,14 @@
   flex: 1;
 }
 .bless-code__tabs {
-  display: flex;
   align-self: stretch;
-  gap: var(--bless-space-1);
+  column-gap: var(--bless-space-1);
   margin-inline-start: calc(var(--bless-space-3) * -1);
 }
 .bless-code__tab {
-  padding: 0 var(--bless-space-3);
+  min-width: var(--bless-target-min);
+  min-height: var(--bless-target-min);
+  padding: 0 var(--bless-space-2);
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
@@ -54,8 +60,8 @@
   text-transform: var(--bless-label-case);
 }
 .bless-code__copy {
-  min-width: 32px;
-  min-height: 32px; /* pointer target */
+  min-width: var(--bless-target-min);
+  min-height: var(--bless-target-min); /* pointer target */
   padding: var(--bless-space-1) var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);

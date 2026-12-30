@@ -5,8 +5,8 @@
   z-index: var(--bless-z-nav);
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: max(40px, var(--bless-target-min));
+  height: max(40px, var(--bless-target-min));
   padding: 0;
   border: 0;
   background: var(--bless-color-text);
@@ -37,12 +37,4 @@
 .bless-scroll-top:focus-visible {
   outline: 2px solid var(--bless-color-accent);
   outline-offset: 2px;
-}
-.bless-scroll-top-enter-active,
-.bless-scroll-top-leave-active {
-  transition: opacity var(--bless-duration-base);
-}
-.bless-scroll-top-enter-from,
-.bless-scroll-top-leave-to {
-  opacity: 0;
 }

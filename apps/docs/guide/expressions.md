@@ -27,7 +27,7 @@ In the preview API, call `provideExpression` during Svelte component initializat
 
 Set section motion to **Off**, then set button motion to **On** and focus the button. The `expressionMotion` option inherits independently. Omit either option to follow the parent. System reduced motion always wins. The result appears immediately in every case.
 
-Try the [published Button](/components/button) without these settings.
+[Try Button in 0.16.0](/components/button)
 
 [Explore motion settings](/guide/motion)
 

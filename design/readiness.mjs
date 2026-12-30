@@ -118,6 +118,24 @@ async function inspect(route) {
   const failures = new Set();
   if (focus && !held) failures.add("unreachable control");
   const small = new Set();
+  const rawSmall = new Set();
+  const targeted = [
+    "checkbox__input",
+    "radio__input",
+    "switch__input",
+    "banner__close",
+    "chip__remove",
+    "code__copy",
+    "code__tab",
+    "tree__row",
+    "scroll-top",
+    "toast__close",
+    "toast__action",
+    "suggestions__chip",
+    "breadcrumb__link",
+  ]
+    .map((name) => ".bless-" + name)
+    .join(",");
   const counts = [];
   for (const choice of ["continuity", "composition", "dialogue", "narration"]) {
     localStorage.setItem("bless-expression", choice);
@@ -141,6 +159,16 @@ async function inspect(route) {
         focus.selectionDirection !== "backward")
     )
       failures.add(choice + " selection");
+    if (route === "/components/code-block") {
+      const range = document.createRange();
+      for (const label of document.querySelectorAll(
+        ".bless-code__head button, .bless-code__lang",
+      )) {
+        range.selectNodeContents(label);
+        if (range.getClientRects().length > 1)
+          failures.add(choice + " split code label");
+      }
+    }
     if (frames.some((el) => el.dataset.blessExpression !== choice))
       failures.add(choice + " inheritance");
     if (held && document.activeElement !== focus)
@@ -149,12 +177,29 @@ async function inspect(route) {
     if (document.documentElement.scrollWidth > innerWidth + 1)
       failures.add(choice + " overflow");
     // Report candidates for inspection. Labels and pseudo-elements can extend a hit area.
-    const min = matchMedia("(pointer: coarse)").matches ? 44 : 32;
+    const min = matchMedia("(any-pointer: coarse)").matches ? 44 : 32;
     for (const el of candidates()) {
       const rect = el.getBoundingClientRect();
       if (Math.min(rect.width, rect.height) + 0.1 >= min) continue;
-      small.add(el.classList[0] || el.localName);
+      const name = el.classList[0] || el.localName;
+      rawSmall.add(name);
+      // A native choice input is 1px and delegates the whole label to the pointer.
+      const label = el.closest(
+        "label.bless-checkbox, label.bless-switch, label.bless-radio",
+      );
+      if (label?.control === el) {
+        const hit = label.getBoundingClientRect();
+        if (Math.min(hit.width, hit.height) + 0.1 >= min) continue;
+      }
+      small.add(name);
+      if (el.matches(targeted)) failures.add(name + " below " + min + "px");
     }
   }
-  return { counts, held: !!held, small: [...small], failures: [...failures] };
+  return {
+    counts,
+    held: !!held,
+    rawSmall: [...rawSmall],
+    small: [...small],
+    failures: [...failures],
+  };
 }

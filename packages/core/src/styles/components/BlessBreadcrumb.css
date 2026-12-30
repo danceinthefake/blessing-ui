@@ -16,6 +16,10 @@
   gap: var(--bless-space-2);
 }
 .bless-breadcrumb__link {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--bless-target-min);
+  min-height: var(--bless-target-min);
   color: var(--bless-color-text-muted);
   text-decoration: none;
   transition:
