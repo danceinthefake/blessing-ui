@@ -4,7 +4,7 @@ title: Browser
 
 # Browser
 
-Pembungkus kecil untuk API platform. Semuanya aman untuk SSR (terpasang saat komponen terpasang) dan dibersihkan saat komponen dilepas.
+Ubah ukuran kotak dan lihat angkanya berubah. Fungsi ini mengakses API browser saat komponen terpasang dan melepasnya saat komponen dilepas, sehingga aman untuk SSR.
 
 <Demo title="Langsung: ubah ukuran kotak, gulir halaman, ganti tab">
   <BrowserBasic />

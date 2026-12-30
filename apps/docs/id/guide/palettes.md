@@ -1,6 +1,6 @@
 # Palet
 
-Secara bawaan, aksennya adalah merah muda Megumi. Lima keluarga aksen lain hanya sejauh satu tombol: kelopak lain dari logo, dan satu di tengahnya. Masing-masing dinamai menurut anggota lingkaran yang memberi nama pada library ini (lihat [cerita](../design/story)). Palet hanya menukar keluarga aksen. Abu-abu, huruf, dan geometri tetap sama, dan mode gelap bekerja di atasnya.
+Pilih Izumi lalu tekan tombol di bawah. Aksen berubah menjadi biru, sedangkan huruf, jarak, dan suasana tetap sama. Pilih Megumi untuk kembali ke merah muda bawaan. Keenam nama palet berasal dari [cerita](../design/story).
 
 <div style="margin:16px 0"><PaletteToggle /></div>
 

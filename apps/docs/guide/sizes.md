@@ -4,7 +4,7 @@ title: Bundle size
 
 # Bundle size
 
-Each component is its own file with its own stylesheet, so your app pays only for the components that it imports. The table shows what one component adds to an app when you import it alone.
+Search for Button and compare its JavaScript and CSS costs. Each row measures a single component imported on its own, including the parts it uses.
 
 <Demo title="Each component">
   <SizesTable />

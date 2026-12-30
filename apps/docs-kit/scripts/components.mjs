@@ -64,11 +64,6 @@ export function componentGuide(body, slug, id) {
 }
 
 export function componentCatalog(id) {
-  const label = id ? "Nama atau tugas" : "Name or task";
-  const all = id ? "Semua grup" : "All groups";
-  const reset = id ? "Atur ulang" : "Reset";
-  const options = sections.map(({ title }) => `<option>${escapeText(title)}</option>`).join("");
-  const count = id ? `${entries.length} halaman` : `${entries.length} pages`;
   const groups = sections.map(({ title, items }) => {
     const cards = items.map((item) => {
       const local = id && translated.includes(item);
@@ -77,11 +72,44 @@ export function componentCatalog(id) {
       const text = local ? localTasks[item.slug] ?? item.text : item.text;
       return `<a href="${local ? "/id" : ""}/components/${item.slug}" lang="${local ? "id" : "en"}" data-exports="${[item.name, ...aliases].join(" ")}"><strong>${name}</strong><span>${escapeText(text)}</span></a>`;
     });
-    return `<section data-group="${escapeText(title)}"><h2 lang="en">${escapeText(title)}</h2><div class="cards">${cards.join("")}</div></section>`;
+    return catalogSection(title, cards);
   });
+  return catalogForm(sections.map(({ title }) => title), groups, id);
+}
+
+export function blockCatalog() {
+  const titles = [...new Set(blocks.map((block) => block.group))];
+  const groups = titles.map((title) => {
+    const items = blocks.filter((block) => block.group === title);
+    const cards = items.map(({ slug, title }) => {
+      const page = readFileSync(resolve(docs, "blocks", slug + ".md"), "utf8");
+      const task = page.match(/<p class="bless-lead">([^<]+)<\/p>/)?.[1];
+      if (!task) throw new Error("Missing task for " + slug);
+      const { components } = blockMeta(resolve(docs, "blocks", slug));
+      return `<a href="/blocks/${slug}" data-exports="${components.join(" ")}">
+        <img alt="" loading="lazy" class="light-only" src="/preview-${slug}.png">
+        <img alt="" loading="lazy" class="dark-only" src="/preview-${slug}-dark.png">
+        <strong>${escapeText(title)}</strong><span>${escapeText(task)}</span></a>`;
+    });
+    return catalogSection(title, cards);
+  });
+  return catalogForm(titles, groups, false, blocks.length);
+}
+
+function catalogSection(title, cards) {
+  return `<section data-group="${escapeText(title)}"><h2 lang="en">${escapeText(title)}</h2><div class="cards">${cards.join("")}</div></section>`;
+}
+
+function catalogForm(titles, groups, id, blockCount) {
+  const label = id ? "Nama atau tugas" : "Name or task";
+  const all = id ? "Semua grup" : "All groups";
+  const reset = id ? "Atur ulang" : "Reset";
+  const options = titles.map((title) => `<option>${escapeText(title)}</option>`).join("");
+  const count = blockCount ? `${blockCount} blocks` : id ? `${entries.length} halaman` : `${entries.length} pages`;
+  const placeholder = blockCount ? "Timesheet, booking…" : "Button, ApprovalFlow…";
   return `<div class="component-index">
 <form role="search">
-<label>${label}<input name="q" type="search" autocomplete="off" placeholder="Button, ApprovalFlow…" /></label>
+<label>${label}<input name="q" type="search" autocomplete="off" placeholder="${placeholder}" /></label>
 <label>${id ? "Grup" : "Group"}<select name="group"><option value="">${all}</option>${options}</select></label>
 <button type="reset">${reset}</button>
 </form>

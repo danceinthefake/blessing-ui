@@ -5,13 +5,21 @@ aside: false
 
 # Calendar
 
-<p class="bless-lead">A month of events that repeat by a rule, seen in a time zone you pick. Each event keeps the zone it was made in, so a clock change does not move it. A new event says what it overlaps.</p>
+<p class="bless-lead">Change the time zone and check a recurring event.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/calendar-frame')" />
 
+A month of events that repeat by a rule, seen in a time zone you pick. Each event keeps the zone it was made in, so a clock change does not move it. A new event says what it overlaps.
+
 ## Into your app
 
-Run `npx blessing-ui add calendar` to copy the folder to `src/features/calendar/` (SvelteKit: `src/lib/features/calendar/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/calendar/` or `src/lib/features/calendar/` in SvelteKit.
+
+```sh
+npx blessing-ui add calendar
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./calendar/meta";

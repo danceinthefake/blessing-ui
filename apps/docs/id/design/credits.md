@@ -4,7 +4,7 @@ title: Kredit
 
 # Kredit
 
-Blessing UI tidak punya dependensi saat berjalan. Meski begitu, pustaka ini berdiri di atas karya banyak orang. Halaman ini menyebut mereka: situs yang memberi tampilannya, pustaka yang kami jadikan pembanding, metode yang dipakai komponen, dan alat yang membangun serta mengujinya.
+Telusuri [cerita](./story) di balik Blessing UI melalui karya, proyek, dan standar yang mengilhaminya. Pustaka ini tidak memiliki dependensi runtime. Alat dan paket opsional di bawah membantu tugas tertentu.
 
 ## Tampilan
 
@@ -12,7 +12,7 @@ Bahasa visualnya berasal dari [saenai.tv](https://www.saenai.tv/), situs resmi a
 
 Tiga lapis [gerak](/id/guide/motion) berasal dari anime itu sendiri, buatan A-1 Pictures dan CloverWorks: fokus lembut dan hanyutan di adegan tenangnya, kotak teks visual novel yang dibuat lingkaran itu, dan adegan komedinya yang singkat. [UniqueUI](https://github.com/pras75299/uniqueui) dan [Rare UI](https://github.com/swamimalode07/rare-ui) menunjukkan seberapa banyak gerak yang bisa dibawa library komponen. Kami tidak mengambil komponen atau kode dari keduanya.
 
-Halaman depan dibaca seperti light novel dalam bab. Di antara bab, halaman itu memakai dua kebiasaan anime TV: eyecatch, yaitu kartu judul singkat saat jeda, dan cuplikan episode berikutnya (次回予告) di akhir.
+Susunan bab di [beranda](/id/) terinspirasi dari novel ringan. Dua panel mengikuti pembaca yang menandai bab dan pekerja yang mengirim catatan waktu untuk ditinjau.
 
 Fon bawaannya adalah [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) karya Tokotype, [Newsreader](https://fonts.google.com/specimen/Newsreader) karya Production Type, dan [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) dari Google. Pustaka ini tidak menyertakannya. Anda memuatnya sendiri, seperti yang ditunjukkan [panduan fon](/id/guide/fonts).
 

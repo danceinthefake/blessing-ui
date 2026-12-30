@@ -4,7 +4,7 @@ title: Scroll spy
 
 # Scroll spy
 
-<p class="bless-lead"><code>useScrollSpy()</code> menunjukkan bagian mana yang sedang terlihat. Ia memakai <code>IntersectionObserver</code> pada id atau selector.</p>
+Gulir dari News ke Story hingga Cast. Navigasi menandai bagian yang terlihat. `useScrollSpy()` memakai `IntersectionObserver` untuk melacak ID elemen atau selektor.
 
 <Demo title="Dasar">
   <ScrollSpyBasic />

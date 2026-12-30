@@ -1,2 +1,6 @@
 allowBuilds:
   esbuild: true
+
+# Let docs verify our own pinned release as soon as it reaches npm.
+minimumReleaseAgeExclude:
+  - blessing-ui

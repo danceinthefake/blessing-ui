@@ -4,7 +4,7 @@ title: Ukuran bundle
 
 # Ukuran bundle
 
-Setiap komponen adalah file sendiri dengan stylesheet sendiri, sehingga aplikasi Anda hanya membayar komponen yang diimpor. Tabel ini menunjukkan tambahan ukuran satu komponen saat Anda mengimpornya sendirian.
+Cari Button lalu bandingkan ukuran JavaScript dan CSS-nya. Setiap baris mengukur satu komponen yang diimpor sendiri beserta bagian yang dipakainya.
 
 <Demo title="Setiap komponen">
   <SizesTable />

@@ -21,8 +21,8 @@ importers:
         specifier: 7.3.3
         version: 7.3.3(svelte@5.60.2)(vite@8.3.8)
       blessing-ui-release:
-        specifier: npm:blessing-ui@0.16.0
-        version: blessing-ui@0.16.0(svelte@5.60.2)
+        specifier: npm:blessing-ui@0.17.0
+        version: blessing-ui@0.17.0(svelte@5.60.2)
       markdown-it:
         specifier: 14.1.0
         version: 14.1.0
@@ -277,8 +277,8 @@ packages:
     resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==}
     engines: {node: '>= 0.4'}
 
-  blessing-ui@0.16.0:
-    resolution: {integrity: sha512-jD+k/uqW+sHe0E8qilAo4ypC+EASXSnqkzlj0BXBzMiggC8o9DnqUR8FD9C2ksEuCTKSgWuD17qxrdF65vknXQ==}
+  blessing-ui@0.17.0:
+    resolution: {integrity: sha512-kmWtHnkMkVZcigcxfi21Mn+1oNBW2Mso+8k5GC2CUfMBQf1hCQe5pjvqWHiHN1bgeeuE17xTctXy1Dxinc3gpg==}
     engines: {node: '>=26'}
     hasBin: true
     peerDependencies:
@@ -852,7 +852,7 @@ snapshots:
 
   axobject-query@4.1.0: {}
 
-  blessing-ui@0.16.0(svelte@5.60.2):
+  blessing-ui@0.17.0(svelte@5.60.2):
     dependencies:
       svelte: 5.60.2
 

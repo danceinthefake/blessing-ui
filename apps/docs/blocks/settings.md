@@ -5,13 +5,21 @@ aside: false
 
 # Settings
 
-<p class="bless-lead">Profile, notifications, and a danger zone as stacked panels in one form. Enter saves and Discard restores. A sticky save bar stays in view.</p>
+<p class="bless-lead">Change your profile, then discard the edit to restore it.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/settings-frame')" />
 
+Profile, notifications, and a danger zone as stacked panels in one form. Enter saves and Discard restores. A sticky save bar stays in view.
+
 ## Into your app
 
-Run `npx blessing-ui add settings` to copy the folder to `src/features/settings/` (SvelteKit: `src/lib/features/settings/`). Then render `index.svelte` from a page. Load `saved` from your API and send `form` in `save()`. Discard already puts `saved` back.
+Copy the source into `src/features/settings/` or `src/lib/features/settings/` in SvelteKit.
+
+```sh
+npx blessing-ui add settings
+```
+
+Render `index.svelte` from a page. Load `saved` from your API and send `form` in `save()`. Discard already puts `saved` back.
 
 <script setup>
 import meta from "./settings/meta";

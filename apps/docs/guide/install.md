@@ -117,4 +117,4 @@ Rule: an `href` that starts with `/` or is a bare relative path goes to the link
 
 ## Next
 
-[Dark mode](./dark-mode) follows the OS out of the box. [Palettes](./palettes) selects the accent that the whole library wears. The [Design language](../design/) explains why the library looks and behaves this way.
+Try another [Expression](./expressions) with the chapter still marked as read. Change its [palette](./palettes) or [mood](./dark-mode), then explore the [design language](../design/).

@@ -1,22 +1,22 @@
-// Accessibility sweep: axe-core on every docs page (demo area only), fail on serious/critical.
+// Check documentation content, component demos and block previews for serious or critical issues.
 // Usage: node e2e/axe.mjs [baseUrl]
 import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { note, wanted } from "./only.mjs";
-import { componentPages, contentPages, framePages, ready } from "./site.mjs";
+import { blockDocPages, componentPages, contentPages, framePages, ready } from "./site.mjs";
 
 const axeSrc = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const base = process.argv[2] ?? "http://localhost:4173";
-// prose pages: the home pages and every guide and design page, read from disk like the sweep
-const prose = [
+// Check each block's instructions separately from its interactive frame.
+const prose = new Set([
   "/",
   "/id/",
-  "/blocks/",
+  ...blockDocPages().filter((path) => !path.endsWith("-frame") && path !== "/blocks/site-full"),
   "/components/",
   "/id/components/",
   ...["guide", "design", "id/guide", "id/design"].flatMap((dir) => contentPages(dir)),
-];
+]);
 const frames = new Set(framePages());
 const all = [
   ...prose,
@@ -34,6 +34,7 @@ const found = [];
 async function worker() {
   const context = await browser.newContext({ viewport: { width: 1200, height: 900 } });
   await context.addInitScript(() => {
+    if (location.origin === "null") return;
     const mood = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     localStorage.setItem("bless-theme", mood);
     localStorage.setItem("vitepress-theme-appearance", mood);
@@ -51,7 +52,7 @@ async function worker() {
     await page.goto(base + path, { waitUntil: "domcontentloaded", timeout: 20000 });
     // a prose page is checked whole; a component page by its demos; a frame by its body
     await ready(page);
-    const whole = prose.includes(path);
+    const whole = prose.has(path);
     const frame = frames.has(path);
     if (!whole && !frame && !(await page.locator(".demo__preview").count())) continue;
     // the docs fade a hovered part; park the pointer away from (0,0) and let the fade settle

@@ -5,13 +5,21 @@ aside: false
 
 # Booking
 
-<p class="bless-lead">Book a visit in two steps: a service, a day, and a free time, then your details. Closed days cannot be picked. If someone takes the time first, the block says so and goes back to the times.</p>
+<p class="bless-lead">Choose a service and find an available appointment.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/booking-frame')" />
 
+Book a visit in two steps: a service, a day, and a free time, then your details. Closed days cannot be picked. If someone takes the time first, the block says so and goes back to the times.
+
 ## Into your app
 
-Run `npx blessing-ui add booking` to copy the folder to `src/features/booking/` (SvelteKit: `src/lib/features/booking/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/booking/` or `src/lib/features/booking/` in SvelteKit.
+
+```sh
+npx blessing-ui add booking
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./booking/meta";

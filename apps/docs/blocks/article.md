@@ -5,13 +5,21 @@ aside: false
 
 # Article
 
-<p class="bless-lead">A long read with its reading time, a table of contents that follows the page, a pull quote, notes, and articles to read next. The editor writes notes inline, and the block numbers them in the order that they show.</p>
+<p class="bless-lead">Follow a footnote and return to the passage you were reading.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/article-frame')" />
 
+A long read with its reading time, a table of contents that follows the page, a pull quote, notes, and articles to read next. The editor writes notes inline, and the block numbers them in the order that they show.
+
 ## Into your app
 
-Run `npx blessing-ui add article` to copy the folder to `src/features/article/` (SvelteKit: `src/lib/features/article/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/article/` or `src/lib/features/article/` in SvelteKit.
+
+```sh
+npx blessing-ui add article
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./article/meta";

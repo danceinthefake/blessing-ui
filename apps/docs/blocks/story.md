@@ -5,13 +5,21 @@ aside: false
 
 # Story
 
-<p class="bless-lead">Episode list: number, title, air date, and a synopsis that expands, under a short premise.</p>
+<p class="bless-lead">Expand an episode to read its synopsis.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/story-frame')" />
 
+Episode list: number, title, air date, and a synopsis that expands, under a short premise.
+
 ## Into your app
 
-Run `npx blessing-ui add story` to copy the folder to `src/features/story/` (SvelteKit: `src/lib/features/story/`). Then render `index.svelte` from a page. It has no data layer: the arrays at the top of `index.svelte` are where your data goes.
+Copy the source into `src/features/story/` or `src/lib/features/story/` in SvelteKit.
+
+```sh
+npx blessing-ui add story
+```
+
+Render `index.svelte` from a page. Replace the sample arrays at the top of `index.svelte` with your data.
 
 <script setup>
 import meta from "./story/meta";

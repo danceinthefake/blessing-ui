@@ -2,16 +2,14 @@
 title: Guide
 ---
 
-<Eyecatch kicker="Volume 01 · the guide" title="Guide" num="01" :level="1">
+# Guide
 
-Install the library, give it your colors, and learn the rules that every part follows.
-
-</Eyecatch>
+Start with a button that marks a chapter as read. Then choose how it looks and responds.
 
 ## Start
 
 <ChapterCards :items="[
-  { title: 'Install', text: 'Add the package, import the styles, and render the first part.', link: '/guide/install' },
+  { title: 'Install', text: 'Mark your first chapter as read.', link: '/guide/install' },
   { title: 'Expressions', text: 'Change how a chapter responds while keeping your place.', link: '/guide/expressions' },
   { title: 'Bundle size', text: 'What each part costs, gzipped.', link: '/guide/sizes' },
 ]" />
@@ -22,8 +20,13 @@ Install the library, give it your colors, and learn the rules that every part fo
   { title: 'Tokens', text: 'Every value is a --bless-* custom property.', link: '/guide/tokens' },
   { title: 'Palettes', text: 'Six palettes, one attribute.', link: '/guide/palettes' },
   { title: 'Theme maker', text: 'One petal color in, a palette out.', link: '/guide/theme-maker' },
-  { title: 'Dark mode', text: 'Follow the system, or force light or dark.', link: '/guide/dark-mode' },
-  { title: 'Motion', text: 'Three layers like the show, calm motion, and reduced motion.', link: '/guide/motion' },
+  { title: 'Dark mode', text: 'Follow the system or choose one of three moods.', link: '/guide/dark-mode' },
+  { title: 'Motion', text: 'Choose how much moves and respect reduced motion.', link: '/guide/motion' },
+]" />
+
+## Type and language
+
+<ChapterCards :items="[
   { title: 'Fonts', text: 'The type stack and how to change it.', link: '/guide/fonts' },
   { title: 'Right-to-left', text: 'Layouts that mirror for Arabic and Hebrew.', link: '/guide/rtl' },
   { title: 'Translating', text: 'Label packs for the words inside the parts.', link: '/guide/translating' },

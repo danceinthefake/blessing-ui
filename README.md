@@ -22,7 +22,7 @@ Docs, with every component live: **[ui.blessing.id](https://ui.blessing.id)**
 
 ## Install
 
-If you use 0.16.0, read the [upgrade guide](MIGRATING.md). It shows which Expression features need the next release and how to keep your blocks.
+If you use 0.16.0, read the [upgrade guide](MIGRATING.md). It shows how to use Expressions in 0.17.0 and keep your blocks.
 
 ```sh
 pnpm add blessing-ui

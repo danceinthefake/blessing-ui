@@ -2,10 +2,10 @@
 
 Build the docs site and start a preview first: `pnpm docs:build && pnpm docs:preview`. The preview serves `apps/docs/dist` on port 4173. The files in that folder come from the SvelteKit docs build. Then run these scripts.
 
-- `node e2e/docs.mjs` checks theme persistence, navigation, and Svelte demo and block rendering.
+- `node e2e/docs.mjs` checks navigation, saved preferences and live examples. At phone width it opens a Guide sample, follows a Design link by keyboard and finds Timesheet. It retries a failed source request and checks that the selected file can still be copied when clipboard access is unavailable.
 - `node e2e/sweep.mjs [chromium,firefox,webkit]` opens every page in each browser and operates the first demo button. It fails on page errors and console errors. Hydration mismatches show up here.
 - `node e2e/motion.mjs` sets `prefers-reduced-motion: reduce` and removes the blanket reset of the docs theme. No component demo can keep a CSS animation running, except the slowed turn of the spinners.
-- `node e2e/axe.mjs` runs axe-core over every component demo. It fails on serious and critical violations, including color contrast.
+- `node e2e/axe.mjs` checks the main content of the home, Guide, Design, Blocks and component index pages, plus component demos and block previews. It fails on serious and critical violations in either light or dark mode, including color contrast.
 - `node e2e/interact.mjs [chromium|firefox|webkit]` operates keyboard and pointer flows on DataTable, Command, Combobox, DropdownMenu (submenu), Calendar, Layout (phone viewport), and Tour.
 - `node e2e/blocks.mjs [chromium|firefox|webkit]` opens every block on desktop and phone, light and dark. It fails on page errors, console errors, and a page that scrolls sideways. In Chromium it also runs axe with the rules of `axe.mjs`. Then it operates the main flow of each block that has a data layer, for example a transfer with a PIN in Bank and a quiz in Course.
 - `node e2e/consumer-svelte/check.mjs` packs `blessing-ui`, installs it into a Svelte app, and type-checks it. It also measures the gzip size. When the size is over the limit, the script fails.

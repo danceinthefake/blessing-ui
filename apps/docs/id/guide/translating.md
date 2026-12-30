@@ -4,7 +4,7 @@ title: Menerjemahkan library
 
 # Menerjemahkan library
 
-Beberapa komponen mengucapkan kata untuk Anda: tombol "Copy", tautan "Show more", pesan pembaca layar seperti "Copied to clipboard". Anda bisa mengganti semuanya di satu tempat. Berikan sebuah paket label (label pack) ke library, dan setiap komponen di bawahnya memakai paket itu.
+Terjemahkan tombol Salin beserta konfirmasinya. Berikan paket label ke `provideLabels` sekali saja. Komponen di bawahnya memakai terjemahan itu, termasuk untuk pengumuman pembaca layar.
 
 ```ts
 import { provideLabels } from "blessing-ui";

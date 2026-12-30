@@ -34,7 +34,7 @@ Gunakan istilah yang akrab bagi pengguna. Pastikan mereka bisa menyelesaikan tug
 
 ## Satu identitas, empat Expression
 
-**Expression** menentukan cara menyajikan sebuah momen. Keempat nama ini membantu kami menjelajahi gaya anime untuk lingkungan profesional. Contoh berikut masih berupa studi desain. API komponen saat ini belum menyediakan pengaturan Expression.
+**Expression** menentukan cara menyajikan sebuah momen. [Coba keempat Expression](../guide/expressions) pada bab yang sama. Contoh berikut menunjukkan pengaruhnya pada rancangan balasan editor. Saat Expression berganti, isi dan keputusan penulis tetap sama.
 
 | Expression | Sumber inspirasi | Saat editor menanggapi |
 | --- | --- | --- |

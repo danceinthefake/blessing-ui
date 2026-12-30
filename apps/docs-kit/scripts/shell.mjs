@@ -39,6 +39,11 @@ const guideEn = [
       { text: "Theme maker", link: "/guide/theme-maker" },
       { text: "Dark mode", link: "/guide/dark-mode" },
       { text: "Motion", link: "/guide/motion" },
+    ],
+  },
+  {
+    text: "Type and language",
+    items: [
       { text: "Fonts", link: "/guide/fonts" },
       { text: "Right-to-left", link: "/guide/rtl" },
       { text: "Translating", link: "/guide/translating" },
@@ -74,6 +79,11 @@ const guideId = [
       { text: "Pembuat tema", link: "/id/guide/theme-maker" },
       { text: "Mode gelap", link: "/id/guide/dark-mode" },
       { text: "Gerak", link: "/id/guide/motion" },
+    ],
+  },
+  {
+    text: "Huruf dan bahasa",
+    items: [
       { text: "Font", link: "/id/guide/fonts" },
       { text: "Kanan-ke-kiri", link: "/id/guide/rtl" },
       { text: "Menerjemahkan", link: "/id/guide/translating" },
@@ -182,11 +192,16 @@ function groupHtml(group, page) {
   return `<div class="no-transition group" data-v-ec3d9d22><section class="${classes.join(" ")}" data-v-ec3d9d22 data-v-2f664455><div class="item" data-v-2f664455><div class="indicator" data-v-2f664455></div><h2 class="text" data-v-2f664455>${esc(group.text)}</h2></div><div class="items" data-v-2f664455>${items}</div></section></div>`;
 }
 
+function visibleGroups(path) {
+  const page = norm(path);
+  return sidebarGroups(path)
+    .filter((group, i) => !/^\/(components|blocks)(\/|$)/.test(page) || i === 0 ||
+      group.items.some((item) => norm(item.link) === page));
+}
+
 export function sidebarHtml(path) {
   const page = norm(path);
-  const groups = sidebarGroups(path)
-    .filter((group, i) => !page.startsWith("/components") || i === 0 ||
-      group.items.some((item) => norm(item.link) === page))
+  const groups = visibleGroups(path)
     .map((group) => groupHtml(group, page)).join("");
   return `<nav class="nav" id="VPSidebarNav" aria-labelledby="sidebar-aria-label" tabindex="-1" data-v-c1c018a2><span class="visually-hidden" id="sidebar-aria-label" data-v-c1c018a2> Sidebar Navigation </span>${groups}</nav>`;
 }
@@ -199,30 +214,36 @@ function altPath(path) {
   if (path.startsWith("/components") && !pageFile("/id" + path)) {
     return "/id/components/?q=" + encodeURIComponent(basename(path));
   }
+  if (path.startsWith("/blocks")) return "/id/";
   return "/id" + path;
 }
 
-function guideMenu(path, id) {
-  const links = sidebarGroups(path)
+function sectionMenu(path, id) {
+  const section = norm(path).replace(/^\/id/, "").split("/")[1];
+  const title = {
+    guide: id ? "Daftar panduan" : "Guide contents",
+    design: id ? "Daftar desain" : "Design contents",
+    blocks: "Block contents",
+  }[section];
+  if (!title) return "";
+  const links = visibleGroups(path)
     .flatMap((group) => group.items)
-    .map((item) => `<a href="${esc(item.link)}">${esc(item.text)}</a>`)
+    .map((item) => `<a href="${esc(item.link)}"${norm(item.link) === norm(path) ? ' aria-current="page"' : ""}>${esc(item.text)}</a>`)
     .join("");
-  return `<details class="guide-menu"><summary>${id ? "Daftar panduan" : "Guide contents"}</summary>${links}</details>`;
+  return `<details class="guide-menu"><summary>${title}</summary>${links}</details>`;
 }
 
 export async function navHtml(path) {
   const id = path.startsWith("/id/");
   const home = pageMeta(path).layout === "home";
-  const guide = /^\/(id\/)?guide\/(install|expressions)$/.test(norm(path));
-  const screen = home || guide || /^\/(id\/)?components(\/|$)/.test(path);
   const items = id ? idNav : enNav;
   const current = id ? "Bahasa Indonesia" : "English";
-  const other = id ? "English" : "Bahasa Indonesia";
+  const other = id ? "English" : path.startsWith("/blocks") ? "Bahasa Indonesia · Beranda" : "Bahasa Indonesia";
   const langLabel = id ? "Ganti bahasa" : "Change language";
   const alt = esc(altPath(path));
   const links = items
     .map((item) => {
-      const on = norm(item.link) === norm(path) ? " active" : "";
+      const on = (norm(path) + "/").startsWith(item.link) ? " active" : "";
       return `<a class="VPLink link VPNavBarMenuLink${on}" data-v-89bd814e data-v-665c7d5b href="${esc(item.link)}" tabindex="0"><span data-v-665c7d5b>${esc(item.text)}</span></a>`;
     })
     .join("");
@@ -235,7 +256,7 @@ export async function navHtml(path) {
     { hydrate: true },
   );
   const island = `<div class="svelte-island" data-hydrate data-island=".vitepress/islands/NavControls.svelte" data-props="${esc(JSON.stringify({ lang }))}">${controls}</div>`;
-  return `<header class="VPNav" data-v-b495778c data-v-981f7403><div class="VPNavBar${home ? " home" : " has-sidebar"}" data-v-981f7403 data-v-07baf44f><div class="wrapper" data-v-07baf44f><div class="container" data-v-07baf44f><div class="title" data-v-07baf44f><div class="VPNavBarTitle has-sidebar" data-v-07baf44f data-v-11bc2223><a class="title" data-v-11bc2223 href="/"><img class="VPImage logo" src="/logo.svg" alt data-v-010f5c79><span data-v-11bc2223>Blessing</span></a></div></div><div class="content" data-v-07baf44f><div class="content-body" data-v-07baf44f><div class="VPNavBarSearch search" data-v-07baf44f><div id="local-search"><button type="button" class="DocSearch DocSearch-Button" title="Search" aria-keyshortcuts="Control+k Meta+k"><span class="DocSearch-Button-Container"><span class="vp-icon DocSearch-Search-Icon"></span><span class="DocSearch-Button-Placeholder">Search</span></span><span class="DocSearch-Button-Keys" aria-hidden="true"><kbd class="DocSearch-Button-Key"></kbd><kbd class="DocSearch-Button-Key">K</kbd></span></button></div></div>${screen ? '<div id="VPNavScreen">' : ""}<nav class="VPNavBarMenu menu" data-v-07baf44f data-v-89bd814e aria-labelledby="main-nav-aria-label"><span id="main-nav-aria-label" class="visually-hidden" data-v-89bd814e> Main Navigation </span>${links}</nav>${guide ? guideMenu(path, id) : ""}<div class="VPFlyout VPNavBarTranslations translations" data-v-07baf44f data-v-a6bcdea5 data-v-52998efb><button type="button" class="button" data-v-52998efb aria-haspopup="true" aria-expanded="false" aria-label="${langLabel}"><span class="text" data-v-52998efb><span class="vpi-languages option-icon" data-v-52998efb></span><span class="vpi-chevron-down text-icon" data-v-52998efb></span></span></button><div class="menu" data-v-52998efb><div class="VPMenu" data-v-52998efb data-v-7229fc07><div class="items" data-v-a6bcdea5>${langMenu}</div></div></div></div><div class="VPSocialLinks VPNavBarSocialLinks social-links" data-v-07baf44f data-v-40ef45df data-v-6cafb10e>${github}</div><div class="VPFlyout VPNavBarExtra extra" data-v-07baf44f data-v-9d908e03 data-v-52998efb><button type="button" class="button" data-v-52998efb aria-haspopup="true" aria-expanded="false" aria-label="extra navigation"><span class="vpi-more-horizontal icon" data-v-52998efb></span></button><div class="menu" data-v-52998efb><div class="VPMenu" data-v-52998efb data-v-7229fc07><div class="group translations" data-v-9d908e03><p class="trans-title" data-v-9d908e03>${current}</p><div class="VPMenuLink" data-v-9d908e03 data-v-78644e3b><a class="VPLink link" data-v-78644e3b href="${alt}"><span data-v-78644e3b>${other}</span></a></div></div><div class="group" data-v-9d908e03><div class="item social-links" data-v-9d908e03><div class="VPSocialLinks social-links-list" data-v-9d908e03 data-v-6cafb10e>${github}</div></div></div></div></div></div>${screen ? "</div>" : ""}${island}<button type="button" class="VPNavBarHamburger hamburger" data-v-07baf44f data-v-05285c10 aria-label="${id ? "Navigasi seluler" : "mobile navigation"}" aria-expanded="false" aria-controls="VPNavScreen"><span class="container" data-v-05285c10><span class="top" data-v-05285c10></span><span class="middle" data-v-05285c10></span><span class="bottom" data-v-05285c10></span></span></button></div></div></div></div><div class="divider" data-v-07baf44f><div class="divider-line" data-v-07baf44f></div></div></div></header>`;
+  return `<header class="VPNav" data-v-b495778c data-v-981f7403><div class="VPNavBar${home ? " home" : " has-sidebar"}" data-v-981f7403 data-v-07baf44f><div class="wrapper" data-v-07baf44f><div class="container" data-v-07baf44f><div class="title" data-v-07baf44f><div class="VPNavBarTitle has-sidebar" data-v-07baf44f data-v-11bc2223><a class="title" data-v-11bc2223 href="${id ? "/id/" : "/"}"><img class="VPImage logo" src="/logo.svg" alt data-v-010f5c79><span data-v-11bc2223>Blessing</span></a></div></div><div class="content" data-v-07baf44f><div class="content-body" data-v-07baf44f><div class="VPNavBarSearch search" data-v-07baf44f><div id="local-search"><button type="button" class="DocSearch DocSearch-Button" title="Search" aria-keyshortcuts="Control+k Meta+k"><span class="DocSearch-Button-Container"><span class="vp-icon DocSearch-Search-Icon"></span><span class="DocSearch-Button-Placeholder">Search</span></span><span class="DocSearch-Button-Keys" aria-hidden="true"><kbd class="DocSearch-Button-Key"></kbd><kbd class="DocSearch-Button-Key">K</kbd></span></button></div></div><div id="VPNavScreen"><nav class="VPNavBarMenu menu" data-v-07baf44f data-v-89bd814e aria-labelledby="main-nav-aria-label"><span id="main-nav-aria-label" class="visually-hidden" data-v-89bd814e> Main Navigation </span>${links}</nav>${sectionMenu(path, id)}<div class="VPFlyout VPNavBarTranslations translations" data-v-07baf44f data-v-a6bcdea5 data-v-52998efb><button type="button" class="button" data-v-52998efb aria-haspopup="true" aria-expanded="false" aria-label="${langLabel}"><span class="text" data-v-52998efb><span class="vpi-languages option-icon" data-v-52998efb></span><span class="vpi-chevron-down text-icon" data-v-52998efb></span></span></button><div class="menu" data-v-52998efb><div class="VPMenu" data-v-52998efb data-v-7229fc07><div class="items" data-v-a6bcdea5>${langMenu}</div></div></div></div><div class="VPSocialLinks VPNavBarSocialLinks social-links" data-v-07baf44f data-v-40ef45df data-v-6cafb10e>${github}</div><div class="VPFlyout VPNavBarExtra extra" data-v-07baf44f data-v-9d908e03 data-v-52998efb><button type="button" class="button" data-v-52998efb aria-haspopup="true" aria-expanded="false" aria-label="extra navigation"><span class="vpi-more-horizontal icon" data-v-52998efb></span></button><div class="menu" data-v-52998efb><div class="VPMenu" data-v-52998efb data-v-7229fc07><div class="group translations" data-v-9d908e03><p class="trans-title" data-v-9d908e03>${current}</p><div class="VPMenuLink" data-v-9d908e03 data-v-78644e3b><a class="VPLink link" data-v-78644e3b href="${alt}"><span data-v-78644e3b>${other}</span></a></div></div><div class="group" data-v-9d908e03><div class="item social-links" data-v-9d908e03><div class="VPSocialLinks social-links-list" data-v-9d908e03 data-v-6cafb10e>${github}</div></div></div></div></div></div></div>${island}<button type="button" class="VPNavBarHamburger hamburger" data-v-07baf44f data-v-05285c10 aria-label="${id ? "Navigasi seluler" : "mobile navigation"}" aria-expanded="false" aria-controls="VPNavScreen"><span class="container" data-v-05285c10><span class="top" data-v-05285c10></span><span class="middle" data-v-05285c10></span><span class="bottom" data-v-05285c10></span></span></button></div></div></div></div><div class="divider" data-v-07baf44f><div class="divider-line" data-v-07baf44f></div></div></div></header>`;
 }
 
 export function localNavHtml(path) {
@@ -331,7 +352,7 @@ export function docHtml(path, article) {
 
 export async function pageHtml(path, article) {
   const meta = pageMeta(path);
-  const skip = `<span tabindex="-1"></span><a href="#VPContent" class="VPSkipLink visually-hidden">Skip to content</a>`;
+  const skip = `<span tabindex="-1"></span><a href="#VPContent" class="VPSkipLink visually-hidden">${isId(path) ? "Lewati ke isi" : "Skip to content"}</a>`;
   const hosts = await hostsHtml();
   const body = docHtml(path, article);
   const hide = meta.navbar === "false" ? " hide-nav" : "";

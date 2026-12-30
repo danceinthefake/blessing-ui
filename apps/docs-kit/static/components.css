@@ -238,22 +238,6 @@
   }
 }
 
-.block__used {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 12px;
-}
-.vp-doc .block__used a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  color: var(--bless-color-text);
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
 .component-guide .related-blocks details:not([open]) > div {
   display: none;
 }

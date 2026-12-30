@@ -5,13 +5,21 @@ aside: false
 
 # Project
 
-<p class="bless-lead">A team project with a board and a timeline in tabs. Cards move between columns with a limit on work in progress, the timeline shows the plan, and Share opens access by person and by link.</p>
+<p class="bless-lead">Move a card on the board and check the project timeline.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/project-frame')" />
 
+A team project with a board and a timeline in tabs. Cards move between columns with a limit on work in progress, the timeline shows the plan, and Share opens access by person and by link.
+
 ## Into your app
 
-Run `npx blessing-ui add project` to copy the folder to `src/features/project/` (SvelteKit: `src/lib/features/project/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/project/` or `src/lib/features/project/` in SvelteKit.
+
+```sh
+npx blessing-ui add project
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./project/meta";

@@ -5,13 +5,21 @@ aside: false
 
 # Dashboard
 
-<p class="bless-lead">Sidebar and toolbar shell with a stats row, a trend chart, and recent orders. On a phone, the sidebar becomes a strip that scrolls sideways.</p>
+<p class="bless-lead">Compare the order trend with the latest purchases.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/dashboard-frame')" />
 
+Sidebar and toolbar shell with a stats row, a trend chart, and recent orders. On a phone, the sidebar becomes a strip that scrolls sideways.
+
 ## Into your app
 
-Run `npx blessing-ui add dashboard` to copy the folder to `src/features/dashboard/` (SvelteKit: `src/lib/features/dashboard/`). Then render `index.svelte` from a page. It has no data layer: the arrays at the top of `index.svelte` are where your data goes.
+Copy the source into `src/features/dashboard/` or `src/lib/features/dashboard/` in SvelteKit.
+
+```sh
+npx blessing-ui add dashboard
+```
+
+Render `index.svelte` from a page. Replace the sample arrays at the top of `index.svelte` with your data.
 
 <script setup>
 import meta from "./dashboard/meta";

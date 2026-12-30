@@ -5,13 +5,21 @@ aside: false
 
 # Status page
 
-<p class="bless-lead">The state of each part of a service, its uptime for 30 days, and the incidents with each update. An open incident sets the state of the parts that it affects. People can get the changes by email.</p>
+<p class="bless-lead">Trace a service interruption through the incident history.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/status-frame')" />
 
+The state of each part of a service, its uptime for 30 days, and the incidents with each update. An open incident sets the state of the parts that it affects. People can get the changes by email.
+
 ## Into your app
 
-Run `npx blessing-ui add status` to copy the folder to `src/features/status/` (SvelteKit: `src/lib/features/status/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/status/` or `src/lib/features/status/` in SvelteKit.
+
+```sh
+npx blessing-ui add status
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./status/meta";

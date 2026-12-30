@@ -5,13 +5,21 @@ aside: false
 
 # Orders
 
-<p class="bless-lead">The past orders of a buyer. Open an order to see where it is, cancel it before it ships, or return items within 30 days of delivery. Buy again puts the same items in the cart.</p>
+<p class="bless-lead">Open an order to check its progress and cancellation options.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/orders-frame')" />
 
+The past orders of a buyer. Open an order to see where it is, cancel it before it ships, or return items within 30 days of delivery. Buy again puts the same items in the cart.
+
 ## Into your app
 
-Run `npx blessing-ui add orders` to copy the folder to `src/features/orders/` (SvelteKit: `src/lib/features/orders/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/orders/` or `src/lib/features/orders/` in SvelteKit.
+
+```sh
+npx blessing-ui add orders
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./orders/meta";

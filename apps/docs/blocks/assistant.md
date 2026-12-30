@@ -5,13 +5,21 @@ aside: false
 
 # Assistant
 
-<p class="bless-lead">An AI assistant for a help center. The reply streams in with its plan, the tool it calls, and its sources, and you can stop it. A model that thinks first shows its reasoning. Earlier chats are on the side.</p>
+<p class="bless-lead">Ask the help center a question and stop the reply midstream.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/assistant-frame')" />
 
+An AI assistant for a help center. The reply streams in with its plan, the tool it calls, and its sources, and you can stop it. A model that thinks first shows its reasoning. Earlier chats are on the side.
+
 ## Into your app
 
-Run `npx blessing-ui add assistant` to copy the folder to `src/features/assistant/` (SvelteKit: `src/lib/features/assistant/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/assistant/` or `src/lib/features/assistant/` in SvelteKit.
+
+```sh
+npx blessing-ui add assistant
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./assistant/meta";

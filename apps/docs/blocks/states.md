@@ -5,7 +5,7 @@ aside: false
 
 # Page states
 
-<p class="bless-lead">A timeout leaves the team wondering where their projects went. Choose <strong>Reload projects</strong> to see the list return.</p>
+<p class="bless-lead">Choose Reload projects to bring the list back after a timeout.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/states-frame')" />
 
@@ -15,7 +15,13 @@ Choose **Error**, reload the projects and immediately choose **Empty**. The empt
 
 ## Into your app
 
-Run `npx blessing-ui add states` to copy the folder to `src/features/states/` (SvelteKit: `src/lib/features/states/`). Render `index.svelte` on the page. The example uses English by default. Pass `locale="id"` for Indonesian.
+Copy the source into `src/features/states/` or `src/lib/features/states/` in SvelteKit.
+
+```sh
+npx blessing-ui add states
+```
+
+Render `index.svelte` on the page. The example uses English by default. Pass `locale="id"` for Indonesian.
 
 Replace the preview buttons, sample projects and 900 ms timer with your request. Show the empty message only after a successful response with zero projects. Cancel superseded requests or ignore their results. If someone has moved on while waiting, leave keyboard focus where they put it.
 

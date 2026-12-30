@@ -44,6 +44,8 @@ Ia berhak mendapat perhatian yang sama. Ia bisa menutup aplikasi karena tahu sia
 
 Anime tetap memengaruhi cara kami membingkai momen dan memberi jeda. Novel ringan mengilhami pembagian bab dalam dokumentasi kami. Halaman [merek](./brand) menunjukkan bagaimana pengaruh itu terasa dalam antarmuka sehari-hari. Halaman [kredit](./credits#tampilan) mencatat sumber inspirasi visualnya.
 
+Coba kedua hasilnya. [Tandai bab yang sudah dibaca](/id/components/button) lalu urungkan. Kemudian [kirim catatan kerja seminggu untuk ditinjau](/blocks/timesheet) (bahasa Inggris). Catatan terkunci selama Bayu meninjaunya.
+
 ## Karya kami
 
 Kami membuat logo, komponen, gaya, dan contoh sendiri. Aset dan kode sumber situs aslinya tetap berada pada pemiliknya.

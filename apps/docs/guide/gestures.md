@@ -4,7 +4,7 @@ title: Gestures
 
 # Gestures
 
-<p class="bless-lead">Four pointer-event runes for mouse, touch, and pen. Each one takes a getter for an element and does nothing on the server.</p>
+Drag the plate, then focus it and press an arrow key. Each keypress moves it eight pixels. The four helpers below take an element getter and listen for mouse, touch and pen input in the browser.
 
 <Demo title="All four">
   <GesturesBasic />

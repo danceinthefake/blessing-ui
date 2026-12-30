@@ -1,6 +1,6 @@
 # Konvensi
 
-Apa yang berlaku di semua 443 komponen. Jika sebuah komponen melanggar salah satu aturan ini, itu bug.
+Mulai dengan dialog. Gunakan `bind:open` untuk mengetahui apakah dialog terbuka. Kirim isinya sebagai snippet. Pola yang sama berlaku untuk drawer dan popover.
 
 ## API
 

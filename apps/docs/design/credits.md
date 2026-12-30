@@ -4,7 +4,7 @@ title: Credits
 
 # Credits
 
-Blessing UI has no runtime dependencies. It still stands on the work of many people. This page names them. It lists the site that gave the look and the libraries that we compared with. It also lists the methods of the components and the tools that build and test the library.
+Trace the [story](./story) back to the artists, projects and standards behind Blessing UI. The library has no runtime dependencies. The tools and optional packages below support specific tasks.
 
 ## The look
 
@@ -12,7 +12,7 @@ The visual language comes from [saenai.tv](https://www.saenai.tv/), the official
 
 The three [motion](/guide/motion) layers come from the anime itself, made by A-1 Pictures and CloverWorks: the soft focus and drift of its calm scenes, the text boxes of the visual novel that the circle makes, and its short comedy beats. [UniqueUI](https://github.com/pras75299/uniqueui) and [Rare UI](https://github.com/swamimalode07/rare-ui) showed how much motion a component library can carry. We took no components or code from them.
 
-The home page reads like a light novel in chapters. Between the chapters it uses two habits of TV anime: the eyecatch, which is a short title card at the break, and the next-episode preview (次回予告) at the end.
+The [home page](/) borrows its chapter structure from light novels. Two panels follow a reader marking a chapter and a worker sending a timesheet for approval.
 
 The default fonts are [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) by Tokotype, [Newsreader](https://fonts.google.com/specimen/Newsreader) by Production Type, and [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) by Google. The library does not bundle them. You load them yourself, as the [fonts guide](/guide/fonts) shows.
 

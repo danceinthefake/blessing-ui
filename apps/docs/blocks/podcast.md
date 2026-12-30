@@ -5,13 +5,21 @@ aside: false
 
 # Podcast
 
-<p class="bless-lead">A show with its episodes, a player, chapters, and a transcript that follows the audio. Each episode starts where you stopped. Chapters and transcript lines seek the player, and the place is kept as you listen.</p>
+<p class="bless-lead">Choose a chapter and follow the transcript as it plays.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/podcast-frame')" />
 
+A show with its episodes, a player, chapters, and a transcript that follows the audio. Each episode starts where you stopped. Chapters and transcript lines seek the player, and the place is kept as you listen.
+
 ## Into your app
 
-Run `npx blessing-ui add podcast` to copy the folder to `src/features/podcast/` (SvelteKit: `src/lib/features/podcast/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/podcast/` or `src/lib/features/podcast/` in SvelteKit.
+
+```sh
+npx blessing-ui add podcast
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./podcast/meta";

@@ -4,36 +4,30 @@ title: Jenis situs
 
 # Jenis situs
 
-<p class="bless-lead">Jenis-jenis situs web dan aplikasi, dan bagian yang dibutuhkan tiap jenis</p>
-
-Tidak ada satu daftar resmi jenis situs. Setiap pengelompok menghitung dengan caranya sendiri. [Similarweb](https://support.similarweb.com/hc/en-us/articles/38066805004317-Using-Industry-Plus-in-Lead-Generation) membagi situs web ke dalam 27 industri dan 436 kategori. [App Store](https://developer.apple.com/documentation/appstoreconnectapi/app-categories-and-subcategories) menaruh setiap aplikasi di salah satu dari sekitar 26 kategori. [IAB Content Taxonomy](https://iabtechlab.com/standards/content-taxonomy/) 3.1 punya 37 topik tingkat atas untuk iklan.
-
-Daftar-daftar itu mengelompokkan menurut topik, seperti olahraga atau perjalanan. Pustaka komponen butuh cara lain: menurut apa yang orang lakukan di situs itu. Dua situs dengan tugas yang sama butuh bagian yang sama, apa pun topiknya. Halaman ini memakai 18 kelompok seperti itu.
-
-Untuk setiap kelompok, halaman ini mendaftar komponen dan [blok](../../blocks/) yang sudah melayaninya. Halaman ini bermula sebagai daftar kekurangan: bagian yang dibutuhkan tiap kelompok dan belum ada di pustaka. Setiap bagian itu kini sudah menjadi komponen, jadi halaman ini kini adalah peta.
+Mulai dari kebutuhan pengguna. Pembaca yang menelusuri catatan kaki dapat memakai [Article](/blocks/article). Tim yang memeriksa jam kerja dapat memakai [Timesheet](/blocks/timesheet). Kedua contoh berbahasa Inggris. Pilih kelompok untuk menemukan komponennya.
 
 ## Ringkasan
 
 | Kelompok                          | Komponen sekarang |
 | --------------------------------- | ----------------: |
-| 1. Konten dan penerbitan          |                22 |
-| 2. Perdagangan                    |                25 |
-| 3. Sosial dan komunitas           |                18 |
-| 4. Komunikasi                     |                15 |
-| 5. Media dan hiburan              |                14 |
-| 6. Produktivitas dan kolaborasi   |                20 |
-| 7. Perangkat lunak bisnis dan ERP |                27 |
-| 8. Keuangan                       |                15 |
-| 9. Pendidikan                     |                12 |
-| 10. Kesehatan dan kebugaran       |                12 |
-| 11. Alat pengembang               |                18 |
-| 12. Utilitas                      |                11 |
-| 13. Pencarian dan referensi       |                10 |
-| 14. Layanan pemerintah dan publik |                14 |
-| 15. Situs merek dan pemasaran     |                16 |
-| 16. Asisten dan agen AI           |                17 |
-| 17. Perangkat terhubung           |                12 |
-| 18. Operasional                   |                20 |
+| [1. Konten dan penerbitan](#1-konten-dan-penerbitan) |                22 |
+| [2. Perdagangan](#2-perdagangan) |                25 |
+| [3. Sosial dan komunitas](#3-sosial-dan-komunitas) |                18 |
+| [4. Komunikasi](#4-komunikasi) |                15 |
+| [5. Media dan hiburan](#5-media-dan-hiburan) |                14 |
+| [6. Produktivitas dan kolaborasi](#6-produktivitas-dan-kolaborasi) |                20 |
+| [7. Perangkat lunak bisnis dan ERP](#7-perangkat-lunak-bisnis-dan-erp) |                27 |
+| [8. Keuangan](#8-keuangan) |                15 |
+| [9. Pendidikan](#9-pendidikan) |                12 |
+| [10. Kesehatan dan kebugaran](#10-kesehatan-dan-kebugaran) |                12 |
+| [11. Alat pengembang](#11-alat-pengembang) |                18 |
+| [12. Utilitas](#12-utilitas) |                11 |
+| [13. Pencarian dan referensi](#13-pencarian-dan-referensi) |                10 |
+| [14. Layanan pemerintah dan publik](#14-layanan-pemerintah-dan-publik) |                14 |
+| [15. Situs merek dan pemasaran](#15-situs-merek-dan-pemasaran) |                16 |
+| [16. Asisten dan agen AI](#16-asisten-dan-agen-ai) |                17 |
+| [17. Perangkat terhubung](#17-perangkat-terhubung) |                12 |
+| [18. Operasional](#18-operasional) |                20 |
 
 ## 1. Konten dan penerbitan
 

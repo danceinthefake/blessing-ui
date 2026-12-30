@@ -4,7 +4,7 @@ title: Translating the library
 
 # Translating the library
 
-Some components say words for you: a "Copy" button, a "Show more" link, a screen-reader message such as "Copied to clipboard". You can replace all of them in one place. Give the library a label pack, and every component below it uses the pack.
+Translate Copy and its confirmation together. Pass a label pack to `provideLabels` once and the components below it will use those words, including announcements for screen readers.
 
 ```ts
 import { provideLabels } from "blessing-ui";

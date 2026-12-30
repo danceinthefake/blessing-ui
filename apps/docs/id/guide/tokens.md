@@ -1,6 +1,6 @@
 # Token
 
-Semua gaya membaca custom property `--bless-*` dari `tokens.css`. Jumlahnya 91. Untuk mengganti tema seluruh aplikasi, ganti nilainya di `:root`. Untuk mengganti nilai tertentu di satu bagian, ganti di bagian itu. Palet dan mode gelap tetap berlaku untuk seluruh aplikasi, karena keduanya diatur lewat atribut di `<html>`.
+Atur `--bless-lean` di `:root` untuk memiringkan semua tombol. Untuk satu bab, atur di elemen pembungkusnya. Nilai bawaan ada di `tokens.css`.
 
 ```css
 :root {

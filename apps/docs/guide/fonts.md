@@ -1,6 +1,6 @@
 # Fonts
 
-Blessing UI uses three typographic voices:
+Give a chapter title a different voice from the controls below it. Use serif for the title, sans for actions and monospace for timestamps.
 
 1. **UI sans (`--bless-font-sans`)**: `"Plus Jakarta Sans", "Noto Sans JP", "Hiragino Kaku Gothic Pro", "ヒラギノ角ゴ Pro W3", "Meiryo", sans-serif`
 2. **Editorial serif (`--bless-font-serif`)**: `"Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif` — used for hero headlines, article titles, pull quotes, and `BlessNovelBox` dialogue.

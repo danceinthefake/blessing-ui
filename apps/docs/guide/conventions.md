@@ -1,6 +1,6 @@
 # Conventions
 
-What holds across all 443 components. If a component breaks one of these rules, it is a bug.
+Start with a dialog. Bind `open` to keep track of whether it is visible. Pass the content as a snippet. The same patterns carry over to drawers and popovers.
 
 ## API
 

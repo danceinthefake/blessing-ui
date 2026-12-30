@@ -4,36 +4,30 @@ title: Site types
 
 # Site types
 
-<p class="bless-lead">The kinds of websites and apps, and the parts that each kind needs</p>
-
-No single official list of site types exists. Each classifier counts in its own way. [Similarweb](https://support.similarweb.com/hc/en-us/articles/38066805004317-Using-Industry-Plus-in-Lead-Generation) sorts websites into 27 industries and 436 categories. The [App Store](https://developer.apple.com/documentation/appstoreconnectapi/app-categories-and-subcategories) puts each app in one of about 26 categories. The [IAB Content Taxonomy](https://iabtechlab.com/standards/content-taxonomy/) 3.1 has 37 top-level topics for ads.
-
-These lists sort by topic, such as sports or travel. A component library needs a different sort: by what people do on the site. Two sites with the same task need the same parts, whatever the topic. This page uses 18 groups of that kind.
-
-For each group, the page lists the components and the [blocks](../blocks/) that serve it today. The page started as a list of gaps: the parts that each group needed and the library did not have. Every one of those parts is now a component, so the page is now a map.
+Start with what someone needs to do. A reader following a footnote can use [Article](/blocks/article). A team reviewing hours can start with [Timesheet](/blocks/timesheet). Choose a group below to find the components behind each screen.
 
 ## Overview
 
 | Group                             | Components today |
 | --------------------------------- | ---------------: |
-| 1. Content and publishing         |               22 |
-| 2. Commerce                       |               25 |
-| 3. Social and community           |               18 |
-| 4. Communication                  |               15 |
-| 5. Media and entertainment        |               14 |
-| 6. Productivity and collaboration |               20 |
-| 7. Business software and ERP      |               27 |
-| 8. Finance                        |               15 |
-| 9. Education                      |               12 |
-| 10. Health and fitness            |               12 |
-| 11. Developer tools               |               18 |
-| 12. Utilities                     |               11 |
-| 13. Search and reference          |               10 |
-| 14. Government and civic services |               14 |
-| 15. Brand and marketing sites     |               16 |
-| 16. AI assistants and agents      |               17 |
-| 17. Connected devices             |               12 |
-| 18. Operations                    |               20 |
+| [1. Content and publishing](#1-content-and-publishing) |               22 |
+| [2. Commerce](#2-commerce) |               25 |
+| [3. Social and community](#3-social-and-community) |               18 |
+| [4. Communication](#4-communication) |               15 |
+| [5. Media and entertainment](#5-media-and-entertainment) |               14 |
+| [6. Productivity and collaboration](#6-productivity-and-collaboration) |               20 |
+| [7. Business software and ERP](#7-business-software-and-erp) |               27 |
+| [8. Finance](#8-finance) |               15 |
+| [9. Education](#9-education) |               12 |
+| [10. Health and fitness](#10-health-and-fitness) |               12 |
+| [11. Developer tools](#11-developer-tools) |               18 |
+| [12. Utilities](#12-utilities) |               11 |
+| [13. Search and reference](#13-search-and-reference) |               10 |
+| [14. Government and civic services](#14-government-and-civic-services) |               14 |
+| [15. Brand and marketing sites](#15-brand-and-marketing-sites) |               16 |
+| [16. AI assistants and agents](#16-ai-assistants-and-agents) |               17 |
+| [17. Connected devices](#17-connected-devices) |               12 |
+| [18. Operations](#18-operations) |               20 |
 
 ## 1. Content and publishing
 

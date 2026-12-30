@@ -5,13 +5,21 @@ aside: false
 
 # Character
 
-<p class="bless-lead">A grid of character cards. Each card opens a hash-routed modal with the profile and cast. Deep links survive reload.</p>
+<p class="bless-lead">Open a character profile and follow its link back to the same character.</p>
 
 <BlockDemo :files :components="meta.components" :height="meta.height" :frame="withBase('/blocks/character-frame')" />
 
+A grid of character cards. Each card opens a hash-routed modal with the profile and cast. Deep links survive reload.
+
 ## Into your app
 
-Run `npx blessing-ui add character` to copy the folder to `src/features/character/` (SvelteKit: `src/lib/features/character/`). Then render `index.svelte` from a page. Replace `api.ts` with your real adapter. The view and the use-case stay the same.
+Copy the source into `src/features/character/` or `src/lib/features/character/` in SvelteKit.
+
+```sh
+npx blessing-ui add character
+```
+
+Render `index.svelte` from a page. Connect `api.ts` to your backend to replace the sample data.
 
 <script setup>
 import meta from "./character/meta";

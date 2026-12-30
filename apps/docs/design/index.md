@@ -2,11 +2,39 @@
 title: Design language
 ---
 
-<Eyecatch kicker="Volume 04 · design" title="Design language" num="04" :level="1" accent />
+# Design language
 
-Blessing UI draws on six threads we see in _Saenai Heroine no Sodatekata_ (_Saekano_). Each thread runs through several lives in the story. All six carry across every theme and color palette. The [story](./story) traces that inspiration. The [brand](./brand) shows how we express it visually.
+A writer saves a draft, but the reply to the editor fails. What should the writer see?
+
+> **Draft saved. Reply not sent.**<br>
+> Retry reply
+
+[See how the interaction works](#how-we-design-an-interaction) or [try the rules](#the-rules).
+
+## Explore the design {#the-rest-of-this-volume}
+
+<ChapterCards :items="[
+  { title: 'Brand', text: 'The mark, the wordmark, and the elements that every part uses.', link: '/design/brand' },
+  { title: 'Story', text: 'Where the look came from, and what we added.', link: '/design/story' },
+  { title: 'Site types', text: '18 kinds of sites, and the parts that serve each kind.', link: '/design/site-types' },
+  { title: 'Credits', text: 'The sources, standards, and tools that we used.', link: '/design/credits' },
+]" />
+
+## How we design an interaction
+
+Blessing UI uses one design language. We ask three questions for every component, block, and documentation example.
+
+- **Manuscript** asks what the person must understand. The draft is safe.
+- **Threshold** asks what the person can decide. “Retry reply” sends only the reply.
+- **Exchange** asks what response the person needs. The writer needs to know whether the editor received the decision.
+
+The purpose determines which principle leads. Threshold leads when a dialog asks for permission. Exchange leads when it reports a failure. Manuscript keeps the work visible throughout.
+
+We apply the same questions to Continuity, Composition, Dialogue, and Narration. Each [Expression](/design/brand) can present the moment differently. The choice and its consequences stay the same. The library team selects the emphasis during design. Applications need no extra setting.
 
 ## The six threads
+
+Blessing UI draws on six threads we see in _Saenai Heroine no Sodatekata_ (_Saekano_). Each thread runs through several lives in the story. All six carry across every theme and color palette. The [story](/design/story) traces that inspiration. The [brand](/design/brand) shows how we express it visually.
 
 ### 1. Art and love
 
@@ -31,20 +59,6 @@ We learn what to hide from what it has cost us to be seen. To belong is to have 
 ### 6. Comparison and self-worth
 
 Someone else’s gift can show us what is possible and make us wonder what we have left to offer. We may envy the very person we want to learn from. Sometimes we discover what we can give by helping that person go further.
-
-## How we design an interaction
-
-A writer saves a draft. The reply to the editor fails. What must the writer know before trying again?
-
-Blessing UI uses one design language. We ask three questions for every component, block, and documentation example.
-
-- **Manuscript** asks what the person must understand. The draft is safe.
-- **Threshold** asks what the person can decide. “Retry reply” sends only the reply.
-- **Exchange** asks what response the person needs. The writer needs to know whether the editor received the decision.
-
-The purpose determines which principle leads. Threshold leads when a dialog asks for permission. Exchange leads when it reports a failure. Manuscript keeps the work visible throughout.
-
-We apply the same questions to Continuity, Composition, Dialogue, and Narration. Each [Expression](./brand) can present the moment differently. The choice and its consequences stay the same. The library team selects the emphasis during design. Applications need no extra setting.
 
 ## The rules
 
@@ -92,20 +106,11 @@ The main button stands out by weight (solid against outline), not by color. Hove
 
 ## Shape, moods, and light
 
-Cards and panels use calm soft corners (`--bless-radius: 14px`) with borderless `surface` elevation ("Light, not lines"). Buttons, switches, chips, and soft-wash badges are clean un-skewed pills (`--bless-radius-pill`), and inputs are flat `0px`-radius manuscript underlines ("Write on the page"). The −10° lean (`--bless-lean`) stays strictly on rectangular app tags, eyecatches, and `BlessNovelBox` speaker nameplates. Three moods—sunlit porcelain **Daylight**, backlit **Golden hour**, and starry cobalt **Night**—set paper and light, paired with three typographic voices (UI sans, `--bless-font-serif`, and tabular monospace) while six character palettes supply the accent. The teardrop lives in the [mark](./brand#mark). [Conventions](../guide/conventions#shape) shows the tokens in practice.
+Cards and panels use calm soft corners (`--bless-radius: 14px`) with borderless `surface` elevation ("Light, not lines"). Buttons, switches, chips, and soft-wash badges are clean un-skewed pills (`--bless-radius-pill`), and inputs are flat `0px`-radius manuscript underlines ("Write on the page"). The −10° lean (`--bless-lean`) stays strictly on rectangular app tags, eyecatches, and `BlessNovelBox` speaker nameplates. Three moods—sunlit porcelain **Daylight**, backlit **Golden hour**, and starry cobalt **Night**—set paper and light, paired with three typographic voices (UI sans, `--bless-font-serif`, and tabular monospace) while six character palettes supply the accent. The teardrop lives in the [mark](/design/brand#mark). [Conventions](/guide/conventions#shape) shows the tokens in practice.
 
 ## Motion
 
-Motion follows the series in three layers. Most scenes of the series are calm, so the base layer is a soft rise when a part appears. The game in the story talks through text boxes, so the parts that talk to the person (a dialog, a toast, a tooltip) arrive with a snap, like a text box. The comedy beats are short breaks, so the flair layer (a pop, a shake) turns on only with `data-flair`. Care over spectacle sets the limits. Calm motion only fades, and reduced motion in the system turns all motion off. The [motion guide](../guide/motion) shows the tokens and the classes.
-
-## The rest of this volume
-
-<ChapterCards :items="[
-  { title: 'Brand', text: 'The mark, the wordmark, and the elements that every part uses.', link: '/design/brand' },
-  { title: 'Story', text: 'Where the look came from, and what we added.', link: '/design/story' },
-  { title: 'Site types', text: '18 kinds of sites, and the parts that serve each kind.', link: '/design/site-types' },
-  { title: 'Credits', text: 'The sources, standards, and tools that we used.', link: '/design/credits' },
-]" />
+Motion follows the series in three layers. Most scenes of the series are calm, so the base layer is a soft rise when a part appears. The game in the story talks through text boxes, so the parts that talk to the person (a dialog, a toast, a tooltip) arrive with a snap, like a text box. The comedy beats are short breaks, so the flair layer (a pop, a shake) turns on only with `data-flair`. Care over spectacle sets the limits. Calm motion only fades, and reduced motion in the system turns all motion off. The [motion guide](/guide/motion) shows the tokens and the classes.
 
 <script setup>
 import DesignRules from "../demos/DesignRules.svelte?island";

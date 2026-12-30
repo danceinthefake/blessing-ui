@@ -100,7 +100,7 @@
       {/each}
     </ul>
   </div>
-  <BlessCodeBlock {code} lang="css" filename="palette.css" copy />
+  <BlessCodeBlock {code} lang="css" filename="palette.css" wrap copy />
 </div>
 
 <style>

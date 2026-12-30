@@ -4,7 +4,7 @@ title: Gestur
 
 # Gestur
 
-<p class="bless-lead">Empat rune pointer event untuk mouse, sentuhan, dan pena. Setiap rune menerima getter untuk sebuah elemen dan tidak melakukan apa pun di server.</p>
+Seret kotak, lalu fokuskan dan tekan tombol panah. Setiap tekanan menggesernya delapan piksel. Keempat fungsi ini menerima getter elemen dan menangani mouse, sentuhan, serta pena di browser.
 
 <Demo title="Keempatnya">
   <GesturesBasic />
