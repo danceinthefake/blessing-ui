@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Ubah zona waktu lalu periksa jadwal acara berulang.</p>
 
-<BlockDemo :frame="/blocks/calendar-frame" />
+<BlockDemo :frame="/id/blocks/calendar-frame" />
 
 Setiap acara menyimpan zona waktu asalnya. Bandingkan waktu yang ditampilkan di dua zona. Saat menambah acara, kamu bisa melihat jadwal lain yang bertabrakan.
 

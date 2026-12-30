@@ -9,7 +9,7 @@ window.addEventListener("storage", (event) => {
 });
 
 const loaders = {
-  ...import.meta.glob(["../../docs/demos/**/*.svelte", "../../docs/blocks/**/*.svelte"]),
+  ...import.meta.glob(["../../docs/demos/**/*.svelte", "../../docs/blocks/**/*.svelte", "../../docs/id/examples/**/*.svelte"]),
   ...dotLoaders,
 };
 

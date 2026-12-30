@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Telusuri gangguan layanan melalui riwayat insiden.</p>
 
-<BlockDemo :frame="/blocks/status-frame" />
+<BlockDemo :frame="/id/blocks/status-frame" />
 
 Periksa ketersediaan setiap bagian layanan selama 30 hari. Insiden yang belum selesai menentukan status bagian yang terdampak. Pembaca bisa berlangganan kabar terbaru lewat email.
 

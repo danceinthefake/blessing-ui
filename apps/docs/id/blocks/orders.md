@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Buka pesanan untuk memeriksa status dan pilihan pembatalan.</p>
 
-<BlockDemo :frame="/blocks/orders-frame" />
+<BlockDemo :frame="/id/blocks/orders-frame" />
 
 Pesanan bisa dibatalkan sebelum dikirim. Dalam contoh ini, barang bisa dikembalikan hingga 30 hari setelah diterima. Pilih beli lagi untuk memasukkan barang yang sama ke keranjang.
 

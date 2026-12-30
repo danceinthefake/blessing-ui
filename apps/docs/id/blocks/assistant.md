@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Ajukan pertanyaan ke pusat bantuan lalu hentikan jawaban saat masih ditulis.</p>
 
-<BlockDemo :frame="/blocks/assistant-frame" />
+<BlockDemo :frame="/id/blocks/assistant-frame" />
 
 Jawaban muncul bertahap bersama rencana, alat yang digunakan, dan sumbernya. Buka percakapan sebelumnya dari daftar di samping.
 

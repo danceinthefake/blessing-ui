@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Buka profil karakter lalu muat ulang tautannya.</p>
 
-<BlockDemo :frame="/blocks/character-frame" />
+<BlockDemo :frame="/id/blocks/character-frame" />
 
 Pilih kartu untuk melihat profil dan pengisi suara. Alamat halaman ikut berubah sehingga tautan yang kamu bagikan membuka karakter yang sama.
 

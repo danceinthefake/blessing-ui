@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Pilih dua kursi berdampingan di peta atau cari pasangan kursi terbaik.</p>
 
-<BlockDemo :frame="/blocks/tickets-frame" />
+<BlockDemo :frame="/id/blocks/tickets-frame" />
 
 Jika kursi lebih dulu dipesan orang lain, kursi itu dihapus dari pesananmu disertai penjelasan. Setelah pembayaran contoh, setiap kursi mendapat tiket dengan kode.
 

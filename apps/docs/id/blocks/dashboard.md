@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Bandingkan tren pesanan dengan pembelian terbaru.</p>
 
-<BlockDemo :frame="/blocks/dashboard-frame" />
+<BlockDemo :frame="/id/blocks/dashboard-frame" />
 
 Periksa ringkasan angka, grafik tren, dan pesanan terbaru. Di ponsel, geser bilah navigasi ke samping untuk melihat pilihan lainnya.
 

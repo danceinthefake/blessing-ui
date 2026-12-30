@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Bandingkan jumlah stok dengan batas pemesanan ulang.</p>
 
-<BlockDemo :frame="/blocks/warehouse-frame" />
+<BlockDemo :frame="/id/blocks/warehouse-frame" />
 
 Siapkan barang untuk pesanan yang sudah dibayar dan catat barang masuk dengan kode batang. Stok berkurang saat pesanan dikirim. Barang yang menipis digabungkan dalam satu pesanan ke pemasok.
 

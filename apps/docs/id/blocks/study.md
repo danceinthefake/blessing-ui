@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Buka jawaban lalu tentukan kapan kartu perlu diulang.</p>
 
-<BlockDemo :frame="/blocks/study-frame" />
+<BlockDemo :frame="/id/blocks/study-frame" />
 
 Dalam sistem Leitner, jawaban benar pada percobaan pertama memindahkan kartu ke kotak berikutnya agar jeda belajar lebih panjang. Jawaban salah mengembalikan kartu ke kotak pertama.
 

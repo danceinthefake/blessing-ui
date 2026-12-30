@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Bandingkan jam tayang dan cari layanan untuk menonton.</p>
 
-<BlockDemo :frame="/blocks/onair-frame" />
+<BlockDemo :frame="/id/blocks/onair-frame" />
 
 Tabel mencantumkan jadwal tiap stasiun, diikuti daftar layanan streaming. Di ponsel, setiap jam tayang muncul bersama labelnya.
 

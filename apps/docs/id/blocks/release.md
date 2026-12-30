@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Bandingkan harga dan tanggal rilis sebelum memilih edisi.</p>
 
-<BlockDemo :frame="/blocks/release-frame" />
+<BlockDemo :frame="/id/blocks/release-frame" />
 
 Kartu Blu-ray dan CD diurutkan dari tanggal rilis terdekat. Setiap kartu menampilkan sampul, harga, tanggal, dan tombol pembelian.
 

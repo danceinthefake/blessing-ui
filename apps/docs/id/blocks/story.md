@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Buka satu episode untuk membaca sinopsisnya.</p>
 
-<BlockDemo :frame="/blocks/story-frame" />
+<BlockDemo :frame="/id/blocks/story-frame" />
 
 Setelah pengantar singkat, pilih episode berdasarkan nomor, judul, atau tanggal tayang. Sinopsis terbuka di bawah judulnya.
 

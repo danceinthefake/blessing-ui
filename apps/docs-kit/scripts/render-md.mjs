@@ -345,7 +345,7 @@ async function islandBox(file, props = {}) {
 function blockHtml(spec) {
   const { id } = spec;
   const title = id ? `Pratinjau ${spec.title}` : `${spec.title} preview`;
-  const note = id && !spec.frame.startsWith("/id/") ? "<p>Pratinjau berbahasa Inggris.</p>" : "";
+  const note = id ? "<p>Kode dari paket npm memakai teks bawaan. Pratinjau memakai Bahasa Indonesia.</p>" : "";
   const names = Object.keys(spec.files).sort((a, b) =>
     a === "index.svelte" ? -1 : b === "index.svelte" ? 1 : a.localeCompare(b),
   );
@@ -364,11 +364,12 @@ function blockHtml(spec) {
     ? `<div class="block__used"><strong>${id ? "Komponen" : "Components"}</strong>${spec.components.map((name) => componentLink(name, id)).join(" ")}</div>`
     : "";
   return `<div class="block-links"><a href="${id ? "/id" : ""}/blocks/">${id ? "Semua blok" : "All blocks"}</a><a href="#into-your-app">${id ? "Pakai di aplikasi" : "Into your app"}</a></div>
-  ${note}<div class="block" data-source="/block-src/${esc(spec.slug)}.json">
+  <div class="block" data-source="/block-src/${esc(spec.slug)}.json">
     <div class="block__bar">${width}
       <button type="button" class="block__toggle" aria-controls="block-source" aria-expanded="false">${id ? "Lihat kode" : "Show code"}</button>
     </div>
     <div class="block__code" hidden id="block-source">
+      ${note}
       <div class="block__tabs">
         <label>${id ? "Berkas" : "File"}<select>${options}</select></label>
         <button type="button" data-copy="file">${id ? "Salin berkas" : "Copy file"}</button>
@@ -517,7 +518,7 @@ export async function renderFile(file) {
   body = body.replace(/<Site\b([^>]*)\/>/g, (_, attrs) => {
     const slot = pages.length;
     pages.push({
-      file: resolve(docs, ".vitepress/islands/SiteFull.svelte"),
+      file: resolve(docs, language === "id" ? "id/examples/SiteFull.svelte" : ".vitepress/islands/SiteFull.svelte"),
       props: { back: attrs.match(/withBase\('([^']*)'\)/)?.[1] || "/blocks/" },
     });
     return `\n\n<div data-page-slot="${slot}"></div>\n\n`;

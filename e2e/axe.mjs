@@ -19,7 +19,7 @@ const prose = new Set([
   "/id/components/",
   ...["guide", "design", "id/guide", "id/design"].flatMap((dir) => contentPages(dir)),
 ]);
-const frames = new Set([...framePages(), "/id/blocks/states-frame"]);
+const frames = new Set(framePages().flatMap((page) => [page, "/id" + page]));
 const all = [
   ...prose,
   ...componentPages(),

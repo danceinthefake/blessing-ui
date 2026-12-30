@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Pilih suasana untuk melihat perangkat mana yang berubah bersamaan.</p>
 
-<BlockDemo :frame="/blocks/home-frame" />
+<BlockDemo :frame="/id/blocks/home-frame" />
 
 Buka ruangan dari denah untuk memeriksa perangkat, suhu, dan baterai. Posisi sakelar tiap perangkat mengikuti suasana yang kamu pilih.
 

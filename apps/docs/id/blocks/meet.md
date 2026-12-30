@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Tandai waktu luangmu dan cari jadwal yang cocok untuk tim.</p>
 
-<BlockDemo :frame="/blocks/meet-frame" />
+<BlockDemo :frame="/id/blocks/meet-frame" />
 
 Peta waktu menunjukkan jumlah orang yang tersedia. Pilihan teratas mengutamakan jumlah peserta yang bisa hadir sepanjang rapat, lalu waktu paling awal.
 

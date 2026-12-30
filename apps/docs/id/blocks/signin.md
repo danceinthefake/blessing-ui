@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Kirim formulir yang belum lengkap untuk melihat kolom yang perlu diisi.</p>
 
-<BlockDemo :frame="/blocks/signin-frame" />
+<BlockDemo :frame="/id/blocks/signin-frame" />
 
 Peramban memeriksa alamat email dan kata sandi. Kamu juga bisa memilih agar akun diingat, membuka tautan pemulihan kata sandi, atau masuk lewat OAuth.
 

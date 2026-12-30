@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Pilih layanan lalu cari waktu kunjungan yang tersedia.</p>
 
-<BlockDemo :frame="/blocks/booking-frame" />
+<BlockDemo :frame="/id/blocks/booking-frame" />
 
 Pilih hari dan jam sebelum mengisi data diri. Hari libur tidak bisa dipilih. Jika orang lain lebih dulu mengambil jadwalmu, kamu akan melihat alasannya dan bisa memilih jam lain.
 

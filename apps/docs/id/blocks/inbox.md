@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Buka pesan yang belum dibaca dan perhatikan tandanya.</p>
 
-<BlockDemo :frame="/blocks/inbox-frame" />
+<BlockDemo :frame="/id/blocks/inbox-frame" />
 
 Kamu bisa mengurungkan pengarsipan atau penghapusan. Saat membalas semua, tiap penerima tercantum sekali dan namamu sendiri dikecualikan. Di ponsel, gunakan tombol kembali untuk melihat daftar pesan.
 

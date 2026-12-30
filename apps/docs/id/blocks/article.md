@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Ikuti catatan kaki lalu kembali ke bagian yang sedang kamu baca.</p>
 
-<BlockDemo :frame="/blocks/article-frame" />
+<BlockDemo :frame="/id/blocks/article-frame" />
 
 Daftar isi mengikuti posisi bacaan. Penulis bisa menyisipkan catatan di dalam teks. Nomor catatan mengikuti urutan kemunculannya.
 

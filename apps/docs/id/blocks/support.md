@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Cari tenggat terdekat dan periksa riwayat tiket.</p>
 
-<BlockDemo :frame="/blocks/support-frame" />
+<BlockDemo :frame="/id/blocks/support-frame" />
 
 Baca balasan dan catatan pada tiket yang paling mendesak. Batas waktu untuk balasan pertama dan penyelesaian hanya menghitung jam kerja. Tiket akhir pekan mulai dihitung pada Senin pagi.
 

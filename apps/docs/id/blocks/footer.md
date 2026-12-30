@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Coba berlangganan buletin dengan alamat email yang belum lengkap.</p>
 
-<BlockDemo :frame="/blocks/footer-frame" />
+<BlockDemo :frame="/id/blocks/footer-frame" />
 
 Formulir buletin berada di samping nama situs dan tiga kolom tautan. Saat layar menyempit, jumlah kolom berkurang menjadi dua lalu satu. Pilihan bahasa ada di bagian paling bawah.
 

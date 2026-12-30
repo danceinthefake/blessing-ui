@@ -4,7 +4,7 @@ title: Jenis situs
 
 # Jenis situs
 
-Mulai dari kebutuhan pengguna. Pembaca yang menelusuri catatan kaki dapat memakai [Artikel](/id/blocks/article). Tim yang memeriksa jam kerja dapat memakai [Lembar waktu](/id/blocks/timesheet). Pratinjau keduanya berbahasa Inggris. Pilih kelompok untuk menemukan komponennya.
+Mulai dari kebutuhan pengguna. Pembaca yang menelusuri catatan kaki dapat memakai [Artikel](/id/blocks/article). Tim yang memeriksa jam kerja dapat memakai [Lembar waktu](/id/blocks/timesheet). Pilih kelompok untuk menemukan komponennya.
 
 ## Ringkasan
 

@@ -103,7 +103,9 @@
     {/snippet}
     {#snippet cell({ column, value, row })}
       {#if column.key === "status"}
-        <BlessBadge color={statusColor[value as Status]}>{value}</BlessBadge>{:else}{value}
+        <BlessBadge color={statusColor[value as Status]}>
+          {filters.find((filter) => filter.value === value)?.label}
+        </BlessBadge>{:else}{value}
       {/if}
     {/snippet}
   </BlessDataTable>

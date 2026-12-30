@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Buat kunci API contoh lalu periksa apa yang masih terlihat setelah ditutup.</p>
 
-<BlockDemo :frame="/blocks/developers-frame" />
+<BlockDemo :frame="/id/blocks/developers-frame" />
 
 Kunci lengkap hanya ditampilkan sekali. Webhook memerlukan alamat HTTPS publik. Kamu bisa mengirim ulang pemberitahuan yang gagal dan memeriksa catatan setiap perubahan.
 
