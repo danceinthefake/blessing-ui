@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.17.0 — 2026-12-30
+
 ### Added
 
 - Choose Continuity, Composition, Dialogue or Narration with `provideExpression` and `useExpression`. Components and copyable blocks accept `expression` and `expressionMotion` independently. System reduced motion takes priority over Expression cues.

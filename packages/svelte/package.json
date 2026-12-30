@@ -1,6 +1,6 @@
 {
   "name": "blessing-ui",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "Blessing UI — Told like a Story. For Everyone. Svelte 5 component library with three moods and six palettes.",
   "keywords": [
     "components",
