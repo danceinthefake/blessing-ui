@@ -2,6 +2,7 @@
 // node design/readiness.mjs http://localhost:4173 > /tmp/review.jsonl
 import { chromium } from "playwright";
 import { groups } from "../apps/docs/.vitepress/components.ts";
+import blocks from "../apps/docs/.vitepress/blocks.json" with { type: "json" };
 import { componentPages, ready } from "../e2e/site.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4173";
@@ -17,6 +18,12 @@ const routes = componentPages()
       : route;
     return { route: example, exports: [name, ...also], task: text };
   })
+  .concat(
+    blocks.map(({ slug, summary }) => ({
+      route: "/blocks/" + slug + "-frame",
+      task: summary,
+    })),
+  )
   .filter(({ route }) => route.includes(process.argv[3] ?? ""));
 if (!routes.length) throw new Error("No matching examples");
 

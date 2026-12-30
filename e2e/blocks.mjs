@@ -61,9 +61,10 @@ for (const { slug } of blocks)
     for (const [w, h] of [
       [1280, 800],
       [390, 800],
+      ...(["trip", "timesheet"].includes(slug) ? [[320, 640]] : []),
     ]) {
       // one load for each width; the theme follows the emulated color scheme without a reload
-      const p = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: "light" });
+      const p = await browser.newPage({ viewport: { width: w, height: h }, hasTouch: w === 320, colorScheme: "light" });
       // the docs open light on a first visit; "auto" makes them follow the emulated color scheme
       await p.addInitScript(() => localStorage.setItem("vitepress-theme-appearance", "auto"));
       const errs = [];
@@ -94,6 +95,17 @@ for (const { slug } of blocks)
           const at = `${w}px ${colorScheme}`;
           expect(!errs.length, `${at}: ${errs[0]}`);
           expect(wide <= 0, `${at}: page scrolls sideways by ${wide}px`);
+          if (w === 320) {
+            const target = slug === "trip" ? ".bless-weather__high" : ".bless-timetrack__entry button";
+            const sizes = await p.locator(target).evaluateAll((nodes) =>
+              nodes.map((node) => node.getBoundingClientRect().toJSON()),
+            );
+            expect(sizes.length && sizes.every((rect) => rect.left >= 0 && rect.right <= w && rect.width > 0),
+              at + ": each high or remove action must be in view");
+            if (slug === "timesheet") {
+              expect(sizes.every((rect) => Math.min(rect.width, rect.height) >= 44), at + ": remove target");
+            }
+          }
           expect(!bad.length, `${at}: ${bad[0]}`);
         }
       } finally {
