@@ -21,6 +21,7 @@ The [Story](../apps/docs/design/story.md) explains our anime roots. The [Brand](
 | Review the first homepage implementation | [Story panels, decisions and measurements](story-panels.md) |
 | Review installation in both languages | [From installation to the first working Button](install-journey.md) |
 | Try and adapt a component | [From a first Button to the component reference](component-journey.md) |
+| Check the library before release | [Library readiness](library-readiness.md) |
 | Explain why the design works this way | [Six threads](#from-six-threads-to-one-design-language) and [which principle leads](#choose-the-lead-for-each-moment) |
 | Design a control or assemble a block | [Results and recovery](#specify-the-result-before-the-appearance) and [component and block rules](#build-the-interaction) |
 | Choose a visual treatment | [Visual rules](#give-the-story-a-visual-form) and [Expression inheritance](expressions.md#apply-one-expression-at-a-time) |
