@@ -142,26 +142,28 @@ async function catalog(page, url, id) {
   await page.keyboard.press("/");
   assert.ok(await q.evaluate((el) => document.activeElement === el));
   assert.equal(await matches.count(), 1);
-  await q.fill("signs off next");
+  const prefix = id ? "/id" : "";
+  const query = id ? "persetujuan berikutnya" : "signs off next";
+  await q.fill(query);
   await q.press("Enter");
-  assert.equal(await matches.getAttribute("href"), "/components/approval-flow");
+  assert.equal(await matches.getAttribute("href"), prefix + "/components/approval-flow");
   assert.ok(await matches.evaluate((el) => document.activeElement === el));
   await page.keyboard.press("Enter");
   await page.waitForURL("**/components/approval-flow");
-  await page.locator('.related-blocks a[href="/blocks/timesheet"]').tap();
+  await page.locator(`.related-blocks a[href="${prefix}/blocks/timesheet"]`).tap();
   await page.waitForURL("**/blocks/timesheet");
   assert.ok(
     await page
-      .locator('.block__used a[href="/components/approval-flow"]')
+      .locator(`.block__used a[href="${prefix}/components/approval-flow"]`)
       .isVisible(),
   );
   await page.goBack();
   await page.goBack();
   await ready(page);
-  assert.equal(await q.inputValue(), "signs off next");
+  assert.equal(await q.inputValue(), query);
   await q.fill("BlessField");
   await group.selectOption({ label: id ? "Formulir" : "Forms" });
-  assert.ok(await index.locator('a[href="/components/form"]').isVisible());
+  assert.ok(await index.locator(`a[href="${prefix}/components/form"]`).isVisible());
   await group.selectOption({ label: id ? "Komponen dasar" : "Primitives" });
   assert.equal(await matches.count(), 0);
   assert.match(

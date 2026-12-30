@@ -12,7 +12,7 @@ Tandai bab ini sudah dibaca. Ubah ukuran tombol, lalu urungkan.
 
 Gunakan `solid` untuk tindakan utama, `outline` untuk alternatif, dan `ghost` untuk tindakan tambahan. Pilih ukuran `sm`, `md`, atau `lg`. Gunakan `block` untuk memenuhi lebar baris. Tombol `icon` perlu nama seperti `aria-label="Pengaturan"`. Gunakan snippet `prefix` atau `suffix` untuk menempatkan ikon di samping teks.
 
-Gunakan `color="text"` untuk tindakan biasa, `accent` untuk pilihan aktif, dan `danger` untuk tindakan seperti menghapus data. Untuk pilihan yang tetap aktif, gunakan [Toggle](../../components/toggle). Jika perubahan bisa dibatalkan, tampilkan tombol Urungkan di dekat hasil atau di [Toaster](../../components/toaster).
+Gunakan `color="text"` untuk tindakan biasa, `accent` untuk pilihan aktif, dan `danger` untuk tindakan seperti menghapus data. Untuk pilihan yang tetap aktif, gunakan [Toggle](./toggle). Jika perubahan bisa dibatalkan, tampilkan tombol Urungkan di dekat hasil atau di [Toaster](./toaster).
 
 ## Tunggu hingga tersimpan
 

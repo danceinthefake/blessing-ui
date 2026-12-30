@@ -328,7 +328,7 @@ async function demoHtml(demo, dir, imports, lang, index) {
   const bar = code
     ? `<div class="demo__bar"><button type="button" class="demo__toggle" aria-expanded="false" aria-controls="sample-${index}">${show}</button></div><div id="sample-${index}" class="demo__code" style="display:none;">${code}</div>`
     : "";
-  return `<div class="demo">${title}<div class="${pad}demo__preview vp-raw">${islands.join("")}</div>${bar}</div>`;
+  return `<div class="demo">${title}<div class="${pad}demo__preview vp-raw"${demo.english ? ' lang="en"' : ""}>${islands.join("")}</div>${bar}</div>`;
 }
 
 async function islandBox(file, props = {}) {
@@ -422,7 +422,8 @@ export async function renderFile(file) {
     const title = attrs.match(/title="([^"]*)"/)?.[1] ?? "";
     const padded = !/padded="false"/.test(attrs);
     const slot = demos.length;
-    demos.push({ title, padded, inner });
+    const english = language === "id" && attrs.includes('lang="en"');
+    demos.push({ title, padded, inner, english });
     return `\n\n<div data-demo-slot="${slot}"></div>\n\n`;
   });
   body = body.replace(/<PropsTable\s+name="([^"]+)"\s*\/>/g, (_, name) => propsTable(name, guideLang));
