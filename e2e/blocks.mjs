@@ -61,9 +61,10 @@ for (const { slug } of blocks)
     for (const [w, h] of [
       [1280, 800],
       [390, 800],
+      ...(["trip", "timesheet"].includes(slug) ? [[320, 640]] : []),
     ]) {
       // one load for each width; the theme follows the emulated color scheme without a reload
-      const p = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: "light" });
+      const p = await browser.newPage({ viewport: { width: w, height: h }, hasTouch: w === 320, colorScheme: "light" });
       // the docs open light on a first visit; "auto" makes them follow the emulated color scheme
       await p.addInitScript(() => localStorage.setItem("vitepress-theme-appearance", "auto"));
       const errs = [];
@@ -71,7 +72,12 @@ for (const { slug } of blocks)
         if (!pageNoise(e.message)) errs.push(e.message);
       });
       p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
-      await p.goto(`${base}${slug}-frame`, { waitUntil: "domcontentloaded" });
+      const response = await p.goto(`${base}${slug}-frame`, { waitUntil: "domcontentloaded" });
+      if (w === 320 && slug === "timesheet") {
+        const html = await response.text();
+        expect(html.includes("Market stall"), "the server must show the week before mount");
+        expect(html.split("</head>")[0].includes("/islands/assets/timesheet.css"), "first paint needs the block styles");
+      }
       await ready(p);
       // the pointer rests at 0,0 and would hover, and so fade, whatever sits there
       await p.mouse.move(w - 1, h - 1);
@@ -94,6 +100,17 @@ for (const { slug } of blocks)
           const at = `${w}px ${colorScheme}`;
           expect(!errs.length, `${at}: ${errs[0]}`);
           expect(wide <= 0, `${at}: page scrolls sideways by ${wide}px`);
+          if (w === 320) {
+            const target = slug === "trip" ? ".bless-weather__high" : ".bless-timetrack__entry button";
+            const sizes = await p.locator(target).evaluateAll((nodes) =>
+              nodes.map((node) => node.getBoundingClientRect().toJSON()),
+            );
+            expect(sizes.length && sizes.every((rect) => rect.left >= 0 && rect.right <= w && rect.width > 0),
+              at + ": each high or remove action must be in view");
+            if (slug === "timesheet") {
+              expect(sizes.every((rect) => Math.min(rect.width, rect.height) >= 44), at + ": remove target");
+            }
+          }
           expect(!bad.length, `${at}: ${bad[0]}`);
         }
       } finally {
@@ -969,7 +986,6 @@ await step(
   "overtime follows the day, a deleted entry changes the pay, and a sent week does not change",
   async () => {
     await go("timesheet");
-    await page.waitForTimeout(400);
     expect(/43.5 h, of which 7 h overtime/.test(await text(".ts")), "the week total is wrong");
     expect(/IDR\s*563,584/.test(await text(".bless-payslip, .ts")), "the overtime pay is wrong");
     await page.getByRole("button", { name: "Delete Market stall" }).click();

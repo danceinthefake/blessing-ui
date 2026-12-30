@@ -23,7 +23,7 @@
   background: none;
   color: inherit;
   font: inherit;
-  min-height: 32px; /* pointer target */
+  min-height: var(--bless-target-min); /* pointer target */
   line-height: var(--bless-leading-normal);
   text-align: start;
   text-decoration: none;

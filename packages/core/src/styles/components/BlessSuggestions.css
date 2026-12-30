@@ -18,6 +18,8 @@
   flex: none;
 }
 .bless-suggestions__chip {
+  min-width: var(--bless-target-min);
+  min-height: var(--bless-target-min);
   display: inline-flex;
   align-items: center;
   gap: var(--bless-space-2);

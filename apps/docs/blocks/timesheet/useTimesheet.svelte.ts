@@ -5,10 +5,12 @@ import { overtimePay, week } from "./domain";
 
 /** the entries of a week, the hours of each day, the overtime pay, and the approval */
 export function useTimesheet(api: TimesheetApi, monday: string, offset: number) {
-  let list = $state<BlessTimeEntry[]>([]);
-  let monthly = $state(0);
-  let earlier = $state(0);
+  const initial = api.initial?.();
+  let list = $state<BlessTimeEntry[]>(initial?.entries ?? []);
+  let monthly = $state(initial?.monthly ?? 0);
+  let earlier = $state(initial?.earlier ?? 0);
   onMount(async () => {
+    if (initial) return;
     ({ entries: list, monthly: monthly, earlier: earlier } = await api.load());
   });
 

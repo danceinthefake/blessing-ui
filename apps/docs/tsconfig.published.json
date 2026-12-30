@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "blessing-ui": ["../docs-kit/node_modules/blessing-ui-release/dist/index.d.ts"]
+    }
+  },
+  "files": ["../docs-kit/node_modules/blessing-ui-release/dist/index.d.ts"],
+  "include": ["demos/**/*.svelte", "demos/**/*.ts"]
+}

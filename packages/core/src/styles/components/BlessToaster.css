@@ -108,6 +108,8 @@
   color: var(--bless-color-text-muted);
 }
 .bless-toast__action {
+  min-width: var(--bless-target-min);
+  min-height: var(--bless-target-min);
   flex: none;
   padding: var(--bless-space-1) var(--bless-space-3);
   border: 0;
@@ -129,8 +131,8 @@
 }
 .bless-toast__close {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: var(--bless-target-min);
+  height: var(--bless-target-min);
   margin-inline-end: -8px;
   padding: 0;
   border: 0;
@@ -151,17 +153,4 @@
 .bless-toast__close:focus-visible {
   outline: 2px solid var(--bless-color-accent);
   outline-offset: 2px;
-}
-.bless-toast-enter-active {
-  animation: bless-voice var(--bless-duration-voice) var(--bless-ease-snap);
-}
-.bless-toast-leave-active {
-  transition: all var(--bless-duration-slow) var(--bless-ease-out);
-}
-.bless-toast-leave-to {
-  opacity: 0;
-  transform: translateX(24px);
-}
-.bless-toast-move {
-  transition: transform var(--bless-duration-slow) var(--bless-ease-in-out);
 }

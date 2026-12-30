@@ -12,6 +12,9 @@
 
 ### Fixed
 
+- MessageScroller shows the Latest action immediately when the system requests reduced motion.
+- At 320 px, the Trip forecast wraps days into rows and Timesheet shows the full task beside its removal action. Payslip columns can shrink to the available space. The Timesheet example renders the sample week before the browser starts.
+- Removable chips, dismiss buttons, breadcrumbs, suggestions, tree rows, code actions and ScrollTop follow the shared touch minimum. CodeBlock keeps short file names readable in a narrow header.
 - `BlessControlChart` keeps its data table available to screen readers without creating an extra scroll region.
 - The docs code tabs and copy buttons use block sources from the published release.
 - `BlessButton` ignores a press that began while the control was disabled or loading, even if it becomes available before release. A fresh press still works.

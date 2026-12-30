@@ -39,8 +39,8 @@
 }
 .bless-banner__close {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: var(--bless-target-min);
+  height: var(--bless-target-min);
   padding: 0;
   border: 0;
   background: transparent;

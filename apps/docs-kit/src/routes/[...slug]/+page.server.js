@@ -24,7 +24,11 @@ export function load({ params }) {
 
 // Link each island stylesheet in the head so the first paint has its layout.
 function islandStyles(html) {
-  if (html.includes('class="code-guide component-guide"')) return guideStyles(html);
+  if (html.includes('class="code-guide component-guide"') || html.includes('data-island=".vitepress/islands/ExpressionLab.svelte"')) {
+    return manifestStyles(html, ["/components.css"]);
+  }
+  // Block entries are named index.svelte. Vite names their CSS after the folder.
+  if (html.includes('data-island="blocks/')) return manifestStyles(html);
   const styles = html.includes('class="block__used"') ? ["/components.css"] : [];
   const seen = new Set();
   for (const match of html.matchAll(/data-island="([^"]+)"/g)) {
@@ -39,8 +43,8 @@ function islandStyles(html) {
 
 // A demo can have no stylesheet of its own and still import styled components.
 // Follow its static imports once, keeping the component before its demo overrides.
-function guideStyles(html) {
-  const styles = new Set(["/components.css"]);
+function manifestStyles(html, base = []) {
+  const styles = new Set(base);
   const seen = new Set();
   for (const [, path] of html.matchAll(/data-island="([^"]+)"/g)) {
     collect("../docs/" + path);

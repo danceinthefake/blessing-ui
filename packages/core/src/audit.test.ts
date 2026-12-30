@@ -96,7 +96,7 @@ describe("audit: pointer targets are 32px or more", () => {
   const px = (block: string, property: string) =>
     Number(new RegExp(`${property}:\\s*(\\d+)px`).exec(block)?.[1] ?? 0);
 
-  it("the small button, the tree row, and the code copy button", () => {
+  it("the small button and shared controls follow the pointer minimum", () => {
     expect(px(css, "--bless-target-min")).toBeGreaterThanOrEqual(32);
     expect(rule("BlessButton.css", ".bless-button--sm")).toContain(
       "min-height: var(--bless-target-min)",
@@ -107,10 +107,23 @@ describe("audit: pointer targets are 32px or more", () => {
     expect(
       px(rule("BlessButton.css", ".bless-button--icon.bless-button--sm"), "width"),
     ).toBeGreaterThanOrEqual(32);
-    expect(px(rule("BlessTree.css", ".bless-tree__row"), "min-height")).toBeGreaterThanOrEqual(32);
-    expect(
-      px(rule("BlessCodeBlock.css", ".bless-code__copy"), "min-height"),
-    ).toBeGreaterThanOrEqual(32);
+    expect(css).toMatch(/@media \(any-pointer: coarse\)\s*\{[^}]*--bless-target-min: 44px/);
+    for (const [component, target] of [
+      ["Tree", "tree__row"],
+      ["CodeBlock", "code__copy"],
+      ["CodeBlock", "code__tab"],
+      ["Breadcrumb", "breadcrumb__link"],
+      ["Suggestions", "suggestions__chip"],
+      ["Chip", "chip__remove"],
+      ["Banner", "banner__close"],
+      ["Toaster", "toast__close"],
+      ["Toaster", "toast__action"],
+      ["ScrollTop", "scroll-top"],
+    ] as const) {
+      const block = rule(`Bless${component}.css`, `.bless-${target}`);
+      expect(block).toMatch(/height: .*var\(--bless-target-min\)/);
+      if (component !== "Tree") expect(block).toMatch(/width: .*var\(--bless-target-min\)/);
+    }
   });
 });
 
