@@ -16,6 +16,7 @@ import { renderIsland } from "./islands-ssr.mjs";
 
 const docs = resolve(import.meta.dirname, "../../docs");
 const meta = JSON.parse(readFileSync(resolve(docs, ".vitepress/meta.json"), "utf8"));
+const descriptionsId = JSON.parse(readFileSync(resolve(import.meta.dirname, "../id/api.json"), "utf8"));
 const zwsp = "\u200b";
 const dash = "\u2014";
 
@@ -129,26 +130,14 @@ function cell(type) {
 function propsTable(name, lang) {
   const row = meta[name];
   if (!row) return `<p>No metadata for <code>${esc(name)}</code> — run <code>pnpm docs:meta</code>.</p>`;
-  const descriptions = name === "BlessExcerpt" ? {
-    title: "Judul kutipan",
-    subtitle: "Keterangan di bawah judul",
-    code: "Kode di judul mode baca",
-    tone: "Warna judul",
-    maxHeight: "Batas tinggi ringkasan dalam satuan CSS",
-    open: "Apakah teks di halaman diperluas",
-    reader: "Tampilkan tombol mode baca",
-    readerSize: "Lebar dialog mode baca",
-    readerTitle: "Judul dialog mode baca",
-    alwaysControls: "Tampilkan tombol sebelum tinggi teks diukur",
-  } : name === "BlessButton" ? {
-    href: "Menampilkan <a> jika diisi",
-    block: "Memenuhi lebar wadah",
-    icon: "Hanya ikon dengan jarak yang sama di setiap sisi",
-  } : {};
-  function description(item, translated) {
-    const original = lang === "id" && !translated && item.description;
-    const text = lang === "id" ? translated ?? item.description : item.description;
-    return `<td${original ? ' lang="en"' : ""}>${esc(text)}</td>`;
+  function description(item) {
+    const original = item.description;
+    if (!original || lang !== "id") return `<td>${esc(original)}</td>`;
+    const text = descriptionsId[original];
+    if (!Object.hasOwn(descriptionsId, original) || !text) {
+      throw new Error(`Missing Indonesian description for ${name}.${item.name}: ${original}`);
+    }
+    return `<td>${esc(text)}</td>`;
   }
   const parts = [`<div class="props-table">`];
   const table = (title, headers, rows) => {
@@ -171,7 +160,7 @@ function propsTable(name, lang) {
       const label = prop.bindable ? "bind:" + prop.name : prop.name;
       const mark = prop.required ? `<span class="props-table__req">*</span>` : "";
       const fallback = prop.default ? `<code>${esc(prop.default)}</code>` : `<span>${dash}</span>`;
-      return `<tr class="prop"><td><code>${esc(label)}</code>${mark}</td><td><code>${cell(prop.type)}</code></td><td>${fallback}</td>${description(prop, descriptions[prop.name])}</tr>`;
+      return `<tr class="prop"><td><code>${esc(label)}</code>${mark}</td><td><code>${cell(prop.type)}</code></td><td>${fallback}</td>${description(prop)}</tr>`;
     }),
   );
   table(

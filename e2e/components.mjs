@@ -6,6 +6,7 @@ const metadata = JSON.parse(readFileSync("apps/docs/.vitepress/meta.json", "utf8
 
 export async function checkComponents(browser, base) {
   checkEditions();
+  checkReference();
   await beforeHydration(browser, base);
   for (const id of [false, true]) {
     const url = base + (id ? "/id/components/" : "/components/");
@@ -72,6 +73,37 @@ function checkEditions() {
     assert.deepEqual(local.match(imports), english.match(imports), page);
     assert.deepEqual(local.match(references), english.match(references), page);
   }
+}
+
+function checkReference() {
+  const translations = JSON.parse(readFileSync("apps/docs-kit/id/api.json", "utf8"));
+  const descriptions = new Set();
+  for (const row of Object.values(metadata)) {
+    for (const item of [...row.props, ...row.events, ...row.slots, ...row.exposed]) {
+      if (item.description) descriptions.add(item.description);
+    }
+  }
+  assert.deepEqual(new Set(Object.keys(translations)), descriptions);
+  const cells = new Map(Object.entries(translations).map(([en, id]) => [cell(en), cell(id)]));
+  for (const page of componentPages()) {
+    assert.deepEqual(referenceRows("/id" + page), referenceRows(page, cells), page);
+  }
+}
+
+function cell(text) {
+  const escaped = text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  return `<td>${escaped}</td>`;
+}
+
+function referenceRows(page, translations) {
+  const html = readFileSync("apps/docs/dist" + page + ".html", "utf8");
+  const tables = html.match(/<div class="props-table">[\s\S]*?<\/div>/g) ?? [];
+  // Translate only plain description cells. Compare every other cell byte for byte.
+  return tables.flatMap((table) =>
+    [...table.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(([, body]) =>
+      body.replace(/<td>[^<]*<\/td>/g, (td) => translations?.get(td) ?? td),
+    ),
+  );
 }
 
 async function switchCatalogLanguage(page, base) {
