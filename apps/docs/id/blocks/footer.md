@@ -19,4 +19,4 @@ Salin kode sumber ke `src/features/footer/` atau `src/lib/features/footer/` jika
 npx blessing-ui add footer
 ```
 
-Letakkan `index.svelte` dalam cuplikan `footer` di [Layout](/components/layout) atau di bagian bawah aplikasi. Ganti tautan di awal `index.svelte` dan kirim permintaan POST dari `api.ts` ke layanan buletinmu.
+Letakkan `index.svelte` dalam cuplikan `footer` di [Layout](/id/components/layout) atau di bagian bawah aplikasi. Ganti tautan di awal `index.svelte` dan kirim permintaan POST dari `api.ts` ke layanan buletinmu.

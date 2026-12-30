@@ -9,7 +9,7 @@ Megumi's **final route** is set. Notes from the *script meeting*:
 
 - [x] Rewrite the ending
 - [ ] Check the art with Eriri
-- Read the [schedule](/components/scheduler) and the [studio site](https://example.com)
+- Read the [schedule](./scheduler) and the [studio site](https://example.com)
 
 > A heroine who does not stand out is still a heroine.
 

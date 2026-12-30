@@ -5,7 +5,7 @@ import { componentPages, contentPages, ready } from "./site.mjs";
 const metadata = JSON.parse(readFileSync("apps/docs/.vitepress/meta.json", "utf8"));
 
 export async function checkComponents(browser, base) {
-  checkComponentRedirects();
+  checkEditions();
   await beforeHydration(browser, base);
   for (const id of [false, true]) {
     const url = base + (id ? "/id/components/" : "/components/");
@@ -35,26 +35,74 @@ export async function checkComponents(browser, base) {
   }
   const page = await browser.newPage();
   try {
+    await switchCatalogLanguage(page, base);
     await checkPress(page, base);
   } finally {
     await page.close();
   }
 }
 
-// Cloudflare applies _redirects before serving the HTML. The local test server
-// serves files directly, so check the deployed rules against the authored pages.
-function checkComponentRedirects() {
-  const rules = readFileSync("apps/docs/dist/_redirects", "utf8").split(/\r?\n/);
-  const redirects = new Set(rules.filter((rule) => rule.startsWith("/id/components")));
-  const translated = new Set(contentPages("id/components"));
-  for (const page of componentPages()) {
-    if (translated.has("/id" + page)) continue;
-    for (const suffix of ["", "/", ".html"]) {
-      const rule = `/id${page}${suffix} ${page} 302`;
-      assert.ok(redirects.delete(rule), "Missing English fallback: " + rule);
+function checkEditions() {
+  const rules = readFileSync("apps/docs/dist/_redirects", "utf8");
+  assert.doesNotMatch(rules, /^\/id\/components/m);
+  const routes = componentPages({ index: true }).map((path) => "/id" + path);
+  assert.deepEqual(contentPages("id/components").sort(), routes.sort());
+  for (const id of [false, true]) {
+    const index = JSON.parse(readFileSync(`apps/docs/dist/search${id ? "-id" : ""}.json`, "utf8"));
+    const urls = new Set(index.map(({ url }) => url));
+    assert.ok(index.every(({ url }) => /^\/id(?:\/|$)/.test(url) === id));
+    assert.ok(urls.has(id ? "/id" : "/"));
+    for (const page of componentPages()) {
+      assert.ok(urls.has((id ? "/id" : "") + page), "Missing search entry for " + page);
     }
   }
-  assert.deepEqual([...redirects], [], "Unexpected redirects for Indonesian components");
+  for (const page of componentPages()) {
+    // Button and Excerpt have separately authored examples in each language.
+    if (page === "/components/button" || page === "/components/excerpt") continue;
+    const english = readFileSync("apps/docs" + page + ".md", "utf8");
+    const local = readFileSync("apps/docs/id" + page + ".md", "utf8");
+    const references = /demos\/[\w-]+\.svelte|<PropsTable name="\w+"/g;
+    const imports = /import \{ [^{}]+ \} from "blessing-ui"/g;
+    assert.match(local, /^## Penggunaan \{#usage\}\s+\S/m, page);
+    assert.equal(
+      local.match(/<Demo lang="en"/g)?.length ?? 0,
+      english.match(/<Demo\b/g)?.length ?? 0,
+      page,
+    );
+    assert.deepEqual(local.match(imports), english.match(imports), page);
+    assert.deepEqual(local.match(references), english.match(references), page);
+  }
+}
+
+async function switchCatalogLanguage(page, base) {
+  await page.goto(base + "/id/components/");
+  await ready(page);
+  const index = page.locator(".component-index");
+  const q = index.locator("input");
+  const group = index.locator("select");
+  await q.fill("persetujuan berikutnya");
+  const match = index.locator("a:visible");
+  const value = await match.evaluate((el) => el.closest("section").dataset.group);
+  await group.selectOption(value);
+  for (const prefix of ["", "/id"]) {
+    await page.locator(".VPNavBarTranslations button").press("Enter");
+    const alternate = page.locator(".VPNavBarTranslations [data-language-link]");
+    // WebKit cannot focus the link until the menu becomes visible.
+    await alternate.waitFor({ state: "visible" });
+    await alternate.press("Enter");
+    await page.waitForURL((url) => url.pathname === prefix + "/components/");
+    await ready(page);
+    assert.equal(await q.inputValue(), "persetujuan berikutnya");
+    assert.equal(await group.inputValue(), value);
+    assert.equal(await match.getAttribute("href"), prefix + "/components/approval-flow");
+  }
+  await page.keyboard.press("Control+k");
+  const search = page.locator(".kit-search input");
+  await search.fill("ApprovalFlow");
+  await search.press("Enter");
+  await page.waitForURL(base + "/id/components/approval-flow");
+  await ready(page);
+  assert.equal(await page.locator(".demo__preview").first().getAttribute("lang"), "en");
 }
 
 async function beforeHydration(browser, base) {
@@ -68,7 +116,7 @@ async function beforeHydration(browser, base) {
       await page.goto(base + prefix + "/components/");
       const index = page.locator(".component-index");
       assert.ok(await index.locator("form").isHidden());
-      const names = await index.locator("[data-exports]").evaluateAll((cards) =>
+      const names = await index.locator("[data-exports]:visible").evaluateAll((cards) =>
         cards.flatMap((card) => card.dataset.exports.split(" ")),
       );
       assert.deepEqual(names.sort(), Object.keys(metadata).sort());
@@ -142,27 +190,29 @@ async function catalog(page, url, id) {
   await page.keyboard.press("/");
   assert.ok(await q.evaluate((el) => document.activeElement === el));
   assert.equal(await matches.count(), 1);
-  await q.fill("signs off next");
+  const prefix = id ? "/id" : "";
+  const query = id ? "persetujuan berikutnya" : "signs off next";
+  await q.fill(query);
   await q.press("Enter");
-  assert.equal(await matches.getAttribute("href"), "/components/approval-flow");
+  assert.equal(await matches.getAttribute("href"), prefix + "/components/approval-flow");
   assert.ok(await matches.evaluate((el) => document.activeElement === el));
   await page.keyboard.press("Enter");
   await page.waitForURL("**/components/approval-flow");
-  await page.locator('.related-blocks a[href="/blocks/timesheet"]').tap();
+  await page.locator(`.related-blocks a[href="${prefix}/blocks/timesheet"]`).tap();
   await page.waitForURL("**/blocks/timesheet");
   assert.ok(
     await page
-      .locator('.block__used a[href="/components/approval-flow"]')
+      .locator(`.block__used a[href="${prefix}/components/approval-flow"]`)
       .isVisible(),
   );
   await page.goBack();
   await page.goBack();
   await ready(page);
-  assert.equal(await q.inputValue(), "signs off next");
+  assert.equal(await q.inputValue(), query);
   await q.fill("BlessField");
-  await group.selectOption({ label: "Forms" });
-  assert.ok(await index.locator('a[href="/components/form"]').isVisible());
-  await group.selectOption({ label: "Primitives" });
+  await group.selectOption({ label: id ? "Formulir" : "Forms" });
+  assert.ok(await index.locator(`a[href="${prefix}/components/form"]`).isVisible());
+  await group.selectOption({ label: id ? "Komponen dasar" : "Primitives" });
   assert.equal(await matches.count(), 0);
   assert.match(
     await index.getByRole("status").innerText(),

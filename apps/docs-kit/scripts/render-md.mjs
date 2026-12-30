@@ -129,7 +129,7 @@ function cell(type) {
 function propsTable(name, lang) {
   const row = meta[name];
   if (!row) return `<p>No metadata for <code>${esc(name)}</code> — run <code>pnpm docs:meta</code>.</p>`;
-  const descriptions = {
+  const descriptions = name === "BlessExcerpt" ? {
     title: "Judul kutipan",
     subtitle: "Keterangan di bawah judul",
     code: "Kode di judul mode baca",
@@ -140,10 +140,16 @@ function propsTable(name, lang) {
     readerSize: "Lebar dialog mode baca",
     readerTitle: "Judul dialog mode baca",
     alwaysControls: "Tampilkan tombol sebelum tinggi teks diukur",
+  } : name === "BlessButton" ? {
     href: "Menampilkan <a> jika diisi",
     block: "Memenuhi lebar wadah",
     icon: "Hanya ikon dengan jarak yang sama di setiap sisi",
-  };
+  } : {};
+  function description(item, translated) {
+    const original = lang === "id" && !translated && item.description;
+    const text = lang === "id" ? translated ?? item.description : item.description;
+    return `<td${original ? ' lang="en"' : ""}>${esc(text)}</td>`;
+  }
   const parts = [`<div class="props-table">`];
   const table = (title, headers, rows) => {
     if (!rows.length) return;
@@ -165,7 +171,7 @@ function propsTable(name, lang) {
       const label = prop.bindable ? "bind:" + prop.name : prop.name;
       const mark = prop.required ? `<span class="props-table__req">*</span>` : "";
       const fallback = prop.default ? `<code>${esc(prop.default)}</code>` : `<span>${dash}</span>`;
-      return `<tr class="prop"><td><code>${esc(label)}</code>${mark}</td><td><code>${cell(prop.type)}</code></td><td>${fallback}</td><td>${esc(lang === "id" ? descriptions[prop.name] ?? prop.description : prop.description)}</td></tr>`;
+      return `<tr class="prop"><td><code>${esc(label)}</code>${mark}</td><td><code>${cell(prop.type)}</code></td><td>${fallback}</td>${description(prop, descriptions[prop.name])}</tr>`;
     }),
   );
   table(
@@ -174,7 +180,7 @@ function propsTable(name, lang) {
     // Only onclick is an explicit Button callback in the advertised release.
     row.events.filter((event) => name !== "BlessButton" || event.name === "onclick").map(
       (item) =>
-        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td><td>${esc(item.description)}</td></tr>`,
+        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td>${description(item)}</tr>`,
     ),
   );
   table(
@@ -182,7 +188,7 @@ function propsTable(name, lang) {
     ["Name", "Type", "Description"],
     row.slots.map(
       (item) =>
-        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td><td>${esc(item.description)}</td></tr>`,
+        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td>${description(item)}</tr>`,
     ),
   );
   table(
@@ -190,7 +196,7 @@ function propsTable(name, lang) {
     ["Name", "Type", "Description"],
     row.exposed.map(
       (item) =>
-        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td><td>${esc(item.description)}</td></tr>`,
+        `<tr><td><code>${esc(item.name)}</code></td><td><code>${cell(item.type)}</code></td>${description(item)}</tr>`,
     ),
   );
   parts.push("</div>");
@@ -327,7 +333,7 @@ async function demoHtml(demo, dir, imports, lang, index) {
   const bar = code
     ? `<div class="demo__bar"><button type="button" class="demo__toggle" aria-expanded="false" aria-controls="sample-${index}">${show}</button></div><div id="sample-${index}" class="demo__code" style="display:none;">${code}</div>`
     : "";
-  return `<div class="demo">${title}<div class="${pad}demo__preview vp-raw">${islands.join("")}</div>${bar}</div>`;
+  return `<div class="demo">${title}<div class="${pad}demo__preview vp-raw"${demo.english ? ' lang="en"' : ""}>${islands.join("")}</div>${bar}</div>`;
 }
 
 async function islandBox(file, props = {}) {
@@ -421,7 +427,8 @@ export async function renderFile(file) {
     const title = attrs.match(/title="([^"]*)"/)?.[1] ?? "";
     const padded = !/padded="false"/.test(attrs);
     const slot = demos.length;
-    demos.push({ title, padded, inner });
+    const english = language === "id" && attrs.includes('lang="en"');
+    demos.push({ title, padded, inner, english });
     return `\n\n<div data-demo-slot="${slot}"></div>\n\n`;
   });
   body = body.replace(/<PropsTable\s+name="([^"]+)"\s*\/>/g, (_, name) => propsTable(name, guideLang));

@@ -25,17 +25,17 @@ Hover tidak berubah. Kontrol memudar dan condong saat diperhatikan, dan tidak pe
 
 Daftar item datang satu per satu, berjarak `--bless-stagger`. Contohnya feed, linimasa, hasil pencarian, dan grid kartu. Item kedelapan dan seterusnya berbagi satu jeda, agar daftar panjang tidak membuat Anda menunggu. Batang tumbuh dari garis dasarnya, garis menggambar dirinya sendiri, dan titik-titik garis mendarat setelah garis lewat. Grafik memakai `--bless-duration-draw`. Dalam gerak tenang, semuanya memudar.
 
-Daftar yang Anda susun ulang bekerja berbeda: baris [DataTable](../../components/data-table), kartu [Kanban](../../components/kanban), item [Sortable](../../components/sortable) dan [PlayQueue](../../components/play-queue), serta item [OrderList](../../components/order-list). Semuanya datang berurutan saat pertama dimuat, dan item baru naik. Saat Anda mengurutkan, menyeret, atau memindahkan item dengan keyboard, item meluncur ke tempat barunya. Item yang berpindah tidak memutar ulang kedatangannya. Agar bisa meluncur, beri komponen sebuah `rowKey`, supaya setiap item tetap dikenali saat berpindah.
+Daftar yang Anda susun ulang bekerja berbeda: baris [DataTable](../components/data-table), kartu [Kanban](../components/kanban), item [Sortable](../components/sortable) dan [PlayQueue](../components/play-queue), serta item [OrderList](../components/order-list). Semuanya datang berurutan saat pertama dimuat, dan item baru naik. Saat Anda mengurutkan, menyeret, atau memindahkan item dengan keyboard, item meluncur ke tempat barunya. Item yang berpindah tidak memutar ulang kedatangannya. Agar bisa meluncur, beri komponen sebuah `rowKey`, supaya setiap item tetap dikenali saat berpindah.
 
 ## Formulir dan kontrol
 
-Panel tab yang baru, langkah baru [Stepper](../../components/stepper), dan isi [Collapsible](../../components/collapsible) yang terbuka datang dengan lapis dasar. Pesan galat di bawah field naik dengan cepat. Thumb switch, tanda centang, dan titik radio melompat ke tempatnya. Bilah dan cincin progres terisi dengan ease lembut yang panjang selama `--bless-duration-draw`.
+Panel tab yang baru, langkah baru [Stepper](../components/stepper), dan isi [Collapsible](../components/collapsible) yang terbuka datang dengan lapis dasar. Pesan galat di bawah field naik dengan cepat. Thumb switch, tanda centang, dan titik radio melompat ke tempatnya. Bilah dan cincin progres terisi dengan ease lembut yang panjang selama `--bless-duration-draw`.
 
 ## Chat dan AI
 
-[Message](../../components/message) berbicara, jadi gelembungnya tersibak dengan lapis suara. Begitu juga [TypingIndicator](../../components/typing-indicator). Panggilan alat, penalaran, dan panel artefak datang dengan lapis dasar, begitu juga isinya saat Anda membukanya. Langkah [AgentPlan](../../components/agent-plan), chip [Suggestions](../../components/suggestions), dan komentar [Thread](../../components/thread) datang berurutan.
+[Message](../components/message) berbicara, jadi gelembungnya tersibak dengan lapis suara. Begitu juga [TypingIndicator](../components/typing-indicator). Panggilan alat, penalaran, dan panel artefak datang dengan lapis dasar, begitu juga isinya saat Anda membukanya. Langkah [AgentPlan](../components/agent-plan), chip [Suggestions](../components/suggestions), dan komentar [Thread](../components/thread) datang berurutan.
 
-Teks yang diketik bersifat pilihan. Untuk mengetik balasan seperti kotak teks gim, beri [StreamingText](../../components/streaming-text) sebuah `pace` dalam huruf per detik. Pembaca layar menunggu teks lengkap. Dengan reduced motion, teks langsung tampil.
+Teks yang diketik bersifat pilihan. Untuk mengetik balasan seperti kotak teks gim, beri [StreamingText](../components/streaming-text) sebuah `pace` dalam huruf per detik. Pembaca layar menunggu teks lengkap. Dengan reduced motion, teks langsung tampil.
 
 ## Yang tetap diam
 

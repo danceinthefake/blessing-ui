@@ -54,7 +54,7 @@ for (const path of pages) {
       (message) =>
         !pageNoise(message) &&
         !ignore.some((r) => r.test(message)) &&
-        !(allow[path] ?? []).some((r) => r.test(message)),
+        !(allow[path.replace(/^\/id\//, "/")] ?? []).some((r) => r.test(message)),
     );
     expect([...new Set(unexpected)]).toEqual([]);
   });

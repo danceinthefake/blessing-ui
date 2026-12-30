@@ -85,6 +85,10 @@ for (const name of reached) {
   for (const [slug, text] of Object.entries(blocks))
     if (new RegExp(`\\b${name}\\b`).test(text)) pages.add(`/blocks/${slug}`);
 }
+// Both editions run the same demos and display the same API tables.
+for (const page of [...pages]) {
+  if (page.startsWith("/components/")) pages.add("/id" + page);
+}
 const list = [...pages].sort();
 console.error(
   everything

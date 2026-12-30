@@ -33,7 +33,7 @@ Mulai dari kebutuhan pengguna. Pembaca yang menelusuri catatan kaki dapat memaka
 
 Situs berita, blog, majalah, dan dokumentasi. Orang membaca, memindai, dan berbagi.
 
-Sekarang: [ArticleHeader](../../components/article-header), [ShareBar](../../components/share-bar), [RelatedArticles](../../components/related-articles), [Figure](../../components/figure), [PullQuote](../../components/pull-quote), [LiveBlog](../../components/live-blog), [Paywall](../../components/paywall), [Markdown](../../components/markdown), [Toc](../../components/toc), [ReadingProgress](../../components/reading-progress), [Footnotes](../../components/footnotes), [Glossary](../../components/glossary), [Highlight](../../components/highlight), [ReadMore](../../components/read-more), [Spoiler](../../components/spoiler), [CodeBlock](../../components/code-block), [Changelog](../../components/changelog), [Breadcrumb](../../components/breadcrumb), [Pagination](../../components/pagination), [NewsletterSignup](../../components/newsletter-signup), [Img](../../components/img), [Masonry](../../components/masonry).
+Sekarang: [ArticleHeader](../components/article-header), [ShareBar](../components/share-bar), [RelatedArticles](../components/related-articles), [Figure](../components/figure), [PullQuote](../components/pull-quote), [LiveBlog](../components/live-blog), [Paywall](../components/paywall), [Markdown](../components/markdown), [Toc](../components/toc), [ReadingProgress](../components/reading-progress), [Footnotes](../components/footnotes), [Glossary](../components/glossary), [Highlight](../components/highlight), [ReadMore](../components/read-more), [Spoiler](../components/spoiler), [CodeBlock](../components/code-block), [Changelog](../components/changelog), [Breadcrumb](../components/breadcrumb), [Pagination](../components/pagination), [NewsletterSignup](../components/newsletter-signup), [Img](../components/img), [Masonry](../components/masonry).
 
 Blok: [news](/id/blocks/news), [story](/id/blocks/story), [release](/id/blocks/release), [article](/id/blocks/article).
 
@@ -41,7 +41,7 @@ Blok: [news](/id/blocks/news), [story](/id/blocks/story), [release](/id/blocks/r
 
 Toko, marketplace, pemesanan, dan pesan-antar makanan. Orang membandingkan, memilih, dan membayar.
 
-Sekarang: [ProductCard](../../components/product-card), [Price](../../components/price), [CartDrawer](../../components/cart-drawer), [WishlistButton](../../components/wishlist-button), [FacetFilter](../../components/facet-filter), [StoreLocator](../../components/store-locator), [DeliveryPicker](../../components/delivery-picker), [OrderHistory](../../components/order-history), [ReturnRequest](../../components/return-request), [VariantPicker](../../components/variant-picker), [OrderSummary](../../components/order-summary), [CouponInput](../../components/coupon-input), [CardInput](../../components/card-input), [AddressFields](../../components/address-fields), [ShipmentTracker](../../components/shipment-tracker), [PricingTable](../../components/pricing-table), [ComparisonTable](../../components/comparison-table), [ReviewSummary](../../components/review-summary), [Rating](../../components/rating), [Carousel](../../components/carousel), [Loupe](../../components/loupe), [SeatPicker](../../components/seat-picker), [SlotPicker](../../components/slot-picker), [Ticket](../../components/ticket), [InputNumber](../../components/input-number).
+Sekarang: [ProductCard](../components/product-card), [Price](../components/price), [CartDrawer](../components/cart-drawer), [WishlistButton](../components/wishlist-button), [FacetFilter](../components/facet-filter), [StoreLocator](../components/store-locator), [DeliveryPicker](../components/delivery-picker), [OrderHistory](../components/order-history), [ReturnRequest](../components/return-request), [VariantPicker](../components/variant-picker), [OrderSummary](../components/order-summary), [CouponInput](../components/coupon-input), [CardInput](../components/card-input), [AddressFields](../components/address-fields), [ShipmentTracker](../components/shipment-tracker), [PricingTable](../components/pricing-table), [ComparisonTable](../components/comparison-table), [ReviewSummary](../components/review-summary), [Rating](../components/rating), [Carousel](../components/carousel), [Loupe](../components/loupe), [SeatPicker](../components/seat-picker), [SlotPicker](../components/slot-picker), [Ticket](../components/ticket), [InputNumber](../components/input-number).
 
 Blok: [pricing](/id/blocks/pricing), [checkout](/id/blocks/checkout), [product](/id/blocks/product), [orders](/id/blocks/orders), [tickets](/id/blocks/tickets).
 
@@ -49,7 +49,7 @@ Blok: [pricing](/id/blocks/pricing), [checkout](/id/blocks/checkout), [product](
 
 Jejaring sosial, forum, dan kencan. Orang mengirim kiriman, bereaksi, dan mengikuti.
 
-Sekarang: [PostComposer](../../components/post-composer), [Stories](../../components/stories), [FollowButton](../../components/follow-button), [TrendList](../../components/trend-list), [ReportDialog](../../components/report-dialog), [GroupCard](../../components/group-card), [ForumTopics](../../components/forum-topics), [ProfileCard](../../components/profile-card), [ActivityFeed](../../components/activity-feed), [Reactions](../../components/reactions), [Thread](../../components/thread), [Message](../../components/message), [Mention](../../components/mention), [Poll](../../components/poll), [Leaderboard](../../components/leaderboard), [AvatarGroup](../../components/avatar-group), [SwipeDeck](../../components/swipe-deck), [HoverCard](../../components/hover-card).
+Sekarang: [PostComposer](../components/post-composer), [Stories](../components/stories), [FollowButton](../components/follow-button), [TrendList](../components/trend-list), [ReportDialog](../components/report-dialog), [GroupCard](../components/group-card), [ForumTopics](../components/forum-topics), [ProfileCard](../components/profile-card), [ActivityFeed](../components/activity-feed), [Reactions](../components/reactions), [Thread](../components/thread), [Message](../components/message), [Mention](../components/mention), [Poll](../components/poll), [Leaderboard](../components/leaderboard), [AvatarGroup](../components/avatar-group), [SwipeDeck](../components/swipe-deck), [HoverCard](../components/hover-card).
 
 Blok: [community](/id/blocks/community), [profile](/id/blocks/profile).
 
@@ -57,7 +57,7 @@ Blok: [community](/id/blocks/community), [profile](/id/blocks/profile).
 
 Chat, email, dan panggilan. Orang mengirim dan menerima pesan.
 
-Sekarang: [ConversationList](../../components/conversation-list), [ReadReceipt](../../components/read-receipt), [EmailView](../../components/email-view), [EmailComposer](../../components/email-composer), [CallScreen](../../components/call-screen), [ContactPicker](../../components/contact-picker), [Bubble](../../components/bubble), [MessageScroller](../../components/message-scroller), [TypingIndicator](../../components/typing-indicator), [Attachment](../../components/attachment), [NotificationInbox](../../components/notification-inbox), [EmojiPicker](../../components/emoji-picker), [VoiceInput](../../components/voice-input), [AudioRecorder](../../components/audio-recorder), [ConnectionStatus](../../components/connection-status).
+Sekarang: [ConversationList](../components/conversation-list), [ReadReceipt](../components/read-receipt), [EmailView](../components/email-view), [EmailComposer](../components/email-composer), [CallScreen](../components/call-screen), [ContactPicker](../components/contact-picker), [Bubble](../components/bubble), [MessageScroller](../components/message-scroller), [TypingIndicator](../components/typing-indicator), [Attachment](../components/attachment), [NotificationInbox](../components/notification-inbox), [EmojiPicker](../components/emoji-picker), [VoiceInput](../components/voice-input), [AudioRecorder](../components/audio-recorder), [ConnectionStatus](../components/connection-status).
 
 Blok: [chat](/id/blocks/chat), [inbox](/id/blocks/inbox).
 
@@ -65,7 +65,7 @@ Blok: [chat](/id/blocks/chat), [inbox](/id/blocks/inbox).
 
 Video, musik, podcast, dan gim. Orang menonton, mendengar, dan bermain.
 
-Sekarang: [PosterRow](../../components/poster-row), [EpisodeList](../../components/episode-list), [PlayQueue](../../components/play-queue), [MiniPlayer](../../components/mini-player), [Lyrics](../../components/lyrics), [ContinueWatching](../../components/continue-watching), [Video](../../components/video), [AudioPlayer](../../components/audio-player), [Waveform](../../components/waveform), [Transcript](../../components/transcript), [ChapterList](../../components/chapter-list), [Carousel](../../components/carousel), [Lightbox](../../components/lightbox), [Gallery](../../components/gallery).
+Sekarang: [PosterRow](../components/poster-row), [EpisodeList](../components/episode-list), [PlayQueue](../components/play-queue), [MiniPlayer](../components/mini-player), [Lyrics](../components/lyrics), [ContinueWatching](../components/continue-watching), [Video](../components/video), [AudioPlayer](../components/audio-player), [Waveform](../components/waveform), [Transcript](../components/transcript), [ChapterList](../components/chapter-list), [Carousel](../components/carousel), [Lightbox](../components/lightbox), [Gallery](../components/gallery).
 
 Blok: [onair](/id/blocks/onair), [character](/id/blocks/character), [podcast](/id/blocks/podcast).
 
@@ -73,7 +73,7 @@ Blok: [onair](/id/blocks/onair), [character](/id/blocks/character), [podcast](/i
 
 Dokumen, catatan, tugas, papan, dan kalender. Orang membuat sesuatu, sendiri atau bersama tim.
 
-Sekarang: [MarginComments](../../components/margin-comments), [ShareAccess](../../components/share-access), [MindMap](../../components/mind-map), [TimeTracker](../../components/time-tracker), [RoomBooking](../../components/room-booking), [FileBrowser](../../components/file-browser), [Editor](../../components/editor), [Kanban](../../components/kanban), [StickyBoard](../../components/sticky-board), [TaskList](../../components/task-list), [Gantt](../../components/gantt), [Scheduler](../../components/scheduler), [EventCalendar](../../components/event-calendar), [Spreadsheet](../../components/spreadsheet), [InfiniteCanvas](../../components/infinite-canvas), [VersionHistory](../../components/version-history), [PresenceCursors](../../components/presence-cursors), [Command](../../components/command), [FileTree](../../components/file-tree), [Annotator](../../components/annotator).
+Sekarang: [MarginComments](../components/margin-comments), [ShareAccess](../components/share-access), [MindMap](../components/mind-map), [TimeTracker](../components/time-tracker), [RoomBooking](../components/room-booking), [FileBrowser](../components/file-browser), [Editor](../components/editor), [Kanban](../components/kanban), [StickyBoard](../components/sticky-board), [TaskList](../components/task-list), [Gantt](../components/gantt), [Scheduler](../components/scheduler), [EventCalendar](../components/event-calendar), [Spreadsheet](../components/spreadsheet), [InfiniteCanvas](../components/infinite-canvas), [VersionHistory](../components/version-history), [PresenceCursors](../components/presence-cursors), [Command](../components/command), [FileTree](../components/file-tree), [Annotator](../components/annotator).
 
 Blok: [project](/id/blocks/project), [files](/id/blocks/files), [calendar](/id/blocks/calendar), [meet](/id/blocks/meet).
 
@@ -81,7 +81,7 @@ Blok: [project](/id/blocks/project), [files](/id/blocks/files), [calendar](/id/b
 
 CRM, SDM, help desk, panel admin, dan ERP: satu sistem untuk stok, pembelian, penjualan, akuntansi, dan karyawan. Orang mencari data, mengubahnya, dan memantau angka.
 
-Sekarang: [RecordHeader](../../components/record-header), [CsvImport](../../components/csv-import), [AuditLog](../../components/audit-log), [Invoice](../../components/invoice), [TicketView](../../components/ticket-view), [SlaTimer](../../components/sla-timer), [LineItemEditor](../../components/line-item-editor), [JournalEntry](../../components/journal-entry), [StockLevels](../../components/stock-levels), [BillOfMaterials](../../components/bill-of-materials), [SkuField](../../components/sku-field), [UnitConverter](../../components/unit-converter), [DocumentStatus](../../components/document-status), [Payslip](../../components/payslip), [DataTable](../../components/data-table), [TreeTable](../../components/tree-table), [QueryBuilder](../../components/query-builder), [FilterBar](../../components/filter-bar), [BulkActionBar](../../components/bulk-action-bar), [Stat](../../components/stat), [Funnel](../../components/funnel), [Descriptions](../../components/descriptions), [PermissionMatrix](../../components/permission-matrix), [ApprovalFlow](../../components/approval-flow), [OrgChart](../../components/org-chart), [KeyValueEditor](../../components/key-value-editor), [Timeline](../../components/timeline).
+Sekarang: [RecordHeader](../components/record-header), [CsvImport](../components/csv-import), [AuditLog](../components/audit-log), [Invoice](../components/invoice), [TicketView](../components/ticket-view), [SlaTimer](../components/sla-timer), [LineItemEditor](../components/line-item-editor), [JournalEntry](../components/journal-entry), [StockLevels](../components/stock-levels), [BillOfMaterials](../components/bill-of-materials), [SkuField](../components/sku-field), [UnitConverter](../components/unit-converter), [DocumentStatus](../components/document-status), [Payslip](../components/payslip), [DataTable](../components/data-table), [TreeTable](../components/tree-table), [QueryBuilder](../components/query-builder), [FilterBar](../components/filter-bar), [BulkActionBar](../components/bulk-action-bar), [Stat](../components/stat), [Funnel](../components/funnel), [Descriptions](../components/descriptions), [PermissionMatrix](../components/permission-matrix), [ApprovalFlow](../components/approval-flow), [OrgChart](../components/org-chart), [KeyValueEditor](../components/key-value-editor), [Timeline](../components/timeline).
 
 Blok: [dashboard](/id/blocks/dashboard), [data-page](/id/blocks/data-page), [settings](/id/blocks/settings), [staff](/id/blocks/staff), [timesheet](/id/blocks/timesheet).
 
@@ -89,7 +89,7 @@ Blok: [dashboard](/id/blocks/dashboard), [data-page](/id/blocks/data-page), [set
 
 Perbankan, investasi, pembayaran, dan akuntansi. Orang memeriksa uang dan memindahkannya.
 
-Sekarang: [BalanceCard](../../components/balance-card), [TransactionList](../../components/transaction-list), [PriceTicker](../../components/price-ticker), [OrderBook](../../components/order-book), [CurrencyConverter](../../components/currency-converter), [BudgetBars](../../components/budget-bars), [PaymentSchedule](../../components/payment-schedule), [Candlestick](../../components/candlestick), [Sparkline](../../components/sparkline), [Stat](../../components/stat), [WaterfallChart](../../components/waterfall-chart), [DonutChart](../../components/donut-chart), [CardInput](../../components/card-input), [PinPad](../../components/pin-pad), [InputOTP](../../components/input-otp).
+Sekarang: [BalanceCard](../components/balance-card), [TransactionList](../components/transaction-list), [PriceTicker](../components/price-ticker), [OrderBook](../components/order-book), [CurrencyConverter](../components/currency-converter), [BudgetBars](../components/budget-bars), [PaymentSchedule](../components/payment-schedule), [Candlestick](../components/candlestick), [Sparkline](../components/sparkline), [Stat](../components/stat), [WaterfallChart](../components/waterfall-chart), [DonutChart](../components/donut-chart), [CardInput](../components/card-input), [PinPad](../components/pin-pad), [InputOTP](../components/input-otp).
 
 Blok: [bank](/id/blocks/bank), [billing](/id/blocks/billing).
 
@@ -97,7 +97,7 @@ Blok: [bank](/id/blocks/bank), [billing](/id/blocks/billing).
 
 Kursus, sekolah, dan latihan. Orang belajar dan menunjukkan yang mereka tahu.
 
-Sekarang: [CourseCard](../../components/course-card), [Gradebook](../../components/gradebook), [Assignment](../../components/assignment), [Certificate](../../components/certificate), [LessonVideo](../../components/lesson-video), [Quiz](../../components/quiz), [Flashcards](../../components/flashcards), [LessonPath](../../components/lesson-path), [Achievements](../../components/achievements), [Questionnaire](../../components/questionnaire), [Progress](../../components/progress), [Transcript](../../components/transcript).
+Sekarang: [CourseCard](../components/course-card), [Gradebook](../components/gradebook), [Assignment](../components/assignment), [Certificate](../components/certificate), [LessonVideo](../components/lesson-video), [Quiz](../components/quiz), [Flashcards](../components/flashcards), [LessonPath](../components/lesson-path), [Achievements](../components/achievements), [Questionnaire](../components/questionnaire), [Progress](../components/progress), [Transcript](../components/transcript).
 
 Blok: [course](/id/blocks/course), [study](/id/blocks/study).
 
@@ -105,7 +105,7 @@ Blok: [course](/id/blocks/course), [study](/id/blocks/study).
 
 Pelacak, klinik, dan telemedis. Orang mencatat kondisi tubuh dan memesan layanan.
 
-Sekarang: [VitalsPanel](../../components/vitals-panel), [MedicationSchedule](../../components/medication-schedule), [WorkoutLog](../../components/workout-log), [SleepChart](../../components/sleep-chart), [BodyMap](../../components/body-map), [AppointmentCard](../../components/appointment-card), [HabitTracker](../../components/habit-tracker), [HeatmapCalendar](../../components/heatmap-calendar), [Gauge](../../components/gauge), [Timer](../../components/timer), [SlotPicker](../../components/slot-picker), [RangeChart](../../components/range-chart).
+Sekarang: [VitalsPanel](../components/vitals-panel), [MedicationSchedule](../components/medication-schedule), [WorkoutLog](../components/workout-log), [SleepChart](../components/sleep-chart), [BodyMap](../components/body-map), [AppointmentCard](../components/appointment-card), [HabitTracker](../components/habit-tracker), [HeatmapCalendar](../components/heatmap-calendar), [Gauge](../components/gauge), [Timer](../components/timer), [SlotPicker](../components/slot-picker), [RangeChart](../components/range-chart).
 
 Blok: [health](/id/blocks/health), [booking](/id/blocks/booking).
 
@@ -113,7 +113,7 @@ Blok: [health](/id/blocks/health), [booking](/id/blocks/booking).
 
 Hosting kode, CI, konsol cloud, dan dokumentasi API. Orang membangun, merilis, dan memantau layanan.
 
-Sekarang: [Terminal](../../components/terminal), [ApiEndpoint](../../components/api-endpoint), [DeployList](../../components/deploy-list), [CommitList](../../components/commit-list), [RequestInspector](../../components/request-inspector), [CodeBlock](../../components/code-block), [CodeTabs](../../components/code-tabs), [Diff](../../components/diff), [JsonViewer](../../components/json-viewer), [LogViewer](../../components/log-viewer), [ApiKeyField](../../components/api-key-field), [WebhookLog](../../components/webhook-log), [CronInput](../../components/cron-input), [UptimeBar](../../components/uptime-bar), [SystemStatus](../../components/system-status), [IncidentTimeline](../../components/incident-timeline), [FeatureFlags](../../components/feature-flags), [QuotaUsage](../../components/quota-usage).
+Sekarang: [Terminal](../components/terminal), [ApiEndpoint](../components/api-endpoint), [DeployList](../components/deploy-list), [CommitList](../components/commit-list), [RequestInspector](../components/request-inspector), [CodeBlock](../components/code-block), [CodeTabs](../components/code-tabs), [Diff](../components/diff), [JsonViewer](../components/json-viewer), [LogViewer](../components/log-viewer), [ApiKeyField](../components/api-key-field), [WebhookLog](../components/webhook-log), [CronInput](../components/cron-input), [UptimeBar](../components/uptime-bar), [SystemStatus](../components/system-status), [IncidentTimeline](../components/incident-timeline), [FeatureFlags](../components/feature-flags), [QuotaUsage](../components/quota-usage).
 
 Blok: [release](/id/blocks/release), [developers](/id/blocks/developers), [status](/id/blocks/status).
 
@@ -121,7 +121,7 @@ Blok: [release](/id/blocks/release), [developers](/id/blocks/developers), [statu
 
 Kalkulator, pengonversi, cuaca, dan peta. Orang menyelesaikan satu tugas kecil dengan cepat.
 
-Sekarang: [MapPins](../../components/map-pins), [RouteSteps](../../components/route-steps), [WeatherForecast](../../components/weather-forecast), [MeasureConverter](../../components/measure-converter), [PlaceSearch](../../components/place-search), [Formula](../../components/formula), [WorldClock](../../components/world-clock), [TimezonePicker](../../components/timezone-picker), [QrCode](../../components/qr-code), [ColorPicker](../../components/color-picker), [Compare](../../components/compare).
+Sekarang: [MapPins](../components/map-pins), [RouteSteps](../components/route-steps), [WeatherForecast](../components/weather-forecast), [MeasureConverter](../components/measure-converter), [PlaceSearch](../components/place-search), [Formula](../components/formula), [WorldClock](../components/world-clock), [TimezonePicker](../components/timezone-picker), [QrCode](../components/qr-code), [ColorPicker](../components/color-picker), [Compare](../components/compare).
 
 Blok: [trip](/id/blocks/trip).
 
@@ -129,7 +129,7 @@ Blok: [trip](/id/blocks/trip).
 
 Mesin pencari, wiki, dan direktori. Orang bertanya dan menemukan.
 
-Sekarang: [SearchResult](../../components/search-result), [SearchResults](../../components/search-results), [AzIndex](../../components/az-index), [KnowledgeArticle](../../components/knowledge-article), [Command](../../components/command), [Combobox](../../components/combobox), [Glossary](../../components/glossary), [FaqSearch](../../components/faq-search), [Tree](../../components/tree), [Highlight](../../components/highlight).
+Sekarang: [SearchResult](../components/search-result), [SearchResults](../components/search-results), [AzIndex](../components/az-index), [KnowledgeArticle](../components/knowledge-article), [Command](../components/command), [Combobox](../components/combobox), [Glossary](../components/glossary), [FaqSearch](../components/faq-search), [Tree](../components/tree), [Highlight](../components/highlight).
 
 Blok: [help](/id/blocks/help), [search](/id/blocks/search), [support](/id/blocks/support).
 
@@ -137,7 +137,7 @@ Blok: [help](/id/blocks/help), [search](/id/blocks/search), [support](/id/blocks
 
 Izin, pajak, dan layanan publik. Orang mengisi formulir panjang dan melacak permohonan.
 
-Sekarang: [SavedForm](../../components/saved-form), [CheckAnswers](../../components/check-answers), [ApplicationStatus](../../components/application-status), [EligibilityCheck](../../components/eligibility-check), [DocumentChecklist](../../components/document-checklist), [Form](../../components/form), [Stepper](../../components/stepper), [AddressFields](../../components/address-fields), [PhoneInput](../../components/phone-input), [InputMask](../../components/input-mask), [DatePicker](../../components/date-picker), [Uploader](../../components/uploader), [SignaturePad](../../components/signature-pad), [CameraCapture](../../components/camera-capture).
+Sekarang: [SavedForm](../components/saved-form), [CheckAnswers](../components/check-answers), [ApplicationStatus](../components/application-status), [EligibilityCheck](../components/eligibility-check), [DocumentChecklist](../components/document-checklist), [Form](../components/form), [Stepper](../components/stepper), [AddressFields](../components/address-fields), [PhoneInput](../components/phone-input), [InputMask](../components/input-mask), [DatePicker](../components/date-picker), [Uploader](../components/uploader), [SignaturePad](../components/signature-pad), [CameraCapture](../components/camera-capture).
 
 Blok: [signin](/id/blocks/signin), [onboarding](/id/blocks/onboarding).
 
@@ -145,7 +145,7 @@ Blok: [signin](/id/blocks/signin), [onboarding](/id/blocks/onboarding).
 
 Halaman arahan, portofolio, dan situs perusahaan. Orang mengenal produk lalu mendaftar.
 
-Sekarang: [LogoCloud](../../components/logo-cloud), [FeatureGrid](../../components/feature-grid), [TeamGrid](../../components/team-grid), [ContactForm](../../components/contact-form), [PortfolioGrid](../../components/portfolio-grid), [PricingTable](../../components/pricing-table), [Testimonials](../../components/testimonials), [ComparisonTable](../../components/comparison-table), [NewsletterSignup](../../components/newsletter-signup), [Marquee](../../components/marquee), [Parallax](../../components/parallax), [CountUp](../../components/count-up), [FaqSearch](../../components/faq-search), [ConsentBanner](../../components/consent-banner), [CountdownBanner](../../components/countdown-banner), [Background](../../components/background).
+Sekarang: [LogoCloud](../components/logo-cloud), [FeatureGrid](../components/feature-grid), [TeamGrid](../components/team-grid), [ContactForm](../components/contact-form), [PortfolioGrid](../components/portfolio-grid), [PricingTable](../components/pricing-table), [Testimonials](../components/testimonials), [ComparisonTable](../components/comparison-table), [NewsletterSignup](../components/newsletter-signup), [Marquee](../components/marquee), [Parallax](../components/parallax), [CountUp](../components/count-up), [FaqSearch](../components/faq-search), [ConsentBanner](../components/consent-banner), [CountdownBanner](../components/countdown-banner), [Background](../components/background).
 
 Blok: [site](/id/blocks/site), [pricing](/id/blocks/pricing), [header](/id/blocks/header), [footer](/id/blocks/footer), [landing](/id/blocks/landing).
 
@@ -153,7 +153,7 @@ Blok: [site](/id/blocks/site), [pricing](/id/blocks/pricing), [header](/id/block
 
 Chat dengan model dan agen yang bekerja. Orang bertanya, mengamati, dan mengoreksi.
 
-Sekarang: [ArtifactPanel](../../components/artifact-panel), [ContextChips](../../components/context-chips), [RunTrace](../../components/run-trace), [PromptLibrary](../../components/prompt-library), [AnswerCompare](../../components/answer-compare), [TokenCost](../../components/token-cost), [PromptInput](../../components/prompt-input), [StreamingText](../../components/streaming-text), [ToolCall](../../components/tool-call), [Reasoning](../../components/reasoning), [Sources](../../components/sources), [MessageFeedback](../../components/message-feedback), [ContextMeter](../../components/context-meter), [ModelPicker](../../components/model-picker), [AgentPlan](../../components/agent-plan), [ChatHistory](../../components/chat-history), [Suggestions](../../components/suggestions).
+Sekarang: [ArtifactPanel](../components/artifact-panel), [ContextChips](../components/context-chips), [RunTrace](../components/run-trace), [PromptLibrary](../components/prompt-library), [AnswerCompare](../components/answer-compare), [TokenCost](../components/token-cost), [PromptInput](../components/prompt-input), [StreamingText](../components/streaming-text), [ToolCall](../components/tool-call), [Reasoning](../components/reasoning), [Sources](../components/sources), [MessageFeedback](../components/message-feedback), [ContextMeter](../components/context-meter), [ModelPicker](../components/model-picker), [AgentPlan](../components/agent-plan), [ChatHistory](../components/chat-history), [Suggestions](../components/suggestions).
 
 Blok: [chat](/id/blocks/chat), [assistant](/id/blocks/assistant).
 
@@ -161,7 +161,7 @@ Blok: [chat](/id/blocks/chat), [assistant](/id/blocks/assistant).
 
 Aplikasi rumah pintar dan kendaraan. Orang melihat status perangkat dan mengubahnya.
 
-Sekarang: [DeviceTile](../../components/device-tile), [Thermostat](../../components/thermostat), [FloorPlan](../../components/floor-plan), [SceneButtons](../../components/scene-buttons), [BatteryLevel](../../components/battery-level), [RuleBuilder](../../components/rule-builder), [Knob](../../components/knob), [Switch](../../components/switch), [Slider](../../components/slider), [Gauge](../../components/gauge), [ConnectionStatus](../../components/connection-status), [Sparkline](../../components/sparkline).
+Sekarang: [DeviceTile](../components/device-tile), [Thermostat](../components/thermostat), [FloorPlan](../components/floor-plan), [SceneButtons](../components/scene-buttons), [BatteryLevel](../components/battery-level), [RuleBuilder](../components/rule-builder), [Knob](../components/knob), [Switch](../components/switch), [Slider](../components/slider), [Gauge](../components/gauge), [ConnectionStatus](../components/connection-status), [Sparkline](../components/sparkline).
 
 Blok: [home](/id/blocks/home).
 
@@ -169,6 +169,6 @@ Blok: [home](/id/blocks/home).
 
 Lantai produksi, gudang, dan kerja lapangan. Orang mengerjakan pekerjaan fisik di sebuah stasiun dengan panduan layar: mengikuti pekerjaan, memindai, menghitung, dan melapor. Perencanaan di meja tetap di kelompok 7. Kolom barcode dan SKU di kelompok 7 juga melayani kelompok ini.
 
-Sekarang: [WorkOrderCard](../../components/work-order-card), [ProductionCounter](../../components/production-counter), [MachineBoard](../../components/machine-board), [OeeGauge](../../components/oee-gauge), [DowntimePicker](../../components/downtime-picker), [WorkInstructions](../../components/work-instructions), [QualityCheck](../../components/quality-check), [ControlChart](../../components/control-chart), [ShiftHandover](../../components/shift-handover), [PickingList](../../components/picking-list), [SkuField](../../components/sku-field), [Gantt](../../components/gantt), [Scheduler](../../components/scheduler), [Stepper](../../components/stepper), [Timer](../../components/timer), [Gauge](../../components/gauge), [UptimeBar](../../components/uptime-bar), [ConnectionStatus](../../components/connection-status), [SignaturePad](../../components/signature-pad), [CameraCapture](../../components/camera-capture).
+Sekarang: [WorkOrderCard](../components/work-order-card), [ProductionCounter](../components/production-counter), [MachineBoard](../components/machine-board), [OeeGauge](../components/oee-gauge), [DowntimePicker](../components/downtime-picker), [WorkInstructions](../components/work-instructions), [QualityCheck](../components/quality-check), [ControlChart](../components/control-chart), [ShiftHandover](../components/shift-handover), [PickingList](../components/picking-list), [SkuField](../components/sku-field), [Gantt](../components/gantt), [Scheduler](../components/scheduler), [Stepper](../components/stepper), [Timer](../components/timer), [Gauge](../components/gauge), [UptimeBar](../components/uptime-bar), [ConnectionStatus](../components/connection-status), [SignaturePad](../components/signature-pad), [CameraCapture](../components/camera-capture).
 
 Blok: [station](/id/blocks/station), [warehouse](/id/blocks/warehouse).
