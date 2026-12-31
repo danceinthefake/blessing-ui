@@ -2795,6 +2795,20 @@ export type BlessLabelsFull = {
     NonNullable<Partial<{ prev: string; next: string; page: (page: number) => string }> | undefined>
   >;
   BlessPaletteToggle: Required<NonNullable<Partial<{ palette: string }> | undefined>>;
+  BlessPasswordMeter: {
+    length: string;
+    mixedCase: string;
+    number: string;
+    symbol: string;
+    weak: string;
+    fair: string;
+    good: string;
+    strong: string;
+    met: string;
+    unmet: string;
+    none: string;
+    strength: (level: string) => string;
+  };
   BlessPasswordInput: Required<NonNullable<Partial<{ show: string }> | undefined>>;
   BlessPullToRefresh: Required<NonNullable<Partial<{ refreshing: string }> | undefined>>;
   BlessSheet: Required<NonNullable<Partial<{ close: string }> | undefined>>;
