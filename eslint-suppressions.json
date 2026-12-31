@@ -344,9 +344,6 @@
   "packages/svelte/src/components/BlessPlaceSearch.svelte": {
     "svelte/no-unused-svelte-ignore": {
       "count": 1
-    },
-    "svelte/prefer-writable-derived": {
-      "count": 1
     }
   },
   "packages/svelte/src/components/BlessPopover.svelte": {

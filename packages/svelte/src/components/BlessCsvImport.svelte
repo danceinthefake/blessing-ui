@@ -173,7 +173,12 @@
 <div class={["bless-csv", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <label class="bless-csv__file">
     <span class="bless-csv__label">{text.file}</span>
-    <input bind:this={input} type="file" accept=".csv,text/csv" onchange={(e) => read(e.currentTarget.files?.[0])} />
+    <input
+      bind:this={input}
+      type="file"
+      accept=".csv,text/csv"
+      onchange={(e) => read(e.currentTarget.files?.[0])}
+    />
   </label>
   {#if readState === "failed"}
     <p class="bless-csv__note" role="alert">{text.readFailed}</p>
