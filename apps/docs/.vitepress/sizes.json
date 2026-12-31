@@ -571,8 +571,8 @@
   },
   {
     "name": "BlessDiff",
-    "js": 2662,
-    "css": 1181
+    "js": 2868,
+    "css": 1196
   },
   {
     "name": "BlessDock",
@@ -716,7 +716,7 @@
   },
   {
     "name": "BlessFileTree",
-    "js": 3089,
+    "js": 3105,
     "css": 979
   },
   {
@@ -936,8 +936,8 @@
   },
   {
     "name": "BlessJsonViewer",
-    "js": 3122,
-    "css": 989
+    "js": 3178,
+    "css": 1007
   },
   {
     "name": "BlessKanban",
@@ -1286,12 +1286,12 @@
   },
   {
     "name": "BlessPasswordInput",
-    "js": 2734,
-    "css": 2223
+    "js": 2823,
+    "css": 2217
   },
   {
     "name": "BlessPasswordMeter",
-    "js": 1325,
+    "js": 1512,
     "css": 942
   },
   {
@@ -2086,12 +2086,12 @@
   },
   {
     "name": "BlessTree",
-    "js": 2497,
+    "js": 2511,
     "css": 979
   },
   {
     "name": "BlessTreeSelect",
-    "js": 8043,
+    "js": 8057,
     "css": 2448
   },
   {

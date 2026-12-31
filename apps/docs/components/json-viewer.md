@@ -26,6 +26,8 @@ Any value as a tree that people open and close: an API response, a store, a conf
 
 ## Usage
 
+The preview translates omitted counts with `labels.more` and the marker for a reference to an ancestor with `labels.circular`. In [0.17.0](../guide/translating#preview), only `labels.root` is available.
+
 ```ts
 import { BlessJsonViewer } from "blessing-ui";
 ```

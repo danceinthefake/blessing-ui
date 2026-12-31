@@ -23,6 +23,8 @@ A password field with a reveal button. Add `meter` where someone is **making** a
 
 ## Usage
 
+Append `!` to the sample to meet all four rules. The nested [PasswordMeter](./password-meter) follows the preview’s label pack. [Version 0.17.0](../guide/translating#preview) uses English for this feedback.
+
 ```ts
 import { BlessPasswordInput } from "blessing-ui";
 ```

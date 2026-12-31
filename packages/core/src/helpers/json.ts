@@ -7,6 +7,10 @@ export interface JsonNodeOptions {
   limit?: number;
   /** longest string shown before it is cut (default 120) */
   maxString?: number;
+  /** Noninteractive line for children omitted at the current level. */
+  more?: (count: number) => string;
+  /** Marker for a reference back to an ancestor. */
+  circular?: string;
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
@@ -33,13 +37,19 @@ export function jsonToNodes(
   const seen = new WeakSet<object>();
   const build = (key: string, v: unknown, depth: number, path: string): BlessTreeNode => {
     if (!isObj(v)) return { id: path, label: `${key}: ${jsonPreview(v, maxString)}` };
-    if (seen.has(v)) return { id: path, label: `${key}: [circular]` };
+    if (seen.has(v)) return { id: path, label: `${key}: ${opts.circular ?? "[circular]"}` };
     seen.add(v);
     const isArr = Array.isArray(v);
     const entries = isArr ? v.map((x, i) => [String(i), x] as const) : Object.entries(v);
     const kids = entries.slice(0, limit).map(([k, x]) => build(k, x, depth + 1, `${path}/${k}`));
-    if (entries.length > limit)
-      kids.push({ id: `${path}/…`, label: `… ${entries.length - limit} more`, disabled: true });
+    const omitted = entries.length - kids.length;
+    if (omitted > 0) {
+      kids.push({
+        id: `${path}/…`,
+        label: opts.more?.(omitted) ?? `… ${omitted} more`,
+        disabled: true,
+      });
+    }
     seen.delete(v); // a value used twice is fine; only a loop back to an ancestor is circular
     const size = isArr ? `[${entries.length}]` : `{${entries.length}}`;
     return {

@@ -1,11 +1,13 @@
 <script module lang="ts">
   import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  import type { BlessLabelsFull } from "@blessing-ui/core/locales/types";
+
   export interface BlessJsonViewerProps extends BlessExpressionOptions {
     value: unknown;
     openDepth?: number;
     limit?: number;
     label?: string;
-    labels?: Partial<{ root: string }>;
+    labels?: Partial<BlessLabelsFull["BlessJsonViewer"]>;
     class?: string;
     [key: string]: unknown;
   }
@@ -32,11 +34,13 @@
   const pack = useLabelPack("BlessJsonViewer");
   const text = $derived({
     root: "root",
-    ...pack(),
+    ...(pack() as Partial<BlessLabelsFull["BlessJsonViewer"]>),
     ...labels,
   });
 
-  const nodes = $derived(jsonToNodes(value, text.root, { openDepth, limit }));
+  const nodes = $derived(
+    jsonToNodes(value, text.root, { openDepth, limit, more: text.more, circular: text.circular }),
+  );
 </script>
 
 <BlessTree

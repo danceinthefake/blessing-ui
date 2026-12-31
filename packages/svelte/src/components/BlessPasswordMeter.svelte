@@ -25,31 +25,51 @@
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessPasswordMeter.css";
 
-  const DEFAULT_RULES: BlessPasswordRule[] = [
-    { label: "8+ characters", test: (v) => v.length >= 8 },
-    { label: "Upper and lower case", test: (v) => /[a-z]/.test(v) && /[A-Z]/.test(v) },
-    { label: "A number", test: (v) => /\d/.test(v) },
-    // any letter or digit in any script is not a symbol; `_` is
-    { label: "A symbol", test: (v) => /[^\p{L}\p{N}\s]/u.test(v) },
-  ];
+  import type { BlessLabelsFull } from "@blessing-ui/core/locales/types";
+  import { useLabelPack } from "../runes/useLabels.svelte";
 
-  const DEFAULT_LABELS = ["Weak", "Fair", "Good", "Strong"];
-  const DEFAULT_RULE_STATE: [string, string] = ["met", "not met"];
+  const pack = useLabelPack("BlessPasswordMeter");
+  const text = $derived<BlessLabelsFull["BlessPasswordMeter"]>({
+    length: "8+ characters",
+    mixedCase: "Upper and lower case",
+    number: "A number",
+    symbol: "A symbol",
+    weak: "Weak",
+    fair: "Fair",
+    good: "Good",
+    strong: "Strong",
+    met: "met",
+    unmet: "not met",
+    none: "none",
+    strength: (level) => `Password strength: ${level}`,
+    ...pack(),
+  });
+
+  const defaultRules = $derived<BlessPasswordRule[]>([
+    { label: text.length, test: (v) => v.length >= 8 },
+    { label: text.mixedCase, test: (v) => /[a-z]/.test(v) && /[A-Z]/.test(v) },
+    { label: text.number, test: (v) => /\d/.test(v) },
+    // any letter or digit in any script is not a symbol; `_` is
+    { label: text.symbol, test: (v) => /[^\p{L}\p{N}\s]/u.test(v) },
+  ]);
 
   let {
     expression,
     expressionMotion,
     value,
-    rules = DEFAULT_RULES,
-    labels = DEFAULT_LABELS,
+    rules: customRules,
+    labels: customLabels,
     showRules = false,
-    ruleState = DEFAULT_RULE_STATE,
+    ruleState: customRuleState,
     class: className = "",
     ...rest
   }: BlessPasswordMeterProps = $props();
 
   const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
+  const rules = $derived(customRules ?? defaultRules);
+  const labels = $derived(customLabels ?? [text.weak, text.fair, text.good, text.strong]);
+  const ruleState = $derived(customRuleState ?? [text.met, text.unmet]);
   const passed = $derived(rules.map((r) => r.test(value)));
   const score = $derived(passed.filter(Boolean).length);
   const label = $derived(
@@ -72,7 +92,7 @@
       low={Math.ceil(rules.length / 2)}
       high={rules.length - 1}
       optimum={rules.length}
-      aria-label={`Password strength: ${label || "none"}`}
+      aria-label={text.strength(label || text.none)}
     ></meter>
     <span class="bless-pwmeter__label" aria-live="polite">{label}</span>
   </div>

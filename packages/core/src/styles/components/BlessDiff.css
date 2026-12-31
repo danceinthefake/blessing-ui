@@ -32,7 +32,7 @@
   overflow: auto;
 }
 .bless-diff__scroll:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: -2px;
 }
 .bless-diff__table {
@@ -100,6 +100,8 @@
   border-block: var(--bless-border-width) solid var(--bless-color-border);
 }
 .bless-diff__fold button {
+  min-height: var(--bless-target-min);
+  min-width: var(--bless-target-min);
   border: 0;
   background: none;
   color: var(--bless-color-text-muted);
@@ -109,5 +111,5 @@
   text-decoration: underline;
 }
 .bless-diff__fold button:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
 }

@@ -1,3 +1,9 @@
 .bless-json {
   font-family: var(--bless-font-mono);
 }
+/* An omitted count is information, even though it cannot be opened. */
+.bless-json .bless-tree__item[aria-disabled="true"] > .bless-tree__row {
+  opacity: 1;
+  color: var(--bless-color-text-muted);
+  cursor: default;
+}

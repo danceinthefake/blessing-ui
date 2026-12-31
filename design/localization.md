@@ -19,7 +19,7 @@ Run `pnpm docs:build` to generate `apps/docs/id/examples` from the Svelte source
 
 Some controls take their defaults outside the published label pack. The [defaults catalog](../apps/docs-kit/id/defaults.json) supplies public props when the example has no explicit value or spread. Keep language codes and selection keys stable even when the reader sees a translated label.
 
-A few strings belong to 0.17.0 itself. For example, the password input’s nested strength meter, the JSON viewer’s omitted item count and the diff summary can still render English. Extending their label support needs a package release. The preview also uses the workspace calendar fix that requests a numeric day. In Chromium the full Indonesian date otherwise begins the day with a zero, so the accessible name for day 1 contains “01”.
+A few strings belong to 0.17.0 itself. For example, the password input’s nested strength meter, the JSON viewer’s omitted item count and the diff summary can still render English. The [M27–M30 preview](component-localization.md) covers these messages. Applications using the published package need a future release to inherit them. The preview also uses the workspace calendar fix that requests a numeric day. In Chromium the full Indonesian date otherwise begins the day with a zero, so the accessible name for day 1 contains “01”.
 
 Run `pnpm --filter docs check:published` after the build. This checks both editions of the demos and the generated block previews against the release. The browser checks in [components](../e2e/components.mjs) and [sections](../e2e/sections.mjs) exercise search, language changes, keyboard decisions, copied examples and the handoff to Bayu.
 

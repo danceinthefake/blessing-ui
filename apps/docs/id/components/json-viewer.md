@@ -19,6 +19,8 @@ Periksa nilai di dalam objek JSON.
 
 Berikan objek ke `value`. Batasi tingkat yang langsung terbuka lewat `openDepth` lalu perluas satu cabang.
 
+Contoh menampilkan empat dari enam properti. Keterangan “2 item lainnya” menunjukkan jumlah yang disembunyikan oleh `limit`. Naikkan batasnya untuk melihat lebih banyak. Pratinjau memakai `labels.more` untuk jumlah itu dan `labels.circular` untuk referensi melingkar. Versi [0.17.0](../guide/translating#preview) hanya mendukung `labels.root`.
+
 ```ts
 import { BlessJsonViewer } from "blessing-ui";
 ```
