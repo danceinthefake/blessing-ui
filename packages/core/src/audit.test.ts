@@ -108,9 +108,11 @@ describe("audit: pointer targets are 32px or more", () => {
       px(rule("BlessButton.css", ".bless-button--icon.bless-button--sm"), "width"),
     ).toBeGreaterThanOrEqual(32);
     expect(css).toMatch(/@media \(any-pointer: coarse\)\s*\{[^}]*--bless-target-min: 44px/);
+    const copy = rule("../code-copy.css", ".bless-gherkin__copy,\n.bless-code__copy");
+    expect(copy).toContain("min-height: var(--bless-target-min)");
+    expect(copy).toContain("min-width: var(--bless-target-min)");
     for (const [component, target] of [
       ["Tree", "tree__row"],
-      ["CodeBlock", "code__copy"],
       ["CodeBlock", "code__tab"],
       ["Breadcrumb", "breadcrumb__link"],
       ["Suggestions", "suggestions__chip"],

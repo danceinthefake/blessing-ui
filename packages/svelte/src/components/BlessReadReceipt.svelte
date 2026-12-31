@@ -22,6 +22,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
+  import "@blessing-ui/core/styles/sr.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessReadReceipt.css";
 
@@ -76,7 +77,9 @@
 >
   {#if time}<span class="bless-receipt__time">{time}</span>{/if}
   <span class="bless-receipt__mark" aria-hidden="true">{MARK[status]}</span>
-  <span class="bless-receipt__words">{words}</span>
+  <span class="bless-receipt__words" class:bless-sr={status !== "read" && status !== "failed"}>
+    {words}
+  </span>
   {#if status === "failed"}
     <button type="button" class="bless-receipt__retry" onclick={() => onretry?.()}>
       {text.retry}

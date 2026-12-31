@@ -11,7 +11,7 @@
 }
 .bless-perms__table th,
 .bless-perms__table td {
-  padding: var(--bless-space-2) var(--bless-space-3);
+  padding: 0 var(--bless-space-3);
   border-block-end: var(--bless-border-width) solid var(--bless-color-border);
 }
 .bless-perms__name {
@@ -24,7 +24,6 @@ thead .bless-perms__name {
 }
 .bless-perms__role {
   min-inline-size: 5.5rem;
-  text-align: center;
 }
 .bless-perms__role > span {
   display: block;
@@ -35,21 +34,9 @@ thead .bless-perms__name {
 .bless-perms__table .is-locked {
   background: var(--bless-color-surface-2);
 }
+.bless-perms__role,
 .bless-perms__cell {
   text-align: center;
-}
-.bless-perms__check {
-  inline-size: 1.1rem;
-  block-size: 1.1rem;
-  accent-color: var(--bless-color-accent);
-  cursor: pointer;
-}
-.bless-perms__check:disabled {
-  cursor: not-allowed;
-}
-.bless-perms__check:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
 }
 .bless-perms__group th {
   padding-block-start: var(--bless-space-4);

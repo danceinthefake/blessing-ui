@@ -1,5 +1,9 @@
 # Did the experiments reach the components?
 
+The findings and inventory below describe the original audit at `5935c535`. See [what changed in M55–M59](#what-changed-in-m55m59) for the repairs, repeat measurements and remaining work.
+
+## Baseline
+
 **Partly.** A reader can switch Expressions across the entire Svelte catalog. A reader can also see “Copied” after both copy methods fail, or lose sight of the shift they selected in forced colors. Those outcomes break the promise made in the experiments.
 
 This audit covers **446 public Svelte components** at `5935c535`. It compares the workspace source and built documentation against the [design review process](../DESIGN-LANGUAGE.md#design-review-process), [four Expressions](expressions.md), [migration decisions](migration.md) and [revalidation](revalidation.md). It covers the package components used in the examples. Blocks, the archived Vue source and the npm tarball have separate scopes.
@@ -183,3 +187,21 @@ These are automated observations with targeted source and screenshot review. No 
 3. Restore visible selection and rule status. Run the records pilot and test the package palette chooser against the compact docs interaction.
 4. Forward Lightbox choices to the visible surface. Check the seven confirmed targets and review coincident cues starting with CopyButton.
 5. Work through the remaining inventory by task. Pair each high-consequence interruption with a keyboard, forced-colors and reduced-motion run. Ask participants to explain what changed and what remains before calling the story complete.
+
+## What changed in M55–M59
+
+The reader can change their mind while work is pending, tell whether a copy succeeded and recognize the selection after focus moves. The following checks revisit the failures above. The inventory stays at the original revision so the comparison remains reproducible.
+
+| Decision | Design judgment | Repeat check |
+| --- | --- | --- |
+| M55 · Change a choice while waiting | **Threshold** gives the newest submit, reset, file, paste or query priority. Manuscript binds the preview to its source. Exchange discards obsolete feedback. | [Interruption tests](../packages/svelte/src/components/decisions.test.ts) cover both successful and invalid late results. Chromium and Firefox kept the second file’s rows and the Studio query in both languages. Reset prevented the old callback in the English fixture. |
+| M56 · Decide whether to paste | **Exchange** requires a confirmed write. Manuscript preserves the intended source and keeps secrets masked. Threshold offers retry or manual code selection. | With both copy methods blocked, the original nine examples and the ArtifactPanel and ShareAccess toolbars reported failure and retained focus in 44 of 44 runs across two languages and two engines. Four embedded actions also reported failure in the English fixture. [Regression tests](../packages/svelte/src/components/clipboard.test.ts) cover retry, private values and late results. |
+| M57 · Identify a selection | **Threshold** separates focus from selection. Manuscript names each palette in the compact chooser. Exchange marks the active choice and reports which password rules passed. | The records pilot went from two failed runs to 24 passing layout and axe cases plus keyboard, forced colors and touch checks. At both widths the palette mark survived Tab and Escape returned focus. The password check rose from 1.177 to 1 in Golden Hour to at least 13.07 to 1 across 72 palette, mood and Expression combinations per width. |
+| M58 · Follow the visible subject | **Manuscript** puts the frame on the image panel and the action on the actual button. Threshold scopes the override. Exchange gives one cue per copy action and respects independent motion settings. | The open Lightbox panel followed Dialogue with motion off, Narration with motion on and inherited Composition after clearing the override. [Expression tests](../packages/svelte/src/components/expression.test.ts) cover both forwarding paths. All 880 component pages passed reduced-motion checks. |
+| M59 · Reach the intended item | **Threshold** gives each control its own full target. Manuscript keeps the stage and legend in view when the seat map scrolls. Exchange shows which seat or permission changed. | All seven targets above went from below the minimum to at least 44 × 44 CSS px on touch and 32 × 32 with a mouse. All 112 nine-point checks passed across both languages, both widths and four Expressions. [Built-site tests](../e2e/components.mjs) also tap label edges, toggle by keyboard and select a seat beyond the initial viewport. |
+
+The packed Svelte consumer grew from 405,791 to 407,380 gzipped JS bytes and from 89,842 to 89,985 gzipped CSS bytes. The limits remain 430,000 and 90,000 bytes. The button alone stayed at 1,672 JS and 4,427 CSS bytes. Only **15 CSS bytes** remain for the full package.
+
+The final build passed the bilingual docs walkthrough and 51 Chromium interaction flows. The targeted axe run covered 72 pages in light and dark themes and reported zero serious or critical violations.
+
+These are automated checks with selected visual review. Participant sessions, screen reader use and physical touch trials remain open. The 216 review signals still need individual decisions, including which simultaneous cues represent independent actions.

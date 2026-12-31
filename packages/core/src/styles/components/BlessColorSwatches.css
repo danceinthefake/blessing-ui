@@ -5,8 +5,9 @@
 }
 .bless-swatches__swatch {
   position: relative;
-  inline-size: 28px;
-  block-size: 28px;
+  box-sizing: border-box;
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
   border: 2px solid transparent;
   background: var(--_c);
   cursor: pointer;
@@ -16,8 +17,8 @@
     var(--bless-lean-transition);
 }
 .bless-swatches--sm .bless-swatches__swatch {
-  inline-size: 20px;
-  block-size: 20px;
+  padding: var(--bless-space-1);
+  background-clip: content-box;
 }
 .bless-swatches__swatch:hover {
   transform: skewX(var(--bless-skew)) translateY(var(--bless-hover-lift));

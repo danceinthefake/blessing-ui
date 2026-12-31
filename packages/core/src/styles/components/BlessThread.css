@@ -27,6 +27,8 @@
 }
 .bless-thread__toggle {
   width: fit-content;
+  min-height: var(--bless-target-min);
+  align-content: center;
   cursor: pointer;
   font-family: var(--bless-font-sans);
   font-size: var(--bless-text-xs);

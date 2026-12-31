@@ -35,6 +35,7 @@
   import { useCopy } from "../internal/copy.svelte";
   import BlessTable from "./BlessTable.svelte";
   import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/code-copy.css";
   import "@blessing-ui/core/styles/components/BlessGherkin.css";
 
   let {

@@ -37,6 +37,8 @@ for (const shared of [
   "chart.css",
   "field.css",
   "choice.css",
+  "check-target.css",
+  "code-copy.css",
   "dialog.css",
   "spin.css",
   "form-expressions.css",

@@ -32,6 +32,7 @@ export async function checkComponents(browser, base) {
       await catalog(page, url, id);
       await readPassages(page, id);
       await checkFeedback(page, url, id);
+      await checkTouchTargets(page, url);
     } finally {
       await page.close();
     }
@@ -42,6 +43,45 @@ export async function checkComponents(browser, base) {
     await checkPress(page, base);
   } finally {
     await page.close();
+  }
+}
+
+async function checkTouchTargets(page, url) {
+  const preview = page.locator(".demo__preview").first();
+  for (const [slug, selector] of [
+    ["read-receipt", ".bless-receipt__retry"],
+    ["permission-matrix", ".bless-check-target:has(input:enabled)"],
+    ["seat-picker", ".bless-seats__seat:not([aria-disabled])"],
+    ["key-value-editor", ".bless-kv__remove"],
+    ["thread", ".bless-thread__toggle"],
+    ["color-swatches", ".bless-swatches__swatch"],
+    ["gherkin", ".bless-gherkin__copy"],
+  ]) {
+    await page.goto(url + slug);
+    await ready(page);
+    const control = preview.locator(selector).first();
+    const size = await control.boundingBox();
+    assert.ok(size && Math.min(size.width, size.height) >= 44, slug + " touch target");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), slug);
+
+    // Tap the label outside the native checkbox, then toggle again from the keyboard.
+    if (slug === "permission-matrix" || slug === "key-value-editor") {
+      const label = preview.locator(".bless-check-target:has(input:enabled)").first();
+      const check = label.locator("input");
+      const before = await check.isChecked();
+      await label.tap({ position: { x: 4, y: 4 } });
+      assert.equal(await check.isChecked(), !before, slug);
+      await check.press("Space");
+      assert.equal(await check.isChecked(), before, slug);
+    }
+    if (slug === "seat-picker") {
+      const map = preview.locator(".bless-seats__map").first();
+      assert.ok(await map.evaluate((el) => el.scrollWidth > el.clientWidth));
+      const last = preview.locator(selector).last();
+      await last.tap();
+      assert.equal(await last.getAttribute("aria-pressed"), "true");
+      assert.ok(await map.evaluate((el) => el.scrollLeft > 0));
+    }
   }
 }
 
@@ -292,6 +332,8 @@ async function customize(page, id) {
   await action.press("Enter");
   await lab.locator("select").first().selectOption("solid");
   assert.equal(await action.innerText(), id ? "Urungkan" : "Undo");
+  // Wait for a stable box after the press animation before measuring the target.
+  await action.scrollIntoViewIfNeeded();
   assert.ok((await action.boundingBox()).height >= 44);
   await lab.locator(".demo__toggle").tap();
   await lab.locator(".code-tools button").tap();

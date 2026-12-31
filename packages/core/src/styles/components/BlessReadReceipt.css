@@ -19,17 +19,9 @@
   color: var(--bless-color-danger-text);
   font-weight: var(--bless-font-weight-bold);
 }
-/* sending, sent, and delivered differ in the mark, so their words are for screen readers only;
-   read and failed show their words, so they do not rest on color */
-.bless-receipt:is(.is-sending, .is-sent, .is-delivered) .bless-receipt__words {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 .bless-receipt__retry {
+  min-inline-size: var(--bless-target-min);
+  min-block-size: var(--bless-target-min);
   padding: 0;
   border: 0;
   background: none;

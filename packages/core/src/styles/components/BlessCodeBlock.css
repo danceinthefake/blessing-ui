@@ -47,7 +47,7 @@
   border-bottom-color: var(--bless-color-accent);
 }
 .bless-code__tab:focus-visible,
-.bless-code__copy:focus-visible {
+.bless-code__scroll:focus-visible {
   outline: 2px solid var(--bless-color-accent);
   outline-offset: -2px;
 }
@@ -59,23 +59,8 @@
   font-size: var(--bless-text-xs);
   text-transform: var(--bless-label-case);
 }
-.bless-code__copy {
-  min-width: var(--bless-target-min);
-  min-height: var(--bless-target-min); /* pointer target */
-  padding: var(--bless-space-1) var(--bless-space-2);
-  border: var(--bless-border-width) solid var(--bless-color-border);
-  background: var(--bless-color-bg);
-  color: inherit;
-  font: inherit;
-  font-size: var(--bless-text-xs);
-  cursor: pointer;
-}
 .bless-code__scroll {
   overflow: auto;
-}
-.bless-code__scroll:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: -2px;
 }
 .bless-code__pre {
   margin: 0;
@@ -104,10 +89,4 @@
   text-align: end;
   color: var(--bless-color-text-muted);
   user-select: none;
-}
-.bless-code > label textarea {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  font: inherit;
 }
