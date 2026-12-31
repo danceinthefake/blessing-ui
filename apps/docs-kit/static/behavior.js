@@ -2,6 +2,7 @@ let searchDialog;
 
 document.addEventListener("click", (event) => {
   const code = event.target.closest?.(".demo__toggle");
+  if (code) resetExample(code.closest(".demo"));
   if (code && !code.closest(".button-lab")) {
     const panel = code.parentElement.nextElementSibling;
     const open = code.getAttribute("aria-expanded") !== "true";
@@ -104,6 +105,7 @@ function editingField(event) {
   return element.isContentEditable || tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA";
 }
 
+const copies = new WeakMap();
 markActive();
 markNav();
 bindInstallGuide();
@@ -120,15 +122,27 @@ function bindInstallGuide() {
   const managers = [...group.querySelectorAll("input")];
   const commands = group.querySelectorAll(".blocks .install-code");
   function selectCommand() {
-    commands.forEach((command, i) => command.classList.toggle("active", managers[i].checked));
+    commands.forEach((command, i) => {
+      if (!managers[i].checked) resetExample(command);
+      command.classList.toggle("active", managers[i].checked);
+    });
   }
   selectCommand();
   group.addEventListener("change", selectCommand);
   window.addEventListener("pageshow", selectCommand);
 }
 
+// Invalidate on every edit, even when the next edit restores identical text.
+document.addEventListener("change", (event) => {
+  if (event.target.matches(".button-lab select")) resetExample(event.target.closest(".button-lab"));
+});
+window.addEventListener("pagehide", () => resetExample(document));
+
+function resetExample(example) {
+  example?.querySelectorAll(".code-tools button").forEach(resetCopy);
+}
+
 // Demo islands replace their server preview on mount. Delegate to the live source.
-const copies = new WeakMap();
 // A press that started during a permission prompt must not trigger the next action.
 const blockedPresses = new WeakSet();
 document.addEventListener("pointerdown", (event) => {
@@ -193,6 +207,11 @@ function resetCopy(button) {
   const request = copies.get(button);
   if (!request) return;
   copies.delete(button);
+  const selection = window.getSelection();
+  const source = button.closest(".install-code")?.querySelector("pre");
+  if (request.manual && source?.contains(selection?.anchorNode) && source.contains(selection.focusNode)) {
+    selection.removeAllRanges();
+  }
   clearTimeout(request.timer);
   button.removeAttribute("aria-disabled");
   button.textContent = request.action;
