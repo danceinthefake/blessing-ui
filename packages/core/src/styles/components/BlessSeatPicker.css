@@ -3,7 +3,7 @@
   justify-items: center;
   gap: var(--bless-space-3);
   max-inline-size: 100%;
-  overflow-x: auto;
+  grid-template-columns: minmax(0, 1fr);
   font-family: var(--bless-font-sans);
   font-size: var(--bless-text-sm);
   color: var(--bless-color-text);
@@ -20,6 +20,9 @@
   color: var(--bless-color-text);
 }
 .bless-seats__map {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-block: 4px;
   display: grid;
   gap: 6px;
 }
@@ -36,10 +39,9 @@
   text-align: center;
 }
 .bless-seats__seat,
-.bless-seats__gap,
-.bless-seats__key {
-  inline-size: 1.4rem;
-  block-size: 1.4rem;
+.bless-seats__gap {
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
 }
 /* free: an outline in the color of its zone; chosen: filled; taken: gray with a cross */
 .bless-seats__seat {

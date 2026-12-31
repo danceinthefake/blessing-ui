@@ -7,6 +7,7 @@
   }
 
   export interface BlessShareBarLabels {
+    copyFailed?: string;
     title: string;
     share: string;
     copy: string;
@@ -29,7 +30,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
-  import { copyText } from "@blessing-ui/core/utils/copyText";
+  import { useCopy } from "../internal/copy.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessShareBar.css";
@@ -50,6 +51,7 @@
 
   const pack = useLabelPack("BlessShareBar");
   const text = $derived<BlessShareBarLabels>({
+    copyFailed: "Copy failed. Try again.",
     title: "Share",
     share: "Share…",
     copy: "Copy link",
@@ -59,7 +61,8 @@
   });
 
   let canShare = $state(false);
-  let said = $state("");
+  const clipboard = useCopy(() => url);
+  const said = $derived(clipboard.copied ? text.copied : "");
 
   $effect(() => {
     canShare = typeof navigator !== "undefined" && "share" in navigator;
@@ -75,9 +78,7 @@
   }
 
   async function copy() {
-    await copyText(url);
-    said = text.copied;
-    onshared?.("copy");
+    if (await clipboard.write(url)) onshared?.("copy");
   }
 </script>
 
@@ -108,5 +109,8 @@
       {t.label}
     </a>
   {/each}
+  {#if clipboard.failed}
+    <span role="alert">{text.copyFailed}</span>
+  {/if}
   <span class="bless-sr" role="status">{said}</span>
 </div>

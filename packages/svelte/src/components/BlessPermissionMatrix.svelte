@@ -43,6 +43,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
+  import "@blessing-ui/core/styles/check-target.css";
   import { isOn, setCell } from "@blessing-ui/core/utils/checkMatrix";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
@@ -116,15 +117,17 @@
             class={["bless-perms__role", r.locked ? "is-locked" : ""].filter(Boolean).join(" ")}
           >
             <span>{r.label}</span>
-            <input
-              type="checkbox"
-              class="bless-perms__check"
-              checked={roleState(r) === true}
-              indeterminate={roleState(r) === "mixed"}
-              disabled={r.locked}
-              aria-label={text.all(r.label)}
-              onchange={(e) => setRole(r, (e.target as HTMLInputElement).checked)}
-            />
+            <label class="bless-check-target">
+              <input
+                type="checkbox"
+                class="bless-perms__check"
+                checked={roleState(r) === true}
+                indeterminate={roleState(r) === "mixed"}
+                disabled={r.locked}
+                aria-label={text.all(r.label)}
+                onchange={(e) => setRole(r, (e.target as HTMLInputElement).checked)}
+              />
+            </label>
           </th>
         {/each}
       </tr>
@@ -142,16 +145,18 @@
             <td
               class={["bless-perms__cell", r.locked ? "is-locked" : ""].filter(Boolean).join(" ")}
             >
-              <input
-                type="checkbox"
-                class="bless-perms__check"
-                checked={has(r, p.key)}
-                disabled={r.locked}
-                aria-label={r.locked
-                  ? `${text.cell(r.label, p.label)}, ${text.locked}`
-                  : text.cell(r.label, p.label)}
-                onchange={(e) => toggle(r, p.key, e)}
-              />
+              <label class="bless-check-target">
+                <input
+                  type="checkbox"
+                  class="bless-perms__check"
+                  checked={has(r, p.key)}
+                  disabled={r.locked}
+                  aria-label={r.locked
+                    ? `${text.cell(r.label, p.label)}, ${text.locked}`
+                    : text.cell(r.label, p.label)}
+                  onchange={(e) => toggle(r, p.key, e)}
+                />
+              </label>
             </td>
           {/each}
         </tr>

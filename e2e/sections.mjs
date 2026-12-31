@@ -18,7 +18,17 @@ export async function checkSections(browser, base) {
     await page.locator(".demo__toggle").first().press("Enter");
     await page.locator(".demo__code pre").first().waitFor();
     await fits(page, ".reading > table", ".demo__code pre");
-    await targets(page, ".bless-palette__swatch, .demo__toggle");
+    const palette = page.locator(".bless-palette").first();
+    const summary = palette.locator("summary");
+    await summary.press("Enter");
+    await targets(page, ".bless-palette summary, .bless-palette__swatch, .demo__toggle");
+    const utaha = palette.getByRole("button", { name: "Utaha" });
+    await utaha.press("Enter");
+    assert.match(await summary.innerText(), /Utaha/);
+    await summary.press("Enter");
+    await palette.getByRole("button", { name: "Megumi" }).press("Escape");
+    assert.equal(await summary.evaluate((el) => el === document.activeElement), true);
+    assert.equal(await palette.locator('[aria-pressed="true"]').getAttribute("aria-label"), "Utaha");
 
     await page.goto(base + "/id/design/");
     await ready(page);

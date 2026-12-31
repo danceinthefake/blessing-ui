@@ -1,30 +1,38 @@
-/* one swatch per palette in its member's colour: upright, leaning on attention */
 .bless-palette {
-  display: inline-flex;
-  gap: var(--bless-space-1);
+  width: fit-content;
+  max-width: 100%;
+  color: var(--bless-color-text);
+}
+.bless-palette summary,
+.bless-palette__swatch {
+  cursor: pointer;
+  padding-inline: var(--bless-space-2);
+  line-height: var(--bless-target-min);
+}
+.bless-palette > div {
+  display: flex;
+  flex-wrap: wrap;
 }
 .bless-palette__swatch {
-  border-radius: var(--bless-radius-plate);
-  width: 20px;
-  height: 20px;
-  padding: 0;
-  border: 2px solid transparent;
+  font: inherit;
+  min-height: var(--bless-target-min);
+  color: inherit;
+  border: 0;
+  background: none;
+}
+.bless-palette__swatch::before {
+  display: inline-block;
+  content: "";
+  width: 1.25em;
+  line-height: 1.25;
+  margin-inline-end: var(--bless-space-1);
+  border-radius: 50%;
+  vertical-align: middle;
   background: var(--_c);
-  cursor: pointer;
-  transform: skewX(var(--bless-skew));
-  transition:
-    border-color var(--bless-duration-fast),
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
+  aspect-ratio: 1;
 }
-.bless-palette__swatch[aria-pressed="true"] {
-  border-color: var(--bless-color-text);
-}
-.bless-palette__swatch:hover {
-  transform: skewX(var(--bless-skew)) translateY(var(--bless-hover-lift));
-  border-color: var(--bless-color-text);
-}
-.bless-palette__swatch:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
+.bless-palette__swatch[aria-pressed="true"]::before {
+  content: "✓";
+  background: var(--bless-color-accent);
+  color: var(--bless-color-on-accent);
 }

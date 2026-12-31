@@ -39,7 +39,22 @@ function writeStableStyle() {
   mkdirSync(assets, { recursive: true });
   // The frozen shell starts with an older copy of the tokens. The live islands
   // need the same target sizes, field edges and motion settings as the library.
-  const shell = readFileSync(join(from, "docs.css"), "utf8");
+  let shell = readFileSync(join(from, "docs.css"), "utf8");
+  // Island styles already arrive in the page head. Remove frozen rules that
+  // still impose old button sizes, hidden labels and overlapping row edges.
+  for (const [name, next] of [
+    ["kv", "knob"],
+    ["palette", "palettes"],
+    ["perms", "picklist"],
+    ["receipt", "reasoning"],
+    ["seats", "watermark"],
+    ["swatches", "color"],
+  ]) {
+    const start = shell.indexOf(`.bless-${name}{`);
+    const end = shell.indexOf(`.bless-${next}{`, start);
+    if (start < 0 || end < 0) throw new Error(`Check the ${name} boundary in the docs stylesheet`);
+    shell = shell.slice(0, start) + shell.slice(end);
+  }
   const firstComponent = shell.indexOf(".bless-accordion{");
   if (!shell.startsWith(":root{--bless-color-text:") || firstComponent < 0) {
     throw new Error("Check the token boundary in the updated docs stylesheet");

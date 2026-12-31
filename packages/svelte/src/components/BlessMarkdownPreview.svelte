@@ -37,7 +37,7 @@
     extractMarkdownHeadings,
     splitMarkdownChapters,
   } from "@blessing-ui/core/helpers/markdown";
-  import { copyText } from "@blessing-ui/core/utils/copyText";
+  import { useCopy } from "../internal/copy.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessMarkdown from "./BlessMarkdown.svelte";
   import BlessReadingProgress from "./BlessReadingProgress.svelte";
@@ -111,24 +111,13 @@
   let article = $state<HTMLElement>();
   let photos = $state<BlessLightboxItem[]>([]);
   let index = $state(-1);
-  let feedback = $state<{ id: string; message: string }>();
+  const clipboard = useCopy(() => [source, idPrefix, variant]);
 
-  async function copyChapter(id: string) {
+  function copyChapter(id: string) {
     const url = new URL(window.location.href);
     url.hash = id;
-    try {
-      await copyText(url.href);
-      feedback = { id, message: text.copied };
-    } catch {
-      feedback = { id, message: text.copyFailed };
-    }
+    void clipboard.write(url.href, 2000, id);
   }
-
-  $effect(() => {
-    if (!feedback) return;
-    const timer = setTimeout(() => (feedback = undefined), 2000);
-    return () => clearTimeout(timer);
-  });
 </script>
 
 {#snippet editor()}
@@ -218,9 +207,12 @@
             <span>{intro ? text.intro : text.chapter(chapter.index + (hasIntro ? 0 : 1))}</span>
           </span>
           <button type="button" onclick={() => copyChapter(id)} aria-live="polite">
-            {feedback?.id === id ? feedback.message : text.copyLink}
+            {clipboard.key === id && clipboard.copied ? text.copied : text.copyLink}
           </button>
         </div>
+        {#if clipboard.key === id && clipboard.failed}
+          <span role="alert">{text.copyFailed}</span>
+        {/if}
         {@render manuscript(chapter.tokens, id + "--")}
       </article>
     {/each}

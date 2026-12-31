@@ -19,7 +19,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
-  import { blessPalettes, useTheme, type BlessPalette } from "../runes/useTheme.svelte";
+  import { blessPalettes, useTheme } from "../runes/useTheme.svelte";
   import "@blessing-ui/core/styles/components/BlessPaletteToggle.css";
 
   let {
@@ -42,24 +42,45 @@
   const themeCtrl = useTheme();
   const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
   const shown = $derived(showDefault ? blessPalettes : blessPalettes.slice(1));
+
+  let picker: HTMLDetailsElement;
+  let summary: HTMLElement;
+
+  function close() {
+    picker.open = false;
+    summary.focus();
+  }
+
+  function escape(event: KeyboardEvent) {
+    if (event.key !== "Escape" || !picker.open) return;
+    event.stopPropagation();
+    close();
+  }
 </script>
 
-<div
+<details
+  bind:this={picker}
   class={["bless-palette", className].filter(Boolean).join(" ")}
-  role="group"
-  aria-label={groupName}
   {...rest}
   {...expressionFrame()}
 >
-  {#each shown as p (p.name)}
-    <button
-      type="button"
-      class="bless-palette__swatch"
-      style={`--_c:${p.color}`}
-      aria-label={cap(p.name)}
-      title={cap(p.name)}
-      aria-pressed={themeCtrl.palette === p.name}
-      onclick={() => themeCtrl.setPalette(p.name as BlessPalette)}
-    ></button>
-  {/each}
-</div>
+  <summary bind:this={summary} onkeydown={escape}>{groupName} · {cap(themeCtrl.palette)}</summary>
+  <div role="group" aria-label={groupName}>
+    {#each shown as p (p.name)}
+      <button
+        type="button"
+        class="bless-palette__swatch"
+        style:--_c={p.color}
+        aria-label={cap(p.name)}
+        aria-pressed={themeCtrl.palette === p.name}
+        onkeydown={escape}
+        onclick={() => {
+          themeCtrl.setPalette(p.name);
+          close();
+        }}
+      >
+        {cap(p.name)}
+      </button>
+    {/each}
+  </div>
+</details>

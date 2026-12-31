@@ -31,7 +31,7 @@
 <script lang="ts">
   import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/form-expressions.css";
-  import { setContext, tick } from "svelte";
+  import { onDestroy, setContext, tick } from "svelte";
   import { SvelteMap } from "svelte/reactivity";
   import { formValues, issuesToErrors } from "@blessing-ui/core/helpers/schema";
   import { blessFormKey, type BlessFormContext } from "./form";
@@ -54,6 +54,10 @@
   let formEl = $state<HTMLFormElement | undefined>(undefined);
   let submitted = $state(false);
   let pending = $state(false);
+  let attempt = 0;
+  onDestroy(() => {
+    attempt++;
+  });
   const resets = new Set<() => void>();
   const errorMap = new SvelteMap<string, string>();
   const errors = $derived<Record<string, string>>(Object.fromEntries(errorMap));
@@ -85,6 +89,8 @@
   // The reset event fires before the fields change, so on the next task replay input/change on each
   // control and every binding reads what the reset left.
   function onReset() {
+    attempt++;
+    pending = false;
     submitted = false;
     errorMap.clear();
     for (const fn of resets) fn();
@@ -111,6 +117,8 @@
   }
 
   async function onSubmit(e: SubmitEvent) {
+    const mine = ++attempt;
+    pending = false;
     submitted = true;
     e.preventDefault();
     const f = e.currentTarget as HTMLFormElement;
@@ -118,6 +126,7 @@
       oninvalid?.(f);
       // Let the field attach its error before focus exposes the accessible description.
       await tick();
+      if (mine !== attempt) return;
       // a fieldset around an invalid control matches :invalid too, and comes first - skip it
       f.querySelector<HTMLElement>(":invalid:not(fieldset)")?.focus();
       return;
@@ -128,6 +137,7 @@
       pending = true;
       try {
         const r = await schema["~standard"].validate(value);
+        if (mine !== attempt) return;
         if (r.issues) {
           errorMap.clear();
           for (const [k, v] of Object.entries(issuesToErrors(r.issues))) {
@@ -136,13 +146,14 @@
           oninvalid?.(f);
           // wait for the fields to mark themselves, then focus the first one that has a message
           await tick();
+          if (mine !== attempt) return;
           f.querySelector<HTMLElement>("[aria-invalid='true']")?.focus();
           return;
         }
         errorMap.clear();
         value = r.value;
       } finally {
-        pending = false;
+        if (mine === attempt) pending = false;
       }
     }
     onsubmit?.(data, e, value);

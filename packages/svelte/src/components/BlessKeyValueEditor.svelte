@@ -28,6 +28,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
+  import "@blessing-ui/core/styles/check-target.css";
   import { tick } from "svelte";
   import { useFieldState } from "../runes/useFieldId.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -103,14 +104,16 @@
         .join(" ")}
     >
       {#if toggle}
-        <input
-          type="checkbox"
-          class="bless-kv__on"
-          checked={r.enabled !== false}
-          disabled={disabled || i === rows.length}
-          aria-label={`${text.enabled} ${i + 1}`}
-          onchange={(e) => edit(i, { enabled: (e.currentTarget as HTMLInputElement).checked })}
-        />
+        <label class="bless-check-target">
+          <input
+            type="checkbox"
+            class="bless-kv__on"
+            checked={r.enabled !== false}
+            disabled={disabled || i === rows.length}
+            aria-label={`${text.enabled} ${i + 1}`}
+            onchange={(e) => edit(i, { enabled: (e.currentTarget as HTMLInputElement).checked })}
+          />
+        </label>
       {/if}
       <input
         class="bless-kv__input bless-kv__key"

@@ -28,6 +28,7 @@
         restrictedHint: string;
         anyoneHint: (role: string) => string;
         copy: string;
+        copyFailed: string;
         copied: string;
       }
     >;
@@ -43,6 +44,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
+  import { useCopy } from "../internal/copy.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import "@blessing-ui/core/styles/components/BlessShareAccess.css";
@@ -82,6 +84,7 @@
     restrictedHint: "Only the people above can open it.",
     anyoneHint: (r: string) => `Anyone with the link: ${r.toLowerCase()}.`,
     copy: "Copy link",
+    copyFailed: "Copy failed. Try again.",
     copied: "Link copied",
     ...(pack() as object),
     ...labels,
@@ -89,7 +92,8 @@
 
   let email = $state("");
   let role = $state<BlessAccessRole>("view");
-  let said = $state("");
+  const clipboard = useCopy(() => link);
+  const said = $derived(clipboard.copied ? text.copied : "");
 
   const general = $derived(linkAccess === "restricted" ? "restricted" : "anyone");
 
@@ -112,10 +116,8 @@
     linkAccess = v === "restricted" ? "restricted" : "view";
   }
 
-  async function copy() {
-    if (!link) return;
-    await navigator.clipboard?.writeText(link).catch(() => {});
-    said = text.copied;
+  function copy() {
+    if (link) void clipboard.write(link);
   }
 </script>
 
@@ -203,5 +205,8 @@
       <button type="button" onclick={copy}>{text.copy}</button>
       <span role="status" class="bless-access__said">{said}</span>
     </div>
+    {#if clipboard.failed}
+      <span role="alert">{text.copyFailed}</span>
+    {/if}
   {/if}
 </div>

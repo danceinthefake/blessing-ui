@@ -7,6 +7,7 @@
   }
 
   export interface BlessPaletteViewerLabels {
+    copyFailed?: string;
     copy: (value: string) => string;
     copied: (value: string) => string;
     onWhite: string;
@@ -25,7 +26,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { contrastRatio } from "@blessing-ui/core/utils/contrast";
-  import { copyText } from "@blessing-ui/core/utils/copyText";
+  import { useCopy } from "../internal/copy.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessPaletteViewer.css";
@@ -43,6 +44,7 @@
 
   const pack = useLabelPack("BlessPaletteViewer");
   const text = $derived<BlessPaletteViewerLabels>({
+    copyFailed: "Copy failed. Try again.",
     copy: (v: string) => `Copy ${v}`,
     copied: (v: string) => `${v} copied`,
     onWhite: "on white",
@@ -56,21 +58,8 @@
   // the label on a swatch takes black or white, whichever reads better
   const ink = (v: string) => (ratio(v, "#000") >= ratio(v, "#fff") ? "#000" : "#fff");
 
-  let status = $state("");
-  let last = $state<string | undefined>(undefined);
-  let timer: ReturnType<typeof setTimeout> | undefined;
-
-  async function copy(v: string) {
-    await copyText(v);
-    last = v;
-    status = text.copied(v);
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      last = undefined;
-    }, 1500);
-  }
-
-  $effect(() => () => clearTimeout(timer));
+  const clipboard = useCopy(() => palettes);
+  const last = $derived(clipboard.copied ? clipboard.key : undefined);
 </script>
 
 <div
@@ -89,7 +78,7 @@
               class="bless-palettes__swatch"
               style={`background:${s.value};color:${ink(s.value)}`}
               aria-label={text.copy(`${p.name} ${s.label}, ${s.value}`)}
-              onclick={() => copy(s.value)}
+              onclick={() => clipboard.write(s.value, 1500, s.value)}
             >
               <span aria-hidden="true">{s.label}</span>
               <span class="bless-palettes__copied" aria-hidden="true">
@@ -110,5 +99,8 @@
       </ul>
     </section>
   {/each}
-  <span class="bless-sr" role="status">{status}</span>
+  {#if clipboard.failed}
+    <span role="alert">{text.copyFailed}</span>
+  {/if}
+  <span class="bless-sr" role="status">{last ? text.copied(last) : ""}</span>
 </div>

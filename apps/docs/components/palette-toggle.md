@@ -4,9 +4,9 @@ title: PaletteToggle
 
 # PaletteToggle
 
-<p class="bless-lead">Accent palette swatches</p>
+<p class="bless-lead">Choose the site accent</p>
 
-Swatches for choosing the accent palette the whole site wears: the palette picker on this site. See [Palettes](/guide/palettes) for what changes.
+Open the current palette to see each color beside its name. A check marks the saved choice as you move between options. Press Escape to close without changing it. See [Palettes](/guide/palettes) for what changes.
 
 <Demo title="Basic">
   <PaletteToggleBasic />

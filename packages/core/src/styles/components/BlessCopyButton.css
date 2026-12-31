@@ -1,4 +1,7 @@
 .bless-copy {
   position: relative;
   display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bless-space-1);
 }

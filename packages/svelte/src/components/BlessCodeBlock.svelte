@@ -15,6 +15,8 @@
   }
 
   export interface BlessCodeBlockLabels {
+    copyFailed?: string;
+    selectCode?: string;
     copy: string;
     copied: string;
     copiedLive: string;
@@ -48,10 +50,11 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
-  import { copyText } from "@blessing-ui/core/utils/copyText";
+  import { useCopy } from "../internal/copy.svelte";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/code-copy.css";
   import "@blessing-ui/core/styles/components/BlessCodeBlock.css";
 
   let {
@@ -79,6 +82,8 @@
 
   const pack = useLabelPack("BlessCodeBlock");
   const text = $derived<BlessCodeBlockLabels>({
+    copyFailed: "Copy failed. Select the code, then copy it on your device.",
+    selectCode: "Select code",
     copy: "Copy",
     copied: "Copied",
     copiedLive: "Copied to clipboard",
@@ -140,21 +145,19 @@
   }
 
   // --- copy ---
-  let copied = $state(false);
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  const clipboard = useCopy(() => [active, file.code, copy]);
+  const copied = $derived(clipboard.copied);
+  let manual = $state<HTMLTextAreaElement>();
 
   async function doCopy() {
+    if (manual) {
+      manual.focus();
+      manual.select();
+      return;
+    }
     const payload = file.code;
-    await copyText(payload);
-    oncopy?.(payload);
-    copied = true;
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      copied = false;
-    }, 2000);
+    if (await clipboard.write(payload)) oncopy?.(payload);
   }
-
-  $effect(() => () => clearTimeout(timer));
 </script>
 
 <figure
@@ -193,10 +196,16 @@
       {/if}
       {#if copy}
         <button type="button" class="bless-code__copy" onclick={doCopy}>
-          {copied ? text.copied : text.copy}
+          {clipboard.failed ? text.selectCode : copied ? text.copied : text.copy}
         </button>
       {/if}
     </figcaption>
+  {/if}
+  {#if copy && clipboard.failed}
+    <label>
+      <span role="alert">{text.copyFailed}</span>
+      <textarea bind:this={manual} readonly value={file.code}></textarea>
+    </label>
   {/if}
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div

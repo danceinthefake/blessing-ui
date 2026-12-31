@@ -53,3 +53,15 @@
   font-size: var(--bless-text-xs);
   color: var(--bless-color-text-muted);
 }
+
+/* Keep the system canvas on the box and paint only the state marks in its ink. */
+@media (forced-colors: active) {
+  .bless-checkbox__check {
+    forced-color-adjust: none;
+    --bless-color-on-accent: CanvasText;
+  }
+  .bless-checkbox__mixed, .bless-radio__dot::after, .bless-switch__thumb {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+  }
+}

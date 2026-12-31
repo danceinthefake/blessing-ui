@@ -71,6 +71,7 @@ export const labelsId: BlessLabelsFull = {
     responses: "Respons",
   },
   BlessApiKeyField: {
+    copyFailed: "Gagal menyalin. Coba lagi.",
     show: "Tampilkan kunci",
     hide: "Sembunyikan kunci",
     copy: "Salin",
@@ -124,6 +125,7 @@ export const labelsId: BlessLabelsFull = {
     updated: (d) => `Diperbarui ${d}`,
   },
   BlessArtifactPanel: {
+    copyFailed: "Gagal menyalin. Coba lagi.",
     panel: "Dokumen",
     version: (n, t) => `Versi ${n} dari ${t}`,
     older: "Versi lebih lama",
@@ -325,7 +327,17 @@ export const labelsId: BlessLabelsFull = {
   },
   BlessChordDiagram: { from: "Dari", to: (n) => `Ke ${n}` },
   BlessCoachmark: { dot: (t) => `Baru: ${t}`, ok: "Mengerti" },
-  BlessCodeBlock: copy,
+  BlessGherkin: {
+    copyFailed: "Gagal menyalin. Pilih kode, lalu salin di perangkat Anda.",
+    selectCode: "Pilih kode",
+    ...copy,
+    examples: "Contoh",
+  },
+  BlessCodeBlock: {
+    copyFailed: "Gagal menyalin. Pilih kode, lalu salin di perangkat Anda.",
+    selectCode: "Pilih kode",
+    ...copy,
+  },
   BlessColorSwatches: { label: "Warna" },
   BlessCommand: {
     recent: "Terakhir",
@@ -439,7 +451,7 @@ export const labelsId: BlessLabelsFull = {
     online: "online",
     unread: (n) => `${n} pesan belum dibaca`,
   },
-  BlessCopyButton: copy,
+  BlessCopyButton: { copyFailed: "Gagal menyalin. Coba lagi.", ...copy },
   BlessCountdownBanner: {
     startsIn: "Mulai dalam",
     live: "Siaran langsung",
@@ -480,6 +492,7 @@ export const labelsId: BlessLabelsFull = {
   },
   BlessCsvImport: {
     file: "Berkas CSV",
+    readFailed: "Berkas ini tidak dapat dibaca. Pilih kembali berkas CSV.",
     match: "Cocokkan kolom",
     skip: "Lewati",
     required: "wajib",
@@ -1033,6 +1046,7 @@ export const labelsId: BlessLabelsFull = {
     mark: (m, t) => `${m} jam ${t}`,
   },
   BlessMessageFeedback: {
+    copyFailed: "Gagal menyalin. Coba lagi.",
     good: "Jawaban bagus",
     bad: "Jawaban buruk",
     copy: "Salin",
@@ -1162,6 +1176,7 @@ export const labelsId: BlessLabelsFull = {
     quantity: (n) => `Jml ${n}`,
   },
   BlessPaletteViewer: {
+    copyFailed: "Gagal menyalin. Coba lagi.",
     copy: (v) => `Salin ${v}`,
     copied: (v) => `${v} tersalin`,
     onWhite: "di putih",
@@ -1571,6 +1586,7 @@ export const labelsId: BlessLabelsFull = {
   },
   BlessSelectionToolbar: { label: "Aksi teks" },
   BlessShareAccess: {
+    copyFailed: "Gagal menyalin. Coba lagi.",
     view: "Bisa melihat",
     comment: "Bisa berkomentar",
     edit: "Bisa mengedit",
@@ -1591,6 +1607,7 @@ export const labelsId: BlessLabelsFull = {
     copied: "Tautan disalin",
   },
   BlessShareBar: {
+    copyFailed: "Gagal menyalin. Coba lagi.",
     title: "Bagikan",
     share: "Bagikan…",
     copy: "Salin tautan",

@@ -3,6 +3,7 @@
   import type { Snippet } from "svelte";
 
   export interface BlessCopyButtonLabels {
+    copyFailed?: string;
     copy: string;
     copied: string;
     copiedLive: string;
@@ -24,9 +25,7 @@
 </script>
 
 <script lang="ts">
-  import { useExpressionFrame } from "../runes/useExpression.svelte";
-  import "@blessing-ui/core/styles/component-expressions.css";
-  import { copyText } from "@blessing-ui/core/utils/copyText";
+  import { useCopy } from "../internal/copy.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/components/BlessCopyButton.css";
@@ -46,10 +45,9 @@
     ...rest
   }: BlessCopyButtonProps = $props();
 
-  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
-
   const pack = useLabelPack("BlessCopyButton");
   const text = $derived<BlessCopyButtonLabels>({
+    copyFailed: "Copy failed. Try again.",
     copy: "Copy",
     copied: "Copied",
     copiedLive: "Copied to clipboard",
@@ -57,30 +55,26 @@
     ...labels,
   });
 
-  let copied = $state(false);
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  const clipboard = useCopy(() => value);
+  const copied = $derived(clipboard.copied);
 
   async function copy() {
-    await copyText(value);
-    oncopy?.(value);
-    copied = true;
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      copied = false;
-    }, timeout);
+    const payload = value;
+    if (await clipboard.write(payload, timeout)) oncopy?.(payload);
   }
-
-  $effect(() => () => clearTimeout(timer));
 </script>
 
-<span class={["bless-copy", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
-  <BlessButton {variant} {size} onclick={copy}>
+<span class={["bless-copy", className].filter(Boolean).join(" ")} {...rest}>
+  <BlessButton {expression} {expressionMotion} {variant} {size} onclick={copy}>
     {#if children}
       {@render children({ copied })}
     {:else}
       {copied ? text.copied : text.copy}
     {/if}
   </BlessButton>
+  {#if clipboard.failed}
+    <span role="alert">{text.copyFailed}</span>
+  {/if}
   <span class="bless-copy__live bless-sr" role="status" aria-live="polite">
     {copied ? text.copiedLive : ""}
   </span>

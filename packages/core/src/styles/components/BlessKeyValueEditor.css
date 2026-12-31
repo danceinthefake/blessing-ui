@@ -1,11 +1,11 @@
 .bless-kv {
-  --_cols: minmax(0, 1fr) minmax(0, 2fr) 32px;
+  --_cols: minmax(0, 1fr) minmax(0, 2fr) var(--bless-target-min);
   display: grid;
   font-family: var(--bless-font-sans);
   color: var(--bless-color-text);
 }
 .bless-kv--toggle {
-  --_cols: 28px minmax(0, 1fr) minmax(0, 2fr) 32px;
+  --_cols: var(--bless-target-min) minmax(0, 1fr) minmax(0, 2fr) var(--bless-target-min);
 }
 .bless-kv__head,
 .bless-kv__row {
@@ -21,12 +21,13 @@
   text-transform: var(--bless-label-case);
   color: var(--bless-color-text-muted);
 }
-/* fuse when grouped: one table of cells, each line drawn once */
-.bless-kv__row + .bless-kv__row {
-  margin-block-start: calc(-1 * var(--bless-border-width));
+/* Share cell edges without overlapping adjacent hit areas. */
+.bless-kv__row + .bless-kv__row .bless-kv__input {
+  border-block-start: 0;
 }
 .bless-kv__input {
   box-sizing: border-box;
+  min-block-size: var(--bless-target-min);
   inline-size: 100%;
   padding: var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);
@@ -36,8 +37,7 @@
   font-size: var(--bless-text-sm);
 }
 .bless-kv__input + .bless-kv__input {
-  margin-inline-start: calc(-1 * var(--bless-border-width));
-  inline-size: calc(100% + var(--bless-border-width));
+  border-inline-start: 0;
 }
 .bless-kv__input:focus-visible {
   position: relative;
@@ -52,17 +52,8 @@
   color: var(--bless-color-text-muted);
   text-decoration: line-through;
 }
-.bless-kv__on {
-  justify-self: center;
-  margin: 0;
-  accent-color: var(--bless-color-accent);
-}
 .bless-kv__remove {
-  display: grid;
-  place-items: center;
-  justify-self: center;
-  inline-size: 28px;
-  block-size: 28px;
+  align-self: stretch;
   padding: 0;
   border: 0;
   background: transparent;
@@ -72,8 +63,7 @@
 .bless-kv__remove:hover {
   color: var(--bless-color-danger-text);
 }
-.bless-kv__remove:focus-visible,
-.bless-kv__on:focus-visible {
+.bless-kv__remove:focus-visible {
   outline: 2px solid var(--bless-color-accent);
   outline-offset: 1px;
 }
