@@ -1,0 +1,119 @@
+/* The field stays in place as the index arrives and the result count changes. */
+html:has(.kit-search[open]) {
+  overflow: hidden;
+}
+.kit-search {
+  width: min(40rem, 100% - 16px);
+  max-width: none;
+  margin: min(10dvh, 80px) auto 0;
+  max-height: 85dvh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bless-radius);
+  box-shadow: var(--bless-shadow-md);
+  background: var(--bless-color-surface);
+  color: var(--bless-color-text);
+  line-height: 1.5;
+  overscroll-behavior: contain;
+}
+.kit-search::backdrop {
+  background: var(--vp-backdrop-bg-color);
+}
+.kit-search section {
+  display: flex;
+  flex-direction: column;
+  max-height: 85dvh;
+  padding: 12px;
+}
+.kit-search header {
+  display: flex;
+  gap: 8px;
+}
+.kit-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--bless-color-field-edge);
+  border-radius: var(--bless-radius-plate);
+  padding: 8px 12px;
+  font-size: 1rem;
+  color: inherit;
+  background: var(--bless-color-surface);
+}
+.kit-search input::placeholder {
+  color: var(--bless-color-text-muted);
+  opacity: 1;
+}
+.kit-search button {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 8px;
+  color: inherit;
+  font-weight: 600;
+}
+.kit-search :is(input, button):focus-visible {
+  outline: 2px solid var(--bless-color-text);
+  outline-offset: 2px;
+}
+.kit-search [role=status] {
+  margin: 12px 8px 4px;
+  font-size: .875rem;
+  color: var(--bless-color-text-muted);
+}
+.kit-hits {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 56dvh;
+}
+.kit-hits a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px;
+  border-radius: var(--bless-radius-plate);
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.kit-hits span {
+  min-width: 0;
+}
+.kit-hits small {
+  flex: none;
+  max-width: 40%;
+  text-align: end;
+  font-size: .875rem;
+  color: var(--bless-color-text-muted);
+}
+.kit-hits mark {
+  color: inherit;
+  font-weight: 700;
+  background: transparent;
+  text-decoration: underline var(--bless-color-accent) 2px;
+  text-underline-offset: .2em;
+}
+.kit-hits a[aria-selected=true] {
+  outline: 2px solid var(--bless-color-accent-text);
+  outline-offset: -2px;
+  background: var(--bless-color-bg);
+}
+.kit-search footer:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.kit-search button:disabled {
+  color: var(--bless-color-text-muted);
+  font-weight: 400;
+  cursor: default;
+}
+.kit-search button:enabled:hover, .kit-hits a:hover {
+  text-decoration: underline;
+}
+@media (forced-colors: active) {
+  .kit-hits a[aria-selected=true] {
+    outline-color: Highlight;
+  }
+}

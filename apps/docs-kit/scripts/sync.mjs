@@ -48,7 +48,8 @@ function writeStableStyle() {
   const modal = shell.indexOf(".bless-modal{", button);
   if (button < 0 || modal < 0) throw new Error("Check the Button boundary in the docs stylesheet");
   const buttonCss = readFileSync(resolve(kit, "../../packages/core/src/styles/components/BlessButton.css"), "utf8");
-  writeFileSync(join(assets, "docs.css"), [tokens, shell.slice(firstComponent, button), buttonCss, shell.slice(modal)].join("\n"));
+  const search = readFileSync(join(kit, "search.css"), "utf8");
+  writeFileSync(join(assets, "docs.css"), [tokens, shell.slice(firstComponent, button), buttonCss, shell.slice(modal), search].join("\n"));
   for (const name of readdirSync(from)) {
     if (!name.endsWith(".woff2")) continue;
     cpSync(join(from, name), join(assets, name));
