@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { checkReadingMark } from "./reading-mark.mjs";
 import { componentPages, contentPages, ready } from "./site.mjs";
 
 const metadata = JSON.parse(readFileSync("apps/docs/.vitepress/meta.json", "utf8"));
@@ -284,9 +285,12 @@ async function customize(page, id) {
   const action = lab.locator(".chapter button");
   const target = await action.boundingBox();
   assert.ok(target.height >= 44 && target.y + target.height < 640);
+  for (const size of ["md", "lg", "sm"]) {
+    await lab.locator("select").last().selectOption(size);
+    await checkReadingMark(page, action, lab.locator(".chapter [role=status]"));
+  }
   await action.press("Enter");
   await lab.locator("select").first().selectOption("solid");
-  await lab.locator("select").last().selectOption("sm");
   assert.equal(await action.innerText(), id ? "Urungkan" : "Undo");
   assert.ok((await action.boundingBox()).height >= 44);
   await lab.locator(".demo__toggle").tap();
