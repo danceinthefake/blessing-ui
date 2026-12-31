@@ -192,18 +192,6 @@
     grid-row: 1;
   }
 }
-.guide-docs .bless-palette {
-  flex-wrap: wrap;
-  gap: 0;
-}
-.guide-docs .bless-palette__swatch {
-  width: 44px;
-  height: 44px;
-  background-clip: content-box;
-  padding: 8px;
-  border-radius: 50%;
-}
-
 /* Keep the reset button on its own row while the Indonesian labels load. */
 @media (max-width: 360px) {
   .blocks-docs .component-index label {

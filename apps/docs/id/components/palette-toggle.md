@@ -4,7 +4,7 @@ title: PaletteToggle
 
 # PaletteToggle
 
-Coba palet warna lain pada halaman.
+Buka palet aktif untuk melihat setiap warna beserta namanya. Tanda centang menunjukkan pilihan tersimpan saat fokus berpindah. Tekan Escape untuk menutup tanpa mengubah palet.
 
 <Demo>
   <PaletteToggleBasic />
