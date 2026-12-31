@@ -28,6 +28,7 @@
   let calm = $state(false);
   let pending = $state.raw<AbortController>();
   let trigger: HTMLButtonElement;
+  let cancelButton = $state<HTMLButtonElement>();
   let message = $state("");
   const project: Starter = $derived({
     id,
@@ -96,7 +97,7 @@
       link.download = "reading-list.zip";
       setTimeout(() => URL.revokeObjectURL(link.href), 30000);
       link.click();
-      pending = undefined;
+      finish();
       message = id
         ? "Periksa unduhan untuk menemukan reading-list.zip."
         : "Check your downloads for reading-list.zip.";
@@ -108,7 +109,8 @@
   }
 
   function fail() {
-    invalidate();
+    pending?.abort();
+    finish();
     message = id
       ? "Proyek belum siap. Periksa koneksi lalu coba lagi."
       : "Couldn’t prepare the project. Check your connection and try again.";
@@ -118,15 +120,25 @@
     message = "";
     if (!pending) return;
     pending.abort();
-    pending = undefined;
+    finish();
     message = id
       ? "Unduhan belum dimulai. Periksa pengaturan lalu unduh lagi."
       : "No download started. Review your settings and download again.";
   }
 
   function cancel() {
-    invalidate();
+    if (!pending) return;
+    pending.abort();
+    pending = undefined;
+    message = id
+      ? "Unduhan dibatalkan. Pengaturan Anda tetap sama."
+      : "Download canceled. Your settings are unchanged.";
     trigger.focus();
+  }
+
+  function finish() {
+    pending = undefined;
+    if (cancelButton && document.activeElement === cancelButton) trigger.focus();
   }
 
   function toggle(value: boolean) {
@@ -165,6 +177,7 @@
       class="download"
       bind:this={trigger}
       aria-disabled={!!pending}
+      aria-busy={!!pending}
       onpointerdown={(event) => presses.begin(event, !!pending)}
       onclick={download}
       onkeydown={(event) => {
@@ -175,7 +188,9 @@
       {id ? "Unduh proyek ZIP" : "Download starter ZIP"}
     </button>
     {#if pending}
-      <button type="button" onclick={cancel}>{id ? "Batalkan" : "Cancel"}</button>
+      <button type="button" bind:this={cancelButton} onclick={cancel}>
+        {id ? "Batalkan" : "Cancel"}
+      </button>
     {/if}
     <button type="button" onclick={editSettings}>{id ? "Ubah pengaturan" : "Edit settings"}</button>
   </div>
