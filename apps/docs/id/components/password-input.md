@@ -19,6 +19,8 @@ Periksa kata sandi sebelum mengirim formulir.
 
 Coba tampilkan lalu sembunyikan teks yang diketik. Aktifkan `meter` untuk memberi petunjuk selama pengisian.
 
+Tambahkan `!` di akhir contoh untuk memenuhi keempat syarat. [PasswordMeter](./password-meter) di sini mengikuti bahasa pratinjau. Pada [0.17.0](../guide/translating#preview) indikator bawaan masih memakai bahasa Inggris.
+
 ```ts
 import { BlessPasswordInput } from "blessing-ui";
 ```

@@ -29,7 +29,7 @@ To cover the whole app, call it in the root layout, for example `src/routes/+lay
 
 ## Bahasa Indonesia
 
-The library ships one complete pack: `labelsId`, in Indonesian. It has every word of every component that has a `labels` prop.
+The library ships one complete pack: `labelsId`, in Indonesian. It translates built-in messages for components that read a label pack.
 
 ```ts
 import { labelsId, provideLabels } from "blessing-ui";
@@ -43,11 +43,11 @@ To write your own complete pack for another language, give it the type `BlessLab
 
 ## How it works
 
-A pack maps a component name to the `labels` object of that component. The API table of each component shows which words it has. A message with numbers or names is a function of them, so plurals can follow the rules of your language.
+A pack maps each component name to its built-in messages. See `BlessLabelsFull` for the keys and the component’s API table for local overrides. A message with numbers or names is a function of them, so plurals can follow the rules of your language.
 
 For each word, the component picks the first source that has it:
 
-1. The `labels` prop on that one component.
+1. An explicit prop on the component, such as `labels` or `ruleState`.
 2. The pack.
 3. The English default.
 
@@ -57,12 +57,17 @@ You can mix them. Use the pack for the whole app and a `labels` prop for one pla
 
 Pass a getter, and the words change when the state that it reads changes. The demo above passes `() => packs[lang]`, and `lang` is `$state`. Your i18n library can build the pack from its message files. The library does not load languages itself. Apart from `labelsId`, it ships no translations.
 
+## Preview and version 0.17.0 {#preview}
+
+Append `!` to the sample in the [Indonesian PasswordInput](/id/components/password-input). The meter changes from “Cukup” to “Kuat”. The nested meter in npm 0.17.0 still uses English. On a standalone [PasswordMeter](../components/password-meter), set `labels`, `rules` and `ruleState` directly.
+
+The preview extends the pack to cover the meter, omitted counts in [JsonViewer](../components/json-viewer) and the summary and fold button in [Diff](../components/diff). The examples run on 0.17.0, where some of this feedback remains in English.
+
 ## What a pack does not cover
 
-A pack covers components that have a `labels` prop. These words stay separate:
+Supply these values separately.
 
 - Props that name a single thing, such as `label`, `placeholder`, and `emptyText`. You pass them on each component.
-- `BlessPasswordMeter`, whose `labels` is a list of strength words in order.
 - Dates, numbers, and time zones. They use `Intl` with the `locale` prop, or the language of the browser.
 
 Direction is separate too. Set `dir` and `lang` on `<html>`, as the [right-to-left guide](/guide/rtl) shows.

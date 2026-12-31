@@ -30,6 +30,7 @@ export async function checkComponents(browser, base) {
       await saveDraft(page, id);
       await catalog(page, url, id);
       await readPassages(page, id);
+      await checkFeedback(page, url, id);
     } finally {
       await page.close();
     }
@@ -41,6 +42,78 @@ export async function checkComponents(browser, base) {
   } finally {
     await page.close();
   }
+}
+
+async function checkFeedback(page, url, id) {
+  const preview = page.locator(".demo__preview").first();
+  const visit = async (name) => {
+    await page.goto(url + name);
+    await ready(page);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name);
+  };
+  const checkTarget = async (control) => {
+    const box = await control.boundingBox();
+    assert.ok(box.width >= 44 && box.height >= 44);
+  };
+
+  for (const name of ["password-input", "password-meter"]) {
+    await visit(name);
+    const input = preview.locator("input");
+    const meter = preview.getByRole("meter");
+    assert.equal(
+      await meter.getAttribute("aria-label"),
+      id ? "Kekuatan kata sandi: Cukup" : "Password strength: Fair",
+    );
+    await input.press("End");
+    await input.press("!");
+    assert.equal(
+      await meter.getAttribute("aria-label"),
+      id ? "Kekuatan kata sandi: Kuat" : "Password strength: Strong",
+    );
+    assert.equal(await preview.locator("[aria-live]").innerText(), id ? "Kuat" : "Strong");
+    if (name === "password-input") {
+      const toggle = preview.getByRole("button", {
+        name: id ? "Tampilkan kata sandi" : "Show password",
+      });
+      await checkTarget(toggle);
+      await toggle.press("Space");
+      assert.equal(await input.getAttribute("type"), "text");
+      assert.equal(await input.inputValue(), "Megumi1!");
+    }
+  }
+
+  await visit("json-viewer");
+  const tree = preview.getByRole("tree");
+  const omitted = tree.getByText(id ? "… 2 item lainnya" : "… 2 more", { exact: true });
+  assert.ok(await omitted.isVisible());
+  const root = tree.locator("summary").first();
+  await root.press("ArrowLeft");
+  assert.ok(await omitted.isHidden());
+  await root.press("ArrowRight");
+  await root.press("End");
+  assert.match(await tree.locator(":focus").innerText(), /2: "square"/);
+
+  await visit("diff");
+  assert.equal(
+    await preview.locator(".bless-diff__sr").textContent(),
+    id ? "3 baris ditambahkan, 1 baris dihapus" : "3 lines added, 1 removed",
+  );
+  await preview.getByRole("switch").press("Space");
+  assert.deepEqual(
+    await preview.getByRole("columnheader").allTextContents(),
+    id ? ["Sebelum", "Sesudah"] : ["Before", "After"],
+  );
+  const fold = preview.getByRole("button", {
+    name: id ? "Tampilkan 13 baris yang tidak berubah" : "Show 13 unchanged lines",
+  });
+  await checkTarget(fold);
+  await fold.press("Enter");
+  assert.ok(await fold.isHidden());
+  assert.ok(
+    await preview
+      .getByRole("region", { name: "main.ts" })
+      .evaluate((el) => el === document.activeElement),
+  );
 }
 
 function checkEditions() {
@@ -191,6 +264,11 @@ async function beforeHydration(browser, base) {
         cards.flatMap((card) => card.dataset.exports.split(" ")),
       );
       assert.deepEqual(names.sort(), Object.keys(metadata).sort());
+      await page.goto(base + prefix + "/components/password-input");
+      assert.equal(
+        await page.getByRole("meter").getAttribute("aria-label"),
+        prefix ? "Kekuatan kata sandi: Cukup" : "Password strength: Fair",
+      );
     }
     await page.goto(base + "/components/alert");
     // AlertBasic has no CSS of its own. Its imported component needs styles on first paint.

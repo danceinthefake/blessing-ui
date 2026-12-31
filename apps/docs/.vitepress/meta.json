@@ -6997,22 +6997,25 @@
     "name": "labelA",
     "type": "string",
     "required": false,
-    "description": "",
-    "default": "\"Before\""
+    "description": ""
    },
    {
     "name": "labelB",
     "type": "string",
     "required": false,
-    "description": "",
-    "default": "\"After\""
+    "description": ""
    },
    {
     "name": "label",
     "type": "string",
     "required": false,
-    "description": "",
-    "default": "\"Changes\""
+    "description": ""
+   },
+   {
+    "name": "labels",
+    "type": "Partial<BlessLabelsFull[\"BlessDiff\"]>",
+    "required": false,
+    "description": ""
    },
    {
     "name": "class",
@@ -11510,7 +11513,7 @@
    },
    {
     "name": "labels",
-    "type": "Partial<{ root: string }>",
+    "type": "Partial<BlessLabelsFull[\"BlessJsonViewer\"]>",
     "required": false,
     "description": ""
    },
@@ -15605,15 +15608,13 @@
     "name": "rules",
     "type": "BlessPasswordRule[]",
     "required": false,
-    "description": "each passing rule adds one step; default: 8+ chars, lower+upper, digit, symbol",
-    "default": "DEFAULT_RULES"
+    "description": "each passing rule adds one step; default: 8+ chars, lower+upper, digit, symbol"
    },
    {
     "name": "labels",
     "type": "string[]",
     "required": false,
-    "description": "",
-    "default": "DEFAULT_LABELS"
+    "description": ""
    },
    {
     "name": "showRules",
@@ -15626,8 +15627,7 @@
     "name": "ruleState",
     "type": "[string, string]",
     "required": false,
-    "description": "read after each rule for screen readers: [met, not met]",
-    "default": "DEFAULT_RULE_STATE"
+    "description": "read after each rule for screen readers: [met, not met]"
    },
    {
     "name": "class",

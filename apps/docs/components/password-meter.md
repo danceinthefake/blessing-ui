@@ -23,6 +23,8 @@ Strength feedback for a password being made. [PasswordInput](./password-input) w
 
 ## Usage
 
+The meter counts matching rules. In the preview, the pack also supplies the default rules, strength levels and accessible name. Explicit values take precedence. See [what changes in 0.17.0](../guide/translating#preview).
+
 ```ts
 import { BlessPasswordMeter } from "blessing-ui";
 ```
