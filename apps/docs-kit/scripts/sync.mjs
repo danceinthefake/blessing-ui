@@ -1,3 +1,4 @@
+import { writeReadingList } from "./reading-list.mjs";
 import { writeExamples } from "./localize.mjs";
 import { cpSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
@@ -28,6 +29,7 @@ const pages = catalogEntries();
 mkdirSync(resolve(kit, "src/lib"), { recursive: true });
 writeFileSync(resolve(kit, "src/lib/catalog.json"), JSON.stringify(pages));
 writeBlockSources();
+writeReadingList(kit, stat);
 writeExamples();
 console.log("pages", pages.length);
 

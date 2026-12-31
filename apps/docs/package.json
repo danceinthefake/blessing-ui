@@ -25,6 +25,7 @@
     "@types/node": "^26.6.6",
     "@unovis/svelte": "^1.8.1",
     "blessing-ui": "workspace:*",
+    "fflate": "0.8.2",
     "marked": "^18.2.0",
     "svelte": "^5.60.2",
     "svelte-check": "^4.8.0",

@@ -1,0 +1,9 @@
+{
+  "list": "My reading list",
+  "heading": "One more page.",
+  "read": "Marked as read",
+  "unread": "Still to read",
+  "reset": "Reloading clears the mark.",
+  "mark": "Mark as read",
+  "undo": "Mark as unread"
+}
