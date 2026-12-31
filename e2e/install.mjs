@@ -191,7 +191,9 @@ async function checkCommands(page, id) {
   );
   assert.equal(
     await guide.locator(".blocks [role=status]:visible").innerText(),
-    id ? "Gagal menyalin. Pilih teks, lalu gunakan Salin di perangkat Anda." : "Copy blocked. Select the text, then use Copy on your device.",
+    id
+      ? "Gagal menyalin. Tekan “Pilih perintah”, lalu gunakan Salin di perangkat Anda."
+      : "Copy blocked. Choose “Select command”, then use Copy on your device.",
   );
   await page.evaluate(() => {
     navigator.clipboard.writeText = async (text) => {
