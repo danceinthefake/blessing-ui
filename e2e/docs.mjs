@@ -6,6 +6,7 @@ import { checkInstall } from "./install.mjs";
 import { checkComponents } from "./components.mjs";
 import { checkExpressions } from "./expressions.mjs";
 import { checkSections } from "./sections.mjs";
+import { checkSearch } from "./search.mjs";
 import { pageNoise, ready } from "./site.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4173";
@@ -17,6 +18,7 @@ try {
   await checkComponents(browser, base);
   await checkExpressions(browser, base);
   await checkSections(browser, base);
+  await checkSearch(browser, base);
   const page = await browser.newPage({
     viewport: { width: 1280, height: 900 },
     colorScheme: "dark",

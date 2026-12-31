@@ -262,7 +262,7 @@ function createSearch() {
   const pager = dialog.querySelector("footer");
   const [previous, next] = pager.children;
   const pageSize = 6;
-  let pages, query, matches, offset;
+  let index, query, matches, offset;
 
   previous.onclick = () => {
     showPage(offset - pageSize);
@@ -295,13 +295,15 @@ function createSearch() {
     retry.hidden = true;
     status.textContent = id ? "Memuat indeks pencarian…" : "Loading search index…";
     try {
-      const response = await fetch(id ? "/search-id.json" : "/search.json");
+      const response = await fetch(id ? "/search-id.json" : "/search.json", {
+        signal: AbortSignal.timeout(30000),
+      });
       if (!response.ok) throw new Error("Search unavailable");
       const entries = await response.json();
       if (!Array.isArray(entries) || !entries.length || !entries.every(validEntry)) {
         throw new Error("Invalid search index");
       }
-      pages = prepareSearch(entries, id);
+      index = prepareSearch(entries, id);
     } catch {
       status.textContent = id ? "Indeks pencarian gagal dimuat." : "Couldn’t load the search index.";
       retry.hidden = false;
@@ -312,13 +314,13 @@ function createSearch() {
 
   function validEntry(page) {
     return typeof page?.title === "string" && typeof page.text === "string" &&
-      typeof page.url === "string" && /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(page.url);
+      typeof page.url === "string" && /^\/[a-z0-9/-]*$/.test(page.url) && !page.url.includes("//");
   }
 
   function render() {
-    if (!pages) return;
+    if (!index) return;
     query = input.value.trim().toLowerCase();
-    matches = searchMatches(pages, query);
+    matches = query ? searchMatches(index.pages, query) : index.shortcuts;
     showPage(0);
   }
 
@@ -354,7 +356,7 @@ function createSearch() {
 function prepareSearch(entries, id) {
   const prefix = id ? "/id" : "";
   const titles = new Map(entries.map((page) => [page.url, page.title]));
-  return entries.map(({ url, title, text }) => {
+  const pages = entries.map(({ url, title, text }) => {
     const [, section, slug] = url.slice(prefix.length).split("/");
     return {
       url, title,
@@ -365,6 +367,11 @@ function prepareSearch(entries, id) {
       text: text.toLowerCase(),
     };
   });
+  const destinations = new Map(pages.map((page) => [page.url, page]));
+  const shortcuts = ["/guide/install", "/components", "/blocks", "/design"]
+    .map((path) => destinations.get(prefix + path))
+    .filter(Boolean);
+  return { pages, shortcuts };
 }
 
 function compactName(value) {
@@ -372,11 +379,6 @@ function compactName(value) {
 }
 
 function searchMatches(pages, query) {
-  if (!query) {
-    return ["/guide/install", "/components", "/blocks", "/design"]
-      .map((path) => pages.find((page) => page.url.endsWith(path)))
-      .filter(Boolean);
-  }
   // Preserve index order within each tier. Body matches include example source.
   const exact = [], prefix = [], titles = [], mentions = [];
   const name = compactName(query).replace(/^bless/, "");
