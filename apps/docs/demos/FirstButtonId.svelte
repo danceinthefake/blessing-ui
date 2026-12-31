@@ -6,6 +6,6 @@
 
 <strong>Bab 4, Kereta terakhir</strong>
 <p role="status">{read ? "Sudah dibaca" : "Belum dibaca"}</p>
-<BlessButton variant="outline" onclick={() => (read = !read)}>
+<BlessButton variant="outline" style="min-width: min(100%, 13.5em)" onclick={() => (read = !read)}>
   {read ? "Urungkan" : "Tandai sudah dibaca"}
 </BlessButton>

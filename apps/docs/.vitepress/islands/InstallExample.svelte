@@ -50,7 +50,7 @@
     line-height: 1.5;
   }
   .chapter :global(button) {
-    min-width: 12rem;
+    width: 12rem;
     min-height: 44px;
   }
   @media (max-width: 559px) {
@@ -75,7 +75,6 @@
     }
     .chapter :global(button) {
       width: 100%;
-      min-width: 0;
     }
   }
 </style>

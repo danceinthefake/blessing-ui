@@ -6,6 +6,6 @@
 
 <strong>Chapter 4, The last train</strong>
 <p role="status">{read ? "Read" : "Unread"}</p>
-<BlessButton variant="outline" onclick={() => (read = !read)}>
+<BlessButton variant="outline" style="min-width: min(100%, 10em)" onclick={() => (read = !read)}>
   {read ? "Undo" : "Mark as read"}
 </BlessButton>

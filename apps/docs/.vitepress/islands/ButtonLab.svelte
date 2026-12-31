@@ -18,7 +18,12 @@
       <p role="status">
         {#if id}{read ? "Sudah dibaca" : "Belum dibaca"}{:else}{read ? "Read" : "Unread"}{/if}
       </p>
-      <BlessButton {variant} {size} onclick={() => (read = !read)}>
+      <BlessButton
+        {variant}
+        {size}
+        style={id ? "min-width: min(100%, 13.5em)" : "min-width: min(100%, 10em)"}
+        onclick={() => (read = !read)}
+      >
         {#if id}{read ? "Urungkan" : "Tandai sudah dibaca"}{:else}{read
             ? "Undo"
             : "Mark as read"}{/if}

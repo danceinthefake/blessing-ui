@@ -13,6 +13,12 @@ Build the docs site and start a preview first: `pnpm docs:build && pnpm docs:pre
 
 `pnpm e2e` runs sweep, axe, motion, interact, and blocks on Chromium, Firefox, and WebKit. WebKit needs the system libraries of Playwright. CI runs these checks in separate jobs. The visual job does not fail the run.
 
+## Downloaded reading list
+
+Download a ZIP from **Customize → Build a Svelte app** on the Excerpt page. Extract it and run `pnpm install` and `pnpm dev` in the reading-list folder. From this repository, run `node e2e/reading-list.mjs http://localhost:5173` with the address printed by Vite. Repeat with **Sesuaikan → Buat aplikasi Svelte** in Indonesian.
+
+The check taps the same point twice at seven widths, including the widths where the longer label once pushed the action onto another row. The docs suite uses the same check for all three Button sizes.
+
 ## Page sweep
 
 Playwright Test opens each page in an isolated browser context. Each browser has two CI jobs. Each job runs half of the pages with two workers. The interaction and block checks run separately, once per supported browser.
