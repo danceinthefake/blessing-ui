@@ -18,7 +18,8 @@
 .code-guide .code-tools {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 0 8px;
   padding-inline: 16px 8px;
   font-size: 0.875rem;
   line-height: 1.5;
@@ -27,11 +28,20 @@
 .code-guide .code-tools [role="status"] {
   margin-inline-start: auto;
 }
+.code-guide .code-tools [data-manual] {
+  order: 1;
+  flex-basis: 100%;
+  padding: 0 8px 8px 0;
+}
 .code-guide .code-tools button {
+  white-space: nowrap;
   min-height: 44px;
   padding-inline: 12px;
   font-weight: 700;
   color: var(--ink);
+}
+.code-guide .code-tools [data-manual] + button {
+  margin-inline-start: auto;
 }
 .code-guide .code-tools button:hover {
   text-decoration: underline;

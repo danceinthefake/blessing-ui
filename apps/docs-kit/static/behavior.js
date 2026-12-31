@@ -127,26 +127,79 @@ function bindInstallGuide() {
   window.addEventListener("pageshow", selectCommand);
 }
 
-// Demo islands replace their server preview on mount. Delegate to keep copy working afterwards.
-const copyTimers = new WeakMap();
-document.addEventListener("click", async (event) => {
-  const button = event.target.closest?.(".code-tools button");
+// Demo islands replace their server preview on mount. Delegate to the live source.
+const copies = new WeakMap();
+// A press that started during a permission prompt must not trigger the next action.
+const blockedPresses = new WeakSet();
+document.addEventListener("pointerdown", (event) => {
+  const button = event.target.closest?.(".code-tools button, .block__tabs [data-copy]");
   if (!button) return;
-  const block = button.closest(".install-code");
-  const status = block.querySelector('[role="status"]');
-  const pre = block.querySelector("pre");
-  const id = document.documentElement.lang === "id";
-  clearTimeout(copyTimers.get(button));
-  try {
-    await navigator.clipboard.writeText(pre.textContent);
-    status.textContent = id ? "Disalin" : "Copied";
-    copyTimers.set(button, setTimeout(() => { status.textContent = ""; }, 2000));
-  } catch {
-    status.textContent = id ? "Salin secara manual" : "Copy manually";
-    // WebKit includes a trailing newline when selecting the whole pre.
-    window.getSelection().selectAllChildren(pre.querySelector("code") ?? pre);
-  }
+  if (button.ariaDisabled === "true") blockedPresses.add(button);
+  else blockedPresses.delete(button);
 });
+document.addEventListener("keydown", (event) => {
+  if (event.key !== " " && event.key !== "Enter") return;
+  const button = event.target.closest?.(".code-tools button, .block__tabs [data-copy]");
+  if (button && (event.repeat || button.ariaDisabled === "true")) event.preventDefault();
+});
+document.addEventListener("click", (event) => {
+  const button = event.target.closest?.(".code-tools button");
+  if (!button || (event.detail && blockedPresses.has(button))) return;
+  const block = button.closest(".install-code");
+  const source = block.querySelector("pre code") ?? block.querySelector("pre");
+  const status = block.querySelector('[role="status"]');
+  const id = document.documentElement.lang === "id";
+  const command = block.classList.contains("language-sh");
+  const label = command ? (id ? "Pilih perintah" : "Select command") : (id ? "Pilih kode" : "Select code");
+  copySource(button, source.textContent, status, label, () => {
+    // Selecting the whole pre adds a trailing newline in WebKit.
+    window.getSelection()?.selectAllChildren(source);
+  });
+});
+
+async function copySource(button, text, status, label, select) {
+  const previous = copies.get(button);
+  if (previous?.pending) return;
+  if (previous?.manual) return select();
+
+  resetCopy(button);
+  const id = document.documentElement.lang === "id";
+  const request = { pending: true, action: button.textContent, name: button.ariaLabel, status };
+  copies.set(button, request);
+  button.ariaDisabled = "true";
+  status.textContent = id ? "Menyalin…" : "Copying…";
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    request.manual = true;
+  }
+  if (copies.get(button) !== request || !button.isConnected) return;
+  request.pending = false;
+  button.removeAttribute("aria-disabled");
+  if (request.manual) {
+    button.textContent = label;
+    button.ariaLabel = label;
+    status.dataset.manual = "";
+    status.textContent = id
+      ? "Gagal menyalin. Pilih teks, lalu gunakan Salin di perangkat Anda."
+      : "Copy blocked. Select the text, then use Copy on your device.";
+    return;
+  }
+  status.textContent = id ? "Disalin" : "Copied";
+  request.timer = setTimeout(() => resetCopy(button), 2000);
+}
+
+function resetCopy(button) {
+  const request = copies.get(button);
+  if (!request) return;
+  copies.delete(button);
+  clearTimeout(request.timer);
+  button.removeAttribute("aria-disabled");
+  button.textContent = request.action;
+  button.ariaLabel = request.name;
+  delete request.status.dataset.manual;
+  request.status.textContent = "";
+}
 
 function fillUpdated() {
   const format = new Intl.DateTimeFormat(undefined, { dateStyle: "short", timeStyle: "short" });
