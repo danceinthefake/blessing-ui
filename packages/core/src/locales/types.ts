@@ -207,7 +207,7 @@ export type BlessLabelsFull = {
       | undefined
     >
   >;
-  BlessArtifactPanel: Required<
+  BlessArtifactPanel: { copyFailed?: string } & Required<
     NonNullable<
       | Partial<{
           panel: string;
@@ -2195,7 +2195,7 @@ export type BlessLabelsFull = {
     >
   >;
   BlessSelectionToolbar: Required<NonNullable<Partial<{ label: string }> | undefined>>;
-  BlessShareAccess: Required<
+  BlessShareAccess: { copyFailed?: string } & Required<
     NonNullable<
       | Partial<
           Record<BlessAccessRole | "owner", string> & {

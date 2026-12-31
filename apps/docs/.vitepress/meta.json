@@ -20429,7 +20429,7 @@
    },
    {
     "name": "labels",
-    "type": "Partial< Record<BlessAccessRole | \"owner\", string> & { email: string; newRole: string; invite: string; people: string; remove: string; roleFor: (name: string) => string; removeFor: (name: string) => string; general: string; restricted: string; anyone: string; restrictedHint: string; anyoneHint: (role: string) => string; copy: string; copied: string; } >",
+    "type": "Partial< Record<BlessAccessRole | \"owner\", string> & { email: string; newRole: string; invite: string; people: string; remove: string; roleFor: (name: string) => string; removeFor: (name: string) => string; general: string; restricted: string; anyone: string; restrictedHint: string; anyoneHint: (role: string) => string; copy: string; copyFailed: string; copied: string; } >",
     "required": false,
     "description": ""
    },

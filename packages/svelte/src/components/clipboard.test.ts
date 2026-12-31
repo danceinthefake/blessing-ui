@@ -1,6 +1,8 @@
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
 import { afterEach, expect, it, vi } from "vitest";
 import BlessApiKeyField from "./BlessApiKeyField.svelte";
+import BlessArtifactPanel from "./BlessArtifactPanel.svelte";
+import BlessShareAccess from "./BlessShareAccess.svelte";
 import BlessCopyButton from "./BlessCopyButton.svelte";
 import BlessCodeBlock from "./BlessCodeBlock.svelte";
 
@@ -76,4 +78,31 @@ it("ignores a delayed write after switching away and back", async () => {
   release();
   await waitFor(() => expect(getByRole("button").textContent?.trim()).toBe("Copy"));
   expect(oncopy).not.toHaveBeenCalled();
+});
+
+it("reports a rejected document copy and clears it on a version change", async () => {
+  clipboard();
+  const { getByRole, queryByRole } = render(BlessArtifactPanel, {
+    title: "Draft",
+    versions: ["first", "second"],
+  });
+  await fireEvent.click(getByRole("button", { name: "Copy" }));
+  expect(getByRole("alert").textContent).toContain("Try again");
+  expect(getByRole("status").textContent).toBe("");
+  await fireEvent.click(getByRole("button", { name: "Older version" }));
+  expect(queryByRole("alert")).toBeNull();
+});
+
+it("reports a rejected link copy without disclosing the private URL", async () => {
+  const { fallback } = clipboard();
+  const link = "https://example.test/private";
+  const { getByRole, queryByRole, container } = render(BlessShareAccess, { link });
+  const trigger = getByRole("button", { name: "Copy link" });
+  await fireEvent.click(trigger);
+  expect(getByRole("alert").textContent).toContain("Try again");
+  expect(container.textContent).not.toContain(link);
+  fallback.mockReturnValue(true);
+  await fireEvent.click(trigger);
+  expect(queryByRole("alert")).toBeNull();
+  expect(getByRole("status").textContent).toContain("Link copied");
 });

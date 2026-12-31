@@ -125,6 +125,7 @@ export const labelsId: BlessLabelsFull = {
     updated: (d) => `Diperbarui ${d}`,
   },
   BlessArtifactPanel: {
+    copyFailed: "Gagal menyalin. Coba lagi.",
     panel: "Dokumen",
     version: (n, t) => `Versi ${n} dari ${t}`,
     older: "Versi lebih lama",
@@ -1585,6 +1586,7 @@ export const labelsId: BlessLabelsFull = {
   },
   BlessSelectionToolbar: { label: "Aksi teks" },
   BlessShareAccess: {
+    copyFailed: "Gagal menyalin. Coba lagi.",
     view: "Bisa melihat",
     comment: "Bisa berkomentar",
     edit: "Bisa mengedit",

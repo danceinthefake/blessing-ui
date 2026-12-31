@@ -6,6 +6,7 @@
     older: string;
     newer: string;
     copy: string;
+    copyFailed?: string;
     copied: string;
     download: string;
     close: string;
@@ -34,6 +35,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
+  import { useCopy } from "../internal/copy.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessCodeBlock from "./BlessCodeBlock.svelte";
   import "@blessing-ui/core/styles/components/BlessArtifactPanel.css";
@@ -63,6 +65,7 @@
     older: "Older version",
     newer: "Newer version",
     copy: "Copy",
+    copyFailed: "Copy failed. Try again.",
     copied: "Copied",
     download: "Download",
     close: "Close the panel",
@@ -73,13 +76,8 @@
 
   const at = $derived(Math.min(versions.length - 1, Math.max(0, version ?? versions.length - 1)));
   const body = $derived(versions[at] ?? "");
-  let said = $state("");
-
-  async function copy() {
-    await navigator.clipboard?.writeText(body).catch(() => {});
-    said = text.copied;
-    setTimeout(() => (said = ""), 2000);
-  }
+  const clipboard = useCopy(() => [at, body]);
+  const said = $derived(clipboard.copied ? text.copied : "");
 
   function download() {
     const url = URL.createObjectURL(new Blob([body], { type: "text/plain;charset=utf-8" }));
@@ -132,10 +130,13 @@
       <span class="bless-artifact__writing">{text.writing}</span>
     {/if}
     <span class="bless-artifact__actions">
-      <button type="button" onclick={copy}>{said || text.copy}</button>
+      <button type="button" onclick={() => clipboard.write(body)}>{said || text.copy}</button>
       <button type="button" disabled={writing} onclick={download}>{text.download}</button>
     </span>
     <span class="bless-sr" role="status">{said}</span>
+    {#if clipboard.failed}
+      <span role="alert">{text.copyFailed}</span>
+    {/if}
   </div>
   <div class="bless-artifact__body" aria-busy={writing || undefined}>
     {#if lang}
