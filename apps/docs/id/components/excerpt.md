@@ -16,6 +16,8 @@ Langsung buka **Mode baca**. Setelah ditutup, ringkasan tetap pendek dan `open` 
 
 <ExcerptLab passage="handover" />
 
+Pilih **Sesuaikan** dan nonaktifkan **Mode baca**. Perluas catatan di halaman, lalu pilih **Lihat kode** untuk melihat cara menampilkan teks lengkap sejak awal. Gunakan **Salin tautan** untuk kembali ke versi ini.
+
 ## Penggunaan {#usage}
 
 Gunakan `maxHeight` untuk membatasi tinggi ringkasan. Secara bawaan, tombol muncul jika teks terlalu panjang. Kedua contoh memakai `alwaysControls` agar tombol langsung terlihat. Gunakan `reader={false}` jika pembaca cukup memperluas teks di halaman.

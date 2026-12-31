@@ -83,7 +83,7 @@
   }
 </script>
 
-<div class="excerpt-lab demo" data-local-state>
+<div class="excerpt-lab demo">
   <div
     class="demo__preview demo__preview--padded vp-raw"
     id={anchor}
@@ -220,13 +220,19 @@
     justify-content: space-between;
   }
   .options {
+    container-type: inline-size;
     padding: 12px 16px;
     line-height: 1.5;
   }
   .fields {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+  }
+  @container (min-width: 25rem) {
+    .fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   label {
     display: grid;
@@ -297,7 +303,7 @@
     color: var(--ink);
     background: var(--bless-color-bg);
   }
-  .share :global([data-manual]) ~ input {
+  .share :global([data-manual] ~ input) {
     display: block;
   }
   .reduced {
@@ -316,8 +322,11 @@
   button:hover {
     text-decoration: underline;
   }
-  :is(input, button, .demo__preview):focus-visible {
+  :is(input, select, button, .demo__preview):focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 2px;
+  }
+  .demo__preview:focus-visible {
+    outline-offset: -3px;
   }
 </style>

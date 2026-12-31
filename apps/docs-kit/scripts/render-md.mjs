@@ -317,7 +317,7 @@ function pageProps(name, attrs, lang) {
 // content once at build time so the preview never evaluates a code sample.
 function excerptContent(source) {
   const card = parse(source, { modern: true }).fragment.nodes.find((node) => node.name === "BlessExcerpt");
-  const value = (name) => card.attributes.find((attr) => attr.name === name)?.value[0];
+  const value = (name) => card.attributes.find((attr) => attr.name === name)?.value;
   const properties = value("labels")?.expression.properties ?? [];
   const labels = Object.fromEntries(properties.map(({ key, value }) => [key.name, value.value]));
   const paragraphs = card.fragment.nodes.filter((node) => node.type !== "Text").map((node) => {
@@ -325,7 +325,7 @@ function excerptContent(source) {
     if (node.name !== "p" || more || text.type !== "Text") throw new Error("Expected a plain Excerpt paragraph");
     return text.data.trim().replace(/\s+/g, " ");
   });
-  return { title: value("title").data, subtitle: value("subtitle").data, labels, paragraphs };
+  return { title: value("title")[0].data, subtitle: value("subtitle")[0].data, labels, paragraphs };
 }
 
 function examplePath(dir, spec) {
