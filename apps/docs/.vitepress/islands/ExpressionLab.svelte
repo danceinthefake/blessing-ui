@@ -163,7 +163,7 @@
     font: 1.5rem/1.25 var(--bless-font-serif);
   }
   .chapter :global(button) {
-    min-width: 12rem;
+    min-width: 13.5rem;
   }
   .result {
     justify-content: inherit;
