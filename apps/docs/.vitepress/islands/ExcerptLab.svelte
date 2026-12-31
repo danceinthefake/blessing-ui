@@ -36,6 +36,22 @@
   let expressionMotion = $state<boolean | undefined>();
   let reader = $state(true);
 
+  const code = $derived.by(() => {
+    const options = [`maxHeight="${height}"`];
+    if (!reader) options.push("reader={false}");
+    if (expression) options.push(`expression="${expression}"`);
+    if (expressionMotion !== undefined) options.push(`expressionMotion={${expressionMotion}}`);
+    return source
+      .replace("$state(false)", `$state(${open})`)
+      .replace('maxHeight="8rem"', options.join("\n  "));
+  });
+
+  $effect(() => {
+    // An old clipboard response belongs to the previous example, even after undo.
+    void code;
+    preview.dispatchEvent(new Event("examplechange", { bubbles: true }));
+  });
+
   function reset() {
     height = "8rem";
     expression = undefined;
@@ -69,7 +85,7 @@
       {expressionMotion}
       bind:open
     >
-      {#each paragraphs as paragraph}
+      {#each paragraphs as paragraph (paragraph)}
         <p>{paragraph}</p>
       {/each}
     </BlessExcerpt>
@@ -109,7 +125,7 @@
         Expression
         <select bind:value={expression}>
           <option value={undefined}>{id ? "Ikuti halaman" : "Follow page"}</option>
-          {#each blessExpressions as name}
+          {#each blessExpressions as name (name)}
             <option value={name}>{name[0].toUpperCase() + name.slice(1)}</option>
           {/each}
         </select>
@@ -125,7 +141,7 @@
       <label>
         {id ? "Tinggi ringkasan" : "Preview height"}
         <select bind:value={height}>
-          {#each heights as size}<option>{size}</option>{/each}
+          {#each heights as size (size)}<option>{size}</option>{/each}
         </select>
       </label>
       <label class="reader">
@@ -158,7 +174,7 @@
         <span>Svelte</span><span role="status"></span>
         <button aria-label={id ? "Salin kode" : "Copy code"}>{id ? "Salin" : "Copy"}</button>
       </div>
-      <pre><code>{source}</code></pre>
+      <pre><code>{code}</code></pre>
     </div>
   </div>
 </div>

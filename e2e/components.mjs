@@ -410,7 +410,10 @@ async function readPassages(page, id) {
     `apps/docs/demos/ExcerptChapter${id ? "Id" : ""}.svelte`,
     "utf8",
   );
-  assert.equal(await page.evaluate(() => window.copied), source.trimEnd());
+  assert.equal(
+    await page.evaluate(() => window.copied),
+    source.trimEnd().replace("$state(false)", "$state(true)"),
+  );
   await page.locator(".guide-links a").last().press("Enter");
   assert.equal(await page.evaluate(() => document.activeElement.id), "api");
   await page.locator('.component-guide a[href="#example"]').press("Enter");

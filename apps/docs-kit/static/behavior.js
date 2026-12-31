@@ -136,6 +136,7 @@ function bindInstallGuide() {
 document.addEventListener("change", (event) => {
   if (event.target.matches(".button-lab select")) resetExample(event.target.closest(".button-lab"));
 });
+document.addEventListener("examplechange", (event) => resetExample(event.target.closest(".demo")));
 window.addEventListener("pagehide", () => resetExample(document));
 
 function resetExample(example) {
