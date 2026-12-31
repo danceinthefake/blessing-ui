@@ -20,6 +20,9 @@ html:has(.kit-search[open]) {
   background: var(--vp-backdrop-bg-color);
 }
 .kit-search section {
+  display: flex;
+  flex-direction: column;
+  max-height: 85dvh;
   padding: 12px;
 }
 .kit-search header {
@@ -73,7 +76,13 @@ html:has(.kit-search[open]) {
   color: inherit;
   overflow-wrap: anywhere;
 }
+.kit-hits span {
+  min-width: 0;
+}
 .kit-hits small {
+  flex: none;
+  max-width: 40%;
+  text-align: end;
   font-size: .875rem;
   color: var(--bless-color-text-muted);
 }
@@ -85,6 +94,8 @@ html:has(.kit-search[open]) {
   text-underline-offset: .2em;
 }
 .kit-hits a[aria-selected=true] {
+  outline: 2px solid var(--bless-color-accent-text);
+  outline-offset: -2px;
   background: var(--bless-color-bg);
 }
 .kit-search footer:not([hidden]) {
@@ -100,4 +111,9 @@ html:has(.kit-search[open]) {
 }
 .kit-search button:enabled:hover, .kit-hits a:hover {
   text-decoration: underline;
+}
+@media (forced-colors: active) {
+  .kit-hits a[aria-selected=true] {
+    outline-color: Highlight;
+  }
 }

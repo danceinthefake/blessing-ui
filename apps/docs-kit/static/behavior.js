@@ -242,12 +242,13 @@ function createSearch() {
   dialog.setAttribute("aria-label", label);
   dialog.innerHTML = `<section>
     <header>
-      <input autofocus autocomplete="off" spellcheck="false" aria-label="${label}" placeholder="${label}">
+      <input autofocus autocomplete="off" spellcheck="false" aria-label="${label}" placeholder="${label}"
+        role="combobox" aria-autocomplete="list" aria-controls="kit-results" aria-expanded="false">
       <button type="button">${id ? "Tutup" : "Close"}</button>
     </header>
     <p role="status"></p>
     <button type="button" hidden>${id ? "Coba lagi" : "Retry"}</button>
-    <div class="kit-hits"></div>
+    <div class="kit-hits" id="kit-results" role="listbox" aria-label="${id ? "Hasil pencarian" : "Search results"}" hidden></div>
     <footer hidden>
       <button type="button">${id ? "Sebelumnya" : "Previous"}</button>
       <button type="button">${id ? "Berikutnya" : "Next"}</button>
@@ -277,7 +278,11 @@ function createSearch() {
     if (event.target === dialog) dialog.close();
   });
   input.addEventListener("input", render);
-  input.addEventListener("keydown", (event) => onSearchKey(event, hits));
+  dialog.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    if (event.key === "Tab") wrapSearchFocus(event, dialog);
+    if (event.target === input) onSearchKey(event, hits);
+  });
   retry.onclick = () => {
     input.focus();
     loadIndex();
@@ -320,13 +325,16 @@ function createSearch() {
   function showPage(start) {
     offset = start;
     const end = Math.min(offset + pageSize, matches.length);
-    hits.replaceChildren(...matches.slice(offset, end).map((page) => searchLink(page, query)));
-    hits.scrollTop = 0;
-    markSearchHit(hits, 0);
+    hits.replaceChildren(...matches.slice(offset, end).map((page, i) => searchLink(page, query, i)));
+    hits.hidden = matches.length === 0;
+    input.setAttribute("aria-expanded", String(!hits.hidden));
+    if (hits.hidden) input.removeAttribute("aria-activedescendant");
+    else input.setAttribute("aria-activedescendant", hits.firstElementChild.id);
     previous.disabled = offset === 0;
     next.disabled = end === matches.length;
     pager.hidden = matches.length <= pageSize;
     status.textContent = resultSummary(end);
+    hits.scrollTop = 0;
   }
 
   function resultSummary(end) {
@@ -381,9 +389,13 @@ function searchMatches(pages, query) {
   return exact.concat(prefix, titles, mentions);
 }
 
-function searchLink(page, query) {
+function searchLink(page, query, index) {
   const link = document.createElement("a");
   link.href = page.url;
+  link.id = "kit-result-" + index;
+  link.tabIndex = -1;
+  link.setAttribute("role", "option");
+  link.setAttribute("aria-selected", String(index === 0));
   const title = document.createElement("span");
   const at = query ? page.name.indexOf(query) : -1;
   if (at < 0) title.textContent = page.title;
@@ -402,35 +414,32 @@ function searchLink(page, query) {
   return link;
 }
 
-function onSearchKey(event, hits) {
-  const links = [...hits.querySelectorAll("a")];
-  if (!links.length) return;
-  const current = links.findIndex((link) => link.getAttribute("aria-selected") === "true");
-  if (event.key === "ArrowDown") {
-    event.preventDefault();
-    markSearchHit(hits, current + 1);
-    return;
-  }
-  if (event.key === "ArrowUp") {
-    event.preventDefault();
-    markSearchHit(hits, current < 0 ? links.length - 1 : current - 1);
-    return;
-  }
-  if (event.key !== "Enter") return;
-  const link = links[current < 0 ? 0 : current];
-  if (!link) return;
+function wrapSearchFocus(event, dialog) {
+  // Options use the input's active descendant. Tab visits the remaining actions.
+  const controls = dialog.querySelectorAll("input, button:enabled:not([hidden], [hidden] *)");
+  const first = controls[0];
+  const last = controls[controls.length - 1];
+  if (event.shiftKey ? event.target !== first : event.target !== last) return;
   event.preventDefault();
-  location.href = link.href;
+  (event.shiftKey ? last : first).focus();
 }
 
-function markSearchHit(hits, index) {
-  const links = [...hits.querySelectorAll("a")];
-  if (!links.length) return;
-  const next = (index + links.length) % links.length;
-  for (let i = 0; i < links.length; i++) {
-    const on = i === next;
-    links[i].setAttribute("aria-selected", on ? "true" : "false");
+function onSearchKey(event, hits) {
+  if (!["ArrowDown", "ArrowUp", "Enter"].includes(event.key)) return;
+  const current = hits.querySelector('[aria-selected="true"]');
+  if (!current) return;
+  event.preventDefault();
+  if (event.key === "Enter") {
+    current.click();
+    return;
   }
+  const next = event.key === "ArrowDown"
+    ? current.nextElementSibling ?? hits.firstElementChild
+    : current.previousElementSibling ?? hits.lastElementChild;
+  current.setAttribute("aria-selected", "false");
+  next.setAttribute("aria-selected", "true");
+  event.target.setAttribute("aria-activedescendant", next.id);
+  next.scrollIntoView({ block: "nearest", behavior: "instant" });
 }
 
 // Keep the last good file visible while a selection loads. A failed load can be retried.
