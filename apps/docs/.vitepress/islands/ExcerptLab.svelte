@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from "svelte";
+  import { exampleURL, heights, readExample, type Passage } from "./excerpt";
   import {
     BlessExcerpt,
     blessExpressions,
@@ -16,7 +18,7 @@
     paragraphs,
   }: {
     lang: string;
-    passage: "chapter" | "handover";
+    passage: Passage;
     source: string;
     title: string;
     subtitle: string;
@@ -26,12 +28,12 @@
 
   const id = $derived(lang === "id");
   const anchor = $derived("excerpt-" + passage);
-  const heights = ["7rem", "8rem", "9rem", "11rem"];
+  let address = $state("");
   let open = $state(false);
   let customizing = $state(false);
   let expanded = $state(false);
   let preview: HTMLElement;
-  let height = $state("8rem");
+  let height = $state<(typeof heights)[number]>("8rem");
   let expression = $state<BlessExpression | undefined>();
   let expressionMotion = $state<boolean | undefined>();
   let reader = $state(true);
@@ -46,10 +48,26 @@
       .replace('maxHeight="8rem"', options.join("\n  "));
   });
 
+  const example = $derived({ passage, open, height, reader, expression, expressionMotion });
+
+  onMount(() => {
+    const page = new URL(location.href);
+    const saved = readExample(page, passage);
+    if (saved) {
+      ({ open, height, reader, expression, expressionMotion } = saved);
+    }
+    address = exampleURL(page, example, true).href;
+  });
+
   $effect(() => {
+    if (!address) return;
+    const page = new URL(location.href);
+    const link = exampleURL(page, example, true).href;
+    if (link === address) return;
+    address = link;
     // An old clipboard response belongs to the previous example, even after undo.
-    void code;
     preview.dispatchEvent(new Event("examplechange", { bubbles: true }));
+    history.replaceState(history.state, "", exampleURL(page, example));
   });
 
   function reset() {
@@ -167,6 +185,21 @@
       <button type="button" onclick={showPassage}>{id ? "Lihat teks" : "View passage"}</button>
       <button type="button" onclick={reset}>{id ? "Atur ulang" : "Reset settings"}</button>
     </div>
+    <div class="share">
+      <span>
+        {id ? "Tautan memakai warna pilihan pembaca." : "Links use the reader’s own colors."}
+      </span>
+      <div class="code-tools">
+        <span role="status"></span>
+        <button type="button" data-example-link>{id ? "Salin tautan" : "Copy link"}</button>
+        <input
+          readonly
+          type="text"
+          aria-label={id ? "Tautan contoh" : "Example link"}
+          value={address}
+        />
+      </div>
+    </div>
   </div>
   <div id={anchor + "-code"} class="demo__code" hidden={!expanded}>
     <div class="language-svelte install-code">
@@ -225,7 +258,7 @@
     align-self: end;
     cursor: pointer;
   }
-  input {
+  .reader input {
     appearance: auto;
     width: 20px;
     height: 20px;
@@ -234,9 +267,38 @@
     flex-wrap: wrap;
     justify-content: space-between;
   }
-  .options [role="status"] {
+  .options > [role="status"] {
     margin-top: 12px;
     font-size: 0.875rem;
+  }
+  .share {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    font-size: 0.875rem;
+  }
+  .share .code-tools {
+    padding: 0;
+    min-width: 0;
+  }
+  .share button {
+    padding: 0;
+  }
+  .share input {
+    display: none;
+    order: 2;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid var(--bless-color-field-edge);
+    color: var(--ink);
+    background: var(--bless-color-bg);
+  }
+  .share :global([data-manual]) ~ input {
+    display: block;
   }
   .reduced {
     display: none;
