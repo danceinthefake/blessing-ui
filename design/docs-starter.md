@@ -75,3 +75,30 @@ Paired Chromium runs on the English and Indonesian pages at 320 and 1366 px comp
 The [starter checks](../e2e/starter.mjs) passed in Chromium, Firefox and WebKit. They cover successful handoff, focus moved to Edit settings, cancellation, held presses across a failed response and explicit retry. Blessing UX 0.2.0 found no new layout or state issues. Field names repeat in the editable form and the review so each value has context. The passage border and fade still mark the example and hidden text. Axe found no serious or critical violations on either page in light or dark mode. Sampled contrast across Expressions, palettes and moods reached at least 4.51:1.
 
 These runs simulated network delays and input. Screen reader announcements, physical devices and participant understanding still need human review.
+
+## The second tap in production
+
+The reader marks a chapter, remembers a line and taps the same spot to undo. In the Button guide the shorter label could shrink away from their finger. In the downloaded reading list the longer label could move the whole action to another row. The [second tap study](revalidation.md#phase-263--the-second-tap) anticipated both problems.
+
+- **M51. Keep Undo within reach.** Threshold leads because a decision should be as easy to reverse as it was to make. The live Button and copied source reserve room for both labels at each size. Manuscript keeps the chapter and status together. Exchange changes the label as soon as the mark changes.
+- **M52. Carry the behavior into the app.** Manuscript leads at the line break. Reserve room for the longer action before deciding whether it fits next to the status. Threshold keeps the target in place. Exchange still explains that reloading clears the mark.
+- **M53–M54. Check the return path.** Exchange leads because a second tap should restore the original status. Threshold tests the same coordinates twice. Manuscript keeps the reason for the check beside the measured widths.
+
+*Possibility and commitment* makes reversal part of the first action. *Belonging and voice* gives Indonesian labels enough space without shortening them. Continuity keeps the target in place, Composition groups status with action, Dialogue answers each tap and Narration lets the reader return to the passage. The same layout works with motion disabled.
+
+### Proof at the same coordinates
+
+On the Button page, tap near the right edge of **Mark as read** or **Tandai sudah dibaca**. Tap there again without looking for Undo. Repeat in the [extracted app](../e2e/README.md#downloaded-reading-list).
+
+| Chromium check | Before | After |
+| --- | ---: | ---: |
+| Button guide, successful second tap at 85% of the initial width, two languages at 320 and 1366 px | 0 of 4 | 4 of 4 |
+| Button guide, width changes across three sizes and 28 viewports in both languages | 168 of 168 | 0 of 168 |
+| English starter, widths where the action changed rows | 355–371 px | None |
+| Indonesian starter, widths where the action changed rows | 521 px | None |
+
+For the row check, the English chapter and Indonesian handover ran at every whole-pixel width of the main container from 320 through 640 px, including its padding. Chromium, Firefox and WebKit agreed. At seven viewport widths the fixed-coordinate test also passed in four newly extracted builds using the published `blessing-ui@0.17.0`, one per Expression. All four retained keyboard undo, independent motion and reduced motion. Reload cleared the local mark.
+
+At 320 and 1366 px the install, Button and Expressions guides passed the same tap check in both languages in all three engines. The paired Chromium runs kept 44 px touch heights. Compared with `a506cdaa`, initial HTML, CSS and JS grew by 93 gzip bytes in English and 89 in Indonesian for Button, 83 and 84 for Install, and zero for Expressions.
+
+Axe found no serious or critical violations on those six routes in light and dark modes. Blessing UX 0.2.0 found no new issues. The English desktop recording still flagged a 0.05 layout shift on initial load. The fixed-coordinate checks start after fonts load. They do not measure how people aim on physical devices or how a screen reader announces two quick changes.
