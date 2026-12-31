@@ -6,14 +6,7 @@ title: Excerpt
 
 Why did the train wait? Choose **Expand full**, open the reader, then press Escape.
 
-<Demo>
-  <ExcerptChapter />
-  <template #code>
-
-<<< ../demos/ExcerptChapter.svelte
-
-  </template>
-</Demo>
+<ExcerptLab passage="chapter" />
 
 The chapter stays expanded. The `open` binding controls only the passage on the page. The dialog has its own state.
 
@@ -21,14 +14,7 @@ The chapter stays expanded. The `open` binding controls only the passage on the 
 
 Open the reader directly this time. Close it to find the short preview intact and `open` still set to `false`.
 
-<Demo>
-  <ExcerptHandover />
-  <template #code>
-
-<<< ../demos/ExcerptHandover.svelte
-
-  </template>
-</Demo>
+<ExcerptLab passage="handover" />
 
 ## Usage
 
@@ -37,8 +23,3 @@ Set `maxHeight` to limit the preview. The controls normally appear when the text
 ## API
 
 <PropsTable name="BlessExcerpt" />
-
-<script setup>
-import ExcerptChapter from "../demos/ExcerptChapter.svelte?island";
-import ExcerptHandover from "../demos/ExcerptHandover.svelte?island";
-</script>

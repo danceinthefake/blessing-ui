@@ -3,7 +3,7 @@ let searchDialog;
 document.addEventListener("click", (event) => {
   const code = event.target.closest?.(".demo__toggle");
   if (code) resetExample(code.closest(".demo"));
-  if (code && !code.closest(".button-lab")) {
+  if (code && !code.closest(".button-lab, .excerpt-lab")) {
     const panel = code.parentElement.nextElementSibling;
     const open = code.getAttribute("aria-expanded") !== "true";
     code.setAttribute("aria-expanded", String(open));

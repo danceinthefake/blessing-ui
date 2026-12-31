@@ -1,6 +1,7 @@
 // Renders a docs Markdown page to the same content HTML VitePress puts in .vp-doc.
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, extname, relative, resolve } from "node:path";
+import { parse } from "svelte/compiler";
 import MarkdownIt from "markdown-it";
 import container from "markdown-it-container";
 import { createHighlighter } from "shiki";
@@ -302,6 +303,31 @@ function importsOf(script) {
   return map;
 }
 
+function pageProps(name, attrs, lang) {
+  const sample = (stem) => readFileSync(resolve(docs, `demos/${stem}${lang === "id" ? "Id" : ""}.svelte`), "utf8").trimEnd();
+  if (name === "ButtonLab") return { lang, source: sample("FirstButton") };
+  if (name !== "ExcerptLab") return { lang: attr(attrs, "lang") || "en", base: "/" };
+  const passage = attr(attrs, "passage");
+  if (!["chapter", "handover"].includes(passage)) throw new Error("Unknown passage");
+  const source = sample(passage === "chapter" ? "ExcerptChapter" : "ExcerptHandover");
+  return { lang, passage, source, ...excerptContent(source) };
+}
+
+// The standalone examples own the story and translations. Read their static
+// content once at build time so the preview never evaluates a code sample.
+function excerptContent(source) {
+  const card = parse(source, { modern: true }).fragment.nodes.find((node) => node.name === "BlessExcerpt");
+  const value = (name) => card.attributes.find((attr) => attr.name === name)?.value[0];
+  const properties = value("labels")?.expression.properties ?? [];
+  const labels = Object.fromEntries(properties.map(({ key, value }) => [key.name, value.value]));
+  const paragraphs = card.fragment.nodes.filter((node) => node.type !== "Text").map((node) => {
+    const [text, more] = node.fragment.nodes;
+    if (node.name !== "p" || more || text.type !== "Text") throw new Error("Expected a plain Excerpt paragraph");
+    return text.data.trim().replace(/\s+/g, " ");
+  });
+  return { title: value("title").data, subtitle: value("subtitle").data, labels, paragraphs };
+}
+
 function examplePath(dir, spec) {
   const file = resolve(dir, spec);
   const path = relative(docs, file).replaceAll("\\", "/");
@@ -489,13 +515,11 @@ export async function renderFile(file) {
       });
     })
     .join("");
-  body = body.replace(/<(HomeBrochure|InstallExample|ButtonLab|ExpressionLab)\b([^>]*)\/>/g, (_, name, attrs) => {
+  body = body.replace(/<(HomeBrochure|InstallExample|ButtonLab|ExpressionLab|ExcerptLab)\b([^>]*)\/>/g, (_, name, attrs) => {
     const slot = pages.length;
     pages.push({
       file: resolve(docs, `.vitepress/islands/${name}.svelte`),
-      props: name === "ButtonLab"
-        ? { lang: language, source: readFileSync(resolve(docs, `demos/FirstButton${language === "id" ? "Id" : ""}.svelte`), "utf8").trimEnd() }
-        : { lang: attr(attrs, "lang") || "en", base: "/" },
+      props: pageProps(name, attrs, language),
     });
     return `\n\n<div data-page-slot="${slot}"></div>\n\n`;
   });
