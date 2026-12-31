@@ -184,13 +184,16 @@ async function checkCommands(page, id) {
     };
   });
   await copy.tap();
+  await guide.getByRole("button", { name: id ? "Pilih perintah" : "Select command" }).tap();
   assert.equal(
     await page.evaluate(() => getSelection().toString()),
     "pnpm add blessing-ui",
   );
   assert.equal(
     await guide.locator(".blocks [role=status]:visible").innerText(),
-    id ? "Salin secara manual" : "Copy manually",
+    id
+      ? "Gagal menyalin. Tekan “Pilih perintah”, lalu gunakan Salin di perangkat Anda."
+      : "Copy blocked. Choose “Select command”, then use Copy on your device.",
   );
   await page.evaluate(() => {
     navigator.clipboard.writeText = async (text) => {

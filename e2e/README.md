@@ -2,7 +2,7 @@
 
 Build the docs site and start a preview first: `pnpm docs:build && pnpm docs:preview`. The preview serves `apps/docs/dist` on port 4173. The files in that folder come from the SvelteKit docs build. Then run these scripts.
 
-- `node e2e/docs.mjs` checks navigation, saved preferences and live examples. At phone width it opens a Guide sample, follows a Design link by keyboard and finds Timesheet. It retries a failed source request and checks that the selected file can still be copied when clipboard access is unavailable.
+- `node e2e/docs.mjs` checks navigation, saved preferences and live examples. At phone width it opens a Guide sample, follows a Design link by keyboard and finds Timesheet. It retries a failed source request and checks manual selection for commands, code, individual files and complete blocks. The [copy checks](copy.mjs) hold clipboard replies until after a change and verify the text passed to the native copy event in both editions.
 - `node e2e/sweep.mjs [chromium,firefox,webkit]` opens every page in each browser and operates the first demo button. It fails on page errors and console errors. Hydration mismatches show up here.
 - `node e2e/motion.mjs` sets `prefers-reduced-motion: reduce` and removes the blanket reset of the docs theme. No component demo can keep a CSS animation running, except the slowed turn of the spinners.
 - `node e2e/axe.mjs` checks the main content of the home, Guide, Design, Blocks and component index pages, plus component demos and block previews. It fails on serious and critical violations in either light or dark mode, including color contrast.

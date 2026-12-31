@@ -136,11 +136,12 @@ async function checkSource(page, id) {
   await fits(page, ".block__src", ".block__tabs");
   const fallback = page.locator(".block textarea");
   await page.locator('[data-copy="file"]').press("Enter");
+  await page.getByRole("button", { name: id ? "Pilih berkas" : "Select file", exact: true }).press("Enter");
   await fallback.waitFor();
   assert.equal(await fallback.inputValue(), await page.locator(".block__src code").textContent());
   assert.ok(await fallback.evaluate((el) => el === document.activeElement));
   await page.locator('[data-copy="all"]').press("Enter");
-  await status.getByText(id ? /Salin semua berkas secara manual/ : /Copy all files manually/).waitFor();
+  await page.getByRole("button", { name: id ? "Pilih semua" : "Select all", exact: true }).press("Enter");
   assert.match(await fallback.inputValue(), /useTimesheet\.svelte\.ts/);
 }
 

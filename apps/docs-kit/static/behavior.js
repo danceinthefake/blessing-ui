@@ -2,6 +2,7 @@ let searchDialog;
 
 document.addEventListener("click", (event) => {
   const code = event.target.closest?.(".demo__toggle");
+  if (code) resetExample(code.closest(".demo"));
   if (code && !code.closest(".button-lab")) {
     const panel = code.parentElement.nextElementSibling;
     const open = code.getAttribute("aria-expanded") !== "true";
@@ -104,6 +105,7 @@ function editingField(event) {
   return element.isContentEditable || tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA";
 }
 
+const copies = new WeakMap();
 markActive();
 markNav();
 bindInstallGuide();
@@ -120,33 +122,105 @@ function bindInstallGuide() {
   const managers = [...group.querySelectorAll("input")];
   const commands = group.querySelectorAll(".blocks .install-code");
   function selectCommand() {
-    commands.forEach((command, i) => command.classList.toggle("active", managers[i].checked));
+    commands.forEach((command, i) => {
+      if (!managers[i].checked) resetExample(command);
+      command.classList.toggle("active", managers[i].checked);
+    });
   }
   selectCommand();
   group.addEventListener("change", selectCommand);
   window.addEventListener("pageshow", selectCommand);
 }
 
-// Demo islands replace their server preview on mount. Delegate to keep copy working afterwards.
-const copyTimers = new WeakMap();
-document.addEventListener("click", async (event) => {
-  const button = event.target.closest?.(".code-tools button");
-  if (!button) return;
-  const block = button.closest(".install-code");
-  const status = block.querySelector('[role="status"]');
-  const pre = block.querySelector("pre");
-  const id = document.documentElement.lang === "id";
-  clearTimeout(copyTimers.get(button));
-  try {
-    await navigator.clipboard.writeText(pre.textContent);
-    status.textContent = id ? "Disalin" : "Copied";
-    copyTimers.set(button, setTimeout(() => { status.textContent = ""; }, 2000));
-  } catch {
-    status.textContent = id ? "Salin secara manual" : "Copy manually";
-    // WebKit includes a trailing newline when selecting the whole pre.
-    window.getSelection().selectAllChildren(pre.querySelector("code") ?? pre);
-  }
+// Invalidate on every edit, even when the next edit restores identical text.
+document.addEventListener("change", (event) => {
+  if (event.target.matches(".button-lab select")) resetExample(event.target.closest(".button-lab"));
 });
+window.addEventListener("pagehide", () => resetExample(document));
+
+function resetExample(example) {
+  example?.querySelectorAll(".code-tools button").forEach(resetCopy);
+}
+
+// A press that started during a permission prompt must not trigger the next action.
+const blockedPresses = new WeakSet();
+document.addEventListener("pointerdown", (event) => {
+  const button = event.target.closest?.(".code-tools button, .block__tabs [data-copy]");
+  if (!button) return;
+  if (button.ariaDisabled === "true") blockedPresses.add(button);
+  else blockedPresses.delete(button);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== " " && event.key !== "Enter") return;
+  const button = event.target.closest?.(".code-tools button, .block__tabs [data-copy]");
+  if (button && (event.repeat || button.ariaDisabled === "true")) event.preventDefault();
+});
+
+// Demo islands replace their server preview on mount. Delegate to the live source.
+document.addEventListener("click", (event) => {
+  const button = event.target.closest?.(".code-tools button");
+  if (!button || (event.detail && blockedPresses.has(button))) return;
+  const block = button.closest(".install-code");
+  const source = block.querySelector("pre code") ?? block.querySelector("pre");
+  const status = block.querySelector('[role="status"]');
+  const id = document.documentElement.lang === "id";
+  const command = block.classList.contains("language-sh");
+  const label = command ? (id ? "Pilih perintah" : "Select command") : (id ? "Pilih kode" : "Select code");
+  copySource(button, source.textContent, {
+    status, label,
+    // Selecting the whole pre adds a trailing newline in WebKit.
+    select: () => window.getSelection()?.selectAllChildren(source),
+  });
+});
+
+async function copySource(button, text, { status, label, select, success }) {
+  const previous = copies.get(button);
+  if (previous?.pending) return;
+  if (previous?.manual) return select();
+
+  resetCopy(button);
+  const id = document.documentElement.lang === "id";
+  const request = { pending: true, action: button.textContent, name: button.ariaLabel, status };
+  copies.set(button, request);
+  button.ariaDisabled = "true";
+  status.textContent = id ? "Menyalin…" : "Copying…";
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    request.manual = true;
+  }
+  if (copies.get(button) !== request || !button.isConnected) return;
+  request.pending = false;
+  button.removeAttribute("aria-disabled");
+  if (request.manual) {
+    button.textContent = label;
+    button.ariaLabel = label;
+    status.dataset.manual = "";
+    status.textContent = id
+      ? `Gagal menyalin. Tekan “${label}”, lalu gunakan Salin di perangkat Anda.`
+      : `Copy blocked. Choose “${label}”, then use Copy on your device.`;
+    return;
+  }
+  status.textContent = success ?? (id ? "Disalin" : "Copied");
+  request.timer = setTimeout(() => resetCopy(button), 2000);
+}
+
+function resetCopy(button) {
+  const request = copies.get(button);
+  if (!request) return;
+  copies.delete(button);
+  const selection = window.getSelection();
+  const source = button.closest(".install-code")?.querySelector("pre");
+  if (request.manual && source?.contains(selection?.anchorNode) && source.contains(selection.focusNode)) {
+    selection.removeAllRanges();
+  }
+  clearTimeout(request.timer);
+  button.removeAttribute("aria-disabled");
+  button.textContent = request.action;
+  button.ariaLabel = request.name;
+  delete request.status.dataset.manual;
+  request.status.textContent = "";
+}
 
 function fillUpdated() {
   const format = new Intl.DateTimeFormat(undefined, { dateStyle: "short", timeStyle: "short" });
@@ -455,61 +529,97 @@ function bindSource(block) {
   const code = panel.querySelector("code");
   const status = panel.querySelector('[role="status"]');
   const fallback = panel.querySelector("textarea");
+  const buttons = panel.querySelectorAll("[data-copy]");
+  const names = [...select.options].map((option) => option.value);
   let current = select.value;
   let files;
-  select.addEventListener("change", () => run("select"));
-  for (const button of panel.querySelectorAll("[data-copy]")) {
-    button.addEventListener("click", () => run(button.dataset.copy));
+  let download;
+  let revision = 0;
+
+  block.querySelector(".block__toggle").addEventListener("click", closeSource);
+  window.addEventListener("pagehide", closeSource);
+  select.addEventListener("change", () => run());
+  for (const button of buttons) {
+    button.addEventListener("click", (event) => {
+      if (button.ariaDisabled === "true" || (event.detail && blockedPresses.has(button))) return;
+      run(button);
+    });
   }
 
-  async function run(action) {
-    if (panel.ariaBusy === "true") return;
-    status.textContent = "";
+  async function run(button) {
+    const action = button?.dataset.copy;
+    const started = reset(button);
+    if (action === "file") {
+      return copy(button, code.textContent, current, id ? "Pilih berkas" : "Select file");
+    }
+    if (!files) {
+      status.textContent = id ? "Memuat berkas…" : "Loading files…";
+      for (const control of buttons) control.ariaDisabled = "true";
+      try {
+        // Fast file switches share the same bundle. Only the latest choice can display it.
+        download ??= loadSource(block.dataset.source, names);
+        const loaded = await download;
+        if (revision !== started) return;
+        files = loaded;
+      } catch {
+        download = undefined;
+        if (revision !== started) return;
+        select.value = current;
+        status.textContent = id
+          ? `Berkas gagal dimuat. ${current} masih ditampilkan. Coba lagi.`
+          : `Could not load the files. Still showing ${current}. Try again.`;
+        return;
+      } finally {
+        if (revision === started) enableButtons();
+      }
+    }
+    if (action === "all") {
+      const text = names.map((name) => `/* ---- ${name} ---- */\n${files[name]}`).join("\n\n");
+      return copy(button, text, id ? "semua berkas" : "all files", id ? "Pilih semua" : "Select all");
+    }
+    current = select.value;
+    code.textContent = files[current];
+    code.parentElement.scrollTop = 0;
+    status.textContent = current;
+  }
+
+  function copy(button, text, subject, label) {
+    const success = id ? `Berhasil menyalin ${subject}.` : `Copied ${subject}`;
+    copySource(button, text, {
+      status, label, success,
+      select() {
+        fallback.value = text;
+        fallback.hidden = false;
+        fallback.focus();
+        fallback.select();
+        fallback.scrollTop = 0;
+      },
+    });
+  }
+
+  function closeSource() {
+    reset();
+    select.value = current;
+  }
+
+  function reset(active) {
+    for (const control of buttons) {
+      if (control !== active) resetCopy(control);
+    }
+    enableButtons();
+    if (!copies.get(active)?.manual) status.textContent = "";
     fallback.hidden = true;
     fallback.value = "";
-    panel.ariaBusy = "true";
-    try {
-      if (action === "file") return await copy(code.textContent, current);
-      const names = [...select.options].map((option) => option.value);
-      if (!files) {
-        status.textContent = id ? "Memuat berkas…" : "Loading files…";
-        files = await loadSource(block.dataset.source, names);
-      }
-      if (action === "all") {
-        const text = names.map((name) => `/* ---- ${name} ---- */\n${files[name]}`).join("\n\n");
-        return await copy(text, id ? "semua berkas" : "all files");
-      }
-      current = select.value;
-      code.textContent = files[current];
-      code.parentElement.scrollTop = 0;
-      status.textContent = current;
-    } catch {
-      status.textContent = id
-        ? `Berkas gagal dimuat. ${current} masih ditampilkan. Coba lagi.`
-        : `Could not load the files. Still showing ${current}. Try again.`;
-    } finally {
-      select.value = current;
-      panel.ariaBusy = "false";
-    }
+    return ++revision;
   }
 
-  async function copy(text, label) {
-    try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = id ? `Berhasil menyalin ${label}.` : `Copied ${label}`;
-    } catch {
-      fallback.value = text;
-      fallback.hidden = false;
-      fallback.focus();
-      fallback.select();
-      fallback.scrollTop = 0;
-      status.textContent = id ? `Salin ${label} secara manual dari teks yang dipilih.` : `Copy ${label} manually from the selected text.`;
-    }
+  function enableButtons() {
+    for (const control of buttons) control.removeAttribute("aria-disabled");
   }
 }
 
 async function loadSource(url, names) {
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error(String(response.status));
   const files = await response.json();
   if (!names.every((name) => typeof files[name] === "string")) throw new Error("Incomplete source");
