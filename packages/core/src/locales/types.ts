@@ -686,7 +686,7 @@ export type BlessLabelsFull = {
       | undefined
     >
   >;
-  BlessCsvImport: Required<
+  BlessCsvImport: { readFailed?: string } & Required<
     NonNullable<
       | Partial<{
           file: string;

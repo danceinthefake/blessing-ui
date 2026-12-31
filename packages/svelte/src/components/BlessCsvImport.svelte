@@ -51,6 +51,7 @@
 
   export interface BlessCsvImportLabels {
     file: string;
+    readFailed?: string;
     match: string;
     skip: string;
     required: string;
@@ -97,6 +98,7 @@
   const pack = useLabelPack("BlessCsvImport");
   const text = $derived<BlessCsvImportLabels>({
     file: "CSV file",
+    readFailed: "Could not read this file. Choose a CSV file again.",
     match: "Match the columns",
     skip: "Skip",
     required: "required",
@@ -116,16 +118,24 @@
   const uid = $props.id();
   let header = $state<string[]>([]);
   let body = $state<string[][]>([]);
-  let loaded = $state(false);
+  let input: HTMLInputElement;
+  let selection = 0;
+  let readState = $state<"idle" | "loaded" | "failed">("idle");
   /** the column index for each field, or -1 to skip */
   let map = $state<Record<string, number>>({});
 
   /** Loads CSV text, for example from a paste or a sample. */
   export function loadText(csv: string) {
+    selection++;
+    input.value = "";
+    previewText(csv);
+  }
+
+  function previewText(csv: string) {
     const all = parseCsv(csv);
     header = all[0] ?? [];
     body = all.slice(1);
-    loaded = true;
+    readState = "loaded";
     // Match by name without case, spaces, or punctuation across scripts.
     const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
     const same = (h: string, name: string) => norm(h) !== "" && norm(h) === norm(name);
@@ -135,7 +145,17 @@
   }
 
   async function read(file: File | undefined) {
-    if (file) loadText(await file.text());
+    const mine = ++selection;
+    readState = "idle";
+    if (!file) return;
+    try {
+      const csv = await file.text();
+      if (mine === selection) previewText(csv);
+    } catch {
+      if (mine !== selection) return;
+      input.value = "";
+      readState = "failed";
+    }
   }
 
   const records = $derived(
@@ -153,9 +173,11 @@
 <div class={["bless-csv", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
   <label class="bless-csv__file">
     <span class="bless-csv__label">{text.file}</span>
-    <input type="file" accept=".csv,text/csv" onchange={(e) => read(e.currentTarget.files?.[0])} />
+    <input bind:this={input} type="file" accept=".csv,text/csv" onchange={(e) => read(e.currentTarget.files?.[0])} />
   </label>
-  {#if loaded}
+  {#if readState === "failed"}
+    <p class="bless-csv__note" role="alert">{text.readFailed}</p>
+  {:else if readState === "loaded"}
     {#if !body.length}
       <p class="bless-csv__note" role="status">{text.empty}</p>
     {:else}

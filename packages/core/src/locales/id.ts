@@ -480,6 +480,7 @@ export const labelsId: BlessLabelsFull = {
   },
   BlessCsvImport: {
     file: "Berkas CSV",
+    readFailed: "Berkas ini tidak dapat dibaca. Pilih kembali berkas CSV.",
     match: "Cocokkan kolom",
     skip: "Lewati",
     required: "wajib",

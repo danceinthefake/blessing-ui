@@ -82,6 +82,7 @@
 
   // a place from the parent, for example a saved address, shows its name
   $effect(() => {
+    retireSearch();
     query = value?.name ?? "";
   });
 
@@ -106,20 +107,22 @@
     open = false;
   }
 
-  function typed() {
+  function retireSearch() {
+    ask++;
     clearTimeout(timer);
     active = -1;
+    results = [];
+    open = false;
+    statusState = "idle";
+  }
+
+  function typed(input: string) {
+    retireSearch();
+    const q = input.trim();
+    if (q.length < minLength) return;
     wanted = true;
-    const q = query.trim();
-    if (q.length < minLength) {
-      ask++; // a search that still runs is for older text
-      results = [];
-      open = false;
-      statusState = "idle";
-      return;
-    }
+    const mine = ask;
     timer = setTimeout(async () => {
-      const mine = ++ask;
       statusState = "busy";
       try {
         const found = await search(q);
@@ -191,7 +194,7 @@
       aria-expanded={open && results.length > 0}
       aria-controls="{id}-list"
       aria-activedescendant={active >= 0 ? `${id}-o${active}` : undefined}
-      oninput={typed}
+      oninput={(event) => typed(event.currentTarget.value)}
       onkeydown={key}
       onblur={close}
     />
