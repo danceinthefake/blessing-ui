@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import StarterReview from "./excerpt/StarterReview.svelte";
   import { exampleURL, heights, readExample, type Passage } from "./excerpt";
   import {
     BlessExcerpt,
@@ -31,6 +32,8 @@
   let address = $state("");
   let open = $state(false);
   let customizing = $state(false);
+  let reviewing = $state(false);
+  let firstSetting: HTMLSelectElement;
   let expanded = $state(false);
   let preview: HTMLElement;
   let height = $state<(typeof heights)[number]>("8rem");
@@ -69,6 +72,12 @@
     preview.dispatchEvent(new Event("examplechange", { bubbles: true }));
     history.replaceState(history.state, "", exampleURL(page, example));
   });
+
+  function editSettings() {
+    reviewing = false;
+    firstSetting.focus({ preventScroll: true });
+    firstSetting.scrollIntoView({ block: "center" });
+  }
 
   function reset() {
     height = "8rem";
@@ -115,7 +124,10 @@
       data-customize
       aria-expanded={customizing}
       aria-controls={anchor + "-settings"}
-      onclick={() => (customizing = !customizing)}
+      onclick={() => {
+        customizing = !customizing;
+        reviewing = false;
+      }}
     >
       {id ? "Sesuaikan" : "Customize"}
     </button>
@@ -141,7 +153,7 @@
     <div class="fields">
       <label>
         Expression
-        <select bind:value={expression}>
+        <select bind:this={firstSetting} bind:value={expression}>
           <option value={undefined}>{id ? "Ikuti halaman" : "Follow page"}</option>
           {#each blessExpressions as name (name)}
             <option value={name}>{name[0].toUpperCase() + name.slice(1)}</option>
@@ -200,6 +212,18 @@
         />
       </div>
     </div>
+    <button
+      class="build"
+      type="button"
+      aria-expanded={reviewing}
+      onclick={() => (reviewing = !reviewing)}
+    >
+      {id ? "Buat aplikasi Svelte" : "Build a Svelte app"}
+      <span aria-hidden="true">{reviewing ? "−" : "+"}</span>
+    </button>
+    {#if reviewing}
+      <StarterReview {id} {title} opening={paragraphs[0]} {code} {example} {editSettings} />
+    {/if}
   </div>
   <div id={anchor + "-code"} class="demo__code" hidden={!expanded}>
     <div class="language-svelte install-code">
@@ -305,6 +329,15 @@
   }
   .share :global([data-manual] ~ input) {
     display: block;
+  }
+  .build {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 8px;
+    border-top: 1px solid var(--bless-color-field-edge);
+    min-height: 48px;
   }
   .reduced {
     display: none;
