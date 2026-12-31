@@ -25,8 +25,6 @@
 </script>
 
 <script lang="ts">
-  import { useExpressionFrame } from "../runes/useExpression.svelte";
-  import "@blessing-ui/core/styles/component-expressions.css";
   import { useCopy } from "../internal/copy.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -47,8 +45,6 @@
     ...rest
   }: BlessCopyButtonProps = $props();
 
-  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
-
   const pack = useLabelPack("BlessCopyButton");
   const text = $derived<BlessCopyButtonLabels>({
     copyFailed: "Copy failed. Try again.",
@@ -68,8 +64,8 @@
   }
 </script>
 
-<span class={["bless-copy", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
-  <BlessButton {variant} {size} onclick={copy}>
+<span class={["bless-copy", className].filter(Boolean).join(" ")} {...rest}>
+  <BlessButton {expression} {expressionMotion} {variant} {size} onclick={copy}>
     {#if children}
       {@render children({ copied })}
     {:else}

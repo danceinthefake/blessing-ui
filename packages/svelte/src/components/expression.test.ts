@@ -13,6 +13,8 @@ import BlessRadio from "./BlessRadio.svelte";
 import BlessRadioGroup from "./BlessRadioGroup.svelte";
 import BlessSwitch from "./BlessSwitch.svelte";
 import BlessModal from "./BlessModal.svelte";
+import BlessLightbox from "./BlessLightbox.svelte";
+import BlessCopyButton from "./BlessCopyButton.svelte";
 import BlessSheet from "./BlessSheet.svelte";
 import BlessDrawer from "./BlessDrawer.svelte";
 import BlessAlertDialog from "./BlessAlertDialog.svelte";
@@ -219,4 +221,34 @@ describe("Expression choices", () => {
       }
     });
   }
+});
+
+it("puts the local Expression and motion setting on the viewer itself", async () => {
+  const { container, rerender } = render(BlessLightbox, {
+    items: [{ src: "/photo.jpg" }],
+    expression: "dialogue",
+    expressionMotion: false,
+  });
+  const panel = container.querySelector(".bless-modal__panel")!;
+  expect(panel.getAttribute("data-bless-expression")).toBe("dialogue");
+  expect(panel.getAttribute("data-expression-motion")).toBe("off");
+  await rerender({ expression: "narration", expressionMotion: true });
+  expect(panel.getAttribute("data-bless-expression")).toBe("narration");
+  expect(panel.getAttribute("data-expression-motion")).toBe("on");
+  expect(container.querySelector(".bless-lightbox__root[data-bless-frame]")).toBeNull();
+});
+
+it("gives a copy action one frame on the button", async () => {
+  const { container, getByRole, rerender } = render(BlessCopyButton, {
+    value: "chapter",
+    expression: "composition",
+    expressionMotion: false,
+  });
+  const button = getByRole("button");
+  expect(container.querySelectorAll("[data-bless-frame]")).toHaveLength(1);
+  expect(button.getAttribute("data-bless-expression")).toBe("composition");
+  expect(button.getAttribute("data-expression-motion")).toBe("off");
+  await rerender({ expression: "continuity", expressionMotion: true });
+  expect(button.getAttribute("data-bless-expression")).toBe("continuity");
+  expect(button.getAttribute("data-expression-motion")).toBe("on");
 });

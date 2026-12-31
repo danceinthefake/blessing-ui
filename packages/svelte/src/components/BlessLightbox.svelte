@@ -27,8 +27,6 @@
 </script>
 
 <script lang="ts">
-  import { useExpressionFrame } from "../runes/useExpression.svelte";
-  import "@blessing-ui/core/styles/component-expressions.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
@@ -46,8 +44,6 @@
     class: className = "",
     ...rest
   }: BlessLightboxProps = $props();
-
-  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessLightbox");
   const text = $derived<BlessLightboxLabels>({
@@ -133,8 +129,10 @@
   }
 </script>
 
-<div class="bless-lightbox__root" onkeydown={onKey} {...rest} {...expressionFrame()}>
+<div class="bless-lightbox__root" onkeydown={onKey} {...rest}>
   <BlessModal
+    {expression}
+    {expressionMotion}
     bind:open
     size="lg"
     class={["bless-lightbox", className].filter(Boolean).join(" ")}
