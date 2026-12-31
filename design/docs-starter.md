@@ -48,3 +48,30 @@ The running apps retained keyboard focus through undo. Mark and undo targets rea
 Blessing UX 0.2.0 found no new layout or state issues in paired expand and show-code runs. Both islands passed token checks. The existing “Mode baca” label occurs once per passage. The example border separates live content from the docs, and the fade signals hidden text. The new review actions reached 48 px. Across four Expressions, six palettes and three moods, sampled text contrast in the expanded example reached at least 4.51:1 with translucent backgrounds composited.
 
 These are automated observations. Physical devices, screen readers and participant testing remain open. Ask which settings readers expect in their file and what they expect to survive reload. Keep any session evidence private.
+
+## When preparation ends under a held press
+
+A developer presses Space while the ZIP is still being prepared. The connection fails before they lift their finger. Should the browser immediately try again?
+
+- **M47. Wait for a new decision.** Threshold leads because releasing an unavailable button must leave the failure intact. Manuscript keeps the reviewed settings visible. Exchange reports the failure until a fresh action. The docs reuse the [press guard](held-press.md) from the [download study](stop-download.md).
+- **M48. Keep the reader’s place.** Exchange leads because Cancel can disappear while the keyboard is on it. Focus returns to Download in that case. Moving on to Edit settings leaves focus there. Threshold gives cancellation its own confirmation. Manuscript keeps the passage and settings together for another attempt.
+
+*Possibility and commitment* applies to a retry as much as the first download. *Belonging and voice* gives the same control to someone using a keyboard or a pointer in either language. The review controls stay still across all four Expressions. The passage keeps its own motion choice.
+
+### M49–M50 · Rehearse interruption and compare
+
+On the Excerpt page, start a download on a slow connection. Tab to Cancel and let the request finish. Repeat with focus on Edit settings. Finally hold Space or the mouse button on Download while a request fails. Release, read the error, then try again.
+
+Paired Chromium runs on the English and Indonesian pages at 320 and 1366 px compared the merged M46 build with this change.
+
+| Observation | Before | After |
+| --- | ---: | ---: |
+| Unexpected retries after releasing Space or the mouse button | 8 of 8 | 0 of 8 |
+| Focus returned to Download when Cancel disappeared on failure | 0 of 4 | 4 of 4 |
+| Smallest review action height | 48 px | 48 px |
+| Initial English HTML, CSS and JS, gzip bytes | 202,125 | 202,286 |
+| Initial Indonesian HTML, CSS and JS, gzip bytes | 202,374 | 202,535 |
+
+The [starter checks](../e2e/starter.mjs) passed in Chromium, Firefox and WebKit. They cover successful handoff, focus moved to Edit settings, cancellation, held presses across a failed response and explicit retry. Blessing UX 0.2.0 found no new layout or state issues. Field names repeat in the editable form and the review so each value has context. The passage border and fade still mark the example and hidden text. Axe found no serious or critical violations on either page in light or dark mode. Sampled contrast across Expressions, palettes and moods reached at least 4.51:1.
+
+These runs simulated network delays and input. Screen reader announcements, physical devices and participant understanding still need human review.
