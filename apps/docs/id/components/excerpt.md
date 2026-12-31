@@ -18,7 +18,7 @@ Langsung buka **Mode baca**. Setelah ditutup, ringkasan tetap pendek dan `open` 
 
 Pilih **Sesuaikan** dan nonaktifkan **Mode baca**. Perluas catatan di halaman, lalu pilih **Lihat kode** untuk melihat cara menampilkan teks lengkap sejak awal. Gunakan **Salin tautan** untuk kembali ke versi ini.
 
-Di **Sesuaikan**, pilih **Buat aplikasi Svelte** untuk memasukkan salah satu teks ke daftar bacaan Anda.
+Pilih **Buat aplikasi Svelte** untuk memasukkan salah satu teks ke daftar bacaan Anda.
 
 ## Penggunaan {#usage}
 

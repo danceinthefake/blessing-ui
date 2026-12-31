@@ -5,6 +5,7 @@ import { checkHome } from "./home.mjs";
 import { checkInstall } from "./install.mjs";
 import { checkComponents } from "./components.mjs";
 import { checkExcerpt } from "./excerpt.mjs";
+import { checkStarter } from "./starter.mjs";
 import { checkExpressions } from "./expressions.mjs";
 import { checkSections } from "./sections.mjs";
 import { checkSearch } from "./search.mjs";
@@ -19,6 +20,7 @@ try {
   await checkInstall(browser, base);
   await checkComponents(browser, base);
   await checkExcerpt(browser, base);
+  await checkStarter(browser, base);
   await checkExpressions(browser, base);
   await checkSections(browser, base);
   await checkSearch(browser, base);

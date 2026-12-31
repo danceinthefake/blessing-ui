@@ -216,7 +216,7 @@
     font-weight: bold;
   }
   small {
-    margin-inline-start: 0.35rem;
+    margin-inline-start: 0.25rem;
     font-size: 0.8125rem;
     font-weight: normal;
   }
@@ -230,7 +230,7 @@
   }
   button {
     min-height: 48px;
-    padding: 0.5rem 0.875rem;
+    padding: 0.5rem 1rem;
     color: var(--ink);
     font-weight: bold;
   }

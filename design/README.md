@@ -23,6 +23,7 @@ The [Story](../apps/docs/design/story.md) explains our anime roots. The [Brand](
 | Find a page in either language | [Documentation search](docs-search.md) |
 | Copy a command, example or block | [Taking code from the docs](docs-copy.md) |
 | Adjust an Excerpt and return to it | [Returning to a passage](docs-excerpt.md) |
+| Run a passage in a Svelte app | [From a passage to a reading list](docs-starter.md) |
 | Try and adapt a component | [From a first Button to the component reference](component-journey.md) |
 | Check the library before release | [Library readiness](library-readiness.md) |
 | Explain why the design works this way | [Six threads](#from-six-threads-to-one-design-language) and [which principle leads](#choose-the-lead-for-each-moment) |
