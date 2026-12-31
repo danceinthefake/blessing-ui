@@ -18,6 +18,8 @@ Open the reader directly this time. Close it to find the short preview intact an
 
 Choose **Customize** and turn off **Focused reader**. Expand the note in place, then choose **Show code** to see how it starts expanded. Use **Copy link** to return to this version.
 
+Choose **Build a Svelte app** to use either passage in your own reading list.
+
 ## Usage
 
 Set `maxHeight` to limit the preview. The controls normally appear when the text overflows. Both examples use `alwaysControls` to reserve their place from the start. Set `reader={false}` if expanding in place is enough.

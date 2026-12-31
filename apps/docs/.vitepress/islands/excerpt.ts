@@ -3,7 +3,7 @@ import { blessExpressions, type BlessExpressionOptions } from "blessing-ui";
 export type Passage = "chapter" | "handover";
 export const heights = ["7rem", "8rem", "9rem", "11rem"] as const;
 
-interface Example extends BlessExpressionOptions {
+export interface Example extends BlessExpressionOptions {
   passage: Passage;
   height: (typeof heights)[number];
   reader: boolean;
