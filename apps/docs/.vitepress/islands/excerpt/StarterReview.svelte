@@ -24,7 +24,8 @@
   const section = useExpression();
   const passage = useExpression(() => example);
   let calm = $state(false);
-  let busy = $state(false);
+  let pending = $state.raw<AbortController>();
+  let trigger: HTMLButtonElement;
   let message = $state("");
   const project: Starter = $derived({
     id,
@@ -67,28 +68,63 @@
     return () => observer.disconnect();
   });
 
+  // Expire an attempt on every revision, including an edit followed by undo.
+  $effect(() => {
+    void project;
+    return invalidate;
+  });
+
   async function download() {
-    if (busy) return;
-    busy = true;
+    if (pending) return;
+    const snapshot = project;
+    const attempt = new AbortController();
+    pending = attempt;
     message = id ? "Menyiapkan proyek…" : "Preparing the project…";
+    const timeout = setTimeout(() => {
+      if (pending === attempt) fail();
+    }, 30000);
     try {
       const { prepareStarter } = await import("./starter");
-      const blob = await prepareStarter(project, new AbortController().signal);
+      if (pending !== attempt) return;
+      const blob = await prepareStarter(snapshot, attempt.signal);
+      if (pending !== attempt) return;
+
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
       link.download = "reading-list.zip";
-      link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      link.click();
+      pending = undefined;
       message = id
         ? "Periksa unduhan untuk menemukan reading-list.zip."
         : "Check your downloads for reading-list.zip.";
     } catch {
-      message = id
-        ? "Proyek belum siap. Periksa koneksi lalu coba lagi."
-        : "Couldn’t prepare the project. Check your connection and try again.";
+      if (pending === attempt) fail();
     } finally {
-      busy = false;
+      clearTimeout(timeout);
     }
+  }
+
+  function fail() {
+    invalidate();
+    message = id
+      ? "Proyek belum siap. Periksa koneksi lalu coba lagi."
+      : "Couldn’t prepare the project. Check your connection and try again.";
+  }
+
+  function invalidate() {
+    message = "";
+    if (!pending) return;
+    pending.abort();
+    pending = undefined;
+    message = id
+      ? "Unduhan belum dimulai. Periksa pengaturan lalu unduh lagi."
+      : "No download started. Review your settings and download again.";
+  }
+
+  function cancel() {
+    invalidate();
+    trigger.focus();
   }
 
   function toggle(value: boolean) {
@@ -99,6 +135,8 @@
     return name[0].toUpperCase() + name.slice(1);
   }
 </script>
+
+<svelte:window onpagehide={invalidate} />
 
 <div class="review">
   <strong>{title}</strong>
@@ -120,9 +158,21 @@
     <p>{id ? "Aplikasi juga membatasi animasi." : "The app also uses calm motion."}</p>
   {/if}
   <div class="choices">
-    <button type="button" class="download" aria-disabled={busy} onclick={download}>
+    <button
+      type="button"
+      class="download"
+      bind:this={trigger}
+      aria-disabled={!!pending}
+      onclick={download}
+      onkeydown={(event) => {
+        if (event.repeat && event.key === "Enter") event.preventDefault();
+      }}
+    >
       {id ? "Unduh proyek ZIP" : "Download starter ZIP"}
     </button>
+    {#if pending}
+      <button type="button" onclick={cancel}>{id ? "Batalkan" : "Cancel"}</button>
+    {/if}
     <button type="button" onclick={editSettings}>{id ? "Ubah pengaturan" : "Edit settings"}</button>
   </div>
   <div role="status">{message}</div>
@@ -143,6 +193,7 @@
 
 <style>
   .review {
+    padding-top: 0.5rem;
     font-size: 0.875rem;
     overflow-wrap: anywhere;
   }
@@ -165,7 +216,12 @@
     font-weight: bold;
   }
   small {
+    margin-inline-start: 0.35rem;
+    font-size: 0.8125rem;
     font-weight: normal;
+  }
+  code {
+    white-space: nowrap;
   }
   .choices {
     display: flex;
