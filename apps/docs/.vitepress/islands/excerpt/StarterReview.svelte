@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { useExpression, useTheme } from "blessing-ui";
+  import { createPressGuard } from "../../../../../packages/svelte/src/runes/press";
   import type { Example } from "../excerpt";
   import type { Starter } from "./starter";
 
@@ -20,6 +21,7 @@
     editSettings: () => void;
   } = $props();
 
+  const presses = createPressGuard();
   const theme = useTheme();
   const section = useExpression();
   const passage = useExpression(() => example);
@@ -74,8 +76,8 @@
     return invalidate;
   });
 
-  async function download() {
-    if (pending) return;
+  async function download(event: MouseEvent) {
+    if (pending || presses.blocked(event)) return;
     const snapshot = project;
     const attempt = new AbortController();
     pending = attempt;
@@ -163,9 +165,11 @@
       class="download"
       bind:this={trigger}
       aria-disabled={!!pending}
+      onpointerdown={(event) => presses.begin(event, !!pending)}
       onclick={download}
       onkeydown={(event) => {
-        if (event.repeat && event.key === "Enter") event.preventDefault();
+        if ((event.key === "Enter" || event.key === " ") && (event.repeat || pending))
+          event.preventDefault();
       }}
     >
       {id ? "Unduh proyek ZIP" : "Download starter ZIP"}
