@@ -533,6 +533,7 @@ function bindSource(block) {
   const names = [...select.options].map((option) => option.value);
   let current = select.value;
   let files;
+  let download;
   let revision = 0;
 
   block.querySelector(".block__toggle").addEventListener("click", closeSource);
@@ -555,10 +556,13 @@ function bindSource(block) {
       status.textContent = id ? "Memuat berkas…" : "Loading files…";
       for (const control of buttons) control.ariaDisabled = "true";
       try {
-        const loaded = await loadSource(block.dataset.source, names);
+        // Fast file switches share the same bundle. Only the latest choice can display it.
+        download ??= loadSource(block.dataset.source, names);
+        const loaded = await download;
         if (revision !== started) return;
         files = loaded;
       } catch {
+        download = undefined;
         if (revision !== started) return;
         select.value = current;
         status.textContent = id
@@ -615,7 +619,7 @@ function bindSource(block) {
 }
 
 async function loadSource(url, names) {
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error(String(response.status));
   const files = await response.json();
   if (!names.every((name) => typeof files[name] === "string")) throw new Error("Incomplete source");
