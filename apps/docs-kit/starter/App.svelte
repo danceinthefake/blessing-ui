@@ -48,6 +48,9 @@
   [role="status"] {
     font-weight: bold;
   }
+  footer :global(button) {
+    min-width: min(100%, 13.5rem);
+  }
   footer {
     display: flex;
     flex-wrap: wrap;
