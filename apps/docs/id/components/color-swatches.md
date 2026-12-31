@@ -6,7 +6,7 @@ title: ColorSwatches
 
 Pilih warna dari kumpulan warna bernama.
 
-<Demo lang="en">
+<Demo>
   <ColorSwatchesBasic />
   <template #code>
 

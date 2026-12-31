@@ -6,7 +6,7 @@ title: PasswordMeter
 
 Periksa syarat kata sandi saat mengetik.
 
-<Demo lang="en">
+<Demo>
   <PasswordMeterBasic />
   <template #code>
 

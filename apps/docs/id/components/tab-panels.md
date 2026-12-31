@@ -6,7 +6,7 @@ title: TabPanels
 
 Geser ke panel di sebelahnya.
 
-<Demo lang="en">
+<Demo>
   <TabPanelsBasic />
   <template #code>
 

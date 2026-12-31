@@ -6,7 +6,7 @@ title: Treemap
 
 Bandingkan ukuran kelompok bertingkat.
 
-<Demo lang="en" title="Ukuran repositori">
+<Demo title="Ukuran repositori">
   <TreemapBasic />
   <template #code>
 

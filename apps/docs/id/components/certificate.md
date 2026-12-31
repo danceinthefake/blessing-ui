@@ -6,7 +6,7 @@ title: Certificate
 
 Periksa bukti penyelesaian kursus.
 
-<Demo lang="en">
+<Demo>
   <CertificateBasic />
   <template #code>
 

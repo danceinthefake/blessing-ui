@@ -6,7 +6,7 @@ title: Pareto
 
 Cari penyebab yang paling sering muncul.
 
-<Demo lang="en">
+<Demo>
   <ParetoBasic />
   <template #code>
 

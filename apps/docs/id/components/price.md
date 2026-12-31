@@ -6,7 +6,7 @@ title: Price
 
 Periksa harga sekarang dan potongannya.
 
-<Demo lang="en">
+<Demo>
   <PriceBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: CsvImport
 
 Cocokkan kolom sebelum mengimpor baris CSV.
 
-<Demo lang="en">
+<Demo>
   <CsvImportBasic />
   <template #code>
 

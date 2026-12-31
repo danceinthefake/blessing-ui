@@ -6,7 +6,7 @@ title: WeatherForecast
 
 Periksa prakiraan cuaca beberapa hari ke depan.
 
-<Demo lang="en">
+<Demo>
   <WeatherForecastBasic />
   <template #code>
 

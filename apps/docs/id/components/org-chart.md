@@ -6,7 +6,7 @@ title: OrgChart
 
 Telusuri garis pelaporan dalam organisasi.
 
-<Demo lang="en">
+<Demo>
   <OrgChartBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: UptimeBar
 
 Temukan waktu terjadinya gangguan layanan.
 
-<Demo lang="en">
+<Demo>
   <UptimeBarBasic />
   <template #code>
 

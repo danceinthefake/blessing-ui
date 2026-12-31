@@ -6,7 +6,7 @@ title: CodeTabs
 
 Bandingkan penerapan dalam beberapa bahasa.
 
-<Demo lang="en">
+<Demo>
   <CodeTabsBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Popover
 
 Buka rincian di dekat tombol pemicu.
 
-<Demo lang="en">
+<Demo>
   <PopoverBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Buka rincian di dekat tombol pemicu.
   </template>
 </Demo>
 
-<Demo lang="en" title="Manual">
+<Demo title="Manual">
   <PopoverManual />
   <template #code>
 
@@ -24,7 +24,7 @@ Buka rincian di dekat tombol pemicu.
   </template>
 </Demo>
 
-<Demo lang="en" title="Panah">
+<Demo title="Panah">
   <PopoverArrow />
   <template #code>
 

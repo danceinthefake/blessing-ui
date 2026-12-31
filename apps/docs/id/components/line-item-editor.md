@@ -6,7 +6,7 @@ title: LineItemEditor
 
 Ubah jumlah barang lalu periksa total baru.
 
-<Demo lang="en">
+<Demo>
   <LineItemEditorBasic />
   <template #code>
 

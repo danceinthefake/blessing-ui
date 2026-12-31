@@ -6,7 +6,7 @@ title: Link
 
 Buka halaman tujuan dari sebuah tautan.
 
-<Demo lang="en">
+<Demo>
   <LinkBasic />
   <template #code>
 

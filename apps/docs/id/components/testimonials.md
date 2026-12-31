@@ -6,7 +6,7 @@ title: Testimonials
 
 Baca pengalaman pelanggan.
 
-<Demo lang="en">
+<Demo>
   <TestimonialsBasic />
   <template #code>
 

@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Periksa hasil pengukuran hari ini lalu tandai obat yang sudah diminum.</p>
 
-<BlockDemo :frame="/blocks/health-frame" />
+<BlockDemo :frame="/id/blocks/health-frame" />
 
 Bandingkan hasil pengukuran contoh dengan rentangnya, lalu lihat catatan tidur, kebiasaan mingguan, dan jadwal kunjungan. Saat mengubah jadwal, kamu bisa memilih waktu yang masih tersedia.
 

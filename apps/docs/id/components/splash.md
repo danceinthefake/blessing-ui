@@ -6,7 +6,7 @@ title: Splash
 
 Perkenalkan aplikasi saat mulai dimuat.
 
-<Demo lang="en">
+<Demo>
   <SplashBasic />
   <template #code>
 

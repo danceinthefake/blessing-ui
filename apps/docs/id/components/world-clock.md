@@ -6,7 +6,7 @@ title: WorldClock
 
 Bandingkan waktu di beberapa kota.
 
-<Demo lang="en">
+<Demo>
   <WorldClockBasic />
   <template #code>
 

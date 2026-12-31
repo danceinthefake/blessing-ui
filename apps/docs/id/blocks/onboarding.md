@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Beri nama ruang kerja, undang rekan, lalu pilih palet.</p>
 
-<BlockDemo :frame="/blocks/onboarding-frame" />
+<BlockDemo :frame="/id/blocks/onboarding-frame" />
 
 Penanda langkah menunjukkan bagian yang sedang kamu isi. Setelah langkah ketiga, layar terakhir menandai bahwa penyiapan selesai.
 

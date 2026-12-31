@@ -6,7 +6,7 @@ title: Mention
 
 Sebut seseorang saat menulis pesan.
 
-<Demo lang="en">
+<Demo>
   <MentionBasic />
   <template #code>
 

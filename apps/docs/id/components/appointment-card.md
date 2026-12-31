@@ -6,7 +6,7 @@ title: AppointmentCard
 
 Periksa waktu dan tempat kunjungan.
 
-<Demo lang="en">
+<Demo>
   <AppointmentCardBasic />
   <template #code>
 

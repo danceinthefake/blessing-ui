@@ -6,7 +6,7 @@ title: PasswordInput
 
 Periksa kata sandi sebelum mengirim formulir.
 
-<Demo lang="en">
+<Demo>
   <PasswordInputBasic />
   <template #code>
 

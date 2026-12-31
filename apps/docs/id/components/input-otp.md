@@ -6,7 +6,7 @@ title: InputOTP
 
 Masukkan kode verifikasi sekali pakai.
 
-<Demo lang="en">
+<Demo>
   <InputOTPBasic />
   <template #code>
 

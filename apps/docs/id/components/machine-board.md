@@ -6,7 +6,7 @@ title: MachineBoard
 
 Bandingkan keadaan mesin pada satu lini.
 
-<Demo lang="en">
+<Demo>
   <MachineBoardBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: BodyMap
 
 Tandai bagian tubuh pada gambar.
 
-<Demo lang="en">
+<Demo>
   <BodyMapBasic />
   <template #code>
 

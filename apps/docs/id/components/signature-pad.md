@@ -6,7 +6,7 @@ title: SignaturePad
 
 Buat tanda tangan lalu ulangi dari awal.
 
-<Demo lang="en">
+<Demo>
   <SignaturePadBasic />
   <template #code>
 

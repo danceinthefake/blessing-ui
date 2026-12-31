@@ -6,7 +6,7 @@ title: ScatterChart
 
 Cari hubungan antara dua besaran.
 
-<Demo lang="en">
+<Demo>
   <ScatterChartBasic />
   <template #code>
 

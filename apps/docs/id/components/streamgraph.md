@@ -6,7 +6,7 @@ title: Streamgraph
 
 Ikuti perubahan sumbangan tiap kelompok dari waktu ke waktu.
 
-<Demo lang="en">
+<Demo>
   <StreamgraphBasic />
   <template #code>
 

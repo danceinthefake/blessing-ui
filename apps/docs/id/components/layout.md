@@ -6,7 +6,7 @@ title: Layout
 
 Buka panel samping lalu ubah lebar aplikasi.
 
-[Buka contoh Layout dalam bahasa Inggris di tab baru ↗](/layout-example){target="_blank"}
+[Buka contoh Layout di tab baru ↗](/id/layout-example){target="_blank"}
 
 <<< ../../demos/LayoutFull.svelte
 

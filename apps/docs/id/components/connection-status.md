@@ -6,7 +6,7 @@ title: ConnectionStatus
 
 Periksa apakah sambungan sudah pulih.
 
-<Demo lang="en">
+<Demo>
   <ConnectionStatusBasic />
   <template #code>
 

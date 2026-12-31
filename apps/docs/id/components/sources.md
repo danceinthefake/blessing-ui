@@ -6,7 +6,7 @@ title: Sources
 
 Buka rujukan yang mendasari jawaban.
 
-<Demo lang="en">
+<Demo>
   <SourcesBasic />
   <template #code>
 

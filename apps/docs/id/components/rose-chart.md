@@ -6,7 +6,7 @@ title: RoseChart
 
 Bandingkan nilai menurut panjang sektor.
 
-<Demo lang="en">
+<Demo>
   <RoseChartBasic />
   <template #code>
 

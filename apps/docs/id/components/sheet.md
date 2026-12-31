@@ -6,7 +6,7 @@ title: Sheet
 
 Buka panel dari tepi layar.
 
-<Demo lang="en">
+<Demo>
   <SheetBasic />
   <template #code>
 

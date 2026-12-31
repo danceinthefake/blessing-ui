@@ -4,9 +4,9 @@ title: Toggle
 
 # Toggle
 
-Tekan Bold lagi untuk membatalkan pilihan.
+Tekan Tebal lagi untuk membatalkan pilihan.
 
-<Demo lang="en">
+<Demo>
   <ToggleBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Tekan Bold lagi untuk membatalkan pilihan.
   </template>
 </Demo>
 
-<Demo lang="en" title="Kelompok tombol">
+<Demo title="Kelompok tombol">
   <ToggleGroupBasic />
   <template #code>
 

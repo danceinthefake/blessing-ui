@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Buka folder lalu beralih antara tampilan kisi dan daftar.</p>
 
-<BlockDemo :frame="/blocks/files-frame" />
+<BlockDemo :frame="/id/blocks/files-frame" />
 
 Cari atau unggah berkas di folder yang sedang terbuka. Pilih berkas untuk melihat rincian, mengganti nama, atau menghapusnya. Indikator ruang penyimpanan menunjukkan kapasitas yang terpakai.
 

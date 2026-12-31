@@ -6,7 +6,7 @@ title: Fieldset
 
 Kelompokkan isian yang berkaitan di bawah satu judul.
 
-<Demo lang="en">
+<Demo>
   <FieldsetBasic />
   <template #code>
 

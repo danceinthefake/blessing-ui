@@ -6,7 +6,7 @@ title: Pictogram
 
 Hitung jumlah dari simbol berulang.
 
-<Demo lang="en">
+<Demo>
   <PictogramBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Flashcards
 
 Ingat jawaban sebelum membalik kartu.
 
-<Demo lang="en">
+<Demo>
   <FlashcardsBasic />
   <template #code>
 

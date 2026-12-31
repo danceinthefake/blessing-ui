@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Ikuti tombol utama dari pengantar produk.</p>
 
-<BlockDemo :frame="/blocks/landing-frame" />
+<BlockDemo :frame="/id/blocks/landing-frame" />
 
 Bandingkan fitur, angka, dan pengalaman pelanggan. Setelah pertanyaan umum, kamu bisa menemukan kembali ajakan untuk mencoba produk.
 

@@ -6,7 +6,7 @@ title: LiveBlog
 
 Ikuti perkembangan berita dari waktu ke waktu.
 
-<Demo lang="en">
+<Demo>
   <LiveBlogBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: OrderSummary
 
 Periksa barang dan jumlah akhir sebelum memesan.
 
-<Demo lang="en">
+<Demo>
   <OrderSummaryBasic />
   <template #code>
 

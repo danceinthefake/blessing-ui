@@ -6,7 +6,7 @@ title: QualityCheck
 
 Catat hasil pemeriksaan mutu.
 
-<Demo lang="en">
+<Demo>
   <QualityCheckBasic />
   <template #code>
 

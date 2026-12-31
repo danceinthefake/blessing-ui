@@ -43,7 +43,8 @@ async function main() {
   if (diff) throw new Error(diff + " pages differ");
   // Readers only need one language. Keep the search download independent
   // of the size of the other edition.
-  const index = searchEntries();
+  // Search should lead to the instructions, never to a bare preview.
+  const index = searchEntries().filter(({ url }) => !/(?:-frame|\/site-full|\/(?:layout|stage)-example)$/.test(url));
   for (const id of [false, true]) {
     const entries = index.filter(({ url }) => (url === "/id" || url.startsWith("/id/")) === id);
     writeFileSync(resolve(kit, id ? "static/search-id.json" : "static/search.json"), JSON.stringify(entries));

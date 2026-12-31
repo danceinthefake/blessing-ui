@@ -6,7 +6,7 @@ title: CourseCard
 
 Periksa isi kursus sebelum mulai belajar.
 
-<Demo lang="en">
+<Demo>
   <CourseCardBasic />
   <template #code>
 

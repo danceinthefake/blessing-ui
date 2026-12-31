@@ -6,7 +6,7 @@ title: DeferredContent
 
 Muat bagian halaman saat mulai terlihat.
 
-<Demo lang="en">
+<Demo>
   <DeferredContentBasic />
   <template #code>
 

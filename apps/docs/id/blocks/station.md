@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Catat satu unit yang selesai lalu periksa jumlahnya di perintah kerja.</p>
 
-<BlockDemo :frame="/blocks/station-frame" />
+<BlockDemo :frame="/id/blocks/station-frame" />
 
 Ikuti petunjuk dan periksa mutu setiap unit. Jumlah unit yang lolos dan yang ditolak dicatat terpisah. Saat menjeda produksi, kamu diminta memilih alasannya.
 

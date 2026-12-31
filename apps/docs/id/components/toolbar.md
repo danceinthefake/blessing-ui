@@ -6,7 +6,7 @@ title: Toolbar
 
 Kelompokkan perintah penyuntingan.
 
-<Demo lang="en">
+<Demo>
   <ToolbarBasic />
   <template #code>
 

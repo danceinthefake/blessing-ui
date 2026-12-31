@@ -6,7 +6,7 @@ title: Candlestick
 
 Bandingkan harga pembukaan dan penutupan.
 
-<Demo lang="en">
+<Demo>
   <CandlestickBasic />
   <template #code>
 

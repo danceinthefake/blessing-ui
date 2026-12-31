@@ -6,7 +6,7 @@ title: ApiEndpoint
 
 Cari metode dan alamat permintaan API.
 
-<Demo lang="en">
+<Demo>
   <ApiEndpointBasic />
   <template #code>
 

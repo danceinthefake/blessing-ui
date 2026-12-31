@@ -6,7 +6,7 @@ title: Markdown
 
 Baca dokumen Markdown yang sudah diformat.
 
-<Demo lang="en">
+<Demo>
   <MarkdownBasic />
   <template #code>
 

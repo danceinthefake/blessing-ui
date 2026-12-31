@@ -6,7 +6,7 @@ title: CallScreen
 
 Periksa siapa yang hadir dalam panggilan.
 
-<Demo lang="en">
+<Demo>
   <CallScreenBasic />
   <template #code>
 

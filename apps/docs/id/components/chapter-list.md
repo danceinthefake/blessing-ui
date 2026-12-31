@@ -6,7 +6,7 @@ title: ChapterList
 
 Lompat ke bab tertentu dalam rekaman.
 
-<Demo lang="en">
+<Demo>
   <ChapterListBasic />
   <template #code>
 

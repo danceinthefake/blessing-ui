@@ -6,7 +6,7 @@ title: CodeBlock
 
 Baca dan salin contoh kode.
 
-<Demo lang="en">
+<Demo>
   <CodeBlockBasic />
   <template #code>
 

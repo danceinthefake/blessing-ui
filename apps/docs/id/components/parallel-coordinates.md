@@ -6,7 +6,7 @@ title: ParallelCoordinates
 
 Bandingkan catatan menurut beberapa ukuran.
 
-<Demo lang="en">
+<Demo>
   <ParallelCoordinatesBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: SceneButtons
 
 Terapkan sekumpulan pengaturan perangkat.
 
-<Demo lang="en">
+<Demo>
   <SceneButtonsBasic />
   <template #code>
 

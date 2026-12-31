@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Saring baris, hapus beberapa pilihan, lalu urungkan penghapusan.</p>
 
-<BlockDemo :frame="/blocks/data-page-frame" />
+<BlockDemo :frame="/id/blocks/data-page-frame" />
 
 Cari dan urutkan data di tabel, lalu pilih beberapa baris sekaligus. Setelah menghapusnya, kamu bisa mengembalikan baris tadi dalam satu langkah.
 

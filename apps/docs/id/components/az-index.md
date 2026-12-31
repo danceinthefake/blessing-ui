@@ -6,7 +6,7 @@ title: AzIndex
 
 Cari nama menurut huruf awal.
 
-<Demo lang="en">
+<Demo>
   <AzIndexBasic />
   <template #code>
 

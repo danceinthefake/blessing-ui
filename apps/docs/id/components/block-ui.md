@@ -6,7 +6,7 @@ title: BlockUI
 
 Cegah perubahan selama permintaan diproses.
 
-<Demo lang="en">
+<Demo>
   <BlockUIBasic />
   <template #code>
 

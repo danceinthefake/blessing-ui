@@ -6,7 +6,7 @@ title: Toc
 
 Lompat ke judul dalam dokumen panjang.
 
-<Demo lang="en">
+<Demo>
   <TocBasic />
   <template #code>
 

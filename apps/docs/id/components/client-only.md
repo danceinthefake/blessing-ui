@@ -6,7 +6,7 @@ title: ClientOnly
 
 Tunda fitur peramban hingga halaman siap.
 
-<Demo lang="en">
+<Demo>
   <ClientOnlyBasic />
   <template #code>
 

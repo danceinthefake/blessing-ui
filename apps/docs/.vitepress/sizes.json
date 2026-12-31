@@ -531,12 +531,12 @@
   },
   {
     "name": "BlessDatePicker",
-    "js": 6803,
+    "js": 6807,
     "css": 1776
   },
   {
     "name": "BlessDateTimePicker",
-    "js": 7862,
+    "js": 7867,
     "css": 1899
   },
   {
@@ -1381,7 +1381,7 @@
   },
   {
     "name": "BlessPresetRange",
-    "js": 4994,
+    "js": 4998,
     "css": 1503
   },
   {

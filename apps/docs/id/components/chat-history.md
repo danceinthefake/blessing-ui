@@ -6,7 +6,7 @@ title: ChatHistory
 
 Temukan kembali percakapan lama.
 
-<Demo lang="en">
+<Demo>
   <ChatHistoryBasic />
   <template #code>
 

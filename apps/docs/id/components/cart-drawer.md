@@ -6,7 +6,7 @@ title: CartDrawer
 
 Tinjau keranjang tanpa meninggalkan halaman.
 
-<Demo lang="en">
+<Demo>
   <CartDrawerBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Banner
 
 Umumkan perubahan yang berlaku di seluruh halaman.
 
-<Demo lang="en">
+<Demo>
   <BannerBasic />
   <template #code>
 

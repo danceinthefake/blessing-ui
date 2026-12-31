@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Pilih warna dan periksa ukuran yang masih tersedia.</p>
 
-<BlockDemo :frame="/blocks/product-frame" />
+<BlockDemo :frame="/id/blocks/product-frame" />
 
 Perbesar foto, tentukan jumlah, lalu tambahkan produk ke keranjang. Ukuran yang habis ditandai. Buka tab ulasan untuk menyaringnya berdasarkan jumlah bintang.
 

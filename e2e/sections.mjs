@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
-import { ready } from "./site.mjs";
+import { readFileSync } from "node:fs";
+import { framePages, ready } from "./site.mjs";
 
 export async function checkSections(browser, base) {
+  checkBlockEditions();
   const page = await browser.newPage({
     viewport: { width: 320, height: 640 },
     hasTouch: true,
@@ -42,6 +44,24 @@ export async function checkSections(browser, base) {
     assert.equal(await page.locator(".site-docs-link a").getAttribute("href"), "/id/blocks/");
   } finally {
     await page.close();
+  }
+}
+
+function checkBlockEditions() {
+  for (const path of framePages()) {
+    const slug = path.slice("/blocks/".length, -"-frame".length);
+    const source = `/block-src/${slug}.json`;
+    assert.ok(JSON.parse(readFileSync("apps/docs/dist" + source, "utf8"))["index.svelte"]);
+    for (const prefix of ["", "/id"]) {
+      const root = "apps/docs/dist" + prefix;
+      const guide = readFileSync(`${root}/blocks/${slug}.html`, "utf8");
+      const target = slug === "site" ? 'href="' + prefix + '/blocks/site-full"' : 'src="' + prefix + path + '"';
+      assert.ok(guide.includes(target), path);
+      assert.ok(guide.includes(`data-source="${source}"`), path);
+      const frame = readFileSync(root + path + ".html", "utf8");
+      const local = prefix && slug !== "states" ? "id/examples/" : "";
+      assert.ok(frame.includes(`data-island="${local}blocks/${slug}/index.svelte"`), path);
+    }
   }
 }
 
@@ -88,6 +108,10 @@ async function checkBlocks(page, base, id) {
   await checkSource(page, id);
   await page.setViewportSize({ width: 1366, height: 840 });
   const frame = page.locator(".block__frame");
+  const sheet = page.frameLocator(".block__frame");
+  await sheet.getByRole("button", { name: id ? "Kirim catatan minggu ini" : "Send the week" }).press("Enter");
+  await sheet.getByText("Bayu Nugroho", { exact: true }).first().waitFor();
+  assert.ok(await sheet.getByRole("button", { name: id ? "Terkirim untuk persetujuan" : "Sent for approval" }).isDisabled());
   const desktop = await frame.boundingBox();
   await page.locator('[data-width="phone"]').press("Enter");
   assert.ok((await frame.boundingBox()).width < desktop.width);

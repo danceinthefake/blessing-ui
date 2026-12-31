@@ -6,7 +6,7 @@ title: Bubble
 
 Tempatkan ucapan di samping penuturnya.
 
-<Demo lang="en">
+<Demo>
   <BubbleBasic />
   <template #code>
 

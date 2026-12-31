@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Periksa saldo lalu coba transfer dengan data contoh.</p>
 
-<BlockDemo :frame="/blocks/bank-frame" />
+<BlockDemo :frame="/id/blocks/bank-frame" />
 
 Bandingkan anggaran bulanan dengan transaksi terbaru. Formulir transfer memeriksa jumlahnya sebelum meminta PIN untuk menyelesaikan simulasi.
 

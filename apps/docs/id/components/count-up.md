@@ -6,7 +6,7 @@ title: CountUp
 
 Ikuti perubahan angka hingga nilai akhir.
 
-<Demo lang="en">
+<Demo>
   <CountUpBasic />
   <template #code>
 

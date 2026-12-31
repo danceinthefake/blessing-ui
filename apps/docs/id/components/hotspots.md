@@ -6,7 +6,7 @@ title: Hotspots
 
 Jelajahi titik penting pada gambar.
 
-<Demo lang="en">
+<Demo>
   <HotspotsBasic />
   <template #code>
 

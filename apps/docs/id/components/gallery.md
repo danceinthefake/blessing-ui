@@ -6,7 +6,7 @@ title: Gallery
 
 Telusuri koleksi gambar.
 
-<Demo lang="en">
+<Demo>
   <GalleryBasic />
   <template #code>
 

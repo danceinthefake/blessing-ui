@@ -6,7 +6,7 @@ title: ArtifactPanel
 
 Periksa hasil yang dibuat dalam percakapan.
 
-<Demo lang="en">
+<Demo>
   <ArtifactPanelBasic />
   <template #code>
 

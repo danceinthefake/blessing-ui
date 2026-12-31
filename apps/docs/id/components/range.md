@@ -6,7 +6,7 @@ title: Range
 
 Tetapkan batas bawah dan atas dalam satu rentang.
 
-<Demo lang="en">
+<Demo>
   <RangeBasic />
   <template #code>
 

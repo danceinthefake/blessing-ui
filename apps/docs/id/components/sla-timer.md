@@ -6,7 +6,7 @@ title: SlaTimer
 
 Periksa sisa waktu untuk memenuhi target layanan.
 
-<Demo lang="en">
+<Demo>
   <SlaTimerBasic />
   <template #code>
 

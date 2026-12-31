@@ -6,7 +6,7 @@ title: SelectionToolbar
 
 Jalankan perintah pada teks pilihan.
 
-<Demo lang="en">
+<Demo>
   <SelectionToolbarBasic />
   <template #code>
 

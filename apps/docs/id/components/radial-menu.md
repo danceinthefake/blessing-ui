@@ -6,7 +6,7 @@ title: RadialMenu
 
 Pilih perintah di sekeliling titik tengah.
 
-<Demo lang="en">
+<Demo>
   <RadialMenuBasic />
   <template #code>
 

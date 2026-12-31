@@ -6,7 +6,7 @@ title: RequestInspector
 
 Bandingkan permintaan dengan jawaban server.
 
-<Demo lang="en">
+<Demo>
   <RequestInspectorBasic />
   <template #code>
 

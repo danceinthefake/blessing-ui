@@ -6,7 +6,7 @@ title: Form
 
 Kirim formulir lalu perbaiki isian pertama yang salah.
 
-<Demo lang="en">
+<Demo>
   <FormBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Kirim formulir lalu perbaiki isian pertama yang salah.
   </template>
 </Demo>
 
-<Demo lang="en" title="Dengan skema">
+<Demo title="Dengan skema">
   <FormSchema />
   <template #code>
 

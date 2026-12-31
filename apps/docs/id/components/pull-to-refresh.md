@@ -6,7 +6,7 @@ title: PullToRefresh
 
 Tarik daftar ke bawah untuk memuat hasil terbaru.
 
-<Demo lang="en">
+<Demo>
   <PullToRefreshBasic />
   <template #code>
 

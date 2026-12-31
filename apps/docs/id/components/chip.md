@@ -6,7 +6,7 @@ title: Chip
 
 Hapus satu pilihan tanpa mengubah pilihan lain.
 
-<Demo lang="en">
+<Demo>
   <ChipBasic />
   <template #code>
 

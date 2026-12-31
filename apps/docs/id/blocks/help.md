@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Cari artikel berdasarkan topik lalu saring menurut jenisnya.</p>
 
-<BlockDemo :frame="/blocks/help-frame" />
+<BlockDemo :frame="/id/blocks/help-frame" />
 
 Pertanyaan umum muncul sebelum kamu mengetik. Setiap artikel punya tautan sendiri, daftar bagian, dan tautan ke bacaan terkait.
 

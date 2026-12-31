@@ -6,7 +6,7 @@ title: Steps
 
 Periksa tahap yang sedang berjalan dan tahap berikutnya.
 
-<Demo lang="en">
+<Demo>
   <StepsBasic />
   <template #code>
 

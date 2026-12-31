@@ -6,7 +6,7 @@ title: ScrollTop
 
 Kembali ke awal halaman panjang.
 
-<Demo lang="en">
+<Demo>
   <ScrollTopBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: SleepChart
 
 Ikuti pergantian tahap tidur sepanjang malam.
 
-<Demo lang="en">
+<Demo>
   <SleepChartBasic />
   <template #code>
 

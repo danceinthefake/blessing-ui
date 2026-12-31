@@ -6,7 +6,7 @@ title: Badge
 
 Kenali status atau jumlah dalam ruang sempit.
 
-<Demo lang="en">
+<Demo>
   <BadgeBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Kenali status atau jumlah dalam ruang sempit.
   </template>
 </Demo>
 
-<Demo lang="en" title="Warna">
+<Demo title="Warna">
   <BadgeColors />
   <template #code>
 
@@ -24,7 +24,7 @@ Kenali status atau jumlah dalam ruang sempit.
   </template>
 </Demo>
 
-<Demo lang="en" title="Garis tepi">
+<Demo title="Garis tepi">
   <BadgeOutline />
   <template #code>
 

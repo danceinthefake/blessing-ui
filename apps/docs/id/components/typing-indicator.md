@@ -6,7 +6,7 @@ title: TypingIndicator
 
 Periksa siapa yang sedang menulis balasan.
 
-<Demo lang="en">
+<Demo>
   <TypingIndicatorBasic />
   <template #code>
 

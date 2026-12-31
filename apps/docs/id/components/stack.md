@@ -6,7 +6,7 @@ title: Stack
 
 Ratakan jarak antarunsur dalam baris atau kolom.
 
-<Demo lang="en">
+<Demo>
   <StackBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: LanguageSwitcher
 
 Pilih bahasa antarmuka.
 
-<Demo lang="en">
+<Demo>
   <LanguageSwitcherBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Pilih bahasa antarmuka.
   </template>
 </Demo>
 
-<Demo lang="en" title="Tautan">
+<Demo title="Tautan">
   <LanguageSwitcherLinks />
   <template #code>
 

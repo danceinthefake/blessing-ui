@@ -6,7 +6,7 @@ title: PaletteToggle
 
 Coba palet warna lain pada halaman.
 
-<Demo lang="en">
+<Demo>
   <PaletteToggleBasic />
   <template #code>
 

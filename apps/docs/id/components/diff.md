@@ -6,7 +6,7 @@ title: Diff
 
 Tinjau penambahan dan penghapusan di antara dua revisi.
 
-<Demo lang="en">
+<Demo>
   <DiffBasic />
   <template #code>
 

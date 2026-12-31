@@ -6,7 +6,7 @@ title: BumpChart
 
 Lacak perubahan peringkat.
 
-<Demo lang="en">
+<Demo>
   <BumpChartBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: EmailComposer
 
 Tulis surel untuk penerima yang dipilih.
 
-<Demo lang="en">
+<Demo>
   <EmailComposerBasic />
   <template #code>
 

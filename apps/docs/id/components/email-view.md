@@ -6,7 +6,7 @@ title: EmailView
 
 Periksa pengirim dan penerima sebelum membalas surel.
 
-<Demo lang="en">
+<Demo>
   <EmailViewBasic />
   <template #code>
 

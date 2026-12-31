@@ -6,7 +6,7 @@ title: Reactions
 
 Beri tanggapan pada pesan lalu tarik kembali.
 
-<Demo lang="en">
+<Demo>
   <ReactionsBasic />
   <template #code>
 

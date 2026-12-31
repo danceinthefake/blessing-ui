@@ -6,7 +6,7 @@ title: SidebarNav
 
 Pindah bagian dari bilah samping.
 
-<Demo lang="en">
+<Demo>
   <SidebarNavBasic />
   <template #code>
 

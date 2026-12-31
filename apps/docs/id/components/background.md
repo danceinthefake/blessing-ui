@@ -6,7 +6,7 @@ title: Background
 
 Letakkan latar di belakang isi bagian.
 
-<Demo lang="en">
+<Demo>
   <BackgroundBasic />
   <template #code>
 

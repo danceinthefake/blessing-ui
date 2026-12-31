@@ -6,7 +6,7 @@ title: CouponInput
 
 Terapkan kode diskon pada pesanan.
 
-<Demo lang="en">
+<Demo>
   <CouponInputBasic />
   <template #code>
 

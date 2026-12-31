@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Beralih dari tagihan bulanan ke tahunan untuk membandingkan paket.</p>
 
-<BlockDemo :frame="/blocks/pricing-frame" />
+<BlockDemo :frame="/id/blocks/pricing-frame" />
 
 Bandingkan fitur ketiga paket dengan periode tagihan yang sama. Penanda rekomendasi membantu menemukan paket yang disarankan.
 

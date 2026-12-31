@@ -6,7 +6,7 @@ title: Table
 
 Bandingkan catatan menurut baris dan kolom.
 
-<Demo lang="en">
+<Demo>
   <TableBasic />
   <template #code>
 

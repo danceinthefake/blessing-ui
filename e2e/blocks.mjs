@@ -76,7 +76,12 @@ for (const { slug } of blocks)
       if (w === 320 && slug === "timesheet") {
         const html = await response.text();
         expect(html.includes("Market stall"), "the server must show the week before mount");
-        expect(html.split("</head>")[0].includes("/islands/assets/timesheet.css"), "first paint needs the block styles");
+        // Check the CSS linked by the server. Each edition has its own compiled filename.
+        const links = html.split("</head>")[0].matchAll(/href="(\/islands\/assets\/[^"]+\.css)"/g);
+        const styles = await Promise.all(
+          [...links].map(async ([, href]) => (await p.request.get(new URL(href, base).href)).text()),
+        );
+        expect(styles.some((css) => css.includes(".ts__body")), "first paint needs the block styles");
       }
       await ready(p);
       // the pointer rests at 0,0 and would hover, and so fade, whatever sits there

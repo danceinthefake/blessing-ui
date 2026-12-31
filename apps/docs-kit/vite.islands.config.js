@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { globSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { defineConfig } from "vite";
@@ -7,6 +7,22 @@ const kit = import.meta.dirname;
 const repo = resolve(kit, "../..");
 const docs = resolve(kit, "../docs");
 const svelteSrc = resolve(repo, "packages/svelte/src");
+
+// Give each public example a stable URL. The page already names the example,
+// so the browser never needs a list of every demo in both languages.
+function exampleEntries() {
+  const files = globSync([
+    "demos/**/*.svelte",
+    "blocks/*/index.svelte",
+    "id/examples/demos/**/*.svelte",
+    "id/examples/blocks/*/index.svelte",
+    "id/examples/SiteFull.svelte",
+  ], { cwd: docs });
+  return Object.fromEntries(files.map((file) => {
+    const name = file.replaceAll("\\", "/").replace(/\.svelte$/, "");
+    return ["examples/" + name, resolve(docs, file)];
+  }));
+}
 
 function dotIslands() {
   const dir = resolve(docs, ".vitepress/islands");
@@ -42,9 +58,10 @@ export default defineConfig({
     emptyOutDir: true,
     manifest: true,
     rollupOptions: {
-      input: resolve(kit, "src/islands-client.js"),
+      preserveEntrySignatures: "strict",
+      input: { islands: resolve(kit, "src/islands-client.js"), ...exampleEntries() },
       output: {
-        entryFileNames: "islands.js",
+        entryFileNames: "[name].js",
         chunkFileNames: "chunks/[name].js",
         assetFileNames: "assets/[name][extname]",
       },

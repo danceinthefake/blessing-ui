@@ -6,7 +6,7 @@ title: Changelog
 
 Cari perubahan sejak rilis terakhir.
 
-<Demo lang="en">
+<Demo>
   <ChangelogBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Slider
 
 Geser penanda untuk menyesuaikan nilai.
 
-<Demo lang="en">
+<Demo>
   <SliderBasic />
   <template #code>
 

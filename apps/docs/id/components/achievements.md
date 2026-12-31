@@ -6,7 +6,7 @@ title: Achievements
 
 Periksa pencapaian yang sudah diraih.
 
-<Demo lang="en">
+<Demo>
   <AchievementsBasic />
   <template #code>
 

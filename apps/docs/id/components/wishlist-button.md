@@ -6,7 +6,7 @@ title: WishlistButton
 
 Simpan produk untuk nanti lalu keluarkan dari daftar.
 
-<Demo lang="en">
+<Demo>
   <WishlistButtonBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: ContinueWatching
 
 Lanjutkan episode yang belum selesai.
 
-<Demo lang="en">
+<Demo>
   <ContinueWatchingBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Uploader
 
 Pilih berkas lalu ikuti kemajuan unggahan.
 
-<Demo lang="en">
+<Demo>
   <UploaderBasic />
   <template #code>
 

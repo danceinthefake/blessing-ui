@@ -6,7 +6,7 @@ title: TrendList
 
 Cari topik yang mulai ramai dibicarakan.
 
-<Demo lang="en">
+<Demo>
   <TrendListBasic />
   <template #code>
 

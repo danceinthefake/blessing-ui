@@ -6,7 +6,7 @@ title: Card
 
 Satukan informasi dan tindakan untuk satu topik.
 
-<Demo lang="en">
+<Demo>
   <CardBasic />
   <template #code>
 

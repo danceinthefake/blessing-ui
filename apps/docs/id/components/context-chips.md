@@ -6,7 +6,7 @@ title: ContextChips
 
 Periksa lampiran yang menyertai permintaan.
 
-<Demo lang="en">
+<Demo>
   <ContextChipsBasic />
   <template #code>
 

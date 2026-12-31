@@ -6,7 +6,7 @@ title: RuleBuilder
 
 Tentukan kapan aturan harus dijalankan.
 
-<Demo lang="en">
+<Demo>
   <RuleBuilderBasic />
   <template #code>
 

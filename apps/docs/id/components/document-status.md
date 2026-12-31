@@ -6,7 +6,7 @@ title: DocumentStatus
 
 Cari tahap dokumen yang perlu ditindaklanjuti.
 
-<Demo lang="en">
+<Demo>
   <DocumentStatusBasic />
   <template #code>
 

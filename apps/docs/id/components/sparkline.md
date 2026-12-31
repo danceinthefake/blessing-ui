@@ -6,7 +6,7 @@ title: Sparkline
 
 Baca arah perubahan di samping angka terakhir.
 
-<Demo lang="en" title="Garis, batang, serta untung dan rugi">
+<Demo title="Garis, batang, serta untung dan rugi">
   <SparklineBasic />
   <template #code>
 

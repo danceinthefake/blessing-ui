@@ -6,7 +6,7 @@ title: RangeCalendar
 
 Pilih tanggal awal dan akhir.
 
-<Demo lang="en" title="Ketersediaan">
+<Demo title="Ketersediaan">
   <RangeCalendarBasic />
   <template #code>
 

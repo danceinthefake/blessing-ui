@@ -6,7 +6,7 @@ title: Alert
 
 Tutup pemberitahuan rilis lalu tampilkan kembali.
 
-<Demo lang="en">
+<Demo>
   <AlertBasic />
   <template #code>
 

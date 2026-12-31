@@ -6,7 +6,7 @@ title: ShiftHandover
 
 Serahkan pekerjaan yang tertunda ke tim berikutnya.
 
-<Demo lang="en">
+<Demo>
   <ShiftHandoverBasic />
   <template #code>
 

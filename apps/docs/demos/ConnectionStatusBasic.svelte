@@ -4,6 +4,7 @@
   // in an app this follows the socket, for example Phoenix's onOpen, onError, and onClose
   let state = $state<"online" | "connecting" | "offline">("online");
   const states = ["online", "connecting", "offline"] as const;
+  const labels = { online: "Online", connecting: "Connecting", offline: "Offline" };
 </script>
 
 <div class="col">
@@ -17,7 +18,7 @@
           state = s;
         }}
       >
-        Socket {s}
+        Socket {labels[s]}
       </BlessButton>
     {/each}
   </div>

@@ -6,7 +6,7 @@ title: SmallMultiples
 
 Bandingkan tren yang sama di beberapa kelompok.
 
-<Demo lang="en">
+<Demo>
   <SmallMultiplesBasic />
   <template #code>
 

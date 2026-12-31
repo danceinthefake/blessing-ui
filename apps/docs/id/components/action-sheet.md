@@ -6,7 +6,7 @@ title: ActionSheet
 
 Pilih tindakan dari panel bawah.
 
-<Demo lang="en">
+<Demo>
   <ActionSheetBasic />
   <template #code>
 

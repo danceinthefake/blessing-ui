@@ -6,7 +6,7 @@ title: Lyrics
 
 Ikuti baris yang sedang dinyanyikan.
 
-<Demo lang="en">
+<Demo>
   <LyricsBasic />
   <template #code>
 

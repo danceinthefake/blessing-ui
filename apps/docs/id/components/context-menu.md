@@ -6,7 +6,7 @@ title: ContextMenu
 
 Cari tindakan untuk entri tertentu.
 
-<Demo lang="en">
+<Demo>
   <ContextMenuBasic />
   <template #code>
 

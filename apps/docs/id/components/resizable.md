@@ -6,7 +6,7 @@ title: Resizable
 
 Sesuaikan lebar dua panel yang berdampingan.
 
-<Demo lang="en">
+<Demo>
   <ResizableBasic />
   <template #code>
 

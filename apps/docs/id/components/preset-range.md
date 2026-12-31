@@ -6,7 +6,7 @@ title: PresetRange
 
 Pilih rentang tanggal yang sering dipakai.
 
-<Demo lang="en">
+<Demo>
   <PresetRangeBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: InfiniteScroll
 
 Muat hasil tambahan saat mencapai akhir daftar.
 
-<Demo lang="en">
+<Demo>
   <InfiniteScrollBasic />
   <template #code>
 

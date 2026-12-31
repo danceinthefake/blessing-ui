@@ -6,7 +6,7 @@ title: Tooltip
 
 Baca petunjuk singkat saat kontrol mendapat fokus.
 
-<Demo lang="en">
+<Demo>
   <TooltipBasic />
   <template #code>
 

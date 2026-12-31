@@ -6,7 +6,7 @@ title: MeasureConverter
 
 Ubah hasil pengukuran ke satuan lain.
 
-<Demo lang="en">
+<Demo>
   <MeasureConverterBasic />
   <template #code>
 

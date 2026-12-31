@@ -6,7 +6,7 @@ title: UnitConverter
 
 Konversikan jumlah antarunit.
 
-<Demo lang="en">
+<Demo>
   <UnitConverterBasic />
   <template #code>
 

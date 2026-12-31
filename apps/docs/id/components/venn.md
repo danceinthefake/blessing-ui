@@ -6,7 +6,7 @@ title: Venn
 
 Temukan anggota yang sama di antara kelompok.
 
-<Demo lang="en">
+<Demo>
   <VennBasic />
   <template #code>
 

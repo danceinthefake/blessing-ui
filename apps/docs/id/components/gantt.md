@@ -6,7 +6,7 @@ title: Gantt
 
 Bandingkan jadwal tugas pada garis waktu proyek.
 
-<Demo lang="en">
+<Demo>
   <GanttBasic />
   <template #code>
 

@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Coba menu navigasi di layar komputer dan ponsel.</p>
 
-<BlockDemo :frame="/blocks/header-frame" />
+<BlockDemo :frame="/id/blocks/header-frame" />
 
 Di layar lebar, tautan dan menu tarik turun berada di samping nama situs, pengalih tema, dan tombol masuk. Di ponsel, buka tombol menu untuk melihat tautannya.
 

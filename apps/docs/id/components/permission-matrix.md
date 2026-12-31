@@ -6,7 +6,7 @@ title: PermissionMatrix
 
 Bandingkan hak akses tiap peran.
 
-<Demo lang="en">
+<Demo>
   <PermissionMatrixBasic />
   <template #code>
 

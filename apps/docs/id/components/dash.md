@@ -6,7 +6,7 @@ title: Dash
 
 Pisahkan dua keterangan pendek dalam satu baris.
 
-<Demo lang="en">
+<Demo>
   <DashBasic />
   <template #code>
 

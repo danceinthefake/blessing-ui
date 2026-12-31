@@ -6,7 +6,7 @@ title: Swap
 
 Ganti keadaan dan periksa perubahan ikonnya.
 
-<Demo lang="en">
+<Demo>
   <SwapBasic />
   <template #code>
 

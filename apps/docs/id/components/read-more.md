@@ -6,7 +6,7 @@ title: ReadMore
 
 Baca kelanjutan teks tanpa berpindah halaman.
 
-<Demo lang="en">
+<Demo>
   <ReadMoreBasic />
   <template #code>
 

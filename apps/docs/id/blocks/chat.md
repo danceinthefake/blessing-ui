@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Kirim pesan dan ikuti balasannya di akhir percakapan.</p>
 
-<BlockDemo :frame="/blocks/chat-frame" />
+<BlockDemo :frame="/id/blocks/chat-frame" />
 
 Tekan Enter untuk mengirim setelah selesai menyusun teks. Saat kamu masih memilih karakter dengan metode input, Enter menyelesaikan pilihan itu. Penanda mengetik muncul selagi kamu menunggu balasan.
 

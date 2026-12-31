@@ -6,7 +6,7 @@ title: Spreadsheet
 
 Sunting nilai dalam kisi sel.
 
-<Demo lang="en">
+<Demo>
   <SpreadsheetBasic />
   <template #code>
 

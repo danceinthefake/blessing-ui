@@ -6,7 +6,7 @@ title: LessonPath
 
 Cari pelajaran yang bisa dilanjutkan.
 
-<Demo lang="en">
+<Demo>
   <LessonPathBasic />
   <template #code>
 

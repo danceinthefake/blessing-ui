@@ -6,7 +6,7 @@ title: Footnotes
 
 Buka catatan kaki lalu kembali ke kalimat asal.
 
-<Demo lang="en">
+<Demo>
   <FootnotesBasic />
   <template #code>
 

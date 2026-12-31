@@ -1,0 +1,161 @@
+{
+  "BlessBanner": {
+    "label": "Pengumuman"
+  },
+  "BlessBottomTabs": {
+    "label": "Utama"
+  },
+  "BlessBreadcrumb": {
+    "label": "Jejak halaman"
+  },
+  "BlessCarousel": {
+    "label": "Karusel"
+  },
+  "BlessCodeBlock": {
+    "label": "Kode"
+  },
+  "BlessCodeTabs": {
+    "label": "Perintah"
+  },
+  "BlessCommand": {
+    "placeholder": "Ketik perintah…",
+    "label": "Cari perintah",
+    "emptyText": "Tidak ada hasil."
+  },
+  "BlessCompare": {
+    "label": "Bandingkan"
+  },
+  "BlessDataTable": {
+    "searchPlaceholder": "Cari…",
+    "emptyText": "Tidak ada baris."
+  },
+  "BlessDataView": {
+    "label": "Daftar item"
+  },
+  "BlessDatePicker": {
+    "placeholder": "Pilih tanggal"
+  },
+  "BlessDateTimePicker": {
+    "placeholder": "Pilih tanggal"
+  },
+  "BlessEditor": {
+    "label": "Pemformatan"
+  },
+  "BlessFileInput": {
+    "label": "Taruh berkas di sini atau klik untuk memilih"
+  },
+  "BlessInputTags": {
+    "label": "Tag"
+  },
+  "BlessLoadingBar": {
+    "label": "Memuat"
+  },
+  "BlessMention": {
+    "label": "Saran"
+  },
+  "BlessNavigationMenu": {
+    "label": "Utama"
+  },
+  "BlessOnboardingChecklist": {
+    "title": "Langkah awal"
+  },
+  "BlessOrderList": {
+    "label": "Urutkan ulang"
+  },
+  "BlessPageNav": {
+    "labels": {
+      "nav": "Navigasi halaman",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya"
+    }
+  },
+  "BlessPagination": {
+    "label": "Navigasi halaman"
+  },
+  "BlessPasswordMeter": {
+    "labels": [
+      "Lemah",
+      "Cukup",
+      "Baik",
+      "Kuat"
+    ],
+    "ruleState": [
+      "terpenuhi",
+      "belum terpenuhi"
+    ]
+  },
+  "BlessRange": {
+    "label": "Rentang"
+  },
+  "BlessRating": {
+    "label": "Penilaian"
+  },
+  "BlessReportDialog": {
+    "reasons": [
+      "Spam",
+      "Pelecehan atau ujaran kebencian",
+      "Kekerasan atau bahaya",
+      "Informasi palsu",
+      "Lainnya"
+    ]
+  },
+  "BlessResizable": {
+    "label": "Ubah ukuran"
+  },
+  "BlessReturnRequest": {
+    "reasons": [
+      "Rusak atau pecah",
+      "Barang salah",
+      "Tidak sesuai deskripsi",
+      "Tidak diperlukan lagi"
+    ]
+  },
+  "BlessShortcutRecorder": {
+    "label": "Pintasan",
+    "placeholder": "Belum diatur"
+  },
+  "BlessSidebarNav": {
+    "label": "Utama"
+  },
+  "BlessSignaturePad": {
+    "label": "Tanda tangan",
+    "hint": "Bubuhkan tanda tangan di atas"
+  },
+  "BlessSliderCaptcha": {
+    "label": "Geser potongan ke celahnya"
+  },
+  "BlessSpeedDial": {
+    "label": "Tindakan"
+  },
+  "BlessSpinner": {
+    "label": "Memuat"
+  },
+  "BlessSplitView": {
+    "label": "Ubah ukuran daftar"
+  },
+  "BlessSteps": {
+    "label": "Kemajuan"
+  },
+  "BlessTagCloud": {
+    "label": "Tag"
+  },
+  "BlessTimeline": {
+    "label": "Linimasa"
+  },
+  "BlessTimer": {
+    "label": "Pewaktu"
+  },
+  "BlessTimezonePicker": {
+    "placeholder": "Cari kota atau selisih waktu",
+    "emptyText": "Tidak ada hasil."
+  },
+  "BlessTree": {
+    "label": "Struktur pohon"
+  },
+  "BlessTreeSelect": {
+    "label": "Pilih dari hierarki"
+  },
+  "BlessUploader": {
+    "label": "Taruh berkas di sini atau klik untuk memilih"
+  }
+}

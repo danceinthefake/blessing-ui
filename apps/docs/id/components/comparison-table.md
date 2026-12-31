@@ -6,7 +6,7 @@ title: ComparisonTable
 
 Bandingkan pilihan fitur demi fitur.
 
-<Demo lang="en">
+<Demo>
   <ComparisonTableBasic />
   <template #code>
 

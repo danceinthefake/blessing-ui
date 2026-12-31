@@ -6,7 +6,7 @@ title: ContactPicker
 
 Pilih penerima dari daftar kontak.
 
-<Demo lang="en">
+<Demo>
   <ContactPickerBasic />
   <template #code>
 

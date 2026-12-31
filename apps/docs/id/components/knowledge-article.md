@@ -6,7 +6,7 @@ title: KnowledgeArticle
 
 Ikuti langkah penyelesaian masalah.
 
-<Demo lang="en">
+<Demo>
   <KnowledgeArticleBasic />
   <template #code>
 

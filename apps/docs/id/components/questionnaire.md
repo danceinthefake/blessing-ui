@@ -6,7 +6,7 @@ title: Questionnaire
 
 Jawab pertanyaan satu per satu.
 
-<Demo lang="en">
+<Demo>
   <QuestionnaireBasic />
   <template #code>
 

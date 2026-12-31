@@ -6,7 +6,7 @@ title: Modal
 
 Selesaikan tugas dalam dialog lalu kembali ke halaman.
 
-<Demo lang="en">
+<Demo>
   <ModalBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Selesaikan tugas dalam dialog lalu kembali ke halaman.
   </template>
 </Demo>
 
-<Demo lang="en" title="Fragmen URL">
+<Demo title="Fragmen URL">
   <ModalHash />
   <template #code>
 

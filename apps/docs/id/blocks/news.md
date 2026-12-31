@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Pilih kategori untuk mencari pengumuman terbaru.</p>
 
-<BlockDemo :frame="/blocks/news-frame" />
+<BlockDemo :frame="/id/blocks/news-frame" />
 
 Setiap berita menampilkan tanggal. Tanda **NEW!** membantumu mengenali kabar baru dalam kategori yang dipilih.
 

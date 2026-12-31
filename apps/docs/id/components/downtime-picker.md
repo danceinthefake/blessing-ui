@@ -6,7 +6,7 @@ title: DowntimePicker
 
 Catat penyebab mesin berhenti.
 
-<Demo lang="en">
+<Demo>
   <DowntimePickerBasic />
   <template #code>
 

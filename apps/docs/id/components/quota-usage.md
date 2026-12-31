@@ -6,7 +6,7 @@ title: QuotaUsage
 
 Periksa sisa kuota tiap layanan.
 
-<Demo lang="en">
+<Demo>
   <QuotaUsageBasic />
   <template #code>
 

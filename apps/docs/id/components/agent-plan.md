@@ -6,7 +6,7 @@ title: AgentPlan
 
 Ikuti kemajuan asisten menjalankan rencana.
 
-<Demo lang="en">
+<Demo>
   <AgentPlanBasic />
   <template #code>
 

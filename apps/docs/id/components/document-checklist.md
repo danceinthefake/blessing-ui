@@ -6,7 +6,7 @@ title: DocumentChecklist
 
 Cari dokumen yang masih kurang.
 
-<Demo lang="en">
+<Demo>
   <DocumentChecklistBasic />
   <template #code>
 

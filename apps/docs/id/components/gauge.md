@@ -6,7 +6,7 @@ title: Gauge
 
 Baca posisi nilai pada skala.
 
-<Demo lang="en">
+<Demo>
   <GaugeBasic />
   <template #code>
 

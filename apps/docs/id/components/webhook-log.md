@@ -6,7 +6,7 @@ title: WebhookLog
 
 Periksa hasil pengiriman webhook.
 
-<Demo lang="en">
+<Demo>
   <WebhookLogBasic />
   <template #code>
 

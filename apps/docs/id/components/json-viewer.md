@@ -6,7 +6,7 @@ title: JsonViewer
 
 Periksa nilai di dalam objek JSON.
 
-<Demo lang="en">
+<Demo>
   <JsonViewerBasic />
   <template #code>
 

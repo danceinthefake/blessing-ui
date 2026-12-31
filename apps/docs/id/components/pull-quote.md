@@ -6,7 +6,7 @@ title: PullQuote
 
 Tonjolkan satu kalimat dari artikel.
 
-<Demo lang="en">
+<Demo>
   <PullQuoteBasic />
   <template #code>
 

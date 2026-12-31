@@ -6,7 +6,7 @@ title: Indicator
 
 Periksa jumlah pemberitahuan pada sebuah ikon.
 
-<Demo lang="en">
+<Demo>
   <IndicatorBasic />
   <template #code>
 

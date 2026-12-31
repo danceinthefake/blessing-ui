@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Ikuti jajak pendapat dan lihat perubahan hasilnya.</p>
 
-<BlockDemo :frame="/blocks/community-frame" />
+<BlockDemo :frame="/id/blocks/community-frame" />
 
 Tulis kiriman atau beri reaksi di linimasa. Di ponsel, profil, grup, tren, dan saran akun berpindah ke bawah linimasa.
 

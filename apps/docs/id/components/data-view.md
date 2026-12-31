@@ -6,7 +6,7 @@ title: DataView
 
 Bandingkan koleksi dalam bentuk kisi dan daftar.
 
-<Demo lang="en">
+<Demo>
   <DataViewBasic />
   <template #code>
 

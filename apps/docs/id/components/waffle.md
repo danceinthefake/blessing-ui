@@ -6,7 +6,7 @@ title: Waffle
 
 Hitung bagian dari keseluruhan lewat petak.
 
-<Demo lang="en">
+<Demo>
   <WaffleBasic />
   <template #code>
 

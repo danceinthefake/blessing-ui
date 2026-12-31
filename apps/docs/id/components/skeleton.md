@@ -6,7 +6,7 @@ title: Skeleton
 
 Sisakan ruang untuk isi yang sedang dimuat.
 
-<Demo lang="en">
+<Demo>
   <SkeletonBasic />
   <template #code>
 

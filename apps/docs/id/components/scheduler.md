@@ -6,7 +6,7 @@ title: Scheduler
 
 Bagi waktu di antara beberapa sumber daya.
 
-<Demo lang="en" title="Satu minggu">
+<Demo title="Satu minggu">
   <SchedulerBasic />
   <template #code>
 

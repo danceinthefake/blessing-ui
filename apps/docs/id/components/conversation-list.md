@@ -6,7 +6,7 @@ title: ConversationList
 
 Buka kembali percakapan terdahulu.
 
-<Demo lang="en">
+<Demo>
   <ConversationListBasic />
   <template #code>
 

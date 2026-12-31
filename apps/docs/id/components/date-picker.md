@@ -6,7 +6,7 @@ title: DatePicker
 
 Ketik tanggal atau pilih dari kalender.
 
-<Demo lang="en">
+<Demo>
   <DatePickerBasic />
   <template #code>
 

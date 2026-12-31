@@ -6,7 +6,7 @@ title: QueryBuilder
 
 Gabungkan syarat untuk mempersempit pencarian.
 
-<Demo lang="en">
+<Demo>
   <QueryBuilderBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Progress
 
 Periksa berapa banyak pekerjaan yang sudah selesai.
 
-<Demo lang="en">
+<Demo>
   <ProgressBasic />
   <template #code>
 

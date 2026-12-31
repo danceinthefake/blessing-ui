@@ -6,7 +6,7 @@ title: Transcript
 
 Ikuti ucapan melalui transkrip.
 
-<Demo lang="en">
+<Demo>
   <TranscriptBasic />
   <template #code>
 

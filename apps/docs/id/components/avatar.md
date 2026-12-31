@@ -6,7 +6,7 @@ title: Avatar
 
 Kenali seseorang dari foto atau inisial.
 
-<Demo lang="en">
+<Demo>
   <AvatarBasic />
   <template #code>
 

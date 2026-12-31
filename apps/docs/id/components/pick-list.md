@@ -6,7 +6,7 @@ title: PickList
 
 Pindahkan pilihan dari satu daftar ke daftar lain.
 
-<Demo lang="en">
+<Demo>
   <PickListBasic />
   <template #code>
 

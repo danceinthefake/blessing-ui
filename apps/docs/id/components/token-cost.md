@@ -6,7 +6,7 @@ title: TokenCost
 
 Perkirakan biaya jawaban model.
 
-<Demo lang="en">
+<Demo>
   <TokenCostBasic />
   <template #code>
 

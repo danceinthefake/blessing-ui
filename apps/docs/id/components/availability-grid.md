@@ -6,7 +6,7 @@ title: AvailabilityGrid
 
 Tandai jam saat Anda bisa hadir.
 
-<Demo lang="en">
+<Demo>
   <AvailabilityGridBasic />
   <template #code>
 

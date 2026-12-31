@@ -6,7 +6,7 @@ title: FileInput
 
 Lampirkan berkas pada formulir.
 
-<Demo lang="en">
+<Demo>
   <FileInputBasic />
   <template #code>
 

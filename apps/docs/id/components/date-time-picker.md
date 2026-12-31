@@ -6,7 +6,7 @@ title: DateTimePicker
 
 Tentukan tanggal dan jam dalam satu langkah.
 
-<Demo lang="en">
+<Demo>
   <DateTimePickerBasic />
   <template #code>
 

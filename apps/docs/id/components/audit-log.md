@@ -6,7 +6,7 @@ title: AuditLog
 
 Telusuri siapa yang mengubah catatan dan kapan.
 
-<Demo lang="en">
+<Demo>
   <AuditLogBasic />
   <template #code>
 

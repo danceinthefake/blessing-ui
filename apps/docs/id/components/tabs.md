@@ -6,7 +6,7 @@ title: Tabs
 
 Pindah tampilan dengan tombol panah.
 
-<Demo lang="en">
+<Demo>
   <TabsBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Pindah tampilan dengan tombol panah.
   </template>
 </Demo>
 
-<Demo lang="en" title="Manual">
+<Demo title="Manual">
   <TabsManual />
   <template #code>
 

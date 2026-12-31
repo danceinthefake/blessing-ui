@@ -6,7 +6,7 @@ title: Editor
 
 Format teks dalam penyunting.
 
-<Demo lang="en">
+<Demo>
   <EditorBasic />
   <template #code>
 

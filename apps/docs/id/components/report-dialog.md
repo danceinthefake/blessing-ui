@@ -6,7 +6,7 @@ title: ReportDialog
 
 Jelaskan mengapa kiriman perlu ditinjau.
 
-<Demo lang="en">
+<Demo>
   <ReportDialogBasic />
   <template #code>
 

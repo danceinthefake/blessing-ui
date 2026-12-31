@@ -6,7 +6,7 @@ title: Marimekko
 
 Bandingkan ukuran dan susunan kategori sekaligus.
 
-<Demo lang="en">
+<Demo>
   <MarimekkoBasic />
   <template #code>
 

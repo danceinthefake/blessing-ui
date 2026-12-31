@@ -6,7 +6,7 @@ title: DeviceTile
 
 Periksa keadaan perangkat yang terhubung.
 
-<Demo lang="en">
+<Demo>
   <DeviceTileBasic />
   <template #code>
 

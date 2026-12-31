@@ -1,0 +1,3206 @@
+{
+  "AccordionBasic.svelte": {
+    "Is there a second season?": "Ada musim kedua?",
+    "On the official store and every major service from the release date.": "Di toko resmi dan semua layanan utama sejak tanggal rilis.",
+    "Thursdays at 24:00, then streaming the next morning.": "Setiap Kamis tengah malam. Tonton daring mulai keesokan paginya.",
+    "When does it air?": "Kapan tayang?",
+    "Where is the soundtrack?": "Di mana saya bisa mendengarkan musiknya?",
+    "Yes — announced at the end of the first.": "Ya, sudah diumumkan di akhir musim pertama."
+  },
+  "AchievementsBasic.svelte": {
+    "Every week": "Setiap minggu",
+    "First guest": "Tamu pertama",
+    "First take": "Rekaman pertama",
+    "Night owl": "Burung hantu",
+    "Publish an episode after midnight": "Terbitkan episode setelah tengah malam",
+    "Publish eight weeks in a row": "Terbitkan episode selama delapan minggu berturut-turut",
+    "Publish ten episodes": "Terbitkan sepuluh episode",
+    "Quiet room": "Ruangan tenang",
+    "Record with no noise above −60 dB": "Rekam dengan derau maksimal −60 dB",
+    "Record your first episode": "Rekam episode pertamamu",
+    "Talk with a guest on the show": "Ajak seorang tamu mengobrol di acara ini",
+    "Ten episodes": "Sepuluh episode"
+  },
+  "ActionSheetBasic.svelte": {
+    "Cancelled": "Dibatalkan",
+    "Copy a link": "Salin tautan",
+    "Delete": "Hapus",
+    "Download": "Unduh",
+    "Grid sheet": "Panel kisi",
+    "List sheet": "Panel daftar",
+    "Rename": "Ganti nama",
+    "Share": "Bagikan"
+  },
+  "ActivityFeedBasic.svelte": {
+    "added chapters to": "menambahkan bab ke",
+    "commented on": "mengomentari",
+    "joined the team as an editor": "bergabung sebagai penyunting",
+    "published": "menerbitkan",
+    "recorded": "merekam",
+    "the cover art": "gambar sampul",
+    "uploaded the final mix of": "mengunggah hasil akhir audio untuk"
+  },
+  "AddressFieldsBasic.svelte": {
+    "Change the country to see the fields move.": "Ganti negara untuk melihat perubahan urutan kolom.",
+    "Shipping address": "Alamat pengiriman"
+  },
+  "AffixBasic.svelte": {
+    "Line": "Baris",
+    "Scroll down": "Gulir ke bawah",
+    "Scrolling area": "Area gulir",
+    "Stuck to the top": "Tetap di atas",
+    "of the scrolling area.": "di area gulir."
+  },
+  "AgentPlanBasic.svelte": {
+    "3 clips, 45 seconds each": "3 klip, masing-masing 45 detik",
+    "Find the chapters": "Cari bab",
+    "Make three social clips": "Buat tiga klip untuk media sosial",
+    "Post the notes to the website": "Terbitkan catatan di situs",
+    "Publish episode 41": "Terbitkan episode 41",
+    "Read the transcript of episode 41": "Baca transkrip episode 41",
+    "Run the plan": "Jalankan rencana",
+    "The website asked for a new login": "Situs meminta kamu masuk lagi",
+    "Write the show notes": "Tulis catatan acara"
+  },
+  "AlertBasic.svelte": {
+    "Episode 0 streams from Friday.": "Episode 0 tersedia mulai Jumat.",
+    "Heads up": "Perhatian",
+    "New episode": "Episode baru",
+    "Payment failed. Try again.": "Pembayaran gagal. Coba lagi.",
+    "Saved.": "Tersimpan.",
+    "Tickets sell out fast.": "Tiket cepat habis.",
+    "fail a payment": "simulasikan pembayaran gagal",
+    "show again": "tampilkan lagi"
+  },
+  "AlertDialogBasic.svelte": {
+    "Delete": "Hapus",
+    "Delete project": "Hapus proyek",
+    "Delete project?": "Hapus proyek?",
+    "Project deleted": "Proyek dihapus",
+    "This permanently removes the project and its 12 files.": "Proyek beserta 12 berkasnya akan dihapus permanen."
+  },
+  "AnimateOnScrollBasic.svelte": {
+    "Fades in once when 40% of it is in view.": "Muncul perlahan sekali saat 40% bagian terlihat.",
+    "Reveal": "Tampilkan"
+  },
+  "AnnotatorBasic.svelte": {
+    "A news page": "Halaman berita",
+    "Headline": "Judul utama",
+    "Review marks": "Tinjau penanda",
+    "marks, saved as fractions of the image.": "penanda, disimpan sebagai proporsi ukuran gambar."
+  },
+  "AnswerCompareBasic.svelte": {
+    "A large condenser mic gives the richest sound. Put foam on the walls first, and turn off the fan when you record.": "Mikrofon kondensor besar menghasilkan suara paling kaya. Pasang busa di dinding dan matikan kipas saat merekam.",
+    "Assistant, new prompt": "Asisten dengan perintah baru",
+    "Assistant, old prompt": "Asisten dengan perintah lama",
+    "Buy a dynamic mic. It picks up the voice close to it and little of the room and the fan. Speak 5 to 10 cm from it.": "Pilih mikrofon dinamis. Mikrofon ini menangkap suara dari dekat dan meredam bunyi sekitar, termasuk kipas angin. Bicaralah dari jarak 5 sampai 10 cm.",
+    "I record a podcast in a small bedroom with a fan. Which mic do I buy?": "Saya merekam siniar di kamar kecil dengan kipas angin. Mikrofon apa yang cocok?"
+  },
+  "ApiEndpointBasic.svelte": {
+    "Add related records: items, customer.": "Tambahkan data terkait, yaitu items atau customer.",
+    "Bearer and your API key.": "Bearer diikuti kunci API kamu.",
+    "Get one order": "Ambil satu pesanan",
+    "No order has this id.": "Tidak ada pesanan dengan ID ini.",
+    "Returns the order with its state and total. Add expand to get the items or the customer in the same call.": "Mengembalikan pesanan beserta status dan totalnya. Tambahkan expand untuk menyertakan barang atau pelanggan dalam permintaan yang sama.",
+    "The API key is missing or wrong.": "Kunci API hilang atau salah.",
+    "The id of the order.": "ID pesanan.",
+    "The order.": "Pesanan."
+  },
+  "ApiKeyFieldBasic.svelte": {
+    "2 hours ago": "2 jam lalu",
+    "Upload script": "Unggah naskah",
+    "just now": "baru saja"
+  },
+  "ApplicationStatusBasic.svelte": {
+    "An officer visits the place": "Petugas mengunjungi lokasi",
+    "Business permit for a recording studio": "Izin usaha studio rekaman",
+    "Send page 2 of your lease by 20 November 2026. We cannot go on without it.": "Kirim halaman 2 perjanjian sewa paling lambat 20 November 2026 agar kami dapat melanjutkan proses.",
+    "The lease is missing a page.": "Satu halaman perjanjian sewa belum ada.",
+    "Upload page 2 of the lease": "Unggah halaman 2 perjanjian sewa",
+    "We checked your documents": "Kami memeriksa dokumenmu",
+    "We got your request": "Kami menerima permohonanmu",
+    "We make a decision": "Kami mengambil keputusan",
+    "When we have the page, an officer calls you to agree a date for the visit. Most visits happen within 5 working days.": "Setelah halaman diterima, petugas akan menelepon untuk menjadwalkan kunjungan. Biasanya petugas datang dalam 5 hari kerja."
+  },
+  "AppointmentCardBasic.svelte": {
+    "Audiologist": "Audiolog",
+    "Cancel the hearing test": "Batalkan tes pendengaran",
+    "ENT doctor": "Dokter THT",
+    "Hearing test": "Tes pendengaran",
+    "Join the call": "Gabung panggilan",
+    "Physiotherapist": "Fisioterapis",
+    "Physiotherapy": "Fisioterapi",
+    "Reschedule the hearing test": "Jadwalkan ulang tes pendengaran",
+    "Sehat Clinic, Kemang": "Klinik Sehat, Kemang",
+    "Voice care follow-up": "Kontrol perawatan suara"
+  },
+  "ApprovalFlowBasic.svelte": {
+    "Edit is final": "Penyuntingan selesai",
+    "I listen tonight.": "Saya dengarkan malam ini.",
+    "Producer review": "Tinjauan produser",
+    "Sponsor check": "Tinjauan sponsor",
+    "Sponsor team": "Tim sponsor",
+    "now": "sekarang"
+  },
+  "ArticleHeaderBasic.svelte": {
+    "Home recording": "Rekaman di rumah",
+    "Soft things stop echo. Before you buy foam, try the room that is full of clothes.": "Benda yang lembut meredam gema. Sebelum membeli busa, coba rekam di ruangan penuh pakaian.",
+    "Your wardrobe is the best vocal booth you already own": "Lemari pakaianmu bisa jadi bilik rekaman vokal terbaik"
+  },
+  "ArtifactPanelBasic.svelte": {
+    "Ask for an email step": "Minta langkah pengiriman email",
+    "Launch plan": "Rencana peluncuran",
+    "Launch plan\\n\\n1. Beta in March for 50 studios.\\n2. Fix the top 10 bugs from the beta.\\n3. Launch in May with a sound test video.": "Rencana peluncuran\\n\\n1. Uji beta untuk 50 studio pada Maret.\\n2. Perbaiki 10 masalah utama dari uji beta.\\n3. Luncurkan pada Mei dengan video uji suara.",
+    "Launch plan\\n\\n1. Beta in March for 50 studios.\\n2. Launch in May.": "Rencana peluncuran\\n\\n1. Uji beta untuk 50 studio pada Maret.\\n2. Luncurkan pada Mei.",
+    "Open the panel": "Buka panel",
+    "\\n4. Send a launch email to the 2,000 people on the wait list.": "\\n4. Kirim email peluncuran ke 2.000 orang dalam daftar tunggu."
+  },
+  "AspectRatioBasic.svelte": {
+    "Embedded page": "Halaman sematan"
+  },
+  "AssignmentBasic.svelte": {
+    "Fri 21 Nov, 23:59": "Jum 21 Nov, 23.59",
+    "Good work. Look again at the figure-8 pattern: it picks up sound from the back as well.": "Bagus. Perhatikan lagi pola angka delapan. Suara dari belakang juga ikut terekam.",
+    "Mic lab: record one verse three ways": "Praktik mikrofon, rekam satu bait dengan tiga cara",
+    "Mon 10 Nov": "Sen 10 Nov",
+    "Mon 10 Nov, 14:02": "Sen 10 Nov, 14.02",
+    "Quiz 1: polar patterns": "Kuis 1 tentang pola kutub",
+    "Record the same verse with the mic at 5 cm, 15 cm, and 30 cm.\\nHand in three WAV files and one line on what changed.": "Rekam bait yang sama dengan mikrofon pada jarak 5 cm, 15 cm, dan 30 cm.\\nKumpulkan tiga berkas WAV dan satu kalimat tentang perbedaannya."
+  },
+  "AttachmentBasic.svelte": {
+    "uploading…": "mengunggah…"
+  },
+  "AudioPlayerBasic.svelte": {
+    "Sample 01 (440Hz)": "Sampel 01 (440 Hz)",
+    "Sample 02 (660Hz)": "Sampel 02 (660 Hz)",
+    "Sample 03 (880Hz)": "Sampel 03 (880 Hz)"
+  },
+  "AudioRecorderBasic.svelte": {
+    "Got": "Ada",
+    "bytes to upload.": "bita untuk diunggah."
+  },
+  "AuditLogBasic.svelte": {
+    "Billing robot": "Bot penagihan",
+    "Due date": "Jatuh tempo",
+    "INV-2026-0041 (a draft)": "INV-2026-0041 (draf)",
+    "Mobile app": "Aplikasi seluler",
+    "Paid": "Lunas",
+    "Paid on": "Dibayar pada",
+    "Sent": "Terkirim"
+  },
+  "AvailabilityGridBasic.svelte": {
+    "Free:": "Tersedia",
+    "Fri": "Jum",
+    "Mon": "Sen",
+    "Thu": "Kam",
+    "Thu 14:00": "Kam 14:00",
+    "Thu 14:30": "Kam 14:30",
+    "Tue": "Sel",
+    "Tue 10:00": "Sel 10:00",
+    "Tue 10:30": "Sel 10:30",
+    "Tue 11:00": "Sel 11:00",
+    "Wed": "Rab",
+    "en": "id-ID",
+    "hours": "jam"
+  },
+  "AvatarBasic.svelte": {
+    "Eriri's profile": "Profil Eriri"
+  },
+  "AzIndexBasic.svelte": {
+    "112 emergency line": "Layanan darurat 112",
+    "Birth certificate": "Akta kelahiran",
+    "Building permit": "Izin mendirikan bangunan",
+    "Business licence": "Izin usaha",
+    "Car tax": "Pajak mobil",
+    "Child benefit": "Tunjangan anak",
+    "Death certificate": "Akta kematian",
+    "Driving licence": "Surat izin mengemudi",
+    "Electricity connection": "Sambungan listrik",
+    "Family card": "Kartu keluarga",
+    "Fishing licence": "Izin penangkapan ikan",
+    "Health insurance (BPJS)": "Jaminan kesehatan (BPJS)",
+    "Identity card (KTP)": "Kartu tanda penduduk (KTP)",
+    "Import permit": "Izin impor",
+    "Land title": "Sertifikat tanah",
+    "Marriage certificate": "Akta perkawinan",
+    "Passport": "Paspor",
+    "Pension": "Pensiun",
+    "Police certificate": "Surat keterangan catatan kepolisian",
+    "School places": "Pendaftaran sekolah",
+    "Student loan": "Pinjaman mahasiswa",
+    "Tax number (NPWP)": "Nomor pokok wajib pajak (NPWP)",
+    "Tax return": "Surat pemberitahuan pajak",
+    "Vehicle registration": "Registrasi kendaraan",
+    "Visa on arrival": "Visa saat kedatangan",
+    "Water connection": "Sambungan air"
+  },
+  "BackgroundBasic.svelte": {
+    "offset -40, opacity .4": "pergeseran -40, opasitas 0,4",
+    "pattern fallback": "pola cadangan"
+  },
+  "BadgeBasic.svelte": {
+    "News": "Berita",
+    "SALE": "OBRAL",
+    "Shop": "Toko",
+    "Story": "Cerita"
+  },
+  "BadgeOutline.svelte": {
+    "NEW!": "BARU!"
+  },
+  "BalanceCardBasic.svelte": {
+    "Savings": "Tabungan",
+    "Studio account": "Rekening studio",
+    "Top up": "Isi saldo",
+    "this month": "bulan ini",
+    "this week": "minggu ini"
+  },
+  "BannerBasic.svelte": {
+    "Planned maintenance on Friday, 02:00 UTC.": "Pemeliharaan terjadwal pada Jumat pukul 02.00 UTC.",
+    "Read more": "Baca selengkapnya",
+    "Version 0.4 is out.": "Versi 0.4 sudah tersedia.",
+    "You can dismiss this one. It stays gone on your next visit.": "Tutup pemberitahuan ini agar tidak muncul lagi pada kunjungan berikutnya."
+  },
+  "BarChartBasic.svelte": {
+    "App": "Aplikasi",
+    "Aug": "Agu",
+    "Horizontal": "Mendatar",
+    "Oct": "Okt",
+    "Plays": "Pemutaran",
+    "Plays by month": "Pemutaran per bulan",
+    "Stacked": "Bertumpuk",
+    "Thousands, by month": "Dalam ribuan, per bulan"
+  },
+  "BatteryLevelBasic.svelte": {
+    "Door sensor": "Sensor pintu",
+    "Headphones": "Headphone",
+    "Wireless mic": "Mikrofon nirkabel"
+  },
+  "BeeswarmBasic.svelte": {
+    "Interview": "Wawancara",
+    "Interviews": "Wawancara",
+    "Length of each episode": "Durasi tiap episode",
+    "Solo episodes": "Episode solo",
+    "min": "menit"
+  },
+  "BillOfMaterialsBasic.svelte": {
+    "Condenser capsule": "Kapsul kondensor",
+    "Desk mic kit": "Paket mikrofon meja",
+    "Desk stand": "Penyangga meja",
+    "Metal body": "Bodi logam",
+    "Microphone unit": "Unit mikrofon",
+    "USB board": "Papan USB",
+    "USB-C cable, 2 m": "Kabel USB-C, 2 m",
+    "Weighted base": "Alas pemberat",
+    "pcs": "buah"
+  },
+  "BlockUIBasic.svelte": {
+    "Export": "Ekspor",
+    "Re-run report": "Buat ulang laporan",
+    "Viewers 12,480 · Completion 71% · Shares 3,112": "Penonton 12.480 · Selesai 71% · Dibagikan 3.112 kali",
+    "Weekly report": "Laporan mingguan"
+  },
+  "BottomTabsBasic.svelte": {
+    "Home": "Beranda",
+    "Inbox": "Kotak masuk",
+    "Me": "Saya",
+    "Search": "Cari",
+    "dock variant, inline:": "varian dock dalam baris"
+  },
+  "BoxPlotBasic.svelte": {
+    "Fri": "Jum",
+    "Minutes per play": "Menit per pemutaran",
+    "Minutes per play, by day": "Menit per pemutaran tiap hari",
+    "Mon": "Sen",
+    "Thu": "Kam",
+    "Time listened": "Waktu dengar",
+    "Tue": "Sel",
+    "Wed": "Rab"
+  },
+  "BreadcrumbBasic.svelte": {
+    "Blu-ray BOX 発売決定": "Paket Blu-ray segera hadir",
+    "Character": "Tokoh",
+    "Home": "Beranda",
+    "News": "Berita"
+  },
+  "BrowserBasic.svelte": {
+    "drag my corner": "seret sudut ini",
+    "hidden": "tersembunyi",
+    "reduced motion": "gerakan dikurangi"
+  },
+  "BubbleBasic.svelte": {
+    "Long text clamped to two lines. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do\n    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis\n    nostrud exercitation ullamco.": "Teks panjang dibatasi hingga dua baris. Ketika tamu datang lebih awal, kami masih menata mikrofon. Kami memintanya mencoba kursi di sudut ruangan sambil mendengarkan rekaman pembuka.",
+    "accent, end, reactions": "accent, di akhir, dengan reaksi",
+    "plain — no box": "plain tanpa kotak",
+    "surface (default)": "surface (bawaan)"
+  },
+  "BudgetBarsBasic.svelte": {
+    "Ads": "Iklan",
+    "Gear": "Peralatan",
+    "Guests and food": "Tamu dan konsumsi"
+  },
+  "BulkActionBarBasic.svelte": {
+    "Archive": "Arsipkan",
+    "Delete": "Hapus",
+    "Ep. 36 · Microphones": "Ep. 36 · Mikrofon",
+    "Ep. 37 · Guests": "Ep. 37 · Tamu",
+    "Ep. 38 · Editing": "Ep. 38 · Penyuntingan",
+    "Ep. 39 · Sponsors": "Ep. 39 · Sponsor",
+    "Ep. 40 · Live show": "Ep. 40 · Siaran langsung"
+  },
+  "BulletChartBasic.svelte": {
+    "Completion": "Penyelesaian",
+    "New members": "Anggota baru",
+    "Plays": "Pemutaran",
+    "Rating": "Penilaian"
+  },
+  "BumpChartBasic.svelte": {
+    "Local News": "Berita lokal",
+    "Rank of each show by weekly plays": "Peringkat tiap acara berdasarkan pemutaran mingguan",
+    "Week": "Minggu"
+  },
+  "ButtonGroupBasic.svelte": {
+    "End": "Akhir",
+    "Mid": "Tengah",
+    "Next": "Lanjut",
+    "Pager": "Navigasi halaman",
+    "Previous": "Sebelumnya",
+    "Stack": "Tumpuk",
+    "Top": "Atas",
+    "Zoom": "Perbesaran",
+    "Zoom in": "Perbesar",
+    "Zoom out": "Perkecil"
+  },
+  "ButtonSave.svelte": {
+    "Friday, 9 hours. Unsaved.": "Jumat, 9 jam. Belum disimpan.",
+    "Save again": "Simpan lagi",
+    "Save draft": "Simpan draf",
+    "Saved in this example. No hours sent.": "Tersimpan dalam contoh ini. Jam kerja tidak dikirim.",
+    "Saving…": "Menyimpan…"
+  },
+  "CalendarBasic.svelte": {
+    "en-US": "id-ID",
+    "range · en-US · Sunday start": "rentang · id-ID · mulai Minggu",
+    "single · min 2019-09-10": "tunggal · mulai 2019-09-10",
+    "weekends disabled": "akhir pekan dinonaktifkan"
+  },
+  "CallScreenBasic.svelte": {
+    "You left the call.": "Kamu keluar dari panggilan."
+  },
+  "CameraCaptureBasic.svelte": {
+    "Got": "Ada",
+    "bytes to upload.": "bita untuk diunggah."
+  },
+  "CandlestickBasic.svelte": {
+    "Share price, 3 to 14 November": "Harga saham, 3 sampai 14 November"
+  },
+  "CardBasic.svelte": {
+    "Staff": "Staf"
+  },
+  "CardInputBasic.svelte": {
+    "Card number": "Nomor kartu",
+    "digits:": "digit",
+    "· try 4242 4242 4242 4242 or 3782 822463 10005": "· coba 4242 4242 4242 4242 atau 3782 822463 10005"
+  },
+  "CarouselBasic.svelte": {
+    "Key visuals": "Visual utama",
+    "· autoplay 3s, loops, pauses on hover": "· putar otomatis tiap 3 detik, berulang, jeda saat penunjuk di atasnya"
+  },
+  "CarouselPeek.svelte": {
+    "perView 2.5 (peek), swipe / scroll-snap, ← →": "perView 2,5 (intip), usap atau gulir, ← →"
+  },
+  "CartDrawerBasic.svelte": {
+    "Black": "Hitam",
+    "Foam panels, pack of 12": "Panel busa, isi 12",
+    "Open the cart": "Buka keranjang",
+    "USB microphone": "Mikrofon USB",
+    "XLR cable, 3 m": "Kabel XLR, 3 m"
+  },
+  "CascadeSelectBasic.svelte": {
+    "China": "Tiongkok",
+    "Country › City › Area": "Negara › Kota › Kawasan",
+    "Japan": "Jepang",
+    "Leaf only": "Hanya tingkat terakhir",
+    "Where": "Tempat",
+    "· ↑↓ move, → drill, ← back, Enter pick": "· ↑↓ pindah, → masuk, ← kembali, Enter pilih"
+  },
+  "CertificateBasic.svelte": {
+    "Course teacher": "Pengajar kursus",
+    "Home recording from zero": "Belajar merekam di rumah dari nol",
+    "Print": "Cetak"
+  },
+  "ChangelogBasic.svelte": {
+    "A queue that you can sort with a drag.": "Seret untuk mengurutkan antrean.",
+    "A sleep timer that ends at the end of a chapter.": "Pengatur waktu tidur berhenti di akhir bab.",
+    "Chapters": "Bab",
+    "Chapters with titles and pictures in each episode.": "Bab dengan judul dan gambar di tiap episode.",
+    "Downloads stopped when the screen locked.": "Unduhan berhenti saat layar terkunci.",
+    "Links in show notes open in a safe tab.": "Tautan di catatan acara terbuka di tab aman.",
+    "The old feed address. It stops in version 3.": "Alamat umpan lama berhenti berfungsi pada versi 3.",
+    "The player shows the chapter name under the title.": "Pemutar menampilkan nama bab di bawah judul.",
+    "The speed control kept its value after a new episode.": "Kecepatan tetap sama saat episode berganti."
+  },
+  "ChapterListBasic.svelte": {
+    "A first microphone under $100": "Mikrofon pertama di bawah $100",
+    "Editing and loudness": "Penyuntingan dan kenyaringan",
+    "Guest: Budi and his bedroom studio": "Tamu Budi dan studio di kamarnya",
+    "Listener questions": "Pertanyaan pendengar",
+    "Pause": "Jeda",
+    "Play": "Putar",
+    "Welcome and news": "Pembukaan dan berita",
+    "Why the room matters more than the gear": "Mengapa ruangan lebih penting daripada peralatan"
+  },
+  "ChartBars.svelte": {
+    "Sales": "Penjualan"
+  },
+  "ChartBasic.svelte": {
+    "Season 1": "Musim 1",
+    "Season 2": "Musim 2",
+    "Views": "Tampilan",
+    "per episode, two seasons": "per episode, dua musim"
+  },
+  "ChartSankey.svelte": {
+    "Docs": "Dokumentasi",
+    "Docs sends more people to install than the blog does": "Lebih banyak orang memasang dari dokumentasi daripada dari blog",
+    "Install": "Pasang",
+    "Leave": "Keluar",
+    "Visits": "Kunjungan",
+    "Where visits go": "Tujuan pengunjung"
+  },
+  "ChatHistoryBasic.svelte": {
+    "Compare two USB microphones": "Bandingkan dua mikrofon USB",
+    "Fix the echo in the raw file": "Hilangkan gema di rekaman asli",
+    "Plan for season two": "Rencana musim kedua",
+    "Questions for Budi": "Pertanyaan untuk Budi",
+    "Show notes for episode 40": "Catatan acara episode 40",
+    "Sponsor message, 30 seconds": "Pesan sponsor, 30 detik",
+    "Titles for episode 41": "Judul untuk episode 41"
+  },
+  "CheckAnswersBasic.svelte": {
+    "About the business": "Tentang usaha",
+    "About you": "Tentang kamu",
+    "Address": "Alamat",
+    "Back to the question:": "Kembali ke pertanyaan",
+    "Full name": "Nama lengkap",
+    "I confirm that the answers are true. A false answer can end the permit.": "Saya menyatakan bahwa jawaban ini benar. Izin dapat dicabut jika jawaban salah.",
+    "Kind of business": "Jenis usaha",
+    "Name of the business": "Nama usaha",
+    "Phone": "Telepon",
+    "Recording studio": "Studio rekaman",
+    "Sent.": "Terkirim."
+  },
+  "CheckboxArray.svelte": {
+    "picks:": "pilihan"
+  },
+  "CheckboxBasic.svelte": {
+    "Disabled checked": "Dicentang dan dinonaktifkan",
+    "I agree to the terms": "Saya menyetujui ketentuan",
+    "Indeterminate": "Sebagian dipilih",
+    "Invalid": "Tidak valid",
+    "required to continue": "wajib untuk melanjutkan"
+  },
+  "ChordDiagramBasic.svelte": {
+    "Listeners moving between shows": "Perpindahan pendengar antaracara"
+  },
+  "CircularProgressBasic.svelte": {
+    "Battery": "Baterai",
+    "Loading": "Memuat",
+    "Storage": "Penyimpanan",
+    "Upload": "Unggah"
+  },
+  "ClientOnlyBasic.svelte": {
+    "Your locale and time zone:": "Lokal dan zona waktumu"
+  },
+  "CoachmarkBasic.svelte": {
+    "Export": "Ekspor",
+    "Export to PDF is here now.": "Ekspor ke PDF kini tersedia.",
+    "Marked as seen.": "Ditandai sudah dilihat.",
+    "Show again": "Tampilkan lagi"
+  },
+  "CodeTabsBasic.svelte": {
+    "1. Add the library:": "1. Tambahkan pustaka",
+    "2. Start the dev server. This block follows the choice above.": "2. Jalankan server pengembangan. Perintah ini mengikuti pilihan di atas.",
+    "Your own tabs, in their own group:": "Tab dalam kelompok tersendiri"
+  },
+  "CollapsibleBasic.svelte": {
+    "Disabled": "Nonaktif",
+    "Native &lt;details&gt;; open =": "Elemen bawaan &lt;details&gt; dengan open =",
+    "Standalone collapsible": "Panel lipat mandiri",
+    "hidden": "tersembunyi"
+  },
+  "ColorPickerBasic.svelte": {
+    "Accent": "Aksen",
+    "Disabled": "Nonaktif",
+    "Ink": "Tinta"
+  },
+  "ColorSwatchesBasic.svelte": {
+    "Charcoal": "Abu tua",
+    "Cover color": "Warna sampul",
+    "Cover color:": "Warna sampul",
+    "Lime": "Hijau limau",
+    "Orange": "Jingga",
+    "Pink": "Merah muda",
+    "Purple": "Ungu",
+    "Red": "Merah"
+  },
+  "ComboboxBasic.svelte": {
+    "Add…": "Tambahkan…",
+    "Disabled / invalid": "Nonaktif atau tidak valid",
+    "Disabled example": "Contoh nonaktif",
+    "Invalid example": "Contoh tidak valid",
+    "Multiple + creatable": "Banyak pilihan dan bisa menambah",
+    "Search heroine…": "Cari tokoh…",
+    "Single": "Tunggal",
+    "value:": "nilai",
+    "values:": "nilai",
+    "invalid": "tidak valid"
+  },
+  "CommandBasic.svelte": {
+    "Command palette": "Palet perintah",
+    "Text:select": "pilih",
+    "close": "tutup",
+    "navigate": "pindah",
+    "or press": "atau tekan"
+  },
+  "CommandInline.svelte": {
+    "Filter commands…": "Saring perintah…"
+  },
+  "CommandScoped.svelte": {
+    "Billing": "Tagihan",
+    "Chose:": "Pilihan",
+    "Home": "Beranda",
+    "Pages": "Halaman",
+    "People": "Orang",
+    "Settings": "Pengaturan",
+    "Tags": "Tag",
+    "nothing yet": "belum ada"
+  },
+  "CommitListBasic.svelte": {
+    "Add the bundle offer to the shop": "Tambahkan penawaran paket ke toko",
+    "Fix the price of the pop filter": "Perbaiki harga filter pop",
+    "Move images to the new store": "Pindahkan gambar ke toko baru",
+    "New product pages for the studio range": "Halaman produk baru untuk seri studio"
+  },
+  "CompareBasic.svelte": {
+    "% · drag or use ← →": "% · seret atau gunakan ← →",
+    "Compare top and bottom": "Bandingkan atas dan bawah",
+    "Episode 1 key frame, final grade": "Bingkai utama episode 1, warna akhir",
+    "Episode 1 key frame, flat colour": "Bingkai utama episode 1, warna dasar",
+    "Poster, orange final": "Poster, versi akhir jingga",
+    "Poster, red draft": "Poster, draf merah"
+  },
+  "ComparisonTableBasic.svelte": {
+    "$12 a month": "$12 per bulan",
+    "$49 a month": "$49 per bulan",
+    "Audio storage": "Penyimpanan audio",
+    "Chapters": "Bab",
+    "Compare the hosting plans": "Bandingkan paket hosting",
+    "Creator": "Kreator",
+    "Custom domain": "Domain sendiri",
+    "Free": "Gratis",
+    "Hobby": "Hobi",
+    "Network": "Jaringan",
+    "No limit": "Tanpa batas",
+    "Priority help": "Bantuan prioritas",
+    "Shows": "Acara",
+    "Team seats": "Kursi tim",
+    "Tools": "Alat",
+    "Transcripts": "Transkrip"
+  },
+  "ConfettiBasic.svelte": {
+    "Finished.": "Selesai.",
+    "From the middle": "Dari tengah",
+    "Mark as done": "Tandai selesai"
+  },
+  "ConfirmPopupBasic.svelte": {
+    "Delete": "Hapus",
+    "Delete this episode? This cannot be undone.": "Hapus episode ini? Tindakan ini tidak dapat dibatalkan.",
+    "Deleted": "Dihapus",
+    "Kept": "Dipertahankan",
+    "Make it visible to everyone?": "Tampilkan untuk semua orang?",
+    "Publish": "Terbitkan",
+    "Published": "Terbit"
+  },
+  "ConnectionStatusBasic.svelte": {
+    "Connecting": "Menghubungkan",
+    "Offline": "Luring",
+    "Online": "Daring"
+  },
+  "ConsentBannerBasic.svelte": {
+    "Ask again": "Tanya lagi",
+    "Count which episodes people play, with no names.": "Hitung pemutaran tiap episode tanpa menyimpan nama.",
+    "Keep you signed in and remember this choice.": "Pertahankan sesi masuk dan ingat pilihan ini.",
+    "Needed": "Wajib",
+    "Saved:": "Tersimpan",
+    "Show sponsor messages that fit what you listen to.": "Tampilkan pesan sponsor yang sesuai dengan acara yang kamu dengarkan.",
+    "Sponsors": "Sponsor",
+    "Statistics": "Statistik"
+  },
+  "ContactFormBasic.svelte": {
+    "A question about a product": "Pertanyaan tentang produk",
+    "Press": "Pers",
+    "Something else": "Lainnya",
+    "Studio booking": "Pemesanan studio"
+  },
+  "ContactPickerBasic.svelte": {
+    "Guest, episode 42": "Tamu, episode 42",
+    "Producer": "Produser",
+    "Sound engineer": "Teknisi suara"
+  },
+  "ContextChipsBasic.svelte": {
+    "3.1k tokens": "3,1 ribu token",
+    "400 tokens": "400 token",
+    "900 tokens": "900 token",
+    "Lines 40–88 of checkout.ts": "Baris 40–88 di checkout.ts",
+    "Pricing — Studio mic": "Harga mikrofon studio",
+    "notes-": "catatan-"
+  },
+  "ContextMenuBasic.svelte": {
+    "Episode 3 script": "Naskah episode 3",
+    "right-click, or focus and press Shift+F10": "klik kanan atau fokuskan lalu tekan Shift+F10"
+  },
+  "ContextMeterBasic.svelte": {
+    "Chat": "Obrolan",
+    "Reset": "Atur ulang",
+    "Send a long message": "Kirim pesan panjang",
+    "Show notes (files)": "Catatan acara (berkas)",
+    "System prompt": "Perintah sistem",
+    "Tool results": "Hasil alat"
+  },
+  "ContinueWatchingBasic.svelte": {
+    "S1 · E2: Pick a microphone": "M1 · E2 Memilih mikrofon",
+    "S3 · E9: Noise, gone": "M3 · E9 Derau hilang"
+  },
+  "ConversationListBasic.svelte": {
+    "Citra: Friday at 3 works for me": "Citra bisa hari Jumat jam 3",
+    "Dimas: new mic arrives tomorrow": "Dimas bilang mikrofon baru tiba besok",
+    "Guest bookings": "Jadwal tamu",
+    "Mon": "Sen",
+    "Studio team": "Tim studio",
+    "Sun": "Min",
+    "Thanks for the cables!": "Terima kasih atas kabelnya!",
+    "The edit is ready, can you listen?": "Hasil suntingan sudah siap, bisa dengarkan?",
+    "The invoice is attached.": "Faktur terlampir."
+  },
+  "CountUpBasic.svelte": {
+    "Add sales": "Tambah penjualan",
+    "en": "id-ID"
+  },
+  "CountdownBannerBasic.svelte": {
+    "Get a ticket": "Beli tiket",
+    "Live recording of episode 50": "Rekaman langsung episode 50",
+    "Next event": "Acara berikutnya"
+  },
+  "CouponInputBasic.svelte": {
+    "10% off": "Diskon 10%",
+    "Home Studio hoodie": "Hoodie Home Studio",
+    "Pop filter": "Filter pop",
+    "Size M · Black": "Ukuran M · Hitam",
+    "The code": "Kode",
+    "is not valid. Try LISTENER10.": "tidak valid. Coba LISTENER10."
+  },
+  "CourseCardBasic.svelte": {
+    "2 h": "2 jam",
+    "3 h 15 min": "3 jam 15 menit",
+    "5 h 40 min": "5 jam 40 menit",
+    "Beginner": "Pemula",
+    "Home recording from zero": "Belajar merekam di rumah dari nol",
+    "Middle": "Tengah",
+    "Mixing vocals that sit in the track": "Memadukan vokal dengan musik",
+    "Podcast editing in a day": "Menyunting siniar dalam sehari"
+  },
+  "CronInputBasic.svelte": {
+    "Backup schedule": "Jadwal pencadangan",
+    "Every 15 minutes": "Setiap 15 menit",
+    "First of the month": "Tanggal satu setiap bulan",
+    "Times are in your time zone.": "Waktu mengikuti zona waktumu.",
+    "Weekdays at 09:00": "Hari kerja pukul 09.00"
+  },
+  "CropperBasic.svelte": {
+    "Crop": "Potong",
+    "Crop shape": "Bentuk potongan",
+    "Cropped result": "Hasil potongan",
+    "Free": "Gratis",
+    "Square 1 : 1": "Persegi 1 × 1",
+    "Wide 16 : 9": "Lebar 16 × 9",
+    "px from": "px dari"
+  },
+  "CsvImportBasic.svelte": {
+    "Imported": "Berhasil mengimpor",
+    "Price": "Harga",
+    "Product Name,sku,On hand,Unit price\n\"USB microphone, cardioid\",MIC-001,12,899000\nXLR cable 3 m,CBL-003,40,85000\nFoam panel pack,,6,240000\nPop filter,ACC-010,25,45000": "Nama produk,sku,Tersedia,Harga satuan\n\"Mikrofon USB, kardioid\",MIC-001,12,899000\nKabel XLR 3 m,CBL-003,40,85000\nPaket panel busa,,6,240000\nFilter pop,ACC-010,25,45000",
+    "Product name": "Nama produk",
+    "Stock": "Stok",
+    "Try a sample file": "Coba berkas contoh",
+    "rows.": "baris."
+  },
+  "DashBasic.svelte": {
+    "Blu-ray BOX 発売決定": "Paket Blu-ray segera hadir"
+  },
+  "DataTableBasic.svelte": {
+    "Aired": "Sudah tayang",
+    "Delete": "Hapus",
+    "Title": "Judul",
+    "Views": "Tampilan",
+    "en-US": "id-ID",
+    "removed": "dihapus",
+    "Episodes": "Episode",
+    "Upcoming": "Akan tayang"
+  },
+  "DataTableColumns.svelte": {
+    "Carrier": "Kurir",
+    "City": "Kota",
+    "Customer": "Pelanggan",
+    "Items": "Barang",
+    "Order": "Pesanan",
+    "Placed": "Dipesan",
+    "Shipped": "Dikirim"
+  },
+  "DataTableServer.svelte": {
+    "Episodes (server-paged)": "Episode (halaman dari server)",
+    "Title": "Judul",
+    "Views": "Tampilan",
+    "in the DOM": "di DOM",
+    "rows on the “server”,": "baris di server,"
+  },
+  "DataViewBasic.svelte": {
+    "episodes ·": "episode ·"
+  },
+  "DatePickerBasic.svelte": {
+    "Check-in – check-out": "Tanggal masuk dan keluar",
+    "Release date": "Tanggal rilis",
+    "States": "Kondisi",
+    "Stay": "Menginap",
+    "en-US": "id-ID"
+  },
+  "DateTimePickerBasic.svelte": {
+    "Broadcast starts": "Mulai tayang",
+    "Value:": "Nilai",
+    "en-GB": "id-ID",
+    "not set": "belum diatur"
+  },
+  "DeferredContentBasic.svelte": {
+    "image below mounts only when within 200px of the viewport": "gambar di bawah baru dimuat saat jaraknya 200 px dari area pandang"
+  },
+  "DeliveryPickerBasic.svelte": {
+    "Chosen window:": "Jadwal pilihan",
+    "none yet": "belum ada"
+  },
+  "DeployListBasic.svelte": {
+    "1 m 12 s": "1 menit 12 detik",
+    "1 m 4 s": "1 menit 4 detik",
+    "58 s": "58 detik",
+    "Add the bundle offer to the shop": "Tambahkan penawaran paket ke toko",
+    "Fix the price of the pop filter": "Perbaiki harga filter pop",
+    "Move images to the new store": "Pindahkan gambar ke toko baru",
+    "New product pages": "Halaman produk baru",
+    "Try a darker header": "Coba tajuk lebih gelap"
+  },
+  "DescriptionsBasic.svelte": {
+    "Aired": "Tayang",
+    "Director": "Sutradara",
+    "January – March 2015": "Januari – Maret 2015",
+    "Light novel": "Novel ringan",
+    "Source": "Sumber",
+    "Title": "Judul",
+    "Episodes": "Episode",
+    "aired": "Sudah tayang"
+  },
+  "DesignRules.svelte": {
+    "Chapter": "Bab",
+    "Day": "Hari",
+    "Finish": "Selesai",
+    "Month": "Bulan",
+    "Note": "Catatan",
+    "Reset": "Atur ulang",
+    "View": "Lihat",
+    "Week": "Minggu",
+    "Write a line": "Tulis satu baris"
+  },
+  "DeviceTileBasic.svelte": {
+    "Air conditioner": "AC",
+    "Brightness 80%": "Kecerahan 80%",
+    "Closed": "Tertutup",
+    "Dehumidifier": "Pengering udara",
+    "Desk lamp": "Lampu meja",
+    "Door": "Pintu",
+    "Hall": "Aula",
+    "On air sign": "Lampu siaran",
+    "Storage": "Penyimpanan"
+  },
+  "DialogHostBasic.svelte": {
+    "Heads up": "Perhatian",
+    "Rename episode": "Ganti nama episode",
+    "Rename…": "Ganti nama…",
+    "Text only": "Teks saja",
+    "This modal was opened from code, no template needed.": "Dialog ini dibuka lewat kode tanpa templat.",
+    "result:": "hasil"
+  },
+  "DiffBasic.svelte": {
+    "Side by side": "Berdampingan"
+  },
+  "DockBasic.svelte": {
+    "Apps": "Aplikasi",
+    "Chat": "Obrolan",
+    "Files": "Berkas",
+    "Mail": "Surat",
+    "Maps": "Peta",
+    "Music": "Musik",
+    "Opened:": "Dibuka",
+    "Side apps": "Aplikasi samping",
+    "Trash": "Sampah",
+    "nothing yet": "belum ada"
+  },
+  "DocumentChecklistBasic.svelte": {
+    "All pages, signed by you and the owner.": "Semua halaman ditandatangani oleh kamu dan pemilik.",
+    "Floor plan": "Denah",
+    "Identity card (KTP)": "Kartu tanda penduduk (KTP)",
+    "Lease of the place": "Perjanjian sewa tempat",
+    "Only for places over 100 m².": "Hanya untuk tempat di atas 100 m².",
+    "Page 2 is missing. Send the full lease again.": "Halaman 2 belum ada. Kirim ulang perjanjian lengkap.",
+    "Photo of the front of the place": "Foto tampak depan",
+    "Tax number card (NPWP)": "Kartu NPWP"
+  },
+  "DocumentStatusBasic.svelte": {
+    "Approved": "Disetujui",
+    "Cancelled": "Dibatalkan",
+    "Draft": "Draf",
+    "Paid": "Lunas",
+    "Sent": "Terkirim"
+  },
+  "DonutChartBasic.svelte": {
+    "Artwork": "Ilustrasi",
+    "Pie": "Lingkaran",
+    "Raw audio": "Audio mentah",
+    "Storage by type": "Penyimpanan per jenis",
+    "Episodes": "Episode"
+  },
+  "DowntimePickerBasic.svelte": {
+    "Break": "Istirahat",
+    "Breakdown": "Kerusakan",
+    "Changeover": "Pergantian",
+    "Cleaning": "Pembersihan",
+    "Material jam": "Bahan tersangkut",
+    "No material": "Bahan habis",
+    "Press 2": "Mesin pres 2",
+    "Quality hold": "Pemeriksaan mutu",
+    "Saved:": "Tersimpan"
+  },
+  "DrawerBasic.svelte": {
+    "Copy link": "Salin tautan",
+    "Drag the handle down 80px to close.": "Seret pegangan ke bawah sejauh 80 px untuk menutup.",
+    "Open drawer": "Buka panel",
+    "Share": "Bagikan"
+  },
+  "DropdownMenuBasic.svelte": {
+    "Actions ▾": "Tindakan ▾",
+    "end-aligned": "rata akhir",
+    "last:": "terakhir",
+    "· checked:": "· dicentang",
+    "· size:": "· ukuran"
+  },
+  "DumbbellBasic.svelte": {
+    "Local News": "Berita lokal",
+    "New schedule": "Jadwal baru",
+    "Old schedule": "Jadwal lama",
+    "Show": "Acara",
+    "Weekly plays before and after the new schedule": "Pemutaran mingguan sebelum dan sesudah perubahan jadwal"
+  },
+  "DurationInputBasic.svelte": {
+    "Meeting (h:mm, 15 min to 8 h)": "Rapat (j:mm, 15 menit sampai 8 jam)",
+    "Run time": "Durasi",
+    "seconds:": "detik",
+    "· try 1h 30m, 90s, or 1:15:00": "· coba 1h 30m, 90s, atau 1:15:00"
+  },
+  "EditorBasic.svelte": {
+    "Script notes": "Catatan naskah",
+    "chars": "karakter"
+  },
+  "EligibilityCheckBasic.svelte": {
+    "1 to 19": "1 sampai 19",
+    "20 or more": "20 atau lebih",
+    "A business loan with a low rate can help you instead.": "Kredit usaha berbunga rendah bisa membantu.",
+    "A factory": "Pabrik",
+    "A small shop or a studio": "Toko kecil atau studio",
+    "Count yourself and part-time staff.": "Hitung dirimu dan staf paruh waktu.",
+    "Factories apply through the industry office": "Pabrik mengajukan lewat dinas perindustrian",
+    "How many people work for you?": "Berapa orang yang bekerja untukmu?",
+    "No": "Tidak",
+    "See business loans": "Lihat kredit usaha",
+    "Start your request": "Mulai pengajuan",
+    "The grant is for small businesses only": "Hibah hanya untuk usaha kecil",
+    "The grant pays up to Rp 25 million for tools and training. Have your business licence and your tax number ready.": "Hibah ini menyediakan hingga Rp25 juta untuk peralatan dan pelatihan. Siapkan izin usaha dan NPWP.",
+    "The industry office has its own support for factories.": "Dinas perindustrian menyediakan bantuan khusus untuk pabrik.",
+    "Was your income last year under Rp 2.5 billion?": "Apakah pendapatan tahun lalu di bawah Rp2,5 miliar?",
+    "What kind of business do you run?": "Apa jenis usahamu?",
+    "Yes": "Ya",
+    "You can apply for the small business grant": "Kamu bisa mengajukan hibah usaha kecil"
+  },
+  "EmailComposerBasic.svelte": {
+    "Discarded": "Dibuang",
+    "Episode 41: the final edit": "Episode 41, suntingan akhir",
+    "Hi Budi,\\n\\nThe edit is ready. Can you listen before Thursday?\\n\\nAna": "Hai Budi,\\n\\nSuntingan sudah siap. Bisa dengarkan sebelum Kamis?\\n\\nAna",
+    "Sent to": "Dikirim ke"
+  },
+  "EmailViewBasic.svelte": {
+    "Episode 41: the final edit": "Episode 41, suntingan akhir",
+    "Forward": "Teruskan",
+    "Hi Budi,\n\nThe edit of episode 41 is ready. I cut the long intro and leveled the two voices. The file is at -16 LUFS.\n\nCan you listen before Thursday? If the sponsor read sounds fine to you, I will send it to Radio Kita.\n\nThanks,\nAna": "Hai Budi,\n\nSuntingan episode 41 sudah siap. Pembukaan yang panjang sudah kupotong dan volume kedua suara sudah kuratakan. Tingkat kenyaringannya -16 LUFS.\n\nBisa dengarkan sebelum Kamis? Kalau pesan sponsor sudah pas, akan kukirim ke Radio Kita.\n\nTerima kasih,\nAna",
+    "Reply": "Balas"
+  },
+  "EmojiPickerBasic.svelte": {
+    "Episode 12 tonight": "Episode 12 malam ini",
+    "Message": "Pesan"
+  },
+  "EmptyBasic.svelte": {
+    "Browse": "Jelajahi",
+    "Clear search": "Hapus pencarian",
+    "New episodes appear here after broadcast.": "Episode baru muncul di sini setelah tayang.",
+    "No episodes match “eriri ep.13”": "Tidak ada episode yang cocok dengan “eriri ep.13”",
+    "No episodes yet": "Belum ada episode",
+    "Refresh": "Muat ulang"
+  },
+  "EpisodeListBasic.svelte": {
+    "Dynamic or condenser, USB or XLR. We test five under 1 million rupiah.": "Dinamis atau kondensor, USB atau XLR. Kami mencoba lima mikrofon di bawah satu juta rupiah.",
+    "Edit an hour in twenty minutes": "Sunting satu jam dalam dua puluh menit",
+    "Gain, once and for all": "Memahami gain",
+    "Pick a microphone": "Pilih mikrofon",
+    "Set the level so you never clip and never hiss.": "Atur level suara agar tidak pecah atau berdesis.",
+    "Shortcuts, markers, and the one cut that saves the most time.": "Pintasan, penanda, dan satu potongan yang paling menghemat waktu.",
+    "The room is the instrument": "Ruangan adalah instrumen",
+    "Why a wardrobe beats foam, and how to hear the echo of your room.": "Mengapa lemari lebih efektif daripada busa dan cara mendengar gema ruangan."
+  },
+  "EventCalendarBasic.svelte": {
+    "Edit ep. 41": "Sunting ep. 41",
+    "Guest call": "Telepon tamu",
+    "Launch week": "Minggu peluncuran",
+    "Live show": "Siaran langsung",
+    "Mix ep. 42": "Rekam ep. 42 dan padukan audio",
+    "Picked:": "Pilihan",
+    "Publish ep. 41": "Terbitkan ep. 41",
+    "Publish ep. 42": "Terbitkan ep. 42",
+    "Record ep. 41": "Rekam ep. 41",
+    "Record ep. 42": "Rekam ep. 42",
+    "Sponsor review": "Tinjauan sponsor",
+    "Team plan": "Rencana tim",
+    "Year plan": "Rencana tahunan",
+    "on": "pada"
+  },
+  "EyecatchBasic.svelte": {
+    "A title card between two parts of a page.": "Kartu judul di antara dua bagian halaman.",
+    "The next chapter": "Bab selanjutnya"
+  },
+  "FacetFilterBasic.svelte": {
+    "Audio interfaces": "Antarmuka audio",
+    "Cardioid": "Kardioid",
+    "Figure 8": "Angka delapan",
+    "Headphones": "Headphone",
+    "Omnidirectional": "Segala arah",
+    "Pickup pattern": "Pola tangkap",
+    "Type": "Jenis",
+    "USB microphones": "Mikrofon USB",
+    "XLR microphones": "Mikrofon XLR"
+  },
+  "FaqSearchBasic.svelte": {
+    "A USB microphone that costs less than $100, in front of a wardrobe full of coats.": "Mikrofon USB seharga kurang dari $100, di depan lemari penuh mantel.",
+    "Can I be a guest?": "Bolehkah saya jadi tamu?",
+    "Do you have a transcript?": "Ada transkripnya?",
+    "Each episode page has a full transcript under the player.": "Transkrip lengkap tersedia di bawah pemutar pada tiap halaman episode.",
+    "Every Monday at 6:00 in the morning, Jakarta time.": "Setiap Senin pukul 06.00 WIB.",
+    "How can I support the show?": "Bagaimana cara mendukung acara ini?",
+    "How long is an episode?": "Berapa lama satu episode?",
+    "Most episodes are 40 to 50 minutes. Solo episodes are about 20.": "Kebanyakan episode berdurasi 40 sampai 50 menit. Episode solo sekitar 20 menit.",
+    "Tell a friend, or join the listener club for early episodes.": "Beri tahu teman atau gabung klub pendengar untuk mendapat episode lebih awal.",
+    "When do new episodes come out?": "Kapan episode baru terbit?",
+    "Which microphone do you use?": "Mikrofon apa yang kamu pakai?",
+    "Yes. Write to us with your topic and a short sample of your voice.": "Tentu. Kirim topik dan contoh singkat suaramu."
+  },
+  "FeatureFlagsBasic.svelte": {
+    "A draft of the notes after each upload.": "Draf catatan setelah tiap unggahan.",
+    "Dark embed player": "Pemutar sematan gelap",
+    "Live rooms": "Ruang siaran langsung",
+    "New player": "Pemutar baru",
+    "Record with listeners in the room.": "Rekam bersama pendengar di ruangan.",
+    "Show notes from the transcript": "Catatan acara dari transkrip",
+    "The redesigned audio player with chapters.": "Pemutar audio baru dengan penanda bab."
+  },
+  "FeatureGridBasic.svelte": {
+    "Clean up the noise": "Bersihkan derau",
+    "Delete a word in the transcript, and the audio follows.": "Hapus kata di transkrip dan audionya ikut terhapus.",
+    "Edit by text": "Sunting lewat teks",
+    "Know your listeners": "Kenali pendengarmu",
+    "One click takes out fans, traffic, and hum, and keeps the voice.": "Satu klik menghilangkan suara kipas, lalu lintas, dan dengung tanpa menghapus suara pembicara.",
+    "One upload goes to all the podcast apps at once.": "Satu unggahan langsung masuk ke semua aplikasi siniar.",
+    "Plug in a USB mic and press record. Nothing to install.": "Colokkan mikrofon USB dan tekan rekam. Tanpa instalasi.",
+    "Publish everywhere": "Terbitkan di mana saja",
+    "Record in the browser": "Rekam di peramban",
+    "See where people stop listening, without any tracking scripts.": "Lihat kapan orang berhenti mendengarkan tanpa skrip pelacak.",
+    "Send a link to your guest. They comment at the second they mean.": "Kirim tautan kepada tamu agar mereka bisa berkomentar tepat pada detik yang dimaksud.",
+    "Share a draft": "Bagikan draf"
+  },
+  "FieldsetBasic.svelte": {
+    "Advanced": "Lanjutan",
+    "Beta features": "Fitur beta",
+    "Billing": "Tagihan",
+    "Invoices": "Faktur",
+    "Notifications": "Notifikasi",
+    "Push": "Dorong",
+    "Receipts": "Tanda terima"
+  },
+  "FigureBasic.svelte": {
+    "A pink placeholder with the number 1": "Gambar sementara merah muda dengan angka 1",
+    "The vocal booth after the new panels went up. The echo time dropped by half.": "Bilik vokal setelah pemasangan panel baru. Waktu gema turun separuh."
+  },
+  "FileBrowserBasic.svelte": {
+    "Cover art": "Gambar sampul",
+    "Guests.xlsx": "Tamu.xlsx",
+    "My files": "Berkas saya",
+    "Opened": "Dibuka",
+    "Season 3.png": "Musim 3.png",
+    "Season plan.pdf": "Rencana musim.pdf",
+    "Show notes.md": "Catatan acara.md",
+    "Episodes": "Episode"
+  },
+  "FileInputBasic.svelte": {
+    "Disabled": "Nonaktif",
+    "PNG, JPG or PDF · up to 10 MB": "PNG, JPG atau PDF · hingga 10 MB",
+    "Single, invalid": "Tunggal, tidak valid"
+  },
+  "FileTreeBasic.svelte": {
+    "Episode files": "Berkas episode",
+    "Selected:": "Dipilih"
+  },
+  "FilterBarBasic.svelte": {
+    "Draft": "Draf",
+    "Live": "Langsung",
+    "Plays": "Pemutaran",
+    "Published": "Terbit",
+    "Scheduled": "Terjadwal",
+    "Title": "Judul",
+    "plays": "pemutaran"
+  },
+  "FirstButton.svelte": {
+    "Chapter 4, The last train": "Bab 4, Kereta terakhir",
+    "Mark as read": "Tandai sudah dibaca",
+    "Read": "Baca",
+    "Undo": "Urungkan",
+    "Unread": "Belum dibaca"
+  },
+  "FlashcardsBasic.svelte": {
+    "A few seconds of the quiet room, to fill gaps in the edit.": "Rekaman singkat suasana ruangan yang tenang untuk mengisi jeda saat menyunting.",
+    "A screen in front of the microphone that stops bursts of air.": "Layar di depan mikrofon untuk menahan embusan udara.",
+    "A unit of loudness. Podcast apps play episodes at about −16 LUFS.": "Satuan kenyaringan. Aplikasi siniar memutar episode sekitar −16 LUFS.",
+    "How much the microphone input is made louder, before you record.": "Seberapa besar sinyal masukan mikrofon diperkuat sebelum merekam.",
+    "Pop filter": "Filter pop",
+    "Room tone": "Suara latar ruangan"
+  },
+  "FloatLabelBasic.svelte": {
+    "In-field (IFTA)": "Dalam kolom (IFTA)",
+    "Name": "Nama",
+    "Notes": "Catatan"
+  },
+  "FloorPlanBasic.svelte": {
+    "Air conditioner": "AC",
+    "Dehumidifier": "Pengering udara",
+    "Desk lamp": "Lampu meja",
+    "Front door": "Pintu depan",
+    "Hall": "Aula",
+    "Kettle": "Ketel",
+    "Kitchen": "Dapur",
+    "On air sign": "Lampu siaran",
+    "Storage": "Penyimpanan",
+    "Vocal booth": "Bilik vokal"
+  },
+  "FontsWeights.svelte": {
+    "04:12 · VOL 04 · 443 components (tabular monospace)": "04:12 · VOL 04 · 443 komponen (monospace tabular)",
+    "Newsreader — editorial serif display &amp; dialogue": "Newsreader untuk judul editorial dan dialog",
+    "Plus Jakarta Sans 400 — calm UI body": "Plus Jakarta Sans 400 untuk teks antarmuka",
+    "Plus Jakarta Sans 700 — labels &amp; controls": "Plus Jakarta Sans 700 untuk label dan kontrol",
+    "日本語 — Noto Sans JP, or the system gothic": "日本語 dengan Noto Sans JP atau Gothic sistem"
+  },
+  "FootnotesBasic.svelte": {
+    ", and nobody complained.": ", dan tak ada yang mengeluh.",
+    ", on a computer\n    older than both hosts.": ", memakai komputer yang lebih tua dari kedua pembawa acara.",
+    ". We mixed\n    it quieter than the old episodes": ". Volumenya kami buat lebih pelan daripada episode lama",
+    "Episode 41 was the first one that we made at home": "Episode 41 adalah episode pertama yang kami buat di rumah",
+    "Most podcast apps play episodes at about −16 LUFS, so a louder file gets turned down.": "Kebanyakan aplikasi siniar memutar episode sekitar −16 LUFS sehingga volume berkas yang lebih keras akan diturunkan.",
+    "Our guest learned to edit audio at school": "Tamu kami belajar menyunting audio di sekolah",
+    "Recorded on 2 November 2026 in a bedroom in Bandung, with a USB microphone and a wardrobe full of coats.": "Direkam pada 2 November 2026 di kamar tidur di Bandung dengan mikrofon USB dan lemari penuh mantel.",
+    "The guest asked us to leave out the name of the school.": "Tamu meminta kami merahasiakan nama sekolah."
+  },
+  "FormBasic.svelte": {
+    "3–12 chars": "3–12 karakter",
+    "Age": "Usia",
+    "Handle": "Nama pengguna",
+    "Handle already taken": "Nama pengguna sudah dipakai",
+    "Reset": "Atur ulang",
+    "Server says": "Pesan server",
+    "Submit": "Kirim",
+    "submitted:": "terkirim"
+  },
+  "FormSchema.svelte": {
+    "Age": "Usia",
+    "Handle": "Nama pengguna",
+    "Submit": "Kirim",
+    "Use lowercase letters, digits, and _": "Gunakan huruf kecil, angka, dan _",
+    "You must be 13 or older": "Usia minimal 13 tahun",
+    "submitted:": "terkirim"
+  },
+  "FormulaBasic.svelte": {
+    "Price": "Harga",
+    "Quantity": "Jumlah",
+    "Result for the form:": "Hasil formulir",
+    "Tax": "Pajak",
+    "Total formula": "Rumus total",
+    "en": "id-ID"
+  },
+  "ForumTopicsBasic.svelte": {
+    "Free tools to level two voices?": "Alat gratis untuk meratakan volume dua suara?",
+    "My room echoes, even with foam": "Kamar saya tetap bergema meski sudah dipasang busa",
+    "Read first: the rules of this forum": "Baca dahulu aturan forum ini",
+    "Show your desk setup, November thread": "Tunjukkan meja kerjamu di utas November",
+    "What mic do you use under 1 million rupiah?": "Mikrofon apa yang kamu pakai dengan harga di bawah satu juta rupiah?"
+  },
+  "FunnelBasic.svelte": {
+    "Adoption funnel": "Tahapan adopsi",
+    "Installed": "Terpasang",
+    "Read the docs": "Baca dokumentasi",
+    "Shipped": "Dikirim",
+    "Visited": "Berkunjung"
+  },
+  "GanttBasic.svelte": {
+    "Build the components": "Buat komponen",
+    "Edit the plan": "Sunting rencana",
+    "End-to-end pass": "Uji menyeluruh",
+    "Plan the release": "Rencanakan rilis",
+    "Publish": "Terbitkan",
+    "Release schedule": "Jadwal rilis",
+    "Write the docs": "Tulis dokumentasi",
+    "click a bar, or use the arrow keys and Enter": "klik batang atau gunakan tombol panah dan Enter",
+    "drag a bar or its edges; Alt + arrows from the keyboard": "seret batang atau tepinya, atau tekan Alt dan tombol panah",
+    "selected:": "dipilih"
+  },
+  "GaugeBasic.svelte": {
+    "Busy": "Sibuk",
+    "CPU load": "Beban CPU",
+    "Cold enough": "Cukup dingin",
+    "Fine": "Normal",
+    "Freezing": "Beku",
+    "Fridge": "Kulkas",
+    "Fridge temperature": "Suhu kulkas",
+    "Overloaded": "Kelebihan beban",
+    "Too warm": "Terlalu hangat"
+  },
+  "GesturesBasic.svelte": {
+    "Decrease": "Kurangi",
+    "Draggable plate — arrow keys move it": "Bidang yang bisa diseret dengan tombol panah",
+    "Increase": "Tambah",
+    "drag": "seret",
+    "hold me": "tekan lama",
+    "swipe ← →": "usap ← →",
+    "useTouchRepeat — hold a button": "useTouchRepeat dengan menahan tombol"
+  },
+  "GherkinBasic.svelte": {
+    "Built-in petals": "Kelopak bawaan",
+    "Tokenizes Gherkin keywords, tags, comments, and placeholders, with an optional Examples table.": "Memecah kata kunci Gherkin, tag, komentar, dan penanda menjadi token. Tabel Examples bersifat opsional."
+  },
+  "GlossaryBasic.svelte": {
+    ", and put a": ", lalu pasang",
+    ", record next to a full wardrobe.": ", rekam di samping lemari penuh pakaian.",
+    "A thin screen in front of the microphone. It stops the bursts of air from P and B sounds.": "Layar tipis di depan mikrofon untuk menahan embusan saat mengucapkan P dan B.",
+    "Export the episode at": "Ekspor episode pada",
+    "Loudness Units relative to Full Scale: how loud a sound seems to the ear, measured over the whole file.": "Ukuran kenyaringan suara yang terdengar oleh telinga, dihitung sepanjang berkas.",
+    "Sound that comes back from hard walls a moment later, so the voice sounds far away.": "Pantulan bunyi dari dinding keras yang membuat suara terdengar jauh.",
+    "echo": "gema",
+    "in front of the microphone. If the room has a lot of": "di depan mikrofon. Jika ruangan banyak menghasilkan",
+    "pop filter": "filter pop"
+  },
+  "GradebookBasic.svelte": {
+    "Final mix": "Paduan akhir",
+    "Mic lab": "Praktik mikrofon",
+    "Quiz 1": "Kuis 1",
+    "Quiz 2": "Kuis 2"
+  },
+  "GroupCardBasic.svelte": {
+    "A closed room for people who edit shows for a living.": "Ruang tertutup untuk penyunting acara profesional.",
+    "Home recording, Indonesia": "Rekaman di rumah, Indonesia",
+    "Podcast editors": "Penyunting siniar",
+    "Tips for rooms, mics, and editing. Share your setup and ask for help.": "Kiat tentang ruangan, mikrofon, dan penyuntingan. Bagikan tata letakmu dan minta bantuan."
+  },
+  "HabitTrackerBasic.svelte": {
+    "Edit 10 minutes of audio": "Sunting 10 menit audio",
+    "Read one article": "Baca satu artikel",
+    "Warm up the voice": "Pemanasan suara"
+  },
+  "HeatmapBasic.svelte": {
+    "Fri": "Jum",
+    "Mon": "Sen",
+    "Plays by weekday and hour": "Pemutaran per hari dan jam",
+    "Sat": "Sab",
+    "Sun": "Min",
+    "Thu": "Kam",
+    "Tue": "Sel",
+    "Wed": "Rab",
+    "plays": "pemutaran"
+  },
+  "HeatmapCalendarBasic.svelte": {
+    "Commits": "Komit",
+    "click a day; arrows move by day and week": "klik tanggal, tombol panah berpindah per hari dan minggu",
+    "picked": "dipilih"
+  },
+  "HighlightBasic.svelte": {
+    "Search titles": "Cari judul",
+    "Try: cafe": "Coba cafe"
+  },
+  "HistogramBasic.svelte": {
+    "About how many bins": "Perkiraan jumlah kelompok",
+    "Minutes listened": "Menit yang didengarkan",
+    "Minutes, 400 listeners of episode 41": "Menit, 400 pendengar episode 41",
+    "Time listened": "Waktu dengar"
+  },
+  "HotspotsBasic.svelte": {
+    "Broadcast times for the current season": "Jam tayang musim ini",
+    "Edit pins": "Sunting penanda",
+    "Search and the main navigation": "Pencarian dan navigasi utama",
+    "The Blessing docs home page": "Beranda dokumentasi Blessing",
+    "The news list, filtered by the tabs": "Daftar berita disaring menurut tab",
+    "click a pin": "klik penanda",
+    "click the image to add a pin, drag to move, Delete removes the focused pin": "klik gambar untuk menambah penanda, seret untuk memindahkan, tekan Delete untuk menghapus penanda yang difokuskan"
+  },
+  "HoverCardBasic.svelte": {
+    "Follow": "Ikuti",
+    "TVアニメ公式 · joined 2014": "TVアニメ公式 · bergabung pada 2014",
+    "for updates.": "untuk kabar terbaru."
+  },
+  "IconBasic.svelte": {
+    "Opens in a new tab": "Terbuka di tab baru",
+    "Play": "Putar"
+  },
+  "IconPickerBasic.svelte": {
+    "Chosen:": "Pilihan"
+  },
+  "ImgBasic.svelte": {
+    "Missing still": "Cuplikan tidak tersedia"
+  },
+  "IncidentTimelineBasic.svelte": {
+    "Audio uploads fail for some hosts": "Sebagian pembawa acara gagal mengunggah audio",
+    "One storage server is full. New audio files cannot be saved.": "Satu server penyimpanan penuh. Berkas audio baru tidak bisa disimpan.",
+    "Some hosts cannot upload audio. Played episodes are not affected.": "Sebagian pembawa acara tidak bisa mengunggah audio. Pemutaran episode tetap berjalan.",
+    "Transcripts": "Transkrip",
+    "Uploads": "Unggahan",
+    "We moved the uploads to a new disk. Uploads work again, and we watch them for an hour.": "Unggahan sudah dipindahkan ke diska baru. Layanan pulih dan kami pantau selama satu jam."
+  },
+  "IndicatorBasic.svelte": {
+    "0 drafts": "0 draf",
+    "120 alerts": "120 peringatan",
+    "Alerts": "Peringatan",
+    "Drafts": "Draf",
+    "Inbox": "Kotak masuk",
+    "online": "daring",
+    "unread": "belum dibaca"
+  },
+  "InfiniteCanvasBasic.svelte": {
+    "% at": "% pada",
+    "Characters": "Tokoh",
+    "Ending": "Penutup",
+    "Fit all": "Paskan semua",
+    "Go to Ending": "Ke penutup",
+    "Intro": "Pembukaan",
+    "Plot": "Alur",
+    "Story board": "Papan cerita"
+  },
+  "InfiniteScrollBasic.svelte": {
+    "that's all 52": "seluruhnya 52",
+    "Episodes": "Episode"
+  },
+  "InplaceBasic.svelte": {
+    "Click to edit": "Klik untuk menyunting",
+    "click the title · Enter, Esc or × to finish": "klik judul, lalu tekan Enter, Esc, atau × untuk selesai"
+  },
+  "InputBasic.svelte": {
+    "Enter a valid address": "Masukkan alamat yang valid",
+    "Name": "Nama",
+    "as shown on the credits": "sesuai kredit"
+  },
+  "InputGroupBasic.svelte": {
+    "Go": "Cari",
+    "Price": "Harga",
+    "Search episodes": "Cari episode",
+    "search episodes": "cari episode"
+  },
+  "InputMaskBasic.svelte": {
+    "Card": "Kartu",
+    "Phone": "Telepon",
+    "Plate": "Pelat",
+    "masked:": "tersamarkan",
+    "· raw:": "· asli"
+  },
+  "InputNumberBasic.svelte": {
+    "Disabled": "Nonaktif",
+    "Disabled quantity": "Jumlah dinonaktifkan",
+    "Price": "Harga",
+    "Quantity": "Jumlah"
+  },
+  "InputOTPBasic.svelte": {
+    "Recovery code": "Kode pemulihan",
+    "Verified": "Terverifikasi",
+    "Wrong code": "Kode salah",
+    "code:": "kode",
+    "· try 123456 · paste works": "· coba 123456 atau tempel kode"
+  },
+  "InputSizes.svelte": {
+    "Large": "Besar",
+    "Medium": "Sedang",
+    "Small": "Kecil"
+  },
+  "InputStates.svelte": {
+    "Disabled": "Nonaktif",
+    "Number": "Angka",
+    "Read only": "Hanya baca"
+  },
+  "InputTagsBasic.svelte": {
+    "Tags": "Tag",
+    "type, Enter or comma": "ketik, lalu Enter atau koma"
+  },
+  "InvoiceBasic.svelte": {
+    "Pay by bank transfer to BCA 123 456 7890, Home Studio. Thank you!": "Transfer ke BCA 123 456 7890 atas nama Home Studio. Terima kasih!",
+    "Sponsored episode, 30-second read": "Episode bersponsor, narasi 30 detik",
+    "Studio time, per hour": "Sewa studio per jam",
+    "Travel to the guest": "Perjalanan menemui tamu"
+  },
+  "ItemBasic.svelte": {
+    "Original: 丸戸史明 · open the credits": "Karya asli 丸戸史明 · buka kredit",
+    "Play": "Putar",
+    "Pre-order open": "Prapesan dibuka",
+    "Staff": "Staf"
+  },
+  "JournalEntryBasic.svelte": {
+    "Accounts receivable": "Piutang usaha",
+    "Cash in bank": "Kas di bank",
+    "Sponsor income": "Pendapatan sponsor",
+    "Sponsored episode": "Episode bersponsor",
+    "Studio gear": "Peralatan studio",
+    "Tax payable": "Utang pajak",
+    "Tax, 11%": "Pajak 11%",
+    "The entry is posted.": "Entri sudah dibukukan."
+  },
+  "JsonViewerBasic.svelte": {
+    "API response": "Respons API",
+    "Flat by design": "Desain datar"
+  },
+  "KanbanBasic.svelte": {
+    "Check RTL on the drawer": "Periksa arah kanan ke kiri pada panel",
+    "Doing": "Dikerjakan",
+    "Done": "Selesai",
+    "Publish 0.1.0": "Terbitkan 0.1.0",
+    "Release board": "Papan rilis",
+    "Review the Tour page": "Tinjau halaman tur",
+    "To do": "Belum dimulai",
+    "Update screenshots": "Perbarui tangkapan layar",
+    "Write the changelog": "Tulis catatan perubahan",
+    "drag a grip, or focus it, press Space, then the arrow keys; \"Doing\" holds two cards": "seret pegangan atau fokuskan lalu tekan Spasi dan tombol panah. Kolom pengerjaan memuat dua kartu"
+  },
+  "KbdBasic.svelte": {
+    "in the gallery": "di galeri",
+    "press": "tekan"
+  },
+  "KeyValueEditorBasic.svelte": {
+    "Environment variables": "Variabel lingkungan",
+    "Request headers": "Header permintaan"
+  },
+  "KnobBasic.svelte": {
+    "Locked": "Terkunci",
+    "Rating": "Penilaian",
+    "drag the dial · keyboard via the native range": "seret kenop atau gunakan papan ketik pada penggeser bawaan"
+  },
+  "KnowledgeArticleBasic.svelte": {
+    "Before you start": "Sebelum mulai",
+    "Change the phone number of your account": "Ganti nomor ponsel akun",
+    "If the code does not come": "Jika kode belum sampai",
+    "Open the sign-in page and choose Forgot password.\\n\\nType your tax number and your email address. We send a code to your phone. The code works for 10 minutes.\\n\\nType the code, then a new password of 12 characters or more.": "Buka halaman masuk dan pilih Lupa kata sandi.\\n\\nKetik NPWP dan alamat emailmu. Kami mengirim kode ke ponselmu. Kode berlaku selama 10 menit.\\n\\nKetik kode, lalu buat kata sandi baru sepanjang minimal 12 karakter.",
+    "Reset the password": "Atur ulang kata sandi",
+    "Reset the password of your tax account": "Atur ulang kata sandi akun pajak",
+    "Sign in with your identity card": "Masuk dengan KTP",
+    "Wait 2 minutes, then ask for a new code. Make sure that your phone has signal and that it can get messages from short numbers.": "Tunggu 2 menit lalu minta kode baru. Pastikan ponsel mendapat sinyal dan bisa menerima pesan dari nomor pendek.",
+    "You need your tax number (NPWP), the email address of your account, and your phone.\\n\\nIf you lost the phone, call the help line first. A new phone needs a check of your identity.": "Siapkan NPWP, alamat email akun, dan ponselmu.\\n\\nJika ponsel hilang, hubungi layanan bantuan dahulu. Penggantian ponsel memerlukan verifikasi identitas."
+  },
+  "LabelBasic.svelte": {
+    "Name": "Nama",
+    "optional": "opsional"
+  },
+  "LabelsSwitch.svelte": {
+    "English": "Bahasa Inggris",
+    "Spaces": "Spasi",
+    "Tabs": "Tab",
+    "Tabs or spaces?": "Tab atau spasi?"
+  },
+  "LanguageSwitcherBasic.svelte": {
+    "Current:": "Saat ini",
+    "en": "id"
+  },
+  "LanguageSwitcherLinks.svelte": {
+    "en": "id"
+  },
+  "LayoutFull.svelte": {
+    "Filters": "Penyaring",
+    "Home": "Beranda",
+    "Me": "Saya",
+    "Resize below 900px: drawers go off-canvas, swipe in from the edges on touch, header hides on\n      scroll down. Above: drawers sit beside the page.": "Di bawah 900 px, usap dari tepi layar sentuh untuk membuka panel. Tajuk menghilang saat kamu menggulir ke bawah. Pada layar lebih lebar, panel ada di samping halaman.",
+    "Search": "Cari",
+    "right drawer": "panel kanan",
+    "← back to docs": "← kembali ke dokumentasi",
+    "話 — scroll to see the header reveal": "話 · gulir untuk menampilkan tajuk"
+  },
+  "LeaderboardBasic.svelte": {
+    "Top listeners in November": "Pendengar teratas pada November",
+    "You": "Kamu"
+  },
+  "LessonPathBasic.svelte": {
+    "10 min": "10 menit",
+    "12 min": "12 menit",
+    "6 min": "6 menit",
+    "8 min": "8 menit",
+    "Cut the mistakes": "Potong bagian yang keliru",
+    "Opened:": "Dibuka",
+    "Pick your room": "Pilih ruangan",
+    "Publish the episode": "Terbitkan episode",
+    "Record your first take": "Rekam untuk pertama kali",
+    "Set the gain": "Atur gain",
+    "Set up the microphone": "Siapkan mikrofon"
+  },
+  "LessonVideoBasic.svelte": {
+    "Lesson 3: light and movement": "Pelajaran 3 tentang cahaya dan gerak",
+    "Slow push in. Try this for the product shot.": "Dekatkan kamera perlahan. Coba untuk pengambilan gambar produk.",
+    "Soft light from the left: no hard shadows.": "Cahaya lembut dari kiri tanpa bayangan tajam."
+  },
+  "LightboxBasic.svelte": {
+    "Open shot": "Buka rekaman"
+  },
+  "LineChartBasic.svelte": {
+    "App": "Aplikasi",
+    "Day": "Hari",
+    "Each day in November": "Setiap hari di bulan November",
+    "Listeners": "Pendengar",
+    "Listeners each day": "Pendengar harian"
+  },
+  "LineItemEditorBasic.svelte": {
+    "Foam panels, pack of 12": "Panel busa, isi 12",
+    "Setup and room tuning": "Pemasangan dan penyesuaian ruangan",
+    "USB microphone, cardioid": "Mikrofon USB, kardioid",
+    "box": "kotak",
+    "hour": "jam",
+    "pcs": "buah"
+  },
+  "LinkBasic.svelte": {
+    ", or the": "atau",
+    "Credits": "Kredit",
+    "Photo by a friend.": "Foto oleh seorang teman.",
+    "Read the": "Baca",
+    "Svelte docs": "dokumentasi Svelte",
+    "first.": "terlebih dahulu.",
+    "install guide": "panduan instalasi"
+  },
+  "ListBasic.svelte": {
+    "Blu-ray Disc BOX 発売決定！全25話収録": "Paket Blu-ray berisi 25 episode segera hadir!",
+    "EVENT": "ACARA",
+    "no meta, plain row": "baris sederhana tanpa metadata",
+    "「冴えない彼女の育てかた Fine」公開日決定": "Tanggal tayang Saenai Heroine Fine diumumkan"
+  },
+  "ListboxBasic.svelte": {
+    "Heroine": "Tokoh",
+    "Heroines": "Tokoh",
+    "· 3 rows then scroll · type to jump": "· 3 baris lalu gulir · ketik untuk berpindah"
+  },
+  "LiveBlogBasic.svelte": {
+    "Budi swaps the dynamic mic for a condenser. The hiss is gone.": "Budi mengganti mikrofon dinamis dengan kondensor. Desisnya hilang.",
+    "First test take. The room echo is clear on the playback.": "Uji rekaman pertama. Gema ruangan terdengar jelas saat diputar.",
+    "Simulate a new update": "Simulasikan pembaruan",
+    "Tonight we build a vocal booth from a wardrobe. Ask your questions in the chat.": "Malam ini kami mengubah lemari menjadi bilik vokal. Kirim pertanyaan di obrolan.",
+    "Update": "Pembaruan",
+    "We are live from the studio": "Kami siaran langsung dari studio",
+    "from the studio.": "dari studio."
+  },
+  "LoadingBarBasic.svelte": {
+    "Track a 0.8s request": "Pantau permintaan 0,8 detik",
+    "Track a 1.8s request": "Pantau permintaan 1,8 detik",
+    "watch the top edge of the page": "perhatikan tepi atas halaman"
+  },
+  "LogViewerBasic.svelte": {
+    "GET /episodes 200 in 12ms": "GET /episodes 200 dalam 12 ms",
+    "Joined room:storyboard": "Bergabung ke room:storyboard",
+    "POST /drafts 201 in 30ms": "POST /drafts 201 dalam 30 ms",
+    "Pause the server": "Jeda server",
+    "Phoenix server started on port 4000": "Server Phoenix berjalan pada porta 4000",
+    "Resume the server": "Lanjutkan server",
+    "Server log": "Log server",
+    "Slow query: 412ms": "Kueri lambat, 412 ms",
+    "Upload failed: file too large": "Unggahan gagal karena berkas terlalu besar"
+  },
+  "LogoCloudBasic.svelte": {
+    "Used by 2,000 studios and podcasts in Indonesia": "Dipakai oleh 2.000 studio dan siniar di Indonesia"
+  },
+  "LollipopBasic.svelte": {
+    "Average minutes listened, by episode": "Rata-rata menit yang didengarkan per episode",
+    "min": "menit"
+  },
+  "LoupeBasic.svelte": {
+    "The Blessing docs home page": "Beranda dokumentasi Blessing",
+    "move over the picture, touch and drag, or focus it and use the arrow keys": "arahkan penunjuk ke gambar, sentuh dan seret, atau fokuskan dan gunakan tombol panah"
+  },
+  "LyricsBasic.svelte": {
+    "And the world can hear you there": "Dunia pun mendengarmu di sana",
+    "Close the wardrobe door": "Tutup pintu lemari",
+    "Just the hum and nothing more": "Hanya dengung menemani",
+    "Let the red light glow": "Biarkan lampu merah menyala",
+    "Position:": "Posisi",
+    "Say it once, say it slow": "Ucap sekali, perlahan saja",
+    "The room is quiet now": "Ruangan kini sunyi",
+    "Turn the lights down low": "Redupkan cahaya",
+    "We are on the air": "Kita sedang mengudara",
+    "s. Click a line to jump to it.": "detik. Klik baris untuk langsung ke bagian itu."
+  },
+  "MachineBoardBasic.svelte": {
+    "240 pcs/h": "240 buah/jam",
+    "92 pcs/h": "92 buah/jam",
+    "CNC mill": "Mesin frais CNC",
+    "Laser marker": "Penanda laser",
+    "Open machine:": "Buka mesin",
+    "Packing": "Pengemasan",
+    "Press 1": "Mesin pres 1",
+    "Press 2": "Mesin pres 2",
+    "Solder line": "Jalur solder",
+    "WO-0088 · USB-C cable kit": "WO-0088 · Paket kabel USB-C",
+    "WO-0091 · Desk mic kit": "WO-0091 · Paket mikrofon meja",
+    "WO-0091 · USB board": "WO-0091 · Papan USB",
+    "WO-0093 · Metal body": "WO-0093 · Bodi logam"
+  },
+  "MapPinsBasic.svelte": {
+    "Select a pin.": "Pilih penanda.",
+    "Selected:": "Dipilih",
+    "Studio store": "Toko studio"
+  },
+  "MarginCommentsBasic.svelte": {
+    "Add the cost of the staff training.": "Tambahkan biaya pelatihan staf.",
+    "Our studio sells microphones and foam panels to home recording artists across Indonesia.": "Studio kami menjual mikrofon dan panel busa kepada musisi yang merekam di rumah di seluruh Indonesia.",
+    "The budget for the move is Rp 480 million, most of it for racks and the first three months of rent.": "Anggaran pemindahan sebesar Rp480 juta sebagian besar untuk rak dan sewa tiga bulan pertama.",
+    "This quarter we plan to open a second warehouse in Surabaya, so orders in the east arrive in two days.": "Kuartal ini kami berencana membuka gudang kedua di Surabaya agar pesanan di wilayah timur tiba dalam dua hari.",
+    "Two days is our goal. Today it is four.": "Target kami dua hari. Saat ini empat hari.",
+    "You": "Kamu",
+    "Mon 09:12": "Sen 09:12",
+    "Mon 10:40": "Sen 10:40"
+  },
+  "MarimekkoBasic.svelte": {
+    "Java": "Jawa",
+    "Listeners by island and app": "Pendengar menurut pulau dan aplikasi",
+    "Other": "Lainnya",
+    "Podcast apps": "Aplikasi siniar"
+  },
+  "MarkdownBasic.svelte": {
+    "# Episode 12\n\nMegumi's **final route** is set. Notes from the *script meeting*:\n\n- [x] Rewrite the ending\n- [ ] Check the art with Eriri\n- Read the [schedule](./scheduler) and the [studio site](https://example.com)\n\n> A heroine who does not stand out is still a heroine.\n\n| Day | Task | Hours |\n|-----|------|------:|\n| Mon | Script | 6 |\n| Tue | Art | 8 |\n\n\\`\\`\\`ts\nconst route = \"Megumi\";\n\\`\\`\\`\n\n<script>alert(\"raw HTML stays text\")</": "# Episode 12\n\n**Rute terakhir** Megumi sudah ditetapkan. Catatan dari *rapat naskah*:\n\n- [x] Tulis ulang bagian akhir\n- [ ] Periksa ilustrasi bersama Eriri\n- Baca [jadwal](./scheduler) dan [situs studio](https://example.com)\n\n> Tokoh utama yang tak menonjol tetaplah tokoh utama.\n\n| Hari | Tugas | Jam |\n|-----|------|------:|\n| Sen | Naskah | 6 |\n| Sel | Ilustrasi | 8 |\n\n\\`\\`\\`ts\nconst route = \"Megumi\";\n\\`\\`\\`\n\n<script>alert(\"HTML mentah tetap berupa teks\")</"
+  },
+  "MarkdownPreviewBasic.svelte": {
+    "Preview layout": "Tata letak pratinjau",
+    "# A letter from the studio\n\nAt six, the last tram rattled past our window. We had one hour to finish the first issue of **Paper Lantern**.\n\n## The cover\n\nMira pinned the proof to the wall. From the other end of the room, the title was barely visible.\n\n> [!TIP]\n> Step back from the screen. Can you still read the title?\n\n## The last change\n\nWe made the title larger and sent the page to print.\n\n~~~css\n.cover h1 {\n  font-size: clamp(2rem, 6vw, 5rem);\n}\n~~~\n\n![The studio website](/hero-light.png)": "# Surat dari studio\n\nPukul enam, trem terakhir berderak melewati jendela kami. Tinggal satu jam untuk menyelesaikan edisi perdana **Paper Lantern**.\n\n## Sampul\n\nMira menempelkan contoh cetak di dinding. Dari ujung ruangan, judulnya nyaris tak terlihat.\n\n> [!TIP]\n> Mundurlah sedikit dari layar. Apakah judulnya masih terbaca?\n\n## Perubahan terakhir\n\nKami memperbesar judul dan mengirim halaman itu ke percetakan.\n\n~~~css\n.cover h1 {\n  font-size: clamp(2rem, 6vw, 5rem);\n}\n~~~\n\n![Situs studio](/hero-light.png)"
+  },
+  "MarkerBasic.svelte": {
+    "border row, danger": "baris berbingkai, bahaya",
+    "note, muted line": "catatan dengan teks redup",
+    "separator": "pemisah",
+    "shimmer while pending": "kilau selama menunggu",
+    "status pill": "lencana status"
+  },
+  "MarqueeBasic.svelte": {
+    "Built with": "Dibuat dengan",
+    "Built with, the other way": "Dibuat dengan, arah sebaliknya"
+  },
+  "MasonryBasic.svelte": {
+    "A card can be short. Or it can carry a good deal more text, which makes it taller than the card beside it, and that is exactly when columns of equal rows leave gaps.": "Kartu bisa pendek atau berisi banyak teks sehingga lebih tinggi daripada kartu di sampingnya. Jika semua baris sama tinggi, akan ada ruang kosong.",
+    "Card": "Kartu",
+    "Cards": "Kartu"
+  },
+  "MedicationScheduleBasic.svelte": {
+    "1 capsule": "1 kapsul",
+    "with breakfast": "saat sarapan",
+    "with dinner": "saat makan malam"
+  },
+  "MentionBasic.svelte": {
+    "Thanks @mika — can you review": "Terima kasih @mika, bisa tinjau",
+    "Type @ or #": "Ketik @ atau #",
+    "type @ or #, ↑ ↓ to choose, Enter or Tab to insert, Esc to close": "ketik @ atau #, pilih dengan ↑ ↓, sisipkan dengan Enter atau Tab, tutup dengan Esc"
+  },
+  "MenubarBasic.svelte": {
+    "App": "Aplikasi",
+    "Edit": "Sunting",
+    "File": "Berkas",
+    "New": "Baru",
+    "Open": "Buka",
+    "Quit": "Keluar",
+    "Redo": "Ulangi",
+    "Sidebar": "Panel samping",
+    "Status bar": "Bilah status",
+    "Undo": "Urungkan",
+    "View": "Lihat",
+    "← → moves between menus; open one then hover others": "← → berpindah menu. Buka satu lalu arahkan penunjuk ke menu lain"
+  },
+  "MessageBasic.svelte": {
+    "Delivered": "Diterima"
+  },
+  "MessageFeedbackBasic.svelte": {
+    "Not helpful": "Tidak membantu",
+    "Not true": "Keliru",
+    "Other": "Lainnya",
+    "Sent:": "Terkirim",
+    "Too long": "Terlalu panjang",
+    "Try “Home Studio, Real Sound”. It is short, it names the topic, and it is easy to say out loud.": "Coba “Studio Rumahan, Suara Nyata”. Singkat, jelas topiknya, dan mudah diucapkan.",
+    "nothing yet": "belum ada",
+    "· Tries:": "· Percobaan"
+  },
+  "MessageScrollerBasic.svelte": {
+    "Megumi is typing…": "Megumi sedang mengetik…",
+    "Message": "Pesan",
+    "Scroll to top → loads 8 older lines without jumping. Scroll up, send → “↓ Latest” appears.": "Gulir ke atas untuk memuat 8 baris lama tanpa berpindah posisi. Kirim saat masih di atas agar “↓ Terbaru” muncul.",
+    "Send": "Kirim",
+    "Today": "Hari ini",
+    "message": "pesan"
+  },
+  "MeterGroupBasic.svelte": {
+    "Docs": "Dokumentasi",
+    "Images": "Gambar",
+    "Other": "Lainnya",
+    "Storage": "Penyimpanan",
+    "Votes": "Suara"
+  },
+  "MindMapBasic.svelte": {
+    "Beta in March": "Uji beta pada Maret",
+    "Bundle offer": "Penawaran paket",
+    "Content": "Konten",
+    "Dates": "Tanggal",
+    "Desk stand": "Penyangga meja",
+    "Launch in May": "Peluncuran pada Mei",
+    "Marketplaces": "Lokapasar",
+    "Music shops": "Toko musik",
+    "Online store": "Toko daring",
+    "Podcast guests": "Tamu siniar",
+    "Pop filter": "Filter pop",
+    "Price": "Harga",
+    "Product": "Produk",
+    "Rp 1.2 million": "Rp1,2 juta",
+    "Shops": "Toko",
+    "Sound test video": "Video uji suara",
+    "Studio mic launch": "Peluncuran mikrofon studio",
+    "USB-C mic": "Mikrofon USB-C"
+  },
+  "MiniPlayerBasic.svelte": {
+    "Episode 41: the final edit": "Episode 41, suntingan akhir",
+    "Next": "Lanjut",
+    "Open the full player": "Buka pemutar penuh",
+    "Previous": "Sebelumnya"
+  },
+  "ModalBasic.svelte": {
+    "Open modal": "Buka dialog",
+    "native &lt;dialog&gt;: focus trap, Esc, backdrop click, top layer.": "&lt;dialog&gt; bawaan menjaga fokus dan tampil di lapisan teratas. Tutup dengan Esc atau klik latar."
+  },
+  "ModalHash.svelte": {
+    "Open via #chara-megumi": "Buka lewat #chara-megumi",
+    "opened from the URL hash — reload keeps it open, closing clears the hash.": "Dibuka dari fragmen URL. Saat dimuat ulang, dialog tetap terbuka. Menutup dialog menghapus fragmen."
+  },
+  "ModelPickerBasic.svelte": {
+    "Deep": "Mendalam",
+    "Good at show notes and titles": "Cocok untuk catatan acara dan judul",
+    "Legacy": "Versi lama",
+    "Model id:": "ID model",
+    "Quick answers for short questions": "Jawaban cepat untuk pertanyaan singkat",
+    "Reads whole transcripts and images": "Membaca seluruh transkrip dan gambar",
+    "Swift": "Cepat",
+    "Turned off for this workspace": "Dinonaktifkan di ruang kerja ini"
+  },
+  "MotionLayers.svelte": {
+    "Base": "Dasar",
+    "Calm motion": "Gerak tenang",
+    "Circle name": "Nama kelompok",
+    "Close": "Tutup",
+    "Dialogs, toasts, tours and coachmarks talk, so they wipe up like a game text box.": "Dialog, notifikasi, tur, dan petunjuk menyapa pengguna. Teksnya muncul dari bawah seperti kotak percakapan dalam gim.",
+    "Enter a circle name": "Masukkan nama kelompok",
+    "First scene": "Adegan pertama",
+    "Flair": "Hiasan",
+    "It rises out of a soft focus and settles.": "Muncul perlahan dari bayangan kabur lalu berhenti.",
+    "Menus, popovers and banners use the base layer.": "Menu, popover, dan spanduk memakai lapisan dasar.",
+    "Open a dialog": "Buka dialog",
+    "Open a popover": "Buka popover",
+    "Save": "Simpan",
+    "Show the alert again": "Tampilkan peringatan lagi",
+    "The club room": "Ruang klub",
+    "The hill": "Bukit",
+    "The night before": "Malam sebelumnya",
+    "Voice": "Suara"
+  },
+  "NavigationMenuBasic.svelte": {
+    "Books": "Buku",
+    "Heroines": "Tokoh",
+    "Home": "Beranda",
+    "Music": "Musik",
+    "News": "Berita"
+  },
+  "NewsletterSignupBasic.svelte": {
+    "Start again": "Mulai lagi",
+    "This address is already on the list.": "Alamat ini sudah ada dalam daftar."
+  },
+  "NodeGraphBasic.svelte": {
+    "Build pipeline": "Alur build",
+    "No links": "Tanpa tautan",
+    "Ship": "Rilis",
+    "Source": "Sumber",
+    "Test": "Uji"
+  },
+  "NotificationInboxBasic.svelte": {
+    "Build passed": "Build berhasil",
+    "Eriri invited you to a board": "Eriri mengundangmu ke papan",
+    "Megumi replied to your comment": "Megumi membalas komentarmu",
+    "Monday": "Senin",
+    "Weekly report is ready": "Laporan mingguan tersedia",
+    "“Flat is fine.”": "“Datar juga bagus.”",
+    "2 min ago": "2 menit lalu",
+    "1 h ago": "1 jam lalu",
+    "Yesterday": "Kemarin"
+  },
+  "NotificationPrefsBasic.svelte": {
+    "A show you follow posts an episode": "Acara yang kamu ikuti menerbitkan episode",
+    "Mention": "Sebutan",
+    "New episode": "Episode baru",
+    "Push": "Dorong",
+    "Reply to you": "Balasan untukmu",
+    "Someone answers your comment": "Seseorang membalas komentarmu",
+    "Someone names you in a comment": "Seseorang menyebutmu dalam komentar",
+    "The best episodes of the week": "Episode terbaik minggu ini",
+    "Weekly digest": "Ringkasan mingguan"
+  },
+  "NovelBoxBasic.svelte": {
+    "Click the arrow while a line is typing to show it at once. Reduced or calm motion skips the typing.": "Klik panah saat teks sedang diketik untuk menampilkan seluruh baris. Gerak tenang atau gerak terbatas melewati animasi ini.",
+    "Screen readers receive the full line immediately, while the visible text types out letter by letter.": "Pembaca layar langsung menerima seluruh baris meski teks muncul huruf demi huruf.",
+    "Three new tracks came out while you were away. The newest one is ready to play.": "Ada tiga lagu baru sejak kunjungan terakhirmu. Lagu terbaru siap diputar."
+  },
+  "OnboardingChecklistBasic.svelte": {
+    "A name and a photo": "Nama dan foto",
+    "Everything done!": "Semua selesai!",
+    "Fill in your profile": "Lengkapi profil",
+    "Go to “": "Ke “",
+    "Invite a teammate": "Undang anggota tim",
+    "Open": "Buka",
+    "Publish your first page": "Terbitkan halaman pertamamu",
+    "Start": "Mulai"
+  },
+  "OrderHistoryBasic.svelte": {
+    "Buy again:": "Beli lagi",
+    "Desk stand": "Penyangga meja",
+    "Foam panels": "Panel busa",
+    "Pop filter": "Filter pop",
+    "USB microphone": "Mikrofon USB",
+    "XLR cable": "Kabel XLR"
+  },
+  "OrderListBasic.svelte": {
+    "drag, ↑ ↓ buttons, or focus a row and Alt+↑/↓": "seret, gunakan tombol ↑ ↓, atau fokuskan baris lalu tekan Alt+↑/↓"
+  },
+  "OrderSummaryBasic.svelte": {
+    "Home Studio hoodie": "Hoodie Home Studio",
+    "Pay": "Bayar",
+    "Pop filter": "Filter pop",
+    "Season one": "Musim pertama",
+    "Size M · Black": "Ukuran M · Hitam",
+    "Sticker pack": "Paket stiker"
+  },
+  "OrgChartBasic.svelte": {
+    "Art": "Ilustrasi",
+    "Assistant": "Asisten",
+    "Director": "Sutradara",
+    "Main heroine": "Tokoh utama",
+    "Music": "Musik",
+    "selected:": "dipilih",
+    "· `href` is reused as the role line in the default node": "· `href` juga menjadi keterangan peran pada simpul bawaan"
+  },
+  "PageNavBasic.svelte": {
+    "Install": "Pasang",
+    "Palettes": "Palet",
+    "Theme maker": "Pembuat tema",
+    "Up next": "Berikutnya"
+  },
+  "PaginationBasic.svelte": {
+    "page:": "halaman"
+  },
+  "PaletteRetint.svelte": {
+    "Category": "Kategori",
+    "Event": "Acara",
+    "Goods": "Merchandise",
+    "News": "Berita",
+    "Notify": "Beri tahu",
+    "On Air": "Jadwal tayang",
+    "Pinned": "Disematkan",
+    "Press me": "Tekan saya",
+    "Progress": "Progres",
+    "Subscribed": "Berlangganan"
+  },
+  "PaletteViewerBasic.svelte": {
+    "Gray": "Abu-abu",
+    "Megumi pink": "Merah muda Megumi"
+  },
+  "PanelBasic.svelte": {
+    "Edit": "Sunting",
+    "On air": "Jadwal tayang",
+    "Staff": "Staf",
+    "TOKYO MX 木曜 24:00〜 · BS11 金曜 23:30〜": "TOKYO MX Kamis 24.00 · BS11 Jumat 23.30",
+    "updated 2019.09.25": "diperbarui 25.09.2019"
+  },
+  "ParallaxBasic.svelte": {
+    "scroll": "gulir"
+  },
+  "ParallelCoordinatesBasic.svelte": {
+    "Finish rate": "Tingkat penyelesaian",
+    "Length": "Durasi",
+    "Local News": "Berita lokal",
+    "Plays": "Pemutaran",
+    "Rating": "Penilaian",
+    "Shows on four measures": "Perbandingan acara dengan empat ukuran",
+    "min": "menit"
+  },
+  "ParetoBasic.svelte": {
+    "Ads": "Iklan",
+    "Echo": "Gema",
+    "Long intro": "Pembukaan panjang",
+    "Low sound": "Suara kecil",
+    "Music": "Musik",
+    "Off topic": "Keluar topik",
+    "Other": "Lainnya",
+    "Too fast": "Terlalu cepat",
+    "Why listeners stopped early": "Alasan pendengar berhenti lebih awal"
+  },
+  "PasswordInputBasic.svelte": {
+    "Password": "Kata sandi",
+    "at least 8 characters": "minimal 8 karakter"
+  },
+  "PasswordMeterBasic.svelte": {
+    "Password": "Kata sandi",
+    "Enter a password": "Masukkan kata sandi",
+    "8+ characters": "Minimal 8 karakter",
+    "Upper and lower case": "Huruf besar dan kecil",
+    "A number": "Satu angka",
+    "A symbol": "Satu simbol"
+  },
+  "PayslipBasic.svelte": {
+    "Base pay": "Gaji pokok",
+    "Health insurance": "Asuransi kesehatan",
+    "Income tax": "Pajak penghasilan",
+    "Overtime, 6 hours": "Lembur, 6 jam",
+    "Pension": "Pensiun",
+    "Sound engineer": "Teknisi suara",
+    "Transport": "Transportasi"
+  },
+  "PaywallBasic.svelte": {
+    "Go to checkout for the": "Lanjut ke pembayaran untuk paket",
+    "Monthly": "Bulanan",
+    "Most home studios fail for one reason: the room. Before you spend on a new microphone, listen\n      to how your voice comes back from the walls. Clap once and count the echo. Then try the same\n      clap in front of an open wardrobe.": "Studio rumahan sering gagal karena kondisi ruangan. Sebelum membeli mikrofon baru, dengarkan pantulan suaramu dari dinding. Bertepuk tanganlah sekali dan hitung gemanya. Coba lagi di depan lemari pakaian yang terbuka.",
+    "Rp 470.000 / year": "Rp470.000 per tahun",
+    "Rp 49.000 / month": "Rp49.000 per bulan",
+    "Two months free": "Gratis dua bulan",
+    "Yearly": "Tahunan",
+    "plan.": "."
+  },
+  "PermissionMatrixBasic.svelte": {
+    "Account": "Akun",
+    "Editor": "Penyunting",
+    "Guest": "Tamu",
+    "Owner": "Pemilik",
+    "Producer": "Produser",
+    "Show": "Acara",
+    "change billing": "ubah tagihan",
+    "edit show notes": "sunting catatan acara",
+    "invite people": "undang orang",
+    "publish episodes": "terbitkan episode",
+    "see statistics": "lihat statistik",
+    "upload audio": "unggah audio",
+    "Episodes": "Episode"
+  },
+  "PhoneInputBasic.svelte": {
+    "Phone": "Telepon",
+    "value:": "nilai",
+    "· country:": "· negara"
+  },
+  "PickListBasic.svelte": {
+    "Cast": "Pemeran",
+    "Main": "Utama"
+  },
+  "PickingListBasic.svelte": {
+    "Foam panels, pack of 12": "Panel busa, isi 12",
+    "Order SO-2026-0417": "Pesanan SO-2026-0417",
+    "Pop filter": "Filter pop",
+    "Take the tote to packing.": "Bawa wadah ke bagian pengemasan.",
+    "USB microphone": "Mikrofon USB",
+    "XLR cable, 3 m": "Kabel XLR, 3 m"
+  },
+  "PictogramBasic.svelte": {
+    "Monthly listeners by city": "Pendengar bulanan per kota"
+  },
+  "PinPadBasic.svelte": {
+    "Enter 1984.": "Masukkan 1984.",
+    "Unlocked.": "Terbuka.",
+    "Wrong PIN. Try again.": "PIN salah. Coba lagi."
+  },
+  "PlaceSearchBasic.svelte": {
+    "Cafe": "Kafe",
+    "Chosen:": "Pilihan",
+    "Market": "Pasar",
+    "Recording studio": "Studio rekaman",
+    "Station": "Stasiun",
+    "Type kopi, studio, or pasar.": "Ketik kopi, studio, atau pasar."
+  },
+  "PlayQueueBasic.svelte": {
+    "Bonus: room tone, explained": "Bonus tentang suara latar ruangan",
+    "Episode 41: the final edit": "Episode 41, suntingan akhir",
+    "Episode 42: a guest from the radio": "Episode 42 bersama tamu dari radio",
+    "Mixing voices for beginners": "Memadukan suara untuk pemula"
+  },
+  "PollBasic.svelte": {
+    "Closed poll": "Jajak pendapat ditutup",
+    "Either, if the formatter runs": "Bebas, asal pemformat berjalan",
+    "Spaces": "Spasi",
+    "Tabs": "Tab",
+    "Tabs or spaces?": "Tab atau spasi?"
+  },
+  "PopoverArrow.svelte": {
+    "The arrow points at the trigger and stays inside the panel when it shifts.": "Panah mengarah ke pemicu dan tetap di dalam panel saat panel bergeser.",
+    "With arrow": "Dengan panah"
+  },
+  "PopoverBasic.svelte": {
+    "Native popover=auto: light dismiss, Esc, top layer.": "Popover bawaan dengan popover=auto muncul paling atas. Tekan Esc atau klik di luar untuk menutup.",
+    "close": "tutup"
+  },
+  "PopoverManual.svelte": {
+    "No light dismiss.": "Klik di luar tidak menutup panel.",
+    "close": "tutup",
+    "manual, open =": "manual, terbuka ="
+  },
+  "PortfolioGridBasic.svelte": {
+    "Brand": "Merek",
+    "Festival poster": "Poster festival",
+    "Gema Audio brand": "Identitas Gema Audio",
+    "Illustration": "Ilustrasi",
+    "Nada Kita packaging": "Kemasan Nada Kita",
+    "Podcast cover set": "Kumpulan sampul siniar",
+    "Ruang Rekam booking site": "Situs pemesanan Ruang Rekam",
+    "Studio store": "Toko studio"
+  },
+  "PostComposerBasic.svelte": {
+    "\" with": "” dengan",
+    "Episode 41 is out! We talk about home recording with a radio engineer 🎙️": "Episode 41 terbit! Kami membahas rekaman di rumah bersama teknisi radio 🎙️",
+    "Posted: \"": "Dikirim “",
+    "and a poll": "dan jajak pendapat",
+    "images": "gambar"
+  },
+  "PosterRowBasic.svelte": {
+    "Beat": "Irama",
+    "Brass": "Alat tiup",
+    "Keys": "Kibor",
+    "Score": "Skor",
+    "Shows like this one": "Acara serupa",
+    "Strings": "Alat gesek",
+    "episodes": "episode"
+  },
+  "PresenceCursorsBasic.svelte": {
+    "Storyboard, scene 3. Move your pointer here.": "Papan cerita, adegan 3. Arahkan penunjuk ke sini.",
+    "You:": "Kamu"
+  },
+  "PricingTableBasic.svelte": {
+    "1 show": "1 acara",
+    "2 hours of audio a month": "2 jam audio per bulan",
+    "5 seats": "5 kursi",
+    "5 shows": "5 acara",
+    "Basic stats": "Statistik dasar",
+    "For a network of shows": "Untuk jaringan acara",
+    "For a weekly show": "Untuk acara mingguan",
+    "Full stats": "Statistik lengkap",
+    "Hobby": "Hobi",
+    "Picked:": "Pilihan",
+    "Priority help": "Bantuan prioritas",
+    "Roles and approvals": "Peran dan persetujuan",
+    "Talk to us": "Hubungi kami",
+    "Team": "Tim",
+    "Try it with one show": "Coba dengan satu acara",
+    "Unlimited audio": "Audio tanpa batas",
+    "Unlimited shows": "Acara tanpa batas",
+    "Your own domain": "Domain sendiri"
+  },
+  "ProductCardBasic.svelte": {
+    "Closed-back headphones": "Headphone tertutup",
+    "Foam panels, pack of 12": "Panel busa, isi 12",
+    "In the cart:": "Di keranjang",
+    "New": "Baru",
+    "Sale": "Obral",
+    "USB microphone, cardioid": "Mikrofon USB, kardioid"
+  },
+  "ProfileCardBasic.svelte": {
+    "Host of Home Studio, a weekly show about good sound on a small budget. Records from a wardrobe in Bandung.": "Pembawa acara Home Studio, acara mingguan tentang suara berkualitas dengan anggaran kecil. Merekam dari lemari di Bandung.",
+    "Message": "Pesan",
+    "episodes": "episode",
+    "followers": "pengikut",
+    "hours on air": "jam siaran"
+  },
+  "ProgressBasic.svelte": {
+    "Battery": "Baterai",
+    "Download": "Unduh",
+    "Preparing": "Menyiapkan",
+    "Reset": "Atur ulang",
+    "Synced": "Tersinkron",
+    "Upload": "Unggah",
+    "of": "dari"
+  },
+  "PromptInputBasic.svelte": {
+    "You:": "Kamu"
+  },
+  "PromptLibraryBasic.svelte": {
+    "Describe the {{product}} for home recording artists in 80 words. Name one thing it does better than {{rival}}.": "Jelaskan {{product}} bagi musisi rumahan dalam 80 kata. Sebutkan satu keunggulan dibanding {{rival}}.",
+    "Product description": "Deskripsi produk",
+    "Reply to a customer": "Balas pelanggan",
+    "Sent to the chat:": "Dikirim ke obrolan",
+    "Show notes": "Catatan acara",
+    "Summarize the notes below in 5 lines for the team meeting.": "Ringkas catatan di bawah dalam 5 baris untuk rapat tim.",
+    "Weekly summary": "Ringkasan mingguan",
+    "Write a short, kind reply to {{customer}} about {{problem}}. Offer {{offer}}. Sign as the Bunyi Studio team.": "Tulis balasan singkat dan ramah kepada {{customer}} tentang {{problem}}. Tawarkan {{offer}}. Akhiri atas nama tim Bunyi Studio.",
+    "Write show notes for episode {{number}} with {{guest}}. Give 3 key points and 5 time stamps.": "Tulis catatan acara episode {{number}} bersama {{guest}}. Berikan 3 poin utama dan 5 penanda waktu."
+  },
+  "PullQuoteBasic.svelte": {
+    "A wardrobe full of clothes beats foam that you hang wrong.": "Lemari penuh pakaian lebih efektif daripada busa yang salah dipasang.",
+    "Record the room tone first. You will need it later.": "Rekam suara latar ruangan dahulu. Nanti kamu membutuhkannya.",
+    "Sound engineer, Radio Kita": "Teknisi suara, Radio Kita"
+  },
+  "PullToRefreshBasic.svelte": {
+    "Or drag down from the top of the list; past 64px the arrow flips — release to refresh.": "Atau tarik ke bawah dari awal daftar. Setelah 64 px, panah berbalik. Lepas untuk memuat ulang.",
+    "Refresh": "Muat ulang",
+    "話 (new)": "話 (baru)"
+  },
+  "PyramidBasic.svelte": {
+    "Age": "Usia",
+    "Listeners by age and gender": "Pendengar menurut usia dan jenis kelamin",
+    "Men": "Laki-laki",
+    "Women": "Perempuan"
+  },
+  "QrCodeBasic.svelte": {
+    "Text to encode": "Teks untuk dikodekan",
+    "modules, ECC M": "modul, ECC M",
+    "text or URL": "teks atau URL"
+  },
+  "QualityCheckBasic.svelte": {
+    "All six screws tight": "Keenam sekrup kencang",
+    "Body length": "Panjang bodi",
+    "No scratches on the body": "Tidak ada goresan pada bodi",
+    "Noise floor": "Derau dasar",
+    "Saved: the unit goes to rework.": "Tersimpan. Unit perlu diperbaiki.",
+    "Saved: the unit passes.": "Tersimpan. Unit lolos."
+  },
+  "QueryBuilderBasic.svelte": {
+    "Aired": "Tayang",
+    "Title": "Judul",
+    "episodes": "episode",
+    "Episodes": "Episode"
+  },
+  "QuestionnaireBasic.svelte": {
+    "Anything else?": "Ada lagi?",
+    "One answer.": "Satu jawaban.",
+    "Season 1": "Musim 1",
+    "Which have you watched?": "Mana yang sudah kamu tonton?",
+    "Who is the main heroine?": "Siapa tokoh utama?",
+    "flat, but…": "datar, tapi…",
+    "optional": "opsional"
+  },
+  "QuizBasic.svelte": {
+    "A room with a full wardrobe": "Kamar dengan lemari penuh pakaian",
+    "About −16 LUFS": "Sekitar −16 LUFS",
+    "About −6 LUFS": "Sekitar −6 LUFS",
+    "As loud as possible": "Sekeras mungkin",
+    "Bursts of air from P and B sounds": "Embusan udara dari bunyi P dan B",
+    "How loud should a podcast episode be?": "Seberapa keras suara episode siniar?",
+    "Most podcast apps play episodes at about −16 LUFS, so a louder file gets turned down.": "Kebanyakan aplikasi siniar memutar episode sekitar −16 LUFS sehingga volume berkas yang lebih keras akan diturunkan.",
+    "Soft things such as clothes stop the echo. Hard, empty rooms send the voice back.": "Benda lunak seperti pakaian meredam gema. Ruangan kosong dengan permukaan keras memantulkan suara.",
+    "The bathroom": "Kamar mandi",
+    "The echo of the room": "Gema ruangan",
+    "The empty garage": "Garasi kosong",
+    "The hum of a computer": "Dengung komputer",
+    "What does a pop filter stop?": "Apa yang ditahan filter pop?",
+    "Which room of a home sounds best for recording a voice?": "Ruangan mana yang paling cocok untuk merekam suara di rumah?"
+  },
+  "QuotaUsageBasic.svelte": {
+    "Audio storage": "Penyimpanan audio",
+    "Downloads this month": "Unduhan bulan ini",
+    "Team seats": "Kursi tim",
+    "Transcript minutes": "Menit transkrip",
+    "Upgrade the plan": "Tingkatkan paket",
+    "min": "menit"
+  },
+  "RadarBasic.svelte": {
+    "Comfort": "Kenyamanan",
+    "Cost": "Biaya",
+    "Reach": "Jangkauan",
+    "Safety": "Keamanan",
+    "Speed": "Kecepatan",
+    "Tram": "Trem",
+    "Transit options": "Pilihan transportasi"
+  },
+  "RadialBarBasic.svelte": {
+    "Episodes published": "Episode terbit",
+    "Goals this week": "Target minggu ini",
+    "Guest calls": "Panggilan tamu",
+    "Newsletter": "Buletin",
+    "Social clips": "Klip media sosial"
+  },
+  "RadialMenuBasic.svelte": {
+    "Delete": "Hapus",
+    "Like": "Suka",
+    "Message actions": "Tindakan pesan",
+    "Pin": "Sematkan",
+    "Reply": "Balas",
+    "Right-click here, or touch and hold, or focus and press the menu key": "Klik kanan di sini, sentuh dan tahan, atau fokuskan lalu tekan tombol menu",
+    "Share": "Bagikan",
+    "chose:": "pilihan",
+    "nothing yet": "belum ada"
+  },
+  "RadioGroupBasic.svelte": {
+    "Main heroine": "Tokoh utama",
+    "Main heroine (short)": "Tokoh utama (singkat)",
+    "the flat one": "yang datar"
+  },
+  "RangeBasic.svelte": {
+    "Hours": "Jam",
+    "Price": "Harga"
+  },
+  "RangeCalendarBasic.svelte": {
+    "Days I can host": "Hari ketika saya bisa memandu acara"
+  },
+  "RangeChartBasic.svelte": {
+    "Average": "Rata-rata",
+    "Episode length of each show": "Durasi episode tiap acara",
+    "Local News": "Berita lokal",
+    "Longest": "Terpanjang",
+    "Shortest": "Terpendek",
+    "Show": "Acara",
+    "min": "menit"
+  },
+  "RatingBasic.svelte": {
+    "Episode rating": "Nilai episode",
+    "Favourite": "Favorit",
+    "/ 5 · click the current star to clear": "/ 5 · pilih lagi bintang yang sama untuk menghapus nilai"
+  },
+  "ReactionsBasic.svelte": {
+    "Episode 41 is out: we recorded it in a wardrobe, and it sounds better than the studio.": "Episode 41 terbit! Kami merekamnya di lemari dan suaranya lebih bagus daripada di studio."
+  },
+  "ReadMoreBasic.svelte": {
+    "This text fits, so there is no button.": "Teks ini muat sehingga tidak perlu tombol.",
+    "Tomoya Aki is an otaku who meets a girl under the cherry blossoms on a spring day, and he\n    decides to make a visual novel with her as the heroine. He gathers a team: a famous illustrator\n    who is his childhood friend, a popular novelist who is his senior, and his cousin, who plays in\n    a band. The girl, Megumi Katō, turns out to be so plain that nobody notices her. Tomoya must\n    make her a heroine whom the players love, before the winter market.": "Suatu hari pada musim semi, Tomoya Aki bertemu seorang gadis di bawah pohon sakura. Ia ingin membuat novel visual dengan gadis itu sebagai tokoh utama. Tomoya mengajak teman kecilnya yang kini menjadi ilustrator terkenal, kakak kelasnya yang menulis novel populer, dan sepupunya yang bermain dalam grup musik. Gadis itu, Megumi Katō, begitu bersahaja hingga luput dari perhatian orang. Sebelum pasar musim dingin tiba, Tomoya harus menjadikannya tokoh yang disukai pemain."
+  },
+  "ReadingProgressBasic.svelte": {
+    "A quiet room matters more than an expensive microphone. Hard walls send the voice back, and the microphone hears the echo a moment later. Soft things break up that echo: curtains, a sofa, a full bookshelf, or a wardrobe of clothes. Before you buy anything, record one minute in each room of your home and listen with headphones. Pick the room with the least echo, and put the microphone close to your mouth, about one hand away.": "Ruangan yang tenang lebih penting daripada mikrofon mahal. Dinding keras memantulkan suara dan mikrofon menangkap gemanya sesaat kemudian. Tirai, sofa, rak penuh buku, atau lemari pakaian dapat meredam gema. Sebelum membeli apa pun, rekam satu menit di tiap ruangan dan dengarkan dengan headphone. Pilih ruangan dengan gema paling sedikit dan letakkan mikrofon sejengkal dari mulut.",
+    "Article": "Artikel",
+    "Sound on a small budget": "Suara bagus dengan anggaran kecil"
+  },
+  "ReasoningBasic.svelte": {
+    "A good title is short, names the topic, and promises a result.": "Judul yang baik singkat, menyebut topik, dan menjanjikan hasil.",
+    "Ask for a title": "Minta judul",
+    "Options: “Studio Sound on a Shoestring”, “Home Studio, Real Sound”.": "Pilihannya “Suara Studio dengan Dana Terbatas” atau “Studio Rumahan, Suara Nyata”.",
+    "The episode is about recording a podcast at home on a small budget.": "Episode ini tentang merekam siniar di rumah dengan anggaran kecil.",
+    "The listener asks for a short title for episode 41.": "Pendengar meminta judul singkat untuk episode 41.",
+    "The second one is shorter and easier to say out loud. I will suggest it.": "Saya akan menyarankan judul kedua karena lebih singkat dan mudah diucapkan.",
+    "The user wants the show notes as a list. I will keep the links and drop the ads.": "Pengguna meminta catatan acara berbentuk daftar. Saya akan mempertahankan tautan dan menghapus iklan."
+  },
+  "RecordHeaderBasic.svelte": {
+    "Approve": "Setujui",
+    "Due": "Tenggat",
+    "Edit": "Sunting",
+    "Order date": "Tanggal pesanan",
+    "Owner": "Pemilik",
+    "Studio gear order": "Pesanan peralatan studio",
+    "Supplier": "Pemasok",
+    "Waiting for approval": "Menunggu persetujuan"
+  },
+  "RecurrencePickerBasic.svelte": {
+    "For your calendar:": "Untuk kalendermu"
+  },
+  "RelatedArticlesBasic.svelte": {
+    "Edit an hour of talk in twenty minutes": "Sunting satu jam percakapan dalam dua puluh menit",
+    "Editing": "Penyuntingan",
+    "Gear": "Peralatan",
+    "How to pick your first microphone": "Cara memilih mikrofon pertama",
+    "Recording": "Rekaman",
+    "Set the gain once, and never clip again": "Atur gain sekali agar suara tidak pecah lagi"
+  },
+  "RelativeTimeBasic.svelte": {
+    "Due": "Tenggat",
+    "Edited": "Disunting",
+    "In German": "Dalam bahasa Jerman",
+    "Live, counted from the time now (hover for the full date):": "Dihitung dari sekarang. Arahkan penunjuk untuk melihat tanggal lengkap.",
+    "Posted": "Dikirim",
+    "Replied": "Dibalas",
+    "Short": "Singkat"
+  },
+  "ReportDialogBasic.svelte": {
+    "Report sent:": "Laporan terkirim",
+    "Report this comment": "Laporkan komentar ini",
+    "this comment": "komentar ini"
+  },
+  "ResizableBasic.svelte": {
+    "Pane A —": "Panel A ·",
+    "Pane B1": "Panel B1",
+    "Pane B2 (nested vertical)": "Panel B2 (vertikal bersarang)",
+    "drag, ← →, Home/End, dbl-click resets": "seret, ← →, Home/End, klik dua kali untuk mengatur ulang"
+  },
+  "ReturnRequestBasic.svelte": {
+    "Foam panels, pack of 12": "Panel busa, isi 12",
+    "USB microphone": "Mikrofon USB",
+    "XLR cable, 3 m": "Kabel XLR, 3 m"
+  },
+  "ReviewSummaryBasic.svelte": {
+    "-star reviews": "bintang",
+    "Showing all reviews": "Menampilkan semua ulasan",
+    "Showing the": "Menampilkan ulasan dengan"
+  },
+  "RoomBookingBasic.svelte": {
+    "All hands": "Rapat umum",
+    "Design review": "Tinjauan desain",
+    "Sales weekly": "Penjualan mingguan",
+    "Your meeting": "Rapat kamu"
+  },
+  "RoseChartBasic.svelte": {
+    "Aug": "Agu",
+    "Dec": "Des",
+    "May": "Mei",
+    "Oct": "Okt",
+    "Plays by month": "Pemutaran per bulan"
+  },
+  "RouteStepsBasic.svelte": {
+    "Arrive at Senayan, on the right": "Tiba di Senayan, di sebelah kanan",
+    "At the Bundaran HI roundabout, take the second exit": "Di Bundaran HI, ambil jalan keluar kedua",
+    "Back": "Kembali",
+    "Continue onto Jalan Jenderal Sudirman": "Lanjut ke Jalan Jenderal Sudirman",
+    "Head south on Jalan Medan Merdeka Barat": "Ke selatan di Jalan Medan Merdeka Barat",
+    "Keep right onto Jalan M.H. Thamrin": "Tetap di kanan menuju Jalan M.H. Thamrin",
+    "Next step": "Langkah berikutnya",
+    "Turn left onto Jalan Asia Afrika": "Belok kiri ke Jalan Asia Afrika"
+  },
+  "RsvpBasic.svelte": {
+    "Live recording of episode 50, Sat 28 Nov": "Rekaman langsung episode 50, Sab 28 Nov"
+  },
+  "RtlBasic.svelte": {
+    "Sections": "Bagian",
+    "hover a control — it leans the other way": "arahkan penunjuk ke kontrol untuk melihatnya miring ke arah sebaliknya"
+  },
+  "RuleBuilderBasic.svelte": {
+    "it is 22:00": "pukul 22.00",
+    "lock the front door": "kunci pintu depan",
+    "nobody is home": "rumah kosong",
+    "send me a notice": "kirim pemberitahuan",
+    "the on air sign is on": "lampu siaran menyala",
+    "the studio door opens": "pintu studio terbuka",
+    "there is motion in the hall": "ada gerakan di lorong",
+    "turn off the air conditioner": "matikan AC",
+    "turn on the hall light": "nyalakan lampu lorong"
+  },
+  "RunTraceBasic.svelte": {
+    "12 in stock": "Stok 12 unit",
+    "5 products": "5 produk",
+    "Plan the answer": "Rencanakan jawaban",
+    "Search the catalog for dynamic mics, then check stock.": "Cari mikrofon dinamis di katalog lalu periksa stok.",
+    "Timeout after 3 s": "Waktu habis setelah 3 detik",
+    "Which mic is best for a podcast in a small room?": "Mikrofon apa yang paling cocok untuk siniar di ruang kecil?",
+    "Write the answer": "Tulis jawaban"
+  },
+  "SankeyBasic.svelte": {
+    "Direct": "Langsung",
+    "Episode 12 visitors": "Pengunjung episode 12",
+    "Episode page": "Halaman episode",
+    "Finished": "Selesai",
+    "Left": "Keluar",
+    "Search": "Cari",
+    "Social": "Sosial",
+    "Started": "Mulai"
+  },
+  "SavedFormBasic.svelte": {
+    "City": "Kota",
+    "Name of the business": "Nama usaha",
+    "Sent. The draft is gone.": "Terkirim. Draf sudah dihapus.",
+    "Two or three sentences.": "Dua atau tiga kalimat.",
+    "What does the business do?": "Apa kegiatan usaha ini?"
+  },
+  "ScatterChartBasic.svelte": {
+    "Bubble size: episodes in the archive": "Ukuran gelembung menunjukkan jumlah episode dalam arsip",
+    "Episodes a month": "Episode per bulan",
+    "Life": "Kehidupan",
+    "Listeners (k)": "Pendengar (ribu)",
+    "News": "Berita",
+    "Shows": "Acara",
+    "Shows by output and listeners": "Acara menurut produksi dan pendengar",
+    "Tech": "Teknologi"
+  },
+  "SceneButtonsBasic.svelte": {
+    "All lights off, door locked": "Semua lampu mati, pintu terkunci",
+    "Away": "Pergi",
+    "Desk lamp on, AC 23 °C": "Lampu meja menyala, AC 23 °C",
+    "Editing": "Penyuntingan",
+    "Lights off, dehumidifier on": "Lampu mati, pengering udara menyala",
+    "Night": "Malam",
+    "On air sign on, AC off, phone silent": "Lampu siaran menyala, AC mati, ponsel senyap",
+    "Recording": "Rekaman"
+  },
+  "SchedulerBasic.svelte": {
+    "Design review": "Tinjauan desain",
+    "Lunch": "Makan siang",
+    "Standup": "Rapat singkat",
+    "Team calendar": "Kalender tim"
+  },
+  "ScrollAreaBasic.svelte": {
+    "話 — vertical, thin scrollbar, faded edges": "話 · vertikal, bilah gulir tipis, tepi memudar"
+  },
+  "ScrollSpyBasic.svelte": {
+    "Cast": "Pemeran",
+    "News": "Berita",
+    "Story": "Cerita",
+    "— scroll the page; the nav follows.": "· gulir halaman agar navigasi mengikuti."
+  },
+  "ScrollTopBasic.svelte": {
+    "Scroll this page past 300px — a skewed ↑ button appears bottom-end (fixed to the window).": "Gulir halaman melewati 300 px untuk menampilkan tombol ↑ miring di sudut bawah layar."
+  },
+  "SearchResultBasic.svelte": {
+    "Guide": "Panduan",
+    "Passport fees for 2026": "Biaya paspor tahun 2026",
+    "Renew an adult passport that ends within the next 9 months. You need your old passport, a photo, and a payment card.": "Perpanjang paspor dewasa yang habis dalam 9 bulan ke depan. Siapkan paspor lama, foto, dan kartu pembayaran.",
+    "Renew your passport online": "Perpanjang paspor secara daring",
+    "Service": "Layanan",
+    "The fee for a 48-page passport is Rp 350,000. Electronic passports cost Rp 650,000.": "Biaya paspor 48 halaman Rp350.000. Paspor elektronik Rp650.000.",
+    "renew passport": "perpanjang paspor"
+  },
+  "SearchResultsBasic.svelte": {
+    "A travel letter lets you go home if your passport is lost abroad.": "Surat perjalanan memungkinkan kamu pulang jika paspor hilang di luar negeri.",
+    "Best match": "Paling sesuai",
+    "Both parents must agree before a child gets a passport.": "Kedua orang tua harus menyetujui pembuatan paspor anak.",
+    "Guide": "Panduan",
+    "Kind": "Jenis",
+    "Lost or stolen passport": "Paspor hilang atau dicuri",
+    "Most passport offices open from 08:00 to 15:00.": "Sebagian besar kantor paspor buka pukul 08.00 sampai 15.00.",
+    "Newest": "Terbaru",
+    "Page": "Halaman",
+    "Passport fees for 2026": "Biaya paspor tahun 2026",
+    "Passport for a child": "Paspor anak",
+    "Passport office opening hours": "Jam buka kantor paspor",
+    "Passport photo rules": "Aturan foto paspor",
+    "Renew an adult passport that ends within the next 9 months.": "Perpanjang paspor dewasa yang habis dalam 9 bulan ke depan.",
+    "Renew your passport online": "Perpanjang paspor secara daring",
+    "Report a lost passport, then apply for a new one.": "Laporkan kehilangan paspor lalu ajukan paspor baru.",
+    "Service": "Layanan",
+    "The fee for a 48-page passport is Rp 350,000.": "Biaya paspor 48 halaman Rp350.000.",
+    "Travel letter instead of a passport": "Surat perjalanan pengganti paspor",
+    "Use a plain white background and a neutral face.": "Gunakan latar putih polos dengan ekspresi netral.",
+    "passport": "paspor"
+  },
+  "SeatPickerBasic.svelte": {
+    "Back": "Kembali",
+    "Front": "Depan",
+    "Middle": "Tengah"
+  },
+  "SectionBasic.svelte": {
+    "Blu-ray Disc BOX 発売決定": "Paket Blu-ray segera hadir",
+    "News": "Berita",
+    "Staff & Cast": "Staf & pemeran",
+    "watermark defaults to the title, top-end": "tanda air bawaan memakai judul di sudut atas"
+  },
+  "SectionHanging.svelte": {
+    "Character": "Tokoh"
+  },
+  "SelectBasic.svelte": {
+    "Choose…": "Pilih…",
+    "Pick one": "Pilih satu",
+    "Season": "Musim",
+    "Season (large)": "Musim (besar)",
+    "Season (small)": "Musim (kecil)",
+    "The two TV seasons and the film": "Dua musim TV dan film"
+  },
+  "SelectionToolbarBasic.svelte": {
+    "Copy": "Salin",
+    "Mark": "Tandai",
+    "Quote": "Kutip",
+    "Select some words in this text. A small toolbar comes up above them, with actions for the\n      words that you selected. Press Tab to reach it from the keyboard, and Escape to close it.": "Pilih beberapa kata dalam teks ini. Bilah alat kecil muncul di atasnya dengan tindakan untuk kata yang dipilih. Tekan Tab untuk mencapainya dan Escape untuk menutupnya.",
+    "The toolbar goes below the text when there is no room above it, near the top of the window.": "Bilah alat muncul di bawah teks jika ruang di atasnya sempit, misalnya di dekat tepi atas layar."
+  },
+  "ShareBarBasic.svelte": {
+    "Episode 41: the final edit": "Episode 41, suntingan akhir",
+    "Shared by:": "Dibagikan lewat"
+  },
+  "SheetBasic.svelte": {
+    "Apply": "Terapkan",
+    "Cancel": "Batal",
+    "Filters": "Penyaring",
+    "Native &lt;dialog&gt; side panel. Esc / backdrop / × close it.": "Panel samping &lt;dialog&gt; bawaan. Tutup dengan Esc, klik latar, atau ×."
+  },
+  "ShiftHandoverBasic.svelte": {
+    "A quiet night apart from Press 2. WO-0091 is ahead, WO-0088 waits for cables.": "Malam tenang kecuali mesin pres 2. WO-0091 lebih cepat dari jadwal, WO-0088 menunggu kabel.",
+    "Ana Putri, line lead · 16 Nov, 05:55": "Ana Putri, kepala lini · 16 Nov, 05.55",
+    "Downtime": "Waktu henti",
+    "Glue for the foam panels runs low. Two boxes left.": "Lem panel busa tinggal dua kotak.",
+    "Laser marker restarted at 02:10, fine since.": "Penanda laser kembali normal setelah dinyalakan ulang pukul 02.10.",
+    "Night shift → Morning shift": "Giliran malam → Giliran pagi",
+    "Output": "Hasil",
+    "Press 2 jams on thin sheets. Use the 0.8 mm stock until the guide is fixed.": "Mesin pres 2 macet saat memakai lembaran tipis. Pakai stok 0,8 mm sampai pemandu diperbaiki.",
+    "Scrap": "Sisa",
+    "Solder line runs 5% slow after the tip change.": "Jalur solder 5% lebih lambat setelah penggantian ujung.",
+    "Stores": "Gudang"
+  },
+  "ShipmentTrackerBasic.svelte": {
+    "Arrived at the delivery hub": "Tiba di pusat pengiriman",
+    "Hide the problem": "Sembunyikan masalah",
+    "Left the warehouse": "Keluar dari gudang",
+    "Out for delivery with the courier": "Sedang diantar kurir",
+    "Packed and labeled": "Dikemas dan diberi label",
+    "Show a problem": "Tampilkan masalah",
+    "The courier could not find the house. They will try again tomorrow.": "Kurir tidak menemukan rumah. Besok akan dicoba lagi."
+  },
+  "ShortcutRecorderBasic.svelte": {
+    "Save": "Simpan",
+    "Search": "Cari",
+    "Toggle sidebar": "Buka atau tutup panel samping",
+    "click a field, press the combo you want; Esc cancels, Backspace clears": "klik kolom lalu tekan kombinasi tombol. Esc membatalkan, Backspace menghapus"
+  },
+  "ShortcutSheetBasic.svelte": {
+    "Add a marker": "Tambahkan penanda",
+    "App": "Aplikasi",
+    "Cut the selection": "Potong pilihan",
+    "Editing": "Penyuntingan",
+    "Mute": "Bisukan",
+    "Open the command menu": "Buka menu perintah",
+    "Play or pause": "Putar atau jeda",
+    "Player": "Pemutar",
+    "Redo": "Ulangi",
+    "Save the project": "Simpan proyek",
+    "Show this list": "Tampilkan daftar ini",
+    "Skip back 10 seconds": "Mundur 10 detik",
+    "Skip forward 10 seconds": "Maju 10 detik",
+    "Undo": "Urungkan"
+  },
+  "SignaturePadBasic.svelte": {
+    "Counts the same as a signature": "Berlaku sebagai tanda tangan",
+    "Or type your full name": "Atau ketik nama lengkap",
+    "exported:": "diekspor",
+    "signature preview": "pratinjau tanda tangan"
+  },
+  "SizesTable.svelte": {
+    "Component": "Komponen",
+    "Size of each component, gzipped": "Ukuran tiap komponen setelah kompresi gzip"
+  },
+  "SkewBasic.svelte": {
+    "Hover me": "Arahkan penunjuk ke sini"
+  },
+  "SkuFieldBasic.svelte": {
+    "Scans:": "Pemindaian"
+  },
+  "SlaTimerBasic.svelte": {
+    "Callback": "Telepon balik",
+    "First reply": "Balasan pertama",
+    "Next reply": "Balasan berikutnya",
+    "Solve by": "Batas penyelesaian"
+  },
+  "SlideItemBasic.svelte": {
+    "Delete": "Hapus",
+    "Pin": "Sematkan",
+    "Pinned": "Disematkan",
+    "Removed": "Dikeluarkan",
+    "Swipe a row left to delete, right to pin. Drag with the mouse on desktop. Actions fire on\n    release past 80px;": "Usap baris ke kiri untuk menghapus atau ke kanan untuk menyematkan. Di komputer, seret dengan tetikus. Lepaskan setelah 80 px untuk menjalankan tindakan.",
+    "keeps them open instead.": "membuatnya tetap terbuka."
+  },
+  "SlideTransitionBasic.svelte": {
+    "Hide details": "Sembunyikan detail",
+    "Show details": "Tampilkan detail"
+  },
+  "SliderBasic.svelte": {
+    "Brightness (locked)": "Kecerahan (terkunci)",
+    "Zoom": "Perbesaran"
+  },
+  "SliderCaptchaBasic.svelte": {
+    "Send": "Kirim",
+    "Solved in": "Selesai dalam",
+    "Try again": "Coba lagi"
+  },
+  "SlopeChartBasic.svelte": {
+    "Friday release": "Rilis Jumat",
+    "Local News": "Berita lokal",
+    "Monday release": "Rilis Senin",
+    "Show": "Acara",
+    "Weekly plays before and after the new release day": "Pemutaran mingguan sebelum dan sesudah perubahan hari rilis"
+  },
+  "SlotPickerBasic.svelte": {
+    "Pick a time for the call.": "Pilih waktu panggilan.",
+    "Picked:": "Pilihan",
+    "en": "id-ID"
+  },
+  "SmallMultiplesBasic.svelte": {
+    "Local News": "Berita lokal",
+    "Weekly plays of each show": "Pemutaran mingguan tiap acara"
+  },
+  "SortableBasic.svelte": {
+    "drag the grip, or focus it and press Space, then ↑ ↓": "seret pegangan atau fokuskan lalu tekan Spasi dan ↑ ↓",
+    "Episodes": "Episode"
+  },
+  "SortableGrid.svelte": {
+    "Days": "Hari",
+    "Fri": "Jum",
+    "Mon": "Sen",
+    "Sat": "Sab",
+    "Thu": "Kam",
+    "Tue": "Sel",
+    "Wed": "Rab"
+  },
+  "SortableGroup.svelte": {
+    "Done": "Selesai",
+    "Pick a title": "Pilih judul",
+    "Proofread": "Koreksi teks",
+    "Record the demo": "Rekam demo",
+    "To do": "Belum dimulai",
+    "Write the intro": "Tulis pembukaan"
+  },
+  "SourcesBasic.svelte": {
+    ", and an export at −16 LUFS sounds right in most apps": ", dan hasil ekspor pada −16 LUFS terdengar pas di sebagian besar aplikasi",
+    ". One USB microphone is enough for a solo show": ". Satu mikrofon USB cukup untuk acara solo",
+    "A good USB microphone is enough for one voice at home.": "Satu mikrofon USB yang baik cukup untuk satu suara di rumah.",
+    "How to treat a small room for voice": "Menyiapkan ruangan kecil untuk merekam suara",
+    "Loudness for podcasts": "Kenyaringan siniar",
+    "Most apps play episodes at about −16 LUFS.": "Sebagian besar aplikasi memutar episode sekitar −16 LUFS.",
+    "Soft things on hard walls stop most of the echo, for little money.": "Benda lunak pada dinding keras meredam gema dengan biaya rendah.",
+    "Start with the room, not the gear: blankets and a bookshelf stop most of the echo": "Mulai dari ruangan. Selimut dan rak buku meredam sebagian besar gema",
+    "USB or XLR: which microphone to buy first": "Memilih mikrofon pertama antara USB dan XLR",
+    "source 1": "sumber 1",
+    "source 2": "sumber 2",
+    "source 3": "sumber 3"
+  },
+  "SparklineBasic.svelte": {
+    "6 wins, 3 losses": "6 menang, 3 kalah",
+    "Last 9 days": "9 hari terakhir",
+    "Metric": "Metrik",
+    "Profit": "Laba",
+    "Results": "Hasil",
+    "Shape": "Bentuk",
+    "Visits": "Kunjungan",
+    "rising": "naik",
+    "up and down": "naik turun"
+  },
+  "SpeedDialBasic.svelte": {
+    "Delete": "Hapus",
+    "New post": "Kiriman baru",
+    "Upload": "Unggah"
+  },
+  "SpinnerBasic.svelte": {
+    "Saving": "Menyimpan"
+  },
+  "SplashBasic.svelte": {
+    "Replay": "Putar ulang",
+    "Shown once per visitor (localStorage key).": "Tampil sekali per pengunjung (kunci localStorage)."
+  },
+  "SplitButtonBasic.svelte": {
+    "Discard": "Buang",
+    "Export": "Ekspor",
+    "Exported": "Diekspor",
+    "Save": "Simpan",
+    "Save all": "Simpan semua",
+    "Save as…": "Simpan sebagai…",
+    "Saved": "Tersimpan"
+  },
+  "SplitViewBasic.svelte": {
+    "Can we cut it on Friday? The e2e run is green on all three browsers.": "Bisa rilis Jumat? Uji menyeluruh lulus di ketiga peramban.",
+    "Docs review": "Tinjauan dokumentasi",
+    "Regenerated for dark mode; they are in the shared folder.": "Versi mode gelap sudah dibuat ulang dan tersedia di folder bersama.",
+    "Release 0.2": "Rilis 0.2",
+    "Screenshots": "Tangkapan layar",
+    "The new component pages read well. Two typos on the Gantt page.": "Halaman komponen baru mudah dibaca. Ada dua salah ketik di halaman Gantt."
+  },
+  "SpoilerBasic.svelte": {
+    ", and the room goes quiet.": ", dan ruangan mendadak hening.",
+    "Episode 41 starts slow, but the last ten minutes are worth it:": "Episode 41 dimulai perlahan, tetapi sepuluh menit terakhir layak ditunggu.",
+    "In the final scene, they play the first episode they ever recorded, from a tape found in the\n      wardrobe. Nobody remembered that it existed.": "Di adegan terakhir, mereka memutar episode pertama dari kaset yang ditemukan di lemari. Tak seorang pun ingat kaset itu masih ada.",
+    "the full ending": "akhir cerita lengkap",
+    "the guest is the host's old teacher": "tamunya ternyata mantan guru pembawa acara",
+    "the twist of episode 41": "kejutan episode 41"
+  },
+  "SpreadsheetBasic.svelte": {
+    "Guest: Budi": "Tamu Budi",
+    "Home studio": "Studio rumahan",
+    "Listener Q&A": "Tanya jawab pendengar",
+    "Mic test": "Uji mikrofon",
+    "Minutes": "Menit",
+    "Plays": "Pemutaran",
+    "Plays of each episode": "Pemutaran tiap episode",
+    "Title": "Judul",
+    "Total plays:": "Total pemutaran"
+  },
+  "StackBasic.svelte": {
+    "gap 2": "jarak 2"
+  },
+  "StageFull.svelte": {
+    "Blu-ray Disc BOX 発売決定 —": "Paket Blu-ray segera hadir ·",
+    "News": "Berita",
+    "Story": "Cerita",
+    "← back to docs": "← kembali ke dokumentasi",
+    "話 — resize under 800px for the drawer": "話 · perkecil hingga di bawah 800 px untuk menampilkan panel"
+  },
+  "StatBasic.svelte": {
+    "Error rate": "Tingkat kesalahan",
+    "Revenue": "Pendapatan",
+    "Revenue, last 7 days": "Pendapatan 7 hari terakhir",
+    "Signups": "Pendaftaran",
+    "Since last week": "Sejak minggu lalu",
+    "Uptime": "Waktu aktif"
+  },
+  "StepperBasic.svelte": {
+    "Account": "Akun",
+    "Display name": "Nama tampilan",
+    "Done": "Selesai",
+    "Everything looks good.": "Semuanya sudah benar.",
+    "Password": "Kata sandi",
+    "Profile": "Profil",
+    "Review": "Tinjau",
+    "display name": "nama tampilan",
+    "Enter password": "Masukkan kata sandi"
+  },
+  "StepsBasic.svelte": {
+    "3 items": "3 barang",
+    "Back": "Kembali",
+    "Cart": "Keranjang",
+    "Done": "Selesai",
+    "Next": "Lanjut",
+    "Payment": "Pembayaran",
+    "Shipping": "Pengiriman"
+  },
+  "StickyBoardBasic.svelte": {
+    "Ask listeners for their worst room": "Tanyakan ruangan terburuk pendengar",
+    "Guest: the sound engineer of a radio station": "Tamu teknisi suara dari stasiun radio",
+    "Live episode with listeners": "Episode langsung bersama pendengar",
+    "Shorter intro, under 30 seconds": "Pembukaan lebih singkat, di bawah 30 detik"
+  },
+  "StockLevelsBasic.svelte": {
+    "Closed headphones": "Headphone tertutup",
+    "Foam panels, pack of 12": "Panel busa, isi 12",
+    "Pop filter": "Filter pop",
+    "Shelf A1": "Rak A1",
+    "Shelf A2": "Rak A2",
+    "Shelf A3": "Rak A3",
+    "Shelf B4": "Rak B4",
+    "Store room": "Gudang",
+    "USB microphone": "Mikrofon USB",
+    "XLR cable, 3 m": "Kabel XLR, 3 m",
+    "box": "kotak",
+    "pcs": "buah"
+  },
+  "StoreLocatorBasic.svelte": {
+    "opens 11:00": "buka pukul 11.00"
+  },
+  "StoriesBasic.svelte": {
+    "2 h": "2 jam",
+    "A microphone on a desk": "Mikrofon di meja",
+    "A waveform on a screen": "Gelombang suara di layar",
+    "Editing late again": "Menyunting sampai larut lagi",
+    "Foam panels on a wall": "Panel busa di dinding",
+    "Headphones on a stand": "Headphone di penyangga",
+    "New headphones!": "Headphone baru!",
+    "Recording ep 42 today": "Rekam ep. 42 hari ini",
+    "The room is done": "Ruangan sudah siap"
+  },
+  "StreamgraphBasic.svelte": {
+    "Aug": "Agu",
+    "Culture": "Budaya",
+    "May": "Mei",
+    "Month": "Bulan",
+    "News": "Berita",
+    "Plays by topic, January to August": "Pemutaran per topik, Januari sampai Agustus",
+    "Sport": "Olahraga",
+    "Tech": "Teknologi"
+  },
+  "StreamingTextBasic.svelte": {
+    "A good episode title is short and says what the listener gets. Put the main word first, so it shows in a narrow list. Keep the number of the episode out of the title: the app shows it already.": "Judul episode yang baik singkat dan menjelaskan manfaat bagi pendengar. Letakkan kata utama di depan agar terlihat di daftar yang sempit. Nomor episode sudah muncul di aplikasi sehingga tidak perlu ditulis di judul.",
+    "Ask for a reply": "Minta balasan",
+    "Even pace": "Tempo tetap"
+  },
+  "SuggestionsBasic.svelte": {
+    "Find quotes": "Cari kutipan",
+    "Find three quotes for social posts.": "Cari tiga kutipan untuk media sosial.",
+    "Name this episode": "Beri judul episode ini",
+    "Sent:": "Terkirim",
+    "Suggest three short titles for this episode.": "Usulkan tiga judul pendek untuk episode ini.",
+    "Translate to Indonesian": "Terjemahkan ke bahasa Indonesia",
+    "Write show notes": "Tulis catatan acara",
+    "Write show notes with the main points.": "Tulis catatan acara berisi poin utama."
+  },
+  "SunburstBasic.svelte": {
+    "Ads": "Iklan",
+    "Editing": "Penyuntingan",
+    "Gear": "Peralatan",
+    "Growth": "Pertumbuhan",
+    "Guest travel": "Perjalanan tamu",
+    "Hosts": "Pembawa acara",
+    "Hosts and guests": "Pembawa acara dan tamu",
+    "Production": "Produksi",
+    "Social clips": "Klip media sosial",
+    "Studio rent": "Sewa studio",
+    "Yearly budget": "Anggaran tahunan"
+  },
+  "SwapBasic.svelte": {
+    "Dark theme": "Tema gelap",
+    "Liked": "Disukai",
+    "Muted": "Dibisukan",
+    "Playing": "Sedang diputar"
+  },
+  "SwipeDeckBasic.svelte": {
+    "A native-app wrapper": "Pembungkus aplikasi native",
+    "Already in. Ship a screenshot.": "Sudah ada. Kirim tangkapan layar.",
+    "Dark theme for the docs": "Tema gelap untuk dokumentasi",
+    "Done in 0.1.0.": "Selesai pada 0.1.0.",
+    "Out of scope for a Svelte library.": "Di luar cakupan pustaka Svelte.",
+    "Per-component CSS bundles": "Paket CSS per komponen",
+    "Pitches": "Usulan",
+    "Pricing tables, a calendar page, a kanban page.": "Tabel harga, halaman kalender, dan halaman kanban.",
+    "Ten more blocks": "Sepuluh blok lagi",
+    "That was the last pitch.": "Itu usulan terakhir.",
+    "drag a card, or focus the deck: → accept, ← reject, ↑ skip, Backspace undo": "seret kartu atau fokuskan tumpukan. → terima, ← tolak, ↑ lewati, Backspace batalkan"
+  },
+  "SwitchBasic.svelte": {
+    "Autoplay": "Putar otomatis",
+    "Notifications": "Notifikasi",
+    "Subtitles": "Takrir",
+    "Sync (managed)": "Sinkronisasi (dikelola)"
+  },
+  "SystemStatusBasic.svelte": {
+    "2 minutes ago": "2 menit lalu",
+    "Audio uploads": "Unggahan audio",
+    "Back at 12:00 WIB.": "Kembali pukul 12.00 WIB.",
+    "Files over 500 MB fail. A fix is on the way.": "Berkas di atas 500 MB gagal diunggah. Kami sedang memperbaikinya.",
+    "New transcripts take up to an hour.": "Transkrip baru memerlukan waktu hingga satu jam.",
+    "Player and feeds": "Pemutar dan umpan",
+    "Statistics": "Statistik",
+    "Transcripts": "Transkrip",
+    "Website": "Situs web"
+  },
+  "TabPanelsBasic.svelte": {
+    "Cast": "Pemeran",
+    "News": "Berita",
+    "Sections": "Bagian",
+    "Story": "Cerita",
+    "Tabs drive the model; the panels also swipe, and loop from the last back to the first.": "Tab mengatur model. Panel bisa diusap dan berputar dari panel terakhir ke panel pertama.",
+    "” — swipe left / right": "” · usap ke kiri atau kanan"
+  },
+  "TableBasic.svelte": {
+    "On Air": "Jadwal tayang"
+  },
+  "TabsBasic.svelte": {
+    "Heroines": "Tokoh",
+    "arrow keys / Home / End · current:": "tombol panah / Home / End · saat ini"
+  },
+  "TabsManual.svelte": {
+    "manual activation, text colour —": "aktivasi manual, warna teks ·"
+  },
+  "TagCloudBasic.svelte": {
+    "dark mode": "mode gelap",
+    "picked:": "dipilih"
+  },
+  "TaskListBasic.svelte": {
+    "Book the guest for episode 42": "Jadwalkan tamu episode 42",
+    "Cut the long intro": "Persingkat pembukaan",
+    "Edit episode 41": "Sunting episode 41",
+    "Export at −16 LUFS": "Ekspor pada −16 LUFS",
+    "Level the two voices": "Ratakan volume kedua suara",
+    "Make the cover art": "Buat gambar sampul",
+    "Write the show notes": "Tulis catatan acara"
+  },
+  "TeamGridBasic.svelte": {
+    "Builds the editor in the browser.": "Membangun penyunting di peramban.",
+    "Engineer": "Pengembang",
+    "Finds the guests and writes the show notes.": "Mencari tamu dan menulis catatan acara.",
+    "Founder": "Pendiri",
+    "Mixes every episode and teaches the mixing course.": "Memadukan audio tiap episode dan mengajar tekniknya.",
+    "Portfolio": "Portofolio",
+    "Producer": "Produser",
+    "Ran a radio show for ten years before she built the studio.": "Memandu acara radio selama sepuluh tahun sebelum mendirikan studio.",
+    "Sound engineer": "Teknisi suara"
+  },
+  "TerminalBasic.svelte": {
+    ": command not found": "· perintah tidak ditemukan",
+    "Building site… 214 pages in 6.1 s": "Membangun situs… 214 halaman dalam 6,1 detik",
+    "Upload failed: the token for the store is out of date.": "Unggahan gagal karena token toko kedaluwarsa.",
+    "Welcome to the studio server. Type help to see the commands.": "Selamat datang di server studio. Ketik help untuk melihat perintah."
+  },
+  "TestimonialsBasic.svelte": {
+    "Every episode gives me one thing I can try in my own studio the same night.": "Tiap episode memberi saya satu hal yang bisa langsung dicoba malam itu di studio sendiri.",
+    "Grid": "Kisi",
+    "Host of Morning Brief": "Pembawa acara Morning Brief",
+    "Listener since episode 1": "Pendengar sejak episode 1",
+    "One at a time": "Satu per satu",
+    "Producer": "Produser",
+    "Short, kind, and full of real numbers. I wish more shows were like this.": "Singkat, ramah, dan penuh angka nyata. Semoga makin banyak acara seperti ini.",
+    "The wardrobe trick saved my first season. My room sounds like a real booth now.": "Trik lemari menyelamatkan musim pertama saya. Kamar saya sekarang terdengar seperti bilik rekaman sungguhan."
+  },
+  "TextBasic.svelte": {
+    "accent text — a chosen episode: 第12話": "teks aksen · episode pilihan 第12話",
+    "md — body 本文テキスト": "md · isi 本文テキスト"
+  },
+  "TextareaBasic.svelte": {
+    "A line or two about you": "Satu atau dua baris tentang dirimu",
+    "Fixed rows": "Baris tetap",
+    "Required": "Wajib"
+  },
+  "ThemeMaker.svelte": {
+    "en": "id"
+  },
+  "ThreadBasic.svelte": {
+    "Done. I moved lunch to the afternoon.": "Sudah. Makan siang saya geser ke sore hari.",
+    "I can draw the map.": "Saya bisa menggambar petanya.",
+    "Notes on the ending are in the shared folder.": "Catatan tentang bagian akhir ada di folder bersama.",
+    "Read them. Agreed.": "Sudah dibaca. Setuju.",
+    "Reply": "Balas",
+    "Reply to": "Balas",
+    "The museum closes at five. We need to go there first.": "Museum tutup pukul lima. Kita harus ke sana dahulu.",
+    "The route draft is ready. Can you check the second day?": "Draf rute sudah siap. Bisa periksa hari kedua?"
+  },
+  "TicketBasic.svelte": {
+    "Episode 50, recorded with an audience": "Episode 50, direkam bersama penonton",
+    "Sat 28 Nov 2026": "Sab 28 Nov 2026"
+  },
+  "TicketViewBasic.svelte": {
+    "Hi Eka, thanks for the clear report! Does your charger plug have three pins?": "Hai Eka, terima kasih atas laporannya! Apakah steker pengisi dayamu punya tiga pin?",
+    "My new USB mic makes a low hum when my laptop is on its charger.\\nIt stops on battery.": "Mikrofon USB baru saya berdengung saat laptop diisi daya.\\nKalau memakai baterai, dengung hilang.",
+    "Sounds like a ground loop. Ask if the charger has a third pin.": "Sepertinya ada ground loop. Tanyakan apakah pengisi daya punya pin ketiga.",
+    "The microphone hums on the charger": "Mikrofon berdengung saat mengisi daya",
+    "You": "Kamu"
+  },
+  "TimePickerBasic.svelte": {
+    "Lap time": "Waktu putaran",
+    "Office hours (12h list)": "Jam kerja (format 12 jam)",
+    "On air": "Jadwal tayang"
+  },
+  "TimeTrackerBasic.svelte": {
+    "Edit show notes": "Sunting catatan acara",
+    "Mix episode 42": "Padukan audio episode 42",
+    "Record the intro": "Rekam pembukaan",
+    "Reply to sponsors": "Balas sponsor"
+  },
+  "TimelineBasic.svelte": {
+    "劇場版 Fine 公開": "Film Fine tayang"
+  },
+  "TimerBasic.svelte": {
+    "Countdown": "Hitung mundur",
+    "Interval: 3 rounds of work and rest": "Interval 3 putaran kerja dan istirahat",
+    "Rest": "Istirahat",
+    "Work": "Kerja"
+  },
+  "TimezonePickerBasic.svelte": {
+    "Time zone": "Zona waktu",
+    "· at 12:00 UTC on 1 July 2026 it is": "· pada 1 Juli 2026 pukul 12.00 UTC, waktu setempat",
+    "en": "id-ID"
+  },
+  "ToasterBasic.svelte": {
+    "2 fields updated": "2 kolom diperbarui",
+    "Check storage": "Periksa penyimpanan",
+    "Copy link": "Salin tautan",
+    "Failed": "Gagal",
+    "Link copied": "Tautan tersalin",
+    "Low disk space": "Ruang penyimpanan hampir habis",
+    "Network error": "Kesalahan jaringan",
+    "New version": "Versi baru",
+    "Reload": "Muat ulang",
+    "Save": "Simpan",
+    "Saved": "Tersimpan",
+    "Sync (fails, stays)": "Sinkronisasi (gagal, tetap tampil)",
+    "Update": "Pembaruan"
+  },
+  "ToasterUndo.svelte": {
+    "Delete": "Hapus",
+    "Deleted": "Dihapus",
+    "No files.": "Tidak ada berkas.",
+    "Undo": "Urungkan"
+  },
+  "TocBasic.svelte": {
+    "On this page": "Di halaman ini"
+  },
+  "ToggleBasic.svelte": {
+    "Archived": "Diarsipkan",
+    "Bold": "Tebal",
+    "Pinned": "Disematkan"
+  },
+  "ToggleGroupBasic.svelte": {
+    "Align": "Perataan",
+    "Align centre": "Rata tengah",
+    "Align left": "Rata kiri",
+    "Align right": "Rata kanan",
+    "Bold": "Tebal",
+    "Italic": "Miring",
+    "Underline": "Garis bawah",
+    "align:": "perataan",
+    "· fmt:": "· format"
+  },
+  "TokenCostBasic.svelte": {
+    "Example model": "Contoh model"
+  },
+  "TokenSwatches.svelte": {
+    "Accent family": "Kelompok aksen",
+    "Chart": "Grafik",
+    "Greys": "Abu-abu",
+    "On a fill": "Di atas warna isian",
+    "Overlay": "Lapisan"
+  },
+  "ToolCallBasic.svelte": {
+    "Error 404: the page does not exist": "Kesalahan 404, halaman tidak ada",
+    "How to name an episode": "Cara memberi judul episode",
+    "Run again": "Jalankan lagi",
+    "Titles that get clicks": "Judul yang menarik klik",
+    "podcast episode titles": "judul episode siniar",
+    "three titles": "tiga judul"
+  },
+  "ToolbarBasic.svelte": {
+    "Editor": "Penyunting",
+    "New": "Baru",
+    "Open": "Buka",
+    "Search": "Cari",
+    "Share": "Bagikan",
+    "search…": "cari…"
+  },
+  "TooltipBasic.svelte": {
+    "Below": "Di bawah",
+    "Save (⌘S)": "Simpan (⌘S)",
+    "a link": "tautan",
+    "content, no delay": "konten tanpa jeda",
+    "focus me with Tab": "fokuskan dengan Tab",
+    "hover me": "arahkan penunjuk ke sini",
+    "rich": "kaya"
+  },
+  "TourBasic.svelte": {
+    "Everything auto-saves; this forces it.": "Semua tersimpan otomatis. Tekan untuk langsung menyimpan.",
+    "Filter episodes by title or air date.": "Saring episode menurut judul atau tanggal tayang.",
+    "Save": "Simpan",
+    "Search": "Cari",
+    "Start tour": "Mulai tur",
+    "Three quick stops. Esc skips at any time.": "Tiga perhentian singkat. Tekan Esc kapan saja untuk melewati.",
+    "Welcome": "Selamat datang",
+    "search…": "cari…"
+  },
+  "TransactionListBasic.svelte": {
+    "Coffee with the guest": "Minum kopi dengan tamu",
+    "Food": "Makanan",
+    "Gear": "Peralatan",
+    "Hosting, November": "Hosting bulan November",
+    "Income": "Pemasukan",
+    "Listener tips": "Tip pendengar",
+    "Pop filter": "Filter pop",
+    "Services": "Layanan",
+    "Sponsor: Radio Kita": "Sponsor Radio Kita"
+  },
+  "TranscriptBasic.svelte": {
+    "Nothing! I moved my desk next to the wardrobe.": "Tidak ada! Saya pindahkan meja ke samping lemari.",
+    "Pause": "Jeda",
+    "Play": "Putar",
+    "So what did you buy first?": "Jadi apa yang kamu beli dulu?",
+    "Thanks for having me. It is a very small bedroom.": "Terima kasih sudah mengundang saya. Kamarnya kecil sekali.",
+    "That is the cheapest tip of the year.": "Itu kiat paling hemat tahun ini.",
+    "The clothes stop the echo better than foam panels.": "Pakaian meredam gema lebih baik daripada panel busa.",
+    "Then a USB microphone, and a pop filter from a sock.": "Lalu mikrofon USB dan filter pop dari kaus kaki.",
+    "Today we talk about sound on a small budget.": "Hari ini kita membahas suara bagus dengan anggaran kecil.",
+    "We will put the links in the show notes.": "Tautannya akan kami sertakan di catatan acara.",
+    "Welcome back to Home Studio, episode forty-one.": "Selamat datang kembali di Home Studio, episode empat puluh satu.",
+    "With me is Budi, who records a show from his bedroom.": "Bersama saya ada Budi, yang merekam acara dari kamar tidur."
+  },
+  "TreeBasic.svelte": {
+    "selected:": "dipilih"
+  },
+  "TreeSelectBasic.svelte": {
+    "Multiple, leaves only": "Banyak pilihan, hanya simpul akhir",
+    "Pick a file": "Pilih berkas",
+    "Single": "Tunggal"
+  },
+  "TreeTableBasic.svelte": {
+    "Kind": "Jenis",
+    "Name": "Nama",
+    "Size": "Ukuran",
+    "expanded:": "terbuka"
+  },
+  "TreemapBasic.svelte": {
+    "Last picked:": "Pilihan terakhir",
+    "Repository": "Repositori",
+    "nothing yet": "belum ada"
+  },
+  "TrendListBasic.svelte": {
+    "Music · Trending": "Musik · Populer",
+    "Podcasts": "Siniar",
+    "Trending in Indonesia": "Populer di Indonesia"
+  },
+  "TypeScaleBasic.svelte": {
+    "Home Studio, real sound": "Studio rumahan, suara nyata"
+  },
+  "UnitConverterBasic.svelte": {
+    "boxes": "kotak",
+    "cartons": "karton"
+  },
+  "UploaderBasic.svelte": {
+    "Blocked type": "Jenis diblokir",
+    "≤ 5 MB · .exe fails on purpose": "≤ 5 MB · .exe sengaja ditolak"
+  },
+  "UptimeBarBasic.svelte": {
+    "60 days ago": "60 hari lalu",
+    "Today": "Hari ini"
+  },
+  "VariantPickerBasic.svelte": {
+    "Black": "Hitam",
+    "Chosen:": "Pilihan",
+    "Color": "Warna",
+    "Heather gray": "Abu-abu muda",
+    "Rose": "Mawar",
+    "Sand": "Pasir",
+    "Size": "Ukuran"
+  },
+  "VennBasic.svelte": {
+    "Newsletter": "Buletin",
+    "Podcast apps": "Aplikasi siniar",
+    "Where people follow the show": "Tempat pendengar mengikuti acara"
+  },
+  "VersionHistoryBasic.svelte": {
+    "Added the chapters": "Bab ditambahkan",
+    "First draft": "Draf pertama",
+    "Fixed two links": "Dua tautan diperbaiki",
+    "Looking at:": "Melihat",
+    "Ready to publish": "Siap terbit",
+    "Shorter intro": "Pembukaan lebih singkat",
+    "· restore asked for": "· permintaan pemulihan"
+  },
+  "VideoBasic.svelte": {
+    "Sample": "Sampel",
+    "Trailer": "Cuplikan"
+  },
+  "VirtualScrollerBasic.svelte": {
+    "50,000 rows, ~12 in the DOM": "50.000 baris, sekitar 12 di DOM",
+    "en-US": "id-ID",
+    "jump to 25,001": "lompat ke 25.001",
+    "Episodes": "Episode"
+  },
+  "VirtualScrollerDynamic.svelte": {
+    "Notes": "Catatan",
+    "rows of different heights — measured as they render, `itemHeight` is only the estimate": "tinggi tiap baris diukur saat ditampilkan, `itemHeight` hanya perkiraan"
+  },
+  "VitalsPanelBasic.svelte": {
+    "Blood pressure": "Tekanan darah",
+    "Breathing": "Pernapasan",
+    "Heart rate": "Detak jantung",
+    "Oxygen": "Oksigen",
+    "Temperature": "Suhu"
+  },
+  "VoiceInputBasic.svelte": {
+    "Notes for the episode": "Catatan episode",
+    "Press the microphone and speak": "Tekan mikrofon dan bicara"
+  },
+  "WaffleBasic.svelte": {
+    "Listeners of episode 41 by app": "Pendengar episode 41 per aplikasi",
+    "Other apps": "Aplikasi lain"
+  },
+  "WaterfallChartBasic.svelte": {
+    "Cash this month": "Kas bulan ini",
+    "Dollars, from the start of the month to the end": "Dolar, dari awal sampai akhir bulan",
+    "Editing": "Penyuntingan",
+    "End": "Akhir",
+    "Gear": "Peralatan",
+    "Members": "Anggota",
+    "Sponsors": "Sponsor",
+    "Start": "Mulai"
+  },
+  "WatermarkBasic.svelte": {
+    "Episode 3 airs this week": "Episode 3 tayang minggu ini",
+    "NEWS": "BERITA"
+  },
+  "WatermarkOverlayBasic.svelte": {
+    "DRAFT": "DRAF",
+    "Draft — not for distribution": "Draf untuk kalangan sendiri",
+    "第3話 脚本 v0.4": "Naskah episode 3 v0.4"
+  },
+  "WaveformBasic.svelte": {
+    "Seek the track": "Geser posisi pemutaran",
+    "of": "dari"
+  },
+  "WebhookLogBasic.svelte": {
+    "Home Studio, Real Sound": "Studio Rumahan, Suara Nyata",
+    "Not Found: /hooks/comments": "Tidak ditemukan /hooks/comments",
+    "Service Unavailable": "Layanan tidak tersedia"
+  },
+  "WishlistButtonBasic.svelte": {
+    "Foam panels": "Panel busa",
+    "USB microphone": "Mikrofon USB"
+  },
+  "WorkInstructionsBasic.svelte": {
+    "A capsule above a circuit board": "Kapsul di atas papan sirkuit",
+    "A green meter on a screen": "Indikator hijau di layar",
+    "Check the parts": "Periksa isi",
+    "Close the body": "Tutup bodi",
+    "Desk mic kit · WO-2026-0091": "Paket mikrofon meja · WO-2026-0091",
+    "Fit the capsule": "Pasang kapsul",
+    "Job done. Scan the next unit.": "Selesai. Pindai unit berikutnya.",
+    "Lay out one capsule, one USB board, one metal body, and six M2 screws.\\nReturn any part with a scratch.": "Siapkan satu kapsul, satu papan USB, satu bodi logam, dan enam sekrup M2.\\nKembalikan bagian yang tergores.",
+    "Plug the mic into the test station and say the test line. The meter must show green.": "Sambungkan mikrofon ke stasiun uji lalu ucapkan kalimat uji. Indikator harus berwarna hijau.",
+    "Push the capsule into the clip of the board until it clicks.": "Tekan kapsul ke penjepit papan sampai berbunyi klik.",
+    "Screws around a metal tube": "Sekrup di sekeliling tabung logam",
+    "Slide the board into the body and fit the six screws, crosswise.": "Masukkan papan ke bodi lalu pasang keenam sekrup secara menyilang.",
+    "Test the sound": "Uji suara",
+    "The parts in a row on a mat": "Komponen berjajar di atas alas",
+    "Wear the anti-static strap. A charge can break the capsule.": "Kenakan gelang antistatis. Muatan listrik dapat merusak kapsul."
+  },
+  "WorkOrderCardBasic.svelte": {
+    "Assembly line 2": "Lini perakitan 2",
+    "Desk mic kit, black": "Paket mikrofon meja, hitam",
+    "Line 1": "Lini 1",
+    "Packing": "Pengemasan",
+    "Pop filter": "Filter pop",
+    "USB-C cable kit": "Paket kabel USB-C"
+  },
+  "WorkoutLogBasic.svelte": {
+    "Back squat": "Squat dengan beban di punggung"
+  },
+  "WorldClockBasic.svelte": {
+    "Jakarta studio": "Studio Jakarta",
+    "New York editor": "Penyunting di New York"
+  },
+  "_commands.ts": {
+    "File": "Berkas",
+    "Go to character…": "Ke tokoh…",
+    "Go to news": "Ke berita",
+    "Navigate": "Navigasi",
+    "New project": "Proyek baru",
+    "Open recent…": "Buka yang terbaru…",
+    "Save all": "Simpan semua",
+    "Toggle sidebar": "Buka atau tutup panel samping",
+    "Toggle theme": "Ganti tema",
+    "View": "Lihat",
+    "Zoom in": "Perbesar"
+  },
+  "_data.ts": {
+    "shot": "bidikan"
+  },
+  "_menu.ts": {
+    "Copy link": "Salin tautan",
+    "Deep item": "Butir bersarang",
+    "Delete": "Hapus",
+    "Heroine": "Tokoh",
+    "Large": "Besar",
+    "Locked": "Terkunci",
+    "More": "Lainnya",
+    "New project": "Proyek baru",
+    "Open…": "Buka…",
+    "Share": "Bagikan",
+    "Show grid": "Tampilkan kisi",
+    "Small": "Kecil",
+    "Snap": "Lekatkan"
+  },
+  "_nav.ts": {
+    "Character": "Tokoh",
+    "Home": "Beranda",
+    "Music": "Musik",
+    "News": "Berita",
+    "On Air": "Jadwal tayang",
+    "Shop": "Toko",
+    "Staff & Cast": "Staf & pemeran",
+    "Story": "Cerita"
+  },
+  "parts/DialogRenameForm.svelte": {
+    "Cancel": "Batal",
+    "Rename": "Ganti nama",
+    "new name": "nama baru"
+  }
+}

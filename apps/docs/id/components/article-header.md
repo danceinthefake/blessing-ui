@@ -6,7 +6,7 @@ title: ArticleHeader
 
 Kenali isi artikel dan penulisnya sebelum membaca.
 
-<Demo lang="en">
+<Demo>
   <ArticleHeaderBasic />
   <template #code>
 

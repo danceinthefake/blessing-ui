@@ -7,9 +7,9 @@ aside: false
 
 <p class="bless-lead">Ubah profil lalu batalkan perubahan untuk memulihkan isian awal.</p>
 
-<BlockDemo :frame="/blocks/settings-frame" />
+<BlockDemo :frame="/id/blocks/settings-frame" />
 
-Profil, notifikasi, dan tindakan berisiko berada di panel terpisah dalam satu formulir. Bilah simpan tetap terlihat. Tekan Enter untuk menyimpan atau pilih **Discard** untuk kembali ke data terakhir yang tersimpan.
+Profil, notifikasi, dan tindakan berisiko berada di panel terpisah dalam satu formulir. Bilah simpan tetap terlihat. Tekan Enter untuk menyimpan atau pilih **Buang** untuk kembali ke data terakhir yang tersimpan.
 
 ## Pakai di aplikasi {#into-your-app}
 

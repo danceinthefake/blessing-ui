@@ -6,7 +6,7 @@ title: Watermark
 
 Letakkan kata penanda di belakang isi halaman.
 
-<Demo lang="en">
+<Demo>
   <WatermarkBasic />
   <template #code>
 

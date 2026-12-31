@@ -6,7 +6,7 @@ title: Menubar
 
 Cari perintah dalam menu aplikasi.
 
-<Demo lang="en">
+<Demo>
   <MenubarBasic />
   <template #code>
 

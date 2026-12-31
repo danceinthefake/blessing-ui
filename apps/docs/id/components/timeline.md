@@ -6,7 +6,7 @@ title: Timeline
 
 Telusuri kejadian menurut urutan waktu.
 
-<Demo lang="en">
+<Demo>
   <TimelineBasic />
   <template #code>
 

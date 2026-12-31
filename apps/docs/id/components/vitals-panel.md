@@ -6,7 +6,7 @@ title: VitalsPanel
 
 Tinjau beberapa hasil pengukuran terbaru.
 
-<Demo lang="en">
+<Demo>
   <VitalsPanelBasic />
   <template #code>
 

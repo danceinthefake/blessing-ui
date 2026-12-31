@@ -6,7 +6,7 @@ title: TimePicker
 
 Pilih jam pertemuan.
 
-<Demo lang="en">
+<Demo>
   <TimePickerBasic />
   <template #code>
 

@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Pilih bab lalu ikuti transkrip selama pemutaran.</p>
 
-<BlockDemo :frame="/blocks/podcast-frame" />
+<BlockDemo :frame="/id/blocks/podcast-frame" />
 
 Pilih baris transkrip untuk berpindah ke bagian itu. Setiap episode menyimpan posisi terakhir agar kamu bisa melanjutkan dari tempat berhenti.
 

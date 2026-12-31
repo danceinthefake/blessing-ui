@@ -6,7 +6,7 @@ title: Rsvp
 
 Jawab undangan dan periksa jumlah peserta.
 
-<Demo lang="en">
+<Demo>
   <RsvpBasic />
   <template #code>
 

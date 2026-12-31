@@ -6,7 +6,7 @@ title: CameraCapture
 
 Ambil foto dengan kamera.
 
-<Demo lang="en">
+<Demo>
   <CameraCaptureBasic />
   <template #code>
 

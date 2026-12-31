@@ -6,7 +6,7 @@ title: DurationInput
 
 Tentukan lama kegiatan.
 
-<Demo lang="en">
+<Demo>
   <DurationInputBasic />
   <template #code>
 

@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Periksa aktivitas setahun lalu ikuti penulisnya.</p>
 
-<BlockDemo :frame="/blocks/profile-frame" />
+<BlockDemo :frame="/id/blocks/profile-frame" />
 
 Jumlah pengikut langsung berubah saat kamu mengikuti penulis. Jika permintaan gagal, jumlahnya kembali seperti semula. Buka tab untuk melihat karya, aktivitas terbaru, dan lencana.
 

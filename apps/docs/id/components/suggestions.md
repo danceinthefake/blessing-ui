@@ -6,7 +6,7 @@ title: Suggestions
 
 Pilih salah satu saran balasan.
 
-<Demo lang="en">
+<Demo>
   <SuggestionsBasic />
   <template #code>
 

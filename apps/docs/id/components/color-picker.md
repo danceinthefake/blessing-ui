@@ -6,7 +6,7 @@ title: ColorPicker
 
 Tentukan warna secara tepat.
 
-<Demo lang="en">
+<Demo>
   <ColorPickerBasic />
   <template #code>
 

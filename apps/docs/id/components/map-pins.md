@@ -6,7 +6,7 @@ title: MapPins
 
 Temukan beberapa tempat pada peta.
 
-<Demo lang="en">
+<Demo>
   <MapPinsBasic />
   <template #code>
 

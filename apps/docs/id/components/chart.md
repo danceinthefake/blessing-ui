@@ -6,7 +6,7 @@ title: Chart
 
 Beri grafik judul dan penjelasan.
 
-<Demo lang="en">
+<Demo>
   <ChartBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Beri grafik judul dan penjelasan.
   </template>
 </Demo>
 
-<Demo lang="en" title="Batang">
+<Demo title="Batang">
   <ChartBars />
   <template #code>
 
@@ -24,7 +24,7 @@ Beri grafik judul dan penjelasan.
   </template>
 </Demo>
 
-<Demo lang="en" title="Sankey">
+<Demo title="Sankey">
   <ChartSankey />
   <template #code>
 

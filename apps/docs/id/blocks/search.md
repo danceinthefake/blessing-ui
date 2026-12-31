@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Cari bantuan dan temukan kata yang kamu ketik dalam hasilnya.</p>
 
-<BlockDemo :frame="/blocks/search-frame" />
+<BlockDemo :frame="/id/blocks/search-frame" />
 
 Kata yang cocok ditandai. Saring, urutkan, atau buka halaman hasil berikutnya. Jika ada salah ketik, coba saran ejaan yang muncul.
 

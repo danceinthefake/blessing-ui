@@ -6,7 +6,7 @@ title: PostComposer
 
 Susun draf sebelum menerbitkan kiriman.
 
-<Demo lang="en">
+<Demo>
   <PostComposerBasic />
   <template #code>
 

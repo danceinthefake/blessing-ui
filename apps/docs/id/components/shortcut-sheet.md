@@ -6,7 +6,7 @@ title: ShortcutSheet
 
 Cari pintasan papan ketik untuk suatu perintah.
 
-<Demo lang="en">
+<Demo>
   <ShortcutSheetBasic />
   <template #code>
 

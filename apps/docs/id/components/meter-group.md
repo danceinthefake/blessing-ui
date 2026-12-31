@@ -6,7 +6,7 @@ title: MeterGroup
 
 Bandingkan pemakaian kuota tiap kategori.
 
-<Demo lang="en">
+<Demo>
   <MeterGroupBasic />
   <template #code>
 

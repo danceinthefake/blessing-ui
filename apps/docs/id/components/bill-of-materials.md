@@ -6,7 +6,7 @@ title: BillOfMaterials
 
 Hitung kebutuhan komponen untuk perakitan.
 
-<Demo lang="en">
+<Demo>
   <BillOfMaterialsBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: SavedForm
 
 Lanjutkan pengisian formulir yang tertunda.
 
-<Demo lang="en">
+<Demo>
   <SavedFormBasic />
   <template #code>
 

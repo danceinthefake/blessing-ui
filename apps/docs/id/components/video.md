@@ -6,7 +6,7 @@ title: Video
 
 Putar video dalam halaman.
 
-<Demo lang="en">
+<Demo>
   <VideoBasic />
   <template #code>
 

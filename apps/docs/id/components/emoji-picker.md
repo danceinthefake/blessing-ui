@@ -6,7 +6,7 @@ title: EmojiPicker
 
 Sisipkan emoji ke dalam pesan.
 
-<Demo lang="en">
+<Demo>
   <EmojiPickerBasic />
   <template #code>
 

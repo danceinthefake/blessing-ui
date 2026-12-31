@@ -6,7 +6,7 @@ title: Knob
 
 Putar kenop untuk mengubah nilai.
 
-<Demo lang="en">
+<Demo>
   <KnobBasic />
   <template #code>
 

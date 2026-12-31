@@ -6,7 +6,7 @@ title: RelatedArticles
 
 Pilih bacaan berikutnya.
 
-<Demo lang="en">
+<Demo>
   <RelatedArticlesBasic />
   <template #code>
 

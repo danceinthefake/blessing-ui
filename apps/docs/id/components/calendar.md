@@ -6,7 +6,7 @@ title: Calendar
 
 Cari hari dalam satu bulan.
 
-<Demo lang="en">
+<Demo>
   <CalendarBasic />
   <template #code>
 

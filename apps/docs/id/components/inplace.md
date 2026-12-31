@@ -6,7 +6,7 @@ title: Inplace
 
 Sunting nilai langsung di tempatnya.
 
-<Demo lang="en">
+<Demo>
   <InplaceBasic />
   <template #code>
 

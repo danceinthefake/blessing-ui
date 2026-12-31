@@ -6,7 +6,7 @@ title: NovelBox
 
 Ikuti dialog tokoh hingga giliran berikutnya.
 
-<Demo lang="en" title="Garis interaktif">
+<Demo title="Garis interaktif">
   <NovelBoxBasic />
   <template #code>
 

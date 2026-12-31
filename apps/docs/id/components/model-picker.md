@@ -6,7 +6,7 @@ title: ModelPicker
 
 Pilih model untuk permintaan berikutnya.
 
-<Demo lang="en">
+<Demo>
   <ModelPickerBasic />
   <template #code>
 

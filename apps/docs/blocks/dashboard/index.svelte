@@ -44,6 +44,7 @@
     data = await mockDashboardApi.overview(d);
     loading = false;
   }
+  const statusLabel = { paid: "Paid", pending: "Pending", refunded: "Refunded" };
   const columns: BlessColumn<Order>[] = [
     { key: "id", label: "Order", header: true },
     { key: "customer", label: "Customer" },
@@ -111,7 +112,7 @@
         {#snippet cell({ column, value, row })}
           {#if column.key === "status"}
             <BlessBadge color={statusColor[value as Order["status"]]}>
-              {value}
+              {statusLabel[value as Order["status"]]}
             </BlessBadge>{:else}{value}
           {/if}
         {/snippet}
@@ -150,6 +151,7 @@
   }
   .dash__main {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--bless-space-6);
     align-content: start;
     min-width: 0;

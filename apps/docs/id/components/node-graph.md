@@ -6,7 +6,7 @@ title: NodeGraph
 
 Telusuri hubungan antarsimpul.
 
-<Demo lang="en" title="Alur kerja">
+<Demo title="Alur kerja">
   <NodeGraphBasic />
   <template #code>
 

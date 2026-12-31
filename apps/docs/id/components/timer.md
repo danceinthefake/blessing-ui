@@ -6,7 +6,7 @@ title: Timer
 
 Pantau waktu berjalan atau waktu tersisa.
 
-<Demo lang="en">
+<Demo>
   <TimerBasic />
   <template #code>
 

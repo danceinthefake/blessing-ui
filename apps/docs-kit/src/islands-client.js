@@ -8,26 +8,13 @@ window.addEventListener("storage", (event) => {
   if (event.key === "bless-expression" || event.key === null) restoreExpression();
 });
 
-const loaders = {
-  ...import.meta.glob(["../../docs/demos/**/*.svelte", "../../docs/blocks/**/*.svelte"]),
-  ...dotLoaders,
-};
-
-const byId = new Map();
-for (const [path, loader] of Object.entries(loaders)) {
-  const marker = "/docs/";
-  const at = path.indexOf(marker);
-  byId.set(at >= 0 ? path.slice(at + marker.length) : path, loader);
-}
-
 for (const el of document.querySelectorAll("[data-island]")) {
-  const loader = byId.get(el.dataset.island);
-  if (!loader) continue;
+  const path = el.dataset.island;
   let props = {};
   try {
     props = JSON.parse(el.dataset.props || "{}");
   } catch {}
-  const mod = await loader();
+  const mod = await loadIsland(path);
   const section = !!el.closest(".component-guide");
   const options = { target: el, props: { Island: mod.default, props, section }, intro: false };
   // Keep the same button under a pointer or key held across startup.
@@ -38,4 +25,11 @@ for (const el of document.querySelectorAll("[data-island]")) {
     mount(DocsIsland, options);
   }
   el.dataset.mounted = "";
+}
+
+function loadIsland(path) {
+  if (Object.hasOwn(dotLoaders, path)) return dotLoaders[path]();
+  if (!/^(?:[\w-]+\/)+[\w-]+\.svelte$/.test(path)) throw new Error("Invalid example: " + path);
+  const url = "/islands/examples/" + path.replace(/\.svelte$/, ".js");
+  return import(/* @vite-ignore */ url);
 }

@@ -6,7 +6,7 @@ title: InputTags
 
 Masukkan beberapa nilai lalu hapus satu tag.
 
-<Demo lang="en">
+<Demo>
   <InputTagsBasic />
   <template #code>
 

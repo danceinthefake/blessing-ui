@@ -6,7 +6,7 @@ title: Switch
 
 Aktifkan atau matikan pengaturan.
 
-<Demo lang="en">
+<Demo>
   <SwitchBasic />
   <template #code>
 

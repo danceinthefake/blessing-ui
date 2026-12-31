@@ -6,7 +6,7 @@ title: Lollipop
 
 Bandingkan kategori dari garis dasar yang sama.
 
-<Demo lang="en">
+<Demo>
   <LollipopBasic />
   <template #code>
 

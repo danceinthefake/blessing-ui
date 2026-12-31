@@ -6,7 +6,7 @@ title: DataTable
 
 Cari catatan dengan mengurutkan dan menyaring baris.
 
-<Demo lang="en">
+<Demo>
   <DataTableBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Cari catatan dengan mengurutkan dan menyaring baris.
   </template>
 </Demo>
 
-<Demo lang="en" title="Kolom tetap dan lebar yang bisa diubah">
+<Demo title="Kolom tetap dan lebar yang bisa diubah">
   <DataTableColumns />
   <template #code>
 
@@ -24,7 +24,7 @@ Cari catatan dengan mengurutkan dan menyaring baris.
   </template>
 </Demo>
 
-<Demo lang="en" title="Mode server">
+<Demo title="Mode server">
   <DataTableServer />
   <template #code>
 

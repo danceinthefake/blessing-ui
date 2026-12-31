@@ -6,7 +6,7 @@ title: LoadingBar
 
 Tandai saat halaman baru sedang dimuat.
 
-<Demo lang="en">
+<Demo>
   <LoadingBarBasic />
   <template #code>
 

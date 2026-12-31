@@ -6,7 +6,7 @@ title: Thermostat
 
 Sesuaikan suhu tujuan.
 
-<Demo lang="en">
+<Demo>
   <ThermostatBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Beeswarm
 
 Periksa setiap pengamatan dalam sebaran.
 
-<Demo lang="en">
+<Demo>
   <BeeswarmBasic />
   <template #code>
 

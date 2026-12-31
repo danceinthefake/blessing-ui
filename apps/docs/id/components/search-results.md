@@ -6,7 +6,7 @@ title: SearchResults
 
 Telusuri hasil pencarian.
 
-<Demo lang="en">
+<Demo>
   <SearchResultsBasic />
   <template #code>
 

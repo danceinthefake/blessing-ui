@@ -6,7 +6,7 @@ title: ShareBar
 
 Bagikan artikel kepada pembaca lain.
 
-<Demo lang="en">
+<Demo>
   <ShareBarBasic />
   <template #code>
 

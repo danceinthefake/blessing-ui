@@ -6,7 +6,7 @@ title: AlertDialog
 
 Jawab pertanyaan penting sebelum melanjutkan.
 
-<Demo lang="en">
+<Demo>
   <AlertDialogBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: TagCloud
 
 Temukan topik paling menonjol dari ukuran tag.
 
-<Demo lang="en">
+<Demo>
   <TagCloudBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: AudioRecorder
 
 Rekam suara lalu tinjau hasilnya.
 
-<Demo lang="en">
+<Demo>
   <AudioRecorderBasic />
   <template #code>
 

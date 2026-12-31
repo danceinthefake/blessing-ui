@@ -6,7 +6,7 @@ title: Pyramid
 
 Bandingkan tingkat dalam sebuah hierarki.
 
-<Demo lang="en">
+<Demo>
   <PyramidBasic />
   <template #code>
 

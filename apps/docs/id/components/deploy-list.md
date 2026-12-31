@@ -6,7 +6,7 @@ title: DeployList
 
 Cari versi yang sedang tayang.
 
-<Demo lang="en">
+<Demo>
   <DeployListBasic />
   <template #code>
 

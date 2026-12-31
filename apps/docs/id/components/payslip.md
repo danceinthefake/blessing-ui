@@ -6,7 +6,7 @@ title: Payslip
 
 Bandingkan pendapatan, potongan dan gaji bersih.
 
-<Demo lang="en">
+<Demo>
   <PayslipBasic />
   <template #code>
 

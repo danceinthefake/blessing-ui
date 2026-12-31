@@ -6,7 +6,7 @@ title: Leaderboard
 
 Cari posisi sendiri dalam daftar peringkat.
 
-<Demo lang="en">
+<Demo>
   <LeaderboardBasic />
   <template #code>
 

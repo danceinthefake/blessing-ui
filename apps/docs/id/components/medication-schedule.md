@@ -6,7 +6,7 @@ title: MedicationSchedule
 
 Periksa jadwal setiap dosis pada contoh.
 
-<Demo lang="en">
+<Demo>
   <MedicationScheduleBasic />
   <template #code>
 

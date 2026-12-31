@@ -6,7 +6,7 @@ title: Carousel
 
 Berpindah dari satu tayangan ke tayangan lain.
 
-<Demo lang="en">
+<Demo>
   <CarouselBasic />
   <template #code>
 
@@ -15,7 +15,7 @@ Berpindah dari satu tayangan ke tayangan lain.
   </template>
 </Demo>
 
-<Demo lang="en" title="Intip">
+<Demo title="Intip">
   <CarouselPeek />
   <template #code>
 

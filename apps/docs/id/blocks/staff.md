@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Cari peran untuk mengetahui siapa yang mengerjakannya.</p>
 
-<BlockDemo :frame="/blocks/staff-frame" />
+<BlockDemo :frame="/id/blocks/staff-frame" />
 
 Dua daftar memasangkan peran dengan nama kru dan pengisi suara. Di ponsel, kedua daftar tersusun dari atas ke bawah.
 

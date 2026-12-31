@@ -6,7 +6,7 @@ title: Ticket
 
 Cocokkan tempat dan waktu masuk pada tiket.
 
-<Demo lang="en">
+<Demo>
   <TicketBasic />
   <template #code>
 

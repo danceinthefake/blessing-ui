@@ -6,7 +6,7 @@ title: DonutChart
 
 Bandingkan bagian dari satu jumlah keseluruhan.
 
-<Demo lang="en">
+<Demo>
   <DonutChartBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: VersionHistory
 
 Cari revisi sebelumnya sebelum memulihkan dokumen.
 
-<Demo lang="en">
+<Demo>
   <VersionHistoryBasic />
   <template #code>
 

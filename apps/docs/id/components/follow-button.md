@@ -6,7 +6,7 @@ title: FollowButton
 
 Ikuti akun lalu batalkan pilihan.
 
-<Demo lang="en">
+<Demo>
   <FollowButtonBasic />
   <template #code>
 

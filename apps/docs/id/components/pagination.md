@@ -6,7 +6,7 @@ title: Pagination
 
 Buka halaman hasil berikutnya.
 
-<Demo lang="en">
+<Demo>
   <PaginationBasic />
   <template #code>
 

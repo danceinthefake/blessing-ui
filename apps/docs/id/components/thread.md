@@ -6,7 +6,7 @@ title: Thread
 
 Ikuti balasan pada satu pesan.
 
-<Demo lang="en">
+<Demo>
   <ThreadBasic />
   <template #code>
 

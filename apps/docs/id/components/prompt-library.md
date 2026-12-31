@@ -6,7 +6,7 @@ title: PromptLibrary
 
 Gunakan kembali instruksi tersimpan.
 
-<Demo lang="en">
+<Demo>
   <PromptLibraryBasic />
   <template #code>
 

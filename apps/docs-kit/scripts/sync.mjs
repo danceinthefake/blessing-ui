@@ -1,3 +1,4 @@
+import { writeExamples } from "./localize.mjs";
 import { cpSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { catalogEntries } from "./prove-pages.mjs";
@@ -27,6 +28,7 @@ const pages = catalogEntries();
 mkdirSync(resolve(kit, "src/lib"), { recursive: true });
 writeFileSync(resolve(kit, "src/lib/catalog.json"), JSON.stringify(pages));
 writeBlockSources();
+writeExamples();
 console.log("pages", pages.length);
 
 function writeStableStyle() {

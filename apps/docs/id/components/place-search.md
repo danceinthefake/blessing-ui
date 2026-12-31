@@ -6,7 +6,7 @@ title: PlaceSearch
 
 Cari tempat berdasarkan nama.
 
-<Demo lang="en">
+<Demo>
   <PlaceSearchBasic />
   <template #code>
 

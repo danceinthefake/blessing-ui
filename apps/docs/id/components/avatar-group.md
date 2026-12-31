@@ -6,7 +6,7 @@ title: AvatarGroup
 
 Lihat siapa saja yang tergabung dalam kelompok.
 
-<Demo lang="en">
+<Demo>
   <AvatarGroupBasic />
   <template #code>
 

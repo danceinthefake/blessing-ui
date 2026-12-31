@@ -6,7 +6,7 @@ title: StockLevels
 
 Cari barang yang persediaannya menipis.
 
-<Demo lang="en">
+<Demo>
   <StockLevelsBasic />
   <template #code>
 

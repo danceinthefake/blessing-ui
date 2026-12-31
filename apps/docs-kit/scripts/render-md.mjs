@@ -16,6 +16,7 @@ import { renderIsland } from "./islands-ssr.mjs";
 
 const docs = resolve(import.meta.dirname, "../../docs");
 const meta = JSON.parse(readFileSync(resolve(docs, ".vitepress/meta.json"), "utf8"));
+const descriptionsId = JSON.parse(readFileSync(resolve(import.meta.dirname, "../id/api.json"), "utf8"));
 const zwsp = "\u200b";
 const dash = "\u2014";
 
@@ -129,26 +130,14 @@ function cell(type) {
 function propsTable(name, lang) {
   const row = meta[name];
   if (!row) return `<p>No metadata for <code>${esc(name)}</code> — run <code>pnpm docs:meta</code>.</p>`;
-  const descriptions = name === "BlessExcerpt" ? {
-    title: "Judul kutipan",
-    subtitle: "Keterangan di bawah judul",
-    code: "Kode di judul mode baca",
-    tone: "Warna judul",
-    maxHeight: "Batas tinggi ringkasan dalam satuan CSS",
-    open: "Apakah teks di halaman diperluas",
-    reader: "Tampilkan tombol mode baca",
-    readerSize: "Lebar dialog mode baca",
-    readerTitle: "Judul dialog mode baca",
-    alwaysControls: "Tampilkan tombol sebelum tinggi teks diukur",
-  } : name === "BlessButton" ? {
-    href: "Menampilkan <a> jika diisi",
-    block: "Memenuhi lebar wadah",
-    icon: "Hanya ikon dengan jarak yang sama di setiap sisi",
-  } : {};
-  function description(item, translated) {
-    const original = lang === "id" && !translated && item.description;
-    const text = lang === "id" ? translated ?? item.description : item.description;
-    return `<td${original ? ' lang="en"' : ""}>${esc(text)}</td>`;
+  function description(item) {
+    const original = item.description;
+    if (!original || lang !== "id") return `<td>${esc(original)}</td>`;
+    const text = descriptionsId[original];
+    if (!Object.hasOwn(descriptionsId, original) || !text) {
+      throw new Error(`Missing Indonesian description for ${name}.${item.name}: ${original}`);
+    }
+    return `<td>${esc(text)}</td>`;
   }
   const parts = [`<div class="props-table">`];
   const table = (title, headers, rows) => {
@@ -171,7 +160,7 @@ function propsTable(name, lang) {
       const label = prop.bindable ? "bind:" + prop.name : prop.name;
       const mark = prop.required ? `<span class="props-table__req">*</span>` : "";
       const fallback = prop.default ? `<code>${esc(prop.default)}</code>` : `<span>${dash}</span>`;
-      return `<tr class="prop"><td><code>${esc(label)}</code>${mark}</td><td><code>${cell(prop.type)}</code></td><td>${fallback}</td>${description(prop, descriptions[prop.name])}</tr>`;
+      return `<tr class="prop"><td><code>${esc(label)}</code>${mark}</td><td><code>${cell(prop.type)}</code></td><td>${fallback}</td>${description(prop)}</tr>`;
     }),
   );
   table(
@@ -313,17 +302,25 @@ function importsOf(script) {
   return map;
 }
 
+function examplePath(dir, spec) {
+  const file = resolve(dir, spec);
+  const path = relative(docs, file).replaceAll("\\", "/");
+  if (!relative(docs, dir).replaceAll("\\", "/").match(/^id(\/|$)/)) return file;
+  if (!path.startsWith("demos/") || path.endsWith("Id.svelte")) return file;
+  return resolve(docs, "id/examples", path);
+}
+
 async function demoHtml(demo, dir, imports, lang, index) {
   const islands = [];
   for (const match of demo.inner.matchAll(/<([A-Z][A-Za-z0-9]*)([^>]*)\/>/g)) {
     const spec = imports.get(match[1]);
     if (!spec) continue;
-    islands.push(await islandBox(resolve(dir, spec)));
+    islands.push(await islandBox(examplePath(dir, spec)));
   }
   let code = "";
   const include = demo.inner.match(/^<<<\s+(\S+)/m);
   if (include) {
-    const file = resolve(dir, include[1]);
+    const file = examplePath(dir, include[1]);
     const ext = extname(file).slice(1) || "txt";
     code = fence(await highlight(readFileSync(file, "utf8"), ext), ext, lang);
   }
@@ -333,7 +330,7 @@ async function demoHtml(demo, dir, imports, lang, index) {
   const bar = code
     ? `<div class="demo__bar"><button type="button" class="demo__toggle" aria-expanded="false" aria-controls="sample-${index}">${show}</button></div><div id="sample-${index}" class="demo__code" style="display:none;">${code}</div>`
     : "";
-  return `<div class="demo">${title}<div class="${pad}demo__preview vp-raw"${demo.english ? ' lang="en"' : ""}>${islands.join("")}</div>${bar}</div>`;
+  return `<div class="demo">${title}<div class="${pad}demo__preview vp-raw">${islands.join("")}</div>${bar}</div>`;
 }
 
 async function islandBox(file, props = {}) {
@@ -345,7 +342,7 @@ async function islandBox(file, props = {}) {
 function blockHtml(spec) {
   const { id } = spec;
   const title = id ? `Pratinjau ${spec.title}` : `${spec.title} preview`;
-  const note = id && !spec.frame.startsWith("/id/") ? "<p>Pratinjau berbahasa Inggris.</p>" : "";
+  const note = id ? "<p>Kode dari paket npm memakai teks bawaan. Pratinjau memakai Bahasa Indonesia.</p>" : "";
   const names = Object.keys(spec.files).sort((a, b) =>
     a === "index.svelte" ? -1 : b === "index.svelte" ? 1 : a.localeCompare(b),
   );
@@ -364,11 +361,12 @@ function blockHtml(spec) {
     ? `<div class="block__used"><strong>${id ? "Komponen" : "Components"}</strong>${spec.components.map((name) => componentLink(name, id)).join(" ")}</div>`
     : "";
   return `<div class="block-links"><a href="${id ? "/id" : ""}/blocks/">${id ? "Semua blok" : "All blocks"}</a><a href="#into-your-app">${id ? "Pakai di aplikasi" : "Into your app"}</a></div>
-  ${note}<div class="block" data-source="/block-src/${esc(spec.slug)}.json">
+  <div class="block" data-source="/block-src/${esc(spec.slug)}.json">
     <div class="block__bar">${width}
       <button type="button" class="block__toggle" aria-controls="block-source" aria-expanded="false">${id ? "Lihat kode" : "Show code"}</button>
     </div>
     <div class="block__code" hidden id="block-source">
+      ${note}
       <div class="block__tabs">
         <label>${id ? "Berkas" : "File"}<select>${options}</select></label>
         <button type="button" data-copy="file">${id ? "Salin berkas" : "Copy file"}</button>
@@ -427,8 +425,7 @@ export async function renderFile(file) {
     const title = attrs.match(/title="([^"]*)"/)?.[1] ?? "";
     const padded = !/padded="false"/.test(attrs);
     const slot = demos.length;
-    const english = language === "id" && attrs.includes('lang="en"');
-    demos.push({ title, padded, inner, english });
+    demos.push({ title, padded, inner });
     return `\n\n<div data-demo-slot="${slot}"></div>\n\n`;
   });
   body = body.replace(/<PropsTable\s+name="([^"]+)"\s*\/>/g, (_, name) => propsTable(name, guideLang));
@@ -517,14 +514,14 @@ export async function renderFile(file) {
   body = body.replace(/<Site\b([^>]*)\/>/g, (_, attrs) => {
     const slot = pages.length;
     pages.push({
-      file: resolve(docs, ".vitepress/islands/SiteFull.svelte"),
+      file: resolve(docs, language === "id" ? "id/examples/SiteFull.svelte" : ".vitepress/islands/SiteFull.svelte"),
       props: { back: attrs.match(/withBase\('([^']*)'\)/)?.[1] || "/blocks/" },
     });
     return `\n\n<div data-page-slot="${slot}"></div>\n\n`;
   });
   body = body.replace(/^<<<\s+(\S+)\s*$/gm, (_, spec) => {
     const slot = includes.length;
-    includes.push(resolve(dir, spec));
+    includes.push(examplePath(dir, spec));
     return `\n\n%%INCLUDE${slot}%%\n\n`;
   });
   const env = { reading, language };
@@ -556,7 +553,7 @@ export async function renderFile(file) {
     html = html.replace(`<div data-frame-slot="${i}"></div>`, () => frame);
   }
   for (let i = 0; i < loose.length; i++) {
-    const island = await islandBox(resolve(dir, imports.get(loose[i])));
+    const island = await islandBox(examplePath(dir, imports.get(loose[i])));
     html = html.replace(`<div data-island-slot="${i}"></div>`, () => island);
   }
   for (let i = 0; i < pages.length; i++) {

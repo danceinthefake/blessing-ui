@@ -6,7 +6,7 @@ title: Img
 
 Sisakan ruang selama gambar dimuat.
 
-<Demo lang="en">
+<Demo>
   <ImgBasic />
   <template #code>
 

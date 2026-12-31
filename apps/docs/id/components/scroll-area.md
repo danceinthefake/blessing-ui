@@ -6,7 +6,7 @@ title: ScrollArea
 
 Gulir satu bagian tanpa memindahkan seluruh halaman.
 
-<Demo lang="en">
+<Demo>
   <ScrollAreaBasic />
   <template #code>
 

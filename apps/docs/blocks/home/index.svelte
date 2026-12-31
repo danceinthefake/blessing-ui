@@ -101,7 +101,7 @@
 <style>
   .home {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
     gap: var(--bless-space-6);
     padding: var(--bless-space-6);
     align-items: start;

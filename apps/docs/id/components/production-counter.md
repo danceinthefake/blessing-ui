@@ -6,7 +6,7 @@ title: ProductionCounter
 
 Pantau hasil produksi terhadap sasaran.
 
-<Demo lang="en">
+<Demo>
   <ProductionCounterBasic />
   <template #code>
 

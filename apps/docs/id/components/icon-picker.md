@@ -6,7 +6,7 @@ title: IconPicker
 
 Pilih simbol untuk sebuah tindakan.
 
-<Demo lang="en">
+<Demo>
   <IconPickerBasic />
   <template #code>
 

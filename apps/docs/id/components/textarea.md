@@ -6,7 +6,7 @@ title: Textarea
 
 Tulis jawaban yang memerlukan beberapa baris.
 
-<Demo lang="en">
+<Demo>
   <TextareaBasic />
   <template #code>
 

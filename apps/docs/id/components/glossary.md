@@ -6,7 +6,7 @@ title: Glossary
 
 Cari arti istilah tanpa meninggalkan bacaan.
 
-<Demo lang="en">
+<Demo>
   <GlossaryBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: OpeningHours
 
 Cari tahu kapan cabang buka dan tutup.
 
-<Demo lang="en">
+<Demo>
   <OpeningHoursBasic />
   <template #code>
 

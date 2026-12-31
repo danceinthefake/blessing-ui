@@ -6,7 +6,7 @@ title: SeatPicker
 
 Pilih kursi dari denah pertunjukan.
 
-<Demo lang="en">
+<Demo>
   <SeatPickerBasic />
   <template #code>
 

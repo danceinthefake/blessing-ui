@@ -6,7 +6,7 @@ title: Descriptions
 
 Cari rincian satu catatan.
 
-<Demo lang="en">
+<Demo>
   <DescriptionsBasic />
   <template #code>
 

@@ -6,7 +6,7 @@ title: Separator
 
 Tandai batas antara dua bagian.
 
-<Demo lang="en">
+<Demo>
   <SeparatorBasic />
   <template #code>
 

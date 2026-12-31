@@ -6,7 +6,7 @@ title: CommitList
 
 Cari pembuat perubahan dan waktu pencatatannya.
 
-<Demo lang="en">
+<Demo>
   <CommitListBasic />
   <template #code>
 

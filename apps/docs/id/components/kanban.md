@@ -6,7 +6,7 @@ title: Kanban
 
 Pindahkan tugas ke tahap berikutnya.
 
-<Demo lang="en">
+<Demo>
   <KanbanBasic />
   <template #code>
 

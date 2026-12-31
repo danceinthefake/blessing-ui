@@ -6,7 +6,7 @@ title: ButtonGroup
 
 Temukan tindakan yang berkaitan dalam satu kelompok.
 
-<Demo lang="en">
+<Demo>
   <ButtonGroupBasic />
   <template #code>
 

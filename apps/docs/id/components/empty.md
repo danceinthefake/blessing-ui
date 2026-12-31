@@ -6,7 +6,7 @@ title: Empty
 
 Jelaskan mengapa daftar kosong.
 
-<Demo lang="en">
+<Demo>
   <EmptyBasic />
   <template #code>
 

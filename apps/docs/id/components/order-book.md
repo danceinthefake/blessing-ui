@@ -6,7 +6,7 @@ title: OrderBook
 
 Periksa antrean beli dan jual.
 
-<Demo lang="en">
+<Demo>
   <OrderBookBasic />
   <template #code>
 

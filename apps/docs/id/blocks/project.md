@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Pindahkan kartu di papan lalu periksa jadwal proyek.</p>
 
-<BlockDemo :frame="/blocks/project-frame" />
+<BlockDemo :frame="/id/blocks/project-frame" />
 
 Setiap kolom membatasi jumlah pekerjaan yang sedang berjalan. Buka tab jadwal untuk melihat rencana tim atau bagikan akses kepada orang tertentu maupun lewat tautan.
 

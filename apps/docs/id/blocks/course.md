@@ -7,7 +7,7 @@ aside: false
 
 <p class="bless-lead">Ikuti alur pelajaran untuk mengetahui kapan materi berikutnya terbuka.</p>
 
-<BlockDemo :frame="/blocks/course-frame" />
+<BlockDemo :frame="/id/blocks/course-frame" />
 
 Tandai bagian video dengan catatan waktu, lalu kerjakan kuis. Nilai sempurna menandai pelajaran selesai dan membuka materi berikutnya.
 

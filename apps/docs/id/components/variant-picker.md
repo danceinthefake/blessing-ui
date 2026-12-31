@@ -6,7 +6,7 @@ title: VariantPicker
 
 Pilih varian produk yang tersedia.
 
-<Demo lang="en">
+<Demo>
   <VariantPickerBasic />
   <template #code>
 

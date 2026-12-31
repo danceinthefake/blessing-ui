@@ -6,7 +6,7 @@ title: Tour
 
 Ikuti tur antarmuka langkah demi langkah.
 
-<Demo lang="en">
+<Demo>
   <TourBasic />
   <template #code>
 

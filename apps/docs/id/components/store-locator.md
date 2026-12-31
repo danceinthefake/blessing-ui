@@ -6,7 +6,7 @@ title: StoreLocator
 
 Temukan cabang terdekat.
 
-<Demo lang="en">
+<Demo>
   <StoreLocatorBasic />
   <template #code>
 

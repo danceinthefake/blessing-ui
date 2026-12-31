@@ -6,7 +6,7 @@ title: PresenceCursors
 
 Lihat bagian yang sedang dikerjakan rekan.
 
-<Demo lang="en">
+<Demo>
   <PresenceCursorsBasic />
   <template #code>
 
