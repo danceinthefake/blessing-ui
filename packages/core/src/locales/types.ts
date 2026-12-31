@@ -2782,6 +2782,15 @@ export type BlessLabelsFull = {
     NonNullable<Partial<{ confirm: string; cancel: string }> | undefined>
   >;
   BlessDatePicker: Required<NonNullable<Partial<{ clear: string }> | undefined>>;
+  BlessDiff: {
+    changes: string;
+    before: string;
+    after: string;
+    added: string;
+    removed: string;
+    summary: (added: number, removed: number) => string;
+    expand: (count: number) => string;
+  };
   BlessDrawer: Required<NonNullable<Partial<{ close: string }> | undefined>>;
   BlessFileInput: Required<NonNullable<Partial<{ remove: (name: string) => string }> | undefined>>;
   BlessGallery: Required<NonNullable<Partial<{ prev: string; next: string }> | undefined>>;

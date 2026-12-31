@@ -1,5 +1,7 @@
 <script module lang="ts">
   import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
+  import type { BlessLabelsFull } from "@blessing-ui/core/locales/types";
+
   export interface BlessDiffProps extends BlessExpressionOptions {
     /** the old text */
     a: string;
@@ -12,12 +14,14 @@
     labelA?: string;
     labelB?: string;
     label?: string;
+    labels?: Partial<BlessLabelsFull["BlessDiff"]>;
     class?: string;
     [key: string]: unknown;
   }
 </script>
 
 <script lang="ts">
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { diffLines, type DiffRow } from "@blessing-ui/core/utils/diffLines";
@@ -32,9 +36,10 @@
     mode = "inline",
     context,
     lineNumbers = true,
-    labelA = "Before",
-    labelB = "After",
-    label = "Changes",
+    labelA,
+    labelB,
+    label,
+    labels,
     class: className = "",
     ...rest
   }: BlessDiffProps = $props();
@@ -47,7 +52,20 @@
     | { kind: "fold"; id: number; count: number };
 
   const sign = { same: "", add: "+", del: "−" } as const;
-  const word = { same: "", add: "added", del: "removed" } as const;
+  const pack = useLabelPack("BlessDiff");
+  const text = $derived<BlessLabelsFull["BlessDiff"]>({
+    changes: "Changes",
+    before: "Before",
+    after: "After",
+    added: "added",
+    removed: "removed",
+    summary: (added, removed) =>
+      `${added} ${added === 1 ? "line" : "lines"} added, ${removed} removed`,
+    expand: (count) => `Show ${count} unchanged ${count === 1 ? "line" : "lines"}`,
+    ...pack(),
+    ...labels,
+  });
+  const word = $derived({ same: "", add: text.added, del: text.removed });
 
   const rows = $derived(diffLines(a, b));
   const added = $derived(rows.filter((r) => r.type === "add").length);
@@ -125,9 +143,11 @@
     return out;
   });
 
-  const cols = $derived(mode === "inline" ? 4 : 4);
+  const cols = $derived(lineNumbers ? 4 : 2);
 
-  function expand(id: number) {
+  function expand(id: number, button: HTMLButtonElement) {
+    // Keep keyboard focus in the comparison when the fold button disappears.
+    button.closest<HTMLElement>(".bless-diff__scroll")?.focus({ preventScroll: true });
     open = new Set(open).add(id);
   }
 </script>
@@ -138,15 +158,15 @@
   {...expressionFrame()}
 >
   <figcaption class="bless-diff__head">
-    <span class="bless-diff__title">{label}</span>
+    <span class="bless-diff__title">{label ?? text.changes}</span>
     <span class="bless-diff__count">
-      <span class="bless-diff__plus">+{added}</span>
-      <span class="bless-diff__minus">−{removed}</span>
-      <span class="bless-diff__sr bless-sr">{added} lines added, {removed} removed</span>
+      <span class="bless-diff__plus" aria-hidden="true">+{added}</span>
+      <span class="bless-diff__minus" aria-hidden="true">−{removed}</span>
+      <span class="bless-diff__sr bless-sr">{text.summary(added, removed)}</span>
     </span>
   </figcaption>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-  <div class="bless-diff__scroll" tabindex="0" role="region" aria-label={label}>
+  <div class="bless-diff__scroll" tabindex="0" role="region" aria-label={label ?? text.changes}>
     <table class="bless-diff__table">
       {#if mode === "split"}
         <thead class="bless-diff__cols">
@@ -154,11 +174,11 @@
             {#if lineNumbers}
               <th aria-hidden="true"></th>
             {/if}
-            <th scope="col">{labelA}</th>
+            <th scope="col">{labelA ?? text.before}</th>
             {#if lineNumbers}
               <th aria-hidden="true"></th>
             {/if}
-            <th scope="col">{labelB}</th>
+            <th scope="col">{labelB ?? text.after}</th>
           </tr>
         </thead>
       {/if}
@@ -167,8 +187,8 @@
           {#if it.kind === "fold"}
             <tr class="bless-diff__fold">
               <td colspan={cols}>
-                <button type="button" onclick={() => expand(it.id)}>
-                  {it.count} unchanged {it.count === 1 ? "line" : "lines"}
+                <button type="button" onclick={(event) => expand(it.id, event.currentTarget)}>
+                  {text.expand(it.count)}
                 </button>
               </td>
             </tr>

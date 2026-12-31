@@ -4,6 +4,7 @@ import { fireEvent, render } from "@testing-library/svelte";
 import { expect, it } from "vitest";
 import { labelsId } from "@blessing-ui/core/locales/id";
 import { blessLabelsKey } from "../runes/useLabels.svelte";
+import BlessDiff from "./BlessDiff.svelte";
 import BlessJsonViewer from "./BlessJsonViewer.svelte";
 import BlessPasswordInput from "./BlessPasswordInput.svelte";
 import BlessPasswordMeter from "./BlessPasswordMeter.svelte";
@@ -87,4 +88,35 @@ it("translates only ancestor references and honors a local omission formatter", 
   expect(container.textContent).toContain("akar: {2}");
   expect(container.textContent).toContain("self: [referensi melingkar]");
   expect(container.textContent).toContain("+1");
+});
+
+it("names changes once and keeps focus in the comparison when context opens", async () => {
+  const { getByRole, getByText, container, rerender } = render(BlessDiff, {
+    context,
+    props: { a: "old\nx\ny", b: "new\nx\ny", context: 0, lineNumbers: false },
+  });
+  expect(getByText("1 baris ditambahkan, 1 baris dihapus")).toBeTruthy();
+  expect(getByRole("cell", { name: "ditambahkan" })).toBeTruthy();
+  expect(getByRole("cell", { name: "dihapus" })).toBeTruthy();
+  expect(container.querySelector("[colspan]")?.getAttribute("colspan")).toBe("2");
+  await rerender({ mode: "split", labelA: "Original", labels: { after: "Revision" } });
+  expect(getByRole("columnheader", { name: "Original" })).toBeTruthy();
+  expect(getByRole("columnheader", { name: "Revision" })).toBeTruthy();
+  expect(getByRole("cell", { name: "ditambahkan: new" })).toBeTruthy();
+  const button = getByRole("button", { name: "Tampilkan 2 baris yang tidak berubah" });
+  button.focus();
+  await fireEvent.click(button);
+  expect(document.activeElement).toBe(getByRole("region", { name: "Perubahan" }));
+  expect(container.textContent).toContain("x");
+});
+
+it("formats singular and plural changes and lets the local summary override defaults", async () => {
+  const { getByText, rerender } = render(BlessDiff, { props: { a: "", b: "first" } });
+  expect(getByText("1 line added, 0 removed")).toBeTruthy();
+  await rerender({ b: "first\nsecond" });
+  expect(getByText("2 lines added, 0 removed")).toBeTruthy();
+  await rerender({
+    labels: { summary: (added: number, removed: number) => `Delta ${added - removed}` },
+  });
+  expect(getByText("Delta 2")).toBeTruthy();
 });
