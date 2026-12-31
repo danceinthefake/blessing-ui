@@ -2787,7 +2787,11 @@ export type BlessLabelsFull = {
   BlessGallery: Required<NonNullable<Partial<{ prev: string; next: string }> | undefined>>;
   BlessInfiniteScroll: Required<NonNullable<Partial<{ more: string }> | undefined>>;
   BlessInplace: Required<NonNullable<Partial<{ close: string }> | undefined>>;
-  BlessJsonViewer: Required<NonNullable<Partial<{ root: string }> | undefined>>;
+  BlessJsonViewer: {
+    root: string;
+    more: (count: number) => string;
+    circular: string;
+  };
   BlessMessageScroller: Required<NonNullable<Partial<{ jump: string }> | undefined>>;
   BlessModal: Required<NonNullable<Partial<{ close: string }> | undefined>>;
   BlessNovelBox: Required<NonNullable<Partial<{ next: string; skip: string }> | undefined>>;

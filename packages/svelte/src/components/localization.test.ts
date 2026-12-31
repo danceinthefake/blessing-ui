@@ -4,6 +4,7 @@ import { fireEvent, render } from "@testing-library/svelte";
 import { expect, it } from "vitest";
 import { labelsId } from "@blessing-ui/core/locales/id";
 import { blessLabelsKey } from "../runes/useLabels.svelte";
+import BlessJsonViewer from "./BlessJsonViewer.svelte";
 import BlessPasswordInput from "./BlessPasswordInput.svelte";
 import BlessPasswordMeter from "./BlessPasswordMeter.svelte";
 
@@ -56,4 +57,34 @@ it("updates the strength and rules without losing the value when the pack change
   await tick();
   expect(getByRole("meter", { name: "Kekuatan kata sandi: Baik" })).toBe(meter);
   expect(container.textContent).toContain("Satu simbol");
+});
+
+it("keeps JSON keys and values intact and counts omissions separately at each depth", () => {
+  const { container, getByText } = render(BlessJsonViewer, {
+    context,
+    props: {
+      value: { more: ["root", 2, 3, 4], count: 2, last: 3 },
+      limit: 2,
+      openDepth: 2,
+      labels: { root: "response" },
+    },
+  });
+  expect(container.textContent).toContain("response: {3}");
+  expect(container.textContent).toContain("more: [4]");
+  expect(container.textContent).toContain('0: "root"');
+  expect(getByText("… 2 item lainnya").closest("button")?.disabled).toBe(true);
+  expect(getByText("… 1 item lainnya").closest("button")?.disabled).toBe(true);
+});
+
+it("translates only ancestor references and honors a local omission formatter", () => {
+  const value: Record<string, unknown> = {};
+  value.self = value;
+  value.other = 1;
+  const { container } = render(BlessJsonViewer, {
+    context,
+    props: { value, limit: 1, labels: { more: (count: number) => `+${count}` } },
+  });
+  expect(container.textContent).toContain("akar: {2}");
+  expect(container.textContent).toContain("self: [referensi melingkar]");
+  expect(container.textContent).toContain("+1");
 });

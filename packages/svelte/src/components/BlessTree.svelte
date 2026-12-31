@@ -37,7 +37,7 @@
   let root = $state<HTMLElement | undefined>();
 
   const rows = () =>
-    Array.from(root?.querySelectorAll<HTMLElement>(".bless-tree__row") ?? []).filter(
+    Array.from(root?.querySelectorAll<HTMLElement>(".bless-tree__row:not(:disabled)") ?? []).filter(
       (el) => el.offsetParent !== null,
     );
 

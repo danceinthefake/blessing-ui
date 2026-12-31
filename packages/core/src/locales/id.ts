@@ -2012,7 +2012,11 @@ export const labelsId: BlessLabelsFull = {
   BlessGallery: { prev: "Sebelumnya", next: "Berikutnya" },
   BlessInfiniteScroll: { more: "Muat lebih banyak" },
   BlessInplace: { close: "Tutup" },
-  BlessJsonViewer: { root: "akar" },
+  BlessJsonViewer: {
+    root: "akar",
+    more: (count) => `… ${count} item lainnya`,
+    circular: "[referensi melingkar]",
+  },
   BlessMessageScroller: { jump: "Terbaru" },
   BlessModal: { close: "Tutup" },
   BlessNovelBox: { next: "Baris berikutnya", skip: "Tampilkan baris penuh" },
