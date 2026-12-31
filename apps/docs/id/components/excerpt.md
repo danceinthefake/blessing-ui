@@ -6,14 +6,7 @@ title: Excerpt
 
 Mengapa kereta itu menunggu? Pilih **Baca semua**, buka **Mode baca**, lalu tekan Escape.
 
-<Demo>
-  <ExcerptChapterId />
-  <template #code>
-
-<<< ../../demos/ExcerptChapterId.svelte
-
-  </template>
-</Demo>
+<ExcerptLab passage="chapter" />
 
 Bab ini tetap terbuka. Nilai `open` hanya mengatur teks di halaman. Dialog memiliki status sendiri.
 
@@ -21,14 +14,9 @@ Bab ini tetap terbuka. Nilai `open` hanya mengatur teks di halaman. Dialog memil
 
 Langsung buka **Mode baca**. Setelah ditutup, ringkasan tetap pendek dan `open` tetap bernilai `false`.
 
-<Demo>
-  <ExcerptHandoverId />
-  <template #code>
+<ExcerptLab passage="handover" />
 
-<<< ../../demos/ExcerptHandoverId.svelte
-
-  </template>
-</Demo>
+Pilih **Sesuaikan** dan nonaktifkan **Mode baca**. Perluas catatan di halaman, lalu pilih **Lihat kode** untuk melihat cara menampilkan teks lengkap sejak awal. Gunakan **Salin tautan** untuk kembali ke versi ini.
 
 ## Penggunaan {#usage}
 
@@ -37,8 +25,3 @@ Gunakan `maxHeight` untuk membatasi tinggi ringkasan. Secara bawaan, tombol munc
 ## API
 
 <PropsTable name="BlessExcerpt" />
-
-<script setup>
-import ExcerptChapterId from "../../demos/ExcerptChapterId.svelte?island";
-import ExcerptHandoverId from "../../demos/ExcerptHandoverId.svelte?island";
-</script>

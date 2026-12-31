@@ -2,8 +2,10 @@ let searchDialog;
 
 document.addEventListener("click", (event) => {
   const code = event.target.closest?.(".demo__toggle");
-  if (code) resetExample(code.closest(".demo"));
-  if (code && !code.closest(".button-lab")) {
+  if (code) resetExample(code.closest(".demo").querySelector(".demo__code"));
+  const customize = event.target.closest?.("[data-customize]");
+  if (customize) resetExample(customize.closest(".demo").querySelector(".share"));
+  if (code && !code.closest(".button-lab, .excerpt-lab")) {
     const panel = code.parentElement.nextElementSibling;
     const open = code.getAttribute("aria-expanded") !== "true";
     code.setAttribute("aria-expanded", String(open));
@@ -136,6 +138,7 @@ function bindInstallGuide() {
 document.addEventListener("change", (event) => {
   if (event.target.matches(".button-lab select")) resetExample(event.target.closest(".button-lab"));
 });
+document.addEventListener("examplechange", (event) => resetExample(event.target.closest(".demo")));
 window.addEventListener("pagehide", () => resetExample(document));
 
 function resetExample(example) {
@@ -160,6 +163,19 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("click", (event) => {
   const button = event.target.closest?.(".code-tools button");
   if (!button || (event.detail && blockedPresses.has(button))) return;
+  if (button.hasAttribute("data-example-link")) {
+    const tools = button.closest(".code-tools");
+    const field = tools.querySelector("input");
+    copySource(button, field.value, {
+      status: tools.querySelector('[role="status"]'),
+      label: document.documentElement.lang === "id" ? "Pilih tautan" : "Select link",
+      select: () => {
+        field.focus();
+        field.select();
+      },
+    });
+    return;
+  }
   const block = button.closest(".install-code");
   const source = block.querySelector("pre code") ?? block.querySelector("pre");
   const status = block.querySelector('[role="status"]');
