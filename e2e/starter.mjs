@@ -41,6 +41,7 @@ export async function checkStarter(browser, base) {
       await verifyFiles(download, lab, id);
       await lab.locator("select").first().selectOption("continuity");
       assert.equal(await lab.locator(".review [role=status]").textContent(), "");
+      await holdThroughFailure(page, lab, id);
       assert.equal(downloads.length, 1);
       assert.deepEqual(errors, []);
     } finally {
@@ -85,6 +86,7 @@ async function interrupt(page, lab, id) {
   assert.equal(await button.getAttribute("aria-disabled"), "true");
   await lab.getByRole("button", { name: id ? "Batalkan" : "Cancel", exact: true }).press("Enter");
   assert.ok(await button.evaluate((el) => el === document.activeElement));
+  assert.match(await status.textContent(), id ? /dibatalkan/ : /canceled/);
   await button.press("Enter");
   await page.waitForFunction(() => window.attempts.length === 3);
   await lab.locator(".choices button").last().press("Enter");
@@ -121,17 +123,54 @@ async function retry(page, lab, id) {
   const button = lab.locator(".download");
   await button.tap();
   await page.waitForFunction(() => window.attempts.length === 5);
+  const edit = lab.locator(".choices button").last();
+  await edit.focus();
   await page.evaluate(() => window.attempts[4].fail());
   await lab.getByText(id ? /Periksa koneksi/ : /Check your connection/).waitFor();
-  await button.tap();
+  assert.ok(await edit.evaluate((el) => el === document.activeElement));
+  await button.press("Enter");
   await page.waitForFunction(() => window.attempts.length === 6);
+  await page.keyboard.press("Tab");
+  assert.ok(
+    await lab
+      .locator(".choices button")
+      .nth(1)
+      .evaluate((el) => el === document.activeElement),
+  );
   const file = page.waitForEvent("download");
   await page.evaluate(() => window.attempts[5].finish());
   await lab
     .locator(".review [role=status]")
     .getByText(/reading-list\.zip/)
     .waitFor();
+  assert.ok(await button.evaluate((el) => el === document.activeElement));
   return file;
+}
+
+// The next attempt must start with a new press, even when availability changes mid-press.
+async function holdThroughFailure(page, lab, id) {
+  const button = lab.locator(".download");
+  for (const input of ["Space", "mouse"]) {
+    const count = await page.evaluate(() => window.attempts.length);
+    await button.press("Enter");
+    await page.waitForFunction((n) => window.attempts.length === n + 1, count);
+    assert.equal(await button.getAttribute("aria-busy"), "true");
+    if (input === "Space") {
+      await page.keyboard.down("Space");
+    } else {
+      await button.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      const { x, y, width, height } = await button.boundingBox();
+      await page.mouse.move(x + width / 2, y + height / 2);
+      await page.mouse.down();
+    }
+    await page.evaluate(() => window.attempts.at(-1).fail());
+    const error = lab.getByText(id ? /Periksa koneksi/ : /Check your connection/);
+    await error.waitFor();
+    if (input === "Space") await page.keyboard.up("Space");
+    else await page.mouse.up();
+    assert.equal(await button.getAttribute("aria-busy"), "false");
+    assert.ok(await error.isVisible());
+  }
 }
 
 async function verifyFiles(download, lab, id) {
