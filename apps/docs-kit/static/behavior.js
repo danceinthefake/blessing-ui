@@ -1,4 +1,4 @@
-let searchBox;
+let searchDialog;
 
 document.addEventListener("click", (event) => {
   const code = event.target.closest?.(".demo__toggle");
@@ -11,13 +11,10 @@ document.addEventListener("click", (event) => {
       : open ? "Hide code" : "Show code";
     if (panel) panel.style.display = open ? "" : "none";
   }
-  if (event.target.closest?.(".DocSearch-Button")) {
+  const trigger = event.target.closest?.(".DocSearch-Button");
+  if (trigger) {
     event.preventDefault();
-    openSearch();
-  }
-  if (event.target.classList?.contains("kit-search-backdrop")) closeSearch();
-  if (searchBox && !searchBox.hidden && !searchBox.contains(event.target) && !event.target.closest?.(".DocSearch-Button")) {
-    closeSearch();
+    openSearch(trigger);
   }
   const language = event.target.closest?.(".VPNavBarTranslations button");
   if (!language) closeLanguage();
@@ -47,7 +44,21 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+  if (event.defaultPrevented || event.isComposing) return;
+  const shortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+  if (searchDialog?.open) {
+    if (shortcut) {
+      event.preventDefault();
+      event.stopPropagation();
+      searchDialog.querySelector("input").focus();
+    }
+    return;
+  }
+  if (!shortcut && event.key !== "/" && event.key !== "Escape") return;
+  if (document.querySelector(":modal")) return;
+  if (shortcut) {
+    // The live Command example owns this shortcut while mounted.
+    if (document.querySelector('[data-island="demos/CommandBasic.svelte"][data-mounted]')) return;
     event.preventDefault();
     openSearch();
   }
@@ -61,7 +72,6 @@ document.addEventListener("keydown", (event) => {
     if (closeLanguage(true)) return;
     closeNavMenu(true);
     document.querySelector(".VPSidebar")?.classList.remove("open");
-    closeSearch();
   }
 });
 
@@ -211,29 +221,85 @@ function markActive() {
   }
 }
 
-async function openSearch() {
-  if (!searchBox) {
-    const pages = await fetch(document.documentElement.lang === "id" ? "/search-id.json" : "/search.json").then((response) => response.json());
-    searchBox = document.createElement("div");
-    searchBox.className = "kit-search";
-    searchBox.style.cssText = "position:fixed;z-index:100;inset:0;display:none";
-    const label = document.documentElement.lang === "id" ? "Cari" : "Search";
-    searchBox.innerHTML =
-      `<div class="kit-search-backdrop" style="position:absolute;inset:0;background:var(--vp-backdrop-bg-color)"></div><div role="dialog" aria-modal="true" aria-label="${label}" style="position:relative;z-index:1;padding:12px;margin:64px auto;background:var(--vp-local-search-bg);color:var(--vp-c-text-1);width:min(100vw - 60px,900px);height:min-content;border-radius:6px"><input aria-label="${label}" style="width:100%;font:inherit;padding:8px;border:1px solid var(--vp-c-divider);border-radius:4px;background:transparent;color:inherit" /><div class="kit-hits" style="margin-top:8px;max-height:50vh;overflow:auto"></div></div>`;
-    document.body.append(searchBox);
-    const input = searchBox.querySelector("input");
-    const hits = searchBox.querySelector(".kit-hits");
-    input.addEventListener("input", () => {
-      fillSearchHits(hits, pages, input.value.trim().toLowerCase());
-    });
-    input.addEventListener("keydown", (event) => {
-      onSearchKey(event, hits);
-    });
+function openSearch(trigger = document.activeElement) {
+  if (document.querySelector(":modal")) return;
+  searchDialog ??= createSearch();
+  const dialog = searchDialog;
+  dialog.addEventListener("close", () => {
+    if (dialog.open) return;
+    const target = trigger !== document.body && trigger?.getClientRects().length
+      ? trigger : document.querySelector(".DocSearch-Button");
+    target?.focus({ preventScroll: true });
+  }, { once: true });
+  dialog.showModal();
+}
+
+function createSearch() {
+  const id = document.documentElement.lang === "id";
+  const label = id ? "Cari dokumentasi" : "Search docs";
+  const dialog = document.createElement("dialog");
+  dialog.className = "kit-search";
+  dialog.setAttribute("aria-label", label);
+  dialog.innerHTML = `<section>
+    <header>
+      <input autofocus autocomplete="off" spellcheck="false" aria-label="${label}" placeholder="${label}">
+      <button type="button">${id ? "Tutup" : "Close"}</button>
+    </header>
+    <p role="status"></p>
+    <button type="button" hidden>${id ? "Coba lagi" : "Retry"}</button>
+    <div class="kit-hits"></div>
+  </section>`;
+  document.body.append(dialog);
+  const input = dialog.querySelector("input");
+  const hits = dialog.querySelector(".kit-hits");
+  const status = dialog.querySelector("[role=status]");
+  const retry = dialog.querySelector("button[hidden]");
+  let pages;
+
+  dialog.querySelector("header button").onclick = () => dialog.close();
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", (event) => onSearchKey(event, hits));
+  retry.onclick = () => {
+    input.focus();
+    loadIndex();
+  };
+  loadIndex();
+  return dialog;
+
+  // A late response may populate the cache, but never opens the dialog or moves focus.
+  async function loadIndex() {
+    retry.hidden = true;
+    status.textContent = id ? "Memuat indeks pencarian…" : "Loading search index…";
+    try {
+      const response = await fetch(id ? "/search-id.json" : "/search.json");
+      if (!response.ok) throw new Error("Search unavailable");
+      const entries = await response.json();
+      if (!Array.isArray(entries) || !entries.length || !entries.every(validEntry)) {
+        throw new Error("Invalid search index");
+      }
+      pages = entries;
+    } catch {
+      status.textContent = id ? "Indeks pencarian gagal dimuat." : "Couldn’t load the search index.";
+      retry.hidden = false;
+      return;
+    }
+    render();
   }
-  searchBox.hidden = false;
-  searchBox.style.display = "flex";
-  document.documentElement.style.overflow = "hidden";
-  searchBox.querySelector("input").focus();
+
+  function validEntry(page) {
+    return typeof page?.title === "string" && typeof page.text === "string" &&
+      typeof page.url === "string" && /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(page.url);
+  }
+
+  function render() {
+    if (!pages) return;
+    const query = input.value.trim().toLowerCase();
+    fillSearchHits(hits, pages, query);
+    status.textContent = hits.childElementCount ? "" : id ? "Tidak ada hasil." : "No results.";
+  }
 }
 
 function fillSearchHits(hits, pages, query) {
@@ -309,14 +375,6 @@ function markSearchHit(hits, index) {
     links[i].setAttribute("aria-selected", on ? "true" : "false");
     links[i].style.background = on ? "var(--vp-c-bg-soft)" : "";
   }
-}
-
-function closeSearch() {
-  if (!searchBox) return;
-  searchBox.hidden = true;
-  searchBox.style.display = "none";
-  document.documentElement.style.overflow = "";
-  document.querySelector(".DocSearch-Button")?.focus({ preventScroll: true });
 }
 
 // Keep the last good file visible while a selection loads. A failed load can be retried.

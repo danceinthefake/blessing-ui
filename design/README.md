@@ -20,6 +20,7 @@ The [Story](../apps/docs/design/story.md) explains our anime roots. The [Brand](
 | Begin implementation after the experiments | [Implementation handover](implementation-handover.md), [Phase 26.6 decision](revalidation.md#phase-266--what-to-build-first) and [five reader tasks](participant.md#phase-26--try-the-revised-previews) |
 | Review the first homepage implementation | [Story panels, decisions and measurements](story-panels.md) |
 | Review installation in both languages | [From installation to the first working Button](install-journey.md) |
+| Find a page in either language | [Documentation search](docs-search.md) |
 | Try and adapt a component | [From a first Button to the component reference](component-journey.md) |
 | Check the library before release | [Library readiness](library-readiness.md) |
 | Explain why the design works this way | [Six threads](#from-six-threads-to-one-design-language) and [which principle leads](#choose-the-lead-for-each-moment) |
