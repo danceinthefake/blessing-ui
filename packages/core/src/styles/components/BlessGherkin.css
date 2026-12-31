@@ -136,3 +136,9 @@
   letter-spacing: var(--bless-tracking-wider);
   color: var(--bless-color-text-muted);
 }
+.bless-gherkin__frame > label textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+}

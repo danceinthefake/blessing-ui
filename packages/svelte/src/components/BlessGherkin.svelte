@@ -5,6 +5,8 @@
   export type { BlessGherkinExample };
 
   export interface BlessGherkinLabels {
+    copyFailed?: string;
+    selectCode?: string;
     copy: string;
     copied: string;
     copiedLive: string;
@@ -29,7 +31,8 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { tokenizeGherkin } from "@blessing-ui/core/helpers/gherkin";
-  import { copyText } from "@blessing-ui/core/utils/copyText";
+  import { useLabelPack } from "../runes/useLabels.svelte";
+  import { useCopy } from "../internal/copy.svelte";
   import BlessTable from "./BlessTable.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessGherkin.css";
@@ -51,23 +54,33 @@
 
   const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
-  let copied = $state(false);
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  const pack = useLabelPack("BlessGherkin");
+  const text = $derived<BlessGherkinLabels>({
+    copyFailed: "Copy failed. Select the code, then copy it on your device.",
+    selectCode: "Select code",
+    copy: "Copy",
+    copied: "Copied",
+    copiedLive: "Scenario copied to clipboard",
+    examples: "Examples",
+    ...(pack() as Partial<BlessGherkinLabels>),
+    ...labels,
+  });
+
+  const clipboard = useCopy(() => [code, copy]);
+  const copied = $derived(clipboard.copied);
+  let manual = $state<HTMLTextAreaElement>();
+
+  async function doCopy() {
+    if (manual) {
+      manual.focus();
+      manual.select();
+      return;
+    }
+    const payload = code;
+    await clipboard.write(payload, 1500);
+  }
 
   const lines = $derived(tokenizeGherkin(code));
-  const copyLabel = $derived(labels.copy ?? "Copy");
-  const copiedLabel = $derived(labels.copied ?? "Copied");
-  const copiedLive = $derived(labels.copiedLive ?? "Scenario copied to clipboard");
-  const examplesLabel = $derived(labels.examples ?? "Examples");
-
-  async function onCopy() {
-    await copyText(code);
-    copied = true;
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      copied = false;
-    }, 1500);
-  }
 
   function toTableData(ex: BlessGherkinExample) {
     const columns = ex.headers.map((header, idx) => ({
@@ -100,16 +113,22 @@
       <div class="bless-gherkin__head">
         <span class="bless-gherkin__title">{title ?? "Gherkin"}</span>
         {#if copy}
-          <button type="button" class="bless-gherkin__copy" onclick={onCopy}>
-            {copied ? copiedLabel : copyLabel}
+          <button type="button" class="bless-gherkin__copy" onclick={doCopy}>
+            {clipboard.failed ? text.selectCode : copied ? text.copied : text.copy}
           </button>
           <span class="bless-sr" role="status" aria-live="polite">
-            {copied ? copiedLive : ""}
+            {copied ? text.copiedLive : ""}
           </span>
         {/if}
       </div>
     {/if}
 
+    {#if copy && clipboard.failed}
+      <label>
+        <span role="alert">{text.copyFailed}</span>
+        <textarea bind:this={manual} readonly value={code}></textarea>
+      </label>
+    {/if}
     <pre
       class={["bless-gherkin__pre", wrap ? "bless-gherkin__pre--wrap" : ""]
         .filter(Boolean)
@@ -139,7 +158,7 @@
       {@const data = toTableData(ex)}
       <div class="bless-gherkin__examples">
         <p class="bless-gherkin__examples-title">
-          {ex.name ? `${examplesLabel} — ${ex.name}` : examplesLabel}
+          {ex.name ? `${text.examples} — ${ex.name}` : text.examples}
         </p>
         <BlessTable columns={data.columns} rows={data.rows} rowKey="_id" striped stack={false} />
       </div>

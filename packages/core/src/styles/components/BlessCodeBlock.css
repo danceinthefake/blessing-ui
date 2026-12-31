@@ -105,3 +105,9 @@
   color: var(--bless-color-text-muted);
   user-select: none;
 }
+.bless-code > label textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+}

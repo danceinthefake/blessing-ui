@@ -7,6 +7,7 @@
   }
 
   export interface BlessMessageFeedbackLabels {
+    copyFailed?: string;
     good: string;
     bad: string;
     copy: string;
@@ -35,7 +36,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
-  import { copyText } from "@blessing-ui/core/utils/copyText";
+  import { useCopy } from "../internal/copy.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessTextarea from "./BlessTextarea.svelte";
@@ -60,6 +61,7 @@
 
   const pack = useLabelPack("BlessMessageFeedback");
   const text = $derived<BlessMessageFeedbackLabels>({
+    copyFailed: "Copy failed. Try again.",
     good: "Good reply",
     bad: "Bad reply",
     copy: "Copy",
@@ -78,8 +80,8 @@
   let reason = $state<string | undefined>();
   let note = $state("");
   let live = $state("");
-  let copied = $state(false);
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  const clipboard = useCopy(() => copy);
+  const copied = $derived(clipboard.copied);
 
   const ICON = {
     good: "M5 7v7H2.5V7H5Zm0 0 3-5.5c1 0 1.7.8 1.5 1.8L9 6h4a1.3 1.3 0 0 1 1.3 1.5l-1 5.3A1.5 1.5 0 0 1 11.8 14H5",
@@ -112,15 +114,10 @@
   }
 
   async function doCopy() {
-    if (!copy) return;
-    await copyText(copy);
-    copied = true;
-    live = text.copied;
-    clearTimeout(timer);
-    timer = setTimeout(() => (copied = false), 2000);
+    if (copy === undefined) return;
+    live = "";
+    if (await clipboard.write(copy)) live = text.copied;
   }
-
-  $effect(() => () => clearTimeout(timer));
 </script>
 
 <div
@@ -183,6 +180,9 @@
     {/if}
     <span class="bless-sr" role="status">{live}</span>
   </div>
+  {#if clipboard.failed}
+    <span role="alert">{text.copyFailed}</span>
+  {/if}
   {#if asking}
     <form
       class="bless-feedback__form"

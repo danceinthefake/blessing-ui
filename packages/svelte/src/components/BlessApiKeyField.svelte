@@ -8,6 +8,7 @@
   }
 
   export interface BlessApiKeyFieldLabels {
+    copyFailed?: string;
     show: string;
     hide: string;
     copy: string;
@@ -42,7 +43,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
-  import { copyText } from "@blessing-ui/core/utils/copyText";
+  import { useCopy } from "../internal/copy.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessConfirmPopup from "./BlessConfirmPopup.svelte";
@@ -68,6 +69,7 @@
 
   const pack = useLabelPack("BlessApiKeyField");
   const text = $derived<BlessApiKeyFieldLabels>({
+    copyFailed: "Copy failed. Try again.",
     show: "Show the key",
     hide: "Hide the key",
     copy: "Copy",
@@ -83,23 +85,13 @@
   });
 
   let shown = $state(false);
-  let copied = $state(false);
-  let status = $state("");
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  const clipboard = useCopy(() => value);
+  const copied = $derived(clipboard.copied);
 
   async function copy() {
-    await copyText(value);
-    oncopy?.();
-    copied = true;
-    status = text.copied;
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      copied = false;
-      status = "";
-    }, 2000);
+    const payload = value;
+    if (await clipboard.write(payload)) oncopy?.();
   }
-
-  $effect(() => () => clearTimeout(timer));
 </script>
 
 <div class={["bless-apikey", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
@@ -154,5 +146,8 @@
         .join(" · ")}
     </p>
   {/if}
-  <span class="bless-sr" role="status">{status}</span>
+  {#if clipboard.failed}
+    <span role="alert">{text.copyFailed}</span>
+  {/if}
+  <span class="bless-sr" role="status">{copied ? text.copied : ""}</span>
 </div>

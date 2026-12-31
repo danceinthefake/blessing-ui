@@ -134,7 +134,7 @@ export type BlessLabelsFull = {
       | undefined
     >
   >;
-  BlessApiKeyField: Required<
+  BlessApiKeyField: { copyFailed?: string } & Required<
     NonNullable<
       | Partial<{
           show: string;
@@ -463,7 +463,15 @@ export type BlessLabelsFull = {
   BlessCoachmark: Required<
     NonNullable<Partial<{ dot: (text: string) => string; ok: string }> | undefined>
   >;
-  BlessCodeBlock: Required<
+  BlessGherkin: {
+    copyFailed?: string;
+    selectCode?: string;
+    copy: string;
+    copied: string;
+    copiedLive: string;
+    examples: string;
+  };
+  BlessCodeBlock: { copyFailed?: string; selectCode?: string } & Required<
     NonNullable<Partial<{ copy: string; copied: string; copiedLive: string }> | undefined>
   >;
   BlessColorSwatches: Required<NonNullable<Partial<{ label: string }> | undefined>>;
@@ -620,7 +628,7 @@ export type BlessLabelsFull = {
       | undefined
     >
   >;
-  BlessCopyButton: Required<
+  BlessCopyButton: { copyFailed?: string } & Required<
     NonNullable<Partial<{ copy: string; copied: string; copiedLive: string }> | undefined>
   >;
   BlessCountdownBanner: Required<
@@ -1418,7 +1426,7 @@ export type BlessLabelsFull = {
       | undefined
     >
   >;
-  BlessMessageFeedback: Required<
+  BlessMessageFeedback: { copyFailed?: string } & Required<
     NonNullable<
       | Partial<{
           good: string;
@@ -1605,7 +1613,7 @@ export type BlessLabelsFull = {
       | undefined
     >
   >;
-  BlessPaletteViewer: Required<
+  BlessPaletteViewer: { copyFailed?: string } & Required<
     NonNullable<
       | Partial<{
           copy: (value: string) => string;
@@ -2210,7 +2218,7 @@ export type BlessLabelsFull = {
       | undefined
     >
   >;
-  BlessShareBar: Required<
+  BlessShareBar: { copyFailed?: string } & Required<
     NonNullable<Partial<{ title: string; share: string; copy: string; copied: string }> | undefined>
   >;
   BlessShiftHandover: Required<
