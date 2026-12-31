@@ -248,13 +248,29 @@ function createSearch() {
     <p role="status"></p>
     <button type="button" hidden>${id ? "Coba lagi" : "Retry"}</button>
     <div class="kit-hits"></div>
+    <footer hidden>
+      <button type="button">${id ? "Sebelumnya" : "Previous"}</button>
+      <button type="button">${id ? "Berikutnya" : "Next"}</button>
+    </footer>
   </section>`;
   document.body.append(dialog);
   const input = dialog.querySelector("input");
   const hits = dialog.querySelector(".kit-hits");
   const status = dialog.querySelector("[role=status]");
   const retry = dialog.querySelector("button[hidden]");
-  let pages;
+  const pager = dialog.querySelector("footer");
+  const [previous, next] = pager.children;
+  const pageSize = 6;
+  let pages, query, matches, offset;
+
+  previous.onclick = () => {
+    showPage(offset - pageSize);
+    input.focus();
+  };
+  next.onclick = () => {
+    showPage(offset + pageSize);
+    input.focus();
+  };
 
   dialog.querySelector("header button").onclick = () => dialog.close();
   dialog.addEventListener("click", (event) => {
@@ -280,7 +296,7 @@ function createSearch() {
       if (!Array.isArray(entries) || !entries.length || !entries.every(validEntry)) {
         throw new Error("Invalid search index");
       }
-      pages = entries;
+      pages = prepareSearch(entries, id);
     } catch {
       status.textContent = id ? "Indeks pencarian gagal dimuat." : "Couldn’t load the search index.";
       retry.hidden = false;
@@ -296,42 +312,94 @@ function createSearch() {
 
   function render() {
     if (!pages) return;
-    const query = input.value.trim().toLowerCase();
-    fillSearchHits(hits, pages, query);
-    status.textContent = hits.childElementCount ? "" : id ? "Tidak ada hasil." : "No results.";
+    query = input.value.trim().toLowerCase();
+    matches = searchMatches(pages, query);
+    showPage(0);
+  }
+
+  function showPage(start) {
+    offset = start;
+    const end = Math.min(offset + pageSize, matches.length);
+    hits.replaceChildren(...matches.slice(offset, end).map((page) => searchLink(page, query)));
+    hits.scrollTop = 0;
+    markSearchHit(hits, 0);
+    previous.disabled = offset === 0;
+    next.disabled = end === matches.length;
+    pager.hidden = matches.length <= pageSize;
+    status.textContent = resultSummary(end);
+  }
+
+  function resultSummary(end) {
+    if (!query) return id ? "Pintasan" : "Quick links";
+    if (!matches.length) {
+      return id ? "Tidak ada hasil. Coba kata lain." : "No results. Try another word.";
+    }
+    if (matches.length <= pageSize) {
+      if (id) return end + " hasil";
+      return end === 1 ? "1 result" : end + " results";
+    }
+    const range = (offset + 1) + "–" + end;
+    return id ? range + " dari " + matches.length + " hasil" : range + " of " + matches.length + " results";
   }
 }
 
-function fillSearchHits(hits, pages, query) {
-  hits.replaceChildren();
-  for (const page of searchMatches(pages, query)) {
-    if (hits.childElementCount >= 12) break;
-    const link = document.createElement("a");
-    link.href = page.url || "/";
-    link.innerHTML = searchHitLabel(page.title, query);
-    link.style.display = "block";
-    link.style.padding = "6px 0";
-    hits.append(link);
+function prepareSearch(entries, id) {
+  const prefix = id ? "/id" : "";
+  const titles = new Map(entries.map((page) => [page.url, page.title]));
+  return entries.map(({ url, title, text }) => {
+    const [, section, slug] = url.slice(prefix.length).split("/");
+    return {
+      url, title,
+      section: slug ? titles.get(prefix + "/" + section) : "",
+      name: title.toLowerCase(),
+      slug,
+      component: section === "components" && slug ? compactName(slug) : "",
+      text: text.toLowerCase(),
+    };
+  });
+}
+
+function compactName(value) {
+  return value.replace(/[\s_-]/g, "");
+}
+
+function searchMatches(pages, query) {
+  if (!query) {
+    return ["/guide/install", "/components", "/blocks", "/design"]
+      .map((path) => pages.find((page) => page.url.endsWith(path)))
+      .filter(Boolean);
   }
-  markSearchHit(hits, 0);
+  // Preserve index order within each tier. Body matches include example source.
+  const exact = [], prefix = [], titles = [], mentions = [];
+  const name = compactName(query).replace(/^bless/, "");
+  for (const page of pages) {
+    if (page.name === query || page.slug === query || (name && page.component === name)) exact.push(page);
+    else if (page.name.startsWith(query) || (name && page.component.startsWith(name))) prefix.push(page);
+    else if (page.name.includes(query) || (name && page.component.includes(name))) titles.push(page);
+    else if (page.text.includes(query)) mentions.push(page);
+  }
+  return exact.concat(prefix, titles, mentions);
 }
 
-function searchHitLabel(title, query) {
-  if (!query) return escapeSearch(title);
-  const at = title.toLowerCase().indexOf(query);
-  if (at < 0) return escapeSearch(title);
-  const end = at + query.length;
-  return (
-    escapeSearch(title.slice(0, at)) +
-    '<mark style="background:var(--vp-local-search-highlight-bg);color:var(--vp-local-search-highlight-text)">' +
-    escapeSearch(title.slice(at, end)) +
-    "</mark>" +
-    escapeSearch(title.slice(end))
-  );
-}
-
-function escapeSearch(value) {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+function searchLink(page, query) {
+  const link = document.createElement("a");
+  link.href = page.url;
+  const title = document.createElement("span");
+  const at = query ? page.name.indexOf(query) : -1;
+  if (at < 0) title.textContent = page.title;
+  else {
+    const mark = document.createElement("mark");
+    const end = at + query.length;
+    mark.textContent = page.title.slice(at, end);
+    title.append(page.title.slice(0, at), mark, page.title.slice(end));
+  }
+  link.append(title);
+  if (page.section) {
+    const section = document.createElement("small");
+    section.textContent = page.section;
+    link.append(section);
+  }
+  return link;
 }
 
 function onSearchKey(event, hits) {
@@ -355,17 +423,6 @@ function onSearchKey(event, hits) {
   location.href = link.href;
 }
 
-function searchMatches(pages, query) {
-  const titleHits = [];
-  const textHits = [];
-  for (const page of pages) {
-    const title = page.title.toLowerCase();
-    if (!query || title.includes(query)) titleHits.push(page);
-    else if (`${title} ${page.text}`.toLowerCase().includes(query)) textHits.push(page);
-  }
-  return titleHits.concat(textHits);
-}
-
 function markSearchHit(hits, index) {
   const links = [...hits.querySelectorAll("a")];
   if (!links.length) return;
@@ -373,7 +430,6 @@ function markSearchHit(hits, index) {
   for (let i = 0; i < links.length; i++) {
     const on = i === next;
     links[i].setAttribute("aria-selected", on ? "true" : "false");
-    links[i].style.background = on ? "var(--vp-c-bg-soft)" : "";
   }
 }
 
