@@ -150,13 +150,11 @@
                   placeholder={text.missing}
                   aria-label={text.scoreOf(r.s.name, t.title)}
                   onfocus={(e) =>
-                    e.currentTarget
-                      .closest("td")
-                      ?.scrollIntoView?.({
-                        block: "nearest",
-                        inline: "nearest",
-                        behavior: "instant",
-                      })}
+                    e.currentTarget.closest("td")?.scrollIntoView?.({
+                      block: "nearest",
+                      inline: "nearest",
+                      behavior: "instant",
+                    })}
                   onchange={(e) => set(r.s.id, t, (e.currentTarget as HTMLInputElement).value)}
                 />
               {:else}
