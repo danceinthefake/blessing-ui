@@ -234,6 +234,7 @@
                       <button
                         type="button"
                         class="bless-evcal__more"
+                        aria-expanded={open === d}
                         onclick={() => {
                           open = open === d ? undefined : d;
                         }}

@@ -39,6 +39,7 @@ export async function checkComponents(browser, base) {
       await checkReferences(page, url);
       await checkCollections(page, url);
       await checkCards(page, url);
+      await checkDates(page, url);
     } finally {
       await page.close();
     }
@@ -436,6 +437,48 @@ async function checkCards(page, url) {
   await code.focus();
   await expect(confirmation).toBeVisible();
   await expect(code).toBeFocused();
+}
+
+async function checkDates(page, url) {
+  const calendars = await openReference(page, url, "calendar");
+  const month = calendars.locator(".bless-calendar").first();
+  await checkTarget(month.locator(".bless-calendar__nav").first());
+  await month.locator('[id$="2019-09-09"]').press("Enter");
+  await expect(month.locator('[aria-selected="true"]')).toHaveText("25");
+  await month.locator('[id$="2019-09-30"]').press("ArrowRight");
+  await expect(month.locator('[id$="2019-10-01"]')).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(calendars.locator("small").first()).toHaveText("2019-10-01");
+
+  const presets = await openReference(page, url, "preset-range");
+  const today = presets.locator(".bless-presetrange__preset").first();
+  await checkTarget(today);
+  await today.tap();
+  await expect(today).toHaveAttribute("aria-pressed", "true");
+  await expect(presets.locator('[aria-selected="true"]')).toHaveText("16");
+
+  const range = await openReference(page, url, "range-calendar");
+  await range.locator('[data-day="2026-10-30"]').press("Shift+ArrowRight");
+  await expect(range.locator('[data-day="2026-10-31"]')).toBeFocused();
+  await expect(range.locator('[aria-selected="true"]')).toHaveCount(6);
+  const clear = range.locator(".bless-rangecal__foot button");
+  await checkTarget(clear);
+  await clear.tap();
+  await expect(range.locator('[aria-selected="true"]')).toHaveCount(0);
+
+  const events = await openReference(page, url, "event-calendar");
+  const more = events.locator(".bless-evcal__more");
+  await checkTarget(more);
+  await more.press("Enter");
+  await expect(more).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Shift+Tab");
+  const event = events.locator(".bless-evcal__event:focus");
+  await checkTarget(event);
+  assert.ok(await event.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await event.press("Enter");
+  await expect(events).toContainText("2026-11-10");
+  await more.tap();
+  await expect(more).toHaveAttribute("aria-expanded", "false");
 }
 
 async function openReference(page, url, slug) {

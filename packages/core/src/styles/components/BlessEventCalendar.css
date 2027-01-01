@@ -1,8 +1,10 @@
 .bless-evcal {
+  container-type: inline-size;
   font-family: var(--bless-font-sans);
   color: var(--bless-color-text);
 }
 .bless-evcal__head {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: var(--bless-space-2);
@@ -74,9 +76,8 @@
   font: inherit;
   font-size: var(--bless-text-xs);
   text-align: start;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-block-size: var(--bless-target-min);
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 .bless-evcal__event {
@@ -104,11 +105,27 @@
   outline: 2px solid var(--bless-color-accent);
   outline-offset: 1px;
 }
-@media (max-width: 640px) {
-  .bless-evcal__day {
-    block-size: 4.5rem;
+/* Group events by date when seven titles cannot fit. Keep empty months visible. */
+@container (max-width: 36rem) {
+  .bless-evcal__title {
+    flex-basis: 100%;
   }
-  .bless-evcal__time {
-    display: none;
+  .bless-evcal__grid:has(ul) {
+    & thead,
+    & td:not(:has(ul)),
+    & .bless-evcal__num {
+      display: none;
+    }
+    & tbody,
+    & tr,
+    & td {
+      display: block;
+      block-size: auto;
+    }
+    & td > .bless-sr {
+      position: static;
+      clip-path: none;
+      white-space: normal;
+    }
   }
 }

@@ -172,3 +172,11 @@ The packed consumer changed from 407,722 to 408,148 gzip bytes of JavaScript and
 ### What remains to check?
 
 The reading and reference group accounts for 19 entries. That brings the total reviewed to 53 of 157. The other 104 span six groups in the [inventory](#which-targets-needed-another-check-after-m61). The next group covers locating a point, interval or cell. Verify that keyboard movement and scrolling preserve the selected value.
+
+## M67 · Find the day before choosing it
+
+**Manuscript leads for EventCalendar.** At 320 CSS px several event titles showed only an initial. Below a container width of 36 rem the same buttons now form a dated agenda. A month with no events keeps its grid. Threshold gives each event and disclosure a full row, from 26 × 21 to 236 × 44 px in the English touch example. Exchange keeps the expanded state on the disclosure and reports the chosen event through the same callback.
+
+**Threshold leads for Calendar, PresetRange and RangeCalendar.** Seven equal columns keep the last day and the Clear action in reach. At 320 px the range preview shed 34 px of overflow. Touch rows are 44 px tall. In the narrow examples each day has 33 to 35 px of width, a deliberate compromise to keep the week together. Month navigation and presets meet the full touch target. Manuscript preserves the order of weekdays and the two ends of a range. Exchange keeps the selected day legible on hover and distinguishes keyboard focus on a filled day.
+
+The [browser checks](../e2e/components.mjs) cross a month boundary, reject a disabled date, choose a preset, extend and clear a range, then open a hidden event by keyboard. They passed in both languages in Chromium and Firefox at 320 px.

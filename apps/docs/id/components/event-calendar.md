@@ -17,7 +17,7 @@ Cari acara pada tanggal tertentu.
 
 ## Penggunaan {#usage}
 
-Isi `events` dan buka tanggal yang dimaksud. Gunakan `onselect` untuk menampilkan rincian acara pilihan.
+Isi `events` dan buka tanggal yang dimaksud. Di ruang sempit, kalender menampilkan agenda dengan jam dan judul acara di bawah setiap tanggal. Gunakan `onselect` untuk menampilkan rincian acara pilihan.
 
 ```ts
 import { BlessEventCalendar, type BlessCalendarEvent } from "blessing-ui";

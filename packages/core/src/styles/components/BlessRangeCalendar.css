@@ -2,8 +2,8 @@
   position: relative;
   display: grid;
   gap: var(--bless-space-2);
-  width: max-content;
-  max-width: 100%;
+  --_day: max(40px, var(--bless-target-min));
+  width: min(100%, 7 * var(--_day) + 12px);
   font-family: var(--bless-font-sans);
   font-size: var(--bless-text-sm);
   color: var(--bless-color-text);
@@ -25,7 +25,7 @@
 }
 .bless-rangecal__row {
   display: grid;
-  grid-template-columns: repeat(7, 40px);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 2px;
 }
 .bless-rangecal__head {
@@ -35,7 +35,7 @@
   text-align: center;
 }
 .bless-rangecal__day {
-  height: 40px;
+  height: var(--_day);
   padding: 0;
   background: var(--bless-color-bg);
   border: var(--bless-border-width) solid var(--bless-color-border);

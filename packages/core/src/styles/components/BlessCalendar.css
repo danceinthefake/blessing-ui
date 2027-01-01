@@ -1,13 +1,15 @@
 .bless-calendar {
   display: inline-block;
+  --_day: max(36px, var(--bless-target-min));
+  width: calc(7 * var(--_day));
+  max-width: 100%;
   font-family: var(--bless-font-sans);
   color: var(--bless-color-text);
   user-select: none;
 }
 /* holds the grid's size until the month is known on the client: day-name row + six weeks */
 .bless-calendar__grid--pending {
-  min-block-size: calc(6 * 36px + 32px);
-  min-inline-size: calc(7 * 36px);
+  min-block-size: calc(6 * var(--_day) + 32px);
 }
 .bless-calendar__head {
   display: flex;
@@ -23,8 +25,8 @@
 .bless-calendar__nav {
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: var(--bless-target-min);
+  height: var(--bless-target-min);
   padding: 0;
   border: 0;
   border-radius: var(--bless-radius-pill);
@@ -46,7 +48,7 @@
 }
 .bless-calendar__row {
   display: grid;
-  grid-template-columns: repeat(7, 36px);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 .bless-calendar__dow {
   padding: var(--bless-space-1) 0;
@@ -60,7 +62,8 @@
 .bless-calendar__day {
   border-radius: var(--bless-radius);
   position: relative;
-  height: 36px;
+  height: var(--_day);
+  padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
@@ -73,7 +76,7 @@
     color var(--bless-duration-fast),
     var(--bless-lean-transition);
 }
-.bless-calendar__day:hover:not([aria-disabled]) {
+.bless-calendar__day:hover:not([aria-disabled], [aria-selected]) {
   background: var(--bless-color-surface);
 }
 .bless-calendar__day:focus-visible {
@@ -105,23 +108,17 @@
 .bless-calendar__day--selected {
   background: var(--bless-color-accent);
   color: var(--bless-color-on-accent);
-  opacity: 1;
 }
-.bless-calendar__day--selected::after {
-  background: var(--bless-color-on-accent);
+.bless-calendar__day--selected:focus-visible {
+  outline-color: var(--bless-color-on-accent);
 }
-.bless-calendar__day--start {
-  clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%);
-}
-.bless-calendar__day--end {
-  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-}
-/* the ends mirror with the reading direction, like the lean */
-[dir="rtl"] .bless-calendar__day--start {
-  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-}
+.bless-calendar__day--start,
 [dir="rtl"] .bless-calendar__day--end {
   clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%);
+}
+.bless-calendar__day--end,
+[dir="rtl"] .bless-calendar__day--start {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
 }
 /* can't pick: struck, at reading weight — distinct from the light "outside this month" days.
    aria-disabled, not disabled: a disabled button can't take focus, and the roving tab stop or an
