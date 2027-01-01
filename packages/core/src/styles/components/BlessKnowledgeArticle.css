@@ -26,6 +26,7 @@
   letter-spacing: -0.015em;
 }
 .bless-kb .bless-kb__heading {
+  scroll-margin-block-start: var(--bless-space-6);
   font-size: var(--bless-text-lg);
 }
 .bless-kb__meta {
@@ -45,7 +46,6 @@
 .bless-kb__section {
   display: grid;
   gap: var(--bless-space-2);
-  scroll-margin-block-start: var(--bless-space-6);
 }
 .bless-kb__para {
   line-height: 1.65;
@@ -67,7 +67,7 @@
 }
 .bless-kb__ask button {
   min-inline-size: 4rem;
-  min-block-size: 2.25rem;
+  min-block-size: max(2.25rem, var(--bless-target-min));
   padding: 0 var(--bless-space-4);
   border-radius: var(--bless-radius-pill);
   border: var(--bless-border-width) solid var(--bless-color-border);
@@ -84,7 +84,6 @@
   border-color: var(--bless-color-text);
   background: var(--bless-color-hover);
 }
-.bless-kb a:focus-visible,
 .bless-kb__ask button:focus-visible {
   outline: 2px solid var(--bless-color-accent);
   outline-offset: 2px;
@@ -101,7 +100,6 @@
   list-style: none;
 }
 .bless-kb__related a {
-  color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

@@ -47,10 +47,6 @@
 a.bless-forum__title:hover {
   text-decoration: underline;
 }
-a.bless-forum__title:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
-}
 .bless-forum__meta {
   font-size: var(--bless-text-xs);
   color: var(--bless-color-text);

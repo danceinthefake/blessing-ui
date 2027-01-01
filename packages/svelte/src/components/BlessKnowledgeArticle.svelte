@@ -29,10 +29,12 @@
 </script>
 
 <script lang="ts">
+  import { tick } from "svelte";
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessToc from "./BlessToc.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessKnowledgeArticle.css";
 
   let {
@@ -78,9 +80,13 @@
 
   let answered = $state(false);
 
-  function vote(yes: boolean) {
+  let receipt: HTMLSpanElement | undefined = $state();
+
+  async function vote(yes: boolean) {
     answered = true;
     onhelpful?.(yes);
+    await tick();
+    receipt?.focus();
   }
 </script>
 
@@ -99,7 +105,7 @@
   {/if}
   {#each sections as s, i (i)}
     <section class="bless-kb__section" aria-labelledby={toc[i]!.id}>
-      <h3 id={toc[i]!.id} class="bless-kb__heading">{s.title}</h3>
+      <h3 id={toc[i]!.id} class="bless-kb__heading" tabindex="-1">{s.title}</h3>
       {#each paras(s.body) as p, j (j)}
         <div class="bless-kb__para">{p}</div>
       {/each}
@@ -112,7 +118,7 @@
         <button type="button" onclick={() => vote(true)}>{text.yes}</button>
         <button type="button" onclick={() => vote(false)}>{text.no}</button>
       {:else}
-        <span role="status">✓ {text.thanks}</span>
+        <span bind:this={receipt} tabindex="-1" role="status">✓ {text.thanks}</span>
       {/if}
     </div>
     {#if related?.length}
@@ -120,7 +126,7 @@
         <div class="bless-kb__label" aria-hidden="true">{text.related}</div>
         <ul role="list">
           {#each related as r (r.href)}
-            <li><a href={r.href}>{r.title}</a></li>
+            <li><a class="bless-reference" href={r.href}>{r.title}</a></li>
           {/each}
         </ul>
       </nav>

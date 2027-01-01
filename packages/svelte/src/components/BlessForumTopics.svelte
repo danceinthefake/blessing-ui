@@ -39,6 +39,7 @@
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessForumTopics.css";
 
   let {
@@ -90,7 +91,11 @@
 >
   <ul class="bless-stagger bless-forum__list">
     {#each ordered as t (t.id)}
-      <li class={["bless-forum__topic", t.pinned ? "is-pinned" : ""].filter(Boolean).join(" ")}>
+      <li
+        class={["bless-forum__topic", t.href && "bless-destination", t.pinned ? "is-pinned" : ""]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <BlessAvatar name={t.author} alt="" size="sm" />
         <div class="bless-forum__main">
           {#if flags(t).length}

@@ -134,3 +134,41 @@ The UX scan flagged borders inside the preview. The cart quantity and selected v
 ### What remains to check?
 
 M61 through M63 covered 34 of the 157 original target warnings. The [table above](#which-targets-needed-another-check-after-m61) lists the seven remaining groups alongside the two completed in M62 and M63. Of the 123 entries left to investigate, 19 concern reading and following a reference. Check the full clickable area of each link and where focus returns after a footnote.
+
+## M64 · Return to the sentence
+
+**Manuscript leads for Link, FootnoteRef and the citation marks in Sources.** A reference inside a sentence needs to stay with the words it explains. Threshold keeps the underline or raised number recognizable. Exchange takes the reader to the corresponding note or source. A note receives focus without adding a tab stop. Tab reaches its return arrow and Enter takes focus back to the original number.
+
+**Threshold leads for standalone destinations.** Footnotes reserves a column for the return arrow. The whole source row leads to its single destination. ArticleHeader gives the topic and byline separate links. Manuscript keeps titles, body text and attribution distinct. Exchange moves focus to the requested KnowledgeArticle heading and to the acknowledgement when the reader votes. Tab then reaches the related articles.
+
+I compared seven standalone targets in Chromium at M63 and M64, in English and Bahasa Indonesia across all four Expressions with motion reduced. At 320 px with touch, 56 of 56 fell below the project minimum before the change and none after. At 1366 px with a mouse the count fell from 48 to zero. The narrow English return arrow grew from 11 × 16 to 44 × 44 CSS px. The center and four edge points reached the intended destination in all 112 updated samples. Chromium and Firefox completed the keyboard round trip in both languages.
+
+## M65 · Find the next entry
+
+**Threshold leads for AzIndex.** The docs preview scrolled separately, so the fixed header offset put the letter bar over the first names. The preview now lets the bar stick to the page. A short viewport bounds its height. Manuscript keeps the letters in order, including those with no entries. Exchange uses the measured bar height when a reader jumps to a group. Focus follows the jump, then Tab reaches the first link.
+
+**Manuscript leads for ActivityFeed and SearchResult.** The feed keeps the destination underlined within the event. The result gives its title a full line to act on and leaves the excerpt selectable. Threshold separates each link from its context. Exchange preserves the link destination and the highlighted query.
+
+**Threshold leads for ApplicationStatus, ForumTopics and TrendList.** The next action gets its own target and each linked topic has one destination across the row. Manuscript keeps the metadata subordinate. Exchange leaves unlinked rows inert. **Exchange leads for ChapterList and TagCloud** because the current chapter or the picked tag must match the choice. Threshold keeps the shortest chapter and smallest tag reachable. Manuscript preserves the chapter order and relative tag weights.
+
+Across the same languages and Expressions, eight targets per combination gave 64 samples per viewport. The count below the minimum fell from 49 to zero on touch and from 48 to zero with a mouse. Before the change the letter bar intercepted a hit on the first name in all 16 combinations. All 128 updated samples passed the five-point check. Chromium and Firefox also verified the group jump, keyboard selection and chapter change in both languages.
+
+## M66 · Open the card or act here?
+
+**Threshold leads for GroupCard, ProductCard and ProfileCard.** Following a name and acting on a card have different consequences. The name gets a link of its own. The group and profile actions can move to a new line. Manuscript keeps the description, price and availability with their subject. Exchange lets a reader join or request access, add an available product or follow a profile without opening the link.
+
+**Exchange leads for Paywall and NewsletterSignup.** Choosing another plan keeps both rows in place. A rejected signup returns focus to the address. A successful one moves focus to the confirmation. If the reader has already moved on, the response leaves focus there. Threshold makes the whole plan label selectable and gives sign-in its own target. Manuscript allows the price to wrap before the plan name and moves the signup button below the field when space runs out.
+
+### What changed in the browser?
+
+Eleven targets per language and Expression gave 88 samples per viewport. At 320 px with touch, 32 fell below the minimum before the change. At 1366 px with a mouse, 28 did. All 176 cleared it afterwards. The group and newsletter examples now fit at 320 px across both languages and all four Expressions.
+
+Across M64 through M66, all 416 updated samples passed the five-point hit check. The English examples also fit at 375, 768, 1024 and 1366 px. The [browser checks](../e2e/components.mjs) exercised the flows in Chromium and Firefox in both languages. The [accessibility scan](../e2e/axe.mjs) reported no serious or critical violations on 38 pages in two themes. Across six palettes, three moods and four Expressions, sampled text measured at least 5.81∶1 against its surface and sampled focus indicators at least 3.71∶1.
+
+The UX scan flagged the space between group and product cards. Their borders separate neighboring cards. Footnotes keeps the return target separate so readers can select the note. The scan recorded movement during page load, including the KnowledgeArticle page sidebar. Repeating hover twice after fonts loaded produced no layout shifts on ChapterList, ProductCard, GroupCard, TrendList or KnowledgeArticle at either width.
+
+The packed consumer changed from 407,722 to 408,148 gzip bytes of JavaScript and from 89,929 to 89,916 of CSS. That leaves 84 bytes under the CSS budget. The single Button stayed at 1,672 and 4,427 bytes respectively. This review used automation and selected screenshots. No participant, physical touch or screen reader sessions were run.
+
+### What remains to check?
+
+The reading and reference group accounts for 19 entries. That brings the total reviewed to 53 of 157. The other 104 span six groups in the [inventory](#which-targets-needed-another-check-after-m61). The next group covers locating a point, interval or cell. Verify that keyboard movement and scrolling preserve the selected value.

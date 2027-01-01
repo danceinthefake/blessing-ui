@@ -46,10 +46,18 @@ function writeStableStyle() {
   }
   const tokens = readFileSync(resolve(kit, "../../packages/core/tokens.css"), "utf8");
   const search = readFileSync(join(kit, "search.css"), "utf8");
-  // Keep native palette markers and the spacing that separates cart items.
+  // Keep native palette markers and the spacing inside cart items and source links.
   const reset = ":is(p,ul,ol,li,details,summary):not(";
-  const page = shell.slice(fonts).replace(reset, reset + ".bless-palette summary,.bless-cart__line,");
-  writeFileSync(join(assets, "docs.css"), [tokens, page, search].join("\n"));
+  const page = shell
+    .slice(fonts)
+    .replace(reset, reset + ".bless-palette summary,.bless-cart__line,.bless-sources__item,")
+    .replace(
+      "a:not(.bless-markdown *,.bless-button)",
+      "a:not(.bless-markdown *,.bless-button,.bless-inline-link,.bless-reference,.bless-destination *)",
+    );
+  // Let the A–Z bar stick to the viewport. A scrolling preview hides the first names.
+  const index = ".demo:has(.bless-az),.demo__preview:has(.bless-az){overflow:clip}";
+  writeFileSync(join(assets, "docs.css"), [tokens, page, index, search].join("\n"));
   for (const name of readdirSync(from)) {
     if (!name.endsWith(".woff2")) continue;
     cpSync(join(from, name), join(assets, name));

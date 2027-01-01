@@ -27,6 +27,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessSources.css";
 
   let {
@@ -69,7 +70,7 @@
   <p id={`${base}-title`} class="bless-sources__title">{text.title}</p>
   <ol class="bless-stagger bless-sources__list">
     {#each sources as s, i (s.url + i)}
-      <li id={`${base}-${i + 1}`} class="bless-sources__item">
+      <li id={`${base}-${i + 1}`} class="bless-destination bless-sources__item" tabindex="-1">
         <span class="bless-sources__num" aria-hidden="true">{i + 1}</span>
         <div class="bless-sources__main">
           <a class="bless-sources__link" href={s.url}>{s.title}</a>

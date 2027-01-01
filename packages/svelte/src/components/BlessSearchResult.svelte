@@ -19,6 +19,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import BlessHighlight from "./BlessHighlight.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessSearchResult.css";
 
   let {
@@ -61,7 +62,7 @@
     <span class="bless-result__url">{crumbs}</span>
   </div>
   <h3 class="bless-result__title">
-    <a {href}><BlessHighlight text={title} {query} /></a>
+    <a class="bless-reference" {href}><BlessHighlight text={title} {query} /></a>
   </h3>
   {#if snippet || date}
     <div class="bless-result__snippet">

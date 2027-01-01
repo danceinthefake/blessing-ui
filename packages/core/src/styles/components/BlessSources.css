@@ -13,7 +13,7 @@
 }
 .bless-sources__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   gap: var(--bless-space-2);
   margin: 0;
   padding: 0;
@@ -58,10 +58,6 @@
 }
 .bless-sources__link:hover {
   text-decoration: underline;
-}
-.bless-sources__link:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
 }
 .bless-sources__site {
   font-size: var(--bless-text-xs);

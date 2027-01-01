@@ -50,7 +50,3 @@
 a.bless-trends__topic:hover {
   text-decoration: underline;
 }
-a.bless-trends__topic:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
-}

@@ -9,6 +9,7 @@
   list-style: none;
 }
 .bless-chapters__item {
+  min-block-size: var(--bless-target-min);
   position: relative;
   display: grid;
   grid-template-columns: 1.6rem 1fr auto;

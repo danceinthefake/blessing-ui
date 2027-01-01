@@ -43,6 +43,7 @@
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessApplicationStatus.css";
 
   const MARK: Record<BlessApplicationState, string> = {
@@ -113,7 +114,7 @@
     <div class="bless-appstatus__action">
       <div>{action}</div>
       {#if actionHref}
-        <a href={actionHref}>{actionLabel ?? action}</a>
+        <a class="bless-reference" href={actionHref}>{actionLabel ?? action}</a>
       {/if}
     </div>
   {/if}

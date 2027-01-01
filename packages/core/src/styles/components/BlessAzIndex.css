@@ -10,7 +10,9 @@
   /* a page with a fixed header sets --bless-az-top to its height */
   inset-block-start: var(--bless-az-top, 0);
   z-index: 1;
-  padding-block: var(--bless-space-2);
+  max-block-size: 35dvh;
+  overflow: auto;
+  padding: var(--bless-space-1);
   background: var(--bless-color-bg);
 }
 .bless-az__bar ul {
@@ -24,8 +26,8 @@
 .bless-az__bar :is(a, span) {
   display: grid;
   place-items: center;
-  inline-size: 2rem;
-  block-size: 2rem;
+  min-inline-size: var(--bless-target-min);
+  min-block-size: var(--bless-target-min);
   font-weight: var(--bless-font-weight-bold);
 }
 .bless-az__bar a {
@@ -52,7 +54,10 @@
   gap: var(--bless-space-3);
   padding-block-start: var(--bless-space-3);
   border-block-start: 2px solid var(--bless-color-text);
-  scroll-margin-block-start: calc(var(--bless-az-top, 0px) + 3.5rem);
+}
+.bless-az__group,
+.bless-az__list a {
+  scroll-margin-block-start: calc(var(--bless-az-top, 0px) + var(--_bar) + var(--bless-space-1));
 }
 /* two classes, so the heading styles of a host page do not win */
 .bless-az .bless-az__letter {
@@ -74,7 +79,6 @@
   break-inside: avoid;
 }
 .bless-az__list a {
-  color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

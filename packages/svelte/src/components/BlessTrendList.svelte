@@ -29,6 +29,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessTrendList.css";
 
   let {
@@ -65,7 +66,7 @@
   <h3 class="bless-trends__title">{text.title}</h3>
   <ol class="bless-stagger bless-trends__list" role="list">
     {#each trends as t, i (t.id)}
-      <li class="bless-trends__item">
+      <li class="bless-trends__item" class:bless-destination={t.href}>
         <span class="bless-trends__rank" aria-hidden="true">{i + 1}</span>
         <span class="bless-trends__body">
           {#if t.category}

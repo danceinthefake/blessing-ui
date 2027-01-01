@@ -43,17 +43,6 @@
   font-weight: var(--bless-font-weight-bold);
   line-height: var(--bless-leading-tight);
 }
-.bless-product__name a {
-  color: inherit;
-  text-decoration: none;
-}
-.bless-product__name a:hover {
-  text-decoration: underline;
-}
-.bless-product__name a:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
-}
 .bless-product__rating {
   margin: 0;
   font-size: var(--bless-text-xs);

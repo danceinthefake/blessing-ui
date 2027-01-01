@@ -33,6 +33,7 @@
   import BlessButton from "./BlessButton.svelte";
   import BlessPrice from "./BlessPrice.svelte";
   import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessProductCard.css";
 
   let {
@@ -87,7 +88,7 @@
   </div>
   <div class="bless-product__body">
     <h3 class="bless-product__name">
-      {#if href}<a {href}>{name}</a>{:else}{name}{/if}
+      {#if href}<a class="bless-reference bless-card-link" {href}>{name}</a>{:else}{name}{/if}
     </h3>
     {#if rating !== undefined}
       <p class="bless-product__rating">

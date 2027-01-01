@@ -15,6 +15,7 @@
   padding: 0 var(--bless-space-4) var(--bless-space-4);
 }
 .bless-profile__top {
+  flex-wrap: wrap;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -25,7 +26,10 @@
   box-shadow: 0 0 0 3px var(--bless-color-bg);
 }
 .bless-profile__actions {
+  margin-inline-start: auto;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
   gap: var(--bless-space-2);
 }
 .bless-profile__name {
@@ -33,17 +37,6 @@
   font-size: var(--bless-text-lg);
   font-weight: var(--bless-font-weight-bold);
   line-height: 1.3;
-}
-.bless-profile__name a {
-  color: inherit;
-  text-decoration: none;
-}
-.bless-profile__name a:hover {
-  text-decoration: underline;
-}
-.bless-profile__name a:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
 }
 .bless-profile__handle {
   margin: 0;

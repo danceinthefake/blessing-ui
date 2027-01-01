@@ -11,15 +11,6 @@
   letter-spacing: var(--bless-tracking-wide);
   text-transform: var(--bless-label-case);
 }
-.bless-article__topic a,
-.bless-article__author a {
-  color: inherit;
-}
-.bless-article__topic a:focus-visible,
-.bless-article__author a:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
-}
 /* two classes, so the heading styles of a host page do not win */
 .bless-article .bless-article__title {
   margin: 0;
