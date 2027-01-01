@@ -37,6 +37,7 @@ export async function checkComponents(browser, base) {
       await checkOpenControls(page, url);
       await checkChoices(page, url);
       await checkReferences(page, url);
+      await checkCollections(page, url);
     } finally {
       await page.close();
     }
@@ -299,6 +300,59 @@ async function checkReferences(page, url) {
   const related = preview.locator(".bless-kb__related a").first();
   await expect(related).toBeFocused();
   await checkTarget(related);
+}
+
+async function checkCollections(page, url) {
+  const preview = await openReference(page, url, "activity-feed");
+  const entry = preview.locator("a.bless-activity__target").first();
+  await expect(entry).toHaveCSS("text-decoration-line", "underline");
+  await entry.focus();
+  await page.keyboard.press("Tab");
+  await expect(preview.locator("a.bless-activity__target").nth(1)).toBeFocused();
+
+  await openReference(page, url, "application-status");
+  await checkTarget(preview.locator(".bless-appstatus__action a"));
+
+  await openReference(page, url, "az-index");
+  const index = preview.locator(".bless-az__bar");
+  const letter = index.locator("a").last();
+  await checkTarget(letter);
+  await letter.press("Enter");
+  const group = preview.locator(".bless-az__group:target");
+  await expect(group).toBeFocused();
+  await expect.poll(() => group.evaluate((el) => {
+    const bar = el.parentElement.querySelector(".bless-az__bar");
+    return el.getBoundingClientRect().top >= bar.getBoundingClientRect().bottom;
+  })).toBe(true);
+  await page.keyboard.press("Tab");
+  const first = group.locator("a").first();
+  await expect(first).toBeFocused();
+  await checkTarget(first);
+  await expect(first).toBeInViewport({ ratio: 1 });
+
+  await openReference(page, url, "chapter-list");
+  const chapters = preview.locator(".bless-chapters__item");
+  await checkTarget(chapters.first());
+  await chapters.first().tap();
+  await expect(chapters.first()).toHaveAttribute("aria-current", "true");
+  await chapters.last().press("Enter");
+  await expect(chapters.last()).toHaveAttribute("aria-current", "true");
+  await expect(preview.locator(".bless-chapters__item[aria-current=true]")).toHaveCount(1);
+
+  for (const slug of ["forum-topics", "trend-list"]) {
+    await openReference(page, url, slug);
+    await checkDestination(preview.locator("li:has(a)").first());
+  }
+
+  await openReference(page, url, "search-result");
+  await checkTarget(preview.locator(".bless-result__title a").first());
+
+  await openReference(page, url, "tag-cloud");
+  const tags = preview.locator(".bless-cloud__tag");
+  for (const tag of await tags.all()) await checkTarget(tag);
+  const tag = tags.filter({ hasText: /^rtl$/ });
+  await tag.press("Enter");
+  await expect(preview.locator("small")).toContainText("rtl");
 }
 
 async function openReference(page, url, slug) {

@@ -142,3 +142,13 @@ M61 through M63 covered 34 of the 157 original target warnings. The [table above
 **Threshold leads for standalone destinations.** Footnotes reserves a column for the return arrow. The whole source row leads to its single destination. ArticleHeader gives the topic and byline separate links. Manuscript keeps titles, body text and attribution distinct. Exchange moves focus to the requested KnowledgeArticle heading and to the acknowledgement when the reader votes. Tab then reaches the related articles.
 
 I compared seven standalone targets in Chromium at M63 and M64, in English and Bahasa Indonesia across all four Expressions with motion reduced. At 320 px with touch, 56 of 56 fell below the project minimum before the change and none after. At 1366 px with a mouse the count fell from 48 to zero. The narrow English return arrow grew from 11 × 16 to 44 × 44 CSS px. The center and four edge points reached the intended destination in all 112 updated samples. Chromium and Firefox completed the keyboard round trip in both languages.
+
+## M65 · Find the next entry
+
+**Threshold leads for AzIndex.** The docs preview scrolled separately, so the fixed header offset put the letter bar over the first names. The preview now lets the bar stick to the page. A short viewport bounds its height. Manuscript keeps the letters in order, including those with no entries. Exchange uses the measured bar height when a reader jumps to a group. Focus follows the jump, then Tab reaches the first link.
+
+**Manuscript leads for ActivityFeed and SearchResult.** The feed keeps the destination underlined within the event. The result gives its title a full line to act on and leaves the excerpt selectable. Threshold separates each link from its context. Exchange preserves the link destination and the highlighted query.
+
+**Threshold leads for ApplicationStatus, ForumTopics and TrendList.** The next action gets its own target and each linked topic has one destination across the row. Manuscript keeps the metadata subordinate. Exchange leaves unlinked rows inert. **Exchange leads for ChapterList and TagCloud** because the current chapter or the picked tag must match the choice. Threshold keeps the shortest chapter and smallest tag reachable. Manuscript preserves the chapter order and relative tag weights.
+
+Across the same languages and Expressions, eight targets per combination gave 64 samples per viewport. The count below the minimum fell from 49 to zero on touch and from 48 to zero with a mouse. Before the change the letter bar intercepted a hit on the first name in all 16 combinations. All 128 updated samples passed the five-point check. Chromium and Firefox also verified the group jump, keyboard selection and chapter change in both languages.

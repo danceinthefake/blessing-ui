@@ -34,6 +34,7 @@
   import { toDate } from "@blessing-ui/core/helpers/relativeTime";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessRelativeTime from "./BlessRelativeTime.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessActivityFeed.css";
 
   let {
@@ -108,7 +109,7 @@
                 {e.action}
                 {#if e.target}
                   {#if e.href}
-                    <a href={e.href} class="bless-activity__target">{e.target}</a>
+                    <a href={e.href} class="bless-inline-link bless-activity__target">{e.target}</a>
                   {:else}
                     <span class="bless-activity__target">{e.target}</span>
                   {/if}

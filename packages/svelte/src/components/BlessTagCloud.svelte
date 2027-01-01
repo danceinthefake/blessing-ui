@@ -22,6 +22,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLink } from "../runes/useLink.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessTagCloud.css";
 
   let {
@@ -73,7 +74,7 @@
         <svelte:element
           this={tag.is}
           {...tag.attrs}
-          class="bless-cloud__tag"
+          class="bless-reference bless-cloud__tag"
           style={tagStyle(t.weight)}
           onclick={() => onselect?.(t)}
         >
@@ -81,7 +82,7 @@
         </svelte:element>
       {:else}
         {@const Tag = tag.is}
-        <Tag {...tag.attrs} class="bless-cloud__tag" onclick={() => onselect?.(t)}>
+        <Tag {...tag.attrs} class="bless-reference bless-cloud__tag" onclick={() => onselect?.(t)}>
           <span style={tagStyle(t.weight)}>{t.label}</span>
         </Tag>
       {/if}

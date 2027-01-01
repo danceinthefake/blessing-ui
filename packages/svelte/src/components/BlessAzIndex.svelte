@@ -25,6 +25,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessAzIndex.css";
   import "@blessing-ui/core/styles/sr.css";
 
@@ -68,11 +69,12 @@
   });
 
   const has = $derived(new Set(groups.map((g) => g.letter)));
+  let barHeight = $state(0);
   const anchor = (l: string) => `${id}-${l === "#" ? "other" : l}`;
 </script>
 
 <div class={["bless-az", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
-  <nav class="bless-az__bar" aria-label={text.letters}>
+  <nav bind:offsetHeight={barHeight} class="bless-az__bar" aria-label={text.letters}>
     <ul role="list">
       {#each bar as l (l)}
         <li>
@@ -89,6 +91,8 @@
     <section
       id={anchor(g.letter)}
       class="bless-az__group"
+      style:--_bar={`${barHeight}px`}
+      tabindex="-1"
       aria-labelledby={`${anchor(g.letter)}-h`}
     >
       <h3 id={`${anchor(g.letter)}-h`} class="bless-az__letter">
@@ -103,7 +107,7 @@
         {#each g.list as it, idx (`${it.label}-${idx}`)}
           <li>
             {#if it.href}
-              <a href={it.href}>{it.label}</a>
+              <a class="bless-reference" href={it.href}>{it.label}</a>
             {:else}
               <span>{it.label}</span>
             {/if}
