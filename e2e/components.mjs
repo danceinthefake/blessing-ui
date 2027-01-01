@@ -36,6 +36,7 @@ export async function checkComponents(browser, base) {
       await checkTouchTargets(page, url);
       await checkOpenControls(page, url);
       await checkChoices(page, url);
+      await checkReferences(page, url);
     } finally {
       await page.close();
     }
@@ -250,6 +251,77 @@ async function checkChoices(page, url) {
   await expect(theme).toHaveAttribute("aria-pressed", String(dark));
   await modes.nth(previous).press("Space");
   await expect(modes.nth(previous)).toHaveAttribute("aria-pressed", "true");
+}
+
+async function checkReferences(page, url) {
+  const preview = page.locator(".demo__preview").first();
+  await openReference(page, url, "link");
+  const link = preview.locator(".bless-link").first();
+  await expect(link).toHaveCSS("text-decoration-line", "underline");
+  await link.focus();
+  await page.keyboard.press("Tab");
+  await expect(preview.locator(".bless-link").nth(1)).toBeFocused();
+
+  await openReference(page, url, "footnotes");
+  const mark = preview.locator(".bless-fnref a").nth(1);
+  const note = preview.locator(".bless-footnotes__note").nth(1);
+  const back = note.locator("a");
+  await checkTarget(back);
+  await mark.press("Enter");
+  await expect(note).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(back).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(mark).toBeFocused();
+
+  await openReference(page, url, "sources");
+  const source = preview.locator(".bless-sources__item").first();
+  await checkDestination(source);
+  await preview.locator(".bless-source-mark").first().press("Enter");
+  await expect(source).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(source.locator("a")).toBeFocused();
+
+  await openReference(page, url, "article-header");
+  await checkTarget(preview.locator(".bless-article__topic a"));
+  await checkTarget(preview.locator(".bless-article__author a"));
+
+  await openReference(page, url, "knowledge-article");
+  const jump = preview.locator(".bless-toc__link").nth(1);
+  await checkTarget(jump);
+  await jump.press("Enter");
+  await expect(preview.locator(".bless-kb__heading").nth(1)).toBeFocused();
+  const vote = preview.locator(".bless-kb__ask button").last();
+  await checkTarget(vote);
+  await vote.press("Space");
+  await expect(preview.locator(".bless-kb__ask [role=status]")).toBeFocused();
+  await page.keyboard.press("Tab");
+  const related = preview.locator(".bless-kb__related a").first();
+  await expect(related).toBeFocused();
+  await checkTarget(related);
+}
+
+async function openReference(page, url, slug) {
+  await page.goto(url + slug);
+  await ready(page);
+  const preview = page.locator(".demo__preview").first();
+  assert.ok(await preview.evaluate((el) => el.scrollWidth <= el.clientWidth), slug);
+  return preview;
+}
+
+async function checkDestination(row) {
+  await checkTarget(row);
+  const hits = await row.evaluate((el) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    const { left, right, top, bottom } = el.getBoundingClientRect();
+    const x = (left + right) / 2;
+    const y = (top + bottom) / 2;
+    const link = el.querySelector("a");
+    return [[left + 2, y], [right - 2, y], [x, top + 2], [x, bottom - 2], [x, y]].map(
+      ([a, b]) => link.contains(document.elementFromPoint(a, b)),
+    );
+  });
+  assert.ok(hits.every(Boolean), row + " should lead to one destination at every edge");
 }
 
 async function checkTarget(control) {

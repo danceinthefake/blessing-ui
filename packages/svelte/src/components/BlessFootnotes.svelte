@@ -20,6 +20,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessFootnotes.css";
 
   let {
@@ -52,9 +53,9 @@
   <p id={`${id}-title`} class="bless-footnotes__title">{text.title}</p>
   <ol class="bless-footnotes__list">
     {#each notes as note, i (i)}
-      <li id={`${id}-${i + 1}`} class="bless-footnotes__note">
+      <li id={`${id}-${i + 1}`} class="bless-footnotes__note" tabindex="-1">
         <span>{note}</span><a
-          class="bless-footnotes__back"
+          class="bless-reference bless-footnotes__back"
           href={`#${id}-ref-${i + 1}`}
           aria-label={text.back(i + 1)}
         >

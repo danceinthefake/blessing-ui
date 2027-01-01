@@ -6,7 +6,9 @@
   font-family: var(--bless-font-sans);
 }
 .bless-toc__link {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--bless-target-min);
   padding-block: var(--bless-space-1);
   padding-inline: calc(var(--bless-space-3) + var(--_level, 0) * var(--bless-space-3))
     var(--bless-space-3);

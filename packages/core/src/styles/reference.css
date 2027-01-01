@@ -1,0 +1,23 @@
+/* Standalone references can grow without displacing a line of prose. */
+.bless-reference {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--bless-target-min);
+  min-inline-size: var(--bless-target-min);
+  color: inherit;
+}
+/* Only rows with a single destination and no other controls. */
+.bless-destination {
+  position: relative;
+  min-block-size: var(--bless-target-min);
+}
+.bless-destination a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.bless-reference:focus-visible,
+.bless-destination a:focus-visible {
+  outline: 2px solid var(--bless-color-accent);
+  outline-offset: 2px;
+}

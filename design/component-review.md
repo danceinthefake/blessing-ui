@@ -134,3 +134,11 @@ The UX scan flagged borders inside the preview. The cart quantity and selected v
 ### What remains to check?
 
 M61 through M63 covered 34 of the 157 original target warnings. The [table above](#which-targets-needed-another-check-after-m61) lists the seven remaining groups alongside the two completed in M62 and M63. Of the 123 entries left to investigate, 19 concern reading and following a reference. Check the full clickable area of each link and where focus returns after a footnote.
+
+## M64 · Return to the sentence
+
+**Manuscript leads for Link, FootnoteRef and the citation marks in Sources.** A reference inside a sentence needs to stay with the words it explains. Threshold keeps the underline or raised number recognizable. Exchange takes the reader to the corresponding note or source. A note receives focus without adding a tab stop. Tab reaches its return arrow and Enter takes focus back to the original number.
+
+**Threshold leads for standalone destinations.** Footnotes reserves a column for the return arrow. The whole source row leads to its single destination. ArticleHeader gives the topic and byline separate links. Manuscript keeps titles, body text and attribution distinct. Exchange moves focus to the requested KnowledgeArticle heading and to the acknowledgement when the reader votes. Tab then reaches the related articles.
+
+I compared seven standalone targets in Chromium at M63 and M64, in English and Bahasa Indonesia across all four Expressions with motion reduced. At 320 px with touch, 56 of 56 fell below the project minimum before the change and none after. At 1366 px with a mouse the count fell from 48 to zero. The narrow English return arrow grew from 11 × 16 to 44 × 44 CSS px. The center and four edge points reached the intended destination in all 112 updated samples. Chromium and Firefox completed the keyboard round trip in both languages.

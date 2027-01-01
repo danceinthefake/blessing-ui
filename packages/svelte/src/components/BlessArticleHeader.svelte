@@ -34,6 +34,7 @@
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessArticleHeader.css";
 
   let {
@@ -85,7 +86,7 @@
   {#if topic}
     <p class="bless-article__topic">
       {#if topicHref}
-        <a href={topicHref}>{topic}</a>
+        <a class="bless-reference" href={topicHref}>{topic}</a>
       {:else}
         {topic}
       {/if}
@@ -104,7 +105,7 @@
         {#if author}
           <span class="bless-article__author">
             {#if author.href}
-              <a href={author.href}>{text.by(author.name)}</a>
+              <a class="bless-reference" href={author.href}>{text.by(author.name)}</a>
             {:else}
               {text.by(author.name)}
             {/if}
