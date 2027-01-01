@@ -17,6 +17,7 @@
   font-weight: var(--bless-font-weight-bold);
 }
 .bless-stock__filter {
+  min-block-size: var(--bless-target-min);
   display: inline-flex;
   align-items: center;
   gap: var(--bless-space-2);
@@ -27,7 +28,7 @@
 }
 .bless-stock__filter input:focus-visible,
 .bless-stock__scroll:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
 }
 .bless-stock__scroll {

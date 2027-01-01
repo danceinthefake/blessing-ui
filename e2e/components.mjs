@@ -42,8 +42,9 @@ export async function checkComponents(browser, base) {
       await checkDates(page, url);
       await checkGrids(page, url);
       await checkMarks(page, url);
-      await checkPicking(page, url);
       await checkEditing(page, url);
+      await checkPicking(page, url);
+      await checkConfirming(page, url);
     } finally {
       await page.close();
     }
@@ -792,6 +793,87 @@ async function checkPicking(page, url) {
   await lists.getByRole("button").first().press("Enter");
   await expect(boxes.last()).toBeFocused();
   await expect(boxes.last()).toContainText("加藤恵");
+}
+
+async function checkConfirming(page, url) {
+  const grades = await openReference(page, url, "gradebook");
+  const scores = grades.locator("tbody tr").first().locator("input");
+  const score = scores.first();
+  await checkTarget(score);
+  await scores.last().focus();
+  for (let i = (await scores.count()) - 1; i > 0; i--) await page.keyboard.press("Shift+Tab");
+  await expect(score).toBeFocused();
+  const name = await grades.locator("tbody th").first().boundingBox();
+  assert.ok(name.width >= 96, "Leave room to read the student name");
+  assert.ok((await score.boundingBox()).x >= name.x + name.width);
+  const average = grades.locator("tbody .bless-grades__avg").first();
+  const initial = await average.textContent();
+  await score.fill("0");
+  await score.press("Tab");
+  await expect(average).not.toHaveText(initial);
+
+  const repeat = await openReference(page, url, "recurrence-picker");
+  const monday = repeat.locator(".bless-repeat__day").first();
+  await monday.press("Space");
+  await expect(monday).toHaveAttribute("aria-pressed", "false");
+  await expect(repeat.locator("code")).toContainText("BYDAY=TH");
+
+  const quiz = await openReference(page, url, "quiz");
+  for (const answer of [1, 0, 1]) {
+    await quiz.locator(".bless-quiz__choice").nth(answer).tap();
+    await quiz.getByRole("button").press("Enter");
+    await expect(quiz.locator(".bless-quiz__choice.is-right")).toHaveCount(1);
+    await quiz.getByRole("button").press("Enter");
+  }
+  await expect(quiz.locator(".bless-quiz__score")).toBeFocused();
+  await quiz.getByRole("button").press("Enter");
+  await expect(quiz.locator(".bless-quiz__question .bless-quiz__focus")).toBeFocused();
+  await expect(quiz.getByRole("button")).toBeDisabled();
+
+  const times = await openReference(page, url, "slot-picker");
+  const slots = times.getByRole("radio");
+  await slots.first().press("Space");
+  await expect(slots.nth(1)).toBeDisabled();
+  await slots.first().press("ArrowRight");
+  await expect(slots.nth(2)).toBeChecked();
+  await expect(times).toContainText("10:00");
+
+  const stock = await openReference(page, url, "stock-levels");
+  const filter = stock.getByRole("checkbox");
+  const rows = stock.locator("tbody tr");
+  const all = await rows.count();
+  await filter.press("Space");
+  assert.ok((await rows.count()) < all);
+  await filter.press("Space");
+  await expect(rows).toHaveCount(all);
+
+  const rule = await openReference(page, url, "rule-builder");
+  const actions = rule.locator("fieldset").last();
+  const add = actions.locator(".bless-rule__add");
+  await add.press("Enter");
+  const action = actions.locator("select").last();
+  await expect(action).toBeFocused();
+  await action.selectOption("lock");
+  await rule.locator('button[type="submit"]').tap();
+  await expect(rule.locator("pre")).toContainText('"lock"');
+  await actions.locator(".bless-rule__x").last().press("Enter");
+  await expect(add).toBeFocused();
+  await rule.locator('button[type="submit"]').tap();
+  await expect(rule.locator("pre")).not.toContainText('"lock"');
+
+  const request = await openReference(page, url, "return-request");
+  const submit = request.locator('button[type="submit"]');
+  await submit.tap();
+  const reason = request.locator("select.bless-return__input");
+  await expect(reason).toHaveAttribute("aria-invalid", "true");
+  await request.locator(".bless-return__check").nth(1).tap();
+  const quantity = request.locator(".bless-return__qty");
+  await checkTarget(quantity);
+  await quantity.selectOption("2");
+  await reason.selectOption({ index: 1 });
+  await submit.tap();
+  await expect(request.locator("pre")).toContainText('"quantity": 2');
+  assert.ok(await request.evaluate((el) => el.scrollWidth <= el.clientWidth));
 }
 
 async function openReference(page, url, slug) {

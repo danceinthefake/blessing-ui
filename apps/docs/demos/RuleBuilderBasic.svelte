@@ -27,5 +27,5 @@
   {actions}
   onsave={(r) => (saved = r)}
 />{#if saved}
-  <pre style="margin-top: 12px">{saved}</pre>
+  <pre style="white-space: pre-wrap; overflow-wrap: anywhere">{JSON.stringify(saved, null, 2)}</pre>
 {/if}

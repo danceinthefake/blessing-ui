@@ -226,3 +226,25 @@ The 15 entries in this group bring the total reviewed to 68 of 157. The other 89
 **Exchange leads** for Combobox, ContactPicker, TimezonePicker and PickList. A selection should be easy to revise. Removing a Combobox chip returns focus to its input, and moving a list item leaves focus in the receiving list. Threshold gives the remove button, search field and options a larger hit area. Manuscript lets a long selected name wrap and keeps the list height tied to its row count.
 
 **Manuscript leads** for DatePicker, TimePicker and DateTimePicker. Changing the time should leave the chosen date intact. Threshold keeps the small time field, native date input and range trigger reachable. Exchange supports clearing the date and closing the range picker with Escape. The checks exercise the native input value and the custom trigger. They do not operate an OS picker dialog.
+
+### M72 · Can I check the result and try again?
+
+**Manuscript leads** for Gradebook and StockLevels. A score needs a readable student name beside it. Reserving space for the sticky column keeps names together. Scrolling the focused cell into view keeps the first score clear of that column when the reader tabs back from the last one. Threshold gives the score field and stock filter a full touch target. Exchange updates the average or restores the complete stock list.
+
+**Threshold leads** for RecurrencePicker, SlotPicker and Quiz. The complete day, time or answer label accepts the choice. Manuscript preserves the order of the days and questions. Exchange shows the calendar rule, skips unavailable times and returns focus to the question when the reader retries. Firefox dropped focus when the quiz tried to focus the legend itself. The question text inside the legend now receives focus.
+
+**Exchange leads** for RuleBuilder and ReturnRequest. After adding a rule, focus moves to the new choice. After removal, it moves to the next choice or the add button. The examples show the saved rule or submitted items and quantities as formatted JSON. Previously both printed `[object Object]`. Manuscript lets the result wrap within the preview. Threshold keeps the quantity control, reason and row actions reachable.
+
+### What changed across M70 through M72?
+
+The review sampled 53 targets in each language and Expression at 320 px with touch and 1366 px with a mouse. The number below 44 × 44 px fell from 383 to 16 of 424 touch samples. All 16 were the first and last cells of the six-digit code. The number below 32 × 32 px fell from 72 to zero of 424 mouse samples. All 848 updated samples registered at the center and four edges. The eight previous misses were at the left edge of the first Gradebook score.
+
+The English previews also fit at 375, 768, 1024 and 1366 px. The [accessibility scan](../e2e/axe.mjs) found no serious or critical violations across 58 pages in two themes. Across six palettes, three moods and four Expressions, seven sampled fields had text contrast of at least 13.07∶1 and focus outlines of at least 4.54∶1 against their backgrounds. Chromium and Firefox exercised both languages, including desktop date clearing and a simulated paste into the code field.
+
+The UX scan flagged spacing between return items. Each item has its own border, and the price wraps inside that border to leave room for the quantity. The scan also recorded shifts during page load. Replaying hover after the fonts settled on the six flagged examples moved no measured elements. Three state traces differed in coverage, so those comparisons are inconclusive.
+
+The packed consumer changed from 409,131 to 409,268 gzip bytes of JavaScript and from 89,980 to 89,989 of CSS. The single Button stayed at 1,672 and 4,427 bytes respectively. Only 11 bytes remain under the CSS limit. This review used automation and screenshot inspection. No participant, physical touch or screen reader sessions were run.
+
+### What remains to check?
+
+These 29 entries bring the total to 97 of 157. The other 60 span four groups in the [inventory](#which-targets-needed-another-check-after-m61). Next, check the 12 entries in “Select one or several values” from the first visible mark through selection, reversal and the next focus position.

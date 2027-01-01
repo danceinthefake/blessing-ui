@@ -22,7 +22,7 @@
   align-items: flex-start;
 }
 .bless-repeat__field {
-  min-block-size: 2.1rem;
+  min-block-size: max(2.1rem, var(--bless-target-min));
   padding: 0 var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
@@ -30,7 +30,7 @@
   font: inherit;
 }
 .bless-repeat__field:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 1px;
 }
 .bless-repeat__field:disabled {
@@ -45,8 +45,8 @@
   gap: var(--bless-space-1);
 }
 .bless-repeat__day {
-  min-inline-size: 2.6rem;
-  min-block-size: 2.1rem;
+  min-inline-size: max(2.6rem, var(--bless-target-min));
+  min-block-size: max(2.1rem, var(--bless-target-min));
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
   color: inherit;
@@ -62,7 +62,7 @@
   font-weight: var(--bless-font-weight-bold);
 }
 .bless-repeat__day:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
 }
 .bless-repeat__ends {
@@ -70,6 +70,7 @@
   gap: var(--bless-space-2);
 }
 .bless-repeat__choice {
+  min-block-size: var(--bless-target-min);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

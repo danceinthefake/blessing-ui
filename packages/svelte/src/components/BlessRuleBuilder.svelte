@@ -43,6 +43,7 @@
 </script>
 
 <script lang="ts">
+  import { tick } from "svelte";
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -100,12 +101,18 @@
     set({ [key]: value[key].map((x, k) => (k === i ? v : x)) });
   }
 
-  function add(key: "if" | "then") {
+  async function add(key: "if" | "then", button: HTMLButtonElement) {
     set({ [key]: [...value[key], ""] });
+    await tick();
+    button.previousElementSibling?.querySelector("select")?.focus();
   }
 
-  function drop(key: "if" | "then", i: number) {
+  async function drop(key: "if" | "then", i: number, button: HTMLButtonElement) {
+    const group = button.closest("fieldset");
     set({ [key]: value[key].filter((_, k) => k !== i) });
+    await tick();
+    const next = group?.querySelectorAll("select")[i];
+    (next ?? group?.querySelector<HTMLButtonElement>(".bless-rule__add"))?.focus();
   }
 
   const picked = $derived(value.then.filter(Boolean));
@@ -166,13 +173,13 @@
             type="button"
             class="bless-rule__x"
             aria-label={text.remove(name(conditions, id))}
-            onclick={() => drop("if", i)}
+            onclick={(e) => drop("if", i, e.currentTarget)}
           >
             ✕
           </button>
         </div>
       {/each}
-      <button type="button" class="bless-rule__add" onclick={() => add("if")}>
+      <button type="button" class="bless-rule__add" onclick={(e) => add("if", e.currentTarget)}>
         + {text.addIf}
       </button>
     </fieldset>
@@ -197,14 +204,14 @@
             type="button"
             class="bless-rule__x"
             aria-label={text.remove(name(actions, id))}
-            onclick={() => drop("then", i)}
+            onclick={(e) => drop("then", i, e.currentTarget)}
           >
             ✕
           </button>
         {/if}
       </div>
     {/each}
-    <button type="button" class="bless-rule__add" onclick={() => add("then")}>
+    <button type="button" class="bless-rule__add" onclick={(e) => add("then", e.currentTarget)}>
       + {text.addThen}
     </button>
   </fieldset>

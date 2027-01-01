@@ -31,10 +31,8 @@
   font-size: var(--bless-text-md);
   font-weight: var(--bless-font-weight-bold);
 }
-.bless-quiz__focus:focus {
-  outline: none;
-}
 .bless-quiz__choice {
+  min-block-size: var(--bless-target-min);
   display: flex;
   align-items: center;
   gap: var(--bless-space-2);
@@ -45,8 +43,9 @@
 .bless-quiz__choice:has(:checked) {
   border-color: var(--bless-color-text);
 }
+.bless-quiz__focus:focus-visible,
 .bless-quiz__choice:has(:focus-visible) {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
 }
 .bless-quiz__choice input {
