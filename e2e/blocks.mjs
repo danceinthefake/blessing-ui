@@ -254,8 +254,15 @@ await step("changing cities replaces the places and clears the selected pin", as
     (await places.locator("option:checked").innerText()) === "Choose a place",
     "the previous pin stayed selected",
   );
-  await places.selectOption({ label: "Fushimi Inari" });
-  await page.getByRole("button", { name: "Fushimi Inari", pressed: true }).waitFor();
+  expect(
+    (await places.locator("option").filter({ hasText: "Tokyo Big Sight" }).count()) === 0,
+    "the list still offers places from Tokyo",
+  );
+  await page.getByRole("button", { name: "Fushimi Inari", pressed: false }).click();
+  expect(
+    (await places.locator("option:checked").innerText()) === "Fushimi Inari",
+    "choosing a pin on the map did not update the list",
+  );
 });
 
 console.log("Help center");
