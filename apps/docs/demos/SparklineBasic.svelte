@@ -5,11 +5,11 @@
   const form = [1, 1, -1, 1, 0, 1, -1, -1, 1, 1];
 </script>
 
-<table class="bless-table" style="max-width: 520px">
+<table>
   <thead>
     <tr>
       <th>Metric</th>
-      <th>Last 9 days</th>
+      <th>Recent values</th>
       <th>Shape</th>
     </tr>
   </thead>
@@ -27,7 +27,21 @@
     <tr>
       <td>Results</td>
       <td><BlessSparkline data={form} type="winloss" label="Results" color="success" /></td>
-      <td>6 wins, 3 losses</td>
+      <td>6 wins, 3 losses, 1 draw</td>
     </tr>
   </tbody>
 </table>
+
+<style>
+  table {
+    width: 100%;
+    max-width: 520px;
+    border-collapse: collapse;
+    line-height: var(--bless-leading-tight);
+  }
+  th,
+  td {
+    text-align: start;
+    padding-block: var(--bless-space-2);
+  }
+</style>

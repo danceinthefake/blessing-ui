@@ -99,7 +99,6 @@
   onclickcapture={used}
   onkeydown={onKeydown}
   {...rest}
-  {...expressionFrame()}
 >
   {@render children?.()}
   {#if ready && !dismissed}
@@ -117,6 +116,7 @@
     {#if open}
       <span
         id={bubble}
+        {...expressionFrame()}
         class="bless-coachmark__bubble bless-coachmark__bubble--{placement}"
         role="status"
       >

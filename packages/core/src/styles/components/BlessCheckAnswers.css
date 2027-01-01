@@ -101,6 +101,3 @@
   font-weight: var(--bless-font-weight-bold);
   cursor: pointer;
 }
-.bless-answers {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
-}

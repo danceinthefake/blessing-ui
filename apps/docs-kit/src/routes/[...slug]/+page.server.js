@@ -1,5 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
-import { basename, resolve } from "node:path";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import catalog from "../../lib/catalog.json";
 
 const root = resolve(process.cwd(), "generated");
@@ -32,18 +32,7 @@ function islandStyles(html) {
   if (html.includes('class="code-guide component-guide"')) {
     return manifestStyles(html, ["/components.css"]);
   }
-  // Standalone examples also need their imported styles before the first paint.
-  if (/data-island="(?:blocks|demos|id\/examples)\//.test(html)) return manifestStyles(html);
-  const styles = [];
-  const seen = new Set();
-  for (const match of html.matchAll(/data-island="([^"]+)"/g)) {
-    const name = basename(match[1]).replace(/\.svelte$/, "");
-    if (!name || seen.has(name)) continue;
-    seen.add(name);
-    const href = "/islands/assets/" + name + ".css";
-    if (existsSync(resolve(process.cwd(), "static" + href))) styles.push(href);
-  }
-  return styles;
+  return manifestStyles(html);
 }
 
 // A demo can have no stylesheet of its own and still import styled components.

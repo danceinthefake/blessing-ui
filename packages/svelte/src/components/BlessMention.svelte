@@ -19,8 +19,6 @@
 </script>
 
 <script lang="ts">
-  import { useExpressionFrame } from "../runes/useExpression.svelte";
-  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { isComposing } from "@blessing-ui/core/utils/ime";
   import { useFloating } from "../runes/useFloating.svelte";
@@ -39,8 +37,6 @@
     onselect,
     ...rest
   }: BlessMentionProps = $props();
-
-  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
 
   const id = $props.id();
   let root = $state<HTMLElement | undefined>();
@@ -139,6 +135,7 @@
   });
 </script>
 
+<!-- svelte-ignore a11y_no_static_element_interactions (delegate caret events from the textarea without replacing its caller's handlers) -->
 <div
   bind:this={root}
   class={["bless-mention", className].filter(Boolean).join(" ")}
@@ -147,9 +144,10 @@
   onkeyup={(e) => (e.key === "ArrowLeft" || e.key === "ArrowRight" ? check() : undefined)}
   onclick={check}
   onfocusout={close}
-  {...expressionFrame()}
 >
   <BlessTextarea
+    {expression}
+    {expressionMotion}
     bind:value
     role="combobox"
     aria-autocomplete="list"

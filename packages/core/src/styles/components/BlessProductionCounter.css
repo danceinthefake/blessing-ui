@@ -87,6 +87,3 @@
   opacity: 0.4;
   cursor: default;
 }
-.bless-prodcount {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
-}

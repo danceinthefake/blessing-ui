@@ -86,6 +86,3 @@
 .bless-ab__thanks:empty {
   display: none;
 }
-.bless-ab {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
-}

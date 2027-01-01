@@ -205,3 +205,7 @@ The packed Svelte consumer grew from 405,791 to 407,380 gzipped JS bytes and fro
 The final build passed the bilingual docs walkthrough and 51 Chromium interaction flows. The targeted axe run covered 72 pages in light and dark themes and reported zero serious or critical violations.
 
 These are automated checks with selected visual review. Participant sessions, screen reader use and physical touch trials remain open. The 216 review signals still need individual decisions, including which simultaneous cues represent independent actions.
+
+## Finding the decision again
+
+The [M60 and M61 follow-up](component-review.md) revisits the 216 review signals from this snapshot. Use it alongside the inventory to distinguish confirmed changes from cases that still need a task or participant check.
