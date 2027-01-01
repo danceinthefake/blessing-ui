@@ -9,6 +9,7 @@
 
   export interface BlessMapPinsLabels {
     map: string;
+    choose?: string;
     zoomIn: string;
     zoomOut: string;
     keys: string;
@@ -56,6 +57,8 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import BlessSelect from "./BlessSelect.svelte";
+  import { tick } from "svelte";
   import { useWidth } from "../runes/useWidth.svelte";
   import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessMapPins.css";
@@ -91,6 +94,7 @@
   const pack = useLabelPack("BlessMapPins");
   const text = $derived<BlessMapPinsLabels>({
     map: "Map",
+    choose: "Choose a place",
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
     keys: "Use the arrow keys to move the map.",
@@ -147,18 +151,25 @@
 
   function setZoom(next: number) {
     const clamped = Math.min(19, Math.max(1, next));
+    const pin = pins.find((p) => p.id === selected);
+    if (pin) centerOn(pin);
     zoom = clamped;
     onzoomchange?.(clamped);
   }
 
-  function togglePin(id: string) {
-    const next = selected === id ? undefined : id;
+  function centerOn(pin: BlessMapPin) {
+    if (center[0] === pin.lat && center[1] === pin.lng) return;
+    center = [pin.lat, pin.lng];
+    oncenterchange?.(center);
+  }
+
+  function choosePin(next: string | undefined) {
     selected = next;
     onselect?.(next);
   }
 
   function down(e: PointerEvent) {
-    if ((e.target as HTMLElement | null)?.closest("button")) return;
+    if ((e.target as HTMLElement | null)?.closest("button, a")) return;
     drag = { x: e.clientX, y: e.clientY };
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
   }
@@ -214,13 +225,23 @@
         class={["bless-map__pin", selected === p.id ? "is-on" : ""].filter(Boolean).join(" ")}
         style={`transform: translate(${p.x}px, ${p.y}px)`}
         aria-pressed={selected === p.id}
-        onclick={() => togglePin(p.id)}
+        aria-label={p.label}
+        onfocus={async (e) => {
+          const pin = e.currentTarget;
+          if (!pin.matches(":focus-visible")) return;
+          if (p.x >= 16 && p.x <= width.value - 16 && p.y >= 36 && p.y <= height - 48) return;
+          centerOn(p);
+          // Tab may have scrolled the page to the old coordinates.
+          await tick();
+          if (pin.matches(":focus")) pin.scrollIntoView({ block: "center", inline: "nearest" });
+        }}
+        onclick={() => choosePin(selected === p.id ? undefined : p.id)}
       >
         <svg viewBox="0 0 24 32" aria-hidden="true">
           <path d="M12 31C12 31 2 18 2 11a10 10 0 0 1 20 0c0 7-10 20-10 20z" />
           <circle cx="12" cy="11" r="4" />
         </svg>
-        <span class="bless-map__label">{p.label}</span>
+        {#if selected === p.id}<span class="bless-map__label">{p.label}</span>{/if}
       </button>
     {/each}
     <span id={hint} class="bless-sr">{text.keys}</span>
@@ -246,4 +267,20 @@
       {attribution}
     </a>
   </div>
+  {#if pins.length}
+    <BlessSelect
+      size="lg"
+      aria-label={text.choose}
+      options={[
+        { value: -1, label: text.choose ?? text.map },
+        ...pins.map((p, i) => ({ value: i, label: p.label })),
+      ]}
+      value={pins.findIndex((p) => p.id === selected)}
+      onchange={(i) => {
+        const pin = pins[i ?? -1];
+        if (pin) centerOn(pin);
+        choosePin(pin?.id);
+      }}
+    />
+  {/if}
 </div>

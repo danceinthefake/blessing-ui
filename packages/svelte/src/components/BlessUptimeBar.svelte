@@ -76,6 +76,24 @@
   let focused = $state<number | null>(null);
   const current = $derived(Math.min(tab ?? items.length - 1, items.length - 1));
 
+  // Gaps belong to the nearest period. Keep vertical scrolling available on touch.
+  function inspect(e: PointerEvent) {
+    const bar = e.currentTarget as HTMLElement;
+    if (!items.length || (e.type === "pointermove" && !bar.hasPointerCapture(e.pointerId))) return;
+    if (e.type === "pointerdown") {
+      if (!e.isPrimary || e.button !== 0) return;
+      e.preventDefault();
+      bar.setPointerCapture(e.pointerId);
+    }
+    const rect = bar.getBoundingClientRect();
+    const x =
+      getComputedStyle(bar).direction === "rtl" ? rect.right - e.clientX : e.clientX - rect.left;
+    const index = Math.floor((x / rect.width) * items.length);
+    (bar.children[Math.max(0, Math.min(items.length - 1, index))] as HTMLElement)?.focus({
+      preventScroll: true,
+    });
+  }
+
   function onKey(e: KeyboardEvent) {
     const last = items.length - 1;
     const map: Record<string, number> = {
@@ -98,6 +116,8 @@
   role="group"
   aria-label={summary}
   onkeydown={onKey}
+  onpointerdown={inspect}
+  onpointermove={inspect}
   {...rest}
   {...expressionFrame()}
 >

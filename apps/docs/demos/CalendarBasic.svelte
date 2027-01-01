@@ -11,7 +11,9 @@
   </div>
   <div style="min-width: 0">
     <BlessText as="p" size="xs" muted>range · en-US · Sunday start</BlessText>
-    <BlessCalendar bind:value={stay} range locale="en-US" weekStart={0} month="2019-09" /><small>{JSON.stringify(stay, null, 2)}</small>
+    <BlessCalendar bind:value={stay} range locale="en-US" weekStart={0} month="2019-09" /><small>
+      {JSON.stringify(stay, null, 2)}
+    </small>
   </div>
   <div style="min-width: 0">
     <BlessText as="p" size="xs" muted>weekends disabled</BlessText>

@@ -8,6 +8,8 @@ title: Map with pins
 
 Shows places on a map, such as stores, events, or deliveries. It draws standard web map tiles itself, so the library adds no map package.
 
+If pins overlap or a place is outside the view, choose its name below the map. The map centers on that pin and keeps it centered as you zoom.
+
 <Demo title="Basic">
   <MapPinsBasic />
   <template #code>

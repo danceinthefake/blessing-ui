@@ -188,3 +188,25 @@ The [browser checks](../e2e/components.mjs) cross a month boundary, reject a dis
 **Exchange leads for Gantt and Scheduler.** Following a task or moving an event should keep it in view. The sticky Gantt labels now activate their bars. The default row height changes from 36 to 44 px. Scheduler gives each event a Tab stop because arrows already edit time and day. The title field opens with Enter. Threshold gives short tasks a full label as an alternative. Manuscript preserves the scale of task duration and overlapping appointments, so short bars and resize grips can still be smaller than the touch target.
 
 In both languages, Chromium and Firefox exercised the far ends of the grids, a tap near the edge of a habit label, a booking choice, a committed spreadsheet edit and the last Gantt task. Moving the second appointment into another day retained its focus and selection. The editor then received focus.
+
+## M69 · Reach a mark without losing its position
+
+**Manuscript leads for Hotspots, Annotator and MapPins.** A mark belongs to a specific part of the image or map. Enlarging the drawing can hide what the reader needs to see. Threshold extends a transparent edge around the hotspot and makes annotation names and map controls easier to reach. Exchange keeps the annotation name in sync with its mark. A list below the map lets someone choose between overlapping pins. Zoom keeps the chosen location centered. Tabbing to a distant pin brings the new focus back into view.
+
+**Exchange leads for HeatmapCalendar and UptimeBar.** People need to check one value while keeping the sequence in view. A date field reveals the day and the readout remembers its count when focus leaves. Tapping or sliding across the uptime bar reports the period, including when a finger lands in a gap. Threshold gives the date field and the whole bar a touch target. Manuscript keeps the 12 px squares and the widths of individual periods proportional to the available space. Arrow keys still allow precise inspection.
+
+### What changed across M67 through M69?
+
+I sampled 18 targets in each language and Expression at 320 px with touch and at 1366 px with a mouse. Of 144 touch samples, 136 fell below 44 × 44 px before the change and 32 afterwards. For the mouse, 80 of 144 fell below 32 × 32 px before and 16 afterwards. The remaining cases were narrow calendar days on touch and individual heatmap and uptime marks at both widths. The annotation list grew from 27 to 44 px tall on touch and the hotspot target from 24 to 44 px square.
+
+The map list, date field and whole uptime bar added 48 samples. All met the target for their input method. All 336 updated samples registered at the center and four edges. The English previews also fit at 375, 768, 1024 and 1366 px. The [accessibility scan](../e2e/axe.mjs) found no serious or critical violations on 30 pages in two themes.
+
+Across six palettes, three moods and four Expressions, the sampled text reached at least 4.51∶1 against its surface and the sampled focus indicators at least 3.15∶1. The reduced-motion check passed on 880 pages. Chromium and Firefox ran the interaction checks in English and Indonesian. The map check caught a case where Tab focused the right pin but the browser scrolled to its old coordinates. The check now requires the focused pin to be in view.
+
+The UX scan treated checkbox columns as blank, numbered hotspots as competing primary actions and hidden month cells as a second date format. The columns accept input, the numbers identify locations and the narrow agenda shows one date format. The scan also recorded movement during page load. Repeating hover after fonts loaded exposed a separate issue on the desktop heatmap. Changing the count moved the readout. Reserving space for it removed that shift.
+
+The packed consumer changed from 408,148 to 409,131 gzip bytes of JavaScript and from 89,916 to 89,980 of CSS. That leaves 20 bytes under the CSS budget. The single Button stayed at 1,672 and 4,427 bytes respectively. This review used automation and screenshot inspection. No participant, physical touch or screen reader sessions were run.
+
+### What remains to check?
+
+The 15 entries in this group bring the total reviewed to 68 of 157. The other 89 span five groups in the [inventory](#which-targets-needed-another-check-after-m61). Next, check the 29 entries in “Enter a value” from label and focus through editing, reset and confirmation.

@@ -242,13 +242,20 @@ await step("reschedule, cancel, and undo a visit", async () => {
 });
 
 console.log("Trip");
-await step("a picked city replaces the page", async () => {
+await step("changing cities replaces the places and clears the selected pin", async () => {
   await go("trip");
-  await page.getByRole("combobox").fill("kyo");
-  await page.waitForTimeout(600);
+  const places = page.getByRole("combobox", { name: "Choose a place" });
+  await places.selectOption({ label: "Tokyo Big Sight" });
+  await page.getByRole("button", { name: "Tokyo Big Sight", pressed: true }).waitFor();
+  await page.getByRole("combobox", { name: "Search for a place" }).fill("kyo");
   await page.getByRole("option", { name: /Kyoto/ }).click();
-  await page.waitForTimeout(200);
-  expect((await text(".trip__city")).includes("Kyoto"), "the city did not change");
+  await page.locator(".trip__city").filter({ hasText: "Kyoto" }).waitFor();
+  expect(
+    (await places.locator("option:checked").innerText()) === "Choose a place",
+    "the previous pin stayed selected",
+  );
+  await places.selectOption({ label: "Fushimi Inari" });
+  await page.getByRole("button", { name: "Fushimi Inari", pressed: true }).waitFor();
 });
 
 console.log("Help center");

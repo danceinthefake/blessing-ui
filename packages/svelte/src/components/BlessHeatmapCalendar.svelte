@@ -40,6 +40,7 @@
   import "@blessing-ui/core/styles/data-expressions.css";
   import { onMount, tick } from "svelte";
   import { addDays, fromISO, isoToday, toISO } from "@blessing-ui/core/utils/date";
+  import BlessInput from "./BlessInput.svelte";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessHeatmapCalendar.css";
@@ -142,17 +143,29 @@
 
   const first = $derived(toISO(firstDate));
   const last = $derived(toISO(endDate));
-  const tab = $derived(value ?? stop ?? last);
+  const picked = $derived(days.find((d) => d.iso === value)?.text);
+
+  const tab = $derived(stop && stop >= first && stop <= last ? stop : picked ? value : last);
 
   onMount(() => {
     const el = scroller;
     if (el) {
-      el.scrollLeft = getComputedStyle(el).direction === "rtl" ? -el.scrollWidth : el.scrollWidth;
+      if (value && picked) reveal(value);
+      else
+        el.scrollLeft = getComputedStyle(el).direction === "rtl" ? -el.scrollWidth : el.scrollWidth;
     }
   });
 
-  function toggle(iso: string) {
-    const next = value === iso ? null : iso;
+  function reveal(iso: string) {
+    const cell = root?.querySelector<HTMLElement>(`[data-date="${iso}"]`);
+    if (!cell || !scroller) return;
+    const frame = scroller.getBoundingClientRect();
+    const day = cell.getBoundingClientRect();
+    scroller.scrollLeft += day.left - frame.left - (frame.width - day.width) / 2;
+  }
+
+  function choose(next: string | null) {
+    stop = next ?? stop;
     value = next;
     onchange?.(next);
   }
@@ -230,7 +243,7 @@
             tabindex={tab === d.iso ? 0 : -1}
             aria-label={d.text}
             aria-pressed={value === d.iso}
-            onclick={() => toggle(d.iso)}
+            onclick={() => choose(value === d.iso ? null : d.iso)}
             onkeydown={(e) => onKey(d.iso, e)}
             onfocus={() => {
               stop = d.iso;
@@ -245,8 +258,26 @@
     </div>
   </div>
   <div class="bless-heat__foot">
+    <BlessInput
+      type="date"
+      size="lg"
+      aria-label={label}
+      min={first}
+      max={last}
+      value={value ?? ""}
+      onchange={(input) => {
+        const iso = String(input);
+        if (iso && (iso < first || iso > last)) return;
+        if (iso) reveal(iso);
+        choose(iso || null);
+      }}
+      onblur={(e) => {
+        const field = e.currentTarget as HTMLInputElement;
+        if (!field.validity.valid) field.value = value ?? "";
+      }}
+    />
     <span class="bless-heat__readout" aria-live="polite">
-      {readout || text.total(plural(total), weeks)}
+      {readout || picked || text.total(plural(total), weeks)}
     </span>
     {#if legend}
       <span class="bless-heat__legend" aria-hidden="true">

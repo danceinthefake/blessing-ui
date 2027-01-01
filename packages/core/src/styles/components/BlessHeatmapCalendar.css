@@ -1,4 +1,5 @@
 .bless-heat {
+  --bless-heat-size: 12px;
   max-width: 100%;
   min-width: 0;
   font-family: var(--bless-font-sans);
@@ -10,7 +11,6 @@
   padding-bottom: var(--bless-space-1);
 }
 .bless-heat__grid {
-  --bless-heat-size: 12px;
   display: grid;
   grid-template-columns: auto repeat(var(--bless-heat-weeks), var(--bless-heat-size));
   grid-template-rows: auto repeat(7, var(--bless-heat-size));
@@ -28,8 +28,8 @@
 }
 .bless-heat__cell {
   display: block;
-  width: var(--bless-heat-size, 12px);
-  height: var(--bless-heat-size, 12px);
+  width: var(--bless-heat-size);
+  height: var(--bless-heat-size);
   padding: 0;
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: color-mix(
@@ -61,8 +61,8 @@
   align-items: center;
   gap: 3px;
 }
-.bless-heat__legend .bless-heat__cell {
-  --bless-heat-size: 12px;
+.bless-heat__readout {
+  flex: 1 1 13rem;
 }
 .bless-heat__grid {
   animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
