@@ -83,7 +83,7 @@
     const el = (document.elementFromPoint?.(e.clientX, e.clientY) ??
       e.target) as HTMLElement | null;
     const cell = el?.closest<HTMLElement>("[data-cell]");
-    if (!cell) return undefined;
+    if (!cell || !root?.contains(cell)) return undefined;
     const [d, t] = cell.dataset.cell!.split(",").map(Number);
     return { d: d!, t: t! };
   }
@@ -112,6 +112,7 @@
     const c = cellAt(e);
     if (!c) return;
     e.preventDefault();
+    root?.setPointerCapture?.(e.pointerId);
     focusCell(c.d, c.t);
     drag = { ...c, free: !on.has(cellKey(c.d, c.t)), before: new Set(value) };
     paint(c);
@@ -157,6 +158,7 @@
   <table
     bind:this={root}
     class="bless-avail__grid"
+    style:min-inline-size={`calc(4.5rem + ${days.length} * var(--bless-target-min) + 1px)`}
     role="grid"
     aria-label={text.label}
     aria-disabled={disabled || undefined}

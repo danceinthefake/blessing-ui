@@ -44,6 +44,7 @@
 </script>
 
 <script lang="ts">
+  import { tick } from "svelte";
   import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/data-expressions.css";
   import { isoToday } from "@blessing-ui/core/utils/date";
@@ -65,7 +66,7 @@
     tasks = $bindable<BlessGanttTask[]>(),
     selected = $bindable<BlessGanttTask["id"] | null>(null),
     dayWidth = 28,
-    rowHeight = 36,
+    rowHeight = 44,
     from,
     to,
     locale,
@@ -280,6 +281,7 @@
       // Alt+arrow moves the task a day; Alt+Shift+arrow moves its end (never before its start)
       if (e.shiftKey) commit(t, num(t.start), Math.max(num(t.start), num(t.end) + d));
       else commit(t, num(t.start) + d, num(t.end) + d);
+      tick().then(() => revealBar(i));
       return;
     }
     if (e.key === "Enter" || e.key === " ") {
@@ -287,6 +289,13 @@
       const t = tasks[i];
       if (t) pick(t);
     }
+  }
+
+  function revealBar(i: number) {
+    rootEl?.querySelectorAll<HTMLElement>(".bless-gantt__bar")[i]?.scrollIntoView({
+      block: "nearest",
+      inline: "nearest",
+    });
   }
 
   function pick(t: BlessGanttTask) {
@@ -308,14 +317,19 @@
   {...appearance}
   data-bless-view="chart"
 >
-  <div class="bless-gantt__scroll">
+  <div class="bless-gantt__scroll" style:scroll-padding-inline-start={`${labelWidth}px`}>
     <div class="bless-gantt__body" style={`--bless-gantt-label:${labelWidth}px`}>
       <div class="bless-gantt__labels">
         <div class="bless-gantt__corner" style:height="56px"></div>
-        {#each tasks as t (t.id)}
-          <div class="bless-gantt__label" style:height={`${rowHeight}px`} title={t.label}>
+        {#each tasks as t, i (t.id)}
+          <label
+            class="bless-gantt__label"
+            for={`${uid}-bar-${i}`}
+            style:height={`${rowHeight}px`}
+            title={t.label}
+          >
             {t.label}
-          </div>
+          </label>
         {/each}
       </div>
       <div class="bless-gantt__plot" style:width={`${width}px`}>
@@ -383,6 +397,7 @@
           {#each tasks as t, i (t.id)}
             {@const b = bar(t)}
             <button
+              id={`${uid}-bar-${i}`}
               type="button"
               class={[
                 "bless-gantt__bar",
@@ -402,6 +417,7 @@
               onclick={() => {
                 stop = i;
                 pick(t);
+                revealBar(i);
               }}
               onfocus={() => {
                 stop = i;

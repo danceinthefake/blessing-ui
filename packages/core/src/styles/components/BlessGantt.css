@@ -25,6 +25,7 @@
   border-inline-end: var(--bless-border-width) solid var(--bless-color-border);
 }
 .bless-gantt__label {
+  cursor: pointer;
   box-sizing: border-box;
   padding: 0 var(--bless-space-3);
   display: flex;

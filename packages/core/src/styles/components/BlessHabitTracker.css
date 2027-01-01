@@ -39,35 +39,6 @@ thead .bless-habits__streak {
 .bless-habits__date {
   color: var(--bless-color-text-muted);
 }
-/* a done day is a filled square with a check; an open day is an empty square */
-.bless-habits__check {
-  display: grid;
-  place-items: center;
-  inline-size: 1.6rem;
-  block-size: 1.6rem;
-  margin: 0 auto;
-  border: var(--bless-border-width) solid var(--bless-color-border);
-  background: var(--bless-color-bg);
-  cursor: pointer;
-  appearance: none;
-}
-.bless-habits__check:checked {
-  border-color: var(--bless-color-accent);
-  background: var(--bless-color-accent);
-}
-.bless-habits__check:checked::after {
-  content: "";
-  inline-size: 6px;
-  block-size: 11px;
-  margin-block-start: -2px;
-  border: solid var(--bless-color-on-accent);
-  border-width: 0 2px 2px 0;
-  rotate: 45deg;
-}
-.bless-habits__check:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
-}
 td.bless-habits__streak {
   min-inline-size: 3rem;
   font-weight: var(--bless-font-weight-bold);

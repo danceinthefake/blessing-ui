@@ -40,6 +40,7 @@ export async function checkComponents(browser, base) {
       await checkCollections(page, url);
       await checkCards(page, url);
       await checkDates(page, url);
+      await checkGrids(page, url);
     } finally {
       await page.close();
     }
@@ -479,6 +480,72 @@ async function checkDates(page, url) {
   await expect(events).toContainText("2026-11-10");
   await more.tap();
   await expect(more).toHaveAttribute("aria-expanded", "false");
+}
+
+async function checkGrids(page, url) {
+  const free = await openReference(page, url, "availability-grid");
+  const friday = free.locator('[data-cell="4,0"]');
+  await checkTarget(friday);
+  await free.locator('[data-cell="0,0"]').press("End");
+  await expect(friday).toBeFocused();
+  await page.keyboard.press("Space");
+  await page.keyboard.press("Home");
+  await expect(friday).toHaveAttribute("aria-selected", "true");
+
+  const habits = await openReference(page, url, "habit-tracker");
+  const day = habits.locator(".bless-check-target").last();
+  await checkTarget(day);
+  const mark = day.locator("input");
+  const done = await mark.isChecked();
+  await day.tap({ position: { x: 2, y: 22 } });
+  await expect(mark).toBeChecked({ checked: !done });
+
+  const rooms = await openReference(page, url, "room-booking");
+  const slot = rooms.locator(".bless-rooms__free button").last();
+  await checkTarget(slot);
+  await slot.tap();
+  await expect(slot).toHaveAttribute("aria-pressed", "true");
+  await checkTarget(rooms.locator(".bless-rooms__book"));
+
+  const sheet = await openReference(page, url, "spreadsheet");
+  const row = sheet.locator("tbody tr").first().getByRole("gridcell");
+  await checkTarget(row.first());
+  await row.first().press("End");
+  await expect(row.last()).toBeFocused();
+  await page.keyboard.press("F2");
+  await sheet.locator("input").fill("42");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Home");
+  await expect(row.last()).toHaveText("42");
+
+  const chart = await openReference(page, url, "gantt");
+  const label = chart.locator(".bless-gantt__label").last();
+  const task = chart.locator(".bless-gantt__bar").last();
+  await checkTarget(label);
+  await label.tap();
+  await expect(task).toHaveAttribute("aria-pressed", "true");
+  await task.press("Home");
+  await page.keyboard.press("End");
+  await expect(task).toBeFocused();
+  await expect(task).toBeInViewport();
+  assert.ok(
+    (await task.boundingBox()).x >=
+      (await label.boundingBox()).x + (await label.boundingBox()).width,
+  );
+
+  const schedule = await openReference(page, url, "scheduler");
+  await schedule.locator('[data-event="e1"]').press("Tab");
+  const review = schedule.locator('[data-event="e2"]');
+  await expect(review).toBeFocused();
+  const name = await review.getAttribute("aria-label");
+  await page.keyboard.press("ArrowRight");
+  await expect(review).toBeFocused();
+  await expect(review).not.toHaveAttribute("aria-label", name);
+  await expect(review).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Enter");
+  const editor = schedule.locator(".bless-sched__input");
+  await checkTarget(editor);
+  await expect(editor).toBeFocused();
 }
 
 async function openReference(page, url, slug) {

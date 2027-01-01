@@ -11,7 +11,7 @@
 }
 .bless-spreadsheet__table th,
 .bless-spreadsheet__table td {
-  block-size: 2rem;
+  block-size: var(--bless-target-min);
   border: var(--bless-border-width) solid var(--bless-color-border);
 }
 .bless-spreadsheet__col,

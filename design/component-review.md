@@ -180,3 +180,11 @@ The reading and reference group accounts for 19 entries. That brings the total r
 **Threshold leads for Calendar, PresetRange and RangeCalendar.** Seven equal columns keep the last day and the Clear action in reach. At 320 px the range preview shed 34 px of overflow. Touch rows are 44 px tall. In the narrow examples each day has 33 to 35 px of width, a deliberate compromise to keep the week together. Month navigation and presets meet the full touch target. Manuscript preserves the order of weekdays and the two ends of a range. Exchange keeps the selected day legible on hover and distinguishes keyboard focus on a filled day.
 
 The [browser checks](../e2e/components.mjs) cross a month boundary, reject a disabled date, choose a preset, extend and clear a range, then open a hidden event by keyboard. They passed in both languages in Chromium and Firefox at 320 px.
+
+## M68 · Follow a choice across the grid
+
+**Threshold leads for AvailabilityGrid, HabitTracker, RoomBooking and Spreadsheet.** A person needs to reach one cell without changing its neighbor. At 320 px the sampled availability slot grew from 35 × 18 to 44 × 44 px, the habit checkbox gained a 44 px label around the native mark, the room slot widened from 28 to 44 px and the sheet row grew from 32 to 44 px. Manuscript keeps the columns aligned inside their own scroll regions. Exchange lets a reader move away and check which cell changed. On the availability grid, dragging across cells paints a range. Start a scroll on the headings or time gutter.
+
+**Exchange leads for Gantt and Scheduler.** Following a task or moving an event should keep it in view. The sticky Gantt labels now activate their bars. The default row height changes from 36 to 44 px. Scheduler gives each event a Tab stop because arrows already edit time and day. The title field opens with Enter. Threshold gives short tasks a full label as an alternative. Manuscript preserves the scale of task duration and overlapping appointments, so short bars and resize grips can still be smaller than the touch target.
+
+In both languages, Chromium and Firefox exercised the far ends of the grids, a tap near the edge of a habit label, a booking choice, a committed spreadsheet edit and the last Gantt task. Moving the second appointment into another day retained its focus and selection. The editor then received focus.

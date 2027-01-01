@@ -54,6 +54,7 @@
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/check-target.css";
   import "@blessing-ui/core/styles/components/BlessHabitTracker.css";
 
   let {
@@ -133,16 +134,18 @@
             <th scope="row" class="bless-habits__name">{h.name}</th>
             {#each dates as d (d)}
               <td class="bless-habits__cell">
-                <input
-                  type="checkbox"
-                  class="bless-habits__check"
-                  checked={sets[h.id]!.has(d)}
-                  aria-label={text.mark(
-                    h.name,
-                    fmt(d, { weekday: "long", day: "numeric", month: "long" }),
-                  )}
-                  onchange={() => toggle(h.id, d)}
-                />
+                <label class="bless-check-target">
+                  <input
+                    type="checkbox"
+                    class="bless-habits__check"
+                    checked={sets[h.id]!.has(d)}
+                    aria-label={text.mark(
+                      h.name,
+                      fmt(d, { weekday: "long", day: "numeric", month: "long" }),
+                    )}
+                    onchange={() => toggle(h.id, d)}
+                  />
+                </label>
               </td>
             {/each}
             <td class="bless-habits__streak">

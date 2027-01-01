@@ -22,6 +22,7 @@
   overflow: auto;
   border: var(--bless-border-width) solid var(--bless-color-border);
   max-height: 560px;
+  scroll-padding-block-start: 4rem;
 }
 .bless-sched__head,
 .bless-sched__body {
@@ -35,8 +36,6 @@
   z-index: 3;
   background: var(--bless-color-bg);
   border-bottom: var(--bless-border-width) solid var(--bless-color-border);
-}
-.bless-sched__head {
   grid-template-columns: 56px repeat(var(--_n), minmax(0, 1fr));
 }
 .bless-sched__day {
@@ -133,7 +132,7 @@
   gap: var(--bless-space-2);
 }
 .bless-sched__input {
-  min-height: 32px;
+  min-height: var(--bless-target-min);
   padding: var(--bless-space-1) var(--bless-space-2);
   background: var(--bless-color-bg);
   border: var(--bless-border-width) solid var(--bless-color-border);
