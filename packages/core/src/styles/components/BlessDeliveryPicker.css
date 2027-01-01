@@ -87,6 +87,3 @@
   font-weight: var(--bless-font-weight-normal);
   text-decoration: line-through;
 }
-.bless-delivery {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
-}

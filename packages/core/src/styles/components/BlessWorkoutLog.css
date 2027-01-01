@@ -9,9 +9,13 @@
   margin: 0;
   font-size: var(--bless-text-md);
 }
+.bless-workout__scroll {
+  overflow-x: auto;
+}
 .bless-workout__table {
   inline-size: 100%;
   border-collapse: collapse;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .bless-workout__table th,
@@ -35,17 +39,12 @@
 }
 .bless-workout__table input[type="number"] {
   inline-size: 3.75rem;
-  min-block-size: 2.25rem;
+  min-block-size: max(2.25rem, var(--bless-target-min));
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
   color: inherit;
   font: inherit;
   text-align: center;
-}
-.bless-workout__check {
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
-  accent-color: var(--bless-color-accent);
 }
 .bless-workout__table input:focus-visible,
 .bless-workout__remove:focus-visible,
@@ -54,8 +53,8 @@
   outline-offset: 1px;
 }
 .bless-workout__remove {
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
   border: 0;
   background: none;
   color: var(--bless-color-text-muted);
@@ -68,6 +67,7 @@
   gap: var(--bless-space-2);
 }
 .bless-workout__add {
+  min-block-size: var(--bless-target-min);
   padding: var(--bless-space-1) var(--bless-space-3);
   border: var(--bless-border-width) dashed var(--bless-color-border);
   background: none;

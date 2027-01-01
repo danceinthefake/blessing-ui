@@ -15,8 +15,6 @@
 </script>
 
 <script lang="ts">
-  import { useExpressionFrame } from "../runes/useExpression.svelte";
-  import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessInput from "./BlessInput.svelte";
   import BlessPasswordMeter from "./BlessPasswordMeter.svelte";
@@ -32,8 +30,6 @@
     ...rest
   }: BlessPasswordInputProps = $props();
 
-  const expressionFrame = useExpressionFrame("control", () => ({ expression, expressionMotion }));
-
   const pack = useLabelPack("BlessPasswordInput");
   const text = $derived<BlessPasswordInputLabels>({
     show: "Show password",
@@ -44,8 +40,10 @@
   let shown = $state(false);
 </script>
 
-<div class={["bless-password", className].filter(Boolean).join(" ")} {...expressionFrame()}>
+<div class={["bless-password", className].filter(Boolean).join(" ")}>
   <BlessInput
+    {expression}
+    {expressionMotion}
     {...rest}
     autocomplete={meter ? "new-password" : "current-password"}
     bind:value

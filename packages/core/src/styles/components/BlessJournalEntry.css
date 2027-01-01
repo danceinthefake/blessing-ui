@@ -36,7 +36,7 @@
 }
 .bless-journal__table select,
 .bless-journal__table input {
-  min-block-size: 2.25rem;
+  min-block-size: max(2.25rem, var(--bless-target-min));
   padding: 0 var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
@@ -61,8 +61,8 @@
   outline-offset: 1px;
 }
 .bless-journal__x {
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
   border: 0;
   background: none;
   color: var(--bless-color-text-muted);
@@ -75,6 +75,7 @@
   gap: var(--bless-space-3);
 }
 .bless-journal__add {
+  min-block-size: var(--bless-target-min);
   padding: var(--bless-space-1) var(--bless-space-3);
   border: var(--bless-border-width) dashed var(--bless-color-border);
   background: none;
@@ -90,7 +91,4 @@
 }
 .bless-journal__status.is-ok {
   color: var(--bless-color-text);
-}
-.bless-journal {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }

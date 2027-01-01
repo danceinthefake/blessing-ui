@@ -1,4 +1,4 @@
-import { render } from "@testing-library/svelte";
+import { fireEvent, render } from "@testing-library/svelte";
 import { describe, expect, it } from "vitest";
 import { blessExpressions, defaults, resolveScope } from "../runes/useExpression.svelte";
 import BlessAlert from "./BlessAlert.svelte";
@@ -83,6 +83,10 @@ import BlessSkeleton from "./BlessSkeleton.svelte";
 import BlessText from "./BlessText.svelte";
 import BlessBadge from "./BlessBadge.svelte";
 import BlessSkew from "./BlessSkew.svelte";
+import BlessNodeGraph from "./BlessNodeGraph.svelte";
+import BlessCoachmark from "./BlessCoachmark.svelte";
+import BlessMention from "./BlessMention.svelte";
+import BlessUploader from "./BlessUploader.svelte";
 import BlessPasswordInput from "./BlessPasswordInput.svelte";
 import BlessCard from "./BlessCard.svelte";
 
@@ -251,4 +255,39 @@ it("gives a copy action one frame on the button", async () => {
   await rerender({ expression: "continuity", expressionMotion: true });
   expect(button.getAttribute("data-bless-expression")).toBe("continuity");
   expect(button.getAttribute("data-expression-motion")).toBe("on");
+});
+
+it("keeps one local treatment on the editor, canvas or file control", async () => {
+  const props = { expression: "dialogue", expressionMotion: false } as const;
+  const cases = [
+    render(BlessMention, { ...props, options: [] }),
+    render(BlessNodeGraph, props),
+    render(BlessUploader, props),
+    render(BlessPasswordInput, props),
+  ];
+  for (const { container, rerender } of cases) {
+    const wrapper = container.firstElementChild!;
+    expect(wrapper.hasAttribute("data-bless-frame")).toBe(false);
+    const control = wrapper.querySelector("[data-bless-expression]")!;
+    expect(control.getAttribute("data-bless-expression")).toBe("dialogue");
+    expect(control.getAttribute("data-expression-motion")).toBe("off");
+    await rerender({ expression: "composition", expressionMotion: true });
+    expect(control.getAttribute("data-bless-expression")).toBe("composition");
+    expect(control.getAttribute("data-expression-motion")).toBe("on");
+  }
+});
+
+it("frames the new information only while the coachmark is open", async () => {
+  const { container, getByRole } = render(BlessCoachmark, {
+    text: "Export from here",
+    expression: "dialogue",
+    expressionMotion: false,
+  });
+  expect(container.querySelector("[data-bless-frame]")).toBeNull();
+  await fireEvent.click(getByRole("button"));
+  const hint = getByRole("status");
+  expect(hint.getAttribute("data-bless-expression")).toBe("dialogue");
+  expect(hint.getAttribute("data-expression-motion")).toBe("off");
+  await fireEvent.click(getByRole("button", { name: "Got it" }));
+  expect(container.querySelector("[data-bless-frame]")).toBeNull();
 });

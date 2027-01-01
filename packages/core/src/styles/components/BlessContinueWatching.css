@@ -70,8 +70,8 @@
   position: absolute;
   inset-block-start: var(--bless-space-1);
   inset-inline-end: var(--bless-space-1);
-  inline-size: 1.75rem;
-  block-size: 1.75rem;
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
   border: 0;
   border-radius: 50%;
   background: rgb(0 0 0 / 0.7);

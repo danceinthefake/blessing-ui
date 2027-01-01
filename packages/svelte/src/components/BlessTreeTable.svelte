@@ -128,19 +128,21 @@
   {/if}
 {/snippet}
 
-<BlessTable
-  {expression}
-  {expressionMotion}
-  {columns}
-  rows={flat}
-  {rowKey}
-  {caption}
-  {striped}
-  stack={false}
-  class={["bless-treetable", className].filter(Boolean).join(" ")}
-  {captionSnippet}
-  {head}
-  cell={tableCell}
-  {foot}
-  {...rest}
-/>
+<div class="bless-treetable__scroll">
+  <BlessTable
+    {expression}
+    {expressionMotion}
+    {columns}
+    rows={flat}
+    {rowKey}
+    {caption}
+    {striped}
+    stack={false}
+    class={["bless-treetable", className].filter(Boolean).join(" ")}
+    {captionSnippet}
+    {head}
+    cell={tableCell}
+    {foot}
+    {...rest}
+  />
+</div>

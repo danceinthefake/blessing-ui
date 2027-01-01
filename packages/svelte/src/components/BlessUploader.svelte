@@ -46,8 +46,6 @@
 </script>
 
 <script lang="ts">
-  import { useExpressionFrame } from "../runes/useExpression.svelte";
-  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import { fileSize } from "@blessing-ui/core/utils/fileSize";
   import { useLabelPack } from "../runes/useLabels.svelte";
@@ -77,8 +75,6 @@
     actions,
     ...rest
   }: BlessUploaderProps = $props();
-
-  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessUploader");
   const text = $derived({
@@ -192,13 +188,10 @@
   });
 </script>
 
-<div
-  bind:this={root}
-  class={["bless-uploader", className].filter(Boolean).join(" ")}
-  {...rest}
-  {...expressionFrame()}
->
+<div bind:this={root} class={["bless-uploader", className].filter(Boolean).join(" ")} {...rest}>
   <BlessFileInput
+    {expression}
+    {expressionMotion}
     bind:value={picked}
     {accept}
     {multiple}

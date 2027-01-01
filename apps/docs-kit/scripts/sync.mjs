@@ -37,36 +37,19 @@ function writeStableStyle() {
   const from = resolve(kit, "vendor/assets");
   const assets = join(stat, "assets");
   mkdirSync(assets, { recursive: true });
-  // The frozen shell starts with an older copy of the tokens. The live islands
-  // need the same target sizes, field edges and motion settings as the library.
-  let shell = readFileSync(join(from, "docs.css"), "utf8");
-  // Island styles already arrive in the page head. Remove frozen rules that
-  // still impose old button sizes, hidden labels and overlapping row edges.
-  for (const [name, next] of [
-    ["kv", "knob"],
-    ["palette", "palettes"],
-    ["perms", "picklist"],
-    ["receipt", "reasoning"],
-    ["seats", "watermark"],
-    ["swatches", "color"],
-  ]) {
-    const start = shell.indexOf(`.bless-${name}{`);
-    const end = shell.indexOf(`.bless-${next}{`, start);
-    if (start < 0 || end < 0) throw new Error(`Check the ${name} boundary in the docs stylesheet`);
-    shell = shell.slice(0, start) + shell.slice(end);
-  }
-  const firstComponent = shell.indexOf(".bless-accordion{");
-  if (!shell.startsWith(":root{--bless-color-text:") || firstComponent < 0) {
-    throw new Error("Check the token boundary in the updated docs stylesheet");
+  // The shell predates the current components. Keep its fonts and page rules.
+  // Each island supplies its own styles, including the first server paint.
+  const shell = readFileSync(join(from, "docs.css"), "utf8");
+  const fonts = shell.indexOf("@font-face");
+  if (fonts < 0 || !shell.slice(0, fonts).includes(".bless-clock__meta{") || shell.indexOf(".vp-doc") < fonts) {
+    throw new Error("Check the component boundary in the docs stylesheet");
   }
   const tokens = readFileSync(resolve(kit, "../../packages/core/tokens.css"), "utf8");
-  // Frozen hover selectors would override today's pressed and accent fills.
-  const button = shell.indexOf(".bless-button{", firstComponent);
-  const modal = shell.indexOf(".bless-modal{", button);
-  if (button < 0 || modal < 0) throw new Error("Check the Button boundary in the docs stylesheet");
-  const buttonCss = readFileSync(resolve(kit, "../../packages/core/src/styles/components/BlessButton.css"), "utf8");
   const search = readFileSync(join(kit, "search.css"), "utf8");
-  writeFileSync(join(assets, "docs.css"), [tokens, shell.slice(firstComponent, button), buttonCss, shell.slice(modal), search].join("\n"));
+  // Let the native marker reflect both disclosure states in the palette demo.
+  const reset = ":is(p,ul,ol,li,details,summary):not(";
+  const page = shell.slice(fonts).replace(reset, reset + ".bless-palette summary,");
+  writeFileSync(join(assets, "docs.css"), [tokens, page, search].join("\n"));
   for (const name of readdirSync(from)) {
     if (!name.endsWith(".woff2")) continue;
     cpSync(join(from, name), join(assets, name));

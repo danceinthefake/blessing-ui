@@ -85,6 +85,7 @@
   color: var(--bless-color-text-muted);
 }
 .bless-orders__actions {
+  flex-wrap: wrap;
   display: flex;
   justify-content: flex-end;
   gap: var(--bless-space-3);
@@ -94,6 +95,9 @@
 }
 .bless-orders__link,
 .bless-orders__again {
+  min-block-size: var(--bless-target-min);
+  display: inline-flex;
+  align-items: center;
   padding: var(--bless-space-1) var(--bless-space-3);
   border-radius: var(--bless-radius-pill);
   border: var(--bless-border-width) solid var(--bless-color-border);
@@ -108,7 +112,4 @@
 .bless-orders__again:focus-visible {
   outline: 2px solid var(--bless-color-accent);
   outline-offset: 2px;
-}
-.bless-orders {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }

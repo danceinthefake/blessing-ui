@@ -71,6 +71,7 @@
   color: var(--bless-color-danger-text);
 }
 .bless-versions__restore {
+  min-block-size: var(--bless-target-min);
   margin: var(--bless-space-2);
   padding: var(--bless-space-1) var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);

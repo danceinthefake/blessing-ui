@@ -39,6 +39,7 @@
   import { columnState, isOn, setCell, setColumn } from "@blessing-ui/core/utils/checkMatrix";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/check-target.css";
   import "@blessing-ui/core/styles/components/BlessNotificationPrefs.css";
 
   let {
@@ -87,20 +88,22 @@
           {@const col = columnState(prefs, keys, c.key)}
           <th scope="col" class="bless-notify__channel">
             <span>{c.label}</span>
-            <input
-              type="checkbox"
-              class="bless-notify__check"
-              checked={col === true}
-              use:mixedInd={col === "mixed"}
-              aria-label={text.all(c.label)}
-              onchange={(e) =>
-                (prefs = setColumn(
-                  prefs,
-                  keys,
-                  c.key,
-                  (e.currentTarget as HTMLInputElement).checked,
-                ))}
-            />
+            <label class="bless-check-target">
+              <input
+                type="checkbox"
+                class="bless-notify__check"
+                checked={col === true}
+                use:mixedInd={col === "mixed"}
+                aria-label={text.all(c.label)}
+                onchange={(e) =>
+                  (prefs = setColumn(
+                    prefs,
+                    keys,
+                    c.key,
+                    (e.currentTarget as HTMLInputElement).checked,
+                  ))}
+              />
+            </label>
           </th>
         {/each}
       </tr>
@@ -114,19 +117,21 @@
           </th>
           {#each channels as c (c.key)}
             <td class="bless-notify__cell">
-              <input
-                type="checkbox"
-                class="bless-notify__check"
-                checked={isOn(prefs, e.key, c.key)}
-                aria-label={text.cell(e.label, c.label)}
-                onchange={(ev) =>
-                  (prefs = setCell(
-                    prefs,
-                    e.key,
-                    c.key,
-                    (ev.currentTarget as HTMLInputElement).checked,
-                  ))}
-              />
+              <label class="bless-check-target">
+                <input
+                  type="checkbox"
+                  class="bless-notify__check"
+                  checked={isOn(prefs, e.key, c.key)}
+                  aria-label={text.cell(e.label, c.label)}
+                  onchange={(ev) =>
+                    (prefs = setCell(
+                      prefs,
+                      e.key,
+                      c.key,
+                      (ev.currentTarget as HTMLInputElement).checked,
+                    ))}
+                />
+              </label>
             </td>
           {/each}
         </tr>

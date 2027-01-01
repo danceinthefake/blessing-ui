@@ -2572,8 +2572,8 @@
     "source 3": "sumber 3"
   },
   "SparklineBasic.svelte": {
-    "6 wins, 3 losses": "6 menang, 3 kalah",
-    "Last 9 days": "9 hari terakhir",
+    "6 wins, 3 losses, 1 draw": "6 menang, 3 kalah, 1 seri",
+    "Recent values": "Nilai terbaru",
     "Metric": "Metrik",
     "Profit": "Laba",
     "Results": "Hasil",

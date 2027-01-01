@@ -1,3 +1,7 @@
+.bless-treetable__scroll {
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
 .bless-treetable__cell {
   display: inline-flex;
   align-items: center;
@@ -8,8 +12,8 @@
 .bless-treetable__spacer {
   display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: var(--bless-target-min);
+  height: var(--bless-target-min);
   flex: none;
 }
 .bless-treetable__toggle {

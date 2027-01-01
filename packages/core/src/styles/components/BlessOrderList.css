@@ -46,17 +46,14 @@
   gap: 2px;
 }
 .bless-order__btns button {
-  width: 24px;
-  height: 24px;
+  width: var(--bless-target-min);
+  height: var(--bless-target-min);
   border: 0;
   background: var(--bless-color-surface);
   color: inherit;
   font: inherit;
   cursor: pointer;
-  transform: skewX(var(--bless-skew));
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
+  transition: opacity var(--bless-duration-slow) var(--bless-ease-in-out);
 }
 .bless-order__btns button:hover:not(:disabled) {
   background: var(--bless-color-hover);

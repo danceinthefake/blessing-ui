@@ -20,7 +20,13 @@ export async function checkSections(browser, base) {
     await fits(page, ".reading > table", ".demo__code pre");
     const palette = page.locator(".bless-palette").first();
     const summary = palette.locator("summary");
+    const marker = () => summary.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return [style.display, style.listStyleType];
+    });
+    assert.deepEqual(await marker(), ["list-item", "disclosure-closed"]);
     await summary.press("Enter");
+    assert.deepEqual(await marker(), ["list-item", "disclosure-open"]);
     await targets(page, ".bless-palette summary, .bless-palette__swatch, .demo__toggle");
     const utaha = palette.getByRole("button", { name: "Utaha" });
     await utaha.press("Enter");

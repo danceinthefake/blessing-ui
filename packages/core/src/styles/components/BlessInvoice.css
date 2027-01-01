@@ -133,6 +133,3 @@
     background: #fff;
   }
 }
-.bless-invoice {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
-}

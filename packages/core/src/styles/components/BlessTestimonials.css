@@ -89,6 +89,3 @@
   color: var(--bless-color-text-muted);
   font-variant-numeric: tabular-nums;
 }
-.bless-quotes {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
-}

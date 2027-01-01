@@ -52,8 +52,6 @@
 </script>
 
 <script lang="ts">
-  import { useExpressionFrame } from "../runes/useExpression.svelte";
-  import "@blessing-ui/core/styles/component-expressions.css";
   import { tick } from "svelte";
   import {
     edgeKey,
@@ -93,8 +91,6 @@
     onremove,
     ...rest
   }: BlessNodeGraphProps = $props();
-
-  const expressionFrame = useExpressionFrame("panel", () => ({ expression, expressionMotion }));
 
   const pack = useLabelPack("BlessNodeGraph");
   const text = $derived<BlessNodeGraphLabels>({
@@ -322,9 +318,18 @@
   class={["bless-graph", className].filter(Boolean).join(" ")}
   onkeydown={canvasKey}
   {...rest}
-  {...expressionFrame()}
 >
-  <BlessInfiniteCanvas bind:this={canvas} bind:view {grid} {controls} {minZoom} {maxZoom} {label}>
+  <BlessInfiniteCanvas
+    {expression}
+    {expressionMotion}
+    bind:this={canvas}
+    bind:view
+    {grid}
+    {controls}
+    {minZoom}
+    {maxZoom}
+    {label}
+  >
     <svg class="bless-graph__edges" aria-hidden="true">
       <defs>
         <marker

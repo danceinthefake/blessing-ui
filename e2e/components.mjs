@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { expect } from "playwright/test";
 import { checkReadingMark } from "./reading-mark.mjs";
 import { componentPages, contentPages, ready } from "./site.mjs";
 
@@ -56,23 +57,70 @@ async function checkTouchTargets(page, url) {
     ["thread", ".bless-thread__toggle"],
     ["color-swatches", ".bless-swatches__swatch"],
     ["gherkin", ".bless-gherkin__copy"],
+    ["attachment", ".bless-attachment__remove"],
+    ["balance-card", ".bless-balance__eye"],
+    ["chat-history", ".bless-chats__item:not(.is-selected) .bless-chats__open"],
+    ["continue-watching", ".bless-resume__x"],
+    ["journal-entry", ".bless-journal__x"],
+    ["lesson-video", ".bless-lesson__time"],
+    ["line-item-editor", ".bless-lines__x"],
+    ["notification-inbox", ".bless-inbox__dismiss"],
+    ["notification-prefs", ".bless-notify__cell .bless-check-target:has(input:enabled)"],
+    ["order-history", ".bless-orders__again"],
+    ["order-list", ".bless-order__down:enabled"],
+    ["panel", ".bless-panel__toggle"],
+    ["play-queue", ".bless-queue__x"],
+    ["sortable", ".bless-sortable__grip"],
+    ["tree-table", ".bless-treetable__toggle"],
+    ["version-history", ".bless-versions__restore"],
+    ["workout-log", ".bless-check-target:has(.bless-workout__check:enabled)"],
   ]) {
     await page.goto(url + slug);
     await ready(page);
+    if (slug === "notification-inbox") await preview.locator("button").first().tap();
     const control = preview.locator(selector).first();
     const size = await control.boundingBox();
-    assert.ok(size && Math.min(size.width, size.height) >= 44, slug + " touch target");
+    // Firefox can report a 44px edge as 43.99997 at a fractional scroll position.
+    assert.ok(size && Math.min(size.width, size.height) + 0.001 >= 44, slug + " touch target");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), slug);
 
-    // Tap the label outside the native checkbox, then toggle again from the keyboard.
-    if (slug === "permission-matrix" || slug === "key-value-editor") {
-      const label = preview.locator(".bless-check-target:has(input:enabled)").first();
-      const check = label.locator("input");
-      const before = await check.isChecked();
-      await label.tap({ position: { x: 4, y: 4 } });
-      assert.equal(await check.isChecked(), !before, slug);
-      await check.press("Space");
-      assert.equal(await check.isChecked(), before, slug);
+    if (slug === "key-value-editor") {
+      await checkLabel(preview.locator(".bless-check-target:has(input:enabled)").first(), slug);
+    }
+    if (["permission-matrix", "workout-log", "notification-prefs"].includes(slug)) {
+      await checkLabel(control, slug);
+    }
+    if (slug === "notification-prefs") {
+      const event = preview.locator(".bless-notify__label").first();
+      assert.ok(await event.evaluate((el) => el.clientWidth >= 80), "room for the event name");
+    }
+    if (slug === "workout-log") {
+      const last = preview.locator(".bless-workout__last").first();
+      assert.ok(await last.evaluate((el) => el.clientWidth >= 44), "room for the previous set");
+    }
+    if (slug === "balance-card") {
+      const masked = await control.getAttribute("aria-pressed");
+      await control.tap({ position: { x: 4, y: 22 } });
+      await expect(control).toHaveAttribute("aria-pressed", String(masked !== "true"));
+      await control.press("Space");
+      await expect(control).toHaveAttribute("aria-pressed", masked);
+    }
+    if (slug === "notification-inbox") {
+      const items = preview.locator(".bless-inbox__open");
+      const titles = await items.allTextContents();
+      await control.tap({ position: { x: 4, y: 22 } });
+      assert.deepEqual(await items.allTextContents(), titles.slice(1));
+    }
+    if (slug === "tree-table") {
+      const nested = preview.locator(".bless-treetable__toggle").nth(1);
+      await nested.press("Enter");
+      assert.equal(await nested.getAttribute("aria-expanded"), "true");
+      const table = preview.locator(".bless-treetable__scroll");
+      assert.ok(await table.evaluate((el) => el.scrollWidth > el.clientWidth));
+      assert.ok(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        slug,
+      );
     }
     if (slug === "seat-picker") {
       const map = preview.locator(".bless-seats__map").first();
@@ -83,6 +131,19 @@ async function checkTouchTargets(page, url) {
       assert.ok(await map.evaluate((el) => el.scrollLeft > 0));
     }
   }
+}
+
+// Tap outside the native checkbox, then toggle again from the keyboard.
+async function checkLabel(label, slug) {
+  const check = label.locator("input");
+  const before = await check.isChecked();
+  // The workout table can clip this corner until the row scrolls horizontally.
+  await label.scrollIntoViewIfNeeded();
+  await expect(label).toBeInViewport({ ratio: 1 });
+  await label.tap({ position: { x: 4, y: 4 } });
+  assert.equal(await check.isChecked(), !before, slug);
+  await check.press("Space");
+  assert.equal(await check.isChecked(), before, slug);
 }
 
 async function checkFeedback(page, url, id) {

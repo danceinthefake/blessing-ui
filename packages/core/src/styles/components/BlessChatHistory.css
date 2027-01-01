@@ -25,7 +25,6 @@
 .bless-chats__item {
   display: flex;
   align-items: center;
-  min-block-size: 2.1rem;
 }
 .bless-chats__item:hover,
 .bless-chats__item:focus-within {
@@ -43,6 +42,7 @@
   font-weight: var(--bless-font-weight-bold);
 }
 .bless-chats__open {
+  min-block-size: var(--bless-target-min);
   flex: 1;
   min-inline-size: 0;
   padding: var(--bless-space-2);
@@ -73,8 +73,8 @@
 .bless-chats__act {
   display: inline-grid;
   place-items: center;
-  inline-size: 1.8rem;
-  block-size: 1.8rem;
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
   border: 0;
   background: none;
   color: var(--bless-color-text-muted);
