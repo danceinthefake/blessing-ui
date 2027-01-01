@@ -36,6 +36,7 @@
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatarGroup from "./BlessAvatarGroup.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessGroupCard.css";
   import "@blessing-ui/core/styles/sr.css";
 
@@ -105,7 +106,7 @@
   <div class="bless-group__body">
     <h3 class="bless-group__name">
       {#if href}
-        <a {href}>{name}</a>
+        <a class="bless-reference bless-card-link" {href}>{name}</a>
       {:else}
         {name}
       {/if}

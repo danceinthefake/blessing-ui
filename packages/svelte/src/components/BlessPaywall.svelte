@@ -39,6 +39,7 @@
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessPaywall.css";
 
   let {
@@ -119,7 +120,7 @@
       <BlessButton type="submit" block>{text.subscribe}</BlessButton>
     </form>
     {#if signInHref}
-      <a class="bless-paywall__signin" href={signInHref}>{text.signIn}</a>
+      <a class="bless-reference bless-paywall__signin" href={signInHref}>{text.signIn}</a>
     {/if}
   </section>
 </div>

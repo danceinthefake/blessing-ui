@@ -37,6 +37,7 @@
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessProfileCard.css";
 
   let {
@@ -107,7 +108,7 @@
       </div>
     </div>
     <h3 class="bless-profile__name">
-      {#if href}<a {href}>{name}</a>{:else}{name}{/if}
+      {#if href}<a class="bless-reference bless-card-link" {href}>{name}</a>{:else}{name}{/if}
     </h3>
     {#if handle}<p class="bless-profile__handle">{handle}</p>{/if}
     {#if bio}<p class="bless-profile__bio">{bio}</p>{/if}

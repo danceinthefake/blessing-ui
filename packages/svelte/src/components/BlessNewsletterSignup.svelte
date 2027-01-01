@@ -22,11 +22,13 @@
 </script>
 
 <script lang="ts">
+  import { tick } from "svelte";
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
   import BlessInput from "./BlessInput.svelte";
+  import "@blessing-ui/core/styles/reference.css";
   import "@blessing-ui/core/styles/components/BlessNewsletterSignup.css";
 
   let {
@@ -58,11 +60,26 @@
 
   let local = $state<string | undefined>();
 
+  let form: HTMLFormElement | undefined = $state();
+  let confirmation: HTMLParagraphElement | undefined = $state();
+
+  // An asynchronous response can arrive after the reader has moved on.
+  $effect.pre(() => {
+    const done = status === "done";
+    if (!done && !error) return;
+    if (!form?.contains(document.activeElement)) return;
+    void tick().then(() => {
+      const target = done ? confirmation : form?.querySelector("input");
+      target?.focus();
+    });
+  });
+
   function submit(e: Event) {
     const input = (e.target as HTMLFormElement).querySelector("input");
     if (!input) return;
     if (!input.checkValidity()) {
       local = text.invalid;
+      input.focus();
       return;
     }
     local = undefined;
@@ -76,9 +93,12 @@
   {...expressionFrame()}
 >
   {#if status === "done"}
-    <p class="bless-newsletter__done" role="status">{text.done}</p>
+    <p bind:this={confirmation} tabindex="-1" class="bless-newsletter__done" role="status">
+      {text.done}
+    </p>
   {:else}
     <form
+      bind:this={form}
       class="bless-newsletter__form"
       novalidate
       onsubmit={(e) => {
@@ -104,7 +124,7 @@
     <p class="bless-newsletter__privacy">
       {text.privacy}
       {#if privacyHref}
-        <a href={privacyHref}>{text.policy}</a>
+        <a class="bless-inline-link" href={privacyHref}>{text.policy}</a>
       {/if}
     </p>
   {/if}

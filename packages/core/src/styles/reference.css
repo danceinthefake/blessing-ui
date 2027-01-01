@@ -16,6 +16,10 @@
   position: absolute;
   inset: 0;
 }
+.bless-card-link {
+  text-decoration: none;
+}
+.bless-card-link:hover,
 .bless-inline-link {
   text-decoration: underline;
 }

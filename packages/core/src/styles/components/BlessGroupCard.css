@@ -25,17 +25,6 @@
   margin: 0;
   font-size: var(--bless-text-md);
 }
-.bless-group__name a {
-  color: inherit;
-  text-decoration: none;
-}
-.bless-group__name a:hover {
-  text-decoration: underline;
-}
-.bless-group__name a:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
-}
 .bless-group__meta {
   margin: 0;
   font-size: var(--bless-text-xs);
@@ -47,6 +36,7 @@
 }
 .bless-group__foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--bless-space-2);

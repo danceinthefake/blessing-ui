@@ -38,6 +38,7 @@ export async function checkComponents(browser, base) {
       await checkChoices(page, url);
       await checkReferences(page, url);
       await checkCollections(page, url);
+      await checkCards(page, url);
     } finally {
       await page.close();
     }
@@ -353,6 +354,88 @@ async function checkCollections(page, url) {
   const tag = tags.filter({ hasText: /^rtl$/ });
   await tag.press("Enter");
   await expect(preview.locator("small")).toContainText("rtl");
+}
+
+async function checkCards(page, url) {
+  const preview = await openReference(page, url, "group-card");
+  const groups = preview.locator(".bless-group");
+  for (const group of await groups.all()) {
+    const name = group.locator("a");
+    const join = group.locator("button");
+    await checkTarget(name);
+    await checkTarget(join);
+    const label = await join.innerText();
+    await join.tap();
+    await expect.poll(() => join.innerText()).not.toBe(label);
+    assert.ok(await group.evaluate((el) => el.scrollWidth <= el.clientWidth));
+    await join.press("Space");
+    assert.equal(await join.innerText(), label);
+  }
+
+  await openReference(page, url, "product-card");
+  const product = preview.locator(".bless-product").first();
+  const add = product.locator("button");
+  await checkTarget(product.locator("a"));
+  await checkTarget(add);
+  await expect(preview.locator(".bless-product button").last()).toBeDisabled();
+  await add.tap();
+  await expect(preview.locator("p").last()).toContainText("mic");
+  assert.equal(new URL(page.url()).hash, "");
+
+  await openReference(page, url, "profile-card");
+  await checkTarget(preview.locator(".bless-profile__name a"));
+  const follow = preview.locator("button[aria-pressed]");
+  await checkTarget(follow);
+  await follow.press("Space");
+  await expect(follow).toHaveAttribute("aria-pressed", "true");
+  await preview.locator(".bless-profile__actions button").first().tap();
+  await expect(follow).toHaveAttribute("aria-pressed", "true");
+
+  await openReference(page, url, "paywall");
+  const plans = preview.locator(".bless-paywall__plan");
+  const heights = () => plans.evaluateAll((rows) => rows.map((row) => row.offsetHeight));
+  const before = await heights();
+  await checkTarget(plans.first());
+  await checkTarget(preview.locator(".bless-paywall__signin"));
+  await plans.first().tap({ position: { x: 3, y: 10 } });
+  const month = plans.first().locator("input");
+  await expect(month).toBeChecked();
+  assert.deepEqual(await heights(), before);
+  await month.press("ArrowDown");
+  await expect(plans.last().locator("input")).toBeChecked();
+  await preview.locator("button").press("Enter");
+  await expect(preview.locator(".bless-paywall + p")).toContainText("year");
+
+  await openReference(page, url, "newsletter-signup");
+  const email = preview.locator("input");
+  const submit = preview.locator("button[type=submit]");
+  await checkTarget(email);
+  await checkTarget(submit);
+  await expect(preview.locator(".bless-newsletter__privacy a")).toHaveCSS(
+    "text-decoration-line",
+    "underline",
+  );
+  await submit.press("Enter");
+  await expect(email).toBeFocused();
+  await expect(email).toHaveAttribute("aria-invalid", "true");
+  await email.fill("reader@example.com");
+  await submit.press("Enter");
+  await expect(submit).toHaveAttribute("aria-busy", "true");
+  await expect(preview.locator("[role=alert]")).toBeVisible();
+  await expect(email).toBeFocused();
+  await email.fill("reader@example.org");
+  await email.press("Enter");
+  const confirmation = preview.locator(".bless-newsletter__done");
+  await expect(confirmation).toBeFocused();
+
+  // A later response should leave the reader at the code disclosure.
+  await preview.locator("button").press("Enter");
+  await email.fill("reader@example.org");
+  await email.press("Enter");
+  const code = page.locator(".demo__toggle").first();
+  await code.focus();
+  await expect(confirmation).toBeVisible();
+  await expect(code).toBeFocused();
 }
 
 async function openReference(page, url, slug) {

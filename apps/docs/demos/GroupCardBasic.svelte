@@ -13,7 +13,9 @@
   let editors = $state<BlessGroupState>("none");
 </script>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+<div
+  style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px"
+>
   <BlessGroupCard
     bind:state={recorders}
     name="Home recording, Indonesia"
