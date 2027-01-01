@@ -54,6 +54,8 @@
   box-shadow: inset 2px 0 0 var(--bless-color-accent);
 }
 .bless-sortable__grip {
+  min-block-size: var(--bless-target-min);
+  min-inline-size: var(--bless-target-min);
   flex: none;
   padding: var(--bless-space-1) var(--bless-space-2);
   border: 0;

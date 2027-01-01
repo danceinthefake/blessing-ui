@@ -11,10 +11,12 @@
 }
 .bless-notify__table th,
 .bless-notify__table td {
-  padding: var(--bless-space-2) var(--bless-space-3);
+  padding: var(--bless-space-2) 0;
   border-block-end: var(--bless-border-width) solid var(--bless-color-border);
 }
-.bless-notify__event {
+.bless-notify__table .bless-notify__event {
+  min-inline-size: 7rem;
+  padding-inline: var(--bless-space-2);
   text-align: start;
 }
 thead .bless-notify__event {
@@ -44,14 +46,4 @@ tbody .bless-notify__event {
 }
 .bless-notify__cell {
   text-align: center;
-}
-.bless-notify__check {
-  inline-size: 1.1rem;
-  block-size: 1.1rem;
-  accent-color: var(--bless-color-accent);
-  cursor: pointer;
-}
-.bless-notify__check:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
 }

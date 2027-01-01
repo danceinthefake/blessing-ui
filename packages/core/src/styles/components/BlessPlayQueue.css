@@ -27,6 +27,7 @@
   font-variant-numeric: tabular-nums;
 }
 .bless-queue__clear {
+  min-block-size: var(--bless-target-min);
   margin-inline-start: auto;
   padding: 0;
   border: 0;
@@ -111,8 +112,8 @@ button.bless-queue__art {
   font-variant-numeric: tabular-nums;
 }
 .bless-queue__x {
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
   border: 0;
   background: none;
   color: var(--bless-color-text-muted);

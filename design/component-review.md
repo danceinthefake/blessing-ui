@@ -33,3 +33,63 @@ The docs now [load the styles of each island and its imports](../apps/docs-kit/s
 - [Section checks](../e2e/sections.mjs) open and close the picker by keyboard. In forced colors the active mark stayed visible across both languages and widths. The native marker followed the closed and open states in Chromium and Firefox.
 - The shared docs stylesheet dropped from 122,995 to 41,120 gzip bytes. This measures one file. Individual pages also request their island styles. Homepage screenshots matched at both widths with reduced motion.
 - The packed consumer changed from 407,380 to 407,382 gzip bytes of JS and from 89,985 to 89,743 of CSS. The single Button stayed at 1,672 and 4,427 bytes respectively.
+
+## M61 · Keep neighboring actions separate
+
+The person reading an alert can open it or dismiss it. The person reading a past revision can inspect it or restore it. A slip changes the outcome. **Threshold leads** here. Each action needs a predictable area of its own. Manuscript keeps the subject, amount or previous value readable alongside it. Exchange shows the consequence through the remaining items, pressed state, checkmark or expanded row.
+
+I checked the 157 target signals against the rendered controls in their default demos. I included wrapping labels, looked for controls reached only after opening a surface, and checked where the browser sends a point near each edge of selected actions. The project uses 44 CSS px for touch and 32 for a fine pointer through [the target token](../packages/core/tokens.css). A small bounding box is a reason to investigate. Inline links, associated labels and a larger hit area drawn by a pseudo-element all affect that decision.
+
+### Which actions changed?
+
+The first 17 demos cover repeated actions with distinct consequences. Names below refer to the original inventory. The test column describes what a reviewer can try.
+
+| Task | Decision | Demos | Try it |
+| --- | --- | --- | --- |
+| Act on one item | Reserve a separate target for the small action. Keep the adjacent choice available. | Attachment, ChatHistory, ContinueWatching, LessonVideo, NotificationInbox, PlayQueue | Open the attachment from its thumbnail. Compare opening a chat with editing it, seeking with removing a note, and reading an alert with dismissing it. |
+| Change visibility or position | Keep the icon small inside a rectangular target. Keep space for the disclosure in leaf rows. | BalanceCard, OrderList, Panel, Sortable, TreeTable | Mask the amount, move a row, open a nested folder and return by keyboard. |
+| Confirm a choice | Use the shared label around each native checkbox. Retain the mixed channel state and individual accessible names. | NotificationPrefs, WorkoutLog | Tap near the edge of a label, check which value changed, then press Space to reverse it. |
+| Edit a record or repeat an action | Give fields, row actions, links and restore buttons enough height. Let order actions wrap. | JournalEntry, LineItemEditor, OrderHistory, VersionHistory | Compare the record with the total before removing a line, placing another order or restoring a version. |
+
+**Manuscript leads** when a table runs out of space. At 320 px the event name and the weight of a previous set broke into individual characters. The notification table now reserves space for the event and lets each channel use the width of its label. Wide workout and tree tables scroll locally. Threshold keeps the controls usable. Exchange keeps the row state and previous value with the action. TreeTable now has a scroll container around the native table. Its class, attributes and Expression settings still reach the table.
+
+### What remains to check?
+
+Of the other 140 demos, 135 still exposed a small box in the narrow fixture. Five require another state to repeat the original observation. The groups below identify the next check for each. A family can share a check without sharing a fix. For example, a reference in a sentence and a stand-alone navigation link have different spacing constraints.
+
+| Task | Next check | Inventory entries |
+| --- | --- | --- |
+| Reveal the control first | Open the sheet, drawer, command list, lens or dialog. The initial 320 px pass did not reproduce a small box. | ActionSheet, CartDrawer, Command, Loupe, ReportDialog |
+| Read, follow a reference and return | Check whether the hit area extends to the whole row. Keep a reference within prose on the same baseline. Check footnote return focus. | ActivityFeed, ApplicationStatus, ArticleHeader, AzIndex, ChapterList, FootnoteRef, Footnotes, ForumTopics, GroupCard, KnowledgeArticle, Link, NewsletterSignup, Paywall, ProductCard, ProfileCard, SearchResult, Sources, TagCloud, TrendList |
+| Locate a point, interval or cell | Measure spacing and reachable alternatives. Move by keyboard, then check the selected value after scrolling or zooming. | Annotator, AvailabilityGrid, Calendar, EventCalendar, Gantt, HabitTracker, HeatmapCalendar, Hotspots, MapPins, PresetRange, RangeCalendar, RoomBooking, Scheduler, Spreadsheet, UptimeBar |
+| Enter a value | Find the label, focus the field from its edge, type, and verify the committed value. Test reset and native picker variants separately. | ColorPicker, Combobox, ContactPicker, ContextChips, ContrastChecker, CurrencyConverter, DatePicker, DateTimePicker, FloatLabel, Formula, Gradebook, Inplace, InputNumber, InputOTP, InputTags, LanguageSwitcher, MeasureConverter, PickList, PromptInput, Quiz, RecurrencePicker, ReturnRequest, RuleBuilder, SlotPicker, StockLevels, Terminal, TimePicker, TimezonePicker, UnitConverter |
+| Select one or several values | Compare the visible mark with the enclosing label. Confirm selected, disabled and focus states after the next action. | FollowButton, Rating, Reactions, Rsvp, ShortcutRecorder, Swap, ThemeToggle, Thermostat, Toggle, ToggleGroup, VariantPicker, WishlistButton |
+| Seek, drag or resize | Check both ends of travel. Exercise a keyboard or button alternative without losing the current position. | AudioPlayer, Carousel, Kanban, Lyrics, MiniPlayer, Resizable, Slider, SliderCaptcha, StickyBoard, Transcript |
+| Move through a collection | Find the responsible link, trigger or page control. Check where focus goes when the next group opens. | DataView, EmojiPicker, FileBrowser, Layout, Menubar, NavigationMenu, Pagination, PortfolioGrid, PosterRow, PromptLibrary, SearchResults, SidebarNav, Stage, Steps, StoreLocator |
+| Reveal or dismiss information | Test an expanded and a collapsed state. The summary must remain reachable when text wraps. | Bubble, EmailView, FaqSearch, Fieldset, Marquee, NovelBox, PriceTicker, ReadMore, Reasoning, ReviewSummary, RunTrace, ShipmentTracker, Splash, ToolCall, WebhookLog |
+| Edit or invoke a command | Separate a local control from actions supplied by the example. Check adjacent commands and whether focus follows the changed record. | AnswerCompare, BillOfMaterials, CallScreen, CheckAnswers, DeployList, Editor, EmailComposer, FacetFilter, FilterBar, LogViewer, MarginComments, PickingList, PostComposer, PricingTable, SavedForm, ShareAccess, Skew, TaskList, TicketView, VoiceInput |
+
+### How the targets were checked
+
+I compared the built docs at M60 with the M61 changes in Chromium. Each sample used the first enabled instance of a control in its demo, with the inbox open. For checkboxes I measured the wrapping label when present. The 30 samples include the sortable grip both on its own and in PlayQueue. Each ran in English and Bahasa Indonesia with Continuity, Composition, Dialogue and Narration. Motion was reduced so a moving boundary could not change the result.
+
+| Viewport and input | Samples | Below the project minimum before | After |
+| --- | ---: | ---: | ---: |
+| 320 px, touch | 240 | 232 | 0 |
+| 1366 px, mouse | 240 | 128 | 0 |
+
+The center and four points 2 px inside the edges reached the intended target in both runs. The gain was more room to hit it. The small Attachment filename still appeared in the default demo scan. Its link covers the tile through a pseudo-element. The center and four edges of the tile reached that link in Chromium and Firefox at both widths and in both languages.
+
+The [browser checks](../e2e/components.mjs) cover a representative target in each of the 17 demos. They also verify the balance toggle, the surviving inbox items, checkbox taps and keyboard reversal, space for row text and expansion inside the scrolling tree. On VersionHistory, BalanceCard and NotificationPrefs the focus outline had at least 3.71∶1 contrast against the sampled surface across all six palettes, three moods and four Expressions. Restore text had at least 13.07∶1.
+
+At a 320 px viewport, TreeTable previously extended 6 px past its container and WorkoutLog extended 21 px. Both stayed within the container on the repeat pass over 446 demos. The [reduced-motion check](../e2e/motion.mjs) passed on all 880 component pages. The [axe scan](../e2e/axe.mjs) found no serious or critical violations on the 48 selected pages in either of the two tested themes.
+
+The packed consumer now ships 407,454 gzip bytes of JavaScript and 89,787 of CSS, leaving 213 bytes under the CSS limit. The single Button stayed at 1,672 and 4,427 bytes. These measurements cover the packed build. They say nothing about a reader's network speed.
+
+### Limits of the evidence
+
+The automated UX checks treated checkbox columns as empty and repeated examples of upload progress as successive loading states. Each checkbox carries a value. The upload states are separate files shown together. Keep those examples.
+
+The recorder attributed some page movement during loading to hover on NotificationPrefs and Uploader. Moving the pointer in and out four times after the fonts loaded produced no layout shifts on either page. Initial movement, spacing between balance examples, repeated graph instructions and the short description measure in Empty remain separate review items.
+
+These are automated browser observations and a visual review of selected states. No participant sessions, physical touch trials or screen reader sessions were run. The original inventory, including its 194 entries with limited evidence, stays available for comparison.

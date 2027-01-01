@@ -110,8 +110,8 @@
   flex: none;
 }
 .bless-attachment__remove {
-  width: 24px;
-  height: 24px;
+  width: var(--bless-target-min);
+  height: var(--bless-target-min);
   border: 0;
   background: transparent;
   color: var(--bless-color-text-muted);

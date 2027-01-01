@@ -21,8 +21,8 @@
 .bless-balance__eye {
   display: inline-grid;
   place-items: center;
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
   border: 0;
   background: none;
   color: inherit;

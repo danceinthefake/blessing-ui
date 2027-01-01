@@ -44,6 +44,9 @@
   justify-items: start;
 }
 .bless-inbox__open {
+  min-block-size: var(--bless-target-min);
+  display: inline-flex;
+  align-items: center;
   padding: 0;
   border: 0;
   background: none;
@@ -73,8 +76,8 @@
 }
 .bless-inbox__dismiss {
   flex: none;
-  inline-size: 24px;
-  block-size: 24px;
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
   padding: 0;
   border: 0;
   background: transparent;
