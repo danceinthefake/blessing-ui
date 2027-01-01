@@ -1,6 +1,6 @@
 .bless-listbox {
   border-radius: var(--bless-radius);
-  --_row: 36px;
+  --_row: max(36px, var(--bless-target-min));
   display: block;
   max-height: calc(var(--_rows, 1000) * var(--_row));
   overflow-y: auto;

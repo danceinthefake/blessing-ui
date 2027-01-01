@@ -15,6 +15,7 @@
   transform: scaleX(1);
 }
 .bless-combobox__input {
+  min-block-size: var(--bless-target-min);
   flex: 1;
   min-width: 60px;
   height: calc(var(--_h) - 2 * var(--bless-space-1));
@@ -25,13 +26,17 @@
 .bless-combobox--open .bless-combobox__chevron {
   transform: translateY(-50%) scaleY(-1);
 }
-.bless-combobox__chip {
+.bless-combobox .bless-combobox__chip {
+  white-space: normal;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   gap: 4px;
   font-size: var(--bless-text-xs);
 }
 .bless-combobox__chip-x {
+  min-inline-size: var(--bless-target-min);
+  min-block-size: var(--bless-target-min);
   border: 0;
   background: transparent;
   color: inherit;
@@ -62,6 +67,7 @@
   scrollbar-width: thin;
 }
 .bless-combobox__option {
+  min-block-size: var(--bless-target-min);
   display: flex;
   align-items: center;
   gap: var(--bless-space-2);

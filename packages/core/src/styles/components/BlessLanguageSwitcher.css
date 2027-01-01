@@ -13,7 +13,7 @@
   stroke-width: 1.2;
 }
 .bless-lang__select {
-  min-block-size: 2.25rem;
+  min-block-size: max(2.25rem, var(--bless-target-min));
   padding: 0 var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
@@ -22,7 +22,7 @@
 }
 .bless-lang__select:focus-visible,
 .bless-lang__link:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
 }
 .bless-lang--links ul {
@@ -34,6 +34,9 @@
   list-style: none;
 }
 .bless-lang__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--bless-target-min);
   color: var(--bless-color-text-muted);
   text-decoration: underline;
   text-underline-offset: 0.2em;

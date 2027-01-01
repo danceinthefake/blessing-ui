@@ -25,8 +25,8 @@
   gap: var(--bless-space-1);
 }
 .bless-contrast__swatch {
-  inline-size: 2.4rem;
-  block-size: 2.4rem;
+  inline-size: max(2.4rem, var(--bless-target-min));
+  block-size: max(2.4rem, var(--bless-target-min));
   padding: 2px;
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
@@ -42,8 +42,8 @@
   font-size: var(--bless-text-sm);
 }
 .bless-contrast__swap {
-  inline-size: 2.4rem;
-  block-size: 2.4rem;
+  inline-size: max(2.4rem, var(--bless-target-min));
+  block-size: max(2.4rem, var(--bless-target-min));
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
   color: inherit;
@@ -53,7 +53,7 @@
 .bless-contrast__swatch:focus-visible,
 .bless-contrast__hex:focus-visible,
 .bless-contrast__swap:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 1px;
 }
 .bless-contrast__sample {

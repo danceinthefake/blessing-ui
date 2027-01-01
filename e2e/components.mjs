@@ -42,6 +42,7 @@ export async function checkComponents(browser, base) {
       await checkDates(page, url);
       await checkGrids(page, url);
       await checkMarks(page, url);
+      await checkPicking(page, url);
       await checkEditing(page, url);
     } finally {
       await page.close();
@@ -720,6 +721,77 @@ async function checkEditing(page, url) {
   await expect(terminal.locator(".bless-term__line").last()).toHaveText("chapter");
   await command.press("ArrowUp");
   await expect(command).toHaveValue("echo chapter");
+}
+
+async function checkPicking(page, url) {
+  const color = await openReference(page, url, "color-picker");
+  await checkTarget(color.locator(".bless-color__well").first());
+  await color.locator('input[type="color"]').first().fill("#123456");
+  await expect(color.locator("output")).toHaveText("#123456");
+
+  const contrast = await openReference(page, url, "contrast-checker");
+  const hex = contrast.locator(".bless-contrast__hex");
+  await hex.first().fill("#zz");
+  await expect(contrast.locator(".bless-contrast__invalid")).toBeVisible();
+  await hex.first().fill("#123456");
+  await contrast.locator(".bless-contrast__swap").press("Enter");
+  await expect(hex.last()).toHaveValue("#123456");
+  await expect(contrast.locator(".bless-contrast__invalid")).toHaveCount(0);
+
+  const combo = await openReference(page, url, "combobox");
+  const single = combo.locator("#d-one");
+  await single.fill("加藤");
+  await single.press("Enter");
+  await expect(combo.locator("small").first()).toContainText("megumi");
+  const remove = combo.locator(".bless-combobox__chip-x").first();
+  await checkTarget(remove);
+  await remove.tap();
+  await expect(combo.locator("#d-many")).toBeFocused();
+  await expect(combo.locator("small").last()).not.toContainText("megumi");
+
+  const contacts = await openReference(page, url, "contact-picker");
+  await contacts.locator('input[type="search"]').fill("Budi");
+  await contacts.locator(".bless-contacts__row").first().tap();
+  await expect(contacts.locator(".bless-contacts__chosen")).toContainText("Budi");
+
+  const dates = await openReference(page, url, "date-picker");
+  const native = dates.locator('input[type="date"]').first();
+  await checkTarget(native);
+  await native.fill("2026-11-15");
+  await expect(dates.locator("small")).toHaveText("2026-11-15");
+  await native.fill("");
+  await expect(dates.locator("small")).toBeEmpty();
+  const range = dates.locator(".bless-datepicker__trigger").first();
+  await range.press("Enter");
+  await expect(range).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(range).toBeFocused();
+
+  const schedule = await openReference(page, url, "date-time-picker");
+  await schedule.locator('input[type="time"]').fill("20:00");
+  await expect(schedule.locator("code")).toHaveText("2026-11-14T20:00");
+  const time = await openReference(page, url, "time-picker");
+  await time.locator("#d-t").fill("21:30");
+  await expect(time.locator("small")).toHaveText("21:30");
+
+  const zones = await openReference(page, url, "timezone-picker");
+  const zone = zones.locator("#d-tz");
+  await zone.fill("Tokyo");
+  await zone.press("Enter");
+  await expect(zones.locator("small")).toContainText("Asia/Tokyo");
+
+  const language = await openReference(page, url, "language-switcher");
+  await language.locator("select").selectOption("id");
+  await expect(language.locator("p")).toContainText("id");
+
+  const lists = await openReference(page, url, "pick-list");
+  const boxes = lists.getByRole("listbox");
+  const first = boxes.first().getByRole("option").first();
+  await checkTarget(first);
+  await first.tap();
+  await lists.getByRole("button").first().press("Enter");
+  await expect(boxes.last()).toBeFocused();
+  await expect(boxes.last()).toContainText("加藤恵");
 }
 
 async function openReference(page, url, slug) {

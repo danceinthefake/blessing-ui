@@ -218,3 +218,11 @@ The 15 entries in this group bring the total reviewed to 68 of 157. The other 89
 **Threshold leads** for FloatLabel, Inplace, InputNumber, InputOTP and InputTags. A reader should be able to start at the edge of the field and reach the last digit or the close button. FloatLabel already passed. At 320 px the six code cells used to overflow by 30 px. They now share one line at about 36 × 48 px each. Manuscript keeps the digits grouped. Exchange accepts a whole code from the first cell and supports Backspace across cells. In the Inplace example, Enter now returns focus to the updated title. Chromium previously sent the default click to the restored button and reopened the editor.
 
 **Exchange leads** for Formula, ContextChips, PromptInput and Terminal. Each action yields something the reader can check, from a corrected total to a recalled command. Threshold enlarges the correction, add and typing targets. Manuscript keeps the result beside the expression and the response after its command.
+
+### M71 · Can I pick a value and change my mind?
+
+**Threshold leads** for ColorPicker, ContrastChecker and LanguageSwitcher. The color well used to shrink beside six presets. The presets now wrap, and the well, swap button and language choices respect the input target size. Manuscript keeps each hex value with its swatch. Exchange lets the reader repair an invalid color and swap it with the background.
+
+**Exchange leads** for Combobox, ContactPicker, TimezonePicker and PickList. A selection should be easy to revise. Removing a Combobox chip returns focus to its input, and moving a list item leaves focus in the receiving list. Threshold gives the remove button, search field and options a larger hit area. Manuscript lets a long selected name wrap and keeps the list height tied to its row count.
+
+**Manuscript leads** for DatePicker, TimePicker and DateTimePicker. Changing the time should leave the chosen date intact. Threshold keeps the small time field, native date input and range trigger reachable. Exchange supports clearing the date and closing the range picker with Escape. The checks exercise the native input value and the custom trigger. They do not operate an OS picker dialog.
