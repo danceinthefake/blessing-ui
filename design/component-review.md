@@ -53,7 +53,7 @@ The first 17 demos cover repeated actions with distinct consequences. Names belo
 
 **Manuscript leads** when a table runs out of space. At 320 px the event name and the weight of a previous set broke into individual characters. The notification table now reserves space for the event and lets each channel use the width of its label. Wide workout and tree tables scroll locally. Threshold keeps the controls usable. Exchange keeps the row state and previous value with the action. TreeTable now has a scroll container around the native table. Its class, attributes and Expression settings still reach the table.
 
-### What remains to check?
+### Which targets needed another check after M61?
 
 Of the other 140 demos, 135 still exposed a small box in the narrow fixture. Five require another state to repeat the original observation. The groups below identify the next check for each. A family can share a check without sharing a fix. For example, a reference in a sentence and a stand-alone navigation link have different spacing constraints.
 
@@ -105,3 +105,30 @@ Manuscript leads for Loupe because the detail at the edge must stay visible. Thr
 The [browser checks](../e2e/components.mjs) exercised both languages in Chromium and Firefox at 320 px. In Chromium, 14 samples per language and Expression included both sheet layouts, the open panels, the inline command scope and the image. With reduced motion, 56 of 112 touch samples at 320 px and 16 of 112 mouse samples at 1366 px fell below the project minimum before the change. All 224 cleared it afterwards. The center and four points 2 px inside the edges reached each control. At full travel the 270 px lens preview now fits its width.
 
 Across six palettes, three moods and four Expressions the sampled cart removal outline, report radio outline and search focus line measured at least 3.71∶1 against their surfaces. The packed consumer measured 407,623 gzip bytes of JavaScript and 89,833 of CSS. The UX scan still flagged the 1.8 line height on the Loupe instruction and movement during page load. Command keycaps identify different shortcuts and stay visible. These checks used automation and selected screenshots. No participant sessions were run.
+
+## M63 · Can I change my mind?
+
+Tap the second star, then tap it again. In Firefox the rating could clear while the stars still showed the old score. In Chromium pressing Space on the selected radio could leave the choice in place.
+
+**Exchange leads for Rating** because the visible score must agree with the submitted value. Only a mouse previews a score on hover. Choosing a value or using the keyboard ends the preview. Space on the selected radio clears the score and keeps focus there. Manuscript distinguishes empty stars and hearts by their outline and keeps read-only scores compact. Threshold gives each enabled label the full target.
+
+**Threshold leads for the other eleven controls** because a small mark can be hard to reach even when the current choice is clear. FollowButton, Reactions, Rsvp, ShortcutRecorder, Swap, ThemeToggle, Thermostat, Toggle, ToggleGroup, VariantPicker and WishlistButton use the shared minimum on the button or label. Manuscript keeps five sizes together in the narrow example and lets thermostat modes wrap when needed. Exchange keeps the outcome visible. Changing size preserves the selected color, switching the thermostat off disables adjustments and Escape restores the previous shortcut.
+
+### What changed in the browser?
+
+The [browser checks](../e2e/components.mjs) cover touch and keyboard changes in English and Bahasa Indonesia. The Chromium comparison used 16 samples per language and Expression at each width, with motion reduced.
+
+| Viewport and input | Samples | Below the project minimum at M61 | After M63 |
+| --- | ---: | ---: | ---: |
+| 320 px, touch | 128 | 116 | 0 |
+| 1366 px, mouse | 128 | 40 | 0 |
+
+Across M62 and M63, browser hit testing at the center and four points 2 px inside the edges reached the intended control in all 480 samples, both before and after. The change gives each action more room. The [accessibility scan](../e2e/axe.mjs) reported no serious or critical violations on 32 pages in two themes. Toggle and ToggleGroup share a page. The [reduced-motion check](../e2e/motion.mjs) passed on all 880 component pages.
+
+Across the six palettes, three moods and four Expressions, sampled text and rating marks measured at least 4.5∶1 against their surfaces. Toggle and FollowButton focus outlines measured at least 3.71∶1. The packed consumer measured 407,725 gzip bytes of JavaScript and 89,929 of CSS, leaving 71 bytes under the CSS budget. The single Button stayed at 1,672 and 4,427 bytes.
+
+The UX scan flagged borders inside the preview. The cart quantity and selected variant each need a boundary within that example. The diagonal across a sold-out size communicates availability. The ShortcutRecorder hint still has a 1.8 line height. Repeated hover after fonts loaded produced no layout shifts. The reviewed examples fit at 375, 768, 1024 and 1366 px. This was an automated review with selected visual checks. No participant, physical touch or screen reader sessions were run.
+
+### What remains to check?
+
+M61 through M63 covered 34 of the 157 original target warnings. The [table above](#which-targets-needed-another-check-after-m61) lists the seven remaining groups alongside the two completed in M62 and M63. Of the 123 entries left to investigate, 19 concern reading and following a reference. Check the full clickable area of each link and where focus returns after a footnote.

@@ -1,6 +1,8 @@
 .bless-rating {
   --_s: 24px;
   display: inline-flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
   gap: 2px;
   margin: 0;
   padding: 0;
@@ -21,12 +23,16 @@
   height: var(--_s);
   font-size: var(--_s);
   line-height: 1;
-  color: var(--bless-color-border);
+  color: var(--bless-color-text-muted);
   cursor: pointer;
   transform: skewX(var(--bless-skew));
   transition:
     color var(--bless-duration-fast),
     var(--bless-lean-transition);
+}
+.bless-rating:enabled .bless-rating__star {
+  min-inline-size: var(--bless-target-min);
+  min-block-size: var(--bless-target-min);
 }
 .bless-rating__star > span {
   transform: skewX(var(--bless-skew-counter));

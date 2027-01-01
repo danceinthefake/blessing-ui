@@ -1,4 +1,6 @@
 .bless-swap {
+  min-inline-size: var(--bless-target-min);
+  min-block-size: var(--bless-target-min);
   border-radius: var(--bless-radius);
   position: relative;
   display: inline-grid;

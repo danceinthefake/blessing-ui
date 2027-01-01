@@ -35,6 +35,7 @@ export async function checkComponents(browser, base) {
       await checkFeedback(page, url, id);
       await checkTouchTargets(page, url);
       await checkOpenControls(page, url);
+      await checkChoices(page, url);
     } finally {
       await page.close();
     }
@@ -139,6 +140,116 @@ async function checkOpenControls(page, url) {
   await picture.press("Escape");
   await expect(picture.locator(".bless-loupe__lens")).toBeHidden();
   await expect(picture).toBeFocused();
+}
+
+async function checkChoices(page, url) {
+  const previews = page.locator(".demo__preview");
+  const preview = previews.first();
+  async function choice(slug, selector) {
+    await page.goto(url + slug);
+    await ready(page);
+    const control = preview.locator(selector).first();
+    await checkTarget(control);
+    assert.ok(await preview.evaluate((el) => el.scrollWidth <= el.clientWidth), slug);
+    return control;
+  }
+
+  const follow = await choice("follow-button", ".bless-follow__button");
+  const initial = await follow.textContent();
+  await follow.tap();
+  await expect(follow).not.toHaveText(initial);
+  await follow.press("Space");
+  await expect(follow).toHaveText(initial);
+
+  for (const [slug, selector] of [
+    ["reactions", ".bless-reactions__chip"],
+    ["rsvp", ".bless-rsvp__answer"],
+    ["wishlist-button", ".bless-wish__button"],
+  ]) {
+    const button = await choice(slug, selector);
+    await button.tap({ position: { x: 22, y: 40 } });
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await button.press("Space");
+    await expect(button).toHaveAttribute("aria-pressed", "false");
+    if (slug === "reactions") await checkTarget(preview.locator(".bless-reactions__add"));
+  }
+
+  const toggle = await choice("toggle", ".bless-toggle");
+  await toggle.tap();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await toggle.press("Space");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(preview.locator(".bless-toggle").last()).toBeDisabled();
+  const groups = previews.locator(".bless-toggle-group");
+  const center = groups.first().locator("button").nth(1);
+  await checkTarget(center);
+  await center.tap();
+  await expect(center).toHaveAttribute("aria-pressed", "true");
+  await expect(groups.first().locator('[aria-pressed="true"]')).toHaveCount(1);
+  await groups.last().locator("button").last().press("Space");
+  await expect(groups.last().locator('[aria-pressed="true"]')).toHaveCount(3);
+
+  const swap = await choice("swap", ".bless-swap");
+  await swap.tap({ position: { x: 22, y: 40 } });
+  await expect(swap.locator("input")).toBeChecked();
+  await swap.locator("input").press("Space");
+  await expect(swap.locator("input")).not.toBeChecked();
+  await expect(preview.locator(".bless-swap input").last()).toBeDisabled();
+
+  const shortcut = await choice("shortcut-recorder", ".bless-shortcut__btn");
+  const binding = await shortcut.getAttribute("aria-label");
+  await shortcut.tap();
+  await expect(preview.locator(".bless-shortcut--rec")).toHaveCount(1);
+  await shortcut.press("Escape");
+  await expect(shortcut).toHaveAttribute("aria-label", binding);
+  await expect(shortcut).toBeFocused();
+
+  const star = await choice("rating", ".bless-rating__star");
+  const stars = preview.locator("fieldset").first().getByRole("radio");
+  await star.tap({ position: { x: 22, y: 40 } });
+  await expect(stars.first()).toBeChecked();
+  await stars.first().press("ArrowRight");
+  await expect(stars.nth(1)).toBeChecked();
+  await expect(stars.nth(1)).toBeFocused();
+  await stars.nth(1).press("Space");
+  await expect(preview.locator("fieldset").first().locator(":checked")).toHaveCount(0);
+  await expect(preview.locator("fieldset").last().locator("input").first()).toBeDisabled();
+  await expect(star.locator("span")).toHaveText("☆");
+  await stars.nth(1).press("Space");
+  await expect(stars.nth(1)).toBeChecked();
+  await expect(star.locator("span")).toHaveText("★");
+  await preview.locator("fieldset").first().locator("label").nth(1).tap();
+  await expect(stars.nth(1)).not.toBeChecked();
+  await expect(star.locator("span")).toHaveText("☆");
+
+  await choice("thermostat", ".bless-thermo__mode span");
+  const off = preview.locator('.bless-thermo__mode:has([value="off"])');
+  await off.tap();
+  const warmer = preview.locator(".bless-thermo__nudge button").last();
+  await expect(warmer).toBeDisabled();
+  await off.locator("input").press("ArrowLeft");
+  await expect(warmer).toBeEnabled();
+
+  const swatch = await choice("variant-picker", ".bless-variant__value.is-swatch");
+  const sizes = preview.locator(".bless-variant__value:not(.is-swatch)");
+  await checkTarget(sizes.nth(1));
+  await sizes.nth(1).tap();
+  await expect(sizes.nth(1).locator("input")).toBeChecked();
+  await expect(swatch.locator("input")).toBeChecked();
+  await expect(sizes.first().locator("input")).toBeDisabled();
+
+  const theme = await choice("theme-toggle", ".bless-theme-toggle");
+  const modes = preview.locator(".bless-toggle");
+  const previous = await modes.evaluateAll((buttons) =>
+    buttons.findIndex((button) => button.getAttribute("aria-pressed") === "true"),
+  );
+  assert.ok(previous >= 0, "the theme group shows the current setting");
+  await checkTarget(modes.last());
+  const dark = previous !== (await modes.count()) - 1;
+  await (dark ? modes.last() : modes.first()).tap();
+  await expect(theme).toHaveAttribute("aria-pressed", String(dark));
+  await modes.nth(previous).press("Space");
+  await expect(modes.nth(previous)).toHaveAttribute("aria-pressed", "true");
 }
 
 async function checkTarget(control) {
