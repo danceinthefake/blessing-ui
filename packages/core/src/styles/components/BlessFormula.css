@@ -12,7 +12,7 @@
 .bless-formula__input {
   box-sizing: border-box;
   width: 100%;
-  min-height: 36px;
+  min-height: max(36px, var(--bless-target-min));
   padding: var(--bless-space-1) var(--bless-space-3);
   background: var(--bless-color-bg);
   border: var(--bless-border-width) solid var(--bless-color-border);
@@ -31,6 +31,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--bless-space-1);
+}
+.bless-formula__chip,
+.bless-formula__fix {
+  min-height: var(--bless-target-min);
+  min-width: var(--bless-target-min);
 }
 .bless-formula__chip {
   padding: 2px var(--bless-space-2);

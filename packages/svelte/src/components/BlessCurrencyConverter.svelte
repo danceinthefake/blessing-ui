@@ -29,7 +29,7 @@
   import "@blessing-ui/core/styles/component-expressions.css";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
-  import "@blessing-ui/core/styles/components/BlessCurrencyConverter.css";
+  import "@blessing-ui/core/styles/converter.css";
 
   let {
     expression,

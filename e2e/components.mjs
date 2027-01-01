@@ -42,6 +42,7 @@ export async function checkComponents(browser, base) {
       await checkDates(page, url);
       await checkGrids(page, url);
       await checkMarks(page, url);
+      await checkEditing(page, url);
     } finally {
       await page.close();
     }
@@ -620,6 +621,105 @@ async function checkMarks(page, url) {
   await page.mouse.move(x + 1, y + 10, { steps: 4 });
   await page.mouse.up();
   await expect(periods.first()).toBeFocused();
+}
+
+async function checkEditing(page, url) {
+  for (const slug of ["currency-converter", "measure-converter", "unit-converter"]) {
+    const preview = await openReference(page, url, slug);
+    const amount = preview.locator("input");
+    await checkTarget(amount);
+    await amount.tap({ position: { x: 3, y: 22 } });
+    await expect(amount).toBeFocused();
+    const result = preview.locator("output");
+    const before = await result.textContent();
+    await amount.fill("12");
+    await expect(result).not.toHaveText(before);
+    const units = preview.locator("select");
+    const from = await units.first().inputValue();
+    const to = await units.last().inputValue();
+    const swap = preview.locator('button[class$="__swap"]');
+    await checkTarget(swap);
+    await swap.press("Enter");
+    await expect(units.first()).toHaveValue(to);
+    await expect(units.last()).toHaveValue(from);
+  }
+
+  const numbers = await openReference(page, url, "input-number");
+  const quantity = numbers.locator(".bless-number__control").first();
+  await checkTarget(quantity);
+  await quantity.press("End");
+  await expect(quantity).toHaveAttribute("aria-valuenow", "9");
+  await numbers.locator(".bless-number__btn").first().tap();
+  await expect(quantity).toHaveAttribute("aria-valuenow", "8");
+
+  const codes = await openReference(page, url, "input-otp");
+  const digits = codes.locator(".bless-otp").first().locator("input");
+  await digits.first().fill("12345");
+  await expect(digits.last()).toBeFocused();
+  await digits.last().press("Backspace");
+  await expect(digits.nth(4)).toBeFocused();
+  await page.keyboard.type("56");
+  await expect(codes.locator("small")).toContainText("123456");
+
+  const tags = await openReference(page, url, "input-tags");
+  const entry = tags.locator(".bless-tags__input");
+  await checkTarget(entry);
+  await entry.fill("chapter");
+  await entry.press("Enter");
+  await expect(tags.locator("small")).toContainText("chapter");
+  await tags.locator(".bless-chip__remove").last().tap();
+  await expect(tags.locator("small")).not.toContainText("chapter");
+
+  const inline = await openReference(page, url, "inplace");
+  const title = inline.locator(".bless-inplace__display");
+  await title.press("Enter");
+  await expect(inline.locator("input")).toBeFocused();
+  await checkTarget(inline.locator(".bless-inplace__close"));
+  await inline.locator("input").fill("Chapter 2");
+  await page.keyboard.press("Enter");
+  await expect(title).toBeFocused();
+  await expect(title).toHaveText("Chapter 2");
+
+  const formula = await openReference(page, url, "formula");
+  const expression = formula.locator("input");
+  await expression.fill("pric * qty");
+  await expect(expression).toHaveAttribute("aria-invalid", "true");
+  const fix = formula.locator(".bless-formula__fix");
+  await checkTarget(fix);
+  await fix.press("Enter");
+  await expect(expression).toHaveValue("price * qty");
+  await expect(formula.locator(".bless-formula__value")).toContainText("50");
+
+  const floating = await openReference(page, url, "float-label");
+  const name = floating.locator("input").first();
+  await name.tap({ position: { x: 2, y: 22 } });
+  await expect(name).toBeFocused();
+  await name.fill("Ana");
+  await name.press("Tab");
+  await expect(name).toHaveValue("Ana");
+
+  const context = await openReference(page, url, "context-chips");
+  await context.locator(".bless-ctxchips__add").tap();
+  await expect(context).toContainText(/(notes|catatan)-5\.md/);
+  await context.locator(".bless-chip__remove").last().tap();
+  await expect(context).not.toContainText(/(notes|catatan)-5\.md/);
+
+  const prompt = await openReference(page, url, "prompt-input");
+  const draft = prompt.locator("textarea");
+  await checkTarget(draft);
+  await draft.fill("Next chapter");
+  await draft.press("Enter");
+  await expect(prompt).toContainText("Next chapter");
+  await expect(draft).toHaveValue("");
+
+  const terminal = await openReference(page, url, "terminal");
+  const command = terminal.locator("input");
+  await checkTarget(command);
+  await command.fill("echo chapter");
+  await command.press("Enter");
+  await expect(terminal.locator(".bless-term__line").last()).toHaveText("chapter");
+  await command.press("ArrowUp");
+  await expect(command).toHaveValue("echo chapter");
 }
 
 async function openReference(page, url, slug) {

@@ -1,12 +1,14 @@
 .bless-otp {
   display: inline-flex;
   align-items: center;
-  gap: var(--bless-space-2);
+  max-width: 100%;
+  gap: var(--bless-space-1);
   font-family: var(--bless-font-sans);
 }
 .bless-otp__cell {
   border-radius: 0;
-  width: 40px;
+  width: max(40px, var(--bless-target-min));
+  min-width: 0;
   height: 48px;
   box-sizing: border-box;
   border: 0;
@@ -26,7 +28,7 @@
   background: var(--bless-color-bg);
 }
 .bless-otp__cell:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
 }
 .bless-otp__sep {

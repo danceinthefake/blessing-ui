@@ -210,3 +210,11 @@ The packed consumer changed from 408,148 to 409,131 gzip bytes of JavaScript and
 ### What remains to check?
 
 The 15 entries in this group bring the total reviewed to 68 of 157. The other 89 span five groups in the [inventory](#which-targets-needed-another-check-after-m61). Next, check the 29 entries in “Enter a value” from label and focus through editing, reset and confirmation.
+
+### M70 · Can I finish an edit without losing my place?
+
+**Manuscript leads** for CurrencyConverter, MeasureConverter and UnitConverter. The amount comes first, even in a narrow panel on a wide screen. A shared container rule keeps the source, swap and destination in reading order. Threshold gives the fields and swap button room for a fingertip. Exchange shows the recalculated value and lets the reader reverse the conversion.
+
+**Threshold leads** for FloatLabel, Inplace, InputNumber, InputOTP and InputTags. A reader should be able to start at the edge of the field and reach the last digit or the close button. FloatLabel already passed. At 320 px the six code cells used to overflow by 30 px. They now share one line at about 36 × 48 px each. Manuscript keeps the digits grouped. Exchange accepts a whole code from the first cell and supports Backspace across cells. In the Inplace example, Enter now returns focus to the updated title. Chromium previously sent the default click to the restored button and reopened the editor.
+
+**Exchange leads** for Formula, ContextChips, PromptInput and Terminal. Each action yields something the reader can check, from a corrected total to a recalled command. Threshold enlarges the correction, add and typing targets. Manuscript keeps the result beside the expression and the response after its command.

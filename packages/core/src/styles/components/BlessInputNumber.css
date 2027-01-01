@@ -2,7 +2,7 @@
   --_h: 40px;
   display: inline-flex;
   align-items: stretch;
-  height: var(--_h);
+  min-height: max(var(--_h), calc(var(--bless-target-min) + 2 * var(--bless-border-width)));
   background: transparent; /* a line you write on, not a box */
   border-radius: 0;
   border-bottom: calc(1.5 * var(--bless-border-width)) solid var(--bless-color-field-edge);
@@ -42,7 +42,7 @@
   color: var(--bless-color-text-muted);
 }
 .bless-number__btn {
-  width: var(--_h);
+  min-width: max(var(--_h), var(--bless-target-min));
   border: 0;
   background: transparent;
   color: var(--bless-color-text-muted);
