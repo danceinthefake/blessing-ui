@@ -31,6 +31,7 @@
   transform: none;
 }
 .bless-tags__input {
+  min-block-size: var(--bless-target-min);
   flex: 1;
   min-width: 80px;
   padding: var(--bless-space-1);

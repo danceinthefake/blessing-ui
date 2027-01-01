@@ -151,8 +151,8 @@
       <!-- material for the question, for example a code sample -->
       {@render before?.({ question: q, index: at })}
       <fieldset class="bless-quiz__set">
-        <legend class="bless-quiz__question bless-quiz__focus" tabindex="-1">
-          {q.question}
+        <legend class="bless-quiz__question">
+          <span class="bless-quiz__focus" tabindex="-1">{q.question}</span>
         </legend>
         {#each q.choices as c, i (i)}
           <label

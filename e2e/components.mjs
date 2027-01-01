@@ -42,6 +42,9 @@ export async function checkComponents(browser, base) {
       await checkDates(page, url);
       await checkGrids(page, url);
       await checkMarks(page, url);
+      await checkEditing(page, url);
+      await checkPicking(page, url);
+      await checkConfirming(page, url);
     } finally {
       await page.close();
     }
@@ -620,6 +623,257 @@ async function checkMarks(page, url) {
   await page.mouse.move(x + 1, y + 10, { steps: 4 });
   await page.mouse.up();
   await expect(periods.first()).toBeFocused();
+}
+
+async function checkEditing(page, url) {
+  for (const slug of ["currency-converter", "measure-converter", "unit-converter"]) {
+    const preview = await openReference(page, url, slug);
+    const amount = preview.locator("input");
+    await checkTarget(amount);
+    await amount.tap({ position: { x: 3, y: 22 } });
+    await expect(amount).toBeFocused();
+    const result = preview.locator("output");
+    const before = await result.textContent();
+    await amount.fill("12");
+    await expect(result).not.toHaveText(before);
+    const units = preview.locator("select");
+    const from = await units.first().inputValue();
+    const to = await units.last().inputValue();
+    const swap = preview.locator('button[class$="__swap"]');
+    await checkTarget(swap);
+    await swap.press("Enter");
+    await expect(units.first()).toHaveValue(to);
+    await expect(units.last()).toHaveValue(from);
+  }
+
+  const numbers = await openReference(page, url, "input-number");
+  const quantity = numbers.locator(".bless-number__control").first();
+  await checkTarget(quantity);
+  await quantity.press("End");
+  await expect(quantity).toHaveAttribute("aria-valuenow", "9");
+  await numbers.locator(".bless-number__btn").first().tap();
+  await expect(quantity).toHaveAttribute("aria-valuenow", "8");
+
+  const codes = await openReference(page, url, "input-otp");
+  const digits = codes.locator(".bless-otp").first().locator("input");
+  await digits.first().fill("12345");
+  await expect(digits.last()).toBeFocused();
+  await digits.last().press("Backspace");
+  await expect(digits.nth(4)).toBeFocused();
+  await page.keyboard.type("56");
+  await expect(codes.locator("small")).toContainText("123456");
+
+  const tags = await openReference(page, url, "input-tags");
+  const entry = tags.locator(".bless-tags__input");
+  await checkTarget(entry);
+  await entry.fill("chapter");
+  await entry.press("Enter");
+  await expect(tags.locator("small")).toContainText("chapter");
+  await tags.locator(".bless-chip__remove").last().tap();
+  await expect(tags.locator("small")).not.toContainText("chapter");
+
+  const inline = await openReference(page, url, "inplace");
+  const title = inline.locator(".bless-inplace__display");
+  await title.press("Enter");
+  await expect(inline.locator("input")).toBeFocused();
+  await checkTarget(inline.locator(".bless-inplace__close"));
+  await inline.locator("input").fill("Chapter 2");
+  await page.keyboard.press("Enter");
+  await expect(title).toBeFocused();
+  await expect(title).toHaveText("Chapter 2");
+
+  const formula = await openReference(page, url, "formula");
+  const expression = formula.locator("input");
+  await expression.fill("pric * qty");
+  await expect(expression).toHaveAttribute("aria-invalid", "true");
+  const fix = formula.locator(".bless-formula__fix");
+  await checkTarget(fix);
+  await fix.press("Enter");
+  await expect(expression).toHaveValue("price * qty");
+  await expect(formula.locator(".bless-formula__value")).toContainText("50");
+
+  const floating = await openReference(page, url, "float-label");
+  const name = floating.locator("input").first();
+  await name.tap({ position: { x: 2, y: 22 } });
+  await expect(name).toBeFocused();
+  await name.fill("Ana");
+  await name.press("Tab");
+  await expect(name).toHaveValue("Ana");
+
+  const context = await openReference(page, url, "context-chips");
+  await context.locator(".bless-ctxchips__add").tap();
+  await expect(context).toContainText(/(notes|catatan)-5\.md/);
+  await context.locator(".bless-chip__remove").last().tap();
+  await expect(context).not.toContainText(/(notes|catatan)-5\.md/);
+
+  const prompt = await openReference(page, url, "prompt-input");
+  const draft = prompt.locator("textarea");
+  await checkTarget(draft);
+  await draft.fill("Next chapter");
+  await draft.press("Enter");
+  await expect(prompt).toContainText("Next chapter");
+  await expect(draft).toHaveValue("");
+
+  const terminal = await openReference(page, url, "terminal");
+  const command = terminal.locator("input");
+  await checkTarget(command);
+  await command.fill("echo chapter");
+  await command.press("Enter");
+  await expect(terminal.locator(".bless-term__line").last()).toHaveText("chapter");
+  await command.press("ArrowUp");
+  await expect(command).toHaveValue("echo chapter");
+}
+
+async function checkPicking(page, url) {
+  const color = await openReference(page, url, "color-picker");
+  await checkTarget(color.locator(".bless-color__well").first());
+  await color.locator('input[type="color"]').first().fill("#123456");
+  await expect(color.locator("output")).toHaveText("#123456");
+
+  const contrast = await openReference(page, url, "contrast-checker");
+  const hex = contrast.locator(".bless-contrast__hex");
+  await hex.first().fill("#zz");
+  await expect(contrast.locator(".bless-contrast__invalid")).toBeVisible();
+  await hex.first().fill("#123456");
+  await contrast.locator(".bless-contrast__swap").press("Enter");
+  await expect(hex.last()).toHaveValue("#123456");
+  await expect(contrast.locator(".bless-contrast__invalid")).toHaveCount(0);
+
+  const combo = await openReference(page, url, "combobox");
+  const single = combo.locator("#d-one");
+  await single.fill("加藤");
+  await single.press("Enter");
+  await expect(combo.locator("small").first()).toContainText("megumi");
+  const remove = combo.locator(".bless-combobox__chip-x").first();
+  await checkTarget(remove);
+  await remove.tap();
+  await expect(combo.locator("#d-many")).toBeFocused();
+  await expect(combo.locator("small").last()).not.toContainText("megumi");
+
+  const contacts = await openReference(page, url, "contact-picker");
+  await contacts.locator('input[type="search"]').fill("Budi");
+  await contacts.locator(".bless-contacts__row").first().tap();
+  await expect(contacts.locator(".bless-contacts__chosen")).toContainText("Budi");
+
+  const dates = await openReference(page, url, "date-picker");
+  const native = dates.locator('input[type="date"]').first();
+  await checkTarget(native);
+  await native.fill("2026-11-15");
+  await expect(dates.locator("small")).toHaveText("2026-11-15");
+  await native.fill("");
+  await expect(dates.locator("small")).toBeEmpty();
+  const range = dates.locator(".bless-datepicker__trigger").first();
+  await range.press("Enter");
+  await expect(range).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(range).toBeFocused();
+
+  const schedule = await openReference(page, url, "date-time-picker");
+  await schedule.locator('input[type="time"]').fill("20:00");
+  await expect(schedule.locator("code")).toHaveText("2026-11-14T20:00");
+  const time = await openReference(page, url, "time-picker");
+  await time.locator("#d-t").fill("21:30");
+  await expect(time.locator("small")).toHaveText("21:30");
+
+  const zones = await openReference(page, url, "timezone-picker");
+  const zone = zones.locator("#d-tz");
+  await zone.fill("Tokyo");
+  await zone.press("Enter");
+  await expect(zones.locator("small")).toContainText("Asia/Tokyo");
+
+  const language = await openReference(page, url, "language-switcher");
+  await language.locator("select").selectOption("id");
+  await expect(language.locator("p")).toContainText("id");
+
+  const lists = await openReference(page, url, "pick-list");
+  const boxes = lists.getByRole("listbox");
+  const first = boxes.first().getByRole("option").first();
+  await checkTarget(first);
+  await first.tap();
+  await lists.getByRole("button").first().press("Enter");
+  await expect(boxes.last()).toBeFocused();
+  await expect(boxes.last()).toContainText("加藤恵");
+}
+
+async function checkConfirming(page, url) {
+  const grades = await openReference(page, url, "gradebook");
+  const scores = grades.locator("tbody tr").first().locator("input");
+  const score = scores.first();
+  await checkTarget(score);
+  await scores.last().focus();
+  for (let i = (await scores.count()) - 1; i > 0; i--) await page.keyboard.press("Shift+Tab");
+  await expect(score).toBeFocused();
+  const name = await grades.locator("tbody th").first().boundingBox();
+  assert.ok(name.width >= 96, "Leave room to read the student name");
+  assert.ok((await score.boundingBox()).x >= name.x + name.width);
+  const average = grades.locator("tbody .bless-grades__avg").first();
+  const initial = await average.textContent();
+  await score.fill("0");
+  await score.press("Tab");
+  await expect(average).not.toHaveText(initial);
+
+  const repeat = await openReference(page, url, "recurrence-picker");
+  const monday = repeat.locator(".bless-repeat__day").first();
+  await monday.press("Space");
+  await expect(monday).toHaveAttribute("aria-pressed", "false");
+  await expect(repeat.locator("code")).toContainText("BYDAY=TH");
+
+  const quiz = await openReference(page, url, "quiz");
+  for (const answer of [1, 0, 1]) {
+    await quiz.locator(".bless-quiz__choice").nth(answer).tap();
+    await quiz.getByRole("button").press("Enter");
+    await expect(quiz.locator(".bless-quiz__choice.is-right")).toHaveCount(1);
+    await quiz.getByRole("button").press("Enter");
+  }
+  await expect(quiz.locator(".bless-quiz__score")).toBeFocused();
+  await quiz.getByRole("button").press("Enter");
+  await expect(quiz.locator(".bless-quiz__question .bless-quiz__focus")).toBeFocused();
+  await expect(quiz.getByRole("button")).toBeDisabled();
+
+  const times = await openReference(page, url, "slot-picker");
+  const slots = times.getByRole("radio");
+  await slots.first().press("Space");
+  await expect(slots.nth(1)).toBeDisabled();
+  await slots.first().press("ArrowRight");
+  await expect(slots.nth(2)).toBeChecked();
+  await expect(times).toContainText("10:00");
+
+  const stock = await openReference(page, url, "stock-levels");
+  const filter = stock.getByRole("checkbox");
+  const rows = stock.locator("tbody tr");
+  const all = await rows.count();
+  await filter.press("Space");
+  assert.ok((await rows.count()) < all);
+  await filter.press("Space");
+  await expect(rows).toHaveCount(all);
+
+  const rule = await openReference(page, url, "rule-builder");
+  const actions = rule.locator("fieldset").last();
+  const add = actions.locator(".bless-rule__add");
+  await add.press("Enter");
+  const action = actions.locator("select").last();
+  await expect(action).toBeFocused();
+  await action.selectOption("lock");
+  await rule.locator('button[type="submit"]').tap();
+  await expect(rule.locator("pre")).toContainText('"lock"');
+  await actions.locator(".bless-rule__x").last().press("Enter");
+  await expect(add).toBeFocused();
+  await rule.locator('button[type="submit"]').tap();
+  await expect(rule.locator("pre")).not.toContainText('"lock"');
+
+  const request = await openReference(page, url, "return-request");
+  const submit = request.locator('button[type="submit"]');
+  await submit.tap();
+  const reason = request.locator("select.bless-return__input");
+  await expect(reason).toHaveAttribute("aria-invalid", "true");
+  await request.locator(".bless-return__check").nth(1).tap();
+  const quantity = request.locator(".bless-return__qty");
+  await checkTarget(quantity);
+  await quantity.selectOption("2");
+  await reason.selectOption({ index: 1 });
+  await submit.tap();
+  await expect(request.locator("pre")).toContainText('"quantity": 2');
+  assert.ok(await request.evaluate((el) => el.scrollWidth <= el.clientWidth));
 }
 
 async function openReference(page, url, slug) {

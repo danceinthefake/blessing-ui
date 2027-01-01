@@ -1314,6 +1314,7 @@
   },
   "InplaceBasic.svelte": {
     "Click to edit": "Klik untuk menyunting",
+    "Episode title": "Judul episode",
     "click the title · Enter, Esc or × to finish": "klik judul, lalu tekan Enter, Esc, atau × untuk selesai"
   },
   "InputBasic.svelte": {

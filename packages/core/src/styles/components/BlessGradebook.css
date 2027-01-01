@@ -1,12 +1,13 @@
 .bless-grades {
   overflow-x: auto;
+  scroll-padding-inline-start: 7rem;
   position: relative; /* hidden screen-reader text inside stays in the scroll box */
   font-family: var(--bless-font-sans);
   font-size: var(--bless-text-sm);
   color: var(--bless-color-text);
 }
 .bless-grades:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
 }
 .bless-grades table {
@@ -36,6 +37,10 @@
 .bless-grades tfoot th,
 .bless-grades thead th:first-child {
   position: sticky;
+  min-inline-size: 7rem;
+  max-inline-size: 7rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
   inset-inline-start: 0;
   background: var(--bless-color-bg);
 }
@@ -45,7 +50,7 @@
 }
 .bless-grades input {
   inline-size: 4.5rem;
-  min-block-size: 2rem;
+  min-block-size: var(--bless-target-min);
   padding: 0 var(--bless-space-1);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
@@ -57,7 +62,7 @@
   border-style: dashed;
 }
 .bless-grades input:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 1px;
 }
 .bless-grades__avg {

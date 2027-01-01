@@ -30,6 +30,7 @@
   gap: var(--bless-space-2);
 }
 .bless-slots__slot {
+  min-block-size: var(--bless-target-min);
   position: relative;
   display: grid;
   place-items: center;
@@ -58,7 +59,7 @@
   cursor: not-allowed;
 }
 .bless-slots__slot:has(:focus-visible) {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
 }
 /* the radio stays in the page for the keyboard and screen readers, over the whole slot */
@@ -71,6 +72,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .bless-slots__slot {
+  min-block-size: var(--bless-target-min);
     transition: none;
   }
 }

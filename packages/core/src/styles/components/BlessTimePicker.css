@@ -2,7 +2,7 @@
   --_h: 40px;
   --_fs: var(--bless-text-md);
   display: inline-flex;
-  height: var(--_h);
+  min-height: max(var(--_h), calc(var(--bless-target-min) + 2 * var(--bless-border-width)));
   background: transparent; /* a line you write on, not a box */
   border-radius: 0;
   border-bottom: calc(1.5 * var(--bless-border-width)) solid var(--bless-color-field-edge);

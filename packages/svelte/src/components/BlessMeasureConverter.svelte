@@ -77,7 +77,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
-  import "@blessing-ui/core/styles/components/BlessMeasureConverter.css";
+  import "@blessing-ui/core/styles/converter.css";
 
   let {
     expression,

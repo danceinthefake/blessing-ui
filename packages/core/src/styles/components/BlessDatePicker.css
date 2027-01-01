@@ -20,7 +20,7 @@
   align-items: center;
   gap: var(--bless-space-2);
   min-width: 200px;
-  height: var(--_h);
+  min-height: max(var(--_h), var(--bless-target-min));
   padding: 0 2px;
   box-sizing: border-box;
   border: 0;
@@ -52,6 +52,7 @@
   color: var(--bless-color-text-muted);
 }
 .bless-datepicker__clear {
+  min-width: var(--bless-target-min);
   display: inline-grid;
   place-items: center;
   border: 0;
@@ -67,6 +68,7 @@
     color var(--bless-duration-base) var(--bless-ease-out);
 }
 .bless-datepicker--invalid .bless-datepicker__clear {
+  min-width: var(--bless-target-min);
   border-bottom-color: var(--bless-color-danger);
 }
 .bless-datepicker__clear:focus-visible {

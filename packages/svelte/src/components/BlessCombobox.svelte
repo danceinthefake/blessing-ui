@@ -255,6 +255,7 @@
             onclick={(e) => {
               e.stopPropagation();
               remove(v);
+              input?.focus();
             }}
           >
             <BlessIcon name="close" size="2xs" />

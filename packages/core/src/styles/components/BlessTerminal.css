@@ -48,6 +48,7 @@
   padding: var(--bless-space-1) var(--bless-space-3) var(--bless-space-3);
 }
 .bless-term__input input {
+  min-block-size: var(--bless-target-min);
   flex: 1;
   min-inline-size: 0;
   padding: 0;

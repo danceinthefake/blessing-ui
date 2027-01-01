@@ -1,5 +1,6 @@
 .bless-color {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--bless-space-2);
   font-family: var(--bless-font-sans);
@@ -9,15 +10,15 @@
   border-radius: var(--bless-radius-plate);
   position: relative;
   display: inline-block;
-  width: 36px;
-  height: 36px;
+  inline-size: max(36px, var(--bless-target-min));
+  block-size: max(36px, var(--bless-target-min));
   background: var(--_c);
   border: var(--bless-border-width) solid var(--bless-color-border);
   cursor: pointer;
   transform: skewX(var(--bless-skew));
 }
 .bless-color__well:has(:focus-visible) {
-  outline: 2px solid var(--bless-color-accent);
+  outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
 }
 .bless-color__input {

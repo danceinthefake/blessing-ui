@@ -1,0 +1,96 @@
+/* Keep amount, source, swap and destination in reading order at any panel width. */
+.bless-fx,
+.bless-measure,
+.bless-units {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--bless-space-3);
+  max-inline-size: 40rem;
+  font-family: var(--bless-font-sans);
+  font-size: var(--bless-text-sm);
+  color: var(--bless-color-text);
+}
+.bless-units {
+  max-inline-size: 36rem;
+}
+.bless-fx__row,
+.bless-measure__row,
+.bless-units__row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto 1.4fr;
+  align-items: end;
+  gap: var(--bless-space-2);
+}
+@container (width < 36rem) {
+  :is(.bless-fx__row, .bless-measure__row, .bless-units__row) {
+    grid-template-columns: 1fr auto;
+  }
+  :is(.bless-fx__row, .bless-measure__row, .bless-units__row) > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+.bless-fx__field,
+.bless-measure__field,
+.bless-units__field {
+  display: grid;
+  gap: var(--bless-space-1);
+  min-inline-size: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+:is(.bless-fx, .bless-measure, .bless-units) :is(input, select, button) {
+  min-inline-size: var(--bless-target-min);
+  min-block-size: max(2.5rem, var(--bless-target-min));
+  padding: 0 var(--bless-space-2);
+  border: var(--bless-border-width) solid var(--bless-color-border);
+  background: var(--bless-color-bg);
+  color: var(--bless-color-text);
+  font: inherit;
+  font-size: var(--bless-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+:is(.bless-fx, .bless-measure, .bless-units) button {
+  cursor: pointer;
+}
+:is(.bless-fx, .bless-measure, .bless-units) :is(input, select, button):focus-visible {
+  outline: 2px solid var(--bless-color-accent-text);
+  outline-offset: 1px;
+}
+.bless-fx__swap,
+.bless-units__swap,
+.bless-measure__swap {
+  inline-size: max(2.5rem, var(--bless-target-min));
+  font-size: var(--bless-text-lg);
+}
+.bless-measure__kinds {
+  display: flex;
+  flex-wrap: wrap;
+}
+.bless-measure__kinds button[aria-pressed="true"] {
+  background: var(--bless-color-text);
+  color: var(--bless-color-bg);
+}
+.bless-measure__result,
+.bless-fx__result {
+  font-size: var(--bless-text-xl);
+  font-weight: var(--bless-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.bless-fx__rate {
+  margin: 0;
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bless-units__result {
+  font-size: var(--bless-text-lg);
+  font-variant-numeric: tabular-nums;
+}
+.bless-units__split {
+  margin: 0;
+  padding: var(--bless-space-2) var(--bless-space-3);
+  background: var(--bless-color-surface-2);
+}
+.bless-units__split span {
+  font-weight: var(--bless-font-weight-bold);
+}

@@ -18,5 +18,5 @@
 </script>
 
 <BlessReturnRequest {items} currency="IDR" locale="id-ID" onsubmit={(p) => (sent = p)} />{#if sent}
-  <pre style="margin-top: 12px">{sent}</pre>
+  <pre style="white-space: pre-wrap; overflow-wrap: anywhere">{JSON.stringify(sent, null, 2)}</pre>
 {/if}

@@ -10,9 +10,12 @@
     {#snippet content({ close })}
       <BlessInput
         bind:value={title}
+        aria-label="Episode title"
         size="sm"
         onkeydown={(e: KeyboardEvent) => {
-          if (e.key === "Enter") close();
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          close();
         }}
       />{/snippet}
   </BlessInplace>
