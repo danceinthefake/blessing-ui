@@ -25,7 +25,7 @@
   display: flex;
   align-items: center;
   gap: var(--bless-space-2);
-  min-block-size: 2rem;
+  min-block-size: var(--bless-target-min);
   cursor: pointer;
 }
 .bless-report__reason input {
@@ -37,6 +37,7 @@
   outline-offset: 2px;
 }
 .bless-report__error {
+  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
   margin: 0;
   color: var(--bless-color-danger-text);
   font-weight: var(--bless-font-weight-bold);
@@ -58,8 +59,6 @@
 }
 .bless-report__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--bless-space-2);
-}
-.bless-report__error {
-  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
 }

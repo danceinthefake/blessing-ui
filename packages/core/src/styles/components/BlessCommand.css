@@ -23,23 +23,27 @@
   display: flex;
   align-items: center;
   gap: var(--bless-space-3);
-  padding: var(--bless-space-3) var(--bless-space-4);
+  padding: 0 var(--bless-space-4);
+  transform: skewX(var(--bless-skew));
   border-bottom: var(--bless-border-width) solid var(--bless-color-field-edge);
 }
 .bless-command__icon {
   display: inline-flex;
   color: var(--bless-color-text-muted);
-  transform: skewX(var(--bless-skew-counter));
 }
 .bless-command__input {
   flex: 1;
   min-width: 0;
+  min-height: 3rem;
   border: 0;
   background: transparent;
   font: inherit;
   font-size: var(--bless-text-md);
   color: inherit;
   outline: 0;
+}
+.bless-command__search:focus-within {
+  box-shadow: inset 0 -2px var(--bless-color-accent);
 }
 .bless-command__input::placeholder {
   color: var(--bless-color-text-muted);
@@ -62,6 +66,8 @@
 }
 .bless-command__scope {
   flex: none;
+  min-width: var(--bless-target-min);
+  min-height: var(--bless-target-min);
   padding: 0 var(--bless-space-2);
   background: var(--bless-color-accent);
   border: 0;
@@ -72,7 +78,7 @@
 }
 .bless-command__scope:focus-visible {
   outline: 2px solid var(--bless-color-text);
-  outline-offset: 2px;
+  outline-offset: -3px;
 }
 .bless-command__hint {
   margin: 0;
@@ -89,6 +95,7 @@
   color: var(--bless-color-text-muted);
 }
 .bless-command__item {
+  min-height: var(--bless-target-min);
   display: flex;
   align-items: center;
   gap: var(--bless-space-3);
@@ -99,6 +106,9 @@
 /* attention, not a choice: ink on a surface */
 .bless-command__item--active {
   background: var(--bless-color-surface);
+}
+.bless-command__item--active .bless-command__label {
+  text-decoration: underline;
 }
 .bless-command__item[aria-disabled="true"] {
   opacity: 0.4;
@@ -121,9 +131,5 @@
   color: var(--bless-color-text-muted);
 }
 /* parallelogram field; content counter-skews so text stays upright */
-.bless-command__search {
-  transform: skewX(var(--bless-skew));
-}
 .bless-command__search > :not(.bless-skew, .bless-chip, .bless-badge) {
-  transform: skewX(var(--bless-skew-counter));
 }

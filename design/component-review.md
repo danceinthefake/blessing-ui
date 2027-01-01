@@ -93,3 +93,15 @@ The automated UX checks treated checkbox columns as empty and repeated examples 
 The recorder attributed some page movement during loading to hover on NotificationPrefs and Uploader. Moving the pointer in and out four times after the fonts loaded produced no layout shifts on either page. Initial movement, spacing between balance examples, repeated graph instructions and the short description measure in Empty remain separate review items.
 
 These are automated browser observations and a visual review of selected states. No participant sessions, physical touch trials or screen reader sessions were run. The original inventory, including its 194 entries with limited evidence, stays available for comparison.
+
+## M62 · What happens after opening a control?
+
+Opening the five outstanding examples exposed two places where a keyboard user could lose their place. Removing a cart line or sending a report left focus on the document body. In the narrow preview, moving the lens to the right edge also added 58 px of horizontal scrolling.
+
+Threshold leads for CartDrawer, Command and ReportDialog because readers need a clear boundary between changing a value, selecting an action and dismissing it. Manuscript keeps the name and price together above a separate row for quantity and removal. The docs reset now preserves the spacing between lines. Exchange underlines the current command, focuses the missing reason or the confirmation, and moves focus to a surviving item name or the empty cart after removal. Another Enter cannot immediately remove the next item.
+
+Manuscript leads for Loupe because the detail at the edge must stay visible. Threshold bounds the lens by the image width. Exchange keeps the sample centered on the requested point and Escape hides it. ActionSheet needed no layout change. List and grid actions already cleared the minimum, and cancellation returned focus to the opener.
+
+The [browser checks](../e2e/components.mjs) exercised both languages in Chromium and Firefox at 320 px. In Chromium, 14 samples per language and Expression included both sheet layouts, the open panels, the inline command scope and the image. With reduced motion, 56 of 112 touch samples at 320 px and 16 of 112 mouse samples at 1366 px fell below the project minimum before the change. All 224 cleared it afterwards. The center and four points 2 px inside the edges reached each control. At full travel the 270 px lens preview now fits its width.
+
+Across six palettes, three moods and four Expressions the sampled cart removal outline, report radio outline and search focus line measured at least 3.71∶1 against their surfaces. The packed consumer measured 407,623 gzip bytes of JavaScript and 89,833 of CSS. The UX scan still flagged the 1.8 line height on the Loupe instruction and movement during page load. Command keycaps identify different shortcuts and stay visible. These checks used automation and selected screenshots. No participant sessions were run.

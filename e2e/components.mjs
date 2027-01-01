@@ -34,6 +34,7 @@ export async function checkComponents(browser, base) {
       await readPassages(page, id);
       await checkFeedback(page, url, id);
       await checkTouchTargets(page, url);
+      await checkOpenControls(page, url);
     } finally {
       await page.close();
     }
@@ -45,6 +46,109 @@ export async function checkComponents(browser, base) {
   } finally {
     await page.close();
   }
+}
+
+async function checkOpenControls(page, url) {
+  const preview = page.locator(".demo__preview").first();
+  const dialog = page.locator("dialog[open]").last();
+  const trigger = preview.locator("button").first();
+  async function open(slug) {
+    await page.goto(url + slug);
+    await ready(page);
+    await trigger.press("Enter");
+    await expect(dialog).toBeVisible();
+  }
+  async function dismiss() {
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  }
+
+  await open("action-sheet");
+  await checkTarget(dialog.locator(".bless-actionsheet__item").first());
+  await checkTarget(dialog.locator(".bless-actionsheet__cancel"));
+  await dismiss();
+  const grid = preview.locator("button").nth(1);
+  await grid.press("Enter");
+  await checkTarget(
+    dialog.locator(".bless-actionsheet__list--grid button").first(),
+  );
+  await dialog.locator(".bless-actionsheet__cancel").tap();
+  await expect(grid).toBeFocused();
+
+  await open("cart-drawer");
+  const line = dialog.locator(".bless-cart__line");
+  const first = line.first();
+  assert.ok(await first.evaluate((el) => parseFloat(getComputedStyle(el).paddingBlockStart) > 0));
+  const more = first.locator(".bless-cart__qty button").last();
+  const quantity = first.locator("input");
+  const remove = dialog.locator(".bless-cart__remove");
+  await checkTarget(more);
+  await checkTarget(quantity);
+  await checkTarget(remove.first());
+  await more.tap({ position: { x: 41, y: 22 } });
+  await expect(quantity).toHaveValue("2");
+  await expect(line).toHaveCount(3);
+  await remove.first().press("Enter");
+  await expect(line).toHaveCount(2);
+  await expect(first.locator(".bless-cart__name")).toBeFocused();
+  await remove.last().press("Enter");
+  await expect(first.locator(".bless-cart__name")).toBeFocused();
+  await remove.first().press("Enter");
+  await expect(dialog.locator(".bless-cart__empty")).toBeFocused();
+  await dismiss();
+
+  await open("command");
+  const search = dialog.getByRole("combobox");
+  await checkTarget(search);
+  await checkTarget(dialog.getByRole("option").first());
+  await search.press("ArrowDown");
+  await expect(dialog.getByRole("option").nth(1)).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await dismiss();
+  const scoped = page.locator(".bless-command--inline").last();
+  await scoped.locator("input").fill("@");
+  const scope = scoped.locator(".bless-command__scope");
+  await checkTarget(scope);
+  await scope.tap();
+  await expect(scope).toHaveCount(0);
+
+  await open("report-dialog");
+  const send = dialog.locator('button[type="submit"]');
+  const reason = dialog.locator(".bless-report__reason").first();
+  await checkTarget(reason);
+  await send.press("Enter");
+  await expect(reason.locator("input")).toBeFocused();
+  await reason.tap({ position: { x: 60, y: 41 } });
+  await expect(reason.locator("input")).toBeChecked();
+  await send.press("Enter");
+  await expect(dialog.locator(".bless-report__done")).toBeFocused();
+  await dismiss();
+
+  await page.goto(url + "loupe");
+  await ready(page);
+  const picture = preview.locator(".bless-loupe");
+  await checkTarget(picture);
+  for (const direction of ["Right", "Left"]) {
+    for (let i = 0; i < 5; i++) await picture.press("Shift+Arrow" + direction);
+    await expect(picture.locator(".bless-loupe__lens")).toBeVisible();
+    assert.ok(await preview.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  }
+  await picture.press("Escape");
+  await expect(picture.locator(".bless-loupe__lens")).toBeHidden();
+  await expect(picture).toBeFocused();
+}
+
+async function checkTarget(control) {
+  await expect(control).toBeVisible();
+  const size = await control.boundingBox();
+  // Firefox can report a 44px edge as 43.99997 at a fractional scroll position.
+  assert.ok(
+    size && Math.min(size.width, size.height) + 0.001 >= 44,
+    control + " touch target",
+  );
 }
 
 async function checkTouchTargets(page, url) {
@@ -79,9 +183,7 @@ async function checkTouchTargets(page, url) {
     await ready(page);
     if (slug === "notification-inbox") await preview.locator("button").first().tap();
     const control = preview.locator(selector).first();
-    const size = await control.boundingBox();
-    // Firefox can report a 44px edge as 43.99997 at a fractional scroll position.
-    assert.ok(size && Math.min(size.width, size.height) + 0.001 >= 44, slug + " touch target");
+    await checkTarget(control);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), slug);
 
     if (slug === "key-value-editor") {
