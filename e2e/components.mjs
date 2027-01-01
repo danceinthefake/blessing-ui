@@ -137,6 +137,9 @@ async function checkTouchTargets(page, url) {
 async function checkLabel(label, slug) {
   const check = label.locator("input");
   const before = await check.isChecked();
+  // The workout table can clip this corner until the row scrolls horizontally.
+  await label.scrollIntoViewIfNeeded();
+  await expect(label).toBeInViewport({ ratio: 1 });
   await label.tap({ position: { x: 4, y: 4 } });
   assert.equal(await check.isChecked(), !before, slug);
   await check.press("Space");
