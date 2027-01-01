@@ -4,9 +4,10 @@
 .bless-wish__button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--bless-space-1);
-  min-inline-size: 2.5rem;
-  min-block-size: 2.5rem;
+  min-inline-size: max(2.5rem, var(--bless-target-min));
+  min-block-size: max(2.5rem, var(--bless-target-min));
   padding: 0 var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);

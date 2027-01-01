@@ -10,7 +10,7 @@
   display: inline-flex;
   align-items: center;
   min-width: 160px;
-  min-height: 36px;
+  min-height: max(36px, var(--bless-target-min));
   padding: var(--bless-space-1) var(--bless-space-3);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
@@ -39,7 +39,5 @@
   margin: 0;
   color: var(--bless-color-danger-text);
   font-size: var(--bless-text-xs);
-}
-.bless-shortcut__error {
   animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
 }

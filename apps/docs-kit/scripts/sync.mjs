@@ -46,9 +46,9 @@ function writeStableStyle() {
   }
   const tokens = readFileSync(resolve(kit, "../../packages/core/tokens.css"), "utf8");
   const search = readFileSync(join(kit, "search.css"), "utf8");
-  // Let the native marker reflect both disclosure states in the palette demo.
+  // Keep native palette markers and the spacing that separates cart items.
   const reset = ":is(p,ul,ol,li,details,summary):not(";
-  const page = shell.slice(fonts).replace(reset, reset + ".bless-palette summary,");
+  const page = shell.slice(fonts).replace(reset, reset + ".bless-palette summary,.bless-cart__line,");
   writeFileSync(join(assets, "docs.css"), [tokens, page, search].join("\n"));
   for (const name of readdirSync(from)) {
     if (!name.endsWith(".woff2")) continue;

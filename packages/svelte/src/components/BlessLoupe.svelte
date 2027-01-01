@@ -92,16 +92,18 @@
   const lens = $derived.by(() => {
     const p = at;
     if (!p) return undefined;
+    const side = Math.min(size, box.w);
+    const left = Math.max(0, Math.min(p.x - side / 2, box.w - side));
     // a finger would cover the spot it points at: lift the lens above it
-    const lift = touching ? size / 2 + 28 : 0;
+    const lift = touching ? side / 2 + 28 : 0;
     return [
-      `width:${size}px`,
-      `height:${size}px`,
-      `left:${p.x - size / 2}px`,
-      `top:${p.y - size / 2 - lift}px`,
+      `width:${side}px`,
+      `height:${side}px`,
+      `left:${left}px`,
+      `top:${p.y - side / 2 - lift}px`,
       `background-image:url(${zoomSrc ?? src})`,
       `background-size:${box.w * zoom}px ${box.h * zoom}px`,
-      `background-position:${size / 2 - p.x * zoom}px ${size / 2 - p.y * zoom}px`,
+      `background-position:${side / 2 - p.x * zoom}px ${side / 2 - p.y * zoom}px`,
     ].join(";");
   });
 </script>

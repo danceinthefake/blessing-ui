@@ -1,4 +1,7 @@
 .bless-toggle {
+  min-inline-size: var(--bless-target-min);
+  min-block-size: var(--bless-target-min);
+  justify-content: center;
   border-radius: var(--bless-radius-plate);
   --_c: var(--bless-color-text);
   --_on: var(--bless-color-on-text);

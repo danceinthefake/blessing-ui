@@ -43,7 +43,15 @@
   const name = () => nameProp ?? uid;
   let hover = $state(0);
 
+  function mark(n: number) {
+    if (n <= (hover || value)) return icon;
+    if (icon === "★") return "☆";
+    if (icon === "♥") return "♡";
+    return icon;
+  }
+
   function pick(n: number) {
+    hover = 0;
     const next = value === n ? 0 : n;
     value = next;
     onchange?.(next);
@@ -67,7 +75,7 @@
           .join(" ")}
         aria-hidden="true"
       >
-        {icon}
+        {mark(n)}
       </span>
     {/each}
   </span>
@@ -82,7 +90,7 @@
       .filter(Boolean)
       .join(" ")}
     {disabled}
-    onmouseleave={() => (hover = 0)}
+    onpointerleave={() => (hover = 0)}
     {...rest}
     {...expressionFrame()}
   >
@@ -96,7 +104,9 @@
         ]
           .filter(Boolean)
           .join(" ")}
-        onmouseenter={() => (hover = n)}
+        onpointerenter={(event) => {
+          if (!disabled && event.pointerType === "mouse") hover = n;
+        }}
       >
         <input
           class="bless-rating__input"
@@ -105,10 +115,18 @@
           value={n}
           checked={value === n}
           aria-label={`${n} of ${max}`}
+          onkeydown={(event) => {
+            hover = 0;
+            // Browsers differ on whether Space clicks a checked radio.
+            if (event.key === " " && (event.repeat || value === n)) {
+              event.preventDefault();
+              if (!event.repeat) pick(n);
+            }
+          }}
           onchange={() => pick(n)}
           onclick={() => value === n && pick(n)}
         />
-        <span aria-hidden="true">{icon}</span>
+        <span aria-hidden="true">{mark(n)}</span>
       </label>
     {/each}
   </fieldset>

@@ -43,12 +43,15 @@
   font-weight: var(--bless-font-weight-bold);
 }
 .bless-thermo__modes {
+  min-inline-size: 0;
+  flex-wrap: wrap;
   display: flex;
   margin: 0;
   padding: 0;
   border: var(--bless-border-width) solid var(--bless-color-border);
 }
 .bless-thermo__mode {
+  flex: auto;
   position: relative;
   cursor: pointer;
 }
@@ -58,8 +61,11 @@
   pointer-events: none;
 }
 .bless-thermo__mode span {
-  display: block;
-  padding: var(--bless-space-1) var(--bless-space-3);
+  min-inline-size: var(--bless-target-min);
+  min-block-size: var(--bless-target-min);
+  display: grid;
+  place-items: center;
+  padding: var(--bless-space-1) var(--bless-space-2);
 }
 .bless-thermo__mode:has(:checked) span {
   background: var(--bless-color-text);

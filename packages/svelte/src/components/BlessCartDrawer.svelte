@@ -38,6 +38,7 @@
 </script>
 
 <script lang="ts">
+  import { tick } from "svelte";
   import { moneyFormat } from "@blessing-ui/core/utils/money";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessButton from "./BlessButton.svelte";
@@ -81,8 +82,15 @@
     lines = lines.map((l) => (l.id === id ? { ...l, quantity: Math.min(max, Math.max(1, q)) } : l));
   }
 
-  function remove(id: string) {
-    lines = lines.filter((l) => l.id !== id);
+  let list = $state<HTMLUListElement>();
+  let empty = $state<HTMLParagraphElement>();
+
+  async function remove(index: number) {
+    lines = lines.filter((_, i) => i !== index);
+    await tick();
+    // Read the next item before offering another destructive action.
+    const remaining = list?.children[Math.min(index, lines.length - 1)];
+    (remaining?.querySelector<HTMLElement>(".bless-cart__name") ?? empty)?.focus();
   }
 </script>
 
@@ -96,19 +104,24 @@
   {expressionMotion}
 >
   {#if !lines.length}
-    <p class="bless-cart__empty">{text.empty}</p>
+    <p bind:this={empty} class="bless-cart__empty" tabindex="-1">{text.empty}</p>
   {:else}
-    <ul class="bless-cart__lines">
-      {#each lines as l (l.id)}
+    <ul bind:this={list} class="bless-cart__lines">
+      {#each lines as l, index (l.id)}
         <li class="bless-cart__line">
           {#if l.image}
             <img class="bless-cart__img" src={l.image} alt="" />
           {/if}
           <div class="bless-cart__info">
-            <span class="bless-cart__name">{l.name}</span>
-            {#if l.variant}
-              <span class="bless-cart__variant">{l.variant}</span>
-            {/if}
+            <div>
+              <span class="bless-cart__name" tabindex="-1">{l.name}</span>
+              {#if l.variant}
+                <span class="bless-cart__variant">{l.variant}</span>
+              {/if}
+            </div>
+            <span class="bless-cart__sum">{money.format(l.price * l.quantity)}</span>
+          </div>
+          <div class="bless-cart__end">
             <div class="bless-cart__qty">
               <button
                 type="button"
@@ -137,15 +150,13 @@
                 +
               </button>
             </div>
-          </div>
-          <div class="bless-cart__end">
-            <span class="bless-cart__sum">{money.format(l.price * l.quantity)}</span>
+
             <button
               type="button"
               class="bless-cart__remove"
               aria-label={text.remove(l.name)}
               title={text.remove(l.name)}
-              onclick={() => remove(l.id)}
+              onclick={() => remove(index)}
             >
               ✕
             </button>

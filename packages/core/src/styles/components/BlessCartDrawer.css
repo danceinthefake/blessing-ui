@@ -11,27 +11,32 @@
   list-style: none;
 }
 .bless-cart__line {
-  display: flex;
-  gap: var(--bless-space-3);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  row-gap: var(--bless-space-2);
+  font-size: var(--bless-text-sm);
   padding-block: var(--bless-space-3);
   border-block-end: var(--bless-border-width) solid var(--bless-color-border);
 }
 .bless-cart__img {
-  flex: none;
+  grid-row: span 2;
+  margin-inline-end: var(--bless-space-3);
   inline-size: 4rem;
   block-size: 4rem;
   object-fit: cover;
   background: var(--bless-color-surface-2);
 }
-.bless-cart__info {
-  display: grid;
-  flex: 1;
-  align-content: start;
+.bless-cart__info,
+.bless-cart__end {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--bless-space-1);
-  min-inline-size: 0;
-  font-size: var(--bless-text-sm);
+  overflow-wrap: anywhere;
 }
 .bless-cart__name {
+  display: block;
   font-weight: var(--bless-font-weight-bold);
 }
 .bless-cart__variant {
@@ -40,13 +45,13 @@
 }
 .bless-cart__qty {
   display: inline-flex;
-  justify-self: start;
   border: var(--bless-border-width) solid var(--bless-color-border);
 }
 .bless-cart__qty button,
-.bless-cart__qty input {
-  inline-size: 2rem;
-  block-size: 2rem;
+.bless-cart__qty input,
+.bless-cart__remove {
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
   border: 0;
   background: none;
   color: inherit;
@@ -54,7 +59,7 @@
   text-align: center;
 }
 .bless-cart__qty input {
-  inline-size: 2.5rem;
+  inline-size: max(2.5rem, var(--bless-target-min));
   border-inline: var(--bless-border-width) solid var(--bless-color-border);
   -moz-appearance: textfield;
   appearance: textfield;
@@ -62,6 +67,7 @@
 .bless-cart__qty input::-webkit-inner-spin-button {
   display: none;
 }
+.bless-cart__remove,
 .bless-cart__qty button {
   cursor: pointer;
 }
@@ -74,20 +80,8 @@
   outline: 2px solid var(--bless-color-accent);
   outline-offset: -2px;
 }
-.bless-cart__end {
-  display: grid;
-  justify-items: end;
-  align-content: space-between;
-  font-size: var(--bless-text-sm);
-  font-variant-numeric: tabular-nums;
-}
 .bless-cart__remove {
-  inline-size: 2rem;
-  block-size: 2rem;
-  border: 0;
-  background: none;
   color: var(--bless-color-text-muted);
-  cursor: pointer;
 }
 .bless-cart__foot {
   display: grid;
@@ -97,6 +91,12 @@
   display: flex;
   justify-content: space-between;
   font-size: var(--bless-text-md);
+}
+.bless-cart__sum {
+  margin-inline-start: auto;
+}
+.bless-cart__sum,
+.bless-cart__total {
   font-variant-numeric: tabular-nums;
 }
 .bless-cart__note {

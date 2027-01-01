@@ -77,9 +77,12 @@
     }
   });
 
-  function send() {
+  function send(form: HTMLFormElement) {
     tried = true;
-    if (!reason) return;
+    if (!reason) {
+      form.querySelector("input")?.focus();
+      return;
+    }
     onreport?.(reason, note.trim());
     done = true;
   }
@@ -95,7 +98,7 @@
   {expressionMotion}
 >
   {#if done}
-    <div class="bless-report__done" role="status">
+    <div class="bless-report__done" role="status" tabindex="-1" {@attach (node) => node.focus()}>
       <p>{text.thanksBody}</p>
       <BlessButton onclick={() => (open = false)}>{text.close}</BlessButton>
     </div>
@@ -105,7 +108,7 @@
       novalidate
       onsubmit={(e) => {
         e.preventDefault();
-        send();
+        send(e.currentTarget);
       }}
     >
       <fieldset

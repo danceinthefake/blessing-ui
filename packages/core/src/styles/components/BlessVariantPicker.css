@@ -23,21 +23,21 @@
 .bless-variant__values {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--bless-space-2);
+  gap: var(--bless-space-1);
 }
 .bless-variant__value {
   position: relative;
   display: inline-grid;
   place-items: center;
   min-inline-size: 2.75rem;
-  min-block-size: 2.5rem;
+  min-block-size: max(2.5rem, var(--bless-target-min));
   padding: 0 var(--bless-space-3);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
   cursor: pointer;
 }
 .bless-variant__value.is-swatch {
-  min-inline-size: 2.5rem;
+  min-inline-size: max(2.5rem, var(--bless-target-min));
   padding: 3px;
 }
 .bless-variant__input {

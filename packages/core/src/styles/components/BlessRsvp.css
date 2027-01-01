@@ -18,7 +18,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--bless-space-2);
-  min-block-size: 2.25rem;
+  min-block-size: max(2.25rem, var(--bless-target-min));
   padding: 0 var(--bless-space-3);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);

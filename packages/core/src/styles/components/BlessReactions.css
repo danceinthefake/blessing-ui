@@ -9,7 +9,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--bless-space-1);
-  min-block-size: 1.9rem;
+  min-inline-size: var(--bless-target-min);
+  min-block-size: var(--bless-target-min);
+  justify-content: center;
   padding: 0 var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);
   border-radius: var(--bless-radius-petal);
