@@ -18,11 +18,13 @@
 }
 .bless-hotspots__pin {
   box-sizing: border-box;
-  min-width: 24px;
-  height: 24px;
+  min-width: var(--bless-target-min);
+  height: var(--bless-target-min);
+  /* Leave the image visible under the wider hit area. */
+  background-clip: padding-box;
+  border: calc((var(--bless-target-min) - 20px) / 2) solid transparent;
   padding: 0 var(--bless-space-1);
-  border: 2px solid var(--bless-color-bg);
-  background: var(--bless-color-text);
+  background-color: var(--bless-color-text);
   color: var(--bless-color-on-text);
   font: inherit;
   font-size: var(--bless-text-xs);
@@ -34,7 +36,7 @@
   cursor: grab;
 }
 .bless-hotspots__pin--on {
-  background: var(--bless-color-accent);
+  background-color: var(--bless-color-accent);
   color: var(--bless-color-on-accent);
 }
 .bless-hotspots__pin:focus-visible {

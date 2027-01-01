@@ -13,6 +13,7 @@
   min-inline-size: 9rem;
 }
 .bless-presetrange__preset {
+  min-block-size: var(--bless-target-min);
   padding: var(--bless-space-2) var(--bless-space-3);
   border: 0;
   border-inline-start: 3px solid transparent;
@@ -37,6 +38,8 @@
 }
 .bless-presetrange__main {
   display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--bless-space-2);
 }
 .bless-presetrange__summary {

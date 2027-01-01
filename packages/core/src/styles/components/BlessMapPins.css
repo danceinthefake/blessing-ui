@@ -5,7 +5,7 @@
 }
 .bless-map__view {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-surface-2);
   touch-action: none;
@@ -21,8 +21,8 @@
 }
 .bless-map__tile {
   position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
+  top: 0;
+  left: 0;
   inline-size: 256px;
   block-size: 256px;
   max-inline-size: none;
@@ -31,8 +31,8 @@
 /* the tip of the pin sits on the place */
 .bless-map__pin {
   position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
+  top: 0;
+  left: 0;
   display: flex;
   align-items: center;
   gap: 2px;
@@ -69,13 +69,6 @@
   font-weight: var(--bless-font-weight-bold);
   white-space: nowrap;
 }
-.bless-map__pin:not(.is-on) .bless-map__label {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
 .bless-map__pin:focus-visible {
   outline: 2px solid var(--bless-color-text);
   outline-offset: 2px;
@@ -87,8 +80,8 @@
   display: grid;
 }
 .bless-map__zoom button {
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
   color: inherit;
@@ -110,5 +103,6 @@
   padding: 1px var(--bless-space-1);
   background: var(--bless-color-bg);
   color: var(--bless-color-text);
-  font-size: 11px;
+  line-height: var(--bless-target-min);
+  font-size: var(--bless-text-xs);
 }

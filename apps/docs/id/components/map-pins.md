@@ -6,6 +6,8 @@ title: MapPins
 
 Temukan beberapa tempat pada peta.
 
+Jika penanda bertumpuk atau berada di luar tampilan, pilih nama tempat dari daftar di bawah peta. Penanda itu tetap di tengah saat peta diperbesar atau diperkecil.
+
 <Demo>
   <MapPinsBasic />
   <template #code>

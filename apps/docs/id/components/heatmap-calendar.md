@@ -6,6 +6,8 @@ title: HeatmapCalendar
 
 Bandingkan tingkat kegiatan dari hari ke hari.
 
+Untuk memeriksa hari tertentu, masukkan tanggal di bawah kisi. Tampilan bergeser ke tanggal tersebut dan jumlah kegiatannya tetap terlihat saat fokus berpindah.
+
 <Demo>
   <HeatmapCalendarBasic />
   <template #code>

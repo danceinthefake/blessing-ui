@@ -6,6 +6,8 @@ title: UptimeBar
 
 Temukan waktu terjadinya gangguan layanan.
 
+Ketuk satu periode atau geser jari di sepanjang bilah untuk membaca tanggal dan status layanan. Tinggi bawaan bilah adalah 44 px pada layar sentuh dan 32 px dengan tetikus.
+
 <Demo>
   <UptimeBarBasic />
   <template #code>

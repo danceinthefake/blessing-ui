@@ -1357,9 +1357,13 @@ export type BlessLabelsFull = {
       | undefined
     >
   >;
-  BlessMapPins: Required<
-    NonNullable<Partial<{ map: string; zoomIn: string; zoomOut: string; keys: string }> | undefined>
-  >;
+  BlessMapPins: {
+    map: string;
+    choose?: string;
+    zoomIn: string;
+    zoomOut: string;
+    keys: string;
+  };
   BlessMarginComments: Required<
     NonNullable<
       | Partial<{

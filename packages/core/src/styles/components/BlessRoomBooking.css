@@ -48,7 +48,7 @@
 .bless-rooms__free button {
   display: block;
   inline-size: 100%;
-  min-inline-size: 1.75rem;
+  min-inline-size: var(--bless-target-min);
   block-size: 2.75rem;
   border: 0;
   background: var(--bless-color-bg);
@@ -86,7 +86,7 @@
   font-weight: var(--bless-font-weight-bold);
 }
 .bless-rooms__book {
-  min-block-size: 2.5rem;
+  min-block-size: max(2.5rem, var(--bless-target-min));
   padding: 0 var(--bless-space-4);
   border: 0;
   background: var(--bless-color-accent);

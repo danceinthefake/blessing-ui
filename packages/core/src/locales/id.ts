@@ -988,6 +988,7 @@ export const labelsId: BlessLabelsFull = {
   },
   BlessMapPins: {
     map: "Peta",
+    choose: "Pilih tempat",
     zoomIn: "Perbesar",
     zoomOut: "Perkecil",
     keys: "Gunakan tombol panah untuk menggeser peta.",

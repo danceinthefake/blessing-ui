@@ -159,7 +159,6 @@
 
   const lanes = $derived(new Map(days.map((d) => [d, layoutDay(onDay(d))])));
   const current = $derived(value.find((e) => e.id === selected));
-  const tab = $derived(selected ?? value.find((e) => days.includes(e.date))?.id);
 
   let drag: Drag | null = null;
   let draft = $state<{ date: string; start: number; end: number } | null>(null);
@@ -211,7 +210,9 @@
   function focusEvent(eid: string) {
     const escaped =
       typeof CSS !== "undefined" && typeof CSS.escape === "function" ? CSS.escape(eid) : eid;
-    cols?.querySelector<HTMLElement>(`[data-event="${escaped}"]`)?.focus();
+    const event = cols?.querySelector<HTMLElement>(`[data-event="${escaped}"]`);
+    event?.focus();
+    event?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 
   function add(e: Omit<ScheduleEvent, "id" | "title"> & { title?: string }) {
@@ -321,8 +322,8 @@
       if (!days.includes(next.date)) next = { ...next, date: ev.date };
       patch(next);
       say(next);
-      // a new day is a new column: the element is rebuilt there, so focus has to be put back
-      if (next.date !== ev.date) tick().then(() => focusEvent(ev.id));
+      // Moving in time can scroll beyond the header. Changing days also rebuilds the event.
+      tick().then(() => focusEvent(ev.id));
     } else if ((e.key === "Delete" || e.key === "Backspace") && editable) {
       e.preventDefault();
       remove(ev);
@@ -410,7 +411,7 @@
                   role="button"
                   aria-pressed={selected === e.id}
                   aria-label={nameOf(e)}
-                  tabindex={tab === e.id ? 0 : -1}
+                  tabindex="0"
                   onpointerdown={(ev) => eventDown(e, ev, "move")}
                   onkeydown={(ev) => onKey(e, ev)}
                   onfocus={() => (selected = e.id)}

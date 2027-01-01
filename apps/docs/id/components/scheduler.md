@@ -19,6 +19,8 @@ Bagi waktu di antara beberapa sumber daya.
 
 Pilih `date` dan tentukan batas jam melalui `dayStart` dan `dayEnd`. Atur `snap` agar perpindahan mengikuti selang jadwal.
 
+Gunakan **Tab** dan **Shift+Tab** untuk berpindah antaracara. Dalam mode edit, gunakan tombol panah untuk memindahkan acara dan **Enter** untuk mengubah judulnya.
+
 ```ts
 import { BlessScheduler } from "blessing-ui";
 ```

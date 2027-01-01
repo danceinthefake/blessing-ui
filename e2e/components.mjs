@@ -39,6 +39,9 @@ export async function checkComponents(browser, base) {
       await checkReferences(page, url);
       await checkCollections(page, url);
       await checkCards(page, url);
+      await checkDates(page, url);
+      await checkGrids(page, url);
+      await checkMarks(page, url);
     } finally {
       await page.close();
     }
@@ -436,6 +439,187 @@ async function checkCards(page, url) {
   await code.focus();
   await expect(confirmation).toBeVisible();
   await expect(code).toBeFocused();
+}
+
+async function checkDates(page, url) {
+  const calendars = await openReference(page, url, "calendar");
+  const month = calendars.locator(".bless-calendar").first();
+  await checkTarget(month.locator(".bless-calendar__nav").first());
+  await month.locator('[id$="2019-09-09"]').press("Enter");
+  await expect(month.locator('[aria-selected="true"]')).toHaveText("25");
+  await month.locator('[id$="2019-09-30"]').press("ArrowRight");
+  await expect(month.locator('[id$="2019-10-01"]')).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(calendars.locator("small").first()).toHaveText("2019-10-01");
+
+  const presets = await openReference(page, url, "preset-range");
+  const today = presets.locator(".bless-presetrange__preset").first();
+  await checkTarget(today);
+  await today.tap();
+  await expect(today).toHaveAttribute("aria-pressed", "true");
+  await expect(presets.locator('[aria-selected="true"]')).toHaveText("16");
+
+  const range = await openReference(page, url, "range-calendar");
+  await range.locator('[data-day="2026-10-30"]').press("Shift+ArrowRight");
+  await expect(range.locator('[data-day="2026-10-31"]')).toBeFocused();
+  await expect(range.locator('[aria-selected="true"]')).toHaveCount(6);
+  const clear = range.locator(".bless-rangecal__foot button");
+  await checkTarget(clear);
+  await clear.tap();
+  await expect(range.locator('[aria-selected="true"]')).toHaveCount(0);
+
+  const events = await openReference(page, url, "event-calendar");
+  const more = events.locator(".bless-evcal__more");
+  await checkTarget(more);
+  await more.press("Enter");
+  await expect(more).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Shift+Tab");
+  const event = events.locator(".bless-evcal__event:focus");
+  await checkTarget(event);
+  assert.ok(await event.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await event.press("Enter");
+  await expect(events).toContainText("2026-11-10");
+  await more.tap();
+  await expect(more).toHaveAttribute("aria-expanded", "false");
+}
+
+async function checkGrids(page, url) {
+  const free = await openReference(page, url, "availability-grid");
+  const friday = free.locator('[data-cell="4,0"]');
+  await checkTarget(friday);
+  await free.locator('[data-cell="0,0"]').press("End");
+  await expect(friday).toBeFocused();
+  await page.keyboard.press("Space");
+  await page.keyboard.press("Home");
+  await expect(friday).toHaveAttribute("aria-selected", "true");
+
+  const habits = await openReference(page, url, "habit-tracker");
+  const day = habits.locator(".bless-check-target").last();
+  await checkTarget(day);
+  const mark = day.locator("input");
+  const done = await mark.isChecked();
+  await day.tap({ position: { x: 2, y: 22 } });
+  await expect(mark).toBeChecked({ checked: !done });
+
+  const rooms = await openReference(page, url, "room-booking");
+  const slot = rooms.locator(".bless-rooms__free button").last();
+  await checkTarget(slot);
+  await slot.tap();
+  await expect(slot).toHaveAttribute("aria-pressed", "true");
+  await checkTarget(rooms.locator(".bless-rooms__book"));
+
+  const sheet = await openReference(page, url, "spreadsheet");
+  const row = sheet.locator("tbody tr").first().getByRole("gridcell");
+  await checkTarget(row.first());
+  await row.first().press("End");
+  await expect(row.last()).toBeFocused();
+  await page.keyboard.press("F2");
+  await sheet.locator("input").fill("42");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Home");
+  await expect(row.last()).toHaveText("42");
+
+  const chart = await openReference(page, url, "gantt");
+  const label = chart.locator(".bless-gantt__label").last();
+  const task = chart.locator(".bless-gantt__bar").last();
+  await checkTarget(label);
+  await label.tap();
+  await expect(task).toHaveAttribute("aria-pressed", "true");
+  await task.press("Home");
+  await page.keyboard.press("End");
+  await expect(task).toBeFocused();
+  await expect(task).toBeInViewport();
+  assert.ok(
+    (await task.boundingBox()).x >=
+      (await label.boundingBox()).x + (await label.boundingBox()).width,
+  );
+
+  const schedule = await openReference(page, url, "scheduler");
+  await schedule.locator('[data-event="e1"]').press("Tab");
+  const review = schedule.locator('[data-event="e2"]');
+  await expect(review).toBeFocused();
+  const name = await review.getAttribute("aria-label");
+  await page.keyboard.press("ArrowRight");
+  await expect(review).toBeFocused();
+  await expect(review).not.toHaveAttribute("aria-label", name);
+  await expect(review).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Enter");
+  const editor = schedule.locator(".bless-sched__input");
+  await checkTarget(editor);
+  await expect(editor).toBeFocused();
+}
+
+async function checkMarks(page, url) {
+  const annotations = await openReference(page, url, "annotator");
+  const item = annotations.locator(".bless-annot__item").last();
+  await checkTarget(item);
+  await item.tap();
+  const mark = annotations.locator('.bless-annot__mark[aria-pressed="true"]');
+  await expect(mark).toBeFocused();
+  await mark.press("ArrowLeft");
+  await mark.press("Enter");
+  const input = annotations.locator(".bless-annot__input");
+  await checkTarget(input);
+  await expect(input).toBeFocused();
+  await input.fill("Updated");
+  await expect(item).toContainText("Updated");
+
+  const spots = await openReference(page, url, "hotspots");
+  const spot = spots.locator(".bless-hotspots__pin").nth(1);
+  await checkTarget(spot);
+  await spot.tap({ position: { x: 3, y: 22 } });
+  await expect(spot).toHaveClass(/pin--on/);
+  await page.keyboard.press("Escape");
+  await expect(spot).not.toHaveClass(/pin--on/);
+
+  const map = await openReference(page, url, "map-pins");
+  const places = map.locator("select");
+  await checkTarget(places);
+  await places.selectOption({ index: 3 });
+  const pin = map.locator(".bless-map__pin").nth(2);
+  const zoom = map.locator(".bless-map__zoom button").first();
+  await checkTarget(zoom);
+  await zoom.tap();
+  await expect(pin).toHaveAttribute("aria-pressed", "true");
+  await expect(pin).toBeInViewport();
+  await pin.press("Tab");
+  const next = map.locator(".bless-map__pin").nth(3);
+  await expect(next).toBeFocused();
+  await expect(next).toBeInViewport();
+  await page.keyboard.press("Enter");
+  await expect(next).toHaveAttribute("aria-pressed", "true");
+  await expect(pin).toHaveAttribute("aria-pressed", "false");
+
+  const heatmap = await openReference(page, url, "heatmap-calendar");
+  const date = heatmap.locator('input[type="date"]');
+  const days = heatmap.locator("[data-date]");
+  await checkTarget(date);
+  await date.fill(await days.first().getAttribute("data-date"));
+  await expect(days.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(days.first()).toBeInViewport();
+  await days.first().press("End");
+  await expect(days.last()).toBeFocused();
+  await expect(days.first()).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Enter");
+  await expect(date).toHaveValue(await days.last().getAttribute("data-date"));
+
+  const status = await openReference(page, url, "uptime-bar");
+  const bar = status.locator(".bless-uptime");
+  const periods = bar.locator(".bless-uptime__seg");
+  await checkTarget(bar);
+  await bar.tap({ position: { x: 1, y: 12 } });
+  await expect(periods.first()).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(periods.last()).toBeFocused();
+  await expect(bar.locator(".bless-uptime__tip")).toHaveText(
+    await periods.last().getAttribute("aria-label"),
+  );
+  const { x, y, width } = await bar.boundingBox();
+  await page.mouse.move(x + width - 2, y + 10);
+  await page.mouse.down();
+  await page.mouse.move(x + 1, y + 10, { steps: 4 });
+  await page.mouse.up();
+  await expect(periods.first()).toBeFocused();
 }
 
 async function openReference(page, url, slug) {
