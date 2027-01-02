@@ -38,7 +38,6 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
-  transition: opacity var(--bless-duration-slow) var(--bless-ease-in-out);
 }
 .bless-panel__toggle:hover {
   background: var(--bless-color-hover);

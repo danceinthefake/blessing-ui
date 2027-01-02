@@ -64,9 +64,7 @@
 button.bless-steps__marker {
   position: relative;
   cursor: pointer;
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
+  transition: var(--bless-lean-transition);
 }
 button.bless-steps__marker:hover {
   transform: skewX(var(--bless-skew)) translateY(var(--bless-hover-lift));

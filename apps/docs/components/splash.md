@@ -17,6 +17,7 @@ A brief welcome over the first load: a key visual, a logo moment. It delays peop
   </template>
 </Demo>
 
+- It is a modal dialog, so focus does not move to the page behind it.
 - It takes focus onto Skip, so Enter or Esc leaves at once, and it is skipped entirely under reduced motion.
 - `duration` auto-dismisses (0 = only Skip closes it). `once` remembers it was seen. `label` names it.
 

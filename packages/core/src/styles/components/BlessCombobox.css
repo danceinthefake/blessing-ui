@@ -44,7 +44,6 @@
   line-height: 1;
   padding: 0 2px;
   cursor: pointer;
-  transition: opacity var(--bless-duration-slow) var(--bless-ease-in-out);
 }
 .bless-combobox__chip-x:hover {
   background: var(--bless-color-hover);

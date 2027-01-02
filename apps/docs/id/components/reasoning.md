@@ -17,7 +17,7 @@ Buka ringkasan penalaran lalu tutup kembali.
 
 ## Penggunaan {#usage}
 
-Isi `text` dengan ringkasan yang boleh dibaca pengguna. Gunakan `streaming` saat ringkasan masih diperbarui dan `duration` saat selesai.
+Isi `text` dengan ringkasan yang boleh dibaca pengguna. Gunakan `streaming` saat ringkasan masih diperbarui dan `duration` saat selesai. Jika fokus berada di dalam teks saat model selesai, panel tetap terbuka.
 
 ```ts
 import { BlessReasoning } from "blessing-ui";

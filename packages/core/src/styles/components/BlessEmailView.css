@@ -39,8 +39,10 @@
   overflow-wrap: anywhere;
 }
 .bless-email__more {
-  margin-inline-start: var(--bless-space-1);
-  padding: 0 var(--bless-space-1);
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  padding: 0;
   border: 0;
   background: none;
   color: inherit;

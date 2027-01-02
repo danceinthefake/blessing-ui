@@ -49,6 +49,7 @@ export async function checkComponents(browser, base) {
       await page.close();
     }
     await checkTravel(browser, url, id);
+    await checkReveal(browser, url, id);
   }
   const page = await browser.newPage();
   try {
@@ -875,6 +876,254 @@ async function checkConfirming(page, url) {
   await submit.tap();
   await expect(request.locator("pre")).toContainText('"quantity": 2');
   assert.ok(await request.evaluate((el) => el.scrollWidth <= el.clientWidth));
+}
+
+// Reveal and dismiss: full targets when closed and open, and the focus stays on a visible control.
+export async function checkReveal(browser, url, id) {
+  for (const [width, hasTouch] of [
+    [320, true],
+    [1366, false],
+  ]) {
+    const min = hasTouch ? 44 : 32;
+    for (const reducedMotion of ["reduce", "no-preference"]) {
+      const page = await browser.newPage({ viewport: { width, height: 720 }, hasTouch, reducedMotion });
+      try {
+        if (reducedMotion === "reduce") {
+          await checkFolding(page, url, id, min);
+          await checkRecords(page, url, id, min);
+        } else await checkMotion(page, url, id, min);
+      } finally {
+        await page.close();
+      }
+    }
+  }
+}
+
+// Text that folds: each toggle keeps a full target and the focus, open or closed.
+async function checkFolding(page, url, id, min) {
+  const toggles = async (control) => {
+    for (const expanded of ["true", "false"]) {
+      await control.press("Enter");
+      await expect(control).toHaveAttribute("aria-expanded", expanded);
+      await expect(control).toBeFocused();
+      // open text can push its control down, a fold must bring it back
+      if (expanded === "false") await expect(control).toBeInViewport();
+      await checkTarget(control, min);
+    }
+  };
+
+  const bubbles = await openReference(page, url, "bubble");
+  const more = bubbles.locator(".bless-bubble__more");
+  await checkTarget(more, min);
+  await expect(more).toHaveText(id ? "Tampilkan lebih banyak" : "Show more");
+  await toggles(more);
+  const reactions = bubbles.locator(".bless-bubble__reaction");
+  await checkTarget(reactions.last(), min);
+  await expect(reactions.first()).toHaveCSS("text-decoration-line", "underline");
+
+  const mail = await openReference(page, url, "email-view");
+  const details = mail.locator(".bless-email__more");
+  await expect(details).toHaveAttribute("aria-label", id ? "Tampilkan alamat" : "Show the addresses");
+  await checkTarget(details, min);
+  await details.press("Enter");
+  await expect(mail.locator(".bless-email__to")).toContainText("budi@homestudio.example");
+  await checkReach(details, min);
+  await details.press("Enter");
+  await expect(details).toBeFocused();
+
+  const faq = await openReference(page, url, "faq-search");
+  const questions = faq.locator(".bless-faq__question");
+  await checkTarget(questions.first(), min);
+  await questions.last().press("Enter");
+  await expect(faq.locator(".bless-faq__item").last()).toHaveAttribute("open", "");
+  await expect(questions.last()).toBeFocused();
+  await faq.locator("input").fill(id ? "transkrip" : "transcript");
+  await expect(faq.locator(".bless-faq__count")).toContainText(id ? "1 dari 6" : "1 of 6");
+  await checkTarget(questions.first(), min);
+
+  const fields = await openReference(page, url, "fieldset");
+  await toggles(fields.locator(".bless-fieldset__toggle"));
+
+  const long = await openReference(page, url, "read-more");
+  const read = long.locator(".bless-readmore__toggle");
+  await expect(read).toHaveText(id ? "Baca selengkapnya" : "Read more");
+  await toggles(read);
+
+  const thought = await openReference(page, url, "reasoning");
+  const head = thought.locator(".bless-reasoning__head").last();
+  await checkTarget(head, min);
+  await head.press("Enter");
+  await expect(head.locator("xpath=..")).toHaveAttribute("open", "");
+  await expect(head).toBeFocused();
+}
+
+// Records that open a row: full targets, whole names and a marker that does not need color.
+async function checkRecords(page, url, id, min) {
+  const marker = (summary) => summary.evaluate((el) => getComputedStyle(el, "::after").borderBottomStyle);
+  const whole = (parts) =>
+    parts.evaluateAll((all) => all.every((el) => el.scrollWidth <= el.clientWidth + 1));
+  const open = async (summary) => {
+    await checkTarget(summary, min);
+    assert.equal(await marker(summary), "solid");
+    await summary.press("Enter");
+    await expect(summary.locator("xpath=..")).toHaveAttribute("open", "");
+    await expect(summary).toBeFocused();
+    await checkTarget(summary, min);
+  };
+  // forced colors drop backgrounds, so a bar or a dot must take a system color
+  const paint = async (part) => {
+    await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+    const color = await part.evaluate((el) => getComputedStyle(el).backgroundColor);
+    await page.emulateMedia({ forcedColors: "none", reducedMotion: "reduce" });
+    assert.ok(!["rgba(0, 0, 0, 0)", "transparent"].includes(color), part + " shows in forced colors");
+  };
+
+  const reviews = await openReference(page, url, "review-summary");
+  const rows = reviews.locator("button.bless-reviews__row");
+  for (const row of [rows.first(), rows.last()]) {
+    await checkTarget(row, min);
+    await row.press("Enter");
+    await expect(row).toHaveAttribute("aria-pressed", "true");
+    await expect(row).toBeFocused();
+  }
+  await paint(reviews.locator(".bless-reviews__bar span").first());
+  await expect(rows.first()).toHaveAttribute("aria-pressed", "false");
+
+  const trace = await openReference(page, url, "run-trace");
+  assert.ok(await whole(trace.locator(".bless-trace__name")), "whole step names");
+  await open(trace.locator(".bless-trace__sum").first());
+  await paint(trace.locator(".bless-trace__lane span").first());
+  await paint(trace.locator(".is-error .bless-trace__lane span"));
+  // one time scale: every lane starts at the same place and has the same length
+  for (const size of ["", "14rem", "17rem", "20rem", "24rem", "30rem"]) {
+    const lanes = await trace.locator(".bless-trace").first().evaluate((el, width) => {
+      el.style.inlineSize = width;
+      return [...el.querySelectorAll(".bless-trace__lane")].map((lane) => {
+        const box = lane.getBoundingClientRect();
+        return `${Math.round(box.left)} ${Math.round(box.width)}`;
+      });
+    }, size);
+    assert.equal(new Set(lanes).size, 1, `one time scale at ${size || "full width"}: ${lanes}`);
+  }
+
+  const parcel = await openReference(page, url, "shipment-tracker");
+  await open(parcel.locator(".bless-ship__history summary"));
+  await checkTarget(parcel.locator(".bless-ship__tracking a"), min);
+
+  const calls = await openReference(page, url, "tool-call");
+  assert.ok(await whole(calls.locator(".bless-toolcall__summary")), "whole tool summaries");
+  await open(calls.locator(".bless-toolcall__head").first());
+
+  const hooks = await openReference(page, url, "webhook-log");
+  assert.ok(await whole(hooks.locator(".bless-hooks__event, .bless-hooks__list")), "no clipped event");
+  await open(hooks.locator(".bless-hooks__head").first());
+  await paint(hooks.locator(".bless-hooks__dot").first());
+  const retry = hooks.locator(".bless-hooks__retry").first();
+  const row = hooks.locator(".bless-hooks__item").nth(1);
+  await expect(retry).toContainText(id ? "Kirim ulang" : "Send again");
+  await checkTarget(retry, min);
+  // the demo delivers on the second try, which removes the button under the focus
+  await retry.press("Enter");
+  await expect(row).toHaveClass(/is-ok/);
+  await expect(row.locator("summary")).toBeFocused();
+}
+
+// Moving and covering content: a way to stop it, and a way out that returns the focus.
+async function checkMotion(page, url, id, min) {
+  const state = (track) => track.evaluate((el) => getComputedStyle(el).animationPlayState);
+  const names = id ? ["Jeda", "Putar"] : ["Pause", "Play"];
+
+  for (const slug of ["marquee", "price-ticker"]) {
+    const preview = await openReference(page, url, slug);
+    const line = preview.locator(".bless-marquee").first();
+    const button = line.locator(".bless-marquee__btn");
+    const track = line.locator(".bless-marquee__track");
+    await checkTarget(button, min);
+    await expect(button).toHaveText(names[0]);
+    await button.press("Enter");
+    await expect(button).toHaveText(names[1]);
+    await expect.poll(() => state(track)).toBe("paused");
+    // Play starts the line while the button keeps the focus
+    await button.press("Enter");
+    await expect(button).toBeFocused();
+    await expect.poll(() => state(track)).toBe("running");
+    assert.equal(await button.getAttribute("aria-pressed"), null);
+    if (slug === "marquee") {
+      const linked = preview.locator(".bless-marquee").nth(1);
+      const link = linked.locator(".bless-marquee__run:first-child a").last();
+      await checkTarget(link, min);
+      await link.focus();
+      await page.keyboard.press("Shift+Tab");
+      await expect(linked.locator("a:focus")).toBeInViewport({ ratio: 0.99 });
+      await page.keyboard.press("Tab");
+      await expect(link).toBeFocused();
+      await expect(link).toBeInViewport({ ratio: 0.99 });
+    }
+    // reduced motion: every item at once, and no button. Its focus moves to the group.
+    await button.focus();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(button).toBeHidden();
+    await expect(line).toBeFocused();
+    assert.ok(
+      await line.locator(".bless-marquee__run").first().evaluate((run) => {
+        const box = run.parentElement.parentElement.getBoundingClientRect();
+        return [...run.children].every((item) => item.getBoundingClientRect().right <= box.right + 1);
+      }),
+      "no item is cut off without motion",
+    );
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  }
+
+  // a part with its own direction keeps it inside a page with the other one
+  const uptime = await openReference(page, url, "uptime-bar");
+  for (const [outer, inner] of [
+    ["rtl", "ltr"],
+    ["ltr", "rtl"],
+  ]) {
+    await uptime.evaluate(
+      (el, [page, part]) => {
+        document.documentElement.dir = page;
+        el.dir = part;
+      },
+      [outer, inner],
+    );
+    const segments = uptime.locator(".bless-uptime").first().locator(".bless-uptime__seg");
+    for (const segment of [segments.first(), segments.last()]) {
+      await segment.focus();
+      const tip = await uptime.locator(".bless-uptime__tip").boundingBox();
+      const { width } = page.viewportSize();
+      assert.ok(tip.x >= 0 && tip.x + tip.width <= width, `${inner} tip inside ${outer} page`);
+    }
+  }
+  await page.evaluate(() => (document.documentElement.dir = "ltr"));
+
+  const novel = await openReference(page, url, "novel-box");
+  const next = novel.locator(".bless-novel__more--btn");
+  await checkTarget(next, min);
+  await next.press("Enter");
+  await expect(next).toHaveAttribute("aria-label", id ? "Baris berikutnya" : "Next line");
+  await expect(next).toBeFocused();
+  const line = await novel.locator(".bless-novel__text").boundingBox();
+  const target = await next.boundingBox();
+  assert.ok(target.x >= line.x + line.width - 16 || target.y >= line.y + line.height, "clear of the line");
+
+  const splash = await openReference(page, url, "splash");
+  const dialog = page.locator("dialog.bless-splash");
+  const skip = dialog.locator(".bless-splash__skip");
+  await expect(skip).toBeFocused();
+  await skip.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  const replay = splash.getByRole("button", { name: id ? "Putar ulang" : "Replay" });
+  await replay.press("Enter");
+  await expect(skip).toBeFocused();
+  await expect(skip).toHaveText(id ? "Lewati" : "Skip");
+  await checkTarget(skip, min);
+  // a modal dialog keeps the focus off the covered page
+  await page.keyboard.press("Tab");
+  assert.ok(await page.evaluate(() => !document.activeElement.closest(".demo__preview .row")));
+  await skip.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(replay).toBeFocused();
 }
 
 // Seek, drag and resize keep full targets, reach both ends without a drag and keep their place.

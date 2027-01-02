@@ -17,7 +17,7 @@ One message in a conversation: chat, comments, an assistant's reply. Put bubbles
   </template>
 </Demo>
 
-- `align="end"` for the viewer's own messages: `variant="outline"` sets them apart without color. `accent` is for a message that is chosen (a pinned or selected one). `collapsible` clamps a long message to `lines` with a Show more toggle that says whether it is open.
+- `align="end"` for the viewer's own messages: `variant="outline"` sets them apart without color. `accent` is for a message that is chosen (a pinned or selected one). `collapsible` clamps a long message to `lines` with a Show more toggle that says whether it is open. When the message folds, the toggle stays on screen.
 - `reactions` are pressed-state buttons (`onreact`).
 
 ## Usage

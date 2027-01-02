@@ -17,7 +17,7 @@ Periksa hasil pengiriman webhook.
 
 ## Penggunaan {#usage}
 
-Buka catatan di `deliveries`. Sebelum mencoba lagi lewat `onretry`, periksa apakah penerima sudah memproses kiriman sebelumnya.
+Buka catatan di `deliveries`. Sebelum mencoba lagi lewat `onretry`, periksa apakah penerima sudah memproses kiriman sebelumnya. Jika tombol yang sedang difokuskan hilang, fokus pindah ke baris catatannya.
 
 ```ts
 import { BlessWebhookLog } from "blessing-ui";

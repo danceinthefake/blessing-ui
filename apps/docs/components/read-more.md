@@ -19,7 +19,7 @@ Keeps a long description, a review, or a biography short until people ask for mo
 
 - Put the text in the children snippet. `lines` sets how many lines show while it is closed (default 3). The cut line ends with an ellipsis.
 - The button shows only when the text is cut. The component measures the text in the browser and again when its size changes, so a wider screen can remove the button. The server renders no button.
-- The button says "Read more" and "Show less", and it has `aria-expanded` and `aria-controls`. `bind:open` holds the state.
+- The button says "Read more" and "Show less", and it has `aria-expanded` and `aria-controls`. `bind:open` holds the state. When the text folds, the button stays on screen.
 - The whole text is in the page, also while it is cut, so a screen reader and the browser's find can reach all of it.
 - The snippet is for text: a paragraph, or inline elements. Lists and headings in it are cut by lines in the same way, but they can read strangely.
 - Change the words with `labels` or a [label pack](../guide/translating): `more` and `less`.

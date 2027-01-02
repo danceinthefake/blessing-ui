@@ -527,9 +527,15 @@
  * Layout is logical (inline-start/end) throughout; only the lean needs a hand — the parallelogram
  * leans with the reading direction. Named-physical props (placement="left", position="top-right",
  * the Layout/Stage drawers) stay physical on purpose.
+ * --bless-dir is the sign of a horizontal move. Each dir attribute sets it again, so the nearest
+ * one wins. A :dir() selector does the same, but some builds expand it into long language lists.
  */
 [dir="rtl"] {
   --bless-lean: 10deg;
+  --bless-dir: -1;
+}
+[dir="ltr"] {
+  --bless-dir: 1;
 }
 
 /* ---- signature lean (revamp 2026-11 r2 · Unified v3) ----

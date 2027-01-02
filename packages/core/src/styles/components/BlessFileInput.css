@@ -15,8 +15,7 @@
   cursor: pointer;
   transition:
     border-color var(--bless-duration-base),
-    background var(--bless-duration-base),
-    var(--bless-lean-transition);
+    background var(--bless-duration-base);
 }
 /* children don't fire dragleave as the cursor crosses them */
 .bless-file__zone > * {
@@ -97,7 +96,6 @@
   font-size: var(--bless-text-md);
   line-height: 1;
   cursor: pointer;
-  transition: opacity var(--bless-duration-slow) var(--bless-ease-in-out);
 }
 .bless-file__remove:hover {
   background: var(--bless-color-hover);

@@ -26,6 +26,7 @@
   import "@blessing-ui/core/styles/component-expressions.css";
   import { untrack } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessReasoning.css";
 
   let {
@@ -58,6 +59,7 @@
   let touched = $state(false);
   let started = 0;
   let measured = $state<number | undefined>();
+  let body = $state<HTMLElement>();
 
   $effect(() => {
     if (streaming) {
@@ -65,7 +67,8 @@
       if (!touched) shown = true;
     } else if (started) {
       measured = Math.round((Date.now() - started) / 1000);
-      if (!touched) shown = false;
+      // a reader with focus inside keeps the panel open
+      if (!touched && !body?.contains(document.activeElement)) shown = false;
     }
   });
 
@@ -95,7 +98,7 @@
   {...rest}
   {...expressionFrame()}
 >
-  <summary class="bless-reasoning__head">
+  <summary class="bless-disclosure bless-reasoning__head">
     <svg
       class="bless-reasoning__icon"
       viewBox="0 0 16 16"
@@ -114,7 +117,7 @@
     </svg>
     <span class="bless-reasoning__title">{head}</span>
   </summary>
-  <div class="bless-reasoning__body" aria-busy={streaming || undefined}>
+  <div bind:this={body} class="bless-reasoning__body" aria-busy={streaming || undefined}>
     {#if children}{@render children()}{:else}{textProp}{/if}
   </div>
 </details>

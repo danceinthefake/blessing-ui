@@ -83,9 +83,13 @@
   opacity: 0;
   transition: opacity var(--bless-duration-base) var(--bless-ease-out);
 }
+/* a wider gutter and the corner, so a full target cannot cover the line */
+.bless-novel:has(> .bless-novel__more--btn) {
+  padding-inline-end: var(--bless-space-8);
+}
 .bless-novel__more--btn {
-  min-width: 28px;
-  min-height: 28px;
+  inset-block-end: 0;
+  inset-inline-end: 0;
   padding: 0;
   border: 0;
   border-radius: var(--bless-radius-pill);
@@ -102,6 +106,9 @@
 }
 .bless-novel--done .bless-novel__more {
   opacity: 1;
+}
+/* the chevron bobs, and the target stays still */
+.bless-novel--done .bless-novel__more > * {
   animation: bless-novel-bob 1.2s ease-in-out infinite;
 }
 @keyframes bless-novel-bob {
@@ -110,10 +117,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bless-novel--done .bless-novel__more {
+  .bless-novel--done .bless-novel__more > * {
     animation: none;
   }
 }
-[data-motion="calm"] .bless-novel--done .bless-novel__more {
+[data-motion="calm"] .bless-novel--done .bless-novel__more > * {
   animation: none;
 }

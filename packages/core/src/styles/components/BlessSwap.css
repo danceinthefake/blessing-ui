@@ -8,9 +8,7 @@
   cursor: pointer;
   font-family: var(--bless-font-sans);
   color: var(--bless-color-text);
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
+  transition: opacity var(--bless-duration-slow) var(--bless-ease-in-out);
 }
 .bless-swap:hover:not(.bless-swap--disabled) {
   background: var(--bless-color-hover);

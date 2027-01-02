@@ -17,7 +17,7 @@ Tempatkan ucapan di samping penuturnya.
 
 ## Penggunaan {#usage}
 
-Sesuaikan `align` dengan posisi penutur. Gunakan `collapsible` dan `lines` agar ucapan panjang bisa dibuka sesuai kebutuhan.
+Sesuaikan `align` dengan posisi penutur. Gunakan `collapsible` dan `lines` agar ucapan panjang bisa dibuka sesuai kebutuhan. Setelah ucapan dilipat, tombolnya tetap terlihat.
 
 ```ts
 import { BlessBubble } from "blessing-ui";

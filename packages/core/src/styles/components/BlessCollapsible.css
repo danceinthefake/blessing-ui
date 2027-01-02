@@ -14,9 +14,6 @@
   font-size: var(--bless-text-md);
   font-weight: var(--bless-font-weight-bold);
   letter-spacing: var(--bless-tracking-wide);
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
 }
 .bless-collapsible__summary::-webkit-details-marker {
   display: none;

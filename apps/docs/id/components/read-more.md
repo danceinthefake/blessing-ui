@@ -17,7 +17,7 @@ Baca kelanjutan teks tanpa berpindah halaman.
 
 ## Penggunaan {#usage}
 
-Batasi baris awal dengan `lines`. Gunakan `open` untuk mengikuti apakah pembaca sudah membuka teks lengkap.
+Batasi baris awal dengan `lines`. Gunakan `open` untuk mengikuti apakah pembaca sudah membuka teks lengkap. Setelah teks dilipat, tombolnya tetap terlihat.
 
 ```ts
 import { BlessReadMore } from "blessing-ui";

@@ -122,9 +122,7 @@
   text-transform: var(--bless-label-case);
   cursor: pointer;
   transform: skewX(var(--bless-skew));
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
+  transition: var(--bless-lean-transition);
 }
 .bless-toast__action:hover {
   background: var(--bless-color-hover);
@@ -141,9 +139,6 @@
   font-size: var(--bless-text-lg);
   line-height: 1;
   cursor: pointer;
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
 }
 .bless-toast__close:hover {
   background: var(--bless-color-hover);

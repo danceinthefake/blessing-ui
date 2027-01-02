@@ -27,6 +27,7 @@
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessReviewSummary.css";
 
   let {
@@ -104,6 +105,7 @@
           <button
             type="button"
             class={[
+              "bless-hit",
               "bless-reviews__row",
               filter === r.stars ? "is-on" : "",
               filter !== undefined && filter !== r.stars ? "is-off" : "",

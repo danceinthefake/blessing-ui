@@ -20,8 +20,7 @@
   cursor: pointer;
   transition:
     opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    border-color var(--bless-duration-slow),
-    var(--bless-lean-transition);
+    border-color var(--bless-duration-slow);
 }
 .bless-toggle--accent {
   --_c: var(--bless-color-accent);

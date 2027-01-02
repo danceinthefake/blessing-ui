@@ -28,6 +28,7 @@
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessSpinner from "./BlessSpinner.svelte";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessToolCall.css";
 
   let {
@@ -73,7 +74,7 @@
   {...rest}
   {...expressionFrame()}
 >
-  <summary class="bless-toolcall__head">
+  <summary class="bless-disclosure bless-toolcall__head">
     <span class="bless-toolcall__icon" aria-hidden="true">
       {#if status === "running"}
         <BlessSpinner size="sm" label="" />

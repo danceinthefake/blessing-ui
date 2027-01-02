@@ -34,9 +34,6 @@
   color: var(--bless-color-text);
   font-size: var(--bless-text-lg);
   cursor: pointer;
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
 }
 .bless-calendar__nav:hover {
   background: var(--bless-color-hover);
@@ -73,8 +70,7 @@
   cursor: pointer;
   transition:
     background var(--bless-duration-fast),
-    color var(--bless-duration-fast),
-    var(--bless-lean-transition);
+    color var(--bless-duration-fast);
 }
 .bless-calendar__day:hover:not([aria-disabled], [aria-selected]) {
   background: var(--bless-color-surface);
