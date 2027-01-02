@@ -41,6 +41,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
+  import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessFileBrowser.css";
 
@@ -114,20 +115,44 @@
     return m == null ? "" : dateFmt.format(new Date(m));
   }
 
+  let root = $state<HTMLElement | undefined>();
+  let held = false;
+
+  $effect.pre(() => {
+    void [items, path];
+    held = !!root?.contains(document.activeElement);
+  });
+
+  $effect(() => {
+    void [items, path];
+    if (!held) return;
+    held = false;
+    tick().then(() => {
+      if (root?.contains(document.activeElement)) return;
+      const next = root?.querySelector<HTMLElement>(".bless-files__tile, tbody button");
+      (next ?? root?.querySelector<HTMLElement>('[aria-current="page"]'))?.focus();
+    });
+  });
+
   function setView(next: "grid" | "list") {
     view = next;
     onchange?.(next);
   }
 </script>
 
-<div class={["bless-files", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
+<div
+  bind:this={root}
+  class={["bless-files", className].filter(Boolean).join(" ")}
+  {...rest}
+  {...expressionFrame()}
+>
   <div class="bless-files__bar">
     <nav aria-label={text.path} class="bless-files__path">
       <ol role="list">
         {#each path as p, i (p.id)}
           <li>
             {#if i === path.length - 1}
-              <span aria-current="page">{p.label}</span>
+              <span aria-current="page" tabindex="-1">{p.label}</span>
             {:else}
               <button type="button" onclick={() => onnavigate?.(p.id)}>{p.label}</button>
             {/if}

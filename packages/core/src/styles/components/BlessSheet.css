@@ -89,7 +89,4 @@
   .bless-sheet .bless-sheet__panel {
     animation: none;
   }
-  .bless-sheet__close {
-    transition: none;
-  }
 }

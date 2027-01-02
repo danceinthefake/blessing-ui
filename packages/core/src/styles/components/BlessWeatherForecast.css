@@ -23,7 +23,7 @@
   block-size: 4.5rem;
 }
 .bless-weather .is-sun {
-  fill: var(--bless-color-chart-3, var(--bless-color-accent));
+  fill: var(--bless-color-chart-3);
 }
 .bless-weather .is-cloud {
   fill: var(--bless-color-surface-2);
@@ -40,7 +40,7 @@
   stroke-linejoin: round;
 }
 .bless-weather .is-drop {
-  stroke: var(--bless-color-chart-2, var(--bless-color-text));
+  stroke: var(--bless-color-chart-2);
 }
 .bless-weather__place {
   font-weight: var(--bless-font-weight-bold);

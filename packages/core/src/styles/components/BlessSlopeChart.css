@@ -21,8 +21,3 @@
 .bless-slope__line {
   transition: opacity var(--bless-duration-fast) var(--bless-ease-out);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-slope__line {
-    transition: none;
-  }
-}

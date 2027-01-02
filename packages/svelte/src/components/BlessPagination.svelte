@@ -24,6 +24,7 @@
 
 <script lang="ts">
   import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import { tick } from "svelte";
   import "@blessing-ui/core/styles/data-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useLink } from "../runes/useLink.svelte";
@@ -80,15 +81,27 @@
     link(href && value < total ? href(value + 1) : undefined, undefined, "button"),
   );
 
-  function go(p: number) {
+  let nav = $state<HTMLElement | undefined>();
+
+  async function go(p: number, e: MouseEvent) {
     if (p < 1 || p > total) return;
+    const from = e.currentTarget as HTMLButtonElement;
+    const held = document.activeElement === from;
     const changed = p !== value;
     value = p;
     if (changed) onchange?.(p);
+    await tick();
+    // a number can move to another slot, and an arrow stops at the last page
+    const moved = !from.matches(".bless-pagination__btn--nav") || from.disabled;
+    // leave the focus alone if the caller sent it to the new page
+    if (held && moved && [from, document.body].includes(document.activeElement as HTMLElement)) {
+      nav?.querySelector<HTMLElement>('[aria-current="page"]')?.focus();
+    }
   }
 </script>
 
 <nav
+  bind:this={nav}
   class={["bless-pagination", className].filter(Boolean).join(" ")}
   aria-label={label}
   {...rest}
@@ -104,8 +117,8 @@
         class="bless-pagination__btn bless-pagination__btn--nav"
         aria-label={text.prev}
         disabled={value <= 1 || undefined}
-        onclick={() => {
-          if (!href) go(value - 1);
+        onclick={(e: MouseEvent) => {
+          if (!href) go(value - 1, e);
         }}
       >
         <BlessIcon name="chevron-left" size="sm" />
@@ -127,8 +140,8 @@
             color={it === value ? "accent" : "none"}
             aria-current={it === value ? "page" : undefined}
             aria-label={text.page(it)}
-            onclick={() => {
-              if (!href) go(it);
+            onclick={(e: MouseEvent) => {
+              if (!href) go(it, e);
             }}
           >
             {it}
@@ -144,8 +157,8 @@
         class="bless-pagination__btn bless-pagination__btn--nav"
         aria-label={text.next}
         disabled={value >= total || undefined}
-        onclick={() => {
-          if (!href) go(value + 1);
+        onclick={(e: MouseEvent) => {
+          if (!href) go(value + 1, e);
         }}
       >
         <BlessIcon name="chevron-right" size="sm" />

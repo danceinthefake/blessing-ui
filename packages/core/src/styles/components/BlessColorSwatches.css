@@ -44,8 +44,3 @@
   opacity: 0;
   cursor: inherit;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-swatches__swatch {
-    transition: none;
-  }
-}

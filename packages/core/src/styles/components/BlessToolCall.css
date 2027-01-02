@@ -90,11 +90,6 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-toolcall__head::after {
-    transition: none;
-  }
-}
 .bless-toolcall[open] .bless-toolcall__body {
   animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }

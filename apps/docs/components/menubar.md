@@ -19,6 +19,7 @@ The File / Edit / View bar of a desktop-style app: a row of menus with commands.
 
 - Wrap [DropdownMenu](./dropdown-menu)s. The bar is one Tab stop: ← / → move between menus (and keep one open while you move), ↓ opens.
 - Each trigger is told it opens a menu and whether it is open.
+- The bar wraps on a narrow screen.
 - `label` names the bar.
 
 ## Usage

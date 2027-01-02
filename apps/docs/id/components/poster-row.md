@@ -19,6 +19,8 @@ Telusuri judul dari gambar sampul.
 
 Kelompokkan `items` di bawah `title` yang menjelaskan koleksi. Pilih `shape` sesuai perbandingan sisi sampul.
 
+Di ujung baris, tombol geser nonaktif tetapi tetap memegang fokus.
+
 ```ts
 import { BlessPosterRow } from "blessing-ui";
 ```

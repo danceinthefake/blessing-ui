@@ -42,9 +42,9 @@
   gap: var(--bless-space-2);
 }
 .bless-results__sort select {
-  min-block-size: 2.25rem;
+  min-block-size: max(2.25rem, var(--bless-target-min));
   padding: 0 var(--bless-space-2);
-  border: var(--bless-border-width) solid var(--bless-color-border);
+  border: var(--bless-border-width) solid var(--bless-color-field-edge);
   background: var(--bless-color-bg);
   color: inherit;
   font: inherit;
@@ -59,8 +59,10 @@
   font-style: italic;
   text-decoration: underline;
   cursor: pointer;
+  min-block-size: var(--bless-target-min);
+  min-inline-size: var(--bless-target-min);
 }
-.bless-results :is(select, .bless-results__suggest button):focus-visible {
+.bless-results :is(select, [tabindex], .bless-results__suggest button):focus-visible {
   outline: 2px solid var(--bless-color-accent);
   outline-offset: 2px;
 }

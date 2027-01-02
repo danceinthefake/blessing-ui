@@ -19,8 +19,3 @@
   inset-inline-start: auto;
   inset-inline-end: 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-masonry--animate > .bless-masonry__cell {
-    transition: none;
-  }
-}

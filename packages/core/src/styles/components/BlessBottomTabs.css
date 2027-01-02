@@ -26,6 +26,10 @@
 }
 .bless-bottom-tabs--dock .bless-bottom-tabs__item {
   transform: skewX(var(--bless-skew-counter));
+  flex: none;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
 }
 .bless-bottom-tabs--inline {
   position: static;
@@ -53,12 +57,6 @@
   transition:
     color var(--bless-duration-base),
     var(--bless-lean-transition);
-}
-.bless-bottom-tabs--dock .bless-bottom-tabs__item {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  justify-content: center;
 }
 .bless-bottom-tabs__item:hover {
   color: var(--bless-color-text);

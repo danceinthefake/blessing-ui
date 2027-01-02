@@ -52,7 +52,9 @@
         }
       }}
     /><BlessText as="p" size="xs" muted style="margin-top: var(--bless-space-8)">
-      <a href={withBase("/components/stage")}>← back to docs</a>
+      <a href={withBase("/components/stage")} style="display: inline-block; padding-block: 15px">
+        ← back to docs
+      </a>
     </BlessText>{/snippet}
   {#snippet footer()}
     <BlessText size="2xs" muted>© Blessing UI</BlessText>{/snippet}

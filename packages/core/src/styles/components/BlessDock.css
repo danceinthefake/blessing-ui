@@ -105,8 +105,3 @@
 .bless-dock__item:focus-visible .bless-dock__tip {
   opacity: 1;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-dock__icon {
-    transition: none;
-  }
-}

@@ -16,8 +16,8 @@ Dashboards, admin tools, mobile apps: the same header, footer and drawers frame 
 
 <<< ../demos/LayoutFull.svelte
 
-- On narrow screens a drawer opens over the page (`bind:left` / `bind:right`): focus moves into it, and Esc or the backdrop closes it and returns focus. Closed, it is inert. A swipe from the edge opens it on touch (`swipe`).
-- `reveal` hides the header while scrolling down and brings it back on the way up. `breakpoint` sets where drawers move beside the page.
+- On narrow screens a drawer opens over the page (`bind:left` / `bind:right`): focus moves into it, and Esc or the backdrop closes it and returns focus. Closed, it is inert. Open, it makes the header, the page, and the footer inert, and it leaves room for a tap on the backdrop. A swipe from the edge opens it on touch (`swipe`).
+- `reveal` hides the header while scrolling down and brings it back on the way up or when it takes focus. `breakpoint` sets where drawers move beside the page.
 
 ## Usage
 

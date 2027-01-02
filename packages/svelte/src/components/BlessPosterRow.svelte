@@ -66,7 +66,7 @@
 
   function page(d: 1 | -1) {
     const el = track;
-    if (!el) return;
+    if (!el || (d < 0 ? atStart : atEnd)) return;
     const rtl = getComputedStyle(el).direction === "rtl" ? -1 : 1;
     el.scrollBy({ left: d * rtl * el.clientWidth * 0.9, behavior: scrollBehavior() });
   }
@@ -90,10 +90,15 @@
   <div class="bless-posters__head">
     <h3 id={`${uid}-title`} class="bless-posters__title">{title}</h3>
     <div class="bless-posters__nav">
-      <button type="button" aria-label={text.previous} disabled={atStart} onclick={() => page(-1)}>
+      <button
+        type="button"
+        aria-label={text.previous}
+        aria-disabled={atStart}
+        onclick={() => page(-1)}
+      >
         ‹
       </button>
-      <button type="button" aria-label={text.next} disabled={atEnd} onclick={() => page(1)}>
+      <button type="button" aria-label={text.next} aria-disabled={atEnd} onclick={() => page(1)}>
         ›
       </button>
     </div>

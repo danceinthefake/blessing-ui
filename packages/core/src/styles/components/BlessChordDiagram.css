@@ -26,11 +26,6 @@
   fill: var(--bless-color-text);
   font-size: 11px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-chord__ribbon {
-    transition: none;
-  }
-}
 /* the chart opens out from its middle */
 .bless-chord__svg {
   --_gx: calc(0.6 + 0.4 * var(--bless-grow));

@@ -20,6 +20,7 @@
   font-size: var(--bless-text-xs);
   text-decoration: underline;
   cursor: pointer;
+  min-block-size: var(--bless-target-min);
 }
 .bless-facets__clear:focus-visible,
 .bless-facets__option input:focus-visible,
@@ -53,7 +54,7 @@
   display: flex;
   align-items: center;
   gap: var(--bless-space-2);
-  min-block-size: 1.75rem;
+  min-block-size: var(--bless-target-min);
   cursor: pointer;
 }
 .bless-facets__option input {

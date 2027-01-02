@@ -15,7 +15,7 @@
   border-bottom: var(--bless-border-width) solid var(--bless-color-border);
   transition: transform var(--bless-duration-slow) var(--bless-ease-in-out);
 }
-.bless-layout--hidden .bless-layout__header {
+.bless-layout--hidden .bless-layout__header:not(:focus-within) {
   transform: translateY(-100%);
 }
 .bless-layout__body {
@@ -37,11 +37,11 @@
   scrollbar-width: thin;
 }
 .bless-layout__drawer--left {
-  width: var(--_lw);
+  width: min(var(--_lw), 100% - var(--bless-target-min));
   border-right: var(--bless-border-width) solid var(--bless-color-border);
 }
 .bless-layout__drawer--right {
-  width: var(--_rw);
+  width: min(var(--_rw), 100% - var(--bless-target-min));
   border-left: var(--bless-border-width) solid var(--bless-color-border);
 }
 /* narrow: drawers go off-canvas over the page */
@@ -79,10 +79,4 @@
   padding-bottom: var(--bless-safe-bottom);
   border-top: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
-}
-@media (prefers-reduced-motion: reduce) {
-  .bless-layout__header,
-  .bless-layout--narrow .bless-layout__drawer {
-    transition: none;
-  }
 }

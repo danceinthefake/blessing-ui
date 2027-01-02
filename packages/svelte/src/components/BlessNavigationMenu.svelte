@@ -95,6 +95,12 @@
     if (i !== null) anchors[i]?.focus();
   }
 
+  function choose(sub: { label: string; href: string }, e: MouseEvent) {
+    onselect?.(sub, e);
+    if (openIdx !== null && panel?.contains(document.activeElement)) anchors[openIdx]?.focus();
+    close(0);
+  }
+
   function onFocusOut(e: FocusEvent) {
     const to = e.relatedTarget as Node | null;
     if (to && (panel?.contains(to) || anchors.some((a) => a?.contains(to)))) return;
@@ -214,10 +220,7 @@
                   this={lt.is}
                   {...lt.attrs}
                   class="bless-navmenu__link"
-                  onclick={(e: MouseEvent) => {
-                    onselect?.(sub, e);
-                    close(0);
-                  }}
+                  onclick={(e: MouseEvent) => choose(sub, e)}
                 >
                   <span class="bless-navmenu__link-label">{sub.label}</span>
                   {#if sub.description}<span class="bless-navmenu__link-desc">
@@ -231,10 +234,7 @@
                 <LTag
                   {...lt.attrs}
                   class="bless-navmenu__link"
-                  onclick={(e: MouseEvent) => {
-                    onselect?.(sub, e);
-                    close(0);
-                  }}
+                  onclick={(e: MouseEvent) => choose(sub, e)}
                 >
                   <span class="bless-navmenu__link-label">{sub.label}</span>
                   {#if sub.description}<span class="bless-navmenu__link-desc">

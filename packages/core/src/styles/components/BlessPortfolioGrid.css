@@ -18,7 +18,8 @@
   gap: var(--bless-space-1);
 }
 .bless-folio__filters button {
-  min-block-size: 2.25rem;
+  min-block-size: max(2.25rem, var(--bless-target-min));
+  min-inline-size: var(--bless-target-min);
   padding: 0 var(--bless-space-3);
   border: 2px solid var(--bless-color-text);
   background: var(--bless-color-bg);
@@ -79,8 +80,8 @@ a.bless-folio__card:hover .bless-folio__title {
 .bless-folio__meta {
   font-size: var(--bless-text-xs);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-folio__image {
-    transition: none;
+@media (forced-colors: active) {
+  .bless-folio [aria-pressed="true"] {
+    text-decoration: underline;
   }
 }

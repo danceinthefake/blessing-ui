@@ -31,8 +31,8 @@
   gap: var(--bless-space-1);
 }
 .bless-posters__nav button {
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: var(--bless-target-min);
+  block-size: var(--bless-target-min);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
   color: inherit;
@@ -40,7 +40,7 @@
   font-size: var(--bless-text-md);
   cursor: pointer;
 }
-.bless-posters__nav button:disabled {
+.bless-posters__nav [aria-disabled="true"] {
   opacity: 0.35;
   cursor: default;
 }

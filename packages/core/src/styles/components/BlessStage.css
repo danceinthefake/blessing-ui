@@ -36,14 +36,6 @@
 .bless-stage__scrim {
   display: none;
 }
-.bless-stage__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 
 @media (max-width: 800px) {
   .bless-stage__side {
@@ -88,11 +80,8 @@
   .bless-stage__toggle-bar::after {
     display: block;
     width: 18px;
-    height: 2px;
-    background: currentColor;
-    transition:
-      transform var(--bless-duration-base) var(--bless-ease-in-out),
-      opacity var(--bless-duration-base);
+    border-top: 2px solid;
+    transition: transform var(--bless-duration-base) var(--bless-ease-in-out);
   }
   .bless-stage__toggle-bar {
     position: relative;
@@ -111,7 +100,7 @@
     top: 6px;
   }
   .bless-stage--open .bless-stage__toggle-bar {
-    background: transparent;
+    border-top-style: none;
   }
   .bless-stage--open .bless-stage__toggle-bar::before {
     transform: translateY(6px) rotate(45deg);

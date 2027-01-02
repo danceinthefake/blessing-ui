@@ -38,8 +38,3 @@
   color: var(--bless-color-text);
   white-space: nowrap;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-presence__cursor {
-    transition: none;
-  }
-}

@@ -12,7 +12,7 @@ Buka menu situs lalu kembali ke bacaan.
 
 ## Penggunaan {#usage}
 
-Persempit jendela sampai tombol menu muncul. Buka panel `sidebar` dengan papan ketik lalu tekan Escape untuk mengembalikan fokus ke tombol.
+Persempit jendela sampai tombol menu muncul. Buka panel `sidebar` dengan papan ketik lalu tekan Escape untuk mengembalikan fokus ke tombol. Selama panel terbuka, isi halaman tidak bisa difokuskan.
 
 ```ts
 import { BlessStage, BlessSidebarNav } from "blessing-ui";

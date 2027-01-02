@@ -139,8 +139,3 @@
   width: 100%;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bless-excerpt__viewport {
-    transition: none;
-  }
-}

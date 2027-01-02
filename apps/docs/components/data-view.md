@@ -19,6 +19,7 @@ A collection shown as cards or rows you design yourself (a catalog, a gallery of
 
 - The item snippet renders each item with `{ item, index, layout }`, so one template can adapt to list and grid.
 - `columns` is the minimum card width in grid layout. `pageSize` pages client-side (0 shows everything). When `items` shrinks, the page follows back to the last one.
+- After a page change, focus goes to the start of the new items.
 - `empty` replaces "No items".
 
 ## Usage

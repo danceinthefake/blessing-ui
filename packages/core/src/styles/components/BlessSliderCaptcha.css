@@ -85,9 +85,3 @@
 .bless-captcha--fail .bless-captcha__track {
   border-color: var(--bless-color-danger-text);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-captcha__piece,
-  .bless-captcha__handle {
-    transition: none;
-  }
-}

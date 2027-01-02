@@ -19,6 +19,8 @@ Pindah bagian dari bilah samping.
 
 Isi `items` dengan tujuan dan cocokkan `active` dengan halaman yang terbuka agar pembaca tahu posisinya.
 
+Halaman yang terbuka ditandai dengan garis bawah dan warna aksen.
+
 ```ts
 import { BlessSidebarNav } from "blessing-ui";
 ```

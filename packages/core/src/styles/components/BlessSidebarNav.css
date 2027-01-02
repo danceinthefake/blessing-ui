@@ -4,12 +4,13 @@
   list-style: none;
 }
 .bless-sidebar-nav__item {
-  margin: var(--bless-space-2) 0;
+  margin: 0;
 }
 .bless-sidebar-nav__link {
   display: inline-flex;
   align-items: center;
-  padding: var(--bless-space-1) 0;
+  min-block-size: var(--bless-target-min);
+  min-inline-size: var(--bless-target-min);
   font-family: var(--bless-font-sans);
   font-size: var(--bless-text-md);
   font-weight: var(--bless-font-weight-bold);
@@ -31,6 +32,8 @@
 }
 .bless-sidebar-nav__link--active {
   color: var(--bless-color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 .bless-sidebar-nav__meta {
   font-size: var(--bless-text-sm);

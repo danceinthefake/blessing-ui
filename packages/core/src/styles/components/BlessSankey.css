@@ -33,11 +33,6 @@
   font-weight: var(--bless-font-weight-normal);
   fill: var(--bless-color-text-muted);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-sankey__link {
-    transition: none;
-  }
-}
 .bless-sankey__svg {
   animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }

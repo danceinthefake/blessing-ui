@@ -43,6 +43,7 @@
 
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
+  import { tick } from "svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessFacetFilter from "./BlessFacetFilter.svelte";
@@ -83,6 +84,21 @@
     ...labels,
   });
 
+  let count = $state<HTMLElement | undefined>();
+  let list = $state<HTMLElement | undefined>();
+
+  // a new page starts at its first result
+  async function turned() {
+    await tick();
+    list?.focus();
+  }
+
+  function suggest(next: string) {
+    // the button leaves with the old spelling, and the count reports the new search
+    count?.focus();
+    onsuggest?.(next);
+  }
+
   const num = $derived(new Intl.NumberFormat(locale));
   const pages = $derived(Math.max(1, Math.ceil(total / pageSize)));
   const shown = $derived.by(() => {
@@ -101,7 +117,7 @@
   {/if}
   <section class="bless-results__main" aria-label={query}>
     <div class="bless-results__bar">
-      <p class="bless-results__count" role="status">
+      <p bind:this={count} class="bless-results__count" role="status" tabindex="-1">
         {total ? text.count(shown, num.format(total), query) : text.none(query)}
       </p>
       {#if sorts.length}
@@ -118,13 +134,13 @@
     {#if suggestion}
       <p class="bless-results__suggest">
         {text.didYouMean}
-        <button type="button" onclick={() => onsuggest?.(suggestion)}>{suggestion}</button>?
+        <button type="button" onclick={() => suggest(suggestion)}>{suggestion}</button>?
       </p>
     {/if}
     {#if !total}
       <p class="bless-results__tips">{text.tips}</p>
     {:else}
-      <ol class="bless-stagger bless-results__list" role="list">
+      <ol bind:this={list} class="bless-stagger bless-results__list" role="list" tabindex="-1">
         {#each results as r (r.id)}
           <li>
             <BlessSearchResult {...r} {query} />
@@ -133,7 +149,7 @@
       </ol>
     {/if}
     {#if pages > 1}
-      <BlessPagination bind:value={page} total={pages} />
+      <BlessPagination bind:value={page} total={pages} onchange={turned} />
     {/if}
   </section>
 </div>

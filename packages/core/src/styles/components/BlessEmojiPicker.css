@@ -2,7 +2,7 @@
   box-sizing: border-box;
   display: grid;
   gap: var(--bless-space-2);
-  inline-size: calc(var(--_cols) * 36px + 2 * var(--bless-space-2) + 2 * var(--bless-border-width));
+  inline-size: calc(var(--_cols) * max(36px, var(--bless-target-min)) + 2 * var(--bless-space-2) + 2 * var(--bless-border-width));
   max-inline-size: 100%;
   padding: var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);
@@ -19,6 +19,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
+  min-block-size: var(--bless-target-min);
 }
 .bless-emoji__search:focus-visible {
   outline: 2px solid var(--bless-color-accent);
@@ -26,16 +27,12 @@
 }
 .bless-emoji__groups {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(var(--bless-target-min), 1fr));
 }
 .bless-emoji__group,
 .bless-emoji__item {
   display: grid;
   place-items: center;
-  /* square, and narrower than 36px when the picker has less room, as on a phone */
-  min-inline-size: 0;
-  max-inline-size: 36px;
   inline-size: 100%;
   aspect-ratio: 1;
   padding: 0;
@@ -44,6 +41,8 @@
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
+  /* the sticky group title must not cover the emoji that has focus */
+  scroll-margin-block-start: 2rem;
 }
 .bless-emoji__group:hover,
 .bless-emoji__item:hover {
@@ -62,7 +61,6 @@
 .bless-emoji__title {
   position: sticky;
   inset-block-start: 0;
-  margin: 0;
   padding: var(--bless-space-1) 0;
   background: var(--bless-color-bg);
   font-size: var(--bless-text-xs);
@@ -73,7 +71,7 @@
 }
 .bless-emoji__items {
   display: grid;
-  grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--bless-target-min), 100% / var(--_cols)), 1fr));
 }
 .bless-emoji__empty {
   margin: var(--bless-space-4) 0;

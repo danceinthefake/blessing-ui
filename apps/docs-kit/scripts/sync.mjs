@@ -57,7 +57,11 @@ function writeStableStyle() {
     );
   // Let the A–Z bar stick to the viewport. A scrolling preview hides the first names.
   const index = ".demo:has(.bless-az),.demo__preview:has(.bless-az){overflow:clip}";
-  writeFileSync(join(assets, "docs.css"), [tokens, page, index, search].join("\n"));
+  // The preview link reset must not remove the cue on the current page.
+  const current =
+    ".vp-doc .demo__preview a.bless-sidebar-nav__link--active{color:var(--bless-color-accent-text);text-decoration-line:underline}" +
+    "@media (forced-colors:active){.vp-doc .demo__preview a.bless-navmenu__trigger--active{text-decoration-line:underline}}";
+  writeFileSync(join(assets, "docs.css"), [tokens, page, index, current, search].join("\n"));
   for (const name of readdirSync(from)) {
     if (!name.endsWith(".woff2")) continue;
     cpSync(join(from, name), join(assets, name));

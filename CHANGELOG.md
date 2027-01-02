@@ -28,6 +28,14 @@
 - `BlessMindMap` keys its screen reader outline by position, so repeated labels cannot collide.
 - The titles of `BlessInvoice` and `BlessPayslip` no longer overlap the next line.
 - Block pages reserve the preview height, so the page does not move when a preview loads.
+- `BlessPagination` keeps focus on the chosen page. Before, focus could move to the next page number.
+- `BlessDataView` and `BlessSearchResults` move focus to the start of a new page.
+- `BlessFileBrowser`, `BlessSteps`, `BlessPromptLibrary`, `BlessPosterRow`, and `BlessNavigationMenu` keep focus on a useful part after a choice.
+- An open drawer in `BlessLayout` or `BlessStage` makes the page behind it inert and returns focus when it closes.
+- `BlessEmojiPicker` shows fewer cells in a row where full targets do not fit, and it keeps one Tab stop after a search.
+- The controls of the collection components meet the touch and pointer target sizes. Menus and page lists wrap on narrow screens.
+- The current page number and the prompt button use the ink of the accent. Search and sort fields have a visible edge.
+- The current page, section, and filter stay visible in forced colors and without color.
 - The Billing block shows one filled button when an invoice is overdue.
 - Seek bars, carousel dots, dividers, grips, and note tools now meet the touch and pointer target sizes.
 - `BlessSlider` and `BlessMiniPlayer` keep their tracks visible in forced colors.

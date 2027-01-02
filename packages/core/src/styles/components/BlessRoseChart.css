@@ -27,11 +27,6 @@ svg:has(.bless-rose__wedge:hover) .bless-rose__wedge:not(:hover) {
   fill: var(--bless-color-text-muted);
   font-size: 11px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-rose__wedge {
-    transition: none;
-  }
-}
 /* the chart opens out from its middle */
 .bless-rose__svg {
   --_gx: calc(0.6 + 0.4 * var(--bless-grow));

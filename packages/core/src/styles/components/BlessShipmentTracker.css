@@ -124,11 +124,6 @@
 .bless-ship__history[open] summary::after {
   rotate: 45deg;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-ship__history summary::after {
-    transition: none;
-  }
-}
 .bless-ship__history summary:focus-visible {
   outline: 2px solid var(--bless-color-accent);
   outline-offset: 2px;

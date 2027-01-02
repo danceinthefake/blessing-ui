@@ -19,6 +19,8 @@ Sisipkan emoji ke dalam pesan.
 
 Gunakan `onselect` untuk memasukkan emoji di posisi kursor. Batasi riwayat dengan `recentLimit`.
 
+Pada layar sempit atau layar sentuh, satu baris bisa memuat emoji lebih sedikit daripada `columns`. Panah atas dan bawah mengikuti baris yang tampak.
+
 ```ts
 import { BlessEmojiPicker } from "blessing-ui";
 ```
