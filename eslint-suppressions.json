@@ -291,11 +291,6 @@
       "count": 1
     }
   },
-  "packages/svelte/src/components/BlessMindMap.svelte": {
-    "svelte/require-each-key": {
-      "count": 1
-    }
-  },
   "packages/svelte/src/components/BlessOeeGauge.svelte": {
     "svelte/no-useless-mustaches": {
       "count": 1

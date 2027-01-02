@@ -123,7 +123,7 @@
 
 {#snippet list(nodes: BlessMindNode[])}
   <ul>
-    {#each nodes as n}
+    {#each nodes as n, i (i)}
       <li>
         {n.label}
         {#if n.children?.length}
