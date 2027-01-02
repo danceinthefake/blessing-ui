@@ -96,10 +96,10 @@
         aria-disabled={atStart}
         onclick={() => page(-1)}
       >
-        ‹
+        <span>‹</span>
       </button>
       <button type="button" aria-label={text.next} aria-disabled={atEnd} onclick={() => page(1)}>
-        ›
+        <span>›</span>
       </button>
     </div>
   </div>

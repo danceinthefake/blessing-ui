@@ -118,17 +118,21 @@
   let root = $state<HTMLElement | undefined>();
   let held = false;
 
+  // read inside the arrays, because an app can change them in place
+  const shown = () => [sorted, path.map((p) => p.id)];
+
   $effect.pre(() => {
-    void [items, path];
+    shown();
     held = !!root?.contains(document.activeElement);
   });
 
   $effect(() => {
-    void [items, path];
+    shown();
     if (!held) return;
     held = false;
     tick().then(() => {
-      if (root?.contains(document.activeElement)) return;
+      // only a lost focus moves: the app can put it in another place
+      if (document.activeElement !== document.body) return;
       const next = root?.querySelector<HTMLElement>(".bless-files__tile, tbody button");
       (next ?? root?.querySelector<HTMLElement>('[aria-current="page"]'))?.focus();
     });

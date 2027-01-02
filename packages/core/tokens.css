@@ -279,15 +279,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* every element, so that a duration set on a wrapper cannot bring the motion back */
+  * {
+    --bless-duration-fast: 0s !important;
+    --bless-duration-base: 0s !important;
+    --bless-duration-slow: 0s !important;
+    --bless-duration-slower: 0s !important;
+    --bless-duration-enter: 0s !important;
+    --bless-duration-voice: 0s !important;
+    --bless-duration-flair: 0s !important;
+    --bless-duration-draw: 0s !important;
+  }
   :root {
-    --bless-duration-fast: 0s;
-    --bless-duration-base: 0s;
-    --bless-duration-slow: 0s;
-    --bless-duration-slower: 0s;
-    --bless-duration-enter: 0s;
-    --bless-duration-voice: 0s;
-    --bless-duration-flair: 0s;
-    --bless-duration-draw: 0s;
     --bless-stagger: 0s;
     --bless-hover-lift: 0px;
   }

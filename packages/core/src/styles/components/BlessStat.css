@@ -7,6 +7,7 @@
   background: var(--bless-color-bg);
   font-family: var(--bless-font-sans);
   color: var(--bless-color-text);
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }
 .bless-stat__label {
   font-size: var(--bless-text-sm);
@@ -35,7 +36,4 @@
 .bless-stat__hint {
   font-size: var(--bless-text-sm);
   color: var(--bless-color-text-muted);
-}
-.bless-stat {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }

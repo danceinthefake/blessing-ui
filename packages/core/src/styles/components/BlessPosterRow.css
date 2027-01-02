@@ -41,8 +41,11 @@
   cursor: pointer;
 }
 .bless-posters__nav [aria-disabled="true"] {
-  opacity: 0.35;
   cursor: default;
+}
+/* the glyph only, so that the focus outline keeps its contrast */
+.bless-posters__nav [aria-disabled="true"] > span {
+  opacity: 0.35;
 }
 .bless-posters__track {
   display: grid;

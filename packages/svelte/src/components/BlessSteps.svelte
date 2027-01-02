@@ -64,7 +64,8 @@
     value = i;
     onselect?.(i);
     await tick();
-    if (held && !from.isConnected) item?.focus();
+    // onselect can move the focus, and then it must stay there
+    if (held && !from.isConnected && document.activeElement === document.body) item?.focus();
   }
 </script>
 

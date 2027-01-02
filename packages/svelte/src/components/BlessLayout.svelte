@@ -91,7 +91,9 @@
         const first = drawer?.querySelector<HTMLElement>(
           ':is(a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"]))',
         );
-        (first ?? drawer)?.focus();
+        first?.focus();
+        // a disabled control refuses the focus, and Esc needs the focus inside
+        if (!drawer?.contains(document.activeElement)) drawer?.focus();
       } else {
         // a wider window also closes the drawer, and focus must stay where it is
         if (narrow) opener?.focus?.();

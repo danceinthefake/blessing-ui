@@ -1179,6 +1179,12 @@ async function checkMoving(page, url, id, min) {
   const links = layout.locator(".bless-sidebar-nav__link");
   await full(menu, layout.locator(".bless-layout__header button").last());
   if (min === 44) {
+    // with reduced motion, a duration set on a wrapper cannot bring the slide back
+    await layout.evaluate((el) => el.style.setProperty("--bless-duration-slow", "300ms"));
+    await expect(layout.locator(".bless-layout__drawer--left")).toHaveCSS(
+      "transition-duration",
+      /^0s(, 0s)*$/,
+    );
     await menu.press("Enter");
     await expect(links.first()).toBeFocused();
     await full(...ends(links));
@@ -1271,6 +1277,9 @@ async function checkMoving(page, url, id, min) {
   }
   await expect(arrows.last()).toHaveAttribute("aria-disabled", "true");
   await expect(arrows.last()).toBeFocused();
+  // the glyph dims and the button does not, so that the focus outline stays opaque
+  await expect(arrows.last()).toHaveCSS("opacity", "1");
+  await expect(arrows.last().locator("span")).toHaveCSS("opacity", "0.35");
 
   const library = await openReference(page, url, "prompt-library");
   const tags = library.locator(".bless-prompts__tags button");

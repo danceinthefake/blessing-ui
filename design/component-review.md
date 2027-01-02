@@ -290,7 +290,7 @@ These 10 entries bring the total to 107 of 157. The other 50 span three groups i
 
 ### M74 · Where am I after I move?
 
-Open the pagination example and press 8. The focus ring used to stay in the same place, which now showed page 9. Every component in this group moves the reader through a collection. The reader needs to reach the control and to know where the next group starts.
+Open the pagination example. Press 8. The focus ring used to stay in the same place, which now showed page 9. Every component in this group moves the reader through a collection. The reader needs to reach the control and to know where the next group starts.
 
 **Exchange leads** for Pagination, DataView and SearchResults. The reader asks for another page and needs an answer. Pagination now keeps focus on the chosen page. In DataView and SearchResults, focus moves to the start of the new items. A spelling suggestion sends focus to the status line, which reports the new search. Manuscript keeps the page number and the result count visible. Threshold gives each page, filter and sort control a full target.
 
@@ -298,7 +298,7 @@ Open the pagination example and press 8. The focus ring used to stay in the same
 
 **Threshold leads** for Layout, Stage, Menubar and NavigationMenu. The reader chooses to open a menu or a drawer, and that choice changes what they can reach. An open drawer makes the page behind it inert, and it returns focus when it closes. A drawer in Layout leaves at least 44 CSS px of backdrop for a finger. The menu entries wrap at 320 px, and the NavigationMenu panel stays on screen. It was 634 px wide there. Exchange returns focus to the entry after a link choice.
 
-**Threshold leads** for EmojiPicker, PortfolioGrid, PosterRow and StoreLocator. A choice needs room for a fingertip. The emoji grid shows five cells in a row at 320 px, each at least 44 px wide, and the arrows follow those rows. A search keeps one Tab stop in the grid. The poster arrows stay focusable at the ends of the row. Manuscript keeps each work, poster and store with its name.
+**Threshold leads** for EmojiPicker, PortfolioGrid, PosterRow and StoreLocator. A choice needs room for a fingertip. The emoji grid shows five cells in a row at 320 px, each at least 44 px wide, and the arrows follow those rows. A search keeps one Tab stop in the grid. The poster arrows stay focusable at the ends of the row. Only the arrow glyph dims there, so the focus outline stays opaque. Manuscript keeps each work, poster and store with its name.
 
 ### What changed in M74?
 
@@ -315,7 +315,7 @@ The [browser checks](../e2e/components.mjs) operate all 15 components in both la
 
 Across six palettes, three moods and four Expressions, sampled text measured at least 4.51∶1 against its surface. Sampled field edges measured at least 3.78∶1, and focus outlines at least 3.72∶1. Before the change, three field edges measured 1.22∶1. The current page number and the Use button of a prompt measured 3.46∶1, because they used the ink of the page on the accent. In forced colors, the current page and the pressed filters now have an underline, and the Stage menu button keeps its bars.
 
-The packed consumer changed from 409,603 to 410,277 gzip bytes of JavaScript and from 89,974 to 89,994 of CSS. That leaves 6 bytes under the CSS limit. The single Button stayed at 1,672 and 4,427 bytes respectively. To make room, components dropped reduced-motion rules that repeated the zero durations in `tokens.css`. Stage now uses the shared screen reader class.
+The packed consumer changed from 409,603 to 410,327 gzip bytes of JavaScript and from 89,974 to 89,997 of CSS. That leaves 3 bytes under the CSS limit. The single Button JavaScript stayed at 1,672 bytes. Its CSS changed from 4,427 to 4,451 bytes with the new tokens. To make room, components dropped reduced-motion rules that repeated the zero durations in `tokens.css`. Those durations now apply to every element, so a duration on a wrapper cannot bring the motion back. Stage now uses the shared screen reader class.
 
 The UX 0.4.0 scan reports no new layout rule on the 15 routes at either width. Older findings about repeated text, filled buttons and spacing stay open for review. One state trace reported a badge that moved on hover on the Layout example. Two replays after the fonts loaded passed, and a direct measurement found no movement. The state scan still reports movement during page load, filters that the URL does not keep and one screen difference.
 

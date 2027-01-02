@@ -74,8 +74,11 @@
     prevOpen = isOpen;
     if (!sp.value || isOpen === was) return;
     tick().then(() => {
-      if (isOpen) side?.querySelector<HTMLElement>("a, button, [tabindex]")?.focus();
-      else if (held || document.activeElement === document.body) toggle?.focus();
+      if (isOpen) {
+        side?.querySelector<HTMLElement>("a, button, [tabindex]")?.focus();
+        // a disabled control refuses the focus, and Esc needs the focus inside
+        if (!side?.contains(document.activeElement)) side?.focus();
+      } else if (held || document.activeElement === document.body) toggle?.focus();
     });
   });
 
@@ -119,6 +122,7 @@
     id={sideId}
     bind:this={side}
     class="bless-stage__side"
+    tabindex="-1"
     aria-hidden={sp.value && !open ? "true" : undefined}
     inert={sp.value && !open ? true : undefined}
   >
