@@ -19,7 +19,7 @@ A site's top navigation, where some entries open a panel of links. It is navigat
 
 - Entries with `items` open a panel: on hover with a mouse, on tap on touch screens, and with Enter, Space or ↓ from the keyboard (focus moves into the panel). ← / → move between entries.
 - Esc closes the panel and returns focus to its entry. Tabbing out of it closes it too.
-- A click on a panel link closes the panel and returns focus to its entry. The entries wrap on a narrow screen.
+- A click on a panel link closes the panel and returns focus to its entry. The entries wrap on a narrow screen. A panel that is too long for the screen scrolls.
 - `active` marks the current section (`aria-current="page"`). `panel` replaces the panel's links with your own layout.
 
 ## Usage

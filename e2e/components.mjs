@@ -1243,6 +1243,27 @@ async function checkMoving(page, url, id, min) {
   await subs.first().press("Enter");
   await expect(heads.nth(1)).toBeFocused();
   await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "false");
+  // on a short screen, a long menu scrolls in its panel and the last link stays in reach
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 660, height: 360 });
+  await heads.nth(1).press("Enter");
+  await expect(subs.first()).toBeFocused();
+  await nav.locator(".bless-navmenu__grid").evaluate((grid) => {
+    while (grid.children.length < 16) grid.append(grid.firstElementChild.cloneNode(true));
+    // the panel measures its new length
+    window.dispatchEvent(new Event("resize"));
+  });
+  await expect
+    .poll(async () => {
+      const box = await nav.locator(".bless-navmenu__panel").boundingBox();
+      const head = await heads.nth(1).boundingBox();
+      const beside = box.y + box.height <= head.y || box.y >= head.y + head.height;
+      return beside && box.y >= 0 && box.y + box.height <= 361;
+    })
+    .toBe(true);
+  await checkReach(subs.last(), min);
+  await page.keyboard.press("Escape");
+  await page.setViewportSize(viewport);
 
   const pages = await openReference(page, url, "pagination");
   const long = pages.locator(".bless-pagination").first();

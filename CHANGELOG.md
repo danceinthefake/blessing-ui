@@ -36,6 +36,7 @@
 - The controls of the collection components meet the touch and pointer target sizes. Menus and page lists wrap on narrow screens.
 - The current page number and the prompt button use the ink of the accent. Search and sort fields have a visible edge.
 - The current page, section, and filter stay visible in forced colors and without color.
+- A long `BlessNavigationMenu` panel scrolls on a short screen, so that the last links stay in reach.
 - Reduced motion now wins over a duration that a wrapper sets. `tokens.css` sets the zero values on each element.
 - The Billing block shows one filled button when an invoice is overdue.
 - Seek bars, carousel dots, dividers, grips, and note tools now meet the touch and pointer target sizes.
