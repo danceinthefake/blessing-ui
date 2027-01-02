@@ -13,4 +13,5 @@ export default {
     "BlessText",
     "BlessDataView",
   ],
+  height: "641px",
 };

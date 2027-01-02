@@ -25,6 +25,7 @@
   padding: 0;
   border: 0;
   font-size: var(--bless-text-xl);
+  line-height: var(--bless-leading-tight);
   letter-spacing: var(--bless-tracking-wide);
   text-transform: var(--bless-label-case);
 }

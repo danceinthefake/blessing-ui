@@ -20,7 +20,7 @@
     <BlessInput name="x" value="megumi" />
   </BlessField>
   <div class="row">
-    <BlessButton type="submit">Submit</BlessButton>
+    <BlessButton type="submit">Create account</BlessButton>
     <BlessButton type="reset" variant="outline">Reset</BlessButton>
   </div>
   {#if result}

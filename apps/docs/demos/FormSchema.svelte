@@ -31,7 +31,7 @@
     </BlessField>{#if errors[""]}
       <p role="alert">{errors[""]}</p>
     {/if}
-    <div class="row"><BlessButton type="submit">Submit</BlessButton></div>
+    <div class="row"><BlessButton type="submit">Save profile</BlessButton></div>
     {#if result}
       <small>submitted: {result}</small>
     {/if}

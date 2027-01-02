@@ -13,4 +13,5 @@ export default {
     "BlessText",
     "BlessSeparator",
   ],
+  height: "564px",
 };

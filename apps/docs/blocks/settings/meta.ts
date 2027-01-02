@@ -17,4 +17,5 @@ export default {
     "BlessButton",
     "BlessAlertDialog",
   ],
+  height: "958px",
 };

@@ -14,4 +14,5 @@ export default {
     "BlessText",
     "BlessButton",
   ],
+  height: "461px",
 };
