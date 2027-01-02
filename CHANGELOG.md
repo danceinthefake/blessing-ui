@@ -2,6 +2,40 @@
 
 ## Unreleased
 
+### Added
+
+- The docs have Indonesian versions of the component guides, block guides, block previews, demos, API reference, and search.
+- Docs readers can adjust an Excerpt example, copy it, open it again, and download it as a Svelte reading list.
+- The docs tell a reader when the browser blocks a copy, and let the reader try again or select the text.
+- The label packs have new entries for copy failures, file read failures, password strength, omitted JSON entries, and revision summaries.
+
+### Fixed
+
+- `BlessForm`, `BlessCsvImport`, and `BlessPlaceSearch` ignore a late result after the reader makes a newer choice.
+- Copy controls report success only after the clipboard write succeeds. After a failure, they tell the reader how to continue.
+- Selected items stay visible in forced colors. The compact palette control has a name, and password status text has more contrast.
+- `BlessLightbox` and `BlessCopyButton` follow the Expression and motion settings. Components no longer play two entrance effects.
+- Many small controls now meet the touch and pointer target sizes. Narrow calendar days and some small data marks stay smaller.
+- Keyboard focus stays on a useful control after changes to carts, reports, grids, chips, quizzes, and rules.
+- A reader can clear a `BlessRating` score by touch or with Space.
+- `BlessSheet` ignores a delayed close event after it opens again.
+- Footnote and index jumps keep the target in view. Card links are separate from card actions.
+- In narrow containers, calendars keep seven days in one row, and `BlessEventCalendar` can show a dated agenda.
+- Narrow editors, converters, code fields, and tables keep their controls and values in reach.
+- `BlessInplace` no longer opens the editor again when the reader saves with Enter.
+- The rule and return examples show the saved values, not `[object Object]`.
+- `BlessMindMap` keys its screen reader outline by position, so repeated labels cannot collide.
+- The titles of `BlessInvoice` and `BlessPayslip` no longer overlap the next line.
+- Block pages reserve the preview height, so the page does not move when a preview loads.
+- The Billing block shows one filled button when an invoice is overdue.
+- The form examples name their actions "Create account" and "Save profile".
+
+### Changed
+
+- The default `rowHeight` of `BlessGantt` is 44 pixels. Before, it was 36 pixels.
+- The default height of `BlessUptimeBar` follows the target size: 32 pixels with a mouse and 44 pixels on touch.
+- A complete `BlessLabelsFull` pack needs the new label entries. A partial pack keeps the English text.
+
 ## 0.17.0 — 2026-12-30
 
 ### Added
