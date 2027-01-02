@@ -118,9 +118,3 @@
   font-weight: var(--bless-font-weight-bold);
   letter-spacing: var(--bless-tracking-wide);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-lightbox__image,
-  .bless-lightbox__nav {
-    transition: none;
-  }
-}

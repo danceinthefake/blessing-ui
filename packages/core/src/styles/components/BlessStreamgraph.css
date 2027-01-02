@@ -26,8 +26,3 @@
 svg:has(.bless-stream__area:hover) .bless-stream__area:not(:hover) {
   opacity: 0.45;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-stream__area {
-    transition: none;
-  }
-}

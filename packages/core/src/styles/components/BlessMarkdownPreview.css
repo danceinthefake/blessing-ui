@@ -167,8 +167,3 @@
 .bless-markdown-preview .bless-split--stacked .bless-markdown-preview__sheet {
   margin-block-start: var(--bless-space-4);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-markdown-preview :is(.bless-toc__link, .bless-resizable__handle) {
-    transition: none;
-  }
-}

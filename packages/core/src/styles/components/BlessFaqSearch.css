@@ -57,8 +57,3 @@
   color: inherit;
   font-weight: var(--bless-font-weight-bold);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-faq__question::after {
-    transition: none;
-  }
-}

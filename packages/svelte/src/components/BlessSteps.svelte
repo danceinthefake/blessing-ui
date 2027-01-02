@@ -26,6 +26,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
+  import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessSteps.css";
 
@@ -56,9 +57,15 @@
     return clickable === "all" ? i !== value : !!clickable && i < value;
   }
 
-  function selectStep(i: number) {
+  async function selectStep(i: number, e: MouseEvent) {
+    const from = e.currentTarget as HTMLElement;
+    const item = from.closest("li");
+    const held = document.activeElement === from;
     value = i;
     onselect?.(i);
+    await tick();
+    // onselect can move the focus, and then it must stay there
+    if (held && !from.isConnected && document.activeElement === document.body) item?.focus();
   }
 </script>
 
@@ -71,6 +78,8 @@
 >
   {#each steps as s, i (s.label)}
     {@const interactive = canGo(i)}
+    <!-- the chosen step takes the focus from its button, without a Tab stop of its own -->
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <li
       class={[
         "bless-steps__item",
@@ -80,13 +89,14 @@
         .filter(Boolean)
         .join(" ")}
       aria-current={i === value ? "step" : undefined}
+      tabindex={i === value ? -1 : undefined}
     >
       {#if interactive}
         <button
           type="button"
           class="bless-steps__marker"
           aria-label={text.go(i + 1, s.label)}
-          onclick={() => selectStep(i)}
+          onclick={(e) => selectStep(i, e)}
         >
           <span aria-hidden="true">{i < value ? "✓" : i + 1}</span>
         </button>

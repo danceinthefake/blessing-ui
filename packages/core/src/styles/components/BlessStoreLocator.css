@@ -6,9 +6,9 @@
   color: var(--bless-color-text);
 }
 .bless-stores__search {
-  min-block-size: 2.5rem;
+  min-block-size: max(2.5rem, var(--bless-target-min));
   padding: 0 var(--bless-space-3);
-  border: var(--bless-border-width) solid var(--bless-color-border);
+  border: var(--bless-border-width) solid var(--bless-color-field-edge);
   background: var(--bless-color-bg);
   color: inherit;
   font: inherit;
@@ -74,4 +74,8 @@
 }
 .bless-stores__links a {
   color: inherit;
+  display: inline-grid;
+  place-content: center;
+  min-block-size: var(--bless-target-min);
+  min-inline-size: var(--bless-target-min);
 }

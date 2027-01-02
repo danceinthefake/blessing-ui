@@ -25,6 +25,7 @@
   import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { useMedia } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/sr.css";
   import "@blessing-ui/core/styles/components/BlessStage.css";
 
   let {
@@ -61,22 +62,28 @@
     prevSp = isSp;
   });
 
-  // the drawer turns inert when it closes: take focus into it on open, back to the button on Esc
+  // the drawer turns inert when it closes: take focus into it on open, back to the button after
   let prevOpen = false;
+  let held = false;
+  $effect.pre(() => {
+    if (!open) held = !!side?.contains(document.activeElement);
+  });
   $effect(() => {
     const isOpen = open;
-    if (isOpen && !prevOpen && sp.value) {
-      tick().then(() => {
-        side?.querySelector<HTMLElement>("a, button, [tabindex]")?.focus();
-      });
-    }
+    const was = prevOpen;
     prevOpen = isOpen;
+    if (!sp.value || isOpen === was) return;
+    tick().then(() => {
+      if (isOpen) {
+        side?.querySelector<HTMLElement>("a, button, [tabindex]")?.focus();
+        // a disabled control refuses the focus, and Esc needs the focus inside
+        if (!side?.contains(document.activeElement)) side?.focus();
+      } else if (held || document.activeElement === document.body) toggle?.focus();
+    });
   });
 
   function onKey(e: KeyboardEvent) {
-    if (e.key !== "Escape" || !open) return;
-    open = false;
-    toggle?.focus();
+    if (e.key === "Escape") open = false;
   }
 </script>
 
@@ -103,7 +110,7 @@
       onclick={() => (open = !open)}
     >
       <span class="bless-stage__toggle-bar" aria-hidden="true"></span>
-      <span class="bless-stage__sr">{text.menu}</span>
+      <span class="bless-sr">{text.menu}</span>
     </button>
   {/if}
   {#if sp.value && open}
@@ -115,13 +122,14 @@
     id={sideId}
     bind:this={side}
     class="bless-stage__side"
+    tabindex="-1"
     aria-hidden={sp.value && !open ? "true" : undefined}
     inert={sp.value && !open ? true : undefined}
   >
     <div class="bless-stage__side-inner">{@render sidebar?.()}</div>
   </aside>
 
-  <div class="bless-stage__main">
+  <div class="bless-stage__main" inert={(sp.value && open) || undefined}>
     <main class="bless-stage__content">{@render children?.()}</main>
     {#if footer}
       <footer class="bless-stage__footer">{@render footer()}</footer>

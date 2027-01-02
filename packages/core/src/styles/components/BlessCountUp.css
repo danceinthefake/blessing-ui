@@ -20,8 +20,3 @@
   font-style: normal;
   height: 1lh;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-countup__reel {
-    transition: none;
-  }
-}

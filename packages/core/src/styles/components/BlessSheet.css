@@ -85,11 +85,3 @@
     transform: translateY(100%);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-sheet .bless-sheet__panel {
-    animation: none;
-  }
-  .bless-sheet__close {
-    transition: none;
-  }
-}

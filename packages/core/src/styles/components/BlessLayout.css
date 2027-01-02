@@ -15,7 +15,7 @@
   border-bottom: var(--bless-border-width) solid var(--bless-color-border);
   transition: transform var(--bless-duration-slow) var(--bless-ease-in-out);
 }
-.bless-layout--hidden .bless-layout__header {
+.bless-layout--hidden .bless-layout__header:not(:focus-within) {
   transform: translateY(-100%);
 }
 .bless-layout__body {
@@ -49,6 +49,8 @@
   position: fixed;
   top: 0;
   bottom: 0;
+  max-width: calc(100% - var(--bless-target-min));
+  box-sizing: border-box;
   z-index: var(--bless-z-modal);
   padding-top: var(--bless-safe-top);
   padding-bottom: var(--bless-safe-bottom);
@@ -79,10 +81,4 @@
   padding-bottom: var(--bless-safe-bottom);
   border-top: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
-}
-@media (prefers-reduced-motion: reduce) {
-  .bless-layout__header,
-  .bless-layout--narrow .bless-layout__drawer {
-    transition: none;
-  }
 }

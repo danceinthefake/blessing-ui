@@ -49,8 +49,3 @@
   cursor: not-allowed;
   color: var(--bless-color-text-muted);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-suggestions__chip {
-    transition: none;
-  }
-}

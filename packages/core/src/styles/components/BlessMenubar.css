@@ -1,6 +1,7 @@
 .bless-menubar {
   border-radius: var(--bless-radius);
   display: inline-flex;
+  flex-wrap: wrap;
   gap: var(--bless-space-1);
   padding: var(--bless-space-1);
   border: var(--bless-border-width) solid var(--bless-color-border);
@@ -18,11 +19,12 @@
   letter-spacing: var(--bless-tracking-wide);
   text-transform: var(--bless-label-case);
   cursor: pointer;
+  min-block-size: var(--bless-target-min);
+  min-inline-size: var(--bless-target-min);
 }
 /* hover is attention, not a choice: ink */
 .bless-menubar .bless-dropdown__anchor > *:hover {
   background: var(--bless-color-surface);
-  color: var(--bless-color-text);
 }
 .bless-menubar .bless-dropdown__anchor[aria-expanded="true"] > * {
   background: var(--bless-color-surface);

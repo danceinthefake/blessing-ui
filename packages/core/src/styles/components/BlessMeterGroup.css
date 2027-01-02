@@ -4,6 +4,7 @@
   gap: var(--bless-space-2);
   font-family: var(--bless-font-sans);
   color: var(--bless-color-text);
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }
 .bless-metergroup--vertical {
   flex-direction: row;
@@ -58,7 +59,4 @@
 }
 .bless-metergroup__val {
   color: var(--bless-color-text-muted);
-}
-.bless-metergroup {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }

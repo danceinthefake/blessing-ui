@@ -1,5 +1,6 @@
 .bless-pagination__list {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--bless-space-1);
   margin: 0;
@@ -9,16 +10,16 @@
 }
 .bless-pagination__btn {
   border-radius: var(--bless-radius-plate);
-  min-width: 36px;
-  height: 36px;
+  display: inline-grid;
+  place-content: center;
+  min-width: max(36px, var(--bless-target-min));
+  min-height: max(36px, var(--bless-target-min));
   padding: 0 var(--bless-space-2);
   border: var(--bless-border-width) solid transparent;
   color: var(--bless-color-text);
   font: inherit;
   font-size: var(--bless-text-sm);
   font-weight: var(--bless-font-weight-bold);
-  line-height: 34px;
-  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -30,6 +31,7 @@
   border-color: var(--bless-color-text);
 }
 .bless-pagination__btn--current {
+  color: var(--bless-color-on-accent);
   cursor: default;
 }
 .bless-pagination__btn:focus-visible {
@@ -48,4 +50,9 @@
   min-width: 24px;
   text-align: center;
   color: var(--bless-color-text-muted);
+}
+@media (forced-colors: active) {
+  .bless-pagination__btn--current {
+    text-decoration: underline;
+  }
 }

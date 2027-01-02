@@ -22,6 +22,7 @@ Shows the content of a folder in a file store or a shared drive. For the whole t
 - `bind:view` is `grid` or `list`. The grid shows a folder or a page with the file extension. The list is a table with the date and the size.
 - A click on an item calls `onopen`. If it is a folder, show its content and add it to `path`.
 - `path` is the list of folders from the top to this one. A click on a folder in the path calls `onnavigate` with its id.
+- After a folder or path choice, focus goes to the first item of the new folder. In an empty folder, focus goes to its name in the path.
 - `locale` formats the sizes and the dates. The dates show in UTC, so the server and the browser agree.
 - Change the words with `labels` or a [label pack](../guide/translating). The API table lists the keys.
 

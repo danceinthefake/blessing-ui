@@ -29,6 +29,7 @@
 
 <script lang="ts" generics="T">
   import { useExpression, expressionAttributes } from "../runes/useExpression.svelte";
+  import { tick } from "svelte";
   import "@blessing-ui/core/styles/data-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessPagination from "./BlessPagination.svelte";
@@ -68,6 +69,13 @@
   });
 
   let page = $state(1);
+  let list = $state<HTMLElement | undefined>();
+
+  async function turned(next: number) {
+    page = next;
+    await tick();
+    list?.focus();
+  }
   const pages = $derived(pageSize ? Math.max(1, Math.ceil(items.length / pageSize)) : 1);
 
   $effect(() => {
@@ -96,7 +104,13 @@
     </div>
   {/if}
   {#if slice.length}
-    <div class="bless-dataview__items" role="list" aria-label={label}>
+    <div
+      bind:this={list}
+      class="bless-dataview__items"
+      role="list"
+      aria-label={label}
+      tabindex="-1"
+    >
       {#each slice as row, i (rowKey ? rowKey(row, (page - 1) * pageSize + i) : i)}
         <div class="bless-dataview__item" role="listitem">
           {@render itemSnippet?.({
@@ -121,7 +135,7 @@
       bind:value={page}
       total={pages}
       class="bless-dataview__pager"
-      onchange={(p) => (page = p)}
+      onchange={turned}
     />
   {/if}
 </div>

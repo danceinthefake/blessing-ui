@@ -61,7 +61,9 @@
         }}
       />
       <BlessText as="p" size="xs" muted style="margin-top: 24px">
-        <a href={withBase("/components/layout")}>← back to docs</a>
+        <a href={withBase("/components/layout")} style="display: inline-block; padding-block: 15px">
+          ← back to docs
+        </a>
       </BlessText>
     </div>{/snippet}
   {#snippet rightSlot()}

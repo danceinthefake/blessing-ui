@@ -85,8 +85,3 @@ svg:has(.bless-donut__slice:hover) .bless-donut__slice:not(:hover) {
 .bless-donut__share {
   color: var(--bless-color-text-muted);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-donut__slice {
-    transition: none;
-  }
-}

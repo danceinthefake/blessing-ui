@@ -287,3 +287,40 @@ This review used automation and screenshot inspection. We did not run sessions w
 ### What remains to check?
 
 These 10 entries bring the total to 107 of 157. The other 50 span three groups in the [inventory](#which-targets-needed-another-check-after-m61). They are “Move through a collection” (15), “Reveal or dismiss information” (15) and “Edit or invoke a command” (20).
+
+### M74 · Where am I after I move?
+
+Open the pagination example. Press 8. The focus ring used to stay in the same place, which now showed page 9. Every component in this group moves the reader through a collection. The reader needs to reach the control and to know where the next group starts.
+
+**Exchange leads** for Pagination, DataView and SearchResults. The reader asks for another page and needs an answer. Pagination now keeps focus on the chosen page. In DataView and SearchResults, focus moves to the start of the new items. A spelling suggestion sends focus to the status line, which reports the new search. Manuscript keeps the page number and the result count visible. Threshold gives each page, filter and sort control a full target.
+
+**Manuscript leads** for FileBrowser, Steps, PromptLibrary and SidebarNav. The reader must understand where they are. After a folder choice, focus moves to the first item of that folder. A chosen step keeps focus. A chosen prompt gives focus to its title, also when the detail sits below the list. The current link now has an underline as well as a color. Threshold enlarges the path, step, tag and section targets. Exchange lets the reader go back by the same control.
+
+**Threshold leads** for Layout, Stage, Menubar and NavigationMenu. The reader chooses to open a menu or a drawer, and that choice changes what they can reach. An open drawer makes the page behind it inert, and it returns focus when it closes. A drawer in Layout leaves at least 44 CSS px of backdrop for a finger. The menu entries wrap at 320 px, and the NavigationMenu panel stays on screen. It was 634 px wide there. A panel that is too long for the screen now scrolls, above its entry when that side has more room. Exchange returns focus to the entry after a link choice.
+
+**Threshold leads** for EmojiPicker, PortfolioGrid, PosterRow and StoreLocator. A choice needs room for a fingertip. The emoji grid shows five cells in a row at 320 px, each at least 44 px wide, and the arrows follow those rows. A search keeps one Tab stop in the grid. The poster arrows stay focusable at the ends of the row. Only the arrow glyph dims there, so the focus outline stays opaque. Manuscript keeps each work, poster and store with its name.
+
+### What changed in M74?
+
+The review measured the first and last control of each kind in the demos. It used English and Bahasa Indonesia, all four Expressions and reduced motion. The [table of groups](#which-targets-needed-another-check-after-m61) lists the 15 entries.
+
+| Viewport and input | Samples | Below the project minimum before | After |
+| --- | ---: | ---: | ---: |
+| 320 px, touch | 540 | 344 | 0 |
+| 1366 px, mouse | 532 | 140 | 0 |
+
+The emoji cells grew from 28.5 to at least 44 px. The sidebar links grew from 23 to 44 px tall, and the store links from 19 to 44 px. A step marker still draws at 28 px, and its hit area measures 44 px. No sample missed its center or an edge, before or after.
+
+The [browser checks](../e2e/components.mjs) operate all 15 components in both languages, at 320 px with touch and 1366 px with a mouse. Chromium and Firefox passed the M74 checks. One Firefox run failed the older AudioPlayer check, and two repeat runs passed. The [reduced-motion check](../e2e/motion.mjs) passed on all 880 component pages.
+
+Across six palettes, three moods and four Expressions, sampled text measured at least 4.51∶1 against its surface. Sampled field edges measured at least 3.78∶1, and focus outlines at least 3.72∶1. Before the change, three field edges measured 1.22∶1. The current page number and the Use button of a prompt measured 3.46∶1, because they used the ink of the page on the accent. In forced colors, the current page and the pressed filters now have an underline, and the Stage menu button keeps its bars.
+
+The packed consumer changed from 409,603 to 410,547 gzip bytes of JavaScript and from 89,974 to 89,998 of CSS. That leaves 2 bytes under the CSS limit. The single Button JavaScript stayed at 1,672 bytes. Its CSS changed from 4,427 to 4,451 bytes with the new tokens. To make room, components dropped reduced-motion rules that repeated the zero durations in `tokens.css`. Those durations now apply to every element, so a duration on a wrapper cannot bring the motion back. Stage now uses the shared screen reader class.
+
+The UX 0.4.0 scan reports no new layout rule on the 15 routes at either width. Older findings about repeated text, filled buttons and spacing stay open for review. One state trace reported a badge that moved on hover on the Layout example. Two replays after the fonts loaded passed, and a direct measurement found no movement. The state scan still reports movement during page load, filters that the URL does not keep and one screen difference.
+
+This review used automation and screenshot inspection. We did not run sessions with participants, physical touch devices or screen readers. Emoji names stay in English unless an application supplies other names. Pages that use `href` leave focus to the application router. A narrow screen still needs two or three rows for a long page list.
+
+### What remains to check?
+
+These 15 entries bring the total to 122 of 157. The other 35 span two groups in the [inventory](#which-targets-needed-another-check-after-m61). They are “Reveal or dismiss information” (15) and “Edit or invoke a command” (20).

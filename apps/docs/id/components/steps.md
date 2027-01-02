@@ -19,6 +19,8 @@ Periksa tahap yang sedang berjalan dan tahap berikutnya.
 
 Berikan urutan lewat `steps` dan tahap aktif lewat `value`. Aktifkan `clickable` hanya jika pembaca boleh berpindah tahap.
 
+Setelah memilih tahap, fokus pindah ke tahap itu.
+
 ```ts
 import { BlessSteps } from "blessing-ui";
 ```

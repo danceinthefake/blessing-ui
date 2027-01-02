@@ -17,6 +17,7 @@
   gap: 3px;
   width: max-content;
   align-items: center;
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }
 .bless-heat__month,
 .bless-heat__weekday {
@@ -63,7 +64,4 @@
 }
 .bless-heat__readout {
   flex: 1 1 13rem;
-}
-.bless-heat__grid {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }

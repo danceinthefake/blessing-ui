@@ -42,8 +42,3 @@
   font-size: var(--bless-text-xs);
   font-weight: var(--bless-font-weight-bold);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-spoiler__text {
-    transition: none;
-  }
-}

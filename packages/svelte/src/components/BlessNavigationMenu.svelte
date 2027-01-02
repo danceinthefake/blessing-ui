@@ -50,13 +50,38 @@
   let anchor = $state<HTMLElement | undefined>();
   let isOpen = $state(false);
   let closeTimer: ReturnType<typeof setTimeout> | undefined;
+  let placement = $state<"bottom-start" | "top-start">("bottom-start");
+  let room = $state(0);
 
   const floating = useFloating(
     () => anchor,
     () => panel,
     () => isOpen,
-    { placement: "bottom-start", offset: 6 },
+    () => ({ placement, offset: 6 }),
   );
+
+  // The panel is fixed, so a long one must scroll inside the space beside its trigger. If the
+  // browser cannot fit a wide panel, `measure()` chooses the side of the trigger to use.
+  function measure() {
+    if (!anchor || !panel) return;
+    const r = anchor.getBoundingClientRect();
+    // 14: the offset from the trigger and the padding from the edge of the viewport
+    const below = innerHeight - r.bottom - 14;
+    const above = r.top - 14;
+    const up = panel.scrollHeight > below && above > below;
+    placement = up ? "top-start" : "bottom-start";
+    room = up ? above : below;
+  }
+
+  $effect(() => {
+    if (!isOpen) return;
+    addEventListener("resize", measure);
+    addEventListener("scroll", measure, true);
+    return () => {
+      removeEventListener("resize", measure);
+      removeEventListener("scroll", measure, true);
+    };
+  });
 
   function anchorAt(node: HTMLElement, i: number) {
     anchors[i] = node;
@@ -72,7 +97,10 @@
     anchor = anchors[i];
     openIdx = i;
     isOpen = true;
-    tick().then(() => panel?.showPopover?.());
+    tick().then(() => {
+      panel?.showPopover?.();
+      measure();
+    });
   }
 
   function hold() {
@@ -93,6 +121,12 @@
     if (i !== null) e?.preventDefault();
     close(0);
     if (i !== null) anchors[i]?.focus();
+  }
+
+  function choose(sub: { label: string; href: string }, e: MouseEvent) {
+    onselect?.(sub, e);
+    if (openIdx !== null && panel?.contains(document.activeElement)) anchors[openIdx]?.focus();
+    close(0);
   }
 
   function onFocusOut(e: FocusEvent) {
@@ -194,7 +228,7 @@
     popover="manual"
     class="bless-navmenu__panel"
     {...appearance}
-    style={floating.styleText}
+    style={`${floating.styleText};overflow-y:auto${room ? `;max-block-size:${room}px` : ""}`}
     onpointerenter={hold}
     onpointerleave={(e) => e.pointerType === "mouse" && close()}
     onkeydown={(e) => e.key === "Escape" && escape(e)}
@@ -214,10 +248,7 @@
                   this={lt.is}
                   {...lt.attrs}
                   class="bless-navmenu__link"
-                  onclick={(e: MouseEvent) => {
-                    onselect?.(sub, e);
-                    close(0);
-                  }}
+                  onclick={(e: MouseEvent) => choose(sub, e)}
                 >
                   <span class="bless-navmenu__link-label">{sub.label}</span>
                   {#if sub.description}<span class="bless-navmenu__link-desc">
@@ -231,10 +262,7 @@
                 <LTag
                   {...lt.attrs}
                   class="bless-navmenu__link"
-                  onclick={(e: MouseEvent) => {
-                    onselect?.(sub, e);
-                    close(0);
-                  }}
+                  onclick={(e: MouseEvent) => choose(sub, e)}
                 >
                   <span class="bless-navmenu__link-label">{sub.label}</span>
                   {#if sub.description}<span class="bless-navmenu__link-desc">

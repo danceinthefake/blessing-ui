@@ -86,8 +86,3 @@
 .is-failed .bless-plan__detail {
   color: var(--bless-color-danger-text);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-plan__bar span {
-    transition: none;
-  }
-}

@@ -70,9 +70,3 @@
   opacity: 0;
   cursor: inherit;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-slots__slot {
-  min-block-size: var(--bless-target-min);
-    transition: none;
-  }
-}

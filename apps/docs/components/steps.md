@@ -18,6 +18,7 @@ Where someone is in a sequence: the header of a [Stepper](./stepper), or an orde
 </Demo>
 
 - `clickable` turns completed steps into buttons (`onselect`). `clickable="all"` makes every other step one.
+- After a choice, focus goes to the chosen step.
 - `orientation="vertical"` stacks them with room for `description`s.
 
 ## Usage

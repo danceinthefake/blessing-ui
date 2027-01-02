@@ -22,6 +22,7 @@ Builds the page that comes after a search. Your search service finds the hits, a
 - The status line says the range and the count, such as "11–20 of 32 results". If there are no hits, it says so, and tips follow.
 - `facets` adds a [facet filter](./facet-filter) on the side, in `bind:selected`. On a narrow screen, it goes on top.
 - `sorts` adds a sort menu in `bind:sort`. `bind:page` and `pageSize` drive the [pagination](./pagination).
+- After a page change, focus goes to the list of results. After a suggestion, focus goes to the status line.
 - `suggestion` shows "Did you mean" with a button that calls `onsuggest`.
 - When a filter or the sort changes, set the page back to 1, as the example does.
 - `locale` formats the numbers. Change the words with `labels` or a [label pack](../guide/translating). The API table lists the keys.

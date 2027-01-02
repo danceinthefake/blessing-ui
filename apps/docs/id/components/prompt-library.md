@@ -19,6 +19,8 @@ Gunakan kembali instruksi tersimpan.
 
 Pilih satu entri `prompts`. Gunakan `onuse` untuk memasukkan teks ke penyunting agar pengguna bisa meninjaunya sebelum mengirim.
 
+Setelah memilih prompt, fokus pindah ke judulnya. Tekan Tab untuk masuk ke isian pertama.
+
 ```ts
 import { BlessPromptLibrary } from "blessing-ui";
 ```

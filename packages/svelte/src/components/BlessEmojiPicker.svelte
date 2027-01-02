@@ -153,7 +153,10 @@
 
   function onGridKey(e: KeyboardEvent) {
     if (!sections.length) return;
-    const cols = columns;
+    // a narrow or touch picker shows fewer columns than `columns`
+    const row = grid?.querySelector(".bless-emoji__items");
+    const tracks = row && getComputedStyle(row).gridTemplateColumns;
+    const cols = tracks?.endsWith("px") ? tracks.split(" ").length : columns;
     const last = flat.length - 1;
     const [s, i] = locate(active);
     const sec = sections[s];
@@ -210,12 +213,16 @@
     if (s >= 0) focusAt(start(s));
   }
 
-  function pick(e: BlessEmoji) {
+  async function pick(e: BlessEmoji) {
     onselect?.(e);
     if (!recentLimit) return;
     const next = [e.char, ...recent.filter((c) => c !== e.char)].slice(0, recentLimit);
     recent = next;
     if (storeKey) writeJson(storeKey, next);
+    // a new recent row shifts every index, so keep the Tab stop on the focused emoji
+    await tick();
+    const held = buttons().indexOf(document.activeElement as HTMLElement);
+    if (held >= 0) active = held;
   }
 </script>
 
@@ -233,6 +240,7 @@
     placeholder={text.search}
     aria-controls={`${uid}-grid`}
     onkeydown={onSearchKey}
+    oninput={() => (active = 0)}
   />
   {#if !query}
     <div bind:this={bar} class="bless-emoji__groups" role="toolbar" aria-label={text.groups}>

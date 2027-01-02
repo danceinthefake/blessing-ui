@@ -73,8 +73,3 @@
   gap: var(--bless-space-2);
   margin-top: var(--bless-space-4);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-deck__card {
-    transition: none;
-  }
-}

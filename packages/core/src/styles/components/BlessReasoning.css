@@ -69,9 +69,6 @@
   white-space: pre-wrap;
 }
 @media (prefers-reduced-motion: reduce) {
-  .bless-reasoning__head::after {
-    transition: none;
-  }
   .is-streaming .bless-reasoning__title {
     animation: none;
     color: var(--bless-color-text-muted);

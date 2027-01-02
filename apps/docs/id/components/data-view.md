@@ -19,6 +19,8 @@ Bandingkan koleksi dalam bentuk kisi dan daftar.
 
 Aktifkan `switchable` lalu ubah `layout`. Gunakan `rowKey` yang sama agar setiap entri tetap bisa dikenali.
 
+Setelah halaman berganti, fokus pindah ke awal entri yang baru.
+
 ```ts
 import { BlessDataView } from "blessing-ui";
 ```

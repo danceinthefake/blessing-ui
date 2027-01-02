@@ -34,8 +34,3 @@
   inline-size: 12px;
   block-size: 3px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bless-parallel__line {
-    transition: none;
-  }
-}

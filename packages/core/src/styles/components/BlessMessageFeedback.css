@@ -35,6 +35,7 @@
   padding: var(--bless-space-3);
   border: var(--bless-border-width) solid var(--bless-color-border);
   border-radius: var(--bless-radius-plate);
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }
 .bless-feedback__ask {
   margin: 0;
@@ -67,7 +68,4 @@
 .bless-feedback__actions {
   display: flex;
   gap: var(--bless-space-2);
-}
-.bless-feedback__form {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }

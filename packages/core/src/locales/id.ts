@@ -1345,7 +1345,7 @@ export const labelsId: BlessLabelsFull = {
     none: "Tidak ada prompt yang cocok.",
     preview: "Pratinjau",
     use: "Pakai prompt ini",
-    pick: "Pilih prompt di kiri.",
+    pick: "Pilih prompt dari daftar.",
   },
   BlessPyramid: { left: "Kiri", right: "Kanan", row: "Kelompok" },
   BlessQualityCheck: {

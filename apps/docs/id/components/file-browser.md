@@ -19,6 +19,8 @@ Buka folder lalu cari berkas di dalamnya.
 
 Ikuti `path` saat berpindah folder. Bedakan navigasi lewat `onnavigate` dari membuka berkas lewat `onopen`.
 
+Setelah berpindah folder, fokus pindah ke entri pertama. Pada folder kosong, fokus pindah ke nama folder di jalur.
+
 ```ts
 import { BlessFileBrowser } from "blessing-ui";
 ```

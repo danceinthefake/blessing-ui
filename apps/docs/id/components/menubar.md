@@ -19,6 +19,8 @@ Cari perintah dalam menu aplikasi.
 
 Beri bilah nama melalui `label`. Buka menu dengan papan ketik dan tekan Escape untuk kembali.
 
+Pada layar sempit, menu pindah ke baris berikutnya.
+
 ```ts
 import { BlessMenubar } from "blessing-ui";
 ```

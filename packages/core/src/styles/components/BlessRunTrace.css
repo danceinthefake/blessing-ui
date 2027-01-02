@@ -73,7 +73,7 @@
 .bless-trace__lane span {
   position: absolute;
   inset-block: 0;
-  background: var(--bless-color-chart-1, var(--bless-color-accent));
+  background: var(--bless-color-chart-1);
 }
 .is-error .bless-trace__lane span {
   background: repeating-linear-gradient(

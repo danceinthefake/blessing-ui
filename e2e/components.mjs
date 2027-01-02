@@ -891,6 +891,7 @@ export async function checkTravel(browser, url, id) {
     try {
       await checkSeeking(page, url, id, hasTouch ? 44 : 32);
       await checkDragging(page, url, id, hasTouch ? 44 : 32);
+      await checkMoving(page, url, id, hasTouch ? 44 : 32);
     } finally {
       await page.close();
     }
@@ -1095,6 +1096,306 @@ async function checkDragging(page, url, id, min) {
     await expect(notes).toHaveCount(count);
     await expect(count ? handles.first() : add).toBeFocused();
   }
+}
+
+// Move through a collection: full targets, and the focus lands where the next group starts.
+async function checkMoving(page, url, id, min) {
+  const full = async (...controls) => {
+    for (const control of controls) await checkTarget(control, min);
+  };
+  const ends = (list) => [list.first(), list.last()];
+  const underlined = async (part) => {
+    await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+    await expect(part).toHaveCSS("text-decoration-line", "underline");
+    await page.emulateMedia({ forcedColors: "none", reducedMotion: "reduce" });
+  };
+  // the ink of the accent fill, not the ink of the page
+  const inked = async (part) =>
+    assert.ok(
+      await part.evaluate((el) => {
+        const probe = el.appendChild(document.createElement("span"));
+        probe.style.color = "var(--bless-color-on-accent)";
+        const same = getComputedStyle(probe).color === getComputedStyle(el).color;
+        probe.remove();
+        return same;
+      }),
+      part + " keeps the ink of its fill",
+    );
+  const example = async (slug) => {
+    await page.goto(url.replace(/components\/$/, slug));
+    await ready(page);
+  };
+
+  const view = await openReference(page, url, "data-view");
+  const items = view.locator(".bless-dataview__items");
+  const pager = view.locator(".bless-pagination__btn");
+  await full(...ends(view.locator(".bless-toggle")), ...ends(pager));
+  await pager.last().press("Enter");
+  await expect(items).toBeFocused();
+  await expect(view.locator('[aria-current="page"]')).toHaveText("2");
+
+  const emoji = await openReference(page, url, "emoji-picker");
+  const cells = emoji.locator(".bless-emoji__item");
+  const search = emoji.locator('input[type="search"]');
+  await full(search, ...ends(emoji.locator(".bless-emoji__group")), cells.first());
+  // a narrow picker has fewer columns, and the arrow moves by the row that is on screen
+  const row = () => page.evaluate(() => [document.activeElement.offsetLeft, document.activeElement.offsetTop]);
+  await cells.first().focus();
+  const from = await row();
+  await page.keyboard.press("ArrowDown");
+  const to = await row();
+  assert.equal(to[0], from[0], "the arrow keeps the column");
+  assert.ok(to[1] > from[1], "the arrow moves one row down");
+  await page.keyboard.press("End");
+  await expect(cells.last()).toBeFocused();
+  // a new search keeps one Tab stop in the shorter grid, and a pick keeps it on the same emoji
+  await search.fill("cat");
+  await search.press("Tab");
+  await expect(cells.first()).toBeFocused();
+  await search.fill("");
+  const third = emoji.locator('.bless-emoji__items [data-i="4"]');
+  await third.press("Enter");
+  await expect(emoji.locator('.bless-emoji__item[tabindex="0"]')).toBeFocused();
+
+  const files = await openReference(page, url, "file-browser");
+  const tiles = files.locator(".bless-files__tile");
+  const views = files.locator(".bless-files__views button");
+  await full(...ends(views), tiles.first());
+  await tiles.first().press("Enter");
+  const crumb = files.locator(".bless-files__path button");
+  await expect(crumb).toBeVisible();
+  await expect(tiles.first()).toBeFocused();
+  await full(crumb);
+  await crumb.press("Enter");
+  await expect(tiles).toHaveCount(4);
+  await expect(tiles.first()).toBeFocused();
+  await views.last().press("Enter");
+  await full(...ends(files.locator("tbody button")));
+  await underlined(views.last());
+
+  await example("layout-example");
+  const layout = page.locator(".bless-layout");
+  const menu = layout.locator(".bless-layout__header button").first();
+  const links = layout.locator(".bless-sidebar-nav__link");
+  await full(menu, layout.locator(".bless-layout__header button").last());
+  if (min === 44) {
+    // with reduced motion, a duration set on a wrapper cannot bring the slide back
+    await layout.evaluate((el) => el.style.setProperty("--bless-duration-slow", "300ms"));
+    await expect(layout.locator(".bless-layout__drawer--left")).toHaveCSS(
+      "transition-duration",
+      /^0s(, 0s)*$/,
+    );
+    await menu.press("Enter");
+    await expect(links.first()).toBeFocused();
+    await full(...ends(links));
+    for (const part of ["header", "main", "footer"]) {
+      await expect(layout.locator(`.bless-layout__body ~ ${part}, ${part}`).first()).toHaveAttribute("inert", "");
+    }
+    const drawer = await layout.locator(".bless-layout__drawer--left").boundingBox();
+    assert.ok(drawer.x + drawer.width <= page.viewportSize().width - min, "the backdrop keeps a target");
+    // an intrinsic width can wrap its text, and the backdrop keeps its target
+    await layout.evaluate((el) => {
+      el.style.setProperty("--_lw", "min-content");
+      el.querySelector(".bless-layout__drawer--left").insertAdjacentHTML(
+        "beforeend",
+        `<p class="long">${"word ".repeat(80)}</p>`,
+      );
+    });
+    const intrinsic = await layout.locator(".bless-layout__drawer--left").boundingBox();
+    assert.ok(
+      intrinsic.x + intrinsic.width <= page.viewportSize().width - min,
+      `an intrinsic drawer leaves no backdrop: ${intrinsic.width}px wide`,
+    );
+    await layout.evaluate((el) => {
+      el.style.setProperty("--_lw", "280px");
+      el.querySelector(".long").remove();
+    });
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+    await menu.press("Enter");
+    await expect(links.first()).toBeFocused();
+    await page.mouse.click(page.viewportSize().width - min / 2, 300);
+    await expect(menu).toBeFocused();
+    // a wider window puts the drawer beside the page, and the focus stays on its link
+    const size = page.viewportSize();
+    await menu.press("Enter");
+    await expect(links.first()).toBeFocused();
+    await page.setViewportSize({ width: 1000, height: size.height });
+    await expect(layout.locator(".bless-layout__page")).not.toHaveAttribute("inert");
+    await expect(links.first()).toBeFocused();
+    await page.setViewportSize(size);
+    // the header leaves on scroll, and comes back for the control that has the focus
+    await menu.blur();
+    await page.evaluate(() => scrollTo({ top: 600, behavior: "instant" }));
+    await expect(layout).toHaveClass(/bless-layout--hidden/);
+    await menu.focus();
+    await expect.poll(async () => (await menu.boundingBox()).y).toBeGreaterThanOrEqual(0);
+  } else {
+    await full(...ends(links));
+  }
+
+  const bar = await openReference(page, url, "menubar");
+  const triggers = bar.locator(".bless-menubar button");
+  const entries = bar.locator('.bless-menu__item:visible');
+  await full(...ends(triggers));
+  await triggers.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(triggers.nth(1)).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(entries.first()).toBeFocused();
+  await full(...ends(entries));
+  await page.keyboard.press("Enter");
+  await expect(triggers.nth(1)).toBeFocused();
+
+  const nav = await openReference(page, url, "navigation-menu");
+  const heads = nav.locator(".bless-navmenu__trigger");
+  const subs = nav.locator(".bless-navmenu__link");
+  await full(...ends(heads));
+  await underlined(heads.first());
+  await heads.nth(1).press("Enter");
+  await expect(subs.first()).toBeFocused();
+  await full(...ends(subs));
+  const panel = await nav.locator(".bless-navmenu__panel").boundingBox();
+  assert.ok(panel.x >= 0 && panel.x + panel.width <= page.viewportSize().width, "the panel stays on screen");
+  await subs.first().press("Enter");
+  await expect(heads.nth(1)).toBeFocused();
+  await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "false");
+  // on a short screen, a long menu scrolls in its panel and the last link stays in reach
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 660, height: 360 });
+  await heads.nth(1).press("Enter");
+  await expect(subs.first()).toBeFocused();
+  await nav.locator(".bless-navmenu__grid").evaluate((grid) => {
+    while (grid.children.length < 16) grid.append(grid.firstElementChild.cloneNode(true));
+    // the panel measures its new length
+    window.dispatchEvent(new Event("resize"));
+  });
+  await expect
+    .poll(async () => {
+      const box = await nav.locator(".bless-navmenu__panel").boundingBox();
+      const head = await heads.nth(1).boundingBox();
+      const beside = box.y + box.height <= head.y || box.y >= head.y + head.height;
+      return beside && box.y >= 0 && box.y + box.height <= 361;
+    })
+    .toBe(true);
+  await checkReach(subs.last(), min);
+  await page.keyboard.press("Escape");
+  await page.setViewportSize(viewport);
+
+  const pages = await openReference(page, url, "pagination");
+  const long = pages.locator(".bless-pagination").first();
+  const short = pages.locator(".bless-pagination").nth(1);
+  const name = (n) => (id ? `Halaman ${n}` : `Page ${n}`);
+  await full(...ends(long.locator(".bless-pagination__btn")));
+  await long.getByRole("button", { name: name(8), exact: true }).press("Enter");
+  await expect(long.getByRole("button", { name: name(8), exact: true })).toBeFocused();
+  const next = short.locator(".bless-pagination__btn").last();
+  await next.press("Enter");
+  await expect(next).toBeFocused();
+  for (let i = 0; i < 3; i++) await next.press("Enter");
+  await expect(short.locator('[aria-current="page"]')).toBeFocused();
+  await underlined(short.locator('[aria-current="page"]'));
+  await inked(short.locator('[aria-current="page"]'));
+
+  const folio = await openReference(page, url, "portfolio-grid");
+  const filters = folio.locator(".bless-folio__filters button");
+  await full(...ends(filters));
+  await filters.nth(1).press("Enter");
+  await expect(filters.nth(1)).toBeFocused();
+  await expect(filters.nth(1)).toHaveAttribute("aria-pressed", "true");
+  await underlined(filters.nth(1));
+
+  const posters = await openReference(page, url, "poster-row");
+  const arrows = posters.locator(".bless-posters__nav button");
+  await full(...ends(arrows));
+  await expect(arrows.first()).toHaveAttribute("aria-disabled", "true");
+  for (let i = 0; i < 12 && (await arrows.last().getAttribute("aria-disabled")) !== "true"; i++) {
+    await arrows.last().press("Enter");
+    await page.waitForTimeout(100);
+  }
+  await expect(arrows.last()).toHaveAttribute("aria-disabled", "true");
+  await expect(arrows.last()).toBeFocused();
+  // the glyph dims and the button does not, so that the focus outline stays opaque
+  await expect(arrows.last()).toHaveCSS("opacity", "1");
+  await expect(arrows.last().locator("span")).toHaveCSS("opacity", "0.35");
+
+  const library = await openReference(page, url, "prompt-library");
+  const tags = library.locator(".bless-prompts__tags button");
+  const rows = library.locator(".bless-prompts__list button");
+  await full(library.locator('input[type="search"]'), ...ends(tags), rows.first());
+  await rows.first().press("Enter");
+  await expect(library.locator(".bless-prompts__head")).toBeFocused();
+  await underlined(rows.first());
+  const use = library.locator(".bless-prompts__use");
+  await full(library.locator(".bless-prompts__field input").first(), use);
+  await inked(use);
+
+  const found = await openReference(page, url, "search-results");
+  const turn = found.locator(".bless-pagination__btn").last();
+  await full(
+    ...ends(found.locator(".bless-facets__option")),
+    found.locator("select"),
+    ...ends(found.locator(".bless-pagination__btn")),
+  );
+  await turn.press("Enter");
+  await expect(found.locator(".bless-results__list")).toBeFocused();
+
+  const side = await openReference(page, url, "sidebar-nav");
+  const sections = side.locator(".bless-sidebar-nav__link");
+  await full(...ends(sections));
+  await sections.nth(2).press("Enter");
+  await expect(sections.nth(2)).toBeFocused();
+  await expect(sections.nth(2)).toHaveCSS("text-decoration-line", "underline");
+
+  await example("stage-example");
+  const stage = page.locator(".bless-stage");
+  const marks = stage.locator(".bless-sidebar-nav__link");
+  if (min === 44) {
+    const toggle = stage.locator(".bless-stage__toggle");
+    await full(toggle);
+    await toggle.press("Enter");
+    await expect(marks.first()).toBeFocused();
+    await expect(stage.locator(".bless-stage__main")).toHaveAttribute("inert", "");
+    await full(...ends(marks));
+    await page.keyboard.press("Escape");
+    await expect(toggle).toBeFocused();
+    await toggle.press("Enter");
+    await expect(marks.first()).toBeFocused();
+    // a choice in the drawer closes it, and the focus goes back to its button
+    await marks.nth(2).press("Enter");
+    await expect(toggle).toBeFocused();
+    await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+    await expect(stage.locator(".bless-stage__toggle-bar")).toHaveCSS("border-top-style", "solid");
+    await expect(stage.locator(".bless-stage__side")).toHaveCSS("transition-duration", "0s");
+    await page.emulateMedia({ forcedColors: "none", reducedMotion: "reduce" });
+  } else {
+    await full(...ends(marks));
+  }
+
+  const steps = await openReference(page, url, "steps");
+  const done = steps.locator("button.bless-steps__marker");
+  await checkReach(done.first(), min);
+  // two done steps without a description wrap to two rows, and keep their targets apart
+  const forward = steps.locator(".row button").last();
+  await forward.click();
+  await forward.click();
+  const wrapped = steps.locator(".bless-steps--horizontal");
+  await wrapped.evaluate((el) => (el.style.inlineSize = "1px"));
+  const [upper, lower] = [await done.nth(1).boundingBox(), await done.nth(2).boundingBox()];
+  assert.ok(lower.y - upper.y >= min, `wrapped step targets overlap: ${lower.y - upper.y}px apart`);
+  await wrapped.evaluate((el) => (el.style.inlineSize = ""));
+  await done.first().press("Enter");
+  const current = steps.locator(".bless-steps__item--current").first();
+  await expect(current).toBeFocused();
+  await expect(current).toHaveAttribute("aria-current", "step");
+  await expect(current.locator(".bless-steps__marker")).toHaveCSS("border-top-width", "2px");
+
+  const stores = await openReference(page, url, "store-locator");
+  const find = stores.locator('input[type="search"]');
+  await full(find, ...ends(stores.locator(".bless-stores__links a")), ...ends(stores.locator(".bless-stores__pick")));
+  await find.fill("menteng");
+  await expect(stores.locator(".bless-stores__store")).toHaveCount(1);
+  await expect(find).toBeFocused();
 }
 
 async function openReference(page, url, slug) {

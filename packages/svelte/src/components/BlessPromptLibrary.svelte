@@ -41,6 +41,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
+  import { tick } from "svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessPromptLibrary.css";
 
@@ -65,7 +66,7 @@
     none: "No prompts match.",
     preview: "Preview",
     use: "Use this prompt",
-    pick: "Pick a prompt on the left.",
+    pick: "Pick a prompt from the list.",
     ...(pack() as Partial<BlessPromptLibraryLabels>),
     ...labels,
   });
@@ -89,10 +90,15 @@
   const fields = $derived(prompt ? promptFields(prompt.text) : []);
   const filled = $derived(prompt ? fillPrompt(prompt.text, values) : "");
 
-  function selectPrompt(promptId: string) {
-    if (chosen === promptId) return;
-    chosen = promptId;
-    values = {};
+  let head = $state<HTMLElement | undefined>();
+
+  async function selectPrompt(promptId: string) {
+    if (chosen !== promptId) {
+      chosen = promptId;
+      values = {};
+    }
+    await tick();
+    head?.focus();
   }
 
   function setField(name: string, nextValue: string) {
@@ -136,7 +142,7 @@
   </div>
   <section class="bless-prompts__detail" aria-label={prompt?.title ?? text.preview}>
     {#if prompt}
-      <div class="bless-prompts__head">{prompt.title}</div>
+      <div bind:this={head} class="bless-prompts__head" tabindex="-1">{prompt.title}</div>
       {#each fields as f (f)}
         <div class="bless-prompts__field">
           <label for={`${id}-${f}`}>{f}</label>

@@ -4,6 +4,7 @@
 /* a span, so a tooltip can sit in a paragraph; while open it is a box */
 .bless-tooltip:popover-open {
   display: block;
+  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
 }
 .bless-tooltip {
   border-radius: var(--bless-radius-plate);
@@ -30,9 +31,6 @@
 .bless-tooltip > :not(.bless-tooltip__arrow) {
   display: inline-block;
   transform: skewX(var(--bless-skew-counter));
-}
-.bless-tooltip:popover-open {
-  animation: bless-enter var(--bless-duration-voice) var(--bless-ease-snap);
 }
 /* arrow: a small square rotated 45°, sitting on the edge that faces the anchor */
 .bless-tooltip__arrow {

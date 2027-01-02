@@ -1,7 +1,7 @@
 .bless-steps {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--bless-space-3) var(--bless-space-2);
+  gap: var(--bless-space-4) var(--bless-space-2);
   max-width: 100%;
   margin: 0;
   padding: 0;
@@ -62,6 +62,7 @@
   transform: skewX(var(--bless-skew-counter));
 }
 button.bless-steps__marker {
+  position: relative;
   cursor: pointer;
   transition:
     opacity var(--bless-duration-slow) var(--bless-ease-in-out),
@@ -71,7 +72,8 @@ button.bless-steps__marker:hover {
   transform: skewX(var(--bless-skew)) translateY(var(--bless-hover-lift));
   border-color: var(--bless-color-text);
 }
-button.bless-steps__marker:focus-visible {
+button.bless-steps__marker:focus-visible,
+.bless-steps__item:focus-visible {
   outline: 2px solid var(--bless-color-accent);
   outline-offset: 2px;
 }
@@ -84,7 +86,7 @@ button.bless-steps__marker:focus-visible {
   color: var(--bless-color-text);
 }
 .bless-steps__item--current .bless-steps__marker {
-  border-color: var(--bless-color-accent-text);
+  border: 2px solid var(--bless-color-accent-text);
   color: var(--bless-color-accent-text);
 }
 .bless-steps__text {
@@ -103,4 +105,9 @@ button.bless-steps__marker:focus-visible {
 }
 .bless-steps__desc {
   font-size: var(--bless-text-xs);
+}
+button.bless-steps__marker::after {
+  content: "";
+  position: absolute;
+  inset: calc(13px - var(--bless-target-min) / 2);
 }

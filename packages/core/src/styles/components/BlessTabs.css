@@ -57,13 +57,11 @@
 }
 .bless-tabs__panel {
   padding: var(--bless-space-4) 0;
+  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }
 .bless-tabs__panel:focus-visible {
   outline: 2px solid var(--bless-color-accent-text);
   outline-offset: 2px;
-}
-.bless-tabs__panel {
-  animation: bless-enter var(--bless-duration-enter) var(--bless-ease-soft);
 }
 @media (forced-colors: active) {
   .bless-tabs__tab--active .bless-skew__inner {

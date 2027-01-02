@@ -76,23 +76,34 @@
     }
   });
 
+  // an open flag covers nothing when the app gives no slot for that side
+  const shown = $derived(
+    !narrow ? null : left && leftSlot ? "left" : right && rightSlot ? "right" : null,
+  );
+  const covered = $derived(shown !== null);
+
+  // before the DOM update: the part that holds the opener turns inert
+  $effect.pre(() => {
+    if (covered) opener ??= document.activeElement as HTMLElement | null;
+  });
+
   $effect(() => {
-    if (!narrow) return;
-    const l = left;
-    const r = right;
-    const side = l ? "left" : r ? "right" : null;
-    if (side) {
-      opener = document.activeElement as HTMLElement | null;
-      tick().then(() =>
-        root
-          ?.querySelector<HTMLElement>(
-            `.bless-layout__drawer--${side} :is(a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"]))`,
-          )
-          ?.focus(),
-      );
-    } else if (!l && !r) {
-      tick().then(() => opener?.focus?.());
-    }
+    const side = shown;
+    tick().then(() => {
+      if (side) {
+        const drawer = root?.querySelector<HTMLElement>(`.bless-layout__drawer--${side}`);
+        const first = drawer?.querySelector<HTMLElement>(
+          ':is(a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"]))',
+        );
+        first?.focus();
+        // a disabled control refuses the focus, and Esc needs the focus inside
+        if (!drawer?.contains(document.activeElement)) drawer?.focus();
+      } else {
+        // a wider window also closes the drawer, and focus must stay where it is
+        if (narrow) opener?.focus?.();
+        opener = null;
+      }
+    });
   });
 
   function onScroll() {
@@ -159,34 +170,36 @@
   {...expressionFrame()}
 >
   {#if header}
-    <header class="bless-layout__header">{@render header()}</header>
+    <header class="bless-layout__header" inert={covered || undefined}>{@render header()}</header>
   {/if}
   <div class="bless-layout__body">
     {#if leftSlot}
       <aside
         class="bless-layout__drawer bless-layout__drawer--left"
+        tabindex="-1"
         inert={narrow && !left ? true : undefined}
         aria-hidden={narrow && !left ? "true" : undefined}
       >
         {@render leftSlot()}
       </aside>
     {/if}
-    <main class="bless-layout__page">{@render children?.()}</main>
+    <main class="bless-layout__page" inert={covered || undefined}>{@render children?.()}</main>
     {#if rightSlot}
       <aside
         class="bless-layout__drawer bless-layout__drawer--right"
+        tabindex="-1"
         inert={narrow && !right ? true : undefined}
         aria-hidden={narrow && !right ? "true" : undefined}
       >
         {@render rightSlot()}
       </aside>
     {/if}
-    {#if narrow && (left || right)}
+    {#if covered}
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
       <div class="bless-layout__backdrop" onclick={closeDrawers}></div>
     {/if}
   </div>
   {#if footer}
-    <footer class="bless-layout__footer">{@render footer()}</footer>
+    <footer class="bless-layout__footer" inert={covered || undefined}>{@render footer()}</footer>
   {/if}
 </div>
