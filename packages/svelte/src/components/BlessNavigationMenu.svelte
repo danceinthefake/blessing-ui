@@ -60,8 +60,8 @@
     () => ({ placement, offset: 6 }),
   );
 
-  // The panel is fixed, so a long one must scroll inside the space beside its trigger. A wide panel
-  // fits no position fallback of the browser, so the side is chosen here.
+  // The panel is fixed, so a long one must scroll inside the space beside its trigger. If the
+  // browser cannot fit a wide panel, `measure()` chooses the side of the trigger to use.
   function measure() {
     if (!anchor || !panel) return;
     const r = anchor.getBoundingClientRect();

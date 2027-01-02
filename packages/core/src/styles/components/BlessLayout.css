@@ -37,11 +37,11 @@
   scrollbar-width: thin;
 }
 .bless-layout__drawer--left {
-  width: min(var(--_lw), 100% - var(--bless-target-min));
+  width: var(--_lw);
   border-right: var(--bless-border-width) solid var(--bless-color-border);
 }
 .bless-layout__drawer--right {
-  width: min(var(--_rw), 100% - var(--bless-target-min));
+  width: var(--_rw);
   border-left: var(--bless-border-width) solid var(--bless-color-border);
 }
 /* narrow: drawers go off-canvas over the page */
@@ -49,6 +49,8 @@
   position: fixed;
   top: 0;
   bottom: 0;
+  max-width: calc(100% - var(--bless-target-min));
+  box-sizing: border-box;
   z-index: var(--bless-z-modal);
   padding-top: var(--bless-safe-top);
   padding-bottom: var(--bless-safe-bottom);

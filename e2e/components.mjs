@@ -1193,6 +1193,23 @@ async function checkMoving(page, url, id, min) {
     }
     const drawer = await layout.locator(".bless-layout__drawer--left").boundingBox();
     assert.ok(drawer.x + drawer.width <= page.viewportSize().width - min, "the backdrop keeps a target");
+    // an intrinsic width can wrap its text, and the backdrop keeps its target
+    await layout.evaluate((el) => {
+      el.style.setProperty("--_lw", "min-content");
+      el.querySelector(".bless-layout__drawer--left").insertAdjacentHTML(
+        "beforeend",
+        `<p class="long">${"word ".repeat(80)}</p>`,
+      );
+    });
+    const intrinsic = await layout.locator(".bless-layout__drawer--left").boundingBox();
+    assert.ok(
+      intrinsic.x + intrinsic.width <= page.viewportSize().width - min,
+      `an intrinsic drawer leaves no backdrop: ${intrinsic.width}px wide`,
+    );
+    await layout.evaluate((el) => {
+      el.style.setProperty("--_lw", "280px");
+      el.querySelector(".long").remove();
+    });
     await page.keyboard.press("Escape");
     await expect(menu).toBeFocused();
     await menu.press("Enter");
