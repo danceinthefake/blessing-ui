@@ -106,7 +106,7 @@
   padding: var(--bless-space-2);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-xs);
   white-space: pre-wrap;
 }

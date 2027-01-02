@@ -135,3 +135,10 @@
     display: none;
   }
 }
+@media (forced-colors: active) {
+  .bless-mini__seek {
+    --bless-color-accent: Highlight;
+    --bless-color-field-edge: CanvasText;
+    --bless-color-text: CanvasText;
+  }
+}

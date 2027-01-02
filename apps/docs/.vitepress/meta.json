@@ -19003,7 +19003,7 @@
     "name": "label",
     "type": "string",
     "required": false,
-    "description": "the name of the divider; without it, the name comes from the label pack"
+    "description": "the name of the divider. Without it, the label pack gives the name"
    },
    {
     "name": "value",
@@ -21447,7 +21447,7 @@
     "name": "label",
     "type": "string",
     "required": false,
-    "description": "the instruction on the track; without it, the words come from `labels.slide`"
+    "description": "the instruction on the track. Without it, `labels.slide` gives the words"
    },
    {
     "name": "labels",

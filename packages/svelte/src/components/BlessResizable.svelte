@@ -8,7 +8,7 @@
     min?: number;
     max?: number;
     step?: number;
-    /** the name of the divider; without it, the name comes from the label pack */
+    /** the name of the divider. Without it, the label pack gives the name */
     label?: string;
     /** first pane size in % */
     value?: number;
@@ -52,6 +52,8 @@
 
   let root = $state<HTMLElement | undefined>();
   let dragging = $state(false);
+  // where the press started, so the divider moves by as much as the pointer does
+  let grab = { x: 0, y: 0, value: 0 };
 
   const horizontal = $derived(direction === "horizontal");
   const mergedStyle = $derived(style ? `--_a:${value}%;${style}` : `--_a:${value}%`);
@@ -67,6 +69,7 @@
 
   function handleDown(e: PointerEvent) {
     dragging = true;
+    grab = { x: e.clientX, y: e.clientY, value };
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   }
 
@@ -74,11 +77,11 @@
     if (!dragging || !root) return;
     const r = root.getBoundingClientRect();
     // the first pane sits at the inline start: the right edge in right-to-left pages
-    const rtl = getComputedStyle(root).direction === "rtl";
-    const pct = horizontal
-      ? ((rtl ? r.right - e.clientX : e.clientX - r.left) / r.width) * 100
-      : ((e.clientY - r.top) / r.height) * 100;
-    setSize(clamp(Math.round(pct * 10) / 10));
+    const sign = getComputedStyle(root).direction === "rtl" ? -1 : 1;
+    const moved = horizontal
+      ? (sign * (e.clientX - grab.x)) / r.width
+      : (e.clientY - grab.y) / r.height;
+    setSize(clamp(Math.round((grab.value + moved * 100) * 10) / 10));
   }
 
   function handleUp() {

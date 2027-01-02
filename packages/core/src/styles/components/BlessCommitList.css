@@ -69,5 +69,5 @@ a.bless-commits__title:focus-visible {
   gap: var(--bless-space-1);
 }
 .bless-commits__sha code {
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
 }

@@ -17,7 +17,7 @@ Geser kepingan hingga posisinya cocok.
 
 ## Penggunaan {#usage}
 
-Bandingkan tanggapan `onverify` dan `onfail`. Setelah gagal, pegangan menampilkan ✕ sampai percobaan berikutnya. Jangan gunakan hasil di peramban sebagai satu-satunya pemeriksaan keamanan.
+Bandingkan tanggapan `onverify` dan `onfail`. Dengan papan ketik, tekan **← →** untuk menggeser kepingan dan **Enter** untuk mengirim. **Shift** memperbesar langkah. **Home** dan **End** membawa kepingan ke kedua ujung. Setelah gagal, pegangan menampilkan ✕ sampai percobaan berikutnya. Jangan gunakan hasil di peramban sebagai satu-satunya pemeriksaan keamanan.
 
 ```ts
 import { BlessSliderCaptcha } from "blessing-ui";

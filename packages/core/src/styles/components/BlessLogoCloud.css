@@ -32,8 +32,8 @@
   filter: grayscale(1);
   opacity: 0.75;
   transition:
-    filter var(--bless-duration-fast, 0.15s),
-    opacity var(--bless-duration-fast, 0.15s);
+    filter var(--bless-duration-fast),
+    opacity var(--bless-duration-fast);
 }
 .is-mono a.bless-logos__item:is(:hover, :focus-visible) img {
   filter: none;

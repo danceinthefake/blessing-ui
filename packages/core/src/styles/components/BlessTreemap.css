@@ -22,7 +22,7 @@
   cursor: pointer;
 }
 .bless-treemap__here {
-  font-weight: var(--bless-font-weight-bold, 700);
+  font-weight: var(--bless-font-weight-bold);
 }
 .bless-treemap__box {
   position: relative;
@@ -63,7 +63,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: var(--bless-font-weight-bold, 700);
+  font-weight: var(--bless-font-weight-bold);
 }
 .bless-treemap__value {
   font-size: var(--bless-text-xs);

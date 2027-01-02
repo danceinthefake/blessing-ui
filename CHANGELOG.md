@@ -33,6 +33,7 @@
 - `BlessSlider` and `BlessMiniPlayer` keep their tracks visible in forced colors.
 - A narrow `BlessMiniPlayer` moves its controls to a second row, so the track title keeps its room.
 - `BlessResizable` and `BlessSliderCaptcha` take their default names from the label pack, so they follow the language.
+- A `BlessResizable` drag moves the divider by as much as the pointer moves. A press beside the line no longer jumps.
 - `BlessSliderCaptcha` accepts Home and End, and a missed try stays marked until the next one.
 - `BlessStickyBoard` keeps notes inside a narrow board, raises the focused note, and keeps focus after a removal.
 - The form examples name their actions "Create account" and "Save profile".

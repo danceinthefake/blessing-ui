@@ -901,6 +901,13 @@ async function checkSeeking(page, url, id, min) {
   const full = async (...controls) => {
     for (const control of controls) await checkTarget(control, min);
   };
+  // the ranges keep their own paint in forced colors, so the paint must be a system color
+  const systemPaint = async (range) => {
+    await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+    const ink = () => range.evaluate((el) => getComputedStyle(el).getPropertyValue("--bless-color-text"));
+    assert.equal((await ink()).trim(), "CanvasText");
+    await page.emulateMedia({ forcedColors: "none", reducedMotion: "reduce" });
+  };
   const ends = async (range, max) => {
     await range.press("End");
     await expect(range).toHaveValue(max);
@@ -921,6 +928,7 @@ async function checkSeeking(page, url, id, min) {
   const buttons = mini.locator(".bless-mini__controls button");
   await full(bar, mini.locator(".bless-mini__track"), buttons.first(), buttons.nth(1), buttons.last());
   await ends(bar, "2640");
+  await systemPaint(bar);
   await expect(bar).toHaveAttribute("aria-valuetext", id ? "0:00 dari 44:00" : "0:00 of 44:00");
   // the controls wrap on a narrow screen, so the title keeps its room
   assert.ok((await mini.locator(".bless-mini__title").boundingBox()).width > 150);
@@ -931,6 +939,7 @@ async function checkSeeking(page, url, id, min) {
   const volume = sliders.locator("input").first();
   await full(volume, sliders.locator("input").nth(1));
   await ends(volume, "100");
+  await systemPaint(volume);
   await expect(volume).toHaveAttribute("aria-valuetext", "0%");
 
   const lyrics = await openReference(page, url, "lyrics");
@@ -973,6 +982,20 @@ async function checkSeeking(page, url, id, min) {
   for (let i = 0; i < 6; i++) await next.press("Enter");
   await expect(next).toHaveAttribute("aria-disabled", "true");
   await expect(next).toBeFocused();
+
+  // with enough slides the dots wrap to more rows, and the arrows stay above them
+  await carousel.locator(".bless-carousel").first().evaluate((el) => {
+    el.style.width = "264px";
+    const track = el.querySelector(".bless-carousel__track");
+    for (let i = 0; i < 8; i++) track.append(track.firstElementChild.cloneNode(true));
+  });
+  await expect(dots).toHaveCount(13);
+  const middle = async (part) => {
+    const box = await carousel.locator(part).first().boundingBox();
+    return box.y + box.height / 2;
+  };
+  const off = (await middle(".bless-carousel__arrow--next")) - (await middle(".bless-carousel__track"));
+  assert.ok(Math.abs(off) <= 1, "the arrows stay at the middle of the slides");
 }
 
 async function checkDragging(page, url, id, min) {
@@ -1007,6 +1030,16 @@ async function checkDragging(page, url, id, min) {
     await checkReach(dividers.first(), min);
   }
   await checkReach(dividers.last(), min);
+  // a press beside the line keeps its distance from it: a 1px move does not jump
+  await expect(dividers.first()).toHaveAttribute("aria-valuenow", "50");
+  await dividers.first().scrollIntoViewIfNeeded();
+  const line = await dividers.first().boundingBox();
+  const grab = { x: line.x + line.width / 2 + min / 2 - 2, y: line.y + line.height / 2 };
+  await page.mouse.move(grab.x, grab.y);
+  await page.mouse.down();
+  await page.mouse.move(grab.x + 1, grab.y);
+  await page.mouse.up();
+  await expect(dividers.first()).toHaveAttribute("aria-valuenow", "50");
 
   const captcha = await openReference(page, url, "slider-captcha");
   const handle = captcha.locator(".bless-captcha__handle");

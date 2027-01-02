@@ -1,4 +1,5 @@
 .bless-carousel {
+  display: grid;
   position: relative;
 }
 .bless-carousel__track:focus-visible {
@@ -6,6 +7,7 @@
   outline-offset: 4px;
 }
 .bless-carousel__track {
+  grid-area: 1 / 1;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - (var(--_pv) - 1) * var(--_gap)) / var(--_pv));
@@ -26,8 +28,9 @@
   display: inline-grid;
   place-items: center;
   border-radius: var(--bless-radius);
-  position: absolute;
-  top: 50%;
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: center;
   width: 44px;
   height: 48px;
   padding: 0;
@@ -37,7 +40,7 @@
   font-size: var(--bless-text-xl);
   line-height: 1;
   cursor: pointer;
-  transform: translateY(-50%) skewX(var(--bless-skew));
+  transform: skewX(var(--bless-skew));
   transition:
     opacity var(--bless-duration-slow) var(--bless-ease-in-out),
     var(--bless-lean-transition);
@@ -54,6 +57,7 @@
   inset-inline-start: var(--bless-space-2);
 }
 .bless-carousel__arrow--next {
+  justify-self: end;
   inset-inline-end: var(--bless-space-2);
 }
 .bless-carousel__arrow:hover:not([aria-disabled]) {

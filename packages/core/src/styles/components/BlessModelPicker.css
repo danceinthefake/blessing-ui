@@ -37,7 +37,7 @@
 .bless-modelpick__tag {
   padding: 0 var(--bless-space-1);
   border: var(--bless-border-width) solid currentColor;
-  font-size: var(--bless-text-2xs, 10px);
+  font-size: var(--bless-text-2xs);
   text-transform: var(--bless-label-case);
   letter-spacing: var(--bless-tracking-wide);
 }

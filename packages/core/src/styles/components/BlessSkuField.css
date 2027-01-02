@@ -39,7 +39,7 @@
   border: 0;
   background: none;
   color: inherit;
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-md);
   letter-spacing: 0.05em;
 }

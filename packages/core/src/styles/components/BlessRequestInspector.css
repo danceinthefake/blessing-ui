@@ -12,11 +12,11 @@
   min-inline-size: 0;
 }
 .bless-inspect__method {
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-weight: var(--bless-font-weight-bold);
 }
 .bless-inspect__url {
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   overflow-wrap: anywhere;
 }
 .bless-inspect__facts {
@@ -49,7 +49,7 @@
 .bless-inspect__headers dl {
   display: grid;
   margin: 0;
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-xs);
 }
 .bless-inspect__headers dl div {

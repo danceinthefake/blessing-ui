@@ -11,7 +11,7 @@
     src?: string;
     /** how close counts, as a fraction of the track (0.03 = 3%) */
     tolerance?: number;
-    /** the instruction on the track; without it, the words come from `labels.slide` */
+    /** the instruction on the track. Without it, `labels.slide` gives the words */
     label?: string;
     labels?: Partial<BlessSliderCaptchaLabels>;
     /** true once solved; the widget then stays locked until `reset()` */

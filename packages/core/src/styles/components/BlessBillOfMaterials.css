@@ -77,7 +77,7 @@
   min-inline-size: 0;
 }
 .bless-bom__sku {
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-xs);
   color: var(--bless-color-text-muted);
 }

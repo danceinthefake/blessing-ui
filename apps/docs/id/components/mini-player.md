@@ -17,7 +17,7 @@ Kendalikan pemutaran sambil menjelajah.
 
 ## Penggunaan {#usage}
 
-Hubungkan `playing` dan `position` ke pemutar utama. Gunakan `onopen` untuk kembali ke tampilan lengkap tanpa mengulang rekaman. Pada layar sempit, tombol kendali pindah ke baris sendiri.
+Hubungkan `playing` dan `position` ke pemutar utama. Gunakan `onopen` untuk kembali ke tampilan lengkap tanpa mengulang rekaman. Pada layar sempit, waktu tersembunyi dan tombol kendali pindah ke baris sendiri. Penggeser tetap menyebutkan waktu.
 
 ```ts
 import { BlessMiniPlayer } from "blessing-ui";

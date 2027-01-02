@@ -89,3 +89,10 @@
 .bless-slider--disabled .bless-slider__input {
   cursor: not-allowed;
 }
+@media (forced-colors: active) {
+  .bless-slider__input {
+    --bless-color-accent: Highlight;
+    --bless-color-field-edge: CanvasText;
+    --bless-color-text: CanvasText;
+  }
+}

@@ -56,7 +56,7 @@
   text-decoration: line-through;
 }
 .bless-picking__loc {
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-md);
   font-weight: var(--bless-font-weight-bold);
 }
@@ -65,7 +65,7 @@
   min-inline-size: 0;
 }
 .bless-picking__sku {
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-xs);
 }
 .bless-picking__count {

@@ -56,7 +56,7 @@
   block-size: 100%;
   padding: var(--bless-space-4);
   color: inherit;
-  font: 1rem/1.65 var(--bless-font-mono, monospace);
+  font: 1rem/1.65 var(--bless-font-mono);
   background: var(--bless-color-surface-2);
   border: 1px solid var(--bless-color-text-muted);
   border-radius: var(--bless-radius);

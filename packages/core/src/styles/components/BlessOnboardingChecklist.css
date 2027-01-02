@@ -41,7 +41,7 @@
   outline-offset: 2px;
 }
 .bless-checklist__title {
-  font-weight: var(--bless-font-weight-bold, 700);
+  font-weight: var(--bless-font-weight-bold);
 }
 .bless-checklist__count {
   color: var(--bless-color-text-muted);
@@ -73,5 +73,5 @@
 .bless-checklist__all {
   margin: var(--bless-space-2) 0 0;
   color: var(--bless-color-text);
-  font-weight: var(--bless-font-weight-bold, 700);
+  font-weight: var(--bless-font-weight-bold);
 }

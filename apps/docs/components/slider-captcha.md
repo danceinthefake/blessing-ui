@@ -22,7 +22,9 @@ Everything runs in the browser, so a script can skip it. Treat it as a speed bum
 :::
 
 ::: warning Not accessible on its own
-The puzzle needs sight. Keyboard users can solve it (**← →** move the piece, **Shift** for bigger steps, **Home** and **End** go to the two ends, **Enter** to submit), but a screen-reader user cannot see the gap. Offer another way through (an email link, a text challenge) next to it.
+The puzzle needs sight. With a keyboard, press **← →** to move the piece and **Enter** to submit. **Shift** makes bigger steps. **Home** and **End** move the piece to the two ends.
+
+A screen reader user cannot see the gap. Offer another way through next to the puzzle, such as an email link or a text challenge.
 :::
 
 - A miss resets the slider and moves the gap, so there is nothing to learn from a failed try. The handle shows ✕ until the next try. `tolerance` is how close counts, as a fraction of the track (default `0.03`).
