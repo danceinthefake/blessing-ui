@@ -993,6 +993,18 @@ async function checkRecords(page, url, id, min) {
   assert.ok(await whole(trace.locator(".bless-trace__name")), "whole step names");
   await open(trace.locator(".bless-trace__sum").first());
   await paint(trace.locator(".bless-trace__lane span").first());
+  await paint(trace.locator(".is-error .bless-trace__lane span"));
+  // one time scale: every lane starts at the same place and has the same length
+  for (const size of ["", "14rem", "17rem", "20rem", "24rem", "30rem"]) {
+    const lanes = await trace.locator(".bless-trace").first().evaluate((el, width) => {
+      el.style.inlineSize = width;
+      return [...el.querySelectorAll(".bless-trace__lane")].map((lane) => {
+        const box = lane.getBoundingClientRect();
+        return `${Math.round(box.left)} ${Math.round(box.width)}`;
+      });
+    }, size);
+    assert.equal(new Set(lanes).size, 1, `one time scale at ${size || "full width"}: ${lanes}`);
+  }
 
   const parcel = await openReference(page, url, "shipment-tracker");
   await open(parcel.locator(".bless-ship__history summary"));
@@ -1047,9 +1059,11 @@ async function checkMotion(page, url, id, min) {
       await expect(link).toBeFocused();
       await expect(link).toBeInViewport({ ratio: 0.99 });
     }
-    // reduced motion: every item at once, and no button
+    // reduced motion: every item at once, and no button. Its focus moves to the group.
+    await button.focus();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(button).toBeHidden();
+    await expect(line).toBeFocused();
     assert.ok(
       await line.locator(".bless-marquee__run").first().evaluate((run) => {
         const box = run.parentElement.parentElement.getBoundingClientRect();
@@ -1059,6 +1073,29 @@ async function checkMotion(page, url, id, min) {
     );
     await page.emulateMedia({ reducedMotion: "no-preference" });
   }
+
+  // a part with its own direction keeps it inside a page with the other one
+  const uptime = await openReference(page, url, "uptime-bar");
+  for (const [outer, inner] of [
+    ["rtl", "ltr"],
+    ["ltr", "rtl"],
+  ]) {
+    await uptime.evaluate(
+      (el, [page, part]) => {
+        document.documentElement.dir = page;
+        el.dir = part;
+      },
+      [outer, inner],
+    );
+    const segments = uptime.locator(".bless-uptime").first().locator(".bless-uptime__seg");
+    for (const segment of [segments.first(), segments.last()]) {
+      await segment.focus();
+      const tip = await uptime.locator(".bless-uptime__tip").boundingBox();
+      const { width } = page.viewportSize();
+      assert.ok(tip.x >= 0 && tip.x + tip.width <= width, `${inner} tip inside ${outer} page`);
+    }
+  }
+  await page.evaluate(() => (document.documentElement.dir = "ltr"));
 
   const novel = await openReference(page, url, "novel-box");
   const next = novel.locator(".bless-novel__more--btn");

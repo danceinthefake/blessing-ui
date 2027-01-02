@@ -17,7 +17,7 @@ Ikuti deretan pengumuman yang bergerak.
 
 ## Penggunaan {#usage}
 
-Atur `speed` agar tulisan terbaca. Sediakan `controls` supaya pembaca bisa menjeda gerakan. Gerakan juga berhenti saat penunjuk atau fokus berada pada deretan. Jika pembaca meminta gerakan dikurangi, semua butir tampil dalam beberapa baris.
+Atur `speed` agar tulisan terbaca. Sediakan `controls` supaya pembaca bisa menjeda gerakan. Gerakan juga berhenti saat penunjuk atau fokus berada pada deretan. `pauseOnHover={false}` mematikan jeda untuk penunjuk. Fokus keyboard tetap menghentikan gerakan dan menampilkan tautan. Jika pembaca meminta gerakan dikurangi, semua butir tampil dalam beberapa baris.
 
 ```ts
 import { BlessMarquee } from "blessing-ui";

@@ -13,7 +13,7 @@
   border: var(--bless-border-width) solid var(--bless-color-border);
   list-style: none;
 }
-/* every row keeps room for the retry button, so the times line up; it wraps on a narrow screen */
+/* Every row keeps room for the retry button, so the times line up. The row wraps on a narrow screen. */
 .bless-hooks__item {
   display: flex;
   flex-wrap: wrap;

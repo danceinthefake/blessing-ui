@@ -26,7 +26,6 @@
   align-items: center;
   gap: var(--bless-space-1) var(--bless-space-3);
   padding: var(--bless-space-2) var(--bless-space-3);
-  padding-inline-start: calc(var(--bless-space-3) + var(--_depth) * 1.25rem);
 }
 /* the space sits on a div, so a reset of details and summary in the host page keeps it */
 .bless-trace__sum {
@@ -42,9 +41,12 @@
 .bless-trace__step[open] > .bless-trace__sum {
   background: var(--bless-color-surface-2);
 }
+/* only the name takes the indent, so all lanes have one time scale */
 .bless-trace__name {
+  box-sizing: border-box;
   flex: 1.2 1 10rem;
   min-inline-size: 0;
+  padding-inline-start: calc(var(--_depth) * 1.25rem);
   overflow-wrap: anywhere;
   font-weight: var(--bless-font-weight-bold);
 }
@@ -91,6 +93,7 @@
 }
 .bless-trace__time {
   flex: 0 0 4rem;
+  min-inline-size: 0;
   margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
   text-align: end;
@@ -117,7 +120,8 @@
   white-space: pre-wrap;
 }
 @media (forced-colors: active) {
-  .bless-trace__lane span {
+  .bless-trace__lane span,
+  .is-error .bless-trace__lane span {
     background: CanvasText;
   }
 }

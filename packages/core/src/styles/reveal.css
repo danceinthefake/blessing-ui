@@ -20,11 +20,9 @@
   margin-inline-start: var(--bless-space-1);
   border-inline-end: 1.5px solid currentColor;
   border-block-end: 1.5px solid currentColor;
-  rotate: -45deg;
+  /* -45deg points along the text, and 135deg does so from right to left */
+  rotate: calc(45deg - 90deg * var(--bless-dir, 1));
   transition: rotate var(--bless-duration-fast) var(--bless-ease-out);
-}
-[dir="rtl"] .bless-disclosure::after {
-  rotate: 135deg;
 }
 [open] > .bless-disclosure::after {
   rotate: 45deg;

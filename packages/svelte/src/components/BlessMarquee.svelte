@@ -31,6 +31,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import { reducedMotion } from "../runes/useMedia.svelte";
   import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessMarquee.css";
 
@@ -60,6 +61,7 @@
     ...labels,
   });
 
+  let root = $state<HTMLElement>();
   let run = $state<HTMLElement | undefined>();
   let seconds = $state(20);
 
@@ -103,6 +105,14 @@
     if (!viewport.contains(e.relatedTarget as Node | null)) viewport.scrollLeft = 0;
   }
 
+  // Reduced motion hides the button, and the browser takes its focus away.
+  // Give the focus to the group, so the reader keeps their place.
+  function keepPlace() {
+    if (!reducedMotion() || !root) return;
+    root.tabIndex = -1;
+    root.focus();
+  }
+
   function togglePause() {
     paused = !paused;
     onpausedchange?.(paused);
@@ -110,6 +120,7 @@
 </script>
 
 <div
+  bind:this={root}
   class={classes}
   role="group"
   aria-roledescription="marquee"
@@ -125,7 +136,12 @@
     </div>
   </div>
   {#if controls}
-    <button type="button" class="bless-hit bless-marquee__btn" onclick={togglePause}>
+    <button
+      type="button"
+      class="bless-hit bless-marquee__btn"
+      onclick={togglePause}
+      onblur={keepPlace}
+    >
       {paused ? text.play : text.pause}
     </button>
   {/if}

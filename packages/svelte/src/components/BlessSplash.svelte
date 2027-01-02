@@ -99,7 +99,8 @@
     }
     show = true;
     before = document.activeElement as HTMLElement | null;
-    // the modal dialog keeps focus off the covered page; Skip takes it, so Enter leaves at once
+    // The modal dialog keeps focus off the covered page.
+    // Skip gets focus. Enter closes the dialog.
     tick().then(() => {
       if (!dialog?.open) dialog?.showModal?.();
       skip?.focus();
