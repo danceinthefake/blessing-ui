@@ -1,7 +1,7 @@
 .bless-steps {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--bless-space-3) var(--bless-space-2);
+  gap: var(--bless-space-4) var(--bless-space-2);
   max-width: 100%;
   margin: 0;
   padding: 0;

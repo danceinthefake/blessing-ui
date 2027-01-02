@@ -76,7 +76,11 @@
     }
   });
 
-  const covered = $derived(narrow && (left || right));
+  // an open flag covers nothing when the app gives no slot for that side
+  const shown = $derived(
+    !narrow ? null : left && leftSlot ? "left" : right && rightSlot ? "right" : null,
+  );
+  const covered = $derived(shown !== null);
 
   // before the DOM update: the part that holds the opener turns inert
   $effect.pre(() => {
@@ -84,7 +88,7 @@
   });
 
   $effect(() => {
-    const side = !narrow ? null : left ? "left" : right ? "right" : null;
+    const side = shown;
     tick().then(() => {
       if (side) {
         const drawer = root?.querySelector<HTMLElement>(`.bless-layout__drawer--${side}`);
@@ -190,7 +194,7 @@
         {@render rightSlot()}
       </aside>
     {/if}
-    {#if narrow && (left || right)}
+    {#if covered}
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
       <div class="bless-layout__backdrop" onclick={closeDrawers}></div>
     {/if}

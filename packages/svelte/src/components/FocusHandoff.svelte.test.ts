@@ -41,6 +41,25 @@ it("Layout focuses a drawer whose only control cannot take focus", async () => {
   expect(drawer.inert).toBe(true);
 });
 
+it("Layout frees the page when the app removes the slot of an open drawer", async () => {
+  narrow();
+  const { container, rerender } = render(BlessLayout, {
+    left: false,
+    header: snippet("<button>Menu</button>"),
+    leftSlot: snippet("<a href='#a'>First</a>"),
+  });
+  await settle();
+  const menu = container.querySelector<HTMLElement>(".bless-layout__header button")!;
+  menu.focus();
+  await rerender({ left: true });
+  await settle();
+  await rerender({ leftSlot: undefined });
+  await settle();
+  expect(container.querySelector<HTMLElement>(".bless-layout__page")!.inert).toBeFalsy();
+  expect(container.querySelector(".bless-layout__backdrop")).toBeNull();
+  expect(document.activeElement).toBe(menu);
+});
+
 it("Stage focuses a drawer whose only control cannot take focus", async () => {
   narrow();
   const { container } = render(BlessStage, {

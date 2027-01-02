@@ -1337,6 +1337,15 @@ async function checkMoving(page, url, id, min) {
   const steps = await openReference(page, url, "steps");
   const done = steps.locator("button.bless-steps__marker");
   await checkReach(done.first(), min);
+  // two done steps without a description wrap to two rows, and keep their targets apart
+  const forward = steps.locator(".row button").last();
+  await forward.click();
+  await forward.click();
+  const wrapped = steps.locator(".bless-steps--horizontal");
+  await wrapped.evaluate((el) => (el.style.inlineSize = "1px"));
+  const [upper, lower] = [await done.nth(1).boundingBox(), await done.nth(2).boundingBox()];
+  assert.ok(lower.y - upper.y >= min, `wrapped step targets overlap: ${lower.y - upper.y}px apart`);
+  await wrapped.evaluate((el) => (el.style.inlineSize = ""));
   await done.first().press("Enter");
   const current = steps.locator(".bless-steps__item--current").first();
   await expect(current).toBeFocused();
