@@ -30,7 +30,7 @@
   text-transform: var(--bless-label-case);
 }
 .bless-invoice__number {
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
 }
 .bless-invoice__status {
   padding: var(--bless-space-1) var(--bless-space-3);

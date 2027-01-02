@@ -13,23 +13,19 @@
 .bless-audio__now {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  grid-template-areas: "toggle meta time" "bar bar bar";
   align-items: center;
-  gap: var(--bless-space-2) var(--bless-space-4);
+  gap: 0 var(--bless-space-4);
   padding: var(--bless-space-4);
+  padding-bottom: 0;
   background: var(--bless-color-surface);
 }
 .bless-audio__toggle {
-  grid-area: toggle;
   width: 48px;
-  height: 40px;
+  height: 44px;
   padding: 0;
   border: 0;
-  font-size: var(--bless-text-sm);
   cursor: pointer;
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
+  transition: var(--bless-lean-transition);
 }
 .bless-audio__toggle:hover {
   transform: skewX(var(--bless-skew)) translateY(var(--bless-hover-lift));
@@ -40,7 +36,6 @@
   outline-offset: 2px;
 }
 .bless-audio__meta {
-  grid-area: meta;
   display: flex;
   flex-direction: column;
   gap: var(--bless-space-1);
@@ -59,24 +54,24 @@
   color: var(--bless-color-text-muted);
 }
 .bless-audio__time {
-  grid-area: time;
   font-size: var(--bless-text-xs);
   font-weight: var(--bless-font-weight-bold);
   letter-spacing: var(--bless-tracking-wide);
   font-variant-numeric: tabular-nums;
 }
 .bless-audio__bar {
-  grid-area: bar;
+  grid-column: 1 / -1;
   position: relative;
   height: 6px;
+  margin-block: 20px;
+  outline: 1px solid var(--bless-color-field-edge);
   background: var(--bless-color-bg);
-  cursor: pointer;
   transform: skewX(var(--bless-skew));
 }
 /* the native range does the work; the skewed bar is what you see */
 .bless-audio__seek {
   position: absolute;
-  inset: -6px 0;
+  inset: -20px 0;
   width: 100%;
   margin: 0;
   opacity: 0;
@@ -87,8 +82,7 @@
   outline-offset: 3px;
 }
 .bless-audio__fill {
-  height: 100%;
-  background: var(--_c);
+  border-top: 6px solid var(--_c);
   transition: width var(--bless-duration-fast) linear;
 }
 .bless-audio__list {
@@ -110,9 +104,7 @@
   font-size: var(--bless-text-sm);
   text-align: start;
   cursor: pointer;
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
+  transition: var(--bless-lean-transition);
 }
 .bless-audio__track:hover {
   background: var(--bless-color-hover);

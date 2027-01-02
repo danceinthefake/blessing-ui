@@ -35,7 +35,7 @@
   color: var(--bless-color-danger-text);
 }
 .bless-audit__target {
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-xs);
 }
 .bless-audit__when {

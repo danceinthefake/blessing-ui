@@ -24,7 +24,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  background: var(--bless-color-border);
+  background: var(--bless-color-field-edge);
+  outline: 1px solid transparent;
   touch-action: none;
   user-select: none;
   transition: background var(--bless-duration-base);
@@ -36,6 +37,17 @@
 .bless-resizable--vertical > .bless-resizable__handle {
   height: 6px;
   cursor: row-resize;
+}
+/* the middle of the divider has a full target. The rest of a pane stays free */
+.bless-resizable__handle::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  padding: calc(var(--bless-target-min) / 2);
+}
+/* a nested divider yields where the two middles meet */
+.bless-resizable__pane .bless-resizable__handle::after {
+  z-index: 0;
 }
 /* hover is attention, not a choice: ink */
 .bless-resizable__handle:hover {
@@ -57,9 +69,6 @@
 .bless-resizable--vertical .bless-resizable__grip {
   width: 24px;
   height: 2px;
-}
-.bless-resizable--dragging {
-  cursor: inherit;
 }
 .bless-resizable--dragging .bless-resizable__pane {
   pointer-events: none;

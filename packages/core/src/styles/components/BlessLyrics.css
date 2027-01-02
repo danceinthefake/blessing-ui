@@ -20,6 +20,7 @@
 }
 .bless-lyrics__line {
   inline-size: 100%;
+  min-block-size: var(--bless-target-min);
   padding: var(--bless-space-1) var(--bless-space-2);
   border: 0;
   background: none;

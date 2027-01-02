@@ -38,7 +38,7 @@
 .bless-diff__table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-sm);
 }
 .bless-diff .bless-diff__cols th {

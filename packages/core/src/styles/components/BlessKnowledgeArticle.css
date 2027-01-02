@@ -3,7 +3,7 @@
   gap: var(--bless-space-4);
   max-inline-size: 44rem;
   font-family: var(--bless-font-sans);
-  font-size: var(--bless-text-md, 1rem);
+  font-size: var(--bless-text-md);
   color: var(--bless-color-text);
 }
 .bless-kb__head {

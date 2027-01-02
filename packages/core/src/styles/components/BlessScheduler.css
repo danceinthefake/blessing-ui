@@ -41,7 +41,7 @@
 .bless-sched__day {
   padding: var(--bless-space-1) var(--bless-space-2);
   text-align: center;
-  font-weight: var(--bless-font-weight-bold, 700);
+  font-weight: var(--bless-font-weight-bold);
 }
 .bless-sched__day--today {
   color: var(--bless-color-accent-text);
@@ -108,7 +108,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: var(--bless-font-weight-bold, 700);
+  font-weight: var(--bless-font-weight-bold);
 }
 .bless-sched__etime {
   font-size: var(--bless-text-xs);

@@ -48,7 +48,7 @@
   outline-offset: 1px;
 }
 .bless-log__lines {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--bless-font-mono);
   font-size: 12.5px;
 }
 .bless-log__lines .bless-virtual__row {

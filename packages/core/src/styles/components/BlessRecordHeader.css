@@ -23,7 +23,7 @@
 }
 .bless-record__code {
   flex-basis: 100%;
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-xs);
   color: var(--bless-color-text-muted);
 }

@@ -19,7 +19,7 @@
   stroke: var(--bless-color-text-muted);
 }
 .bless-plot__tick {
-  font-size: var(--bless-text-2xs, 10px);
+  font-size: var(--bless-text-2xs);
   fill: var(--bless-color-text-muted);
   font-variant-numeric: tabular-nums;
 }

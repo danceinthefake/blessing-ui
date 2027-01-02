@@ -7,7 +7,7 @@
   color: var(--bless-color-text);
 }
 .bless-formula__label {
-  font-weight: var(--bless-font-weight-bold, 700);
+  font-weight: var(--bless-font-weight-bold);
 }
 .bless-formula__input {
   box-sizing: border-box;
@@ -18,7 +18,7 @@
   border: var(--bless-border-width) solid var(--bless-color-border);
   color: var(--bless-color-text);
   font: inherit;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--bless-font-mono);
 }
 .bless-formula__input:focus-visible {
   outline: 2px solid var(--bless-color-accent);
@@ -60,7 +60,7 @@
   margin: 0;
 }
 .bless-formula__value {
-  font-weight: var(--bless-font-weight-bold, 700);
+  font-weight: var(--bless-font-weight-bold);
 }
 .bless-formula__error {
   color: var(--bless-color-danger-text);

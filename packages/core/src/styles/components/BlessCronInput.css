@@ -32,7 +32,7 @@
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
   color: inherit;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-sm);
   text-align: center;
 }

@@ -71,6 +71,7 @@
 
   let track: HTMLElement | undefined = $state();
   let count = $state(0);
+  let counted = $state(false);
   // moving content needs a way to stop it (WCAG 2.2.2): hover, focus, and the pause button stop it
   let paused = $state(false);
   let timer: ReturnType<typeof setInterval> | undefined;
@@ -130,6 +131,7 @@
 
   function updateCount() {
     count = track?.children.length ?? 0;
+    counted = true;
   }
 
   function onKey(e: KeyboardEvent) {
@@ -228,7 +230,12 @@
       <BlessIcon name="chevron-right" size="md" />
     </button>
   {/if}
-  {#if dots && pages > 1}
+  {#if dots && !counted}
+    <!-- an unseen dot holds the place of the row until the carousel counts the slides -->
+    <div class="bless-carousel__dots" style="visibility:hidden" aria-hidden="true">
+      <span class="bless-carousel__dot"></span>
+    </div>
+  {:else if dots && pages > 1}
     <div class="bless-carousel__dots" role="group" aria-label={text.dots}>
       {#each Array.from({ length: pages }, (_, i) => i + 1) as p (p)}
         <button

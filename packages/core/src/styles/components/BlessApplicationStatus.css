@@ -17,7 +17,7 @@
   font-weight: var(--bless-font-weight-bold);
 }
 .bless-appstatus__ref strong {
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   letter-spacing: 0.04em;
 }
 .bless-appstatus__state {

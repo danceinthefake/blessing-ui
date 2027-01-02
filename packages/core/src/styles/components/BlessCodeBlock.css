@@ -65,7 +65,7 @@
 .bless-code__pre {
   margin: 0;
   padding: var(--bless-space-3) 0;
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-sm);
   line-height: 1.6;
   tab-size: 2;

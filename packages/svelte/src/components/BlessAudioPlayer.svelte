@@ -9,6 +9,7 @@
   export interface BlessAudioPlayerLabels {
     play: string;
     seek: string;
+    time: (now: string, total: string) => string;
   }
 
   export interface BlessAudioPlayerProps extends BlessExpressionOptions {
@@ -60,6 +61,7 @@
   const text = $derived<BlessAudioPlayerLabels>({
     play: "Play",
     seek: "Seek",
+    time: (now: string, total: string) => `${now} of ${total}`,
     ...(pack() as Partial<BlessAudioPlayerLabels>),
     ...labels,
   });
@@ -227,7 +229,7 @@
           value={time}
           disabled={!duration}
           aria-label={text.seek}
-          aria-valuetext={`${fmt(time)} of ${fmt(duration)}`}
+          aria-valuetext={text.time(fmt(time), fmt(duration))}
           oninput={seek}
         />
       </div>

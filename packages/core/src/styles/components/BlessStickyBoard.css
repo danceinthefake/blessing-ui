@@ -7,7 +7,8 @@
 }
 .bless-sticky__add {
   justify-self: start;
-  padding: var(--bless-space-1) var(--bless-space-3);
+  min-block-size: var(--bless-target-min);
+  padding: 0 var(--bless-space-3);
   border: var(--bless-border-width) solid var(--bless-color-border);
   background: var(--bless-color-bg);
   color: inherit;
@@ -30,9 +31,13 @@
   inline-size: 160px;
   block-size: 140px;
   box-shadow: 3px 3px 0 color-mix(in srgb, #000 25%, transparent);
+  outline: 1px solid transparent;
   background: var(--_paper);
   color: var(--bless-color-on-light);
   --_paper: #fbe98a;
+}
+.bless-sticky__note:focus-within {
+  z-index: 1;
 }
 .bless-sticky__note.is-pink {
   --_paper: #f9c7d6;
@@ -56,7 +61,8 @@
 }
 .bless-sticky__handle,
 .bless-sticky__tool {
-  min-block-size: 1.5rem;
+  min-inline-size: var(--bless-target-min);
+  min-block-size: var(--bless-target-min);
   padding: 0 var(--bless-space-1);
   border: 0;
   background: none;
@@ -70,7 +76,7 @@
 .bless-sticky__tool:focus-visible,
 .bless-sticky__add:focus-visible,
 .bless-sticky__text:focus-visible {
-  outline: 2px solid var(--bless-color-text);
+  outline: 2px solid currentColor;
   outline-offset: -2px;
 }
 .bless-sticky__text {

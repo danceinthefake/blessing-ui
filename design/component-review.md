@@ -247,4 +247,43 @@ The packed consumer changed from 409,131 to 409,268 gzip bytes of JavaScript and
 
 ### What remains to check?
 
-These 29 entries bring the total to 97 of 157. The other 60 span four groups in the [inventory](#which-targets-needed-another-check-after-m61). Next, check the 12 entries in “Select one or several values” from the first visible mark through selection, reversal and the next focus position.
+These 29 entries bring the total to 97 of 157. The other 60 span four groups in the [inventory](#which-targets-needed-another-check-after-m61). Next, check the 10 entries in “Seek, drag or resize” at both ends of travel, with a keyboard or button alternative.
+
+### M73 · Can I move it and still see where I was?
+
+Drag the playhead on a mini player. The line was 4 CSS px tall, so a finger had little to hold. Every control in this group moves something, and each end of its travel must stay in reach.
+
+**Threshold leads** for AudioPlayer, Carousel, MiniPlayer, Resizable and Slider. Seek bars, dots and sliders now have a full target, while their visible tracks stay thin. A divider keeps its 6 px line, and its middle has the target. A drag that starts beside the line keeps that distance. Manuscript keeps the time and track title readable. When carousel dots wrap to more rows, the arrows stay over the slides. The pause button stands beside the next arrow, so a short slide cannot stack them. The narrow mini player moves its controls to a second row, and the title grows from 92 to 220 px wide. Exchange gives the audio position as "1:23 of 3:45" to a screen reader.
+
+**Manuscript leads** for Lyrics and Transcript. The words are the subject, and they are also the way to seek. Each line and time has a full target. Threshold keeps focus distinct from the current line. Exchange waits for Enter, Space or a tap before it seeks, so Tab alone keeps the current position.
+
+**Exchange leads** for Kanban, SliderCaptcha and StickyBoard. A reader must see what moved and where it stopped. A held card and the place that receives it have dashed edges. A missed puzzle shows ✕ until the next try, and Home and End go to both ends of the track. When you remove a note, focus moves to the next note or to the add button. Manuscript keeps a saved note inside a narrow board without a change to its saved place. Threshold enlarges the grips, tools and handles.
+
+The library divider and the puzzle now read their names from the label packs. Before, Bahasa Indonesia pages announced English defaults for them.
+
+### What changed in M73?
+
+The review measured the first and last control of each kind in the demos. It used English and Bahasa Indonesia, all four Expressions and reduced motion. The [table of groups](#which-targets-needed-another-check-after-m61) lists the ten entries.
+
+| Viewport and input | Samples | Below the project minimum before | After |
+| --- | ---: | ---: | ---: |
+| 320 px, touch | 272 | 224 | 0 |
+| 1366 px, mouse | 272 | 128 | 0 |
+
+The largest changes were the divider at 6 px and the mini player track at 4 px. Carousel dots grew from 18 × 4 px, and sticky note tools from 16 × 24 px. Each now measures 44 × 44 CSS px on touch.
+
+The check also sent a point to the center and four edges of each sample. Before the change, 6 samples per viewport missed, all on the mini player track. After it, 32 touch and 8 mouse samples still miss an edge. At both widths, one end of a nested divider sits under the middle target of the outer divider. At 320 px, a second sticky note also covers part of the first. Focus on the first note brings it to the front.
+
+The [browser checks](../e2e/components.mjs) operate each control by keyboard in both languages, at 320 px with touch and 1366 px with a mouse. Chromium and Firefox passed the M73 checks. The [accessibility scan](../e2e/axe.mjs) found no serious or critical violations on 30 pages in two themes. The [reduced-motion check](../e2e/motion.mjs) passed on all 880 component pages.
+
+Across six palettes, three moods and four Expressions, sampled text measured at least 4.55∶1 against its surface. Sampled track, dot and divider edges measured at least 3.72∶1, and focus outlines at least 3.15∶1. Before the change, the focus outline on a sticky note measured 1.05∶1 in the Night mood. In forced colors, the slider and mini player use system colors, so their tracks and thumbs stay visible. The current carousel dot stays thicker than the others.
+
+The packed consumer changed from 409,268 to 409,603 gzip bytes of JavaScript and from 89,992 to 89,974 of CSS. That leaves 26 bytes under the CSS limit. The single Button stayed at 1,672 and 4,427 bytes respectively. To make room, component styles now drop fallbacks for tokens that `tokens.css` always defines.
+
+The UX scan reports one new rule, a border inside a border on the puzzle track. Keep it, because the track edge now has 3∶1 contrast. The same rule covers 25 elements on Kanban, up from 15. The state scan still records movement during page load on AudioPlayer, MiniPlayer, Resizable and Slider. Older layout findings on the ten pages stay open for review.
+
+This review used automation and screenshot inspection. We did not run sessions with participants, physical touch devices or screen readers. A reader who cannot drag still has no one-pointer way to set a divider size, move a card or note, or solve the puzzle. A double-click resets a divider, and the other moves need a keyboard. The transcript shows a bar on every line in forced colors, and bold text marks the current line. Firefox sometimes fails the older Gradebook check on the first load, with and without this change.
+
+### What remains to check?
+
+These 10 entries bring the total to 107 of 157. The other 50 span three groups in the [inventory](#which-targets-needed-another-check-after-m61). They are “Move through a collection” (15), “Reveal or dismiss information” (15) and “Edit or invoke a command” (20).

@@ -70,7 +70,7 @@
   min-inline-size: 0;
 }
 .bless-deploys__commit code {
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
 }
 .bless-deploys__msg {
   overflow: hidden;

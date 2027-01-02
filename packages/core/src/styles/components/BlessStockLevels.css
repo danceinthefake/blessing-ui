@@ -65,7 +65,7 @@
   font-weight: var(--bless-font-weight-bold);
 }
 .bless-stock__sku {
-  font-family: var(--bless-font-mono, ui-monospace, monospace);
+  font-family: var(--bless-font-mono);
   font-size: var(--bless-text-xs);
 }
 .bless-stock__free {
