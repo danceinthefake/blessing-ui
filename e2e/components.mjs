@@ -979,6 +979,14 @@ async function checkSeeking(page, url, id, min) {
   const peek = page.locator(".demo__preview").nth(1);
   const next = peek.locator(".bless-carousel__arrow--next");
   await full(next, peek.locator(".bless-carousel__arrow--prev"));
+  // on a short slide the arrow rises to the pause button, which must not take its taps
+  const short = carousel.locator(".bless-carousel").first();
+  await short.locator(".bless-carousel__track > *").evaluateAll((slides) => {
+    for (const slide of slides) Object.assign(slide.style, { height: "88px", minHeight: "0", overflow: "hidden" });
+  });
+  for (const part of [".bless-carousel__arrow--next", ".bless-carousel__pause"]) {
+    await checkReach(short.locator(part), min);
+  }
   for (let i = 0; i < 6; i++) await next.press("Enter");
   await expect(next).toHaveAttribute("aria-disabled", "true");
   await expect(next).toBeFocused();
