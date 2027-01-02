@@ -47,6 +47,18 @@
 - `BlessSliderCaptcha` accepts Home and End, and a missed try stays marked until the next one.
 - `BlessStickyBoard` keeps notes inside a narrow board, raises the focused note, and keeps focus after a removal.
 - The form examples name their actions "Create account" and "Save profile".
+- The controls that show or hide information meet the touch and pointer target sizes. A new shared sheet, `reveal.css`, gives each disclosure a chevron.
+- `BlessReadMore` and `BlessBubble` keep their toggle on screen after they fold long text.
+- `BlessMarquee` brings a link with keyboard focus fully into view. Its Play button starts the line at once.
+- With reduced motion, `BlessMarquee` and `BlessPriceTicker` wrap all items. Before, they cut off some items.
+- `BlessSplash` is a native modal dialog, so focus does not move to the page behind it.
+- `BlessReasoning` stays open at the end of a stream if focus is in its text.
+- `BlessWebhookLog` keeps focus on the row after the retry button goes away. The page no longer scrolls sideways at 320 pixels.
+- `BlessRunTrace` and `BlessToolCall` wrap long names and summaries. Before, a narrow panel cut them.
+- Error text and data marks in these components have more contrast. Forced colors keeps bars, dots, and time lanes visible.
+- A disabled `BlessFieldset` no longer fades its toggle, which stays active.
+- The meters and charts, such as `BlessGauge` and `BlessGantt`, mirror in a built application with `dir="rtl"`. Before, some builds did not mirror them.
+- The Replay button of the `BlessSplash` example works.
 
 ### Changed
 

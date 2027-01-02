@@ -6,7 +6,6 @@
   font-family: var(--bless-font-sans);
   color: var(--bless-color-text);
   text-decoration: none;
-  transition: opacity var(--bless-duration-slow) var(--bless-ease-in-out);
 }
 :where(button).bless-item {
   /* no weight over the variants: a surface button row keeps its surface */

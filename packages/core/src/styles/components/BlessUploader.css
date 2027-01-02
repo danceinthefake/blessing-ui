@@ -52,7 +52,6 @@
   font: inherit;
   font-size: var(--bless-text-md);
   cursor: pointer;
-  transition: opacity var(--bless-duration-slow) var(--bless-ease-in-out);
 }
 .bless-uploader__x:hover {
   background: var(--bless-color-hover);

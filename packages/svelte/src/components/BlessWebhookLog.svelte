@@ -42,7 +42,9 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import { tick } from "svelte";
   import BlessButton from "./BlessButton.svelte";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessWebhookLog.css";
 
   let {
@@ -72,7 +74,7 @@
     ...labels,
   });
 
-  function state(d: BlessWebhookDelivery): "pending" | "ok" | "failed" {
+  function stateOf(d: BlessWebhookDelivery): "pending" | "ok" | "failed" {
     if (d.status === undefined) return "pending";
     return d.status >= 200 && d.status < 300 ? "ok" : "failed";
   }
@@ -80,9 +82,23 @@
   function show(v: unknown): string {
     return typeof v === "string" ? v : JSON.stringify(v, null, 2);
   }
+
+  let root = $state<HTMLElement>();
+
+  // A delivery that succeeds drops its retry button. Move focus from that button to its row.
+  $effect.pre(() => {
+    void deliveries.map((d) => d.status);
+    const button = root?.querySelector<HTMLElement>(".bless-hooks__retry:focus");
+    if (!button) return;
+    const row = button.closest("li");
+    void tick().then(() => {
+      if (!button.isConnected) row?.querySelector("summary")?.focus();
+    });
+  });
 </script>
 
 <section
+  bind:this={root}
   class={["bless-hooks", className].filter(Boolean).join(" ")}
   aria-label={text.title}
   {...rest}
@@ -93,10 +109,10 @@
   {:else}
     <ul class="bless-stagger bless-hooks__list">
       {#each deliveries as d (d.id)}
-        {@const deliveryState = state(d)}
+        {@const deliveryState = stateOf(d)}
         <li class={`bless-hooks__item is-${deliveryState}`}>
           <details class="bless-hooks__details">
-            <summary class="bless-hooks__head">
+            <summary class="bless-disclosure bless-hooks__head">
               <span class="bless-hooks__status">
                 <span class="bless-hooks__dot" aria-hidden="true"></span>
                 <strong>{d.status ?? "…"}</strong>
@@ -122,19 +138,19 @@
               {/if}
             </div>
           </details>
-          {#if deliveryState === "failed"}
-            <BlessButton
-              class="bless-hooks__retry"
-              size="sm"
-              variant="outline"
-              loading={retrying?.includes(d.id)}
-              onclick={() => onretry?.(d.id)}
-            >
-              {text.retry}
-            </BlessButton>
-          {:else}
-            <span aria-hidden="true"></span>
-          {/if}
+          <span class="bless-hooks__side">
+            {#if deliveryState === "failed"}
+              <BlessButton
+                class="bless-hooks__retry"
+                size="sm"
+                variant="outline"
+                loading={retrying?.includes(d.id)}
+                onclick={() => onretry?.(d.id)}
+              >
+                {text.retry}
+              </BlessButton>
+            {/if}
+          </span>
         </li>
       {/each}
     </ul>

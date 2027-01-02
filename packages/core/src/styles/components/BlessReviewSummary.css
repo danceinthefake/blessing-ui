@@ -101,3 +101,15 @@ button.bless-reviews__row:focus-visible {
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
+/* forced colors drop the backgrounds and make both rows of stars one color */
+@media (forced-colors: active) {
+  .bless-reviews__bar span {
+    background: CanvasText !important;
+  }
+  .bless-reviews__stars {
+    color: GrayText;
+  }
+  .is-on .bless-reviews__level {
+    text-decoration: underline;
+  }
+}

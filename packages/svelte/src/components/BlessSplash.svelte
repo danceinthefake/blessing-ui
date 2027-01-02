@@ -29,6 +29,7 @@
   import { readStore, writeStore } from "@blessing-ui/core/utils/storage";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import { reducedMotion } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessSplash.css";
 
   let {
@@ -54,6 +55,7 @@
   });
 
   let show = $state(false);
+  let dialog = $state<HTMLDialogElement>();
   let skip = $state<HTMLButtonElement | undefined>();
   let timer: ReturnType<typeof setTimeout> | undefined;
   let before: HTMLElement | null = null;
@@ -61,6 +63,8 @@
   export function dismiss() {
     if (!show) return;
     clearTimeout(timer);
+    // close first: the page is inert while the modal dialog is open
+    dialog?.close?.();
     show = false;
     // Skip goes with the splash: hand focus back to where it was, if anywhere
     if (
@@ -77,8 +81,8 @@
     onfinish?.();
   }
 
-  function onKeyDown(e: KeyboardEvent) {
-    if (e.key !== "Escape") return;
+  // Escape: fade out through dismiss, not the instant native close
+  function cancel(e: Event) {
     e.preventDefault();
     dismiss();
   }
@@ -95,28 +99,30 @@
     }
     show = true;
     before = document.activeElement as HTMLElement | null;
-    // a modal dialog takes focus: onto Skip, so Enter or Esc leaves at once
-    tick().then(() => skip?.focus());
+    // the modal dialog keeps focus off the covered page; Skip takes it, so Enter leaves at once
+    tick().then(() => {
+      if (!dialog?.open) dialog?.showModal?.();
+      skip?.focus();
+    });
     if (duration > 0) timer = setTimeout(dismiss, duration);
     return () => clearTimeout(timer);
   });
 </script>
 
 {#if show}
-  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-  <div
+  <dialog
+    bind:this={dialog}
     class={["bless-splash", className].filter(Boolean).join(" ")}
-    role="dialog"
-    aria-modal="true"
     aria-label={label}
-    onkeydown={onKeyDown}
+    oncancel={cancel}
+    onclose={() => show && dismiss()}
     out:fade={{ duration: reducedMotion() ? 0 : 400 }}
     {...rest}
     {...expressionFrame()}
   >
     <div class="bless-splash__content">{@render children?.({ dismiss })}</div>
-    <button bind:this={skip} type="button" class="bless-splash__skip" onclick={dismiss}>
+    <button bind:this={skip} type="button" class="bless-hit bless-splash__skip" onclick={dismiss}>
       {text.skip}
     </button>
-  </div>
+  </dialog>
 {/if}

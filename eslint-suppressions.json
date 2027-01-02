@@ -416,11 +416,6 @@
       "count": 1
     }
   },
-  "packages/svelte/src/components/BlessSplash.svelte": {
-    "svelte/no-unused-svelte-ignore": {
-      "count": 1
-    }
-  },
   "packages/svelte/src/components/BlessStoreLocator.svelte": {
     "svelte/no-useless-mustaches": {
       "count": 1

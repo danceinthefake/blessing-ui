@@ -29,9 +29,6 @@
   letter-spacing: inherit;
   text-transform: inherit;
   cursor: pointer;
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
 }
 .bless-fieldset__toggle:hover {
   background: var(--bless-color-hover);
@@ -55,6 +52,8 @@
 .bless-fieldset__content {
   font-size: var(--bless-text-sm);
 }
-.bless-fieldset:disabled {
+/* a toggle stays active in a disabled group, so only its content fades */
+.bless-fieldset:disabled:not(:has(.bless-fieldset__toggle)),
+.bless-fieldset:disabled:has(.bless-fieldset__toggle) > .bless-fieldset__content {
   opacity: 0.4;
 }

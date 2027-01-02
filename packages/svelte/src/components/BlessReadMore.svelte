@@ -21,6 +21,8 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import { tick } from "svelte";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessReadMore.css";
 
   let {
@@ -51,6 +53,14 @@
   function measure() {
     const el = content;
     if (el && !open) cut = el.scrollHeight > el.clientHeight + 1;
+  }
+
+  // After a long text folds, its button can be above the screen.
+  async function toggle(e: MouseEvent) {
+    const button = e.currentTarget as HTMLElement;
+    open = !open;
+    await tick();
+    if (!open) button.scrollIntoView?.({ block: "nearest" });
   }
 
   $effect(() => {
@@ -86,10 +96,10 @@
   {#if cut || open}
     <button
       type="button"
-      class="bless-readmore__toggle"
+      class="bless-hit bless-readmore__toggle"
       aria-expanded={open}
       aria-controls={`${uid}-text`}
-      onclick={() => (open = !open)}
+      onclick={toggle}
     >
       {open ? text.less : text.more}
     </button>

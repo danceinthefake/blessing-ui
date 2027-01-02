@@ -33,6 +33,8 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import { tick } from "svelte";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessBubble.css";
 
   let {
@@ -62,6 +64,14 @@
 
   let expanded = $state(false);
 
+  // After a long message folds, its button can be above the screen.
+  async function toggle(e: MouseEvent) {
+    const button = e.currentTarget as HTMLElement;
+    expanded = !expanded;
+    await tick();
+    if (!expanded) button.scrollIntoView?.({ block: "nearest" });
+  }
+
   const classes = $derived(
     [
       "bless-bubble",
@@ -85,9 +95,9 @@
   {#if collapsible}
     <button
       type="button"
-      class="bless-bubble__more"
+      class="bless-hit bless-bubble__more"
       aria-expanded={expanded}
-      onclick={() => (expanded = !expanded)}
+      onclick={toggle}
     >
       {expanded ? text.less : text.more}
     </button>
@@ -97,7 +107,7 @@
       {#each reactions as r (r.emoji)}
         <button
           type="button"
-          class="bless-bubble__reaction"
+          class="bless-hit bless-bubble__reaction"
           aria-pressed={!!r.active}
           onclick={() => onreact?.(r)}
         >

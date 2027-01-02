@@ -41,6 +41,6 @@
   --_gy: 1;
   animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
 }
-.bless-battery__fill:dir(rtl) {
+[dir="rtl"] .bless-battery__fill {
   transform-origin: 100% 50%;
 }

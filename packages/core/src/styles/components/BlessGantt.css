@@ -145,6 +145,6 @@
   --_gy: 1;
   animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
 }
-.bless-gantt__bar:dir(rtl) {
+[dir="rtl"] .bless-gantt__bar {
   transform-origin: 100% 50%;
 }

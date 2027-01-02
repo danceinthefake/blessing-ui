@@ -18,9 +18,7 @@
   letter-spacing: var(--bless-tracking-normal);
   color: var(--bless-color-text-muted);
   text-decoration: none;
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    color var(--bless-duration-slow) var(--bless-ease-in-out);
+  transition: color var(--bless-duration-slow) var(--bless-ease-in-out);
 }
 .bless-toc__link:hover {
   color: var(--bless-color-text);

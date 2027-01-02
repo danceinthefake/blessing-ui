@@ -33,7 +33,7 @@
   padding: 0;
 }
 /* the badge leans out past the end corner, which is on the left in RTL */
-.bless-indicator__badge:dir(rtl) {
+[dir="rtl"] .bless-indicator__badge {
   --_flip: -1;
 }
 .bless-indicator__badge--top-end {

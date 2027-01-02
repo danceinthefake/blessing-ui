@@ -31,7 +31,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
-  import { reducedMotion } from "../runes/useMedia.svelte";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessMarquee.css";
 
   let {
@@ -61,11 +61,9 @@
   });
 
   let run = $state<HTMLElement | undefined>();
-  let still = $state(false);
   let seconds = $state(20);
 
   $effect(() => {
-    still = reducedMotion();
     const el = run;
     const spd = speed;
     const measure = () => {
@@ -84,13 +82,26 @@
       "bless-marquee",
       paused ? "bless-marquee--paused" : "",
       pauseOnHover ? "bless-marquee--hover" : "",
-      still ? "bless-marquee--still" : "",
       reverse ? "bless-marquee--reverse" : "",
       className,
     ]
       .filter(Boolean)
       .join(" "),
   );
+
+  // A browser does not scroll to a link that is partly in view. Show all of it.
+  // A pointer press must not move the link, so only keyboard focus scrolls.
+  function reveal(e: FocusEvent) {
+    const item = e.target as HTMLElement;
+    if (item.matches(":focus-visible"))
+      item.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+  }
+
+  // A focused link can scroll the clipped viewport. Put it back when focus leaves.
+  function rewind(e: FocusEvent) {
+    const viewport = e.currentTarget as HTMLElement;
+    if (!viewport.contains(e.relatedTarget as Node | null)) viewport.scrollLeft = 0;
+  }
 
   function togglePause() {
     paused = !paused;
@@ -107,14 +118,14 @@
   {...rest}
   {...expressionFrame()}
 >
-  <div class="bless-marquee__viewport">
+  <div class="bless-marquee__viewport" onfocusin={reveal} onfocusout={rewind}>
     <div class="bless-marquee__track">
       <div bind:this={run} class="bless-marquee__run">{@render children?.()}</div>
       <div class="bless-marquee__run" aria-hidden="true" inert>{@render children?.()}</div>
     </div>
   </div>
-  {#if controls && !still}
-    <button type="button" class="bless-marquee__btn" aria-pressed={paused} onclick={togglePause}>
+  {#if controls}
+    <button type="button" class="bless-hit bless-marquee__btn" onclick={togglePause}>
       {paused ? text.play : text.pause}
     </button>
   {/if}

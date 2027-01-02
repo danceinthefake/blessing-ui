@@ -83,7 +83,6 @@
   background: var(--bless-color-text);
   color: var(--bless-color-on-text);
   cursor: pointer;
-  transition: var(--bless-lean-transition);
 }
 /* a short slide brings the next arrow up to this corner, so the pause button stands beside it */
 .bless-carousel__arrow ~ .bless-carousel__pause {

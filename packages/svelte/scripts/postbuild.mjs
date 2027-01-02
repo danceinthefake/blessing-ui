@@ -39,6 +39,7 @@ for (const shared of [
   "choice.css",
   "converter.css",
   "check-target.css",
+  "reveal.css",
   "reference.css",
   "code-copy.css",
   "dialog.css",

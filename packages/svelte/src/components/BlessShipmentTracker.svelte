@@ -37,6 +37,7 @@
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/sr.css";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessShipmentTracker.css";
 
   let {
@@ -129,7 +130,7 @@
   {/if}
   {#if events.length > 1}
     <details class="bless-ship__history">
-      <summary>{text.history} ({events.length})</summary>
+      <summary class="bless-disclosure">{text.history} ({events.length})</summary>
       <ol>
         {#each events as e, i (i)}
           <li>
@@ -146,7 +147,7 @@
     <p class="bless-ship__tracking">
       {text.tracking}{#if carrier}{" "}({carrier}){/if}:
       {#if trackingUrl}
-        <a href={trackingUrl}>{tracking}</a>
+        <a class="bless-hit" href={trackingUrl}>{tracking}</a>
       {:else}
         <code>{tracking}</code>
       {/if}

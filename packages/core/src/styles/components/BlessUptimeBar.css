@@ -46,7 +46,7 @@
   white-space: nowrap;
   pointer-events: none;
 }
-.bless-uptime__tip:dir(rtl) {
+[dir="rtl"] .bless-uptime__tip {
   translate: calc(var(--p) * 100%);
 }
 .bless-uptime__seg {

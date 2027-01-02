@@ -324,3 +324,40 @@ This review used automation and screenshot inspection. We did not run sessions w
 ### What remains to check?
 
 These 15 entries bring the total to 122 of 157. The other 35 span two groups in the [inventory](#which-targets-needed-another-check-after-m61). They are “Reveal or dismiss information” (15) and “Edit or invoke a command” (20).
+
+### M75 · Can I open it and close it again?
+
+Open the read more example on a narrow screen. Read to the end, then press Show less. The button was 24 CSS px tall, and a long fold can leave it above the screen. Every component in this group shows or hides information. The reader needs to reach the control and to keep their place.
+
+**Manuscript leads** for Bubble, EmailView, FaqSearch, Fieldset, ReadMore and Reasoning. The reader asks for more text and must not lose the line. Bubble and ReadMore keep the toggle on screen after a fold. Reasoning stays open when focus is in its text. A disabled Fieldset no longer fades its toggle, which stays active. Threshold gives each toggle a full target. FaqSearch already passed, so it did not change.
+
+**Exchange leads** for ReviewSummary, RunTrace, ShipmentTracker, ToolCall and WebhookLog. The reader opens a record and needs an answer. The RunTrace summary now has a chevron, so the reader can see that it opens. RunTrace and ToolCall wrap long names instead of cutting them. WebhookLog keeps focus on the row after the retry button goes away. Manuscript keeps the status word beside each dot and icon.
+
+**Threshold leads** for Marquee, PriceTicker, NovelBox and Splash. Moving or covering content needs a way to stop it and a way out. The Pause button and the links in the line now have full targets. A link with keyboard focus comes fully into view. With reduced motion, all items wrap, and none are cut off. Splash is now a native modal dialog, so focus does not move to the page behind it. Escape closes it and returns focus. Only Splash uses Escape, because the other panels are part of the page.
+
+A new [reveal sheet](../packages/core/src/styles/reveal.css) holds the shared target, chevron and focus rules.
+
+### What changed in M75?
+
+The review measured each control in the open and closed states of the demos. It used English and Bahasa Indonesia and all four Expressions. Each sample also hit the center and four edges of the control.
+
+| Viewport and input | Samples | Below the project minimum before | After |
+| --- | ---: | ---: | ---: |
+| 320 px, touch | 784 | 440 | 0 |
+| 1366 px, mouse | 784 | 336 | 0 |
+
+The Splash Skip button grew from 40 to at least 44 px tall. The Read more button grew from 24 px, the Reasoning summary from 21 px and the Novel box arrow from 28 px. The Fieldset toggle grew from 16 px, and the arrow of EmailView from 14 px wide. The WebhookLog preview no longer scrolls sideways at 320 px.
+
+The [browser checks](../e2e/components.mjs) operate 14 components in both languages, at 320 px with touch and 1366 px with a mouse. FaqSearch has a search and open check in the same run. Chromium and Firefox passed the M75 checks. Chromium also passed the full [documentation check](../e2e/docs.mjs).
+
+Across six palettes, three moods and four Expressions, sampled text measured at least 4.51∶1 against its surface. Sampled control edges measured at least 3.78∶1, focus outlines at least 3.47∶1 and data marks at least 3.34∶1. Before the change, the error word of an open RunTrace row measured 3.86∶1. The done icon of ToolCall and the delivered dot of WebhookLog measured 1.18∶1. A time bar of RunTrace measured 2.31∶1 in one palette. In forced colors, the review bars, time bars and status dots now stay visible.
+
+The packed consumer changed from 410,547 to 410,975 gzip bytes of JavaScript and from 89,998 to 89,588 of CSS. That leaves 412 bytes under the CSS limit. The single Button sizes stayed at 1,672 bytes of JavaScript and 4,451 of CSS. To make room, components dropped transitions that no rule could start. The meters and charts now select `[dir="rtl"]` instead of `:dir(rtl)`. The consumer build turned that selector into a long list of languages, which also missed right-to-left pages.
+
+The UX 0.4.0 layout scan found one new rule on the 15 routes, a proximity note on the Bubble demo. A wider demo gap removed it. The other rules were present before, and the overlap counts did not change. The state scan still reports movement during page load. It reports one new hover movement on the Novel box page. The moved part is the Back to example link of the documentation site.
+
+This review used automation and screenshot inspection. We did not run sessions with participants, physical touch devices or screen readers. The Bubble Show more button shows even when the text fits. A link in the hidden part of ReadMore text can still take focus. An `[dir="rtl"]` selector does not follow `dir="auto"` or a left-to-right part inside a right-to-left page.
+
+### What remains to check?
+
+These 15 entries bring the total to 137 of 157. The other 20 are in the [inventory](#which-targets-needed-another-check-after-m61) group “Edit or invoke a command”.

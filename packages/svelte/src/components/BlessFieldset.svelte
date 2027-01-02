@@ -17,6 +17,7 @@
 <script lang="ts">
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessFieldset.css";
 
   let {
@@ -54,7 +55,7 @@
     {#if toggleable}
       <button
         type="button"
-        class="bless-fieldset__toggle"
+        class="bless-hit bless-fieldset__toggle"
         aria-expanded={!collapsed}
         aria-controls={id}
         onclick={toggle}

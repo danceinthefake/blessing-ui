@@ -19,7 +19,7 @@ Shows the reasoning of a model above its reply. While the model thinks, the pane
 
 - Give the text so far in `text`, or put your own content in the children snippet. The text keeps its line breaks.
 - Set `streaming` while the model thinks. A soft light runs over the head, and the body has `aria-busy`. If the reader asks for less motion, the light does not run.
-- If the reader does not touch the panel, it opens when the model starts and closes at the end. A reader who opens or closes the panel keeps that choice.
+- If the reader does not touch the panel, it opens when the model starts and closes at the end. A reader who opens or closes the panel keeps that choice. If focus is in the text when the model stops, the panel stays open.
 - The time is the time that `streaming` was on. For a reply from the history, give the time in seconds with `duration`. With no time, the head says "Reasoning".
 - `bind:open` reads or sets the state of the panel.
 - The panel is a native `details` element, so the keyboard and screen readers know it. Change the words with `labels` or a [label pack](../guide/translating): `thinking`, `thought` (a function of the seconds), and `done`.

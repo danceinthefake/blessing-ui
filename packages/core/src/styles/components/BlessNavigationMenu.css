@@ -27,9 +27,6 @@
   justify-content: center;
   min-block-size: var(--bless-target-min);
   min-inline-size: var(--bless-target-min);
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
 }
 .bless-navmenu__trigger:hover {
   background: var(--bless-color-hover);

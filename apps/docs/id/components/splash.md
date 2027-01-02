@@ -17,7 +17,7 @@ Perkenalkan aplikasi saat mulai dimuat.
 
 ## Penggunaan {#usage}
 
-Gunakan `once` agar pembuka tidak terus berulang. Tangani `onfinish` untuk mengarahkan perhatian ke isi aplikasi.
+Gunakan `once` agar pembuka tidak terus berulang. Tangani `onfinish` untuk mengarahkan perhatian ke isi aplikasi. Selama pembuka tampil, fokus tetap di dalamnya. Tombol Esc menutupnya.
 
 ```ts
 import { BlessSplash } from "blessing-ui";

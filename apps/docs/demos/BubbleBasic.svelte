@@ -2,7 +2,7 @@
   import { BlessBubble } from "blessing-ui";
 </script>
 
-<div class="col" style="max-width: 480px">
+<div class="col" style="max-width: 480px; gap: var(--bless-space-6)">
   <BlessBubble>surface (default)</BlessBubble>
   <BlessBubble variant="outline">outline</BlessBubble>
   <BlessBubble variant="plain">plain — no box</BlessBubble>

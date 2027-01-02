@@ -104,7 +104,6 @@
   font-size: var(--bless-text-sm);
   text-align: start;
   cursor: pointer;
-  transition: var(--bless-lean-transition);
 }
 .bless-audio__track:hover {
   background: var(--bless-color-hover);

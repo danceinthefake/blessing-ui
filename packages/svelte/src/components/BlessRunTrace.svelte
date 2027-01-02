@@ -33,6 +33,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { useLabelPack } from "../runes/useLabels.svelte";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessRunTrace.css";
 
   const MARK: Record<BlessTraceStatus, string> = { ok: "✓", error: "✕", running: "◐" };
@@ -96,7 +97,7 @@
     {#each rows as r (r.id)}
       <li class={`is-${r.status}`}>
         <details class="bless-trace__step" style={`--_depth: ${r.depth}`}>
-          <summary class="bless-trace__sum">
+          <summary class="bless-disclosure bless-trace__sum">
             <div class="bless-trace__row">
               <span class="bless-trace__name">
                 <span class="bless-trace__mark" aria-hidden="true">{MARK[r.status]}</span>

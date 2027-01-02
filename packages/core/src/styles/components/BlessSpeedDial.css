@@ -36,9 +36,7 @@
   cursor: pointer;
   box-shadow: var(--bless-shadow-plate);
   transform: skewX(var(--bless-skew));
-  transition:
-    opacity var(--bless-duration-slow),
-    var(--bless-lean-transition);
+  transition: var(--bless-lean-transition);
 }
 .bless-speed-dial__fab--accent {
   background: var(--bless-color-accent);

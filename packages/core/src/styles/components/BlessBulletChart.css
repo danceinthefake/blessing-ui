@@ -49,6 +49,6 @@
   --_gy: 1;
   animation: bless-grow var(--bless-duration-draw) var(--bless-ease-soft) backwards;
 }
-.bless-bullet__bar:dir(rtl) {
+[dir="rtl"] .bless-bullet__bar {
   transform-origin: 100% 50%;
 }

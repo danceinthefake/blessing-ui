@@ -42,6 +42,7 @@
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessAttachment from "./BlessAttachment.svelte";
   import BlessAvatar from "./BlessAvatar.svelte";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessEmailView.css";
 
   let {
@@ -115,7 +116,7 @@
         {recipients}
         <button
           type="button"
-          class="bless-email__more"
+          class="bless-hit bless-email__more"
           aria-expanded={open}
           aria-label={text.details}
           title={text.details}

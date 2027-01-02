@@ -33,6 +33,7 @@
   import { reducedMotion } from "../runes/useMedia.svelte";
   import { useLabelPack } from "../runes/useLabels.svelte";
   import BlessIcon from "./BlessIcon.svelte";
+  import "@blessing-ui/core/styles/reveal.css";
   import "@blessing-ui/core/styles/components/BlessNovelBox.css";
   import "@blessing-ui/core/styles/sr.css";
 
@@ -211,7 +212,7 @@
   {#if interactive && showMore}
     <button
       type="button"
-      class="bless-novel__more bless-novel__more--btn"
+      class="bless-hit bless-novel__more bless-novel__more--btn"
       aria-label={done ? words.next : words.skip}
       onclick={onMore}
     >

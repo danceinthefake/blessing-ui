@@ -15,9 +15,6 @@
   background: var(--bless-color-surface);
   line-height: 0;
   cursor: pointer;
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
 }
 .bless-gallery__thumb:hover {
   transform: translateY(var(--bless-hover-lift));
