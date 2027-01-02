@@ -18,7 +18,7 @@
   border: var(--bless-border-width) solid var(--bless-color-border);
   color: var(--bless-color-text);
   font: inherit;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
 }
 .bless-formula__input:focus-visible {
   outline: 2px solid var(--bless-color-accent);

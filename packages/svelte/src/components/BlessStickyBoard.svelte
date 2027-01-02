@@ -66,6 +66,7 @@
   const H = 140;
 
   let board = $state<HTMLElement | undefined>();
+  let adder = $state<HTMLElement | undefined>();
   let seq = 0;
   let drag: { id: string; dx: number; dy: number } | undefined;
 
@@ -100,7 +101,13 @@
   }
 
   function remove(id: string) {
+    const i = value.findIndex((n) => n.id === id);
     updateNotes(value.filter((n) => n.id !== id));
+    // keep the place: the next note takes the focus, or the add button after the last note
+    tick().then(() => {
+      const handles = board?.querySelectorAll<HTMLElement>(".bless-sticky__handle") ?? [];
+      (handles[Math.min(i, handles.length - 1)] ?? adder)?.focus();
+    });
   }
 
   function cycle(n: BlessStickyNote) {
@@ -118,14 +125,19 @@
     const d = dirs[e.key];
     if (!d) return;
     e.preventDefault();
-    patch(n.id, clamp(n.x + d[0], n.y + d[1]));
+    // move from where the note shows, which a narrow board can put left of its saved place
+    const at = clamp(n.x, n.y);
+    patch(n.id, clamp(at.x + d[0], at.y + d[1]));
   }
 
   function down(e: PointerEvent, n: BlessStickyNote) {
     if (!board) return;
     const r = board.getBoundingClientRect();
-    drag = { id: n.id, dx: e.clientX - r.left - n.x, dy: e.clientY - r.top - n.y };
-    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    const at = clamp(n.x, n.y);
+    drag = { id: n.id, dx: e.clientX - r.left - at.x, dy: e.clientY - r.top - at.y };
+    const handle = e.currentTarget as HTMLElement;
+    handle.focus(); // brings the note to the front
+    handle.setPointerCapture?.(e.pointerId);
   }
 
   function move(e: PointerEvent) {
@@ -141,7 +153,9 @@
 </script>
 
 <div class={["bless-sticky", className].filter(Boolean).join(" ")} {...rest} {...expressionFrame()}>
-  <button type="button" class="bless-sticky__add" onclick={add}>+ {text.add}</button>
+  <button bind:this={adder} type="button" class="bless-sticky__add" onclick={add}>
+    + {text.add}
+  </button>
   <div
     bind:this={board}
     class="bless-sticky__board"
@@ -153,7 +167,7 @@
       <article
         class={`bless-sticky__note is-${n.color ?? "yellow"}`}
         data-note={n.id}
-        style={`inset-inline-start:${n.x}px;inset-block-start:${n.y}px`}
+        style={`inset-inline-start:max(0px,min(${n.x}px,100% - ${W}px));inset-block-start:${n.y}px`}
         aria-label={text.note(i + 1)}
       >
         <div class="bless-sticky__bar">

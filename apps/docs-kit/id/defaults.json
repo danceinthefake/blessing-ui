@@ -99,9 +99,6 @@
       "Lainnya"
     ]
   },
-  "BlessResizable": {
-    "label": "Ubah ukuran"
-  },
   "BlessReturnRequest": {
     "reasons": [
       "Rusak atau pecah",
@@ -120,9 +117,6 @@
   "BlessSignaturePad": {
     "label": "Tanda tangan",
     "hint": "Bubuhkan tanda tangan di atas"
-  },
-  "BlessSliderCaptcha": {
-    "label": "Geser potongan ke celahnya"
   },
   "BlessSpeedDial": {
     "label": "Tindakan"

@@ -172,6 +172,8 @@
   "hide the sources until the person votes, so the names do not sway the vote": "Sembunyikan sumber hingga pengguna memilih agar nama sumber tidak memengaruhi pilihan",
   "how a bare img / video child fills the box (an iframe always fills it)": "Cara anak langsung img atau video mengisi kotak. iframe selalu memenuhi kotak",
   "how close counts, as a fraction of the track (0.03 = 3%)": "Toleransi jarak sebagai pecahan panjang lintasan (0,03 = 3%)",
+  "the instruction on the track; without it, the words come from `labels.slide`": "Petunjuk pada lintasan. Tanpa nilai ini, teksnya berasal dari `labels.slide`",
+  "the name of the divider; without it, the name comes from the label pack": "Nama pemisah. Tanpa nilai ini, namanya berasal dari paket label",
   "how long a touch has to stay down to open it, in ms": "Durasi sentuhan untuk membuka dalam milidetik",
   "how many are made": "Jumlah yang dihasilkan",
   "how many avatars show; the rest become one \"+N\" plate": "Jumlah avatar yang terlihat. Sisanya digabung dalam satu penanda “+N”",

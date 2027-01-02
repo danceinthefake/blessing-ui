@@ -228,7 +228,8 @@
       <BlessIcon name="chevron-right" size="md" />
     </button>
   {/if}
-  {#if dots && pages > 1}
+  <!-- before the slides are counted, the first dot holds the place of the row -->
+  {#if dots && (pages > 1 || !count)}
     <div class="bless-carousel__dots" role="group" aria-label={text.dots}>
       {#each Array.from({ length: pages }, (_, i) => i + 1) as p (p)}
         <button

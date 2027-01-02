@@ -19003,8 +19003,7 @@
     "name": "label",
     "type": "string",
     "required": false,
-    "description": "",
-    "default": "\"Resize\""
+    "description": "the name of the divider; without it, the name comes from the label pack"
    },
    {
     "name": "value",
@@ -21448,8 +21447,7 @@
     "name": "label",
     "type": "string",
     "required": false,
-    "description": "",
-    "default": "\"Slide the piece into the gap\""
+    "description": "the instruction on the track; without it, the words come from `labels.slide`"
    },
    {
     "name": "labels",

@@ -1,6 +1,7 @@
 <script module lang="ts">
   import type { BlessExpressionOptions } from "../runes/useExpression.svelte";
   export interface BlessSliderCaptchaLabels {
+    slide: string;
     verified: string;
     failed: string;
   }
@@ -10,6 +11,7 @@
     src?: string;
     /** how close counts, as a fraction of the track (0.03 = 3%) */
     tolerance?: number;
+    /** the instruction on the track; without it, the words come from `labels.slide` */
     label?: string;
     labels?: Partial<BlessSliderCaptchaLabels>;
     /** true once solved; the widget then stays locked until `reset()` */
@@ -33,7 +35,7 @@
     expressionMotion,
     src,
     tolerance = 0.03,
-    label = "Slide the piece into the gap",
+    label,
     labels,
     verified = $bindable(false),
     class: className = "",
@@ -46,6 +48,7 @@
 
   const pack = useLabelPack("BlessSliderCaptcha");
   const text = $derived<BlessSliderCaptchaLabels>({
+    slide: "Slide the piece into the gap",
     verified: "Verified",
     failed: "Not quite, try again",
     ...(pack() as Partial<BlessSliderCaptchaLabels>),
@@ -108,7 +111,6 @@
       onfail?.();
       f = 0;
       shuffle();
-      setTimeout(() => (failed = false), 400);
     }
   }
 
@@ -120,8 +122,16 @@
     shuffle();
   }
 
+  // the miss stays on the handle and the edge until the next try
+  function retry() {
+    if (!failed) return;
+    failed = false;
+    live = "";
+  }
+
   function down(e: PointerEvent) {
     if (verified || e.button) return;
+    retry();
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     from = { x: e.clientX, f };
     dragging = true;
@@ -145,10 +155,17 @@
   function onKey(e: KeyboardEvent) {
     if (verified) return;
     const step = e.shiftKey ? 0.1 : 0.01;
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    const to: Record<string, number> = {
+      ArrowLeft: f - step,
+      ArrowRight: f + step,
+      Home: 0,
+      End: 1,
+    };
+    if (e.key in to) {
       e.preventDefault();
+      retry();
       if (!f) started = performance.now();
-      f = Math.min(1, Math.max(0, f + (e.key === "ArrowRight" ? step : -step)));
+      f = Math.min(1, Math.max(0, to[e.key]!));
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       check();
@@ -193,7 +210,9 @@
     ></span>
   </div>
   <div bind:this={track} class="bless-captcha__track">
-    <span id="{id}-l" class="bless-captcha__label">{verified ? text.verified : label}</span>
+    <span id="{id}-l" class="bless-captcha__label">
+      {verified ? text.verified : (label ?? text.slide)}
+    </span>
     <button
       bind:this={handleEl}
       type="button"
@@ -214,7 +233,7 @@
       onpointercancel={up}
       onkeydown={onKey}
     >
-      <span aria-hidden="true">{verified ? "✓" : "→"}</span>
+      <span aria-hidden="true">{verified ? "✓" : failed ? "✕" : "→"}</span>
     </button>
   </div>
   <span class="bless-captcha__live bless-sr" aria-live="polite">{live}</span>

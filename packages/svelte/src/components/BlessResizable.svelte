@@ -8,6 +8,7 @@
     min?: number;
     max?: number;
     step?: number;
+    /** the name of the divider; without it, the name comes from the label pack */
     label?: string;
     /** first pane size in % */
     value?: number;
@@ -24,6 +25,7 @@
   import { useExpressionFrame } from "../runes/useExpression.svelte";
   import "@blessing-ui/core/styles/component-expressions.css";
   import { logicalKey } from "@blessing-ui/core/utils/rtl";
+  import { useLabelPack } from "../runes/useLabels.svelte";
   import "@blessing-ui/core/styles/components/BlessResizable.css";
 
   let {
@@ -33,7 +35,7 @@
     min = 10,
     max = 90,
     step = 2,
-    label = "Resize",
+    label,
     value = $bindable(50),
     onchange,
     class: className = "",
@@ -44,6 +46,9 @@
   }: BlessResizableProps = $props();
 
   const expressionFrame = useExpressionFrame("layout", () => ({ expression, expressionMotion }));
+
+  const pack = useLabelPack("BlessResizable");
+  const name = $derived(label ?? (pack() as { resize?: string }).resize ?? "Resize");
 
   let root = $state<HTMLElement | undefined>();
   let dragging = $state(false);
@@ -117,7 +122,7 @@
     aria-valuenow={Math.round(value)}
     aria-valuemin={min}
     aria-valuemax={max}
-    aria-label={label}
+    aria-label={name}
     tabindex="0"
     onpointerdown={handleDown}
     onpointermove={handleMove}

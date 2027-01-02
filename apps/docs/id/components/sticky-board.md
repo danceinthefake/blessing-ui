@@ -17,7 +17,7 @@ Kelompokkan catatan pada papan.
 
 ## Penggunaan {#usage}
 
-Geser catatan hingga berdekatan. Simpan posisi dari `onchange` agar susunan bisa dibuka kembali.
+Geser catatan hingga berdekatan, atau gunakan tombol panah pada pegangannya. Simpan posisi dari `onchange` agar susunan bisa dibuka kembali.
 
 ```ts
 import { BlessStickyBoard } from "blessing-ui";

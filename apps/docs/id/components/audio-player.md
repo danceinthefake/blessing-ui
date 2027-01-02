@@ -17,7 +17,7 @@ Dengarkan rekaman lalu jeda pemutaran.
 
 ## Penggunaan {#usage}
 
-Susun daftar `tracks`. Periksa `time` saat dijeda dan bedakan `onpause` dari `onended` saat rekaman selesai.
+Susun daftar `tracks`. Gunakan tombol panah, Home, atau End untuk menggeser posisi. Periksa `time` saat dijeda dan bedakan `onpause` dari `onended` saat rekaman selesai.
 
 ```ts
 import { BlessAudioPlayer } from "blessing-ui";

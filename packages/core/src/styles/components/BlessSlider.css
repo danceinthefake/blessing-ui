@@ -7,7 +7,6 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: var(--bless-space-2);
 }
 .bless-slider__label {
   font-size: var(--bless-text-sm);
@@ -24,10 +23,11 @@
 .bless-slider__input {
   display: block;
   width: 100%;
-  height: 20px;
+  height: var(--bless-target-min);
   margin: 0;
   background: transparent;
   appearance: none;
+  forced-color-adjust: none;
   cursor: pointer;
 }
 .bless-slider__input::-webkit-slider-runnable-track {
@@ -35,13 +35,13 @@
   background: linear-gradient(
     to right,
     var(--bless-color-accent) var(--_p),
-    var(--bless-color-surface) var(--_p)
+    var(--bless-color-field-edge) var(--_p)
   );
   transform: skewX(var(--bless-skew));
 }
 .bless-slider__input::-moz-range-track {
   height: 6px;
-  background: var(--bless-color-surface);
+  background: var(--bless-color-field-edge);
   transform: skewX(var(--bless-skew));
 }
 .bless-slider__input::-moz-range-progress {

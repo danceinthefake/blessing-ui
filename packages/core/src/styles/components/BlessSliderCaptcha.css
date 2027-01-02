@@ -22,7 +22,8 @@
 .bless-captcha__gap {
   position: absolute;
   background: color-mix(in srgb, var(--bless-color-text) 55%, transparent);
-  box-shadow: inset 0 0 0 2px var(--bless-color-bg);
+  outline: 2px solid var(--bless-color-bg);
+  outline-offset: -2px;
 }
 .bless-captcha__piece {
   position: absolute;
@@ -47,10 +48,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
+  height: 44px;
   margin-top: var(--bless-space-2);
   background: var(--bless-color-surface);
-  border: var(--bless-border-width) solid var(--bless-color-border);
+  border: var(--bless-border-width) solid var(--bless-color-field-edge);
   color: var(--bless-color-text-muted);
 }
 .bless-captcha__handle {
@@ -58,7 +59,7 @@
   top: -1px;
   bottom: -1px;
   width: 44px;
-  border: 0;
+  border: 1px solid transparent;
   background: var(--bless-color-text);
   color: var(--bless-color-on-text);
   font: inherit;

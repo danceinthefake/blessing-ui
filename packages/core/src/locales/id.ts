@@ -1670,7 +1670,11 @@ export const labelsId: BlessLabelsFull = {
     total: (t) => `Tidur ${t}`,
     hours: (h, m) => (h ? `${h} j ${m} mnt` : `${m} mnt`),
   },
-  BlessSliderCaptcha: { verified: "Terverifikasi", failed: "Belum pas, coba lagi" },
+  BlessSliderCaptcha: {
+    slide: "Geser potongan ke celahnya",
+    verified: "Terverifikasi",
+    failed: "Belum pas, coba lagi",
+  },
   BlessSlopeChart: { start: "Sebelum", end: "Sesudah", item: "Item", change: "Perubahan" },
   BlessSlotPicker: {
     morning: "Pagi",
@@ -2011,7 +2015,7 @@ export const labelsId: BlessLabelsFull = {
   BlessAlert: { close: "Tutup" },
   BlessAlertDialog: { confirm: "Konfirmasi", cancel: "Batal" },
   BlessAttachment: { remove: "Hapus", error: "Gagal mengunggah" },
-  BlessAudioPlayer: { play: "Putar", seek: "Geser posisi" },
+  BlessAudioPlayer: { play: "Putar", seek: "Geser posisi", time: (n, t) => `${n} dari ${t}` },
   BlessBanner: { close: "Tutup" },
   BlessBottomTabs: { badge: "baru" },
   BlessBubble: { more: "Tampilkan lebih banyak", less: "Tampilkan lebih sedikit" },
@@ -2049,6 +2053,7 @@ export const labelsId: BlessLabelsFull = {
   BlessNovelBox: { next: "Baris berikutnya", skip: "Tampilkan baris penuh" },
   BlessPagination: { prev: "Sebelumnya", next: "Berikutnya", page: (n) => `Halaman ${n}` },
   BlessPaletteToggle: { palette: "Palet warna" },
+  BlessResizable: { resize: "Ubah ukuran" },
   BlessPasswordMeter: {
     length: "Minimal 8 karakter",
     mixedCase: "Huruf besar dan kecil",

@@ -2303,7 +2303,7 @@ export type BlessLabelsFull = {
     >
   >;
   BlessSliderCaptcha: Required<
-    NonNullable<Partial<{ verified: string; failed: string }> | undefined>
+    NonNullable<Partial<{ slide: string; verified: string; failed: string }> | undefined>
   >;
   BlessSlopeChart: Required<
     NonNullable<Partial<{ start: string; end: string; item: string; change: string }> | undefined>
@@ -2777,7 +2777,12 @@ export type BlessLabelsFull = {
   BlessAlert: Required<NonNullable<Partial<{ close: string }> | undefined>>;
   BlessAlertDialog: Required<NonNullable<Partial<{ confirm: string; cancel: string }> | undefined>>;
   BlessAttachment: Required<NonNullable<Partial<{ remove: string; error: string }> | undefined>>;
-  BlessAudioPlayer: Required<NonNullable<Partial<{ play: string; seek: string }> | undefined>>;
+  BlessAudioPlayer: Required<
+    NonNullable<
+      | Partial<{ play: string; seek: string; time: (now: string, total: string) => string }>
+      | undefined
+    >
+  >;
   BlessBanner: Required<NonNullable<Partial<{ close: string }> | undefined>>;
   BlessBottomTabs: Required<NonNullable<Partial<{ badge: string }> | undefined>>;
   BlessBubble: Required<NonNullable<Partial<{ more: string; less: string }> | undefined>>;
@@ -2820,6 +2825,7 @@ export type BlessLabelsFull = {
     NonNullable<Partial<{ prev: string; next: string; page: (page: number) => string }> | undefined>
   >;
   BlessPaletteToggle: Required<NonNullable<Partial<{ palette: string }> | undefined>>;
+  BlessResizable: { resize: string };
   BlessPasswordMeter: {
     length: string;
     mixedCase: string;

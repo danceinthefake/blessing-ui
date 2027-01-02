@@ -8,6 +8,7 @@
 - Docs readers can adjust an Excerpt example, copy it, open it again, and download it as a Svelte reading list.
 - The docs tell a reader when the browser blocks a copy, and let the reader try again or select the text.
 - The label packs have new entries for copy failures, file read failures, password strength, omitted JSON entries, and revision summaries.
+- The label packs have new entries for the audio position, the divider name, and the puzzle instruction.
 
 ### Fixed
 
@@ -28,6 +29,12 @@
 - The titles of `BlessInvoice` and `BlessPayslip` no longer overlap the next line.
 - Block pages reserve the preview height, so the page does not move when a preview loads.
 - The Billing block shows one filled button when an invoice is overdue.
+- Seek bars, carousel dots, dividers, grips, and note tools now meet the touch and pointer target sizes.
+- `BlessSlider` and `BlessMiniPlayer` keep their tracks visible in forced colors.
+- A narrow `BlessMiniPlayer` moves its controls to a second row, so the track title keeps its room.
+- `BlessResizable` and `BlessSliderCaptcha` take their default names from the label pack, so they follow the language.
+- `BlessSliderCaptcha` accepts Home and End, and a missed try stays marked until the next one.
+- `BlessStickyBoard` keeps notes inside a narrow board, raises the focused note, and keeps focus after a removal.
 - The form examples name their actions "Create account" and "Save profile".
 
 ### Changed

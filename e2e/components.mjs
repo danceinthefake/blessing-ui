@@ -48,6 +48,7 @@ export async function checkComponents(browser, base) {
     } finally {
       await page.close();
     }
+    await checkTravel(browser, url, id);
   }
   const page = await browser.newPage();
   try {
@@ -876,6 +877,185 @@ async function checkConfirming(page, url) {
   assert.ok(await request.evaluate((el) => el.scrollWidth <= el.clientWidth));
 }
 
+// Seek, drag and resize keep full targets, reach both ends without a drag and keep their place.
+export async function checkTravel(browser, url, id) {
+  for (const [width, hasTouch] of [
+    [320, true],
+    [1366, false],
+  ]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 720 },
+      hasTouch,
+      reducedMotion: "reduce",
+    });
+    try {
+      await checkSeeking(page, url, id, hasTouch ? 44 : 32);
+      await checkDragging(page, url, id, hasTouch ? 44 : 32);
+    } finally {
+      await page.close();
+    }
+  }
+}
+
+async function checkSeeking(page, url, id, min) {
+  const full = async (...controls) => {
+    for (const control of controls) await checkTarget(control, min);
+  };
+  const ends = async (range, max) => {
+    await range.press("End");
+    await expect(range).toHaveValue(max);
+    await range.press("Home");
+    await expect(range).toHaveValue("0");
+    await expect(range).toBeFocused();
+  };
+
+  const audio = await openReference(page, url, "audio-player");
+  const seek = audio.locator(".bless-audio__seek");
+  await expect(seek).toBeEnabled();
+  await full(audio.locator(".bless-audio__toggle"), seek, audio.locator(".bless-audio__track").last());
+  await ends(seek, await seek.getAttribute("max"));
+  await expect(seek).toHaveAttribute("aria-valuetext", id ? "0:00 dari 0:02" : "0:00 of 0:02");
+
+  const mini = await openReference(page, url, "mini-player");
+  const bar = mini.locator(".bless-mini__seek");
+  const buttons = mini.locator(".bless-mini__controls button");
+  await full(bar, mini.locator(".bless-mini__track"), buttons.first(), buttons.nth(1), buttons.last());
+  await ends(bar, "2640");
+  await expect(bar).toHaveAttribute("aria-valuetext", id ? "0:00 dari 44:00" : "0:00 of 44:00");
+  // the controls wrap on a narrow screen, so the title keeps its room
+  assert.ok((await mini.locator(".bless-mini__title").boundingBox()).width > 150);
+  await buttons.nth(1).press("Enter");
+  await expect(buttons.nth(1)).toHaveAttribute("aria-label", id ? "Jeda" : "Pause");
+
+  const sliders = await openReference(page, url, "slider");
+  const volume = sliders.locator("input").first();
+  await full(volume, sliders.locator("input").nth(1));
+  await ends(volume, "100");
+  await expect(volume).toHaveAttribute("aria-valuetext", "0%");
+
+  const lyrics = await openReference(page, url, "lyrics");
+  const lines = lyrics.locator(".bless-lyrics__line");
+  await full(lines.first(), lines.last());
+  for (const [line, at] of [
+    [lines.last(), 43],
+    [lines.first(), 0],
+  ]) {
+    await line.press("Enter");
+    await expect(line).toHaveAttribute("aria-current", "true");
+    await expect(line).toBeFocused();
+    await expect(lyrics.locator("p")).toContainText(id ? `Posisi ${at} detik` : `: ${at} s`);
+  }
+
+  const transcript = await openReference(page, url, "transcript");
+  const times = transcript.locator(".bless-transcript__time");
+  await full(times.first(), times.last());
+  for (const time of [times.last(), times.first()]) {
+    await time.press("Enter");
+    await expect(time).toBeFocused();
+    await expect(time.locator("xpath=ancestor::li")).toHaveAttribute("aria-current", "time");
+  }
+
+  const carousel = await openReference(page, url, "carousel");
+  const pause = carousel.locator(".bless-carousel__pause");
+  const dots = carousel.locator(".bless-carousel__dot");
+  await pause.press("Enter");
+  await full(pause, dots.first(), dots.last(), carousel.locator(".bless-carousel__arrow--next"));
+  const mark = (dot) => dot.evaluate((el) => getComputedStyle(el, "::before").borderTopWidth);
+  for (const dot of [dots.last(), dots.first()]) {
+    await dot.press("Enter");
+    await expect(dot).toHaveAttribute("aria-current", "true");
+    await expect(dot).toBeFocused();
+  }
+  assert.notEqual(await mark(dots.first()), await mark(dots.last()), "current without color");
+  const peek = page.locator(".demo__preview").nth(1);
+  const next = peek.locator(".bless-carousel__arrow--next");
+  await full(next, peek.locator(".bless-carousel__arrow--prev"));
+  for (let i = 0; i < 6; i++) await next.press("Enter");
+  await expect(next).toHaveAttribute("aria-disabled", "true");
+  await expect(next).toBeFocused();
+}
+
+async function checkDragging(page, url, id, min) {
+  const full = async (...controls) => {
+    for (const control of controls) await checkTarget(control, min);
+  };
+
+  const board = await openReference(page, url, "kanban");
+  const grips = board.locator(".bless-kanban__grip");
+  await full(grips.first(), grips.last());
+  const grip = board.locator('[data-grip="0:0"]');
+  await grip.press("Space");
+  await grip.press("ArrowRight");
+  const moved = board.locator('[data-grip="1:0"]');
+  await expect(moved).toBeFocused();
+  await expect(moved).toHaveAttribute("aria-pressed", "true");
+  await expect(board.locator(".bless-kanban__card--held")).toHaveCSS("border-top-style", "dashed");
+  await moved.press("Escape");
+  await expect(grip).toBeFocused();
+
+  const split = await openReference(page, url, "resizable");
+  const dividers = split.locator('[role="separator"]');
+  await expect(dividers.first()).toHaveAttribute("aria-label", id ? "Ubah ukuran" : "Resize");
+  for (const [key, value] of [
+    ["End", "80"],
+    ["Home", "20"],
+    ["Enter", "50"],
+  ]) {
+    await dividers.first().press(key);
+    await expect(dividers.first()).toHaveAttribute("aria-valuenow", value);
+    await expect(dividers.first()).toBeFocused();
+    await checkReach(dividers.first(), min);
+  }
+  await checkReach(dividers.last(), min);
+
+  const captcha = await openReference(page, url, "slider-captcha");
+  const handle = captcha.locator(".bless-captcha__handle");
+  await full(handle);
+  await expect(captcha.locator(".bless-captcha__label")).toHaveText(
+    id ? "Geser potongan ke celahnya" : "Slide the piece into the gap",
+  );
+  await handle.press("End");
+  await expect(handle).toHaveAttribute("aria-valuenow", "100");
+  await handle.press("Home");
+  await expect(handle).toHaveAttribute("aria-valuenow", "0");
+  // the gap is never at the left end, so this is a miss
+  await handle.press("Enter");
+  await expect(handle).toHaveText("✕");
+  await expect(captcha.locator(".bless-captcha__live")).toHaveText(
+    id ? "Belum pas, coba lagi" : "Not quite, try again",
+  );
+  await handle.press("ArrowRight");
+  await expect(handle).toHaveText("→");
+
+  const sticky = await openReference(page, url, "sticky-board");
+  const add = sticky.locator(".bless-sticky__add");
+  const notes = sticky.locator(".bless-sticky__note");
+  const handles = sticky.locator(".bless-sticky__handle");
+  const removes = sticky.locator(".bless-sticky__tool:last-child");
+  await full(add, handles.first(), handles.last(), removes.first(), removes.last());
+  assert.ok(
+    await sticky.locator(".bless-sticky__board").evaluate((el) =>
+      [...el.children].every((n) => n.offsetLeft >= 0 && n.offsetLeft + n.offsetWidth <= el.clientWidth),
+    ),
+    "every note stays on the board",
+  );
+  const left = () => notes.last().evaluate((el) => el.offsetLeft);
+  const before = await left();
+  await handles.last().press("ArrowLeft");
+  await expect.poll(left).toBe(before - 10);
+  // the note in use comes to the front, so a neighbor cannot keep its delete button covered
+  await handles.first().focus();
+  await checkReach(removes.first(), min);
+  await removes.last().press("Enter");
+  await expect(notes).toHaveCount(3);
+  await expect(handles.last()).toBeFocused();
+  for (let count = 2; count >= 0; count--) {
+    await removes.first().press("Enter");
+    await expect(notes).toHaveCount(count);
+    await expect(count ? handles.first() : add).toBeFocused();
+  }
+}
+
 async function openReference(page, url, slug) {
   await page.goto(url + slug);
   await ready(page);
@@ -899,14 +1079,28 @@ async function checkDestination(row) {
   assert.ok(hits.every(Boolean), row + " should lead to one destination at every edge");
 }
 
-async function checkTarget(control) {
+async function checkTarget(control, min = 44) {
   await expect(control).toBeVisible();
   const size = await control.boundingBox();
   // Firefox can report a 44px edge as 43.99997 at a fractional scroll position.
   assert.ok(
-    size && Math.min(size.width, size.height) + 0.001 >= 44,
-    control + " touch target",
+    size && Math.min(size.width, size.height) + 0.001 >= min,
+    control + ` ${min}px target`,
   );
+}
+
+// A divider draws its target with a pseudo-element, so ask what the pointer reaches.
+async function checkReach(control, min) {
+  const reached = await control.evaluate((el, half) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    const { left, right, top, bottom } = el.getBoundingClientRect();
+    const x = (left + right) / 2;
+    const y = (top + bottom) / 2;
+    return [[x - half, y], [x + half, y], [x, y - half], [x, y + half]].every(
+      ([a, b]) => el.contains(document.elementFromPoint(a, b)),
+    );
+  }, min / 2 - 1);
+  assert.ok(reached, control + ` ${min}px reach`);
 }
 
 async function checkTouchTargets(page, url) {

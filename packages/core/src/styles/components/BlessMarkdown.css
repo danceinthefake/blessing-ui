@@ -59,7 +59,7 @@
   color: var(--bless-color-text-muted);
 }
 .bless-markdown :is(code, pre) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--bless-font-mono, ui-monospace, monospace);
   font-size: 0.9em;
 }
 .bless-markdown :not(pre) > code {

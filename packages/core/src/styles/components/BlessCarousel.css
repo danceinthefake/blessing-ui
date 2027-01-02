@@ -1,6 +1,5 @@
 .bless-carousel {
   position: relative;
-  outline: 0;
 }
 .bless-carousel__track:focus-visible {
   outline: 2px solid var(--bless-color-accent);
@@ -29,7 +28,7 @@
   border-radius: var(--bless-radius);
   position: absolute;
   top: 50%;
-  width: 40px;
+  width: 44px;
   height: 48px;
   padding: 0;
   border: 0;
@@ -66,28 +65,21 @@
   opacity: 0.2;
   cursor: not-allowed;
 }
-.bless-carousel__arrow:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
-}
 .bless-carousel__pause {
   position: absolute;
   top: var(--bless-space-2);
   inset-inline-end: var(--bless-space-2);
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: var(--bless-target-min);
+  height: var(--bless-target-min);
   padding: 0;
   border: 0;
   border-radius: var(--bless-radius-pill);
   background: var(--bless-color-text);
   color: var(--bless-color-on-text);
-  font-size: var(--bless-text-xs);
   cursor: pointer;
-  transition:
-    opacity var(--bless-duration-slow) var(--bless-ease-in-out),
-    var(--bless-lean-transition);
+  transition: var(--bless-lean-transition);
 }
 .bless-carousel__pause:hover {
   background: var(--bless-color-surface-2);
@@ -97,31 +89,33 @@
   background: var(--bless-color-accent);
   color: var(--bless-color-on-accent);
 }
-.bless-carousel__pause:focus-visible {
-  outline: 2px solid var(--bless-color-accent);
-  outline-offset: 2px;
-}
 .bless-carousel__dots {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: var(--bless-space-2);
-  margin-top: var(--bless-space-3);
 }
 .bless-carousel__dot {
-  width: 18px;
-  height: 4px;
+  display: grid;
+  place-items: center;
+  width: var(--bless-target-min);
+  height: var(--bless-target-min);
   padding: 0;
   border: 0;
-  background: var(--bless-color-border);
+  background: none;
   cursor: pointer;
   transform: skewX(var(--bless-skew));
-  transition:
-    background var(--bless-duration-base),
-    var(--bless-lean-transition);
+  transition: var(--bless-lean-transition);
 }
-.bless-carousel__dot--active {
-  background: var(--bless-color-accent);
+.bless-carousel__dot::before {
+  content: "";
+  width: 18px;
+  border-top: 4px solid var(--bless-color-field-edge);
 }
+.bless-carousel__dot--active::before {
+  border-top: 8px solid var(--bless-color-accent);
+}
+.bless-carousel__arrow:focus-visible,
+.bless-carousel__pause:focus-visible,
 .bless-carousel__dot:focus-visible {
   outline: 2px solid var(--bless-color-accent);
   outline-offset: 2px;
