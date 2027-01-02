@@ -15,4 +15,5 @@ export default {
     "BlessAlert",
     "BlessLink",
   ],
+  height: "755px",
 };

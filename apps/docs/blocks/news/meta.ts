@@ -12,4 +12,5 @@ export default {
     "BlessTabs",
     "BlessEmpty",
   ],
+  height: "491px",
 };

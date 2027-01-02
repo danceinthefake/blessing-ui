@@ -128,7 +128,9 @@
           </BlessText>
           <div class="billing__actions">
             {#if !billing.account.ends}
-              <BlessButton size="sm" onclick={startChange}>Change plan</BlessButton><BlessButton
+              <BlessButton size="sm" variant="outline" onclick={startChange}>
+                Change plan
+              </BlessButton><BlessButton
                 size="sm"
                 variant="ghost"
                 onclick={() => {
@@ -138,7 +140,9 @@
                 Cancel plan
               </BlessButton>
             {:else}
-              <BlessButton size="sm" loading={busy} onclick={onResume}>Keep the plan</BlessButton>
+              <BlessButton size="sm" variant="outline" loading={busy} onclick={onResume}>
+                Keep the plan
+              </BlessButton>
             {/if}
           </div>
         </div>

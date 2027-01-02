@@ -14,4 +14,5 @@ export default {
     "BlessToggleGroup",
     "BlessToggle",
   ],
+  height: "331px",
 };

@@ -1130,17 +1130,17 @@
   "FormBasic.svelte": {
     "3–12 chars": "3–12 karakter",
     "Age": "Usia",
+    "Create account": "Buat akun",
     "Handle": "Nama pengguna",
     "Handle already taken": "Nama pengguna sudah dipakai",
     "Reset": "Atur ulang",
     "Server says": "Pesan server",
-    "Submit": "Kirim",
     "submitted:": "terkirim"
   },
   "FormSchema.svelte": {
     "Age": "Usia",
     "Handle": "Nama pengguna",
-    "Submit": "Kirim",
+    "Save profile": "Simpan profil",
     "Use lowercase letters, digits, and _": "Gunakan huruf kecil, angka, dan _",
     "You must be 13 or older": "Usia minimal 13 tahun",
     "submitted:": "terkirim"
